@@ -1,0 +1,15 @@
+{
+  "model": "eleven_v4",
+  "language": "fr",
+  "voices": [
+    {
+      "id": "vm_001_maman",
+      "case": "case_001",
+      "message": "m_c_maman_voice",
+      "character": "Maman (mère d'Alex)",
+      "voice_id": "1cNpTcbDy2UA0duXppd5",
+      "text": "[worried] Alex, c'est maman. [exhales] Bon… tu réponds toujours pas. [softly] Écoute, je suis pas fâchée, hein. Je veux juste entendre ta voix. [voice trembling] Rappelle-moi. Même deux secondes… [exhales] S'il te plaît.",
+      "settings": { "stability": 0.35, "similarity_boost": 0.8 }
+    }
+  ]
+}

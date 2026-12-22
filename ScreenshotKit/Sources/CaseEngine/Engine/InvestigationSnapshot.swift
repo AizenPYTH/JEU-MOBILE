@@ -29,6 +29,9 @@ public struct InvestigationSnapshot: Codable, Equatable, Sendable {
     public var challenge: Challenge? = nil
     /// The player's connections (absent in games saved by earlier versions: none).
     public var connections: [Connection]? = nil
+    /// The conversation with the relative (absent in games saved by earlier versions).
+    public var relativeAnswers: [RelativeAnswer]? = nil
+    public var relativeLinesRead: Int? = nil
 }
 
 extension Investigation {
@@ -56,7 +59,9 @@ extension Investigation {
             searchCount: searchCount,
             readNotifications: readNotifications,
             challenge: challenge,
-            connections: connections
+            connections: connections,
+            relativeAnswers: relativeAnswers,
+            relativeLinesRead: relativeLinesRead
         )
     }
 }

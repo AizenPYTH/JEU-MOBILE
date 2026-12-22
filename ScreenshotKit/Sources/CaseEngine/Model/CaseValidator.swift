@@ -220,6 +220,18 @@ public enum CaseValidator {
         }
 
         validateOpening(file, fail: fail)
+        validateRelative(file, known: known, fail: fail)
+        for device in file.devices {
+            for m in device.conversations.flatMap(\.messages) + device.liveEvents.compactMap(\.message) {
+                guard let voice = m.voice else { continue }
+                if m.text?.isEmpty ?? true { fail("voice message '\(m.id)' has no transcript") }
+                if m.photo != nil { fail("voice message '\(m.id)' also has a photo") }
+                if !(1...60).contains(voice.seconds) { fail("voice message '\(m.id)' lasts \(voice.seconds) s") }
+                // About 3 words a second is a fast speaker: a shorter length would be impossible to record.
+                let words = (m.text ?? "").split(whereSeparator: \.isWhitespace).count
+                if words > voice.seconds * 4 { fail("voice message '\(m.id)': \(words) words do not fit in \(voice.seconds) s") }
+            }
+        }
 
         if let dossier = file.dossier, let subject = dossier.subjectContact,
            !file.devices.contains(where: { $0.contacts.contains { $0.id == subject } }) {
@@ -291,6 +303,39 @@ public enum CaseValidator {
         let words = Set(text.lowercased().split { !$0.isLetter }.map(String.init))
         for part in name.lowercased().split(separator: " ") where part.count > 2 && words.contains(String(part)) {
             fail("the opening names the culprit (« \(part) »)")
+        }
+    }
+
+    /// The relative guides, never concludes: 4 to 6 short questions, each answered by something that
+    /// is in the phone, and the culprit is never named.
+    private static func validateRelative(_ file: CaseFile, known: Set<ItemRef>, fail: (String) -> Void) {
+        guard let relative = file.relative else { return }
+        if file.isAlibi { fail("an ALIBI case has no relative") }
+        if !Relative.questionCount.contains(relative.questions.count) { fail("the relative asks \(relative.questions.count) questions (4 to 6)") }
+        if Set(relative.questions.map(\.id)).count != relative.questions.count { fail("two questions of the relative share an id") }
+        if relative.afterSeconds < 0 || relative.afterSeconds >= file.durationSeconds / 2 { fail("the relative writes too late") }
+        let contacts = file.devices.flatMap(\.contacts)
+        if let id = relative.contact, !contacts.contains(where: { $0.id == id }) { fail("the relative's contact '\(id)' is unknown") }
+        let culprit = file.suspects.first { $0.id == file.solution.culprit }
+        if let contact = relative.contact, contact == culprit?.contact { fail("the relative is the culprit") }
+        for question in relative.questions {
+            if question.accepts.isEmpty { fail("the relative's question '\(question.id)' has no answer") }
+            for ref in question.accepts where !known.contains(ref) { fail("the relative's question '\(question.id)' accepts unknown '\(ref)'") }
+        }
+        if let lie = relative.lie {
+            if let question = relative.questions.first(where: { $0.id == lie.question }) {
+                if lie.proof.isEmpty || !lie.proof.allSatisfy(question.accepts.contains) { fail("the relative's lie cannot be proved with its question") }
+            } else {
+                fail("the relative's lie names unknown question '\(lie.question)'")
+            }
+        }
+        let name = contacts.first { $0.id == culprit?.contact }?.name ?? ""
+        let parts = name.lowercased().split(separator: " ").filter { $0.count > 2 }.map(String.init)
+        for text in [relative.intro, relative.closing] + relative.questions.flatMap({ [$0.text, $0.reaction, $0.otherwise] }) {
+            if text.isEmpty { fail("the relative writes an empty message") }
+            if text.count > Relative.longestText { fail("the relative's message « \(text.prefix(24))… » is too long (\(text.count))") }
+            let words = Set(text.lowercased().split { !$0.isLetter }.map(String.init))
+            for part in parts where words.contains(part) { fail("the relative names the culprit (« \(part) »)") }
         }
     }
 }

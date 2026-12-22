@@ -14,7 +14,8 @@
     "openBrowserEntry": 3,
     "openContact": 2,
     "recoverMessage": 12,
-    "unlockAttempt": 5
+    "unlockAttempt": 5,
+    "listenVoice": 4
   },
   "messagesPageSize": 18,
   "lowTimeWarningSeconds": 60,

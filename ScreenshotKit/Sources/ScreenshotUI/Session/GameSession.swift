@@ -234,6 +234,9 @@ final class GameSession {
                 enqueueBanner(n)
                 Haptics.notification()
                 changed = true
+            case .relativeWrote:
+                Haptics.notification()
+                changed = true
             case .timeSpent(let seconds, _):
                 flashCost(seconds)
             case .lowTime:
@@ -532,7 +535,7 @@ final class GameSession {
     /// pieces the player had filed, with their links and readings, and what had been seen (so a
     /// piece found by crossing several items stays found). Nothing costs time.
     func restoreNotebook(_ entries: [NotebookEntry], seen: Set<ItemRef> = []) {
-        for ref in seen { investigation.markSeen(ref) }
+        investigation.restoreSeen(seen)
         for entry in entries {
             investigation.markSeen(entry.ref)
             if !investigation.isPinned(entry.ref) { _ = investigation.togglePin(entry.ref) }

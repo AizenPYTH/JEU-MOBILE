@@ -30,6 +30,8 @@ public struct GameRules: Codable, Sendable, Equatable {
         public var openContact: Int
         public var recoverMessage: Int
         public var unlockAttempt: Int
+        /// Listening to a voice message or reading its transcript (once per message).
+        public var listenVoice: Int
     }
 
     /// Score out of 100 (handoff §G-35):

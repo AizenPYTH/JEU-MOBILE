@@ -47,6 +47,8 @@ public struct CaseFile: Codable, Sendable, Identifiable {
     public var firstLead: String? = nil
     /// The opening of the case: the one notification shown on the black screen before the phone.
     public var opening: OpeningNotice? = nil
+    /// Someone close to the victim who writes to the player during the investigation.
+    public var relative: Relative? = nil
 
     public var isAlibi: Bool { mode == .alibi }
     /// An investigation written for the Story mode (played from a chapter, never listed in ENQUÊTES).
@@ -235,6 +237,8 @@ public struct Message: Codable, Sendable, Identifiable, Hashable {
     public var deletedAt: Moment?
     /// Unread when the phone was seized.
     public var unread: Bool?
+    /// A voice message (`text` is its transcript).
+    public var voice: VoiceNote? = nil
 
     public var isFromOwner: Bool { from == ownerContactID }
 }

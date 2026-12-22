@@ -25,12 +25,13 @@ public enum CaseAnalysis {
             switch ref.kind {
             case .message:
                 guard let message = investigation.index.message(ref.id) else { return (0, .messages) }
-                if message.deletedAt != nil { return (costs.recoverMessage, .trash) }
+                let listening = message.voice == nil ? 0 : costs.listenVoice
+                if message.deletedAt != nil { return (costs.recoverMessage + listening, .trash) }
                 guard let conversationID = investigation.index.conversationID(ofMessage: ref.id) else { return (0, .messages) }
                 let all = investigation.visibleMessages(in: conversationID)
                 let position = all.count - (all.firstIndex { $0.message.id == ref.id } ?? all.count)
                 let pages = max(0, (position - 1) / rules.messagesPageSize)
-                return (costs.openConversation + pages * costs.loadOlderMessages, .messages)
+                return (costs.openConversation + pages * costs.loadOlderMessages + listening, .messages)
             case .draft: return (costs.openConversation, .messages)
             case .call: return (0, .phone)
             case .photo: return (costs.openPhoto, .photos)

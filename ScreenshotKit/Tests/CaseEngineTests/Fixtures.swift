@@ -9,7 +9,7 @@ enum Fixtures {
         schemaVersion: 1,
         timeCosts: .init(openApp: 1, openConversation: 3, loadOlderMessages: 6, search: 8, openPhoto: 2, analyzePhoto: 15,
                          openTrack: 8, openCalendarEvent: 3, openNote: 5, openMail: 5, openBrowserEntry: 3, openContact: 2,
-                         recoverMessage: 12, unlockAttempt: 5),
+                         recoverMessage: 12, unlockAttempt: 5, listenVoice: 4),
         messagesPageSize: 3, lowTimeWarningSeconds: 60, criticalTimeSeconds: 10, bannerSeconds: 4,
         scoring: .init(correctSuspect: 60, found: 25, timeLeft: 10, notebookPrecision: 5))
 

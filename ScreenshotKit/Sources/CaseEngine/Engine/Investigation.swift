@@ -26,6 +26,8 @@ public struct PhoneNotification: Identifiable, Hashable, Sendable {
 /// Something the UI should react to (banner, "-12 s" flash, haptics…). Drained with `drainEvents()`.
 public enum InvestigationEvent: Hashable, Sendable {
     case notification(PhoneNotification)
+    /// The victim's relative wrote for the first time.
+    case relativeWrote
     case timeSpent(seconds: Int, action: TimedAction)
     case lowTime
     case timeUp
@@ -34,7 +36,8 @@ public enum InvestigationEvent: Hashable, Sendable {
 /// Actions that cost investigation time (amounts in `rules.json`).
 public enum TimedAction: String, Hashable, Sendable {
     case openApp, openConversation, loadOlderMessages, search, openPhoto, analyzePhoto, openTrack,
-         openCalendarEvent, openNote, openMail, openBrowserEntry, openContact, recoverMessage, unlockAttempt
+         openCalendarEvent, openNote, openMail, openBrowserEntry, openContact, recoverMessage, unlockAttempt,
+         listenVoice
 }
 
 /// Something the player pinned to the notebook ("◆ Épinglé"), optionally linked to a suspect.
@@ -131,9 +134,14 @@ public final class Investigation {
     public private(set) var searchCount = 0
     public private(set) var readNotifications: Set<String> = []
     public private(set) var verdict: Verdict?
+    /// What the player answered to the victim's relative, in order.
+    public private(set) var relativeAnswers: [RelativeAnswer] = []
+    /// Lines of the relative's thread already on screen.
+    public private(set) var relativeLinesRead = 0
 
     private var lastTick: Date?
     private var warnedLowTime = false
+    private var announcedRelative = false
     private var pendingEvents: [InvestigationEvent] = []
 
     /// `caseFile` is the case as played: use `CaseFile.configured(for:rules:)` for a challenge level.
@@ -169,11 +177,14 @@ public final class Investigation {
         notebook = saved.notebook
         marks = saved.marks
         connections = saved.connections ?? []
+        relativeAnswers = saved.relativeAnswers ?? []
+        relativeLinesRead = saved.relativeLinesRead ?? 0
         usedHints = saved.usedHintIDs.compactMap { id in caseFile.hints.first { $0.id == id } }
         searchCount = saved.searchCount
         deliverDueEvents()
         readNotifications = saved.readNotifications
         warnedLowTime = isLowOnTime
+        announcedRelative = hasRelativeWritten
         pendingEvents.removeAll() // the player already saw these before leaving
         isPaused = true
     }
@@ -247,6 +258,10 @@ public final class Investigation {
 
     private func afterTimeChange() {
         deliverDueEvents()
+        if !announcedRelative && hasRelativeWritten {
+            announcedRelative = true
+            pendingEvents.append(.relativeWrote)
+        }
         if isLowOnTime && !warnedLowTime && remainingSeconds > 0 {
             warnedLowTime = true
             pendingEvents.append(.lowTime)
@@ -319,7 +334,14 @@ public final class Investigation {
                                              isLive: true))
             }
         }
-        return result.sorted { $0.message.at < $1.message.at }
+        // A voice message not heard yet says nothing: neither the list nor the search quote it.
+        return result.map { visible in
+            guard !isHeard(visible.message) else { return visible }
+            var hidden = visible
+            hidden.message.text = nil
+            return hidden
+        }
+        .sorted { $0.message.at < $1.message.at }
     }
 
     /// The part of the conversation already loaded on screen (the most recent pages).
@@ -509,9 +531,35 @@ public final class Investigation {
         spend(.recoverMessage, seconds: rules.timeCosts.recoverMessage)
     }
 
+    /// Listens to a voice message, or reads its transcript: costs time once.
+    public func listen(to id: String) {
+        guard let message = index.message(id), message.voice != nil, !isHeard(message) else { return }
+        seen.insert(ItemRef(.message, id))
+        spend(.listenVoice, seconds: rules.timeCosts.listenVoice)
+    }
+
     /// The UI reports what actually appeared on screen (free): messages, calls, drafts, notifications…
+    /// A voice message on screen is not heard yet: only `listen(to:)` counts.
     public func markSeen(_ ref: ItemRef) {
+        if ref.kind == .message, let message = index.message(ref.id), !isHeard(message) { return }
         seen.insert(ref)
+    }
+
+    /// What was seen in a previous try of the same case (« Reprendre l'enquête »): stays seen.
+    public func restoreSeen(_ refs: Set<ItemRef>) {
+        seen.formUnion(refs)
+    }
+
+    // MARK: - The victim's relative (see RelativeThread)
+
+    func record(_ answer: RelativeAnswer) { relativeAnswers.append(answer) }
+
+    public func markRelativeRead() { relativeLinesRead = relativeThread.count }
+
+    /// Keeps the conversation of a previous try of the same case.
+    public func restoreRelative(answers: [RelativeAnswer], linesRead: Int) {
+        relativeAnswers = answers
+        relativeLinesRead = linesRead
     }
 
     public func markNotificationsRead() {
@@ -532,7 +580,7 @@ public final class Investigation {
             return false
         }
         notebook.append(NotebookEntry(ref: ref, linkedTo: nil, pinnedAtElapsed: elapsedSeconds))
-        seen.insert(ref)
+        markSeen(ref)
         return true
     }
 
@@ -544,7 +592,7 @@ public final class Investigation {
             notebook[i].linkedTo = suspect
         } else {
             notebook.append(NotebookEntry(ref: ref, linkedTo: suspect, pinnedAtElapsed: elapsedSeconds))
-            seen.insert(ref)
+            markSeen(ref)
         }
     }
 
