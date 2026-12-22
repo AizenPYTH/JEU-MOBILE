@@ -13,7 +13,6 @@ import json
 import os
 import re
 import sys
-import urllib.request
 import time
 import urllib.error
 import urllib.request
@@ -84,14 +83,37 @@ def status(app: str) -> None:
             print(f"   [{a['locale']}] name {a.get('name')} | subtitle {a.get('subtitle')} | privacy URL {bool(a.get('privacyPolicyUrl'))}")
         age = call("GET", f"v1/appInfos/{i['id']}/ageRatingDeclaration")
         if age.get("data"):
+            print("   age answers:", {k: v for k, v in age["data"]["attributes"].items() if v not in (None, False, "NONE")})
             print("   age answers missing:", [k for k, v in age["data"]["attributes"].items() if v is None])
-    for title, path in [("Price", f"v1/apps/{app}/appPriceSchedule?include=manualPrices"), ("Countries", f"v1/apps/{app}/appAvailabilityV2")]:
-        r = call("GET", path)
-        print(title + ":", r.get("error") or ("set, new countries " + str(r["data"].get("attributes", {}).get("availableInNewTerritories"))))
+    price = call("GET", f"v1/apps/{app}/appPriceSchedule?include=baseTerritory,manualPrices&limit[manualPrices]=50")
+    print("Price schedule:", price.get("error", "set"))
+    if "error" not in price:
+        print("   base country", (price["data"]["relationships"].get("baseTerritory", {}).get("data") or {}).get("id"))
+        manual = call("GET", f"v1/appPriceSchedules/{app}/manualPrices?include=appPricePoint,territory&limit=50")
+        for x in manual.get("included", []):
+            if x["type"] == "appPricePoints":
+                print("   price", x["attributes"].get("customerPrice"))
+        print("   entries", manual.get("error") or len(manual["data"]))
+    where = call("GET", f"v1/apps/{app}/appAvailabilityV2")
+    print("Availability:", where.get("error") or where["data"]["attributes"])
+    if "error" not in where:
+        path, open_, closed = f"v2/appAvailabilities/{where['data']['id']}/territoryAvailabilities?include=territory&limit=200", [], []
+        lands = call("GET", path)
+        for t in lands.get("data", []):
+            (open_ if t["attributes"].get("available") else closed).append(
+                f"{t['relationships']['territory']['data']['id']} {t['attributes'].get('contentStatuses')}")
+        print("   open:", lands.get("error") or open_, "| closed:", len(closed))
+    print("Purchases:", {k: (lambda r: r.get("error") or len(r["data"]))(call("GET", f"v1/apps/{app}/{k}?limit=5")) for k in ["inAppPurchasesV2", "subscriptionGroups"]})
+    print("Encryption, custom licence:", {k: (lambda r: r.get("error") or bool(r.get("data")))(call("GET", f"v1/apps/{app}/{k}")) for k in ["appEncryptionDeclarations", "endUserLicenseAgreement"]})
+    sent = call("GET", f"v1/reviewSubmissions?filter[app]={app}&limit=10")
+    print("Submissions:", sent.get("error") or [x["attributes"].get("state") for x in sent["data"]])
+    print("Accessibility labels:", (lambda r: r.get("error") or [x["attributes"] for x in r["data"]])(call("GET", f"v1/apps/{app}/accessibilityDeclarations")))
+    for v in call("GET", f"v1/apps/{app}/appStoreVersions?limit=1").get("data", []):
+        print("Version details:", {k: v["attributes"].get(k) for k in ["downloadable", "earliestReleaseDate", "usesIdfa", "reviewType"]})
     builds = call("GET", f"v1/builds?filter[app]={app}&sort=-uploadedDate&limit=3&include=preReleaseVersion")
     for b in builds.get("data", []):
         a = b["attributes"]
-        print("Build", a["version"], a["processingState"], "expired" if a["expired"] else "valid", a["uploadedDate"])
+        print("Build", a["version"], a["processingState"], "expired" if a["expired"] else "valid", a["uploadedDate"], "| encryption", a.get("usesNonExemptEncryption"))
 
 
 def screenshots(app: str, locale: str, folder: str) -> None:
