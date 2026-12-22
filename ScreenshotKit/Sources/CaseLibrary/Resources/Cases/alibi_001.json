@@ -520,10 +520,7 @@
           "x": 0.595,
           "y": 0.52,
           "latitude": 47.2066,
-          "longitude": -1.5643,
-          "revealedBy": [
-            "photo:p_elephant"
-          ]
+          "longitude": -1.5643
         }
       ],
       "tracks": [
@@ -588,26 +585,6 @@
       ],
       "photos": [
         {
-          "id": "p_elephant",
-          "takenAt": "2026-10-18 15:20",
-          "source": "camera",
-          "place": "Nantes — Île de Nantes, Machines de l'île",
-          "device": "iPhone 14",
-          "scene": "street_day",
-          "caption": "Le Grand Éléphant qui sort de sa galerie.",
-          "details": "Un dimanche d'octobre, en plein jour. Du monde au loin, derrière les barrières."
-        },
-        {
-          "id": "p_loire",
-          "takenAt": "2026-10-25 17:40",
-          "source": "camera",
-          "place": "Nantes — quai de la Fosse",
-          "device": "iPhone 14",
-          "scene": "sunset",
-          "caption": "La Loire au coucher du soleil.",
-          "details": "Le ciel orange, les grues de l'île au loin."
-        },
-        {
           "id": "p_velo",
           "takenAt": "2026-10-30 08:50",
           "source": "camera",
@@ -616,26 +593,6 @@
           "scene": "street_day",
           "caption": "Un vélo attaché à un arceau, pneu arrière à plat.",
           "details": "Le pneu est complètement à plat. Photo prise en arrivant au studio."
-        },
-        {
-          "id": "p_marche",
-          "takenAt": "2026-10-31 10:20",
-          "source": "camera",
-          "place": "Nantes — marché de Talensac",
-          "device": "iPhone 14",
-          "scene": "street_day",
-          "caption": "Les halles du marché de Talensac, un samedi matin.",
-          "details": "Des étals de légumes, des cagettes empilées."
-        },
-        {
-          "id": "p_chat",
-          "takenAt": "2026-11-02 22:10",
-          "source": "camera",
-          "place": "Nantes — rue de Talensac",
-          "device": "iPhone 14",
-          "scene": "cat",
-          "caption": "Pixel, le chat, roulé en boule sur le canapé.",
-          "details": "Rien de particulier. Un plaid gris."
         },
         {
           "id": "p_tram",
@@ -693,6 +650,22 @@
           "style": "night",
           "caption": "La grue jaune éclairée, de nuit, au bord de la Loire.",
           "details": "Métadonnées : 06/11/2026, 22:07, Nantes — Île de Nantes, quai des Antilles. Prise avec cet iPhone. Le quai est mouillé, la photo a été prise vite."
+        },
+        {
+          "id": "p_scr_typo",
+          "takenAt": "2026-10-28 11:35",
+          "source": "screenshot",
+          "scene": "screenshot",
+          "caption": "Capture : une police de caractères.",
+          "details": "Un essai de licence.",
+          "lines": [
+            "Caractère « Garonne »",
+            "6 graisses",
+            "Licence bureau : 45 €",
+            "Essai gratuit 30 jours"
+          ],
+          "style": "screenshot",
+          "device": "iPhone 14"
         }
       ],
       "calendar": [
