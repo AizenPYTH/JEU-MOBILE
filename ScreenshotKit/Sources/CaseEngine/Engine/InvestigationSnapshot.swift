@@ -32,13 +32,16 @@ public struct InvestigationSnapshot: Codable, Equatable, Sendable {
     /// The conversation with the relative (absent in games saved by earlier versions).
     public var relativeAnswers: [RelativeAnswer]? = nil
     public var relativeLinesRead: Int? = nil
+    /// The confrontation in progress (absent in games saved before the 1.1).
+    public var confrontation: ConfrontationState? = nil
+    public var hasReturnedToFile: Bool? = nil
 }
 
 extension Investigation {
     /// The state to save. Only an investigation still in progress (or waiting for the accusation)
     /// can be resumed.
     public func snapshot() -> InvestigationSnapshot? {
-        guard phase == .investigating || phase == .accusing else { return nil }
+        guard phase == .investigating || phase == .accusing || phase == .confronting else { return nil }
         return InvestigationSnapshot(
             schemaVersion: InvestigationSnapshot.currentSchemaVersion,
             caseID: caseFile.id,
@@ -61,7 +64,9 @@ extension Investigation {
             challenge: challenge,
             connections: connections,
             relativeAnswers: relativeAnswers,
-            relativeLinesRead: relativeLinesRead
+            relativeLinesRead: relativeLinesRead,
+            confrontation: confrontation,
+            hasReturnedToFile: hasReturnedToFile
         )
     }
 }

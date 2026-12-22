@@ -2904,5 +2904,399 @@
    "À 22:30, elle envoie à Alex une photo d'elle au lit, prise en réalité à 19:42, pour se fabriquer un alibi. À 22:34, elle confirme au groupe être « au lit depuis 20h ». Ce matin, elle a supprimé ce message.",
    "Grâce à votre enquête, Alex est retrouvé dans l'après-midi, blessé mais vivant, dans un entrepôt du Quai 9."
   ]
- }
+ },
+ "confrontations": [
+  {
+   "suspect": "s_sarah",
+   "opening": {
+    "gesture": "Elle garde son manteau sur les genoux.",
+    "text": "J'ai déjà tout raconté ce matin. Vous l'avez retrouvé, ou pas ?"
+   },
+   "statements": [
+    {
+     "id": "s_sarah_1",
+     "statement": {
+      "gesture": "Elle hausse une épaule.",
+      "text": "Alex et moi, c'est fini depuis l'hiver. On se croise, on est polis. Voilà."
+     },
+     "pieces": [
+      "message:m_sarah_0907",
+      "track:t_sarah",
+      "call:k08",
+      "message:m_c_sarah_011"
+     ],
+     "reaction": {
+      "gesture": "Elle lit, puis repousse la feuille.",
+      "text": "Bon. On n'était pas polis, on était en colère. Il savait que mon frère partait à Lyon, et il m'a laissée l'apprendre par ma mère. Une semaine après !"
+     },
+     "otherwise": {
+      "gesture": "Elle se redresse.",
+      "text": "Je vois pas le rapport avec lui et moi. Franchement, vous cherchez où ?"
+     },
+     "unchallenged": {
+      "gesture": "Elle attend la suite.",
+      "text": "Voilà. Y a pas grand-chose à dire de plus."
+     }
+    },
+    {
+     "id": "s_sarah_2",
+     "statement": {
+      "gesture": "Elle parle plus vite.",
+      "text": "Samedi, je suis partie à neuf heures pour l'anniversaire de ma sœur. Je n'ai plus pensé à lui de la soirée."
+     },
+     "pieces": [
+      "photo:p_sarah_jade",
+      "photoInfo:p_sarah_jade",
+      "message:m_c_sarah_017",
+      "call:k18",
+      "message:m_c_sarah_016"
+     ],
+     "reaction": {
+      "gesture": "Elle rit, sans joie.",
+      "text": "D'accord. J'ai regardé mon téléphone toute la soirée. J'ai même essayé de l'appeler depuis le jardin de ma sœur. Content ?"
+     },
+     "otherwise": {
+      "gesture": "Elle croise les bras.",
+      "text": "Ça, ça ne change rien. J'étais à un anniversaire, avec vingt personnes."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde l'heure.",
+      "text": "Demandez à ma sœur, elle a soufflé ses bougies devant moi."
+     }
+    },
+    {
+     "id": "s_sarah_3",
+     "statement": {
+      "gesture": "Elle baisse la voix.",
+      "text": "S'il avait eu un problème, il l'aurait dit à Lucas. Pas à moi. Moi, il ne me disait plus rien."
+     },
+     "pieces": [
+      "draft:d_sarah"
+     ],
+     "reaction": {
+      "gesture": "Elle pose la main sur la page et ne la retire plus.",
+      "text": "C'est à moi qu'il écrivait… Il allait mal et c'est à moi qu'il écrivait. Et moi, je lui faisais la tête."
+     },
+     "otherwise": {
+      "gesture": "Elle secoue la tête.",
+      "text": "Vous me montrez ça comme si j'étais censée comprendre. Je ne comprends pas."
+     },
+     "unchallenged": {
+      "gesture": "Elle fixe la porte.",
+      "text": "Lucas, lui, il sait toujours tout. Demandez-lui."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle remet son manteau.",
+    "text": "Non. Là, vous me montrez n'importe quoi. Je veux un avocat, et je veux appeler ma mère."
+   },
+   "closing": {
+    "gesture": "Elle plie son écharpe, très lentement.",
+    "text": "J'ai dit ce que j'avais à dire. Trouvez-le, c'est tout ce que je demande."
+   },
+   "afterwards": {
+    "full": "Sarah a fini par tout dire : elle voulait qu'Alex revienne. Le samedi soir, elle avait écrit trois messages sans les envoyer.",
+    "partial": "Sarah a reconnu qu'elle pensait encore à lui. Le reste, elle l'a gardé pour elle.",
+    "silent": "Sarah n'a rien ajouté. Elle est restée assise dans le couloir jusqu'à ce qu'on ait des nouvelles."
+   }
+  },
+  {
+   "suspect": "s_karim",
+   "opening": {
+    "gesture": "Il s'assoit au bord de la chaise.",
+    "text": "J'ai fini mon service à sept heures, j'ai pas dormi. Allez-y, qu'on en finisse."
+   },
+   "statements": [
+    {
+     "id": "s_karim_1",
+     "statement": {
+      "gesture": "Il étale ses mains sur la table.",
+      "text": "L'argent, c'était réglé. Il devait me rembourser, il remboursait. Pas de quoi en faire une histoire."
+     },
+     "pieces": [
+      "message:m_karim_0910",
+      "message:m_c_karim_008",
+      "message:m_c_karim_002",
+      "call:k11",
+      "call:k17",
+      "browser:w05"
+     ],
+     "reaction": {
+      "gesture": "Il se frotte le visage.",
+      "text": "OK, c'était pas réglé. J'ai été nul avec lui. Je l'ai menacé pour de l'argent, et le lendemain il a plus répondu. Vous croyez que je dors, moi ?"
+     },
+     "otherwise": {
+      "gesture": "Il respire mieux.",
+      "text": "Voilà. Ça, ça parle pas d'argent. On est d'accord."
+     },
+     "unchallenged": {
+      "gesture": "Il hoche la tête.",
+      "text": "Douze cents euros. On va pas en faire un drame."
+     }
+    },
+    {
+     "id": "s_karim_2",
+     "statement": {
+      "gesture": "Il compte sur ses doigts.",
+      "text": "J'ai pris mon poste à l'hôtel à neuf heures. Et j'ai rien fait d'autre que mon travail de toute la nuit."
+     },
+     "pieces": [
+      "photo:p_karim_desk",
+      "photoInfo:p_karim_desk",
+      "call:k17",
+      "message:m_c_karim_009"
+     ],
+     "reaction": {
+      "gesture": "Il baisse les yeux.",
+      "text": "J'ai passé la nuit sur mon téléphone, voilà. Je l'ai relancé, je l'ai appelé. Si mon patron voit ça, je saute. C'est mon troisième hôtel."
+     },
+     "otherwise": {
+      "gesture": "Il lève le menton.",
+      "text": "Y a des caméras dans le hall. Regardez-les, ça ira plus vite."
+     },
+     "unchallenged": {
+      "gesture": "Il bâille, s'excuse.",
+      "text": "Trois arrivées, deux taxis, un monsieur qui avait perdu sa clé. La nuit, quoi."
+     }
+    },
+    {
+     "id": "s_karim_3",
+     "statement": {
+      "gesture": "Il hésite.",
+      "text": "Avec Alex, on s'est toujours fait confiance. Même pour l'argent. Surtout pour l'argent."
+     },
+     "pieces": [
+      "note:n_k",
+      "message:m_c_karim_004",
+      "message:m_karim_0910",
+      "note:n_todo"
+     ],
+     "reaction": {
+      "gesture": "Il relit deux fois.",
+      "text": "Il avait marqué ça ? Sur moi ?… Je lui ai prêté cet argent sans rien signer. C'était celui du billet de ma mère. Je lui ai jamais dit."
+     },
+     "otherwise": {
+      "gesture": "Il se détend.",
+      "text": "Ça prouve rien du tout, ça. Vous le savez aussi bien que moi."
+     },
+     "unchallenged": {
+      "gesture": "Il sourit un peu.",
+      "text": "Il me doit encore une expo gratuite, d'ailleurs."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il recule sa chaise.",
+    "text": "Non, stop. Vous essayez de me faire dire des trucs. Je veux un avocat, un vrai."
+   },
+   "closing": {
+    "gesture": "Il ramasse son badge d'hôtel.",
+    "text": "Je reprends à vingt et une heures. Si vous le trouvez avant, vous m'appelez. S'il vous plaît."
+   },
+   "afterwards": {
+    "full": "Karim a tout lâché : l'argent prêté était celui du billet d'avion de sa mère. Il avait honte de l'avoir réclamé si durement.",
+    "partial": "Karim a admis qu'il avait été dur avec Alex. Il n'a pas dit d'où venait l'argent.",
+    "silent": "Karim s'est tu. Il est reparti travailler le soir même, sans un mot."
+   }
+  },
+  {
+   "suspect": "s_lucas",
+   "opening": {
+    "gesture": "Il a le téléphone retourné devant lui.",
+    "text": "C'est mon meilleur pote. Je veux aider. Dites-moi juste ce que vous avez."
+   },
+   "statements": [
+    {
+     "id": "s_lucas_1",
+     "statement": {
+      "gesture": "Il répond trop vite.",
+      "text": "Après le Levant, je suis rentré direct. À vingt-deux heures, j'étais au lit."
+     },
+     "pieces": [
+      "track:t_lucas",
+      "message:m_lucas_2209",
+      "call:k16",
+      "photo:p_parking",
+      "photoInfo:p_parking",
+      "message:m_live_lucas_port"
+     ],
+     "reaction": {
+      "gesture": "Il ouvre la bouche, la referme.",
+      "text": "J'ai fait un détour. Voilà, j'ai fait un détour ! Je conduisais. J'ai rendu un service, c'est tout. Me demandez pas à qui."
+     },
+     "otherwise": {
+      "gesture": "Il reprend son souffle.",
+      "text": "Ça, c'est rien. Je vous dis que j'étais au lit."
+     },
+     "unchallenged": {
+      "gesture": "Il hoche la tête plusieurs fois.",
+      "text": "Crevé. Je me suis endormi comme une masse."
+     }
+    },
+    {
+     "id": "s_lucas_2",
+     "statement": {
+      "gesture": "Il tourne sa bague.",
+      "text": "Je n'ai rien remarqué de spécial, ces derniers temps. Tout le monde allait bien."
+     },
+     "pieces": [
+      "message:m_c_lucas_016",
+      "message:m_c_lucas_018",
+      "message:m_c_lucas_022"
+     ],
+     "reaction": {
+      "gesture": "Il s'agace.",
+      "text": "Oui, bon, j'avais senti un truc. J'en ai parlé à Alex, il m'a dit que c'était rien. J'aurais dû insister. Je le sais. C'est bon, je le sais !"
+     },
+     "otherwise": {
+      "gesture": "Il se redresse.",
+      "text": "Vous voyez bien. C'était la routine."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde par la fenêtre.",
+      "text": "Le match, le canapé, le Levant. Une rentrée normale."
+     }
+    },
+    {
+     "id": "s_lucas_3",
+     "statement": {
+      "gesture": "Il lève la main droite.",
+      "text": "J'ai tout dit à la police. Et au groupe aussi. J'ai rien à cacher à personne."
+     },
+     "pieces": [
+      "message:m_group_lucas_2340",
+      "message:m_live_lucas_port",
+      "track:t_lucas"
+     ],
+     "reaction": {
+      "gesture": "Il s'arrête net.",
+      "text": "J'ai promis. J'ai donné ma parole à quelqu'un, et je pensais que ça durerait une nuit. Une seule nuit, vous comprenez ?"
+     },
+     "otherwise": {
+      "gesture": "Il souffle.",
+      "text": "Montrez ça à qui vous voulez. J'assume."
+     },
+     "unchallenged": {
+      "gesture": "Il range ses mains sous la table.",
+      "text": "Tout. Je vous ai tout dit."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève à moitié.",
+    "text": "J'arrête. Vous mélangez tout. Je parle plus sans un avocat."
+   },
+   "closing": {
+    "gesture": "Il a les yeux rouges.",
+    "text": "Alex, il m'aurait couvert. Moi aussi, je couvre. C'est peut-être ça, le problème."
+   },
+   "afterwards": {
+    "full": "Lucas a tout raconté, sauf un nom. Il a conduit quelqu'un au port, sur une promesse, sans demander pourquoi. Il s'en veut.",
+    "partial": "Lucas a reconnu un détour. Il a gardé une promesse qu'il regrette déjà.",
+    "silent": "Lucas s'est enfermé dans sa version. Il tremblait en signant."
+   }
+  },
+  {
+   "suspect": "s_emma",
+   "opening": {
+    "gesture": "Elle a apporté un dossier du collectif.",
+    "text": "Je suis venue dès que j'ai pu. J'ai encore mal à la tête, alors doucement, s'il vous plaît."
+   },
+   "statements": [
+    {
+     "id": "s_emma_1",
+     "statement": {
+      "gesture": "Elle parle posément.",
+      "text": "J'avais la migraine. Je n'ai pas quitté mon lit. J'ai même envoyé une photo à Alex, vous n'avez qu'à regarder."
+     },
+     "pieces": [
+      "photo:p_emma_couch",
+      "photoInfo:p_emma_couch",
+      "message:m_emma_2230",
+      "message:m_live_emma_quit",
+      "track:t_lucas"
+     ],
+     "reaction": {
+      "gesture": "Elle repose la feuille à l'envers.",
+      "text": "Je… je l'ai peut-être prise plus tôt. Dans l'après-midi. Quand on a mal, on perd le fil des heures, vous savez."
+     },
+     "otherwise": {
+      "gesture": "Elle retrouve son calme.",
+      "text": "C'est tout ? Vous voyez, une soirée au lit, il n'y a rien à montrer."
+     },
+     "unchallenged": {
+      "gesture": "Elle masse ses tempes.",
+      "text": "Le noir complet, un cachet, et dormir."
+     }
+    },
+    {
+     "id": "s_emma_2",
+     "statement": {
+      "gesture": "Elle sourit à moitié.",
+      "text": "Alex et moi, on ne s'était rien dit de particulier, samedi. On devait se voir lundi au bureau."
+     },
+     "pieces": [
+      "message:m_emma_del1",
+      "message:m_emma_del2",
+      "call:k15",
+      "calendar:c_quai9",
+      "track:t_emma"
+     ],
+     "reaction": {
+      "gesture": "Elle touche son téléphone, puis le lâche.",
+      "text": "On s'est parlé, oui. Deux minutes. C'était privé, ça concernait l'association. Je ne vois pas pourquoi je devrais vous en rendre compte !"
+     },
+     "otherwise": {
+      "gesture": "Elle incline la tête.",
+      "text": "Rien d'inhabituel là-dedans. On s'écrit tous les jours."
+     },
+     "unchallenged": {
+      "gesture": "Elle remet une feuille droite.",
+      "text": "Il était pressé, comme toujours."
+     }
+    },
+    {
+     "id": "s_emma_3",
+     "statement": {
+      "gesture": "Elle ouvre son dossier.",
+      "text": "Les comptes de Lumen sont tenus au centime. Si quelque chose tracassait Alex, ce n'était pas ça."
+     },
+     "pieces": [
+      "mail:mail_comptable",
+      "note:n_lumen",
+      "photo:p_invoice",
+      "photoInfo:p_invoice",
+      "browser:w08",
+      "message:m_c_emma_020"
+     ],
+     "reaction": {
+      "gesture": "Elle referme le dossier d'un coup.",
+      "text": "Il manquait des papiers. Je les cherchais. J'allais tout lui expliquer, il fallait juste me laisser un peu de temps !"
+     },
+     "otherwise": {
+      "gesture": "Elle tourne une page.",
+      "text": "Je vous laisse une copie, si vous voulez. Tout est en ordre."
+     },
+     "unchallenged": {
+      "gesture": "Elle tapote la couverture.",
+      "text": "Six ans que je m'en occupe. Bénévolement."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève et ramasse ses papiers.",
+    "text": "Je ne me sens pas bien. Je ne dirai plus rien sans avocat."
+   },
+   "closing": {
+    "gesture": "Elle serre le dossier contre elle.",
+    "text": "J'ai fait des choses pour ce collectif que personne ne sait. Personne ne m'a jamais dit merci."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Emma a tout raconté : les fausses factures, le rendez-vous, la chute d'Alex, et sa fuite à pied dans la zone portuaire.",
+    "partial": "Après le verdict, Emma a reconnu les factures et le rendez-vous. Sur la chute d'Alex, elle a dit : « Je ne sais plus. »",
+    "silent": "Emma n'a rien reconnu. Ce sont vos pièces qui ont parlé à sa place."
+   }
+  }
+ ]
 }

@@ -93,6 +93,17 @@ python3 scripts/images/gen_images.py --case case_006 --install                  
 - `voice` sur un message : `seconds`, `audio` (fichier de `Resources/Voices`, facultatif), `tone`. `text` = la
   transcription, sans balise de jeu.
 
+### Confrontation (`confrontations`, 1.1)
+
+Une par suspect, toutes bâties pareil : `suspect`, `opening`, 3 `statements`, `lawyer`, `closing`, `afterwards`
+(`full` / `partial` / `silent`, lus sur le rapport après le verdict). Chaque réplique = `gesture` (ce que la personne
+fait, jamais interprété) + `text` (ce qu'elle dit, 260 caractères au plus).
+Chaque déclaration : `statement`, `pieces` (toutes les pièces du téléphone qui la touchent, soyez généreux), `reaction`
+(bonne pièce), `otherwise` (mauvaise pièce : elle reprend confiance), `unchallenged` (on laisse passer).
+Un innocent dit vrai sur l'affaire et cache un petit secret à lui ; le responsable hésite, mais n'avoue l'acte que dans
+`afterwards`. Le validateur refuse un suspect oublié, des longueurs trop inégales, « ment » ou « coupable » dans un geste,
+et le nom du responsable sur le rapport d'un innocent.
+
 ## Niveaux de défi
 
 Chaque affaire se joue en **Enquêteur** (15 min), **Détective** (8 min) et **Expert** (5 min) : même

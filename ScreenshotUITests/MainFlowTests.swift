@@ -191,10 +191,11 @@ final class MainFlowTests: XCTestCase {
     }
 
     /// « MAINTENIR : {PRÉNOM} EST RESPONSABLE » (1.2 s): hold well past the threshold, once more if needed.
-    private func holdToConclude() {
+    /// Then the confrontation, all let go (`confront` false: the test plays it itself).
+    private func holdToConclude(confront: Bool = true) {
         let hold = element("accuse.hold")
         let verification = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier IN %@", ["verify.view", "result.read", "result.report"])).firstMatch
+            NSPredicate(format: "identifier IN %@", ["verify.view", "result.read", "result.report", "confront.view"])).firstMatch
         wait(hold, 5, "bouton maintenir")
         usleep(500_000)
         hold.press(forDuration: 2.2)
@@ -203,6 +204,16 @@ final class MainFlowTests: XCTestCase {
             hold.press(forDuration: 2.6)
         }
         wait(verification, 8, "vérification du dossier")
+        if confront && element("confront.view").exists { passConfrontation() }
+    }
+
+    private func passConfrontation() {
+        for step in 1...3 {
+            tap(element("confront.continue"), "Continuer (\(step))", expecting: element("confront.pass"))
+            tap(element("confront.pass"), "Laisser passer (\(step))", expecting: element("confront.continue"))
+        }
+        tap(element("confront.continue"), "Continuer", expecting: element("confront.maintain"))
+        element("confront.maintain").tap()
     }
 
     /// Vérification (1.8 s, three lines) → the report, by itself (its verdict badge is "result.read").
@@ -951,6 +962,59 @@ final class MainFlowTests: XCTestCase {
         snap("S2-temps-detendu-bulle")
         element("coach.close").tap()
         XCTAssertTrue(element("coach.bubble.1").waitForNonExistence(timeout: 3), "La bulle se ferme")
+    }
+
+    // MARK: - The confrontation: a piece laid down, back to the file once, the stamp on the report
+
+    func testConfrontation() {
+        startCase()
+        openApp("messages")
+        let alibi = element("message.m_emma_2230")
+        tap(element("conversation.c_emma"), "conversation Emma", expecting: alibi)
+        file(alibi, "60-piece-pour-la-confrontation")
+
+        concludeFromCarnet()
+        choose(element("accuse.suspect.s_emma"))
+        holdToConclude(confront: false)
+        wait(element("confront.view"), 8, "la confrontation")
+        XCTAssertTrue(element("confront.explain").exists, "Une phrase explique la confrontation")
+        snap("61-confrontation-ouverture")
+        tap(element("confront.continue"), "Continuer", expecting: element("confront.lay"))
+        snap("62-confrontation-declaration")
+        let piece = element("confront.piece.message:m_emma_2230")
+        tap(element("confront.lay"), "Poser une pièce", expecting: piece)
+        snap("63-confrontation-choix-piece")
+        tap(piece, "la photo d'Emma", expecting: element("confront.slip"))
+        snap("64-confrontation-reaction")
+        for step in 2...3 {
+            tap(element("confront.continue"), "Continuer (\(step))", expecting: element("confront.pass"))
+            tap(element("confront.pass"), "Laisser passer (\(step))", expecting: element("confront.continue"))
+        }
+        tap(element("confront.continue"), "Continuer", expecting: element("confront.maintain"))
+        snap("65-confrontation-decision")
+
+        // Back to the file, once: the clock runs again and the pieces are kept.
+        tap(element("confront.return"), "Revenir au dossier", expecting: element("phone.timer"))
+        assertPieces(1)
+        concludeFromCarnet()
+        choose(element("accuse.suspect.s_emma"))
+        holdToConclude(confront: false)
+        wait(element("confront.view"), 8, "la seconde confrontation")
+        tap(element("confront.continue"), "Continuer", expecting: element("confront.lay"))
+        tap(element("confront.lay"), "Poser une pièce", expecting: piece)
+        tap(piece, "la photo d'Emma", expecting: element("confront.slip"))
+        for step in 2...3 {
+            tap(element("confront.continue"), "Continuer (\(step))", expecting: element("confront.pass"))
+            tap(element("confront.pass"), "Laisser passer (\(step))", expecting: element("confront.continue"))
+        }
+        tap(element("confront.continue"), "Continuer", expecting: element("confront.maintain"))
+        XCTAssertFalse(element("confront.return").exists, "Un seul retour au dossier")
+        element("confront.maintain").tap()
+        readReport("66-rapport-apres-confrontation")
+        let stamp = element("result.confrontation")
+        scrollTo(stamp)
+        XCTAssertTrue(stamp.label.lowercased().contains("aveux partiels"), "Le tampon de la confrontation (\(stamp.label))")
+        snap("67-tampon-confrontation")
     }
 
     // MARK: - Time runs out, wrong conclusion, « Reprendre l'enquête », the solution

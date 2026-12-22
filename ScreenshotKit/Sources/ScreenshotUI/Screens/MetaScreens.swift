@@ -173,6 +173,9 @@ struct ArchivedCaseView: View {
                 PaperworkLedgerLine(label: L10n.t("report.hints"), value: "\(attempt.hintsUsed)")
                 PaperworkLedgerLine(label: L10n.t("result.colMark"),
                                     value: attempt.ranked ? "\(attempt.score)/100" : L10n.t("archive.unranked"))
+                if let outcome = attempt.confrontation {
+                    PaperworkLedgerLine(label: L10n.t("confront.title"), value: outcome.stamp)
+                }
             }
             .padding(.top, Trace.Spacing.s)
             reconstruction

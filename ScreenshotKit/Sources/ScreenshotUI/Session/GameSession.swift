@@ -642,6 +642,34 @@ final class GameSession {
         refresh()
     }
 
+    /// « Maintenir : {Prénom} est responsable »: the confrontation, or straight to the verdict when the
+    /// case has none.
+    func designate(_ suspect: SuspectID) {
+        if investigation.confront(suspect) { refresh() } else { accuse(suspect) }
+    }
+
+    /// Opposes a piece to the open statement, or lets it go (nil).
+    @discardableResult
+    func answerStatement(with piece: ItemRef?) -> Bool {
+        guard investigation.answerStatement(with: piece) else { return false }
+        AudioDirector.shared.play(.paper, volume: piece == nil ? 0 : 0.6)
+        refresh()
+        return true
+    }
+
+    func maintainAccusation() {
+        guard let verdict = investigation.maintainAccusation() else { return }
+        finish(verdict)
+    }
+
+    /// « Revenir au dossier »: back in the phone, the clock runs again.
+    func returnToFile() {
+        guard investigation.returnToFile() else { return }
+        isPaused = false
+        startLoop()
+        refresh()
+    }
+
     func accuse(_ suspect: SuspectID) {
         guard let verdict = investigation.accuse(suspect) else { return }
         finish(verdict)

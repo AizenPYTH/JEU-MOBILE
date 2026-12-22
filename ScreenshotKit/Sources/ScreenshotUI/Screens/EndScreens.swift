@@ -160,7 +160,7 @@ struct AccusationView: View {
     private func conclude() {
         guard let selected, !concluded else { return }
         concluded = true
-        session.accuse(selected)
+        session.designate(selected)
     }
 }
 
@@ -542,6 +542,7 @@ struct ResultView: View {
             reportHeader
             responsibleBlock
             explanation
+            confrontationSection
             figures
             missedSection
             timelineSection
@@ -728,6 +729,29 @@ struct ResultView: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+        }
+    }
+
+    // MARK: Confrontation
+
+    /// How the face to face ended: its own stamp, then what the person ended up saying. No effect on
+    /// the mark.
+    @ViewBuilder
+    private var confrontationSection: some View {
+        if let outcome = verdict.confrontation, let script = caseFile.confrontation(of: verdict.accused) {
+            VStack(alignment: .leading, spacing: Trace.Spacing.m) {
+                Text(L10n.t("confront.title"))
+                    .fieldLabel(Trace.Colors.ink2)
+                    .accessibilityAddTraits(.isHeader)
+                StampMark(text: outcome.stamp, color: Trace.Colors.ink, size: 15, angle: -2)
+                    .padding(.vertical, Trace.Spacing.xs)
+                    .accessibilityIdentifier("result.confrontation")
+                Text(script.afterwards[outcome])
+                    .font(Trace.Fonts.body)
+                    .foregroundStyle(Trace.Colors.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .contain)
         }
     }
 
@@ -967,9 +991,15 @@ struct ShareResultLink: View {
     /// The whole time the player gave themselves: a result says little without it.
     let timeChosen: Int
 
+    private var text: String {
+        let line = L10n.f("share.text", title.capitalizedFirst, PhoneFormat.countdown(Double(max(0, timeUsed))),
+                          PhoneFormat.countdown(Double(timeChosen)), verdict.score)
+        guard let outcome = verdict.confrontation else { return line }
+        return line + "\n" + L10n.f("share.confrontation", outcome.stamp)
+    }
+
     var body: some View {
-        ShareLink(item: L10n.f("share.text", title.capitalizedFirst, PhoneFormat.countdown(Double(max(0, timeUsed))),
-                                  PhoneFormat.countdown(Double(timeChosen)), verdict.score)) {
+        ShareLink(item: text) {
             Label(L10n.t("share.button"), systemImage: "square.and.arrow.up")
         }
         .buttonStyle(TextLinkStyle())

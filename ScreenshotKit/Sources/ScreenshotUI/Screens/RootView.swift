@@ -630,7 +630,8 @@ struct GameRoot: View {
         let attempt = Attempt(caseID: session.caseFile.id, date: .now, score: verdict.score, solved: verdict.isCorrect,
                               ranked: true, found: verdict.foundCount, total: verdict.totalCount,
                               hintsUsed: verdict.hintsUsed, challenge: session.game.challenge,
-                              timeUsed: session.caseFile.durationSeconds - verdict.remainingSeconds)
+                              timeUsed: session.caseFile.durationSeconds - verdict.remainingSeconds,
+                              confrontation: verdict.confrontation)
         ProgressStore.record(attempt)
         attempts = ProgressStore.attempts()
         savedGame = nil
@@ -830,6 +831,9 @@ struct PlayingView: View {
                 .transition(.opacity)
         } else if session.caseFile.isAlibi {
             AlibiVerdictView(session: session)
+                .transition(.opacity)
+        } else if session.phase == .confronting {
+            ConfrontationView(session: session)
                 .transition(.opacity)
         } else {
             AccusationView(session: session)

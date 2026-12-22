@@ -99,7 +99,7 @@ public enum AppAccess: Equatable, Sendable {
 /// Not thread-safe by design: the UI keeps it on the main actor.
 public final class Investigation {
     public enum Phase: String, Codable, Sendable {
-        case briefing, investigating, accusing, finished
+        case briefing, investigating, accusing, confronting, finished
     }
 
     public let caseFile: CaseFile
@@ -138,6 +138,10 @@ public final class Investigation {
     public private(set) var relativeAnswers: [RelativeAnswer] = []
     /// Lines of the relative's thread already on screen.
     public private(set) var relativeLinesRead = 0
+    /// The suspect being faced and what was opposed to them.
+    public private(set) var confrontation: ConfrontationState?
+    /// « Revenir au dossier » was used (once in an investigation).
+    public private(set) var hasReturnedToFile = false
 
     private var lastTick: Date?
     private var warnedLowTime = false
@@ -159,7 +163,7 @@ public final class Investigation {
     /// is on screen. Returns nil for a snapshot of another case or version.
     public convenience init?(restoring saved: InvestigationSnapshot, caseFile: CaseFile, rules: GameRules, clock: any GameClock) {
         guard saved.schemaVersion == InvestigationSnapshot.currentSchemaVersion, saved.caseID == caseFile.id,
-              saved.phase == .investigating || saved.phase == .accusing,
+              saved.phase == .investigating || saved.phase == .accusing || saved.phase == .confronting,
               caseFile.devices.contains(where: { $0.id == saved.currentDeviceID }) else { return nil }
         var file = caseFile
         file.durationSeconds = saved.durationSeconds
@@ -179,6 +183,9 @@ public final class Investigation {
         connections = saved.connections ?? []
         relativeAnswers = saved.relativeAnswers ?? []
         relativeLinesRead = saved.relativeLinesRead ?? 0
+        confrontation = saved.confrontation
+        hasReturnedToFile = saved.hasReturnedToFile ?? false
+        if phase == .confronting && confrontationScript == nil { phase = .accusing; confrontation = nil }
         usedHints = saved.usedHintIDs.compactMap { id in caseFile.hints.first { $0.id == id } }
         searchCount = saved.searchCount
         deliverDueEvents()
@@ -678,12 +685,51 @@ public final class Investigation {
 
     public var hintScoreCost: Int { usedHints.reduce(0) { $0 + $1.scoreCost } }
 
+    // MARK: - Confrontation (see ConfrontationExchange)
+
+    /// Faces the designated suspect. False when the case has no confrontation: straight to the verdict.
+    @discardableResult
+    public func confront(_ suspect: SuspectID) -> Bool {
+        guard phase == .investigating || phase == .accusing, caseFile.confrontation(of: suspect) != nil else { return false }
+        tick()
+        phase = .confronting
+        confrontation = ConfrontationState(suspect: suspect)
+        return true
+    }
+
+    /// Opposes a piece of the Carnet to the open statement, or lets it go (nil).
+    @discardableResult
+    public func answerStatement(with piece: ItemRef?) -> Bool {
+        guard phase == .confronting, let statement = openStatement else { return false }
+        if let piece, !isPinned(piece) { return false }
+        confrontation?.answers.append(ConfrontationAnswer(statement: statement.id, piece: piece))
+        return true
+    }
+
+    /// « Maintenir »: the verdict on the suspect just faced.
+    @discardableResult
+    public func maintainAccusation() -> Verdict? {
+        guard phase == .confronting, isConfrontationOver, let suspect = confrontation?.suspect else { return nil }
+        return accuse(suspect)
+    }
+
+    /// « Revenir au dossier »: back to the phone with the time that was left.
+    @discardableResult
+    public func returnToFile() -> Bool {
+        guard phase == .confronting, canReturnToFile else { return false }
+        hasReturnedToFile = true
+        confrontation = nil
+        phase = .investigating
+        lastTick = clock.now
+        return true
+    }
+
     // MARK: - Accusation
 
     /// Final answer. Possible while investigating or once the time is up.
     @discardableResult
     public func accuse(_ suspect: SuspectID) -> Verdict? {
-        guard !caseFile.isAlibi, phase == .investigating || phase == .accusing, index.suspect(suspect) != nil else { return nil }
+        guard !caseFile.isAlibi, phase == .investigating || phase == .accusing || phase == .confronting, index.suspect(suspect) != nil else { return nil }
         tick()
         let verdict = Verdict.make(for: self, accused: suspect)
         self.verdict = verdict

@@ -235,6 +235,7 @@ public enum CaseValidator {
         }
         validateOpening(file, fail: fail)
         validateRelative(file, known: known, fail: fail)
+        validateConfrontations(file, known: known, fail: fail)
         for device in file.devices {
             for m in device.conversations.flatMap(\.messages) + device.liveEvents.compactMap(\.message) {
                 guard let voice = m.voice else { continue }
@@ -350,6 +351,44 @@ public enum CaseValidator {
             if text.count > Relative.longestText { fail("the relative's message « \(text.prefix(24))… » is too long (\(text.count))") }
             let words = Set(text.lowercased().split { !$0.isLetter }.map(String.init))
             for part in parts where words.contains(part) { fail("the relative names the culprit (« \(part) »)") }
+        }
+    }
+
+    /// One per suspect, all built the same way and about as long: nothing tells the culprit from the
+    /// others. The gestures describe, and no word of the exchange gives the verdict.
+    private static func validateConfrontations(_ file: CaseFile, known: Set<ItemRef>, fail: (String) -> Void) {
+        guard let confrontations = file.confrontations else { return }
+        if file.isAlibi { fail("an ALIBI case has no confrontation") }
+        if confrontations.map(\.suspect).sorted() != file.suspects.map(\.id).sorted() { fail("every suspect needs one confrontation") }
+        let culprit = file.suspects.first { $0.id == file.solution.culprit }
+        let culpritName = file.devices.flatMap(\.contacts).first { $0.id == culprit?.contact }?.name.lowercased() ?? ""
+        let parts = culpritName.split(separator: " ").filter { $0.count > 2 }.map(String.init)
+        let judging: Set<String> = ["ment", "mens", "mentir", "menteur", "menteuse", "mensonge", "coupable", "innocent", "innocente"]
+        var lengths: [Int] = []
+        for confrontation in confrontations {
+            let who = confrontation.suspect
+            if confrontation.statements.count != Confrontation.statementCount { fail("the confrontation of '\(who)' needs \(Confrontation.statementCount) statements") }
+            if Set(confrontation.statements.map(\.id)).count != confrontation.statements.count { fail("two statements of '\(who)' share an id") }
+            for statement in confrontation.statements {
+                if statement.pieces.isEmpty { fail("statement '\(statement.id)' has no piece to answer it") }
+                for ref in statement.pieces where !known.contains(ref) { fail("statement '\(statement.id)' accepts unknown '\(ref)'") }
+            }
+            for reply in confrontation.replies {
+                if reply.text.isEmpty || reply.gesture.isEmpty { fail("the confrontation of '\(who)' has an empty reply") }
+                if reply.text.count > Confrontation.longestText { fail("'\(who)' talks too long (\(reply.text.count)): « \(reply.text.prefix(30))… »") }
+                let words = Set(reply.gesture.lowercased().split { !$0.isLetter }.map(String.init))
+                if !words.isDisjoint(with: judging) { fail("a gesture of '\(who)' judges: « \(reply.gesture) »") }
+            }
+            lengths.append(confrontation.replies.reduce(0) { $0 + $1.text.count + $1.gesture.count })
+            guard who != file.solution.culprit else { continue }
+            // Read on a failed report: it never names the culprit.
+            for text in ConfrontationOutcome.allCases.map({ confrontation.afterwards[$0] }) {
+                let words = Set(text.lowercased().split { !$0.isLetter }.map(String.init))
+                for part in parts where words.contains(part) { fail("the report on '\(who)' names the culprit (« \(part) »)") }
+            }
+        }
+        if let shortest = lengths.min(), let longest = lengths.max(), Double(longest) > Double(shortest) * 1.35 {
+            fail("the confrontations are too uneven (\(shortest) to \(longest) characters)")
         }
     }
 }

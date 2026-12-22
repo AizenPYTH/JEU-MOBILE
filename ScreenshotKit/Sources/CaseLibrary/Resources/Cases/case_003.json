@@ -2945,5 +2945,392 @@
    "Maxime remonte par le jardin. À 02:21, Jeanne se réveille seule et lui écrit. « En bas, je bois un verre d'eau. » Il se recouche à 02:26. Au matin, Grégoire, parti nager, trouve Paul au pied de l'escalier.",
    "Transporté au CHU de Bordeaux, Paul se réveille trois jours plus tard et confirme. Maxime avoue : il est descendu retrouver Diane, Paul l'attendait, ils se sont battus, il l'a repoussé. Il n'a appelé personne."
   ]
- }
+ },
+ "confrontations": [
+  {
+   "suspect": "s_maxime",
+   "opening": {
+    "gesture": "Il s'assoit sans enlever ses lunettes.",
+    "text": "J'ai déjà vu les gendarmes. Deux fois. Jeanne a besoin de moi, là."
+   },
+   "statements": [
+    {
+     "id": "s_maxime_1",
+     "statement": {
+      "gesture": "Il parle court.",
+      "text": "Je suis monté à deux heures moins le quart. Je ne me suis pas relevé."
+     },
+     "pieces": [
+      "message:m_max_0221",
+      "message:m_max_0223"
+     ],
+     "reaction": {
+      "gesture": "Il enlève ses lunettes.",
+      "text": "J'ai eu soif. Un verre d'eau. Vous allez me faire un procès pour un verre d'eau ? J'avais oublié, c'est tout."
+     },
+     "otherwise": {
+      "gesture": "Il se cale contre le dossier.",
+      "text": "Rien à voir. Je dormais."
+     },
+     "unchallenged": {
+      "gesture": "Il croise les jambes.",
+      "text": "Demandez à Jeanne."
+     }
+    },
+    {
+     "id": "s_maxime_2",
+     "statement": {
+      "gesture": "Il regarde la fenêtre.",
+      "text": "J'ai rien vu, rien entendu. Personne n'est descendu de ce côté-là."
+     },
+     "pieces": [
+      "photo:p_louise_0214",
+      "photoInfo:p_louise_0214",
+      "message:m_louise_019",
+      "photo:p_group_2340"
+     ],
+     "reaction": {
+      "gesture": "Il tire sur sa manche.",
+      "text": "Le jaune, c'est la mode. Et sa photo est floue. On voit… on voit quelqu'un. Vous ne pouvez pas dire qui !"
+     },
+     "otherwise": {
+      "gesture": "Il a un petit rire.",
+      "text": "Vous voyez bien qu'on ne voit rien."
+     },
+     "unchallenged": {
+      "gesture": "Il frotte ses paumes.",
+      "text": "Il y avait du vent. On n'entendait que ça."
+     }
+    },
+    {
+     "id": "s_maxime_3",
+     "statement": {
+      "gesture": "Il soupire.",
+      "text": "Paul, je l'aimais bien. Dans cette famille, je n'ai de problème avec personne."
+     },
+     "pieces": [
+      "message:m_fam_0149",
+      "calendar:c_biarritz",
+      "photo:p_diane_biarritz",
+      "photoInfo:p_diane_biarritz",
+      "photo:p_max_sunglasses",
+      "message:m_paul_0203",
+      "call:k_paul_0209"
+     ],
+     "reaction": {
+      "gesture": "Il se penche en avant, la voix basse.",
+      "text": "Ce qui se passe entre adultes, ça ne vous regarde pas. Et Jeanne n'a pas à l'apprendre comme ça. Pas aujourd'hui."
+     },
+     "otherwise": {
+      "gesture": "Il remet ses lunettes.",
+      "text": "Voilà. Rien. On jouait au ping-pong ensemble."
+     },
+     "unchallenged": {
+      "gesture": "Il hausse une épaule.",
+      "text": "Il était fatigué, c'est tout."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il repousse la table.",
+    "text": "Stop. Vous n'avez rien et vous essayez. Avocat."
+   },
+   "closing": {
+    "gesture": "Il regarde ses mains, longtemps.",
+    "text": "Quand il va se réveiller… Il va se réveiller, hein ? Qu'est-ce qu'ils disent, les médecins ?"
+   },
+   "afterwards": {
+    "full": "Après le verdict, Maxime a tout raconté : Diane, l'escalier, Paul qui l'attendait, la bousculade. Et qu'il n'a appelé personne.",
+    "partial": "Après le verdict, Maxime a reconnu être descendu. Il jure que Paul « était debout » quand il est remonté.",
+    "silent": "Maxime n'a pas dit un mot. Trois jours plus tard, Paul s'est réveillé et l'a fait à sa place."
+   }
+  },
+  {
+   "suspect": "s_diane",
+   "opening": {
+    "gesture": "Elle a une couverture de survie sur les épaules.",
+    "text": "Je reviens de l'hôpital. Ils ne me laissent pas entrer. Faites vite."
+   },
+   "statements": [
+    {
+     "id": "s_diane_1",
+     "statement": {
+      "gesture": "Elle parle mécaniquement.",
+      "text": "J'ai dormi à côté de lui. Toute la nuit. Je ne l'ai pas entendu se lever."
+     },
+     "pieces": [
+      "message:m_louise_018",
+      "photo:p_louise_0206",
+      "photoInfo:p_louise_0206",
+      "message:m_fam_diane_0940"
+     ],
+     "reaction": {
+      "gesture": "Elle ferme les yeux.",
+      "text": "J'étais en bas, sur le canapé. On s'est disputés, il a pris le lit, moi la couverture. La dernière chose que je lui ai dite, c'est « tais-toi »."
+     },
+     "otherwise": {
+      "gesture": "Elle resserre la couverture.",
+      "text": "Je vous dis que je dormais. À côté de lui."
+     },
+     "unchallenged": {
+      "gesture": "Elle fixe le sol.",
+      "text": "C'est tout ce que je sais."
+     }
+    },
+    {
+     "id": "s_diane_2",
+     "statement": {
+      "gesture": "Elle répond trop bas.",
+      "text": "Entre Paul et moi, ça allait. Comme tous les couples."
+     },
+     "pieces": [
+      "message:m_diane_005",
+      "message:m_diane_007",
+      "message:m_maxime_018",
+      "photo:p_diane_biarritz",
+      "photoInfo:p_diane_biarritz"
+     ],
+     "reaction": {
+      "gesture": "Elle s'énerve d'un coup.",
+      "text": "Non, ça n'allait pas ! Il ne parlait plus, il ne dormait plus. J'étais seule dans cette maison. Vous voulez que je dise quoi ?"
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "Oui. Des messages normaux. Vous voyez."
+     },
+     "unchallenged": {
+      "gesture": "Elle touche son alliance.",
+      "text": "Huit ans en octobre."
+     }
+    },
+    {
+     "id": "s_diane_3",
+     "statement": {
+      "gesture": "Elle détourne la tête.",
+      "text": "Je n'ai donné rendez-vous à personne. Pourquoi j'aurais fait ça ?"
+     },
+     "pieces": [
+      "message:m_fam_0149"
+     ],
+     "reaction": {
+      "gesture": "Elle porte la main à sa bouche.",
+      "text": "Je l'ai effacé tout de suite. Une minute. Une minute, et tout le monde l'avait lu… Je n'y suis pas allée. Je vous jure que je n'y suis pas allée."
+     },
+     "otherwise": {
+      "gesture": "Elle se reprend.",
+      "text": "Alors ne me demandez pas ça."
+     },
+     "unchallenged": {
+      "gesture": "Elle attend, immobile.",
+      "text": "J'étais fatiguée. On était tous fatigués."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle enlève la couverture.",
+    "text": "Je ne peux plus. Appelez quelqu'un, un avocat, je ne sais pas."
+   },
+   "closing": {
+    "gesture": "Elle plie la couverture en quatre.",
+    "text": "S'il se réveille, je lui dirai tout moi-même. Laissez-moi au moins ça."
+   },
+   "afterwards": {
+    "full": "Diane a tout reconnu : la dispute, le canapé, le message effacé. Elle n'est jamais allée à son propre rendez-vous.",
+    "partial": "Diane a reconnu une partie de sa nuit. Elle avait trop honte pour raconter le reste.",
+    "silent": "Diane s'est tue. Elle est repartie s'asseoir devant la porte de la réanimation."
+   }
+  },
+  {
+   "suspect": "s_louise",
+   "opening": {
+    "gesture": "Elle a gardé son appareil photo autour du cou.",
+    "text": "J'ai donné toutes mes photos. Toutes. Même les ratées."
+   },
+   "statements": [
+    {
+     "id": "s_louise_1",
+     "statement": {
+      "gesture": "Elle secoue ses boucles.",
+      "text": "Paul et moi, on s'adorait. Les histoires d'argent, c'était pour rire."
+     },
+     "pieces": [
+      "message:m_paul_debt",
+      "message:m_louise_006",
+      "message:m_louise_007",
+      "message:m_louise_008",
+      "message:m_louise_014"
+     ],
+     "reaction": {
+      "gesture": "Elle lâche son appareil.",
+      "text": "C'était pas pour rire. Trois mille euros, je les ai pas. Hier, devant le gâteau, j'ai pensé : « Qu'il aille se faire voir. » Et ce matin, l'hélico…"
+     },
+     "otherwise": {
+      "gesture": "Elle respire.",
+      "text": "Voilà. C'est exactement ce que je dis."
+     },
+     "unchallenged": {
+      "gesture": "Elle rit nerveusement.",
+      "text": "Il m'appelait « ma débitrice préférée »."
+     }
+    },
+    {
+     "id": "s_louise_2",
+     "statement": {
+      "gesture": "Elle montre son trépied.",
+      "text": "J'étais sur la terrasse avec mes écouteurs. J'ai rien vu du tout."
+     },
+     "pieces": [
+      "message:m_louise_019",
+      "photo:p_louise_0214",
+      "photoInfo:p_louise_0214",
+      "message:m_louise_018"
+     ],
+     "reaction": {
+      "gesture": "Elle pâlit.",
+      "text": "J'ai vu quelqu'un. J'ai écrit « des baigneurs » et j'ai râlé pour ma photo. J'étais à quarante mètres. Quarante mètres, et j'ai râlé."
+     },
+     "otherwise": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Ça, ça parle de rien. Des étoiles."
+     },
+     "unchallenged": {
+      "gesture": "Elle tourne une bague de réglage.",
+      "text": "Vingt-cinq secondes de pose, on regarde le ciel, pas le jardin."
+     }
+    },
+    {
+     "id": "s_louise_3",
+     "statement": {
+      "gesture": "Elle se tient droite.",
+      "text": "Le studio marche bien. J'allais le rembourser à la rentrée."
+     },
+     "pieces": [
+      "message:m_louise_004",
+      "message:m_louise_007",
+      "message:m_louise_006",
+      "message:m_paul_debt"
+     ],
+     "reaction": {
+      "gesture": "Elle a un geste d'humeur.",
+      "text": "Le studio ferme, OK ? J'ai rendu les clés vendredi. Jeanne n'est pas au courant. J'allais pas lui dire ça le jour de ses trente ans !"
+     },
+     "otherwise": {
+      "gesture": "Elle retrouve le sourire.",
+      "text": "Vous voyez. Les affaires, ça va, ça vient."
+     },
+     "unchallenged": {
+      "gesture": "Elle compte sur ses doigts.",
+      "text": "Trois mariages en septembre."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle range l'appareil dans son sac.",
+    "text": "Vous me faites peur, là. Je veux un avocat, et je veux être avec Jeanne."
+   },
+   "closing": {
+    "gesture": "Elle regarde l'écran de son appareil.",
+    "text": "Je lui avais promis un tirage du ciel de ses trente ans. Je sais pas si je vais y arriver."
+   },
+   "afterwards": {
+    "full": "Louise a tout avoué : son studio avait fermé la veille, et elle avait souhaité du mal à Paul une heure avant sa chute.",
+    "partial": "Louise a reconnu une vraie colère contre Paul. Elle n'a pas parlé de son studio.",
+    "silent": "Louise n'a plus rien dit. Elle a laissé sa carte mémoire sur la table."
+   }
+  },
+  {
+   "suspect": "s_gregoire",
+   "opening": {
+    "gesture": "Il a du sable sur les chaussures.",
+    "text": "C'est moi qui l'ai trouvé. Je le revois toutes les cinq minutes. Allez-y."
+   },
+   "statements": [
+    {
+     "id": "s_gregoire_1",
+     "statement": {
+      "gesture": "Il parle lentement.",
+      "text": "Avec Paul, l'école, c'était cinquante-cinquante. On était d'accord sur tout."
+     },
+     "pieces": [
+      "message:m_paul_parts",
+      "browser:w04",
+      "message:m_diane_006"
+     ],
+     "reaction": {
+      "gesture": "Il ferme les poings, les rouvre.",
+      "text": "On n'était plus d'accord sur rien. Je voulais racheter, il voulait pas. Je l'ai poussé à bout pendant des semaines."
+     },
+     "otherwise": {
+      "gesture": "Il opine.",
+      "text": "C'est ça. Une école, deux gérants, zéro problème."
+     },
+     "unchallenged": {
+      "gesture": "Il hausse les sourcils.",
+      "text": "Dix ans d'associés. On se connaît par cœur."
+     }
+    },
+    {
+     "id": "s_gregoire_2",
+     "statement": {
+      "gesture": "Il compte les heures.",
+      "text": "J'ai ramené leur grand-mère, je suis rentré, j'ai dormi. Ça m'a pris le temps normal."
+     },
+     "pieces": [
+      "track:t_gregoire",
+      "message:m_party_0318",
+      "message:m_mamie_0207"
+     ],
+     "reaction": {
+      "gesture": "Il rougit.",
+      "text": "J'ai traîné. Je me suis garé à La Teste et j'ai réfléchi, moteur coupé. J'avais une offre pour ouvrir seul, ailleurs. J'allais le lâcher."
+     },
+     "otherwise": {
+      "gesture": "Il se détend.",
+      "text": "Voilà. La route d'Arcachon, la nuit, c'est long."
+     },
+     "unchallenged": {
+      "gesture": "Il se gratte la barbe.",
+      "text": "Elle a chanté tout le trajet. Tout le trajet."
+     }
+    },
+    {
+     "id": "s_gregoire_3",
+     "statement": {
+      "gesture": "Il avale sa salive.",
+      "text": "Quand je l'ai trouvé, j'ai appelé les secours tout de suite. Tout de suite."
+     },
+     "pieces": [
+      "call:k_greg_0711",
+      "call:k_greg_0712",
+      "message:m_greg_0711"
+     ],
+     "reaction": {
+      "gesture": "Il a la voix qui casse.",
+      "text": "J'ai appelé Jeanne d'abord. Jeanne ! Avant les pompiers. J'ai paniqué. Combien de temps j'ai perdu ? Une minute ? Deux ? Dites-moi."
+     },
+     "otherwise": {
+      "gesture": "Il inspire.",
+      "text": "Oui. Dans l'ordre. Comme on apprend."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses pieds.",
+      "text": "Je suis secouriste, vous savez. C'est mon métier."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il repousse sa chaise.",
+    "text": "Je l'ai trouvé, et c'est moi qu'on accuse. Un avocat. Tout de suite."
+   },
+   "closing": {
+    "gesture": "Il essuie le sable sur la table.",
+    "text": "S'il se réveille, je signe tout ce qu'il veut. Je garde l'école avec lui. Vous lui direz ?"
+   },
+   "afterwards": {
+    "full": "Grégoire a tout dit : il s'apprêtait à quitter Paul pour ouvrir sa propre école, et il a perdu deux minutes à paniquer.",
+    "partial": "Grégoire a reconnu une partie des tensions. Il n'a pas parlé de l'offre qu'il avait reçue.",
+    "silent": "Grégoire a serré les dents. Il a demandé des nouvelles de Paul avant de partir."
+   }
+  }
+ ]
 }

@@ -3191,5 +3191,407 @@
    "À 04:36, elle ressort, vérifie l'horaire du premier métro sur le téléphone de Clémence et le dépose à 04:52 sur un banc de la station Terreaux-Sud, pour faire croire que Clémence est partie seule. Un agent le trouve à 05:12, huit minutes après le passage du premier métro.",
    "Grâce à votre enquête, les recherches se concentrent sur les berges de Vaise. Clémence est retrouvée à 9h sous un pont, la cheville tordue, en hypothermie, mais vivante. Mathilde reconnaît avoir gardé le téléphone et envoyé le message."
   ]
- }
+ },
+ "confrontations": [
+  {
+   "suspect": "s_mathilde",
+   "opening": {
+    "gesture": "Elle ôte ses gants, un doigt après l'autre.",
+    "text": "Je vous écoute. J'ai trois salariés dans la salle d'attente et une équipe morte d'inquiétude."
+   },
+   "statements": [
+    {
+     "id": "s_mathilde_1",
+     "statement": {
+      "gesture": "Elle répond sans une pause.",
+      "text": "Je suis partie à une heure trente et je suis rentrée chez moi. Je n'ai pas revu Clémence."
+     },
+     "pieces": [
+      "call:k_mathilde_0219",
+      "message:m_mathilde_2240"
+     ],
+     "reaction": {
+      "gesture": "Elle remet un gant, sans s'en rendre compte.",
+      "text": "J'ai voulu m'assurer qu'elle rentrait bien. Un appel, une minute. J'ai oublié de le mentionner, c'est tout."
+     },
+     "otherwise": {
+      "gesture": "Elle attend, les mains jointes.",
+      "text": "Je ne vois pas en quoi cela me contredit. Poursuivez."
+     },
+     "unchallenged": {
+      "gesture": "Elle consulte sa montre.",
+      "text": "Il n'y a rien à ajouter."
+     }
+    },
+    {
+     "id": "s_mathilde_2",
+     "statement": {
+      "gesture": "Elle choisit ses mots.",
+      "text": "J'habite à l'autre bout de la ville. Le téléphone de Clémence n'a rien à faire dans mon quartier."
+     },
+     "pieces": [
+      "track:t_me",
+      "calendar:c_apero_mathilde",
+      "message:m_staff_012",
+      "photo:p_pocket_0309",
+      "photoInfo:p_pocket_0309",
+      "photo:p_apero_keys",
+      "photoInfo:p_apero_keys"
+     ],
+     "reaction": {
+      "gesture": "Elle reste un instant sans bouger.",
+      "text": "Beaucoup de gens habitent sur les quais. Et elle connaissait l'adresse, je l'avais invitée. Elle a pu… Je n'en sais rien, moi !"
+     },
+     "otherwise": {
+      "gesture": "Elle esquisse un sourire.",
+      "text": "Vous voyez. Rien qui mène chez moi."
+     },
+     "unchallenged": {
+      "gesture": "Elle lisse sa jupe.",
+      "text": "Vaise, ce n'est pas la Confluence."
+     }
+    },
+    {
+     "id": "s_mathilde_3",
+     "statement": {
+      "gesture": "Elle soupire.",
+      "text": "Nous nous entendions très bien. Elle partait, je l'acceptais. Aucun différend entre nous."
+     },
+     "pieces": [
+      "mail:mail_inspection_ack",
+      "mail:mail_signalement",
+      "calendar:c_inspection",
+      "message:m_staff_021",
+      "photo:p_issue_1",
+      "photoInfo:p_issue_1",
+      "message:m_mathilde_016",
+      "note:n_silo"
+     ],
+     "reaction": {
+      "gesture": "Elle parle plus fort.",
+      "text": "Dix-huit ans que je porte ce lieu ! Trente emplois ! On ne règle pas ça avec un courrier dans le dos des gens."
+     },
+     "otherwise": {
+      "gesture": "Elle se cale dans son fauteuil.",
+      "text": "Exactement ce que je vous disais. Des échanges de travail."
+     },
+     "unchallenged": {
+      "gesture": "Elle baisse les yeux.",
+      "text": "Je lui avais même proposé une fête de départ."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle remet son second gant.",
+    "text": "Je crois que nous allons nous arrêter là. Mon avocat prendra la suite."
+   },
+   "closing": {
+    "gesture": "Elle se lève, puis reste debout.",
+    "text": "Vous ne savez pas ce que c'est, de voir disparaître l'œuvre de sa vie pour quelques fûts dans une cour."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Mathilde a tout dit : l'attente aux Docks, la dispute, le téléphone gardé, le message écrit à la place de Clémence.",
+    "partial": "Après le verdict, Mathilde a reconnu avoir pris Clémence en voiture. Pour le message de 3h07, elle parle d'une « maladresse ».",
+    "silent": "Mathilde a laissé parler son avocat. Le trajet du téléphone, lui, n'avait pas besoin d'avocat."
+   }
+  },
+  {
+   "suspect": "s_yanis",
+   "opening": {
+    "gesture": "Il a encore son casque autour du cou.",
+    "text": "J'ai dormi deux heures. Vous l'avez trouvée ? Non ? Alors dépêchez-vous."
+   },
+   "statements": [
+    {
+     "id": "s_yanis_1",
+     "statement": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Qu'elle parte du Silo, ça m'allait très bien. C'est sa vie."
+     },
+     "pieces": [
+      "message:m_yanis_0152",
+      "message:m_yanis_011",
+      "message:m_yanis_013",
+      "message:m_yanis_030",
+      "message:m_yanis_024"
+     ],
+     "reaction": {
+      "gesture": "Il retire son casque.",
+      "text": "Ça m'allait pas, non. Je l'ai prise en pleine figure, sa démission. J'ai écrit des trucs de gamin à deux heures du mat, entre deux disques."
+     },
+     "otherwise": {
+      "gesture": "Il joue avec le câble.",
+      "text": "Ouais. Ben voilà. Y a rien, là."
+     },
+     "unchallenged": {
+      "gesture": "Il hoche la tête en rythme.",
+      "text": "Elle fait ce qu'elle veut. Sérieux."
+     }
+    },
+    {
+     "id": "s_yanis_2",
+     "statement": {
+      "gesture": "Il s'énerve un peu.",
+      "text": "Elle est jamais venue dormir chez moi. Je sais pas pourquoi tout le monde me demande ça depuis ce matin."
+     },
+     "pieces": [
+      "message:m_anais_0307",
+      "message:m_anais_0310",
+      "message:m_live_anais_yanis"
+     ],
+     "reaction": {
+      "gesture": "Il lit le message, le relit.",
+      "text": "C'est pas elle qui a écrit ça. Elle met jamais de points… Et moi, comme un idiot, j'ai laissé la porte ouverte jusqu'à cinq heures. Au cas où."
+     },
+     "otherwise": {
+      "gesture": "Il écarte les mains.",
+      "text": "Et donc ? Ça dit pas qu'elle était chez moi."
+     },
+     "unchallenged": {
+      "gesture": "Il secoue la tête.",
+      "text": "Villeurbanne, à trois heures du mat, sans prévenir ? N'importe quoi."
+     }
+    },
+    {
+     "id": "s_yanis_3",
+     "statement": {
+      "gesture": "Il montre ses mains.",
+      "text": "J'ai joué jusqu'à la fermeture. J'ai pas pensé à autre chose qu'à la musique."
+     },
+     "pieces": [
+      "message:m_yanis_032",
+      "message:m_yanis_027",
+      "message:m_yanis_026",
+      "photo:p_booth_0248",
+      "photoInfo:p_booth_0248",
+      "mail:mail_running_order"
+     ],
+     "reaction": {
+      "gesture": "Il fixe la table.",
+      "text": "J'ai raté deux enchaînements. Je regardais la régie, et y avait plus personne dedans. Je voulais partir avec elle, voilà. Là-bas. J'ai pas osé demander."
+     },
+     "otherwise": {
+      "gesture": "Il se rassure.",
+      "text": "Demandez à Kader. Il était devant moi avec son plateau."
+     },
+     "unchallenged": {
+      "gesture": "Il tape un rythme du bout des doigts.",
+      "text": "Trois heures trente, dernier disque, lumières."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il remet son casque sur ses oreilles.",
+    "text": "Non mais là, vous vous foutez de moi. Un avocat. Merci."
+   },
+   "closing": {
+    "gesture": "Il s'arrête à la porte.",
+    "text": "Quand vous la trouvez, dites-lui que ses jacks sont chez moi. Dites-lui juste ça."
+   },
+   "afterwards": {
+    "full": "Yanis a tout avoué : il était encore amoureux, et il avait préparé une candidature pour La Friche Nord sans oser la montrer.",
+    "partial": "Yanis a reconnu qu'il avait mal vécu ce départ. Il n'a pas voulu en dire plus.",
+    "silent": "Yanis s'est muré. Il a passé la matinée à rappeler le numéro de Clémence."
+   }
+  },
+  {
+   "suspect": "s_bastien",
+   "opening": {
+    "gesture": "Il porte deux pulls l'un sur l'autre.",
+    "text": "Je suis venu à pied. J'arrivais pas à rester assis dans l'appart."
+   },
+   "statements": [
+    {
+     "id": "s_bastien_1",
+     "statement": {
+      "gesture": "Il regarde ses chaussures.",
+      "text": "Moi, je dormais. J'ai rien entendu de la nuit, je vous l'ai dit."
+     },
+     "pieces": [
+      "call:k_bastien_0214",
+      "message:m_bastien_0216",
+      "message:m_live_bastien"
+     ],
+     "reaction": {
+      "gesture": "Il reste muet un moment.",
+      "text": "J'ai décroché. Elle avait froid, elle voulait que je vienne. J'ai dit non. J'ai dit non, et je me suis rendormi."
+     },
+     "otherwise": {
+      "gesture": "Il relève la tête.",
+      "text": "Je vois pas ce que ça change. Je dormais."
+     },
+     "unchallenged": {
+      "gesture": "Il se tasse.",
+      "text": "J'ai le sommeil lourd. Demandez à n'importe qui."
+     }
+    },
+    {
+     "id": "s_bastien_2",
+     "statement": {
+      "gesture": "Il cherche ses mots.",
+      "text": "Si elle m'avait demandé quelque chose, je l'aurais fait. On est comme ça, tous les deux."
+     },
+     "pieces": [
+      "message:m_bastien_0216",
+      "message:m_bastien_020",
+      "call:k_bastien_0214"
+     ],
+     "reaction": {
+      "gesture": "Il s'emporte, puis baisse d'un ton.",
+      "text": "J'avais bu trois bières ! Quatre. C'était six, d'accord ? J'aurais pu prendre un taxi avec elle. J'y ai même pas pensé."
+     },
+     "otherwise": {
+      "gesture": "Il se frotte les bras.",
+      "text": "Ben oui. C'est ça, une coloc."
+     },
+     "unchallenged": {
+      "gesture": "Il renifle.",
+      "text": "Elle ferait pareil pour moi."
+     }
+    },
+    {
+     "id": "s_bastien_3",
+     "statement": {
+      "gesture": "Il compte les jours.",
+      "text": "À la maison, tout roulait. Aucun souci entre nous, ni d'argent, ni de rien."
+     },
+     "pieces": [
+      "message:m_bastien_008",
+      "calendar:c_loyer",
+      "note:n_courses",
+      "calendar:c_last_day",
+      "mail:mail_friche_offer",
+      "message:m_bastien_013"
+     ],
+     "reaction": {
+      "gesture": "Il rougit.",
+      "text": "Le proprio n'a pas reçu mon loyer. Celui de Clem non plus : c'est moi qui devais le virer. J'attendais le bon moment pour lui dire."
+     },
+     "otherwise": {
+      "gesture": "Il a presque un sourire.",
+      "text": "Vous voyez, rien. On parle surtout de liquide vaisselle."
+     },
+     "unchallenged": {
+      "gesture": "Il hausse les sourcils.",
+      "text": "Même le chat de sa sœur m'aime bien."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève et se rassoit.",
+    "text": "Je sais plus ce que je dis. Il vaut mieux que j'aie un avocat, non ?"
+   },
+   "closing": {
+    "gesture": "Il tient ses clés dans son poing.",
+    "text": "J'ai laissé la lumière de l'entrée allumée. Elle l'est encore."
+   },
+   "afterwards": {
+    "full": "Bastien a tout avoué : le coup de fil refusé, les six bières, et le loyer de Clémence qu'il n'avait jamais versé.",
+    "partial": "Bastien a reconnu l'appel. Il a caché autre chose, sans doute de l'argent.",
+    "silent": "Bastien n'a plus parlé. Il a demandé trois fois s'il faisait froid cette nuit-là."
+   }
+  },
+  {
+   "suspect": "s_raphael",
+   "opening": {
+    "gesture": "Il occupe toute la chaise, les mains à plat.",
+    "text": "Raphaël Sané, sécurité. Je connais la procédure. Allez-y."
+   },
+   "statements": [
+    {
+     "id": "s_raphael_1",
+     "statement": {
+      "gesture": "Il parle comme dans un rapport.",
+      "text": "Je l'ai accompagnée jusqu'à la porte, comme n'importe quel collègue. Rien de personnel."
+     },
+     "pieces": [
+      "message:m_raphael_006",
+      "message:m_raphael_008",
+      "message:m_raphael_000",
+      "message:m_raphael_004",
+      "message:m_raphael_013",
+      "message:m_raphael_002"
+     ],
+     "reaction": {
+      "gesture": "Il regarde la page, puis ailleurs.",
+      "text": "J'en faisais trop. Elle me l'a dit gentiment. Je croyais que je la protégeais. Je crois surtout que je voulais qu'elle me voie."
+     },
+     "otherwise": {
+      "gesture": "Il reprend sa pose.",
+      "text": "Affirmatif. Relations de travail."
+     },
+     "unchallenged": {
+      "gesture": "Il acquiesce.",
+      "text": "C'est noté dans ma main courante."
+     }
+    },
+    {
+     "id": "s_raphael_2",
+     "statement": {
+      "gesture": "Il fixe un point au mur.",
+      "text": "Après deux heures douze, je suis resté à la porte jusqu'à la fermeture. Aucun incident."
+     },
+     "pieces": [
+      "photo:p_door_0304",
+      "photoInfo:p_door_0304",
+      "message:m_staff_0213",
+      "message:m_staff_037"
+     ],
+     "reaction": {
+      "gesture": "Il desserre son col.",
+      "text": "Je l'ai laissée seule au coin du quai. Trente personnes qui poussaient, et moi, j'ai choisi la file. C'est ça, l'incident."
+     },
+     "otherwise": {
+      "gesture": "Il se redresse encore.",
+      "text": "C'est conforme à ce que j'ai déclaré."
+     },
+     "unchallenged": {
+      "gesture": "Il croise les mains.",
+      "text": "Fermeture de la porte à quatre heures cinq."
+     }
+    },
+    {
+     "id": "s_raphael_3",
+     "statement": {
+      "gesture": "Il marque une pause.",
+      "text": "Côté sécurité, le Silo est irréprochable. J'en réponds."
+     },
+     "pieces": [
+      "message:m_staff_021",
+      "message:m_staff_022",
+      "note:n_silo",
+      "photo:p_issue_1",
+      "photoInfo:p_issue_1",
+      "mail:mail_signalement",
+      "mail:mail_inspection_ack"
+     ],
+     "reaction": {
+      "gesture": "Il perd son ton de rapport.",
+      "text": "On m'a dit de compter jusqu'à huit cents et d'arrêter de cliquer. Je l'ai fait. J'ai signé des registres faux. J'ai deux gosses."
+     },
+     "otherwise": {
+      "gesture": "Il opine, soulagé.",
+      "text": "Merci. Je fais mon travail."
+     },
+     "unchallenged": {
+      "gesture": "Il ajuste sa manche.",
+      "text": "Jamais eu un blessé. Jamais."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il recule sa chaise en silence.",
+    "text": "Fin de l'entretien. Je demande un avocat, c'est mon droit."
+   },
+   "closing": {
+    "gesture": "Il parle enfin normalement.",
+    "text": "Un soir, elle m'a offert des bouchons d'oreille. Pour la porte. C'est la seule qui y a pensé."
+   },
+   "afterwards": {
+    "full": "Raphaël a tout reconnu : ses sentiments, et les registres d'entrées falsifiés qu'on lui faisait signer.",
+    "partial": "Raphaël a admis qu'il était trop présent. Sur les consignes du club, il a hésité puis s'est tu.",
+    "silent": "Raphaël est resté dans son rôle jusqu'au bout. On a retrouvé son badge sur la chaise."
+   }
+  }
+ ]
 }

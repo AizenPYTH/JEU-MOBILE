@@ -161,6 +161,8 @@ enum Trace {
         static let nameLarge = Font.custom(FontName.serifSemibold, size: 24, relativeTo: .title2)
         static let prose = body
         static let quote = Font.custom(FontName.serif, size: 19, relativeTo: .body)
+        /// Newsreader italic 16: what a suspect does, during the confrontation.
+        static let gesture = Font.custom(FontName.serifItalic, size: 16, relativeTo: .callout)
         static let fieldLabel = section
         static let fieldValue = Font.custom(FontName.monoSemibold, size: 12, relativeTo: .caption)
         static let fieldValueLarge = Font.custom(FontName.monoSemibold, size: 14, relativeTo: .callout)

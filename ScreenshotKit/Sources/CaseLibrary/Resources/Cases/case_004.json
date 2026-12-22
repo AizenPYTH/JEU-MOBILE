@@ -2815,5 +2815,396 @@
    "À 22:14, dans le noir, il ouvre la vitrine avec son double, empoche la copie et referme mal. À 22:15:30, la poursuite éclaire une vitrine vide. L'extra s'enfuit, le régisseur est montré du doigt, l'animatrice poste la nouvelle : tout le monde regarde ailleurs. Sterne appelle Salomé à 22:31, anéanti.",
    "À 22:35, pendant que la police rassemble tout le monde en salle 1, il récupère son manteau au vestiaire et s'éclipse. Il est interpellé chez lui dans la nuit : la copie de 41 perles est dans la doublure. L'assurance aurait payé 4,2 millions pour un collier déjà vendu."
   ]
- }
+ },
+ "confrontations": [
+  {
+   "suspect": "s_enzo",
+   "opening": {
+    "gesture": "Il a encore sa chemise de service sous sa veste.",
+    "text": "J'suis revenu tout seul, vous notez ? Personne m'a ramené."
+   },
+   "statements": [
+    {
+     "id": "s_enzo_1",
+     "statement": {
+      "gesture": "Il parle très vite.",
+      "text": "Je suis parti parce que j'avais fini. C'est tout. Mon service était fini."
+     },
+     "pieces": [
+      "message:m_team_2219",
+      "message:m_enzo_004",
+      "message:m_enzo_003",
+      "browser:w15",
+      "message:m_josiane_2240"
+     ],
+     "reaction": {
+      "gesture": "Il s'arrête d'un coup.",
+      "text": "J'ai couru. Voilà. J'avais pas de contrat, j'ai vu la police, j'ai couru. C'est débile, je sais que c'est débile !"
+     },
+     "otherwise": {
+      "gesture": "Il se rassure.",
+      "text": "Ben voilà. Fini, c'est fini."
+     },
+     "unchallenged": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Ils ont pas dit de rester."
+     }
+    },
+    {
+     "id": "s_enzo_2",
+     "statement": {
+      "gesture": "Il se tient droit.",
+      "text": "Pendant le noir, j'étais à mon poste. En salle, avec mon plateau."
+     },
+     "pieces": [
+      "message:m_josiane_2240"
+     ],
+     "reaction": {
+      "gesture": "Il regarde ses chaussures.",
+      "text": "J'étais au vestiaire. La dame, elle a peur du noir, je lui ai tenu la lampe. J'avais pas le droit de quitter la salle, alors j'ai rien dit."
+     },
+     "otherwise": {
+      "gesture": "Il souffle.",
+      "text": "Voyez. En salle. Vingt coupes, zéro cassée."
+     },
+     "unchallenged": {
+      "gesture": "Il mime le plateau.",
+      "text": "On bouge plus, quand on voit rien. C'est la règle."
+     }
+    },
+    {
+     "id": "s_enzo_3",
+     "statement": {
+      "gesture": "Il lève les deux mains.",
+      "text": "Moi, j'ai rien pris ce soir. Rien de rien. Vous pouvez fouiller."
+     },
+     "pieces": [
+      "message:m_enzo_004",
+      "call:k19",
+      "message:m_josiane_2240",
+      "call:k17"
+     ],
+     "reaction": {
+      "gesture": "Il sort trois petits gâteaux emballés dans une serviette.",
+      "text": "C'est ça que j'ai pris. Pour ma petite sœur. Ils allaient les jeter… Vous allez le dire à l'agence ?"
+     },
+     "otherwise": {
+      "gesture": "Il reprend de l'assurance.",
+      "text": "Voilà. Rien. Merci."
+     },
+     "unchallenged": {
+      "gesture": "Il retourne ses poches.",
+      "text": "Un ticket de métro et mes clés."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève d'un bond.",
+    "text": "Vous voulez que ce soit moi, c'est ça ? J'veux un avocat. On a le droit, non ?"
+   },
+   "closing": {
+    "gesture": "Il remet sa veste.",
+    "text": "Hier soir, y avait un collier à des millions, et moi j'suis payé onze euros. C'est bizarre, la vie."
+   },
+   "afterwards": {
+    "full": "Enzo a tout avoué : la fuite sans contrat, le poste quitté pour aider Josiane, et trois petits fours pour sa sœur.",
+    "partial": "Enzo a reconnu sa panique. Il gardait quelque chose dans sa poche, sans dire quoi.",
+    "silent": "Enzo n'a plus voulu parler. Il est resté pour ranger les chaises."
+   }
+  },
+  {
+   "suspect": "s_victor",
+   "opening": {
+    "gesture": "Il pose son trousseau de lampes sur la table.",
+    "text": "J'ai fait mon boulot. Je l'ai dit dix fois. Onze, maintenant."
+   },
+   "statements": [
+    {
+     "id": "s_victor_1",
+     "statement": {
+      "gesture": "Il compte sur ses doigts.",
+      "text": "Le noir, tout le monde était au courant. C'était carré."
+     },
+     "pieces": [
+      "mail:mail_conducteur",
+      "message:m_victor_008",
+      "message:m_helene_2217",
+      "message:m_victor_2230",
+      "message:m_victor_2216",
+      "message:m_victor_006"
+     ],
+     "reaction": {
+      "gesture": "Il grogne.",
+      "text": "Bon. J'ai mis « ne pas prévenir » en petit, et j'ai pas rappelé. J'aurais dû décrocher mon téléphone. Je le sais, ça fait trois heures que je le sais."
+     },
+     "otherwise": {
+      "gesture": "Il opine.",
+      "text": "Carré, je vous dis."
+     },
+     "unchallenged": {
+      "gesture": "Il tripote une lampe.",
+      "text": "Un top, c'est un top. On discute pas un top."
+     }
+    },
+    {
+     "id": "s_victor_2",
+     "statement": {
+      "gesture": "Il hausse le ton.",
+      "text": "Avec la maison, j'ai aucun souci. J'aime ce que je fais."
+     },
+     "pieces": [
+      "message:m_team_victor_joke",
+      "message:m_live_victor_cue"
+     ],
+     "reaction": {
+      "gesture": "Il frappe la table du plat de la main.",
+      "text": "Quarante heures sup jamais payées ! J'ai fait une blague, une blague idiote, et maintenant elle est dans vos papiers."
+     },
+     "otherwise": {
+      "gesture": "Il se radoucit.",
+      "text": "Voilà. La routine. On râle, on bosse."
+     },
+     "unchallenged": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Vingt-deux ans de mezzanine."
+     }
+    },
+    {
+     "id": "s_victor_3",
+     "statement": {
+      "gesture": "Il croise les bras.",
+      "text": "Je n'ai pas quitté ma console. À aucun moment. Personne n'est monté."
+     },
+     "pieces": [
+      "photo:p_regie_2215",
+      "photoInfo:p_regie_2215",
+      "message:m_victor_2216",
+      "message:m_victor_011"
+     ],
+     "reaction": {
+      "gesture": "Il se masse la nuque.",
+      "text": "J'ai fait des photos. Du noir complet, dans une salle pleine… C'était beau, voilà. Pendant que quelqu'un vidait une vitrine, moi, je trouvais ça beau."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Exact. Pas bougé d'un mètre."
+     },
+     "unchallenged": {
+      "gesture": "Il montre le plafond.",
+      "text": "De là-haut, on voit tout. Sauf quand il fait noir."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il reprend ses lampes.",
+    "text": "C'est bon, j'ai compris. On cherche un gars en noir. Je veux un avocat."
+   },
+   "closing": {
+    "gesture": "Il éteint une lampe, la rallume.",
+    "text": "Quatre-vingt-dix secondes. Je les ai comptées à voix haute. Je les entends encore."
+   },
+   "afterwards": {
+    "full": "Victor a tout reconnu : il n'avait prévenu personne, et il avait trouvé ce noir magnifique. Il ne se le pardonne pas.",
+    "partial": "Victor a reconnu une négligence. Le reste, il l'a grommelé.",
+    "silent": "Victor n'a plus rien dit. Il a rendu son badge, puis l'a repris."
+   }
+  },
+  {
+   "suspect": "s_iris",
+   "opening": {
+    "gesture": "Elle a encore son micro-cravate.",
+    "text": "Je peux juste couper ça ? Voilà. Pardon. Je vous écoute."
+   },
+   "statements": [
+    {
+     "id": "s_iris_1",
+     "statement": {
+      "gesture": "Elle parle comme sur scène.",
+      "text": "Moi, je suis là pour animer. Le collier, je m'en suis à peine approchée."
+     },
+     "pieces": [
+      "message:m_iris_access",
+      "message:m_iris_007",
+      "message:m_iris_004"
+     ],
+     "reaction": {
+      "gesture": "Elle grimace.",
+      "text": "J'ai demandé qu'on m'ouvre la vitrine, oui. Pour une vidéo. J'ai aussi demandé au monsieur du vestiaire, à la sécurité, à… à tout le monde, en fait."
+     },
+     "otherwise": {
+      "gesture": "Elle retrouve son sourire.",
+      "text": "Voilà, vous voyez, je suis restée très sage !"
+     },
+     "unchallenged": {
+      "gesture": "Elle rit.",
+      "text": "On m'a dit « pas touche », j'ai pas touché."
+     }
+    },
+    {
+     "id": "s_iris_2",
+     "statement": {
+      "gesture": "Elle pose la main sur son cœur.",
+      "text": "Mon premier réflexe, ça a été de rassurer les gens. De protéger l'événement."
+     },
+     "pieces": [
+      "browser:w_iris_post",
+      "message:m_iris_013",
+      "message:m_iris_014",
+      "message:m_live_iris_sorry"
+     ],
+     "reaction": {
+      "gesture": "Elle enlève ses boucles d'oreilles.",
+      "text": "J'ai posté. Trois minutes après. Douze mille « j'aime ». J'étais contente. Pendant dix minutes, j'étais vraiment contente."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "C'est ça, le métier. Garder le lien avec la salle."
+     },
+     "unchallenged": {
+      "gesture": "Elle arrange sa manche.",
+      "text": "Il faut parler, dans le noir. Sinon les gens paniquent."
+     }
+    },
+    {
+     "id": "s_iris_3",
+     "statement": {
+      "gesture": "Elle regarde droit devant.",
+      "text": "Pendant tout le noir, j'ai continué à parler. J'étais très calme."
+     },
+     "pieces": [
+      "photo:p_stage_2214",
+      "photoInfo:p_stage_2214",
+      "message:m_samir_2226",
+      "photo:p_room_2213",
+      "photoInfo:p_room_2213"
+     ],
+     "reaction": {
+      "gesture": "Elle a la voix moins posée.",
+      "text": "J'ai récité ma liste de courses. Je vous jure. J'avais plus rien, j'ai peur du noir depuis toujours. Le micro sur pied, je le tenais pour pas tomber."
+     },
+     "otherwise": {
+      "gesture": "Elle ouvre les bras.",
+      "text": "Une pro, quoi !"
+     },
+     "unchallenged": {
+      "gesture": "Elle se tourne vers une caméra qui n'est pas là.",
+      "text": "Quatre-vingt-dix secondes, c'est rien, à la télé."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle rallume son micro par erreur, puis l'arrache.",
+    "text": "Je veux un avocat. Et je veux que rien ne sorte d'ici."
+   },
+   "closing": {
+    "gesture": "Elle efface quelque chose sur son téléphone.",
+    "text": "Vous croyez que les gens vont croire que c'est moi ? Ils le croient déjà. J'ai lu les commentaires."
+   },
+   "afterwards": {
+    "full": "Iris a tout dit : la peur du noir, la publication faite pour les « j'aime », et la honte dix minutes plus tard.",
+    "partial": "Iris a reconnu avoir voulu profiter du collier. Elle a gardé pour elle ce que ça lui avait rapporté.",
+    "silent": "Iris n'a plus souri. Elle a supprimé la publication dans l'escalier."
+   }
+  },
+  {
+   "suspect": "s_sterne",
+   "opening": {
+    "gesture": "Il s'assoit en gardant sa canne à la main.",
+    "text": "J'ai perdu ce soir ce que j'avais de plus cher. Je vous accorde dix minutes."
+   },
+   "statements": [
+    {
+     "id": "s_sterne_1",
+     "statement": {
+      "gesture": "Il parle avec lenteur.",
+      "text": "J'étais près de la vitrine, comme tout le monde. Le noir m'a surpris autant que vous."
+     },
+     "pieces": [
+      "mail:mail_conducteur",
+      "message:m_victor_006",
+      "message:m_sterne_010",
+      "message:m_live_victor_cue"
+     ],
+     "reaction": {
+      "gesture": "Il change sa canne de main.",
+      "text": "J'avais évoqué un effet. Une idée de théâtre. Je ne m'occupe pas de la minute exacte, voyons… Ces gens-là notent tout de travers."
+     },
+     "otherwise": {
+      "gesture": "Il incline la tête.",
+      "text": "Vous voyez. J'étais dans la salle, rien de plus."
+     },
+     "unchallenged": {
+      "gesture": "Il ferme les yeux.",
+      "text": "Le silence, surtout. Je me rappelle le silence."
+     }
+    },
+    {
+     "id": "s_sterne_2",
+     "statement": {
+      "gesture": "Il lève un doigt.",
+      "text": "Cette vitrine, seule la commissaire pouvait l'ouvrir. C'est à elle qu'il faut poser la question."
+     },
+     "pieces": [
+      "message:m_sterne_key",
+      "message:m_helene_008",
+      "message:m_sterne_1712",
+      "calendar:c_sterne_1730",
+      "message:m_sterne_015"
+     ],
+     "reaction": {
+      "gesture": "Il a un mouvement d'impatience.",
+      "text": "Le double ? Une formalité de notaire. Il est… il est chez moi, dans un tiroir. Je suppose. Je ne passe pas ma vie à vérifier mes tiroirs !"
+     },
+     "otherwise": {
+      "gesture": "Il sourit poliment.",
+      "text": "Je ne vous le fais pas dire."
+     },
+     "unchallenged": {
+      "gesture": "Il ajuste son revers.",
+      "text": "On m'avait promis un coffre-fort. On m'a donné du verre."
+     }
+    },
+    {
+     "id": "s_sterne_3",
+     "statement": {
+      "gesture": "Il pose la main sur sa poitrine.",
+      "text": "Ce collier, je ne l'aurais cédé pour rien au monde. L'argent n'a jamais compté."
+     },
+     "pieces": [
+      "mail:mail_avenant",
+      "message:m_sterne_004",
+      "browser:w_gazette",
+      "mail:mail_expertise",
+      "photo:p_vitrine_1752",
+      "photoInfo:p_vitrine_1752"
+     ],
+     "reaction": {
+      "gesture": "Il frappe le sol de sa canne.",
+      "text": "Mes affaires sont mes affaires ! Un homme de mon rang vend, achète, assure. Cela ne regarde ni vous, ni la presse."
+     },
+     "otherwise": {
+      "gesture": "Il se radoucit.",
+      "text": "N'est-ce pas. Il n'y a pas de prix pour cela."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde au loin.",
+      "text": "Ma mère le portait à l'Opéra."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève en s'appuyant sur sa canne.",
+    "text": "Ces insinuations sont indignes. Vous parlerez à mon avocat."
+   },
+   "closing": {
+    "gesture": "Il garde son manteau sur le bras.",
+    "text": "On naît avec un nom, monsieur l'enquêteur. Et l'on passe sa vie à payer ce qu'il coûte."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Sterne a tout dit, assis très droit : la copie, le double de la clé, l'acheteur, la maison hypothéquée.",
+    "partial": "Après le verdict, Sterne a reconnu avoir commandé le noir. Il parle du reste comme d'un « malentendu ».",
+    "silent": "Sterne n'a rien reconnu. On a trouvé la copie dans la doublure de son manteau."
+   }
+  }
+ ]
 }

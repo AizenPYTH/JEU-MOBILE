@@ -33,6 +33,8 @@ public struct Verdict: Sendable {
     public var searches: Int
     public var score: Int
     public var scoreParts: ScoreParts
+    /// How the confrontation ended, when there was one (no effect on the mark).
+    public var confrontation: ConfrontationOutcome? = nil
 
     /// 100 % = "Parfaite".
     public var isPerfect: Bool { score >= 100 }
@@ -107,7 +109,8 @@ public struct Verdict: Sendable {
             appsOpened: investigation.openedApps.count,
             searches: investigation.searchCount,
             score: min(100, max(0, total)),
-            scoreParts: parts
+            scoreParts: parts,
+            confrontation: investigation.confrontationOutcome
         )
     }
 }

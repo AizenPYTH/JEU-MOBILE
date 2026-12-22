@@ -72,7 +72,8 @@ struct LocalizationTests {
         let banned = try NSRegularExpression(
             pattern: #"(?i)(?<![\p{L}'’])(épingl\p{L}*|pin(?:ned|ning)?|accuser|accusez|accusation|accuse (?:now|a suspect)|recrue\p{L}*|recruit\p{L}*|stagiaire\p{L}*|trainee\p{L}*|trace|moonwolf)(?![\p{L}])"#)
         var findings: [String] = []
-        for (key, entry) in catalog.strings {
+        // « Maintenir l'accusation »: the project owner's own words for the confrontation's button.
+        for (key, entry) in catalog.strings where key != "confront.maintain" {
             for (lang, localization) in entry.localizations ?? [:] {
                 var values = [localization.stringUnit?.value]
                 values += (localization.variations?.plural ?? [:]).values.map { $0.stringUnit.value }

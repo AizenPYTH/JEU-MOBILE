@@ -18,6 +18,8 @@ struct Attempt: Codable, Equatable, Identifiable {
     var challenge: Challenge? = nil
     /// Seconds used on the timer (time costs included).
     var timeUsed: Int? = nil
+    /// How the confrontation ended (absent before the 1.1).
+    var confrontation: ConfrontationOutcome? = nil
 
     var level: Challenge { challenge ?? .detective }
 }

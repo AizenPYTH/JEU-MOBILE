@@ -2875,5 +2875,504 @@
    "Brassac était en direct sur TéléAlpes, Romain veillait les enfants à Grenoble, Agathe bouclait l'édition à Échirolles, Julien était plâtré au CHU. Chacun avait une raison d'en vouloir à Solène, ou savait où elle allait. Aucun n'était au col.",
    "Grâce à votre enquête, les gendarmes cherchent au bon endroit : Solène est retrouvée à 6h40 dans une cabane de chasseurs, en hypothermie, mais vivante. La clé USB était dans sa poche. Gilles Arnaud est interpellé dans la matinée ; une enquête est ouverte sur les virements de Brassac Granulats."
   ]
- }
+ },
+ "confrontations": [
+  {
+   "suspect": "s_gilles",
+   "opening": {
+    "gesture": "Il serre la main de tout le monde.",
+    "text": "Gilles Arnaud, adjoint à l'urbanisme. Quelle histoire terrible. En quoi puis-je être utile ?"
+   },
+   "statements": [
+    {
+     "id": "s_gilles_1",
+     "statement": {
+      "gesture": "Il parle comme en réunion publique.",
+      "text": "J'ai présidé le conseil jusqu'à vingt-trois heures, puis je suis rentré. Vingt témoins."
+     },
+     "pieces": [
+      "message:m_redac_2114",
+      "message:m_live_beatrice"
+     ],
+     "reaction": {
+      "gesture": "Il desserre sa cravate.",
+      "text": "Vingt et une heures, vingt-trois heures… Il y a eu une suspension. J'ai eu un dossier à finir. Je n'ai pas l'œil sur la pendule."
+     },
+     "otherwise": {
+      "gesture": "Il écarte les mains.",
+      "text": "Vous voyez bien. Le procès-verbal fait foi."
+     },
+     "unchallenged": {
+      "gesture": "Il sourit.",
+      "text": "L'ordre du jour était chargé."
+     }
+    },
+    {
+     "id": "s_gilles_2",
+     "statement": {
+      "gesture": "Il secoue la tête.",
+      "text": "Cette journaliste, je ne la connais que de loin. Nous n'avons jamais échangé."
+     },
+     "pieces": [
+      "call:k11",
+      "mail:mail_demande_arnaud",
+      "mail:mail_arnaud_2024",
+      "contact:jnew",
+      "message:m_new_2140"
+     ],
+     "reaction": {
+      "gesture": "Il sort un mouchoir.",
+      "text": "Elle a appelé la mairie, peut-être. Et ce numéro… une vieille ligne, je ne sais même plus où est la carte. On me l'aura prise !"
+     },
+     "otherwise": {
+      "gesture": "Il range son stylo.",
+      "text": "Voilà qui confirme ce que je vous disais."
+     },
+     "unchallenged": {
+      "gesture": "Il se penche, aimable.",
+      "text": "J'ai beaucoup de respect pour la presse locale."
+     }
+    },
+    {
+     "id": "s_gilles_3",
+     "statement": {
+      "gesture": "Il prend un ton grave.",
+      "text": "L'extension de la carrière a été signée dans les règles. Il n'y avait rien à trouver."
+     },
+     "pieces": [
+      "photo:p_doc_virements",
+      "photoInfo:p_doc_virements",
+      "note:n_enquete",
+      "message:m_julien_012",
+      "photo:p_mairie_4x4",
+      "photoInfo:p_mairie_4x4",
+      "photo:p_col_2314",
+      "photoInfo:p_col_2314"
+     ],
+     "reaction": {
+      "gesture": "Il ne sourit plus.",
+      "text": "Des initiales ! Vous savez combien de gens ont mes initiales ? On salit un élu avec moins que ça. Je vous préviens, je connais le préfet."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête, rassuré.",
+      "text": "Ces dossiers sont techniques. On s'y perd vite."
+     },
+     "unchallenged": {
+      "gesture": "Il remonte ses lunettes.",
+      "text": "Soixante emplois à la clé. Soixante."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il boutonne sa veste.",
+    "text": "Je crois que cet entretien n'a plus rien de cordial. Mon avocat vous écrira."
+   },
+   "closing": {
+    "gesture": "Il regarde la neige par la fenêtre.",
+    "text": "Trente ans que je travaille pour cette commune. Les gens n'imaginent pas ce qu'il faut accepter pour la faire tenir."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Arnaud a tout reconnu : l'argent, la vieille ligne, le faux Julien, et Solène partie seule dans la forêt.",
+    "partial": "Après le verdict, Arnaud a reconnu les 25 000 €. Sur le col, il dit seulement : « Je voulais parler. »",
+    "silent": "Arnaud a exigé son avocat et le préfet. Sa vieille carte SIM était dans la boîte à gants."
+   }
+  },
+  {
+   "suspect": "s_thierry",
+   "opening": {
+    "gesture": "Il pose deux téléphones devant lui.",
+    "text": "J'ai un avion à huit heures. Posez vos questions."
+   },
+   "statements": [
+    {
+     "id": "s_thierry_1",
+     "statement": {
+      "gesture": "Il hausse les sourcils.",
+      "text": "Moi, menacer une journaliste ? J'ai une direction juridique pour ça."
+     },
+     "pieces": [
+      "mail:mail_brassac",
+      "call:k17",
+      "message:m_agathe_008"
+     ],
+     "reaction": {
+      "gesture": "Il retourne un téléphone.",
+      "text": "J'étais en colère. J'ai dicté ce mail en marchant. On écrit « vous le regretterez », et dix heures plus tard, elle disparaît. J'ai l'air de quoi ?"
+     },
+     "otherwise": {
+      "gesture": "Il consulte l'autre téléphone.",
+      "text": "Bien. Donc rien."
+     },
+     "unchallenged": {
+      "gesture": "Il sourit à demi.",
+      "text": "J'aime la contradiction, demandez à mes équipes."
+     }
+    },
+    {
+     "id": "s_thierry_2",
+     "statement": {
+      "gesture": "Il lève la main.",
+      "text": "Tous les paiements de ma société sont justifiés. Tous."
+     },
+     "pieces": [
+      "photo:p_doc_virements",
+      "photoInfo:p_doc_virements",
+      "note:n_enquete",
+      "message:m_julien_012"
+     ],
+     "reaction": {
+      "gesture": "Il coupe la sonnerie de ses deux téléphones.",
+      "text": "« Conseil ». C'est ce que j'ai fait écrire. Tout le monde le fait, dans la région ! Vous croyez qu'on ouvre une carrière avec des fleurs ?"
+     },
+     "otherwise": {
+      "gesture": "Il range un papier.",
+      "text": "Ma comptable sera ravie de l'apprendre."
+     },
+     "unchallenged": {
+      "gesture": "Il se balance un peu.",
+      "text": "Deux audits par an. Impeccables."
+     }
+    },
+    {
+     "id": "s_thierry_3",
+     "statement": {
+      "gesture": "Il s'appuie au dossier.",
+      "text": "Mes salariés sont libres de parler à qui ils veulent. Je ne surveille personne."
+     },
+     "pieces": [
+      "message:m_julien_014",
+      "message:m_julien_008",
+      "message:m_julien_doc",
+      "message:m_agathe_008"
+     ],
+     "reaction": {
+      "gesture": "Il s'agace.",
+      "text": "On m'a signalé qu'un conducteur traînait à la compta. J'ai demandé son nom, et je l'ai répété. À quelqu'un à qui je n'aurais pas dû."
+     },
+     "otherwise": {
+      "gesture": "Il acquiesce.",
+      "text": "Une grande famille, cette entreprise."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde l'heure.",
+      "text": "Quatre-vingts personnes. Je connais tous les prénoms."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il reprend ses deux téléphones.",
+    "text": "Terminé. Mes avocats sont trois, ils vous répondront."
+   },
+   "closing": {
+    "gesture": "Il rallume un écran, l'éteint.",
+    "text": "À la télévision, hier soir, on m'a demandé si je dormais bien. J'ai répondu oui. Coupez-moi ça au montage."
+   },
+   "afterwards": {
+    "full": "Brassac a tout reconnu : les versements déguisés, et le nom de Julien lâché au téléphone à la mauvaise personne.",
+    "partial": "Brassac a reconnu sa colère. Sur les versements, il a renvoyé vers ses avocats.",
+    "silent": "Brassac n'a rien lâché. Il a raté son avion quand même."
+   }
+  },
+  {
+   "suspect": "s_romain",
+   "opening": {
+    "gesture": "Il a un sac à dos d'enfant sur les genoux.",
+    "text": "Mes enfants sont chez la voisine. Léo a de la fièvre. Faites court."
+   },
+   "statements": [
+    {
+     "id": "s_romain_1",
+     "statement": {
+      "gesture": "Il parle bas.",
+      "text": "Avec Solène, ça se passait bien. On est séparés, on se respecte."
+     },
+     "pieces": [
+      "message:m_romain_threat",
+      "message:m_romain_017",
+      "message:m_romain_016",
+      "calendar:c_ev11",
+      "mail:mail_aubert",
+      "note:n_garde"
+     ],
+     "reaction": {
+      "gesture": "Il triture la fermeture du sac.",
+      "text": "Je l'ai menacée avec les enfants. La veille. Je l'ai même écrit, « par écrit ». C'est la phrase la plus moche de ma vie."
+     },
+     "otherwise": {
+      "gesture": "Il relève les yeux.",
+      "text": "Voilà. Des histoires de carnet de santé."
+     },
+     "unchallenged": {
+      "gesture": "Il redresse le sac.",
+      "text": "On fait ça proprement. Pour eux."
+     }
+    },
+    {
+     "id": "s_romain_2",
+     "statement": {
+      "gesture": "Il répond d'un trait.",
+      "text": "J'étais chez moi avec les petits. Je ne savais même pas qu'elle sortait."
+     },
+     "pieces": [
+      "message:m_romain_019",
+      "message:m_romain_020",
+      "message:m_romain_2348",
+      "call:k21",
+      "track:t_romain"
+     ],
+     "reaction": {
+      "gesture": "Il a un rire bref.",
+      "text": "Si, je savais. J'ai regardé sa position toute la soirée, jusqu'à ce que ça s'arrête. J'ai cru qu'elle voyait quelqu'un. J'étais jaloux."
+     },
+     "otherwise": {
+      "gesture": "Il expire.",
+      "text": "Vous voyez. Chez moi, au lit à minuit."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde sa montre.",
+      "text": "Deux histoires, un verre d'eau, extinction des feux."
+     }
+    },
+    {
+     "id": "s_romain_3",
+     "statement": {
+      "gesture": "Il s'énerve.",
+      "text": "Son enquête, je m'en fichais complètement. C'est son métier, pas le mien."
+     },
+     "pieces": [
+      "message:m_romain_010",
+      "message:m_romain_threat",
+      "mail:mail_brassac"
+     ],
+     "reaction": {
+      "gesture": "Il lâche le sac.",
+      "text": "Un type m'attendait devant l'école, mardi. Il m'a dit : « Vous avez de beaux enfants. » J'ai rien dit à Solène. J'ai rien dit à personne."
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Je lis la page des sports, moi."
+     },
+     "unchallenged": {
+      "gesture": "Il ramasse un crayon tombé du sac.",
+      "text": "Elle écrit, je répare des ascenseurs. Chacun son truc."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève, le sac à la main.",
+    "text": "Non. J'ai deux enfants qui attendent leur mère. Prenez-moi un avocat."
+   },
+   "closing": {
+    "gesture": "Il referme le sac.",
+    "text": "Nina m'a demandé pourquoi maman ne répond pas. J'ai dit qu'il n'y avait pas de réseau. C'est vrai, d'ailleurs. Là-haut, il n'y en a pas."
+   },
+   "afterwards": {
+    "full": "Romain a tout dit : la jalousie, la position suivie toute la soirée, et l'homme venu lui parler devant l'école.",
+    "partial": "Romain a reconnu une partie de ses torts. Il a peur de quelque chose, et ne veut pas dire quoi.",
+    "silent": "Romain s'est refermé. Il est reparti avec le sac de son fils sur l'épaule."
+   }
+  },
+  {
+   "suspect": "s_agathe",
+   "opening": {
+    "gesture": "Elle a de l'encre sur les doigts.",
+    "text": "C'est moi qui ai donné l'alerte. Je n'ai pas dormi. Alors, où est-elle ?"
+   },
+   "statements": [
+    {
+     "id": "s_agathe_1",
+     "statement": {
+      "gesture": "Elle tape du doigt sur la table.",
+      "text": "Son enquête, je l'ai soutenue du début à la fin. Sans réserve."
+     },
+     "pieces": [
+      "mail:mail_agathe_stop",
+      "message:m_agathe_010",
+      "message:m_agathe_006",
+      "mail:mail_juridique"
+     ],
+     "reaction": {
+      "gesture": "Elle regarde ses doigts tachés.",
+      "text": "Je l'ai bloquée. Par mail, à seize heures trente, un vendredi. Je n'ai même pas eu le courage de le faire dans son bureau."
+     },
+     "otherwise": {
+      "gesture": "Elle se redresse.",
+      "text": "Vous voyez. Le travail normal d'une rédaction."
+     },
+     "unchallenged": {
+      "gesture": "Elle hoche la tête.",
+      "text": "C'est la meilleure plume de la maison."
+     }
+    },
+    {
+     "id": "s_agathe_2",
+     "statement": {
+      "gesture": "Elle détourne les yeux.",
+      "text": "Je ne savais pas où elle allait. Elle ne m'a rien dit de précis."
+     },
+     "pieces": [
+      "call:k_agathe_2231",
+      "message:m_agathe_014",
+      "message:m_agathe_015",
+      "message:m_agathe_011"
+     ],
+     "reaction": {
+      "gesture": "Elle parle plus vite.",
+      "text": "Quatorze minutes au téléphone. Elle m'a tout dit : le col, l'heure, la source. J'ai répondu : « Rappelle-moi quand tu y es. » Je suis sa patronne !"
+     },
+     "otherwise": {
+      "gesture": "Elle reprend son souffle.",
+      "text": "Rien qui dise où elle était. Rien."
+     },
+     "unchallenged": {
+      "gesture": "Elle frotte une tache.",
+      "text": "Elle a toujours fait les choses à sa façon."
+     }
+    },
+    {
+     "id": "s_agathe_3",
+     "statement": {
+      "gesture": "Elle hausse le menton.",
+      "text": "Personne ne nous a mis la pression. L'Écho est un journal libre."
+     },
+     "pieces": [
+      "message:m_agathe_008",
+      "mail:mail_juridique",
+      "mail:mail_agathe_stop",
+      "message:m_agathe_2258"
+     ],
+     "reaction": {
+      "gesture": "Elle rit, sans gaieté.",
+      "text": "Brassac achète une page de pub par semaine. Le directeur m'a rappelé le chiffre. J'ai obéi, et j'ai appelé ça « le juridique »."
+     },
+     "otherwise": {
+      "gesture": "Elle pose la feuille bien droite.",
+      "text": "La liberté de la presse, ça tient à ça : des preuves."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde le plafond.",
+      "text": "Quatre-vingts ans que ce journal existe."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle referme son carnet.",
+    "text": "Je connais ce genre d'entretien, j'en ai publié. Je veux un avocat."
+   },
+   "closing": {
+    "gesture": "Elle essuie ses mains, sans succès.",
+    "text": "À la une de ce matin, il y a la neige. Une belle photo de neige. J'ai choisi ça à onze heures du soir."
+   },
+   "afterwards": {
+    "full": "Agathe a tout reconnu : l'article enterré sous la pression d'un annonceur, et Solène laissée seule au bout du fil.",
+    "partial": "Agathe a admis une erreur de jugement. Elle n'a pas dit qui avait appelé le journal.",
+    "silent": "Agathe n'a plus répondu. Elle a publié l'enquête la semaine suivante."
+   }
+  },
+  {
+   "suspect": "s_julien",
+   "opening": {
+    "gesture": "Il arrive en fauteuil, la jambe tendue.",
+    "text": "Ils m'ont donné des cachets, j'suis un peu dans le coton. Elle est où, Solène ?"
+   },
+   "statements": [
+    {
+     "id": "s_julien_1",
+     "statement": {
+      "gesture": "Il cherche ses mots.",
+      "text": "Moi, la journaliste, j'la connais à peine. On s'est vus une fois."
+     },
+     "pieces": [
+      "message:m_julien_doc",
+      "photo:p_doc_virements",
+      "photoInfo:p_doc_virements",
+      "message:m_julien_005",
+      "message:m_julien_006",
+      "call:k03",
+      "call:k06",
+      "message:m_julien_008"
+     ],
+     "reaction": {
+      "gesture": "Il jette un œil à la porte.",
+      "text": "C'est moi, la source. Voilà, c'est dit. Si Brassac l'apprend, je bosse plus jamais dans la vallée. J'ai photographié le relevé avec mon pouce dessus."
+     },
+     "otherwise": {
+      "gesture": "Il respire.",
+      "text": "Ouais. Une réunion publique, quoi."
+     },
+     "unchallenged": {
+      "gesture": "Il gratte son plâtre.",
+      "text": "Elle m'avait laissé sa carte."
+     }
+    },
+    {
+     "id": "s_julien_2",
+     "statement": {
+      "gesture": "Il montre sa jambe.",
+      "text": "J'ai prévenu tout le monde que je pouvais pas venir. Tout le monde était au courant."
+     },
+     "pieces": [
+      "message:m_julien_2103",
+      "message:m_julien_1802",
+      "message:m_new_2140",
+      "message:m_new_2347",
+      "contact:jnew",
+      "message:m_live_new"
+     ],
+     "reaction": {
+      "gesture": "Il lit, et devient blanc.",
+      "text": "C'est pas mon numéro, ça. C'est pas moi ! Et j'ai même pas prévenu Fred. Il attendait peut-être lui aussi, là-haut. J'ai rien fait, j'ai dormi."
+     },
+     "otherwise": {
+      "gesture": "Il se rassure.",
+      "text": "C'est bien ce que je dis. J'étais aux urgences."
+     },
+     "unchallenged": {
+      "gesture": "Il baille.",
+      "text": "À vingt et une heures, j'étais déjà parti, avec leurs cachets."
+     }
+    },
+    {
+     "id": "s_julien_3",
+     "statement": {
+      "gesture": "Il tapote le plâtre.",
+      "text": "Ma cheville, c'est un accident bête. J'ai glissé, y a rien à chercher."
+     },
+     "pieces": [
+      "message:m_julien_014",
+      "message:m_julien_1802",
+      "photo:p_platre",
+      "photoInfo:p_platre",
+      "message:m_julien_platre",
+      "call:k_julien_1912"
+     ],
+     "reaction": {
+      "gesture": "Il s'énerve.",
+      "text": "On m'a changé d'engin le matin même. Un vieux, avec le marchepied pété. J'y pense depuis hier. Je dis pas que c'est exprès. Je dis que j'y pense."
+     },
+     "otherwise": {
+      "gesture": "Il se cale dans le fauteuil.",
+      "text": "Voilà. Un accident, ça arrive."
+     },
+     "unchallenged": {
+      "gesture": "Il grimace.",
+      "text": "Six semaines. Et les vacances de Noël au milieu."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il fait reculer son fauteuil.",
+    "text": "J'suis pas en état, là. Je veux un avocat. Ou ma femme. Les deux."
+   },
+   "closing": {
+    "gesture": "Il regarde son téléphone éteint.",
+    "text": "Elle m'avait dit : « Prends aucun risque. » C'est elle qui m'a dit ça, à moi."
+   },
+   "afterwards": {
+    "full": "Julien a tout dit : il est la source, et il se demande si sa chute était vraiment un accident.",
+    "partial": "Julien a reconnu qu'il parlait à Solène. Il n'a pas dit ce qu'il craignait.",
+    "silent": "Julien s'est endormi dans son fauteuil. En se réveillant, il a demandé si on l'avait trouvée."
+   }
+  }
+ ]
 }

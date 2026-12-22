@@ -118,6 +118,13 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 - `site/` = site statique (accueil, confidentialité, assistance ; fr + en), publié depuis la branche `gh-pages`
   (`git subtree push --prefix site origin gh-pages`).
 
+## La 1.1 (branche `release/1.1`, suivi dans docs/SUIVI_1_1.md)
+
+- **La Confrontation** (`confrontations`, `ConfrontationExchange.swift`, `ConfrontationView`) : entre « Qui est
+  responsable ? » et la vérification, chrono arrêté. 3 déclarations, une pièce du Carnet ou « Laisser passer » ; deux
+  erreurs = avocat. Même mise en scène pour tous, aucun jugement à l'écran, aucun effet sur la note. « Revenir au
+  dossier » une seule fois, s'il reste du temps. Tampon AVEUX COMPLETS / AVEUX PARTIELS / SILENCE. Pas en ALIBI.
+
 ## Architecture — règles
 
 1. **CaseEngine et StoryEngine n'importent jamais SwiftUI/UIKit/SceneKit.** Foundation uniquement.

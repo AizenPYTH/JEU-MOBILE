@@ -51,7 +51,8 @@ struct RelativeView: View {
         .background(DeskBackdrop())
         .onAppear { session.relativeRead() }
         .sheet(isPresented: $choosing) {
-            RelativePiecePicker(session: session) { piece in
+            PiecePicker(session: session, title: L10n.t("relative.choose"), pieces: Self.pieces(game),
+                        identifier: "relative.piece") { piece in
                 choosing = false
                 session.answerRelative(with: piece)
             } onCancel: {
@@ -62,6 +63,12 @@ struct RelativeView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("relative.view")
+    }
+
+    /// The filed pieces not shown yet for the open question.
+    private static func pieces(_ game: Investigation) -> [NotebookEntry] {
+        guard let question = game.openQuestion else { return [] }
+        return game.notebook.filter { !game.relativeAnswers.contains(RelativeAnswer(question: question.id, piece: $0.ref)) }
     }
 
     private var header: some View {
@@ -119,13 +126,13 @@ struct RelativeView: View {
             if game.openQuestion != nil {
                 Button(L10n.t("relative.answer")) { choosing = true }
                     .buttonStyle(CTAButtonStyle())
-                    .disabled(RelativePiecePicker.pieces(game).isEmpty)
+                    .disabled(Self.pieces(game).isEmpty)
                     .accessibilityIdentifier("relative.answer")
                 Button(L10n.t("relative.skip")) { session.skipRelativeQuestion() }
                     .buttonStyle(TextLinkStyle())
                     .accessibilityIdentifier("relative.skip")
             }
-            Text(L10n.t(game.openQuestion != nil && RelativePiecePicker.pieces(game).isEmpty ? "relative.needsPiece" : "relative.optional"))
+            Text(L10n.t(game.openQuestion != nil && Self.pieces(game).isEmpty ? "relative.needsPiece" : "relative.optional"))
                 .font(Trace.Fonts.caption)
                 .foregroundStyle(Trace.Colors.ivory2)
                 .multilineTextAlignment(.center)
@@ -138,24 +145,21 @@ struct RelativeView: View {
     }
 }
 
-/// The pieces of the Carnet, to choose the one that answers.
-private struct RelativePiecePicker: View {
+/// Pieces of the Carnet, to choose the one that answers (the relative, the confrontation).
+struct PiecePicker: View {
     let session: GameSession
+    let title: String
+    let pieces: [NotebookEntry]
+    let identifier: String
     let onChoose: (ItemRef) -> Void
     let onCancel: () -> Void
-
-    /// The filed pieces not shown yet for the open question.
-    static func pieces(_ game: Investigation) -> [NotebookEntry] {
-        guard let question = game.openQuestion else { return [] }
-        return game.notebook.filter { !game.relativeAnswers.contains(RelativeAnswer(question: question.id, piece: $0.ref)) }
-    }
 
     var body: some View {
         let game = session.game
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(L10n.t("relative.choose"))
+                    Text(title)
                         .font(Trace.Fonts.nameLarge)
                         .foregroundStyle(Trace.Colors.ink)
                         .fixedSize(horizontal: false, vertical: true)
@@ -164,7 +168,7 @@ private struct RelativePiecePicker: View {
                     Button(L10n.t("relative.cancel"), action: onCancel)
                         .buttonStyle(TextLinkStyle(onPaper: true))
                 }
-                ForEach(Self.pieces(game)) { entry in
+                ForEach(pieces) { entry in
                     Button { onChoose(entry.ref) } label: {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(PieceFormat.caption(entry.ref, in: game))
@@ -182,7 +186,7 @@ private struct RelativePiecePicker: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityIdentifier("relative.piece.\(entry.ref)")
+                    .accessibilityIdentifier("\(identifier).\(entry.ref)")
                 }
             }
             .padding(18)
