@@ -239,6 +239,8 @@ public enum Theme {
         /// The locked app's icon above the keypad.
         public static let lockGlyph: CGFloat = 64
         public static let photoBubble: CGFloat = 230
+        /// A portrait photo in a conversation stays short enough to keep its text in view.
+        public static let photoBubbleHeight: CGFloat = 260
         public static let unreadDot: CGFloat = 7
     }
 

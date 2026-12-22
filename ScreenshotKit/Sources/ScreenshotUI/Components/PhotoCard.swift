@@ -153,7 +153,7 @@ struct PhotoBubbleCard: View {
             Image(uiImage: picture)
                 .resizable()
                 .scaledToFit()
-                .frame(maxWidth: Theme.Size.photoBubble)
+                .frame(maxWidth: Theme.Size.photoBubble, maxHeight: Theme.Size.photoBubbleHeight)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
                 .accessibilityLabel(Text(photo.caption))
         } else {

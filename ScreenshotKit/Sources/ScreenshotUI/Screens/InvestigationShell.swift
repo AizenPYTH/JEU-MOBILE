@@ -465,7 +465,7 @@ struct InvestigationRim: View {
                 .shadow(color: Trace.Shadow.print.color, radius: 3, y: 2)
         )
         .overlay(alignment: .topTrailing) {
-            // The time an action just cost (« −8 s »), astride the label's corner.
+            // The time an action just cost (« −8 s »), above the label's corner: the digits stay readable.
             if let cost = session.lastCost {
                 Text(L10n.f("bar.cost", cost.seconds))
                     .font(Trace.Fonts.pieceNumber)
@@ -474,7 +474,7 @@ struct InvestigationRim: View {
                     .padding(.horizontal, 5)
                     .padding(.vertical, 2)
                     .background(Rectangle().fill(Trace.Colors.label).shadow(color: Trace.Shadow.print.color, radius: 2, y: 1))
-                    .alignmentGuide(.top) { d in d.height / 2 }
+                    .alignmentGuide(.top) { d in d.height - 3 }
                     .alignmentGuide(.trailing) { d in d.width / 2 }
                     .id(cost.id)
                     .transition(.opacity)

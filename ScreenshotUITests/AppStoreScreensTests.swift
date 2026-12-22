@@ -28,10 +28,40 @@ final class AppStoreScreensTests: XCTestCase {
 
     private func tap(_ id: String) {
         let target = element(id)
-        XCTAssertTrue(target.waitForExistence(timeout: 12), "Missing: \(id)")
-        for _ in 0..<10 where !target.isHittable { app.swipeUp(velocity: .slow) }
+        clearBanner()
+        // Lists are lazy: a row further down does not exist until it is scrolled to.
+        if !target.waitForExistence(timeout: 6) || !target.isHittable {
+            for _ in 0..<10 where !(target.exists && target.isHittable) { app.swipeUp(velocity: .slow) }
+        }
+        XCTAssertTrue(target.exists, "Missing: \(id)")
         XCTAssertTrue(target.isHittable, "Hors écran : \(id)")
         target.tap()
+    }
+
+    /// A live notification would cover the capture.
+    private func clearBanner() {
+        let banner = app.buttons["banner.open"]
+        if banner.exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)).tap()
+            _ = banner.waitForNonExistence(timeout: 6)
+        }
+    }
+
+    /// Once the time penalty and any notification are gone.
+    private func snapCalm(_ name: String) {
+        sleep(3)
+        for _ in 0..<8 where element("phone.banner").exists { sleep(1) }
+        snap(name)
+    }
+
+    /// Long press on a message: it goes into the file, the slip is on screen.
+    private func fileMessage(_ conversation: String, _ message: String) {
+        openApp("messages")
+        tap("conversation.\(conversation)")
+        let bubble = element("message.\(message)")
+        XCTAssertTrue(bubble.waitForExistence(timeout: 6), "Missing: \(message)")
+        bubble.press(forDuration: 1)
+        XCTAssertTrue(element("filing.confirm").waitForExistence(timeout: 5), "Missing: fiche")
     }
 
     private func openApp(_ id: String) {
@@ -57,18 +87,20 @@ final class AppStoreScreensTests: XCTestCase {
         openApp("messages")
         snap("4-messages")
         tap("conversation.c_group")
-        snap("4b-conversation")
+        snapCalm("4b-conversation")
         openApp("photos")
-        snap("5-photos")
+        // Past the evening of the case: the gallery is shot on its everyday pictures.
+        app.swipeUp()
+        snapCalm("5-photos")
         tap("photo.p_b07")
-        snap("5b-photo")
-        openApp("messages")
-        tap("conversation.c_maman")
-        let message = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "message.")).allElementsBoundByIndex.last { $0.isHittable }
-        message?.press(forDuration: 1)
-        snap("6a-versement")
-        if element("filing.confirm").waitForExistence(timeout: 3) { element("filing.confirm").tap() }
+        snapCalm("5b-photo")
+        fileMessage("c_karim", "m_c_karim_010")
+        snapCalm("6a-versement")
+        element("filing.confirm").tap()
+        fileMessage("c_group", "m_c_group_037")
+        element("filing.confirm").tap()
+        fileMessage("c_lucas", "m_c_lucas_025")
+        element("filing.confirm").tap()
         sleep(1)
         tap("phone.carnet")
         XCTAssertTrue(element("notebook.title").waitForExistence(timeout: 6), "Missing: Carnet")

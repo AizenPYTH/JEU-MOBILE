@@ -23,6 +23,8 @@ struct Pinnable: ViewModifier {
     let session: GameSession
     var radius: CGFloat = Theme.Radius.lg
     var selectOnTap = true
+    /// Whether a tall element may be a whole screen (a note, a mail). A long message never is.
+    var canBeScreen = true
     @GestureState(resetTransaction: Transaction(animation: .easeOut(duration: 0.15))) private var legacyPressing = false
     @State private var touching = false
     private var pressing: Bool { legacyPressing || touching }
@@ -38,7 +40,7 @@ struct Pinnable: ViewModifier {
         let number = session.game.pieceNumber(of: ref)
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         let isSelected = session.selected == ref
-        let screen = frame.height > pinnableScreenHeight
+        let screen = canBeScreen && frame.height > pinnableScreenHeight
         let inside = frame.height >= pinnableLargeHeight
         let grows = pressing && !screen && !reduceMotion
         content
@@ -84,7 +86,7 @@ struct Pinnable: ViewModifier {
             .animation(.easeOut(duration: 0.15), value: isSelected)
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { newFrame in
                 frame = newFrame
-                if session.selected == ref, newFrame.height <= pinnableScreenHeight {
+                if session.selected == ref, !canBeScreen || newFrame.height <= pinnableScreenHeight {
                     anchor?.place(ref, at: newFrame)
                 }
             }
@@ -157,9 +159,9 @@ extension View {
     /// screen, a grid photo, a whole screen).
     @ViewBuilder
     func pinnable(_ ref: ItemRef, session: GameSession, radius: CGFloat = Theme.Radius.lg, enabled: Bool = true,
-                  selectOnTap: Bool = true) -> some View {
+                  selectOnTap: Bool = true, canBeScreen: Bool = true) -> some View {
         if enabled {
-            modifier(Pinnable(ref: ref, session: session, radius: radius, selectOnTap: selectOnTap))
+            modifier(Pinnable(ref: ref, session: session, radius: radius, selectOnTap: selectOnTap, canBeScreen: canBeScreen))
         } else {
             self
         }

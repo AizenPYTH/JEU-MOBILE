@@ -475,7 +475,7 @@ struct MessageBubble: View {
                 if spotlight { CoachRing(radius: Theme.Radius.bubble) }
             }
             .pinnable(ItemRef(.message, message.id), session: session, radius: Theme.Radius.bubble,
-                      enabled: visible.state != .removedBySender)
+                      enabled: visible.state != .removedBySender, canBeScreen: false)
             if visible.state == .recovered {
                 Text(L10n.t("messages.recovered"))
                     .font(Theme.Fonts.dataSmall)

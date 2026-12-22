@@ -123,6 +123,8 @@ jobs:
                           shutil.copy(os.path.join(src, f), os.path.join(out, f"{prefix}--{name}.png"))
           PY
           grep -E "Test Case .*(passed|failed)|error:|Missing:|XCTAssert|crash|Crash|Executed" "$RUNNER_TEMP/uitests.log" > "$OUT/results.txt" || true
+          # What the test was doing just before each failure.
+          grep -B 45 "error: -" "$RUNNER_TEMP/uitests.log" | cut -c1-220 > "$OUT/failures.txt" || true
           echo "commit ${{ github.sha }}" >> "$OUT/results.txt"
           cd "$OUT"
           git init -q -b ci/ui-screenshots
