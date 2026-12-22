@@ -1164,7 +1164,7 @@
        "text": "Solène, c'est Béa. Agathe te cherche partout. Dis-moi que t'es pas sur la route, avec ce brouillard, on voit même pas le bout du capot. Rappelle-moi dès que tu captes. Dès que tu captes, hein.",
        "unread": true,
        "voice": {
-        "seconds": 13,
+        "seconds": 12,
         "audio": "vm_005_beatrice",
         "tone": "essoufflée, dehors dans le froid"
        }

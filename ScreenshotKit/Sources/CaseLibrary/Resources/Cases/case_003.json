@@ -949,7 +949,7 @@
        "text": "Jeanne, c'est Mamie. J'ai appuyé sur le petit micro, j'espère que c'est bien ça. Ta mère cherche un avion. Toi, reste près de ton frère. Et mange quelque chose, ma chérie. Même un peu.",
        "unread": true,
        "voice": {
-        "seconds": 16,
+        "seconds": 13,
         "audio": "vm_003_mamie",
         "tone": "âgée, lente, tendre"
        }

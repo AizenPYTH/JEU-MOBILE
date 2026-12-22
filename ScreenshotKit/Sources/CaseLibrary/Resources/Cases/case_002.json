@@ -534,7 +534,7 @@
        "text": "Clem, je suis dans la voiture, là, j'arrive au Silo. T'as intérêt à m'engueuler parce que je me suis inquiétée pour rien. Décroche. Juste une fois, décroche.",
        "unread": true,
        "voice": {
-        "seconds": 13,
+        "seconds": 11,
         "audio": "vm_002_anais",
         "tone": "en voiture, elle se retient de paniquer"
        }
@@ -1622,7 +1622,7 @@
        "text": "Clémence, c'est papa. Bon… je ne sais jamais si ça enregistre, ce truc. Je garde le téléphone dans la main, alors tu m'appelles quand tu veux, ma grande. Voilà. C'était papa.",
        "unread": true,
        "voice": {
-        "seconds": 15,
+        "seconds": 13,
         "audio": "vm_002_papa",
         "tone": "maladroit avec le téléphone, digne"
        }

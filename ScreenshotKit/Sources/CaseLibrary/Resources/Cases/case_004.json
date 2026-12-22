@@ -1143,7 +1143,7 @@
        "text": "Salo, je sais que t'as dit demain, mais je tourne en rond. Y a des gens qui écrivent n'importe quoi sur toi. Les lis pas, d'accord ? Appelle-moi. Même à trois heures du matin.",
        "unread": true,
        "voice": {
-        "seconds": 14,
+        "seconds": 10,
         "audio": "vm_004_camille",
         "tone": "chuchote, un enfant dort à côté"
        }
