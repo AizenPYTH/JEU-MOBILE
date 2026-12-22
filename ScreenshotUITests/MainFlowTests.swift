@@ -124,16 +124,26 @@ final class MainFlowTests: XCTestCase {
     private func file(_ target: XCUIElement, _ name: String) {
         dismissUrgentBanner()
         let confirm = element("filing.confirm")
+        bringBelowHeader(target)
         target.press(forDuration: 0.9)
         if !confirm.waitForExistence(timeout: 4) {
             snap("retry-verser-\(name)")
             dismissUrgentBanner()
+            bringBelowHeader(target)
             target.press(forDuration: 1.2)
         }
         wait(confirm, 5, "feuille « Pièce versée au dossier »")
         snap(name)
         if confirm.exists { confirm.tap() }
         XCTAssertTrue(confirm.waitForNonExistence(timeout: 5), "La feuille de versement ne se ferme pas")
+    }
+
+    /// Half a tall bubble can be under the conversation's header, where a press on its middle is lost.
+    private func bringBelowHeader(_ target: XCUIElement) {
+        for _ in 0..<4 where target.exists && target.frame.midY < app.frame.height * 0.2 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.4))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.6)))
+        }
     }
 
     /// The main way (§6-04): a tap selects the element, « + Verser au dossier » appears under it.
