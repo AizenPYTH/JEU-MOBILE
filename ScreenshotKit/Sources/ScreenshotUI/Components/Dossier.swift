@@ -375,12 +375,23 @@ struct EvidenceVignette: View {
     let ref: ItemRef
     let game: Investigation
     var height: CGFloat = 86
+    @Environment(\.caseNumber) private var caseNumber
 
     var body: some View {
         Group {
             switch ref.kind {
             case .photo, .photoInfo:
-                if let photo = game.index.photo(ref.id) {
+                if let photo = game.index.photo(ref.id), let picture = ArtLibrary.photo(case: caseNumber, photo) {
+                    Color.clear
+                        .frame(maxWidth: .infinity)
+                        .frame(height: height)
+                        .overlay(Image(uiImage: picture).resizable().scaledToFill())
+                        .clipped()
+                        .padding(4)
+                        .background(Trace.Colors.photoBorder)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text(photo.caption))
+                } else if let photo = game.index.photo(ref.id) {
                     slip(text: photo.caption, from: L10n.t("item.photo"), symbol: PhotoFormat.symbol(photo))
                 } else {
                     slip(text: PieceFormat.preview(ref, in: game), from: nil)

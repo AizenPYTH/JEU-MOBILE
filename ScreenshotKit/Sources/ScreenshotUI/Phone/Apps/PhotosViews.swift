@@ -32,7 +32,7 @@ struct PhotosGridView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("photo.\(photo.id)")
                                 .pinnable(ItemRef(.photo, photo.id), session: session, radius: 0, selectOnTap: false)
-                                Divider().overlay(Theme.Colors.line1).padding(.leading, 72)
+                                Divider().overlay(Theme.Colors.line1).padding(.leading, 100)
                             }
                         }
                     } header: {

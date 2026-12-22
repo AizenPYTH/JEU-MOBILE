@@ -4,7 +4,7 @@ import CaseEngine
 import CaseLibrary
 
 /// The art catalogue (`ScreenshotUI/Resources/Art.xcassets`) is matched to the cases by file name only:
-/// `portrait_<NNN>_<contactId>` / `avatar_<NNN>_<contactId>`. These tests check that chain —
+/// `portrait_<NNN>_<contactId>` / `avatar_<NNN>_<contactId>` / `photo_<NNN>_<photoId>`. These tests check that chain —
 /// asset present → name → case and contact that exist → right person → right size — so a renamed
 /// contact in a case script never leaves an orphan picture. Missing pictures are fine (initials).
 @Suite("Art assets")
@@ -94,10 +94,15 @@ struct ArtAssetsTests {
                 continue
             }
             let parts = set.name.split(separator: "_", maxSplits: 2).map(String.init)
-            try #require(parts.count == 3 && ["portrait", "avatar"].contains(parts[0]), "Unexpected asset name \(set.name)")
-            #expect(set.group == (parts[0] == "portrait" ? "Portraits" : "Avatars"), "\(set.name) in \(set.group)")
+            let groups = ["portrait": "Portraits", "avatar": "Avatars", "photo": "Photos"]
+            try #require(parts.count == 3 && groups[parts[0]] != nil, "Unexpected asset name \(set.name)")
+            #expect(set.group == groups[parts[0]], "\(set.name) in \(set.group)")
             let file = cases.first { String(format: "%03d", $0.number) == parts[1] }
             let caseFile = try #require(file, "\(set.name): no case #\(parts[1])")
+            if parts[0] == "photo" {
+                #expect(caseFile.devices.flatMap(\.photos).contains { $0.id == parts[2] }, "\(set.name): no such photo")
+                continue
+            }
             let contacts = caseFile.devices.flatMap(\.contacts)
             #expect(contacts.contains { $0.id == parts[2] }, "\(set.name): no contact « \(parts[2]) » in case #\(parts[1])")
         }
@@ -111,7 +116,12 @@ struct ArtAssetsTests {
                 continue
             }
             let size = try #require(try Self.jpegSize(set.file), "\(set.name) is not a JPEG")
-            let expected = set.name.hasPrefix("avatar_") ? (512, 512) : (1024, 1280)
+            if set.name.hasPrefix("photo_") {
+                #expect([size.width, size.height].sorted() == [900, 1200], "\(set.name): \(size.width)×\(size.height)")
+                #expect(try Data(contentsOf: set.file).count < 450_000, "\(set.name) is too heavy")
+                continue
+            }
+            let expected = set.name.hasPrefix("avatar_") ? (256, 256) : (480, 600)
             #expect(size.width == expected.0 && size.height == expected.1, "\(set.name): \(size.width)×\(size.height)")
         }
     }
@@ -123,11 +133,29 @@ struct ArtAssetsTests {
         #expect(missing.isEmpty, "Missing design assets: \(missing)")
     }
 
-    /// No person is pictured: the generated portraits of the art pack are gone (the game shows
-    /// initials), and no photo either: only design assets remain.
-    @Test func noPortraitOfAPerson() throws {
-        for set in try Self.imageSets() {
-            #expect(Self.designAssets.keys.contains(set.name), "\(set.name) is not a design asset")
+    /// The ids of the photos of a case that have a picture.
+    static func pictures(of file: CaseFile) throws -> Set<String> {
+        let prefix = "photo_" + String(format: "%03d", file.number) + "_"
+        return Set(try imageSets().map(\.name).filter { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) })
+    }
+
+    /// An illustrated case is illustrated in full: 8 pictures at most (5 in ALIBI), every photo that is
+    /// not a text has its picture, and every suspect has a face, on paper and in the phone.
+    @Test func illustratedCasesAreComplete() throws {
+        let names = Set(try Self.imageSets().map(\.name))
+        var illustrated = 0
+        for file in try CaseLibrary.loadCases() {
+            let pictures = try Self.pictures(of: file)
+            guard !pictures.isEmpty else { continue }
+            illustrated += 1
+            #expect(pictures.count <= (file.isAlibi ? 5 : 8), "\(file.id): \(pictures.count) pictures")
+            let expected = Set(file.devices.flatMap(\.photos).filter { ($0.lines ?? []).isEmpty }.map(\.id))
+            #expect(pictures == expected, "\(file.id): \(pictures.symmetricDifference(expected).sorted())")
+            for suspect in file.suspects {
+                let key = String(format: "%03d", file.number) + "_" + suspect.contact
+                #expect(names.contains("portrait_" + key) && names.contains("avatar_" + key), "\(key)")
+            }
         }
+        #expect(illustrated >= 1)
     }
 }

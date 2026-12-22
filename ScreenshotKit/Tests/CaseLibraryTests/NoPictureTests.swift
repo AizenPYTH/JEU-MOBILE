@@ -3,18 +3,17 @@ import Testing
 import CaseEngine
 import CaseLibrary
 
-/// The phones show no picture (decision of the project owner): no real photo, no AI image, no drawing.
-/// A photo is a card of text, so whatever a clue relied on has to be written.
-@Suite("No picture in the phones")
+/// The photos of a phone: a few generated pictures per case (scripts/images), never a stock photo nor
+/// a drawing; documents and screenshots are text. Whatever a clue relies on is also written, so the
+/// game stays playable without seeing the pictures (VoiceOver).
+@Suite("Photos of the phones")
 struct NoPictureTests {
     static let sources = LegacyWordsTests.repositoryRoot.appendingPathComponent("ScreenshotKit/Sources")
 
-    @Test func noPictureFileNorPainter() throws {
+    @Test func noPainterNorStockPhoto() throws {
         let walker = FileManager.default.enumerator(at: Self.sources, includingPropertiesForKeys: nil)
         var scanned = 0
         while let url = walker?.nextObject() as? URL {
-            #expect(!url.path.contains("Art.xcassets/Photos"), "\(url.lastPathComponent)")
-            #expect(!url.lastPathComponent.contains("_photo_"), "\(url.lastPathComponent)")
             guard url.pathExtension == "swift" else { continue }
             scanned += 1
             let text = try String(contentsOf: url, encoding: .utf8)
@@ -53,7 +52,10 @@ struct NoPictureTests {
             let evidence = Set(file.evidence.flatMap(\.refs).filter { $0.kind == .photo || $0.kind == .photoInfo }.map(\.id))
             let noise = Double(photos.filter { !evidence.contains($0.id) }.count) / Double(max(1, photos.count))
             #expect(photos.count <= 36, "\(file.id): \(photos.count) photos")
-            #expect(noise > 0.7, "\(file.id): only \(Int(noise * 100)) % of the photos are noise")
+            // With 8 pictures at most, clues weigh more in the gallery; the phone as a whole stays above
+            // 70 % of noise (ShippedCasesTests).
+            let illustrated = try !ArtAssetsTests.pictures(of: file).isEmpty
+            #expect(noise > (illustrated ? 0.6 : 0.7), "\(file.id): only \(Int(noise * 100)) % of the photos are noise")
         }
     }
 

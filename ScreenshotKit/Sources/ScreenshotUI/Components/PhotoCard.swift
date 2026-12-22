@@ -2,16 +2,16 @@
 import SwiftUI
 import CaseEngine
 
-/// The phones show no picture at all (decision of the project owner): a photo is a sober card —
-/// a symbol, its caption, its date and where it comes from. Documents and screenshots keep their
-/// legible text. What a careful look reveals stays behind « Analyser », as before.
+/// A photo of the seized phone: its picture when there is one (`ArtLibrary.photo`), its caption, date
+/// and source. Documents and screenshots are legible text. What a careful look reveals in words
+/// stays behind « Analyser ». Without a picture, a symbol stands for the subject.
 enum PhotoFormat {
     /// The SF Symbol of a photo's subject. Generic on purpose: it says what kind of picture it is,
     /// never what matters in it.
     static func symbol(_ photo: Photo) -> String {
         switch photo.style {
         case .screenshot: return "iphone"
-        case .document: return photo.scene == "receipt" ? "receipt" : "doc.text"
+        case .document: return photo.scene == "receipt" ? "doc.plaintext" : "doc.text"
         case .blurry: return "camera.metering.unknown"
         default: break
         }
@@ -39,7 +39,7 @@ enum PhotoFormat {
         case "park", "forest": return "tree"
         case "plant": return "leaf"
         case "document": return "doc.text"
-        case "receipt": return "receipt"
+        case "receipt": return "doc.plaintext"
         case "screenshot": return "iphone"
         case "beach": return "beach.umbrella"
         case "snow": return "snowflake"
@@ -66,14 +66,24 @@ enum PhotoFormat {
 struct PhotoTile: View {
     let photo: Photo
     var size: CGFloat = 44
+    @Environment(\.caseNumber) private var caseNumber
 
     var body: some View {
-        RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+        let picture = ArtLibrary.photo(case: caseNumber, photo)
+        let shape = RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous)
+        shape
             .fill(Theme.Colors.bgElevated)
-            .overlay(Image(systemName: PhotoFormat.symbol(photo))
-                .font(.system(size: size * 0.42))
-                .foregroundStyle(Theme.Colors.textSecondary))
+            .overlay {
+                if let picture {
+                    Image(uiImage: picture).resizable().scaledToFill()
+                } else {
+                    Image(systemName: PhotoFormat.symbol(photo))
+                        .font(.system(size: size * 0.42))
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                }
+            }
             .frame(width: size, height: size)
+            .clipShape(shape)
             .accessibilityHidden(true)
     }
 }
@@ -107,7 +117,7 @@ struct PhotoRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.s4) {
-            PhotoTile(photo: photo)
+            PhotoTile(photo: photo, size: 72)
             VStack(alignment: .leading, spacing: 2) {
                 Text(photo.caption)
                     .font(Theme.Fonts.callout)
@@ -136,8 +146,22 @@ struct PhotoRow: View {
 /// player reads it in Photos, like before.
 struct PhotoBubbleCard: View {
     let photo: Photo
+    @Environment(\.caseNumber) private var caseNumber
 
     var body: some View {
+        if let picture = ArtLibrary.photo(case: caseNumber, photo) {
+            Image(uiImage: picture)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: Theme.Size.photoBubble)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
+                .accessibilityLabel(Text(photo.caption))
+        } else {
+            card
+        }
+    }
+
+    private var card: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s3) {
             HStack(alignment: .top, spacing: Theme.Spacing.s3) {
                 PhotoTile(photo: photo, size: 36)
@@ -169,11 +193,21 @@ struct PhotoBubbleCard: View {
 struct PhotoSheet: View {
     let photo: Photo
     let game: Investigation
+    @Environment(\.caseNumber) private var caseNumber
 
     var body: some View {
+        let picture = ArtLibrary.photo(case: caseNumber, photo)
         VStack(alignment: .leading, spacing: Theme.Spacing.s4) {
+            if let picture {
+                Image(uiImage: picture)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous))
+                    .accessibilityHidden(true)
+            }
             HStack(spacing: Theme.Spacing.s4) {
-                PhotoTile(photo: photo, size: 56)
+                if picture == nil { PhotoTile(photo: photo, size: 56) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(PhoneFormat.longDayCapitalized(photo.takenAt))
                         .font(Theme.Fonts.headline)
@@ -194,7 +228,7 @@ struct PhotoSheet: View {
                     .overlay(RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous).strokeBorder(Theme.Colors.line2))
             }
         }
-        .padding(Theme.Spacing.s5)
+        .padding(picture == nil ? Theme.Spacing.s5 : Theme.Spacing.s3)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous).fill(Theme.Colors.bgSurface))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous).strokeBorder(Theme.Colors.line2))
@@ -206,12 +240,21 @@ struct PhotoSheet: View {
 struct PhotoStampTile: View {
     let photo: Photo
     var size: CGFloat = 48
+    @Environment(\.caseNumber) private var caseNumber
 
     var body: some View {
-        Image(systemName: PhotoFormat.symbol(photo))
-            .font(.system(size: size * 0.42))
-            .foregroundStyle(Trace.Colors.ink2)
+        Color.clear
             .frame(width: size, height: size)
+            .overlay {
+                if let picture = ArtLibrary.photo(case: caseNumber, photo) {
+                    Image(uiImage: picture).resizable().scaledToFill()
+                } else {
+                    Image(systemName: PhotoFormat.symbol(photo))
+                        .font(.system(size: size * 0.42))
+                        .foregroundStyle(Trace.Colors.ink2)
+                }
+            }
+            .clipped()
             .background(Trace.Colors.paperCardLight)
             .overlay(Rectangle().strokeBorder(Trace.Colors.notebookHairline, lineWidth: 1))
             .accessibilityHidden(true)
@@ -222,11 +265,20 @@ struct PhotoStampTile: View {
 struct PhotoSlip: View {
     let photo: Photo
     var compact = true
+    @Environment(\.caseNumber) private var caseNumber
 
     var body: some View {
+        let picture = compact ? nil : ArtLibrary.photo(case: caseNumber, photo)
         VStack(alignment: .leading, spacing: 8) {
+            if let picture {
+                Image(uiImage: picture).resizable().scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: 320)
+                    .padding(6)
+                    .background(Trace.Colors.photoBorder)
+                    .accessibilityHidden(true)
+            }
             HStack(alignment: .top, spacing: 10) {
-                PhotoStampTile(photo: photo, size: compact ? 40 : 52)
+                if picture == nil { PhotoStampTile(photo: photo, size: compact ? 40 : 52) }
                 Text(photo.caption)
                     .font(Trace.Fonts.callout)
                     .foregroundStyle(Trace.Colors.ink)

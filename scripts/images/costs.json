@@ -1,0 +1,195 @@
+{
+  "budget_usd": 20,
+  "total_usd": 0.30903,
+  "calls": [
+    {
+      "case": "test",
+      "id": "test",
+      "take": 1,
+      "model": "gpt-image-2.6-sunburst",
+      "output_tokens": 1449,
+      "input_tokens": 56,
+      "usd": 0.04392
+    },
+    {
+      "case": "test",
+      "id": "test",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 439,
+      "input_tokens": 88,
+      "usd": 0.01387
+    },
+    {
+      "case": "case_001",
+      "id": "p_parking",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 151,
+      "usd": 0.01345
+    },
+    {
+      "case": "case_001",
+      "id": "p_karim_desk",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 158,
+      "usd": 0.0135
+    },
+    {
+      "case": "case_001",
+      "id": "p_emma_couch",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 156,
+      "usd": 0.01349
+    },
+    {
+      "case": "case_001",
+      "id": "p_sarah_jade",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 146,
+      "usd": 0.01341
+    },
+    {
+      "case": "case_001",
+      "id": "p_lucas_car",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 144,
+      "usd": 0.01339
+    },
+    {
+      "case": "case_001",
+      "id": "p_bar_selfie",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 159,
+      "usd": 0.01351
+    },
+    {
+      "case": "case_001",
+      "id": "p_vernissage",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 155,
+      "usd": 0.01348
+    },
+    {
+      "case": "case_001",
+      "id": "p_b07",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 140,
+      "usd": 0.01336
+    },
+    {
+      "case": "case_001",
+      "id": "portrait_karim",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 150,
+      "usd": 0.01254
+    },
+    {
+      "case": "case_001",
+      "id": "portrait_sarah",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 144,
+      "usd": 0.01249
+    },
+    {
+      "case": "case_001",
+      "id": "portrait_lucas",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 151,
+      "usd": 0.01255
+    },
+    {
+      "case": "case_001",
+      "id": "portrait_emma",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 152,
+      "usd": 0.01256
+    },
+    {
+      "case": "case_001",
+      "id": "p_parking",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 177,
+      "usd": 0.01366
+    },
+    {
+      "case": "case_001",
+      "id": "portrait_sarah",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 143,
+      "usd": 0.01248
+    },
+    {
+      "case": "case_001",
+      "id": "p_emma_couch",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 197,
+      "usd": 0.01382
+    },
+    {
+      "case": "case_001",
+      "id": "p_lucas_car",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 158,
+      "usd": 0.0135
+    },
+    {
+      "case": "case_001",
+      "id": "portrait_karim",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 162,
+      "usd": 0.01264
+    },
+    {
+      "case": "case_001",
+      "id": "p_lucas_car",
+      "take": 3,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 184,
+      "usd": 0.01371
+    },
+    {
+      "case": "case_001",
+      "id": "p_parking",
+      "take": 3,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 183,
+      "usd": 0.0137
+    }
+  ]
+}

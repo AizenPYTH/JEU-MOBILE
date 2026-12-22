@@ -1,0 +1,140 @@
+{
+  "settings": {
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "medium",
+    "budget_usd": 20,
+    "style_photo": "An ordinary, unretouched photo from someone's phone camera roll. Mundane and unposed, imperfect framing, natural phone-camera exposure and noise, real wear and clutter, no cinematic look, no colour grading.",
+    "style_portrait": "An ordinary, unretouched phone photo of a fictional adult, head and shoulders, the whole head in the frame. Real skin with pores, small asymmetries and blemishes, everyday clothes, no beauty retouching, no studio look, no colour grading.",
+    "avoid": "No readable text, no logo, no brand badge, no watermark, no border."
+  },
+  "images": [
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_emma_couch",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Taken by someone lying in bed under the duvet, in a Marseille flat in early September: a rumpled mustard-and-white duvet over their stretched legs, a steaming mug on a wooden tray, at the foot of the bed a small television switched on, showing a blurred landscape. Beside the television a tall French window with inward-opening casements and louvred wooden shutters folded back: outside it is plainly still daytime, bright pale-blue sky with a little warm light on the pale stucco façade and terracotta canal-tile roof opposite, leafy green plane tree. The room lamp is off. No person visible apart from the shape of legs under the duvet.",
+      "take": 2
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_parking",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Night, 10 pm, a nearly empty commercial harbour car park on dry cracked asphalt, orange sodium lamps, a long concrete warehouse on the left side. In the middle distance, about a tenth of the picture wide and passing under a lamp, a medium-grey French five-door supermini of the mid-2010s with a soft rounded body, seen from behind, is driving away toward the open exit gate, red tail lights on, licence plate too blurred to read. Taken standing, at arm's length, slightly tilted, grainy black sky, lamp flare. Nobody in sight.",
+      "take": 2
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_sarah_jade",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A back-garden birthday party late in the evening, shot with the phone's hard flash from the end of a long table: in the foreground a half-eaten chocolate cake, paper plates, coloured balloons tied to the table; behind, about twenty guests of all ages chatting in small groups, mostly turned away or out of focus, strings of small bulbs between two trees, black night beyond the hedge.",
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_karim_desk",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The reception counter of a modest two-star hotel at night, taken from the end of the counter looking along it: a worn dark wooden counter, a computer screen glowing blue-white at an angle with an unreadable booking grid, a brass counter bell, a paper coffee cup, room keys with plain tags hanging in a row on a board on the wall behind. Cold ceiling light, the small lobby with two armchairs is empty, glass front door black with night.",
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_lucas_car",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Late morning, hard summer sun: a small medium-grey French five-door supermini of the mid-2010s, soft rounded body, low sloping roof, rear door handle hidden in the black window pillar, plain black lower door trim, freshly washed. Parked sideways in front of the open roller door of a small neighbourhood garage in the south of France, seen from the side at standing height, no licence plate visible from this angle, plain wheel covers. An oil-stained forecourt, a stack of tyres, a red trolley jack, short hard shadows, washed-out blue sky.",
+      "take": 3
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_vernissage",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The opening night of an amateur photography show in a small white-walled community room, taken from the very back over people's shoulders: a dozen visitors in their twenties to sixties, all seen from behind, looking at a row of framed black-and-white landscape prints in light wood frames. Neutral white ceiling spotlights, grey concrete floor, plastic champagne glasses on a trestle table at the edge of the frame, one blurred shoulder in the foreground.",
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_bar_selfie",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Looking straight down, from someone standing up, on a round zinc café terrace table at dusk, blue hour: six half-drunk glasses of beer and wine, a bowl of olives, two phones lying face down, a set of keys. Around the table the seats of metal chairs, a navy work jacket hung on the back of one of them, one chair empty and pushed in. Only a forearm and two knees of the people sitting are visible at the edges.",
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "p_b07",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Very close, crouching on a stair landing in the afternoon: a ginger cat curled up asleep on a worn coir doormat in front of an old green-painted apartment door, sun patch from a stairwell window falling across its back, red terracotta hexagonal floor tiles, chipped paint. The cat fills most of the frame, one ear cut off by the edge.",
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "portrait_emma",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 28, chestnut hair loosely tied back with strands coming out, freckles, grey-green eyes, light smile with closed lips. Overcast daylight in a street, in front of a rough ochre wall, body turned slightly to the right and face to the camera, taken by a friend from slightly above. Dark green raincoat, no make-up.",
+      "face": [
+        180,
+        60,
+        800
+      ],
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "portrait_lucas",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 27, stocky, short curly brown hair, two-day stubble, a slightly crooked nose, laughing and squinting into the sun. Beach promenade late in the afternoon, low golden side light, wind, blurred sea behind, taken from slightly below at arm's length by himself. Faded blue t-shirt, sunburnt cheeks.",
+      "face": [
+        140,
+        40,
+        820
+      ],
+      "take": 1
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "portrait_sarah",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 27 with a straight black chin-length bob and fringe, thin gold metal glasses with complete unbroken rims, brown eyes, looking away to the left out of frame with a thoughtful face, three-quarter profile. Inside a café on a rainy day, warm tungsten bulbs, wet window behind. Burgundy wool jumper.",
+      "face": [
+        170,
+        60,
+        820
+      ],
+      "take": 2
+    },
+    {
+      "case": "case_001",
+      "number": "001",
+      "id": "portrait_karim",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 30 of Algerian descent, slim face, short black hair with a slightly receding hairline, neat short beard, a warm half-smile showing he was just laughing, eyes to the camera. Taken by a friend across a table in a shaded garden at noon, green dappled light, body leaning on one elbow, taken from slightly below. Open checked shirt over a white t-shirt.",
+      "face": [
+        240,
+        110,
+        780
+      ],
+      "take": 2
+    }
+  ]
+}

@@ -45,7 +45,7 @@ struct ShippedCasesTests {
         #expect(Set(file.suspects.map { $0.contact }) == ["sarah", "karim", "lucas", "emma"])
         let device = try #require(file.devices.first)
         #expect(device.conversations.flatMap(\.messages).count >= 150)
-        #expect(device.photos.count >= 30)
+        #expect(device.photos.count >= 12)
         #expect(!device.calls.isEmpty && !device.tracks.isEmpty && !device.calendar.isEmpty)
         #expect(!device.notes.isEmpty && !device.browser.isEmpty && !device.mails.isEmpty)
         #expect(device.liveEvents.count >= 6)

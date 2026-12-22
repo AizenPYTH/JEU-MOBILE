@@ -1057,6 +1057,41 @@ final class MainFlowTests: XCTestCase {
         snap("H23-bureau-depuis-hub")
     }
 
+    // MARK: - Pictures
+
+    /// The pictures of case #001 as the player meets them: the case file, the gallery, a conversation,
+    /// a photo opened, the filed piece, the suspects of the Carnet.
+    func testPicturesOfTheFirstCase() {
+        startCase()
+        openApp("contacts")
+        sleep(1)
+        snap("P1-contacts")
+        openApp("photos")
+        wait(element("app.title"), 5, "Photos")
+        sleep(1)
+        snap("P2-galerie")
+        for (id, shot) in [("p_karim_desk", "P3-comptoir"), ("p_parking", "P4-parking"), ("p_emma_couch", "P5-chambre")] {
+            let photo = element("photo.\(id)")
+            scrollTo(photo)
+            tap(photo, id, expecting: element("photo.analyze"))
+            sleep(1)
+            snap(shot)
+            openApp("photos")
+        }
+        openApp("messages")
+        tap(element("conversation.c_group"), "groupe", expecting: element("message.m_c_group_033"))
+        scrollTo(element("message.m_c_group_033"))
+        sleep(1)
+        snap("P6-conversation")
+        file(element("message.m_c_group_033"), "P7-versement")
+        openCarnet()
+        sleep(1)
+        snap("P8-carnet-pieces")
+        element("notebook.tab.suspects").tap()
+        sleep(1)
+        snap("P9-carnet-suspects")
+    }
+
     // MARK: - Voice messages and the victim's relative
 
     /// A voice message costs time once and shows its transcript; then the relative writes, and a

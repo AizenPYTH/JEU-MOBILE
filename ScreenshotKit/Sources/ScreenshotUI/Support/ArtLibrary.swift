@@ -7,8 +7,9 @@ import CaseEngine
 /// refers to them. Every lookup can fail: the views then keep their current rendering (initials).
 ///
 /// Names (handoff « Pack personnages » §7):
-///   portrait_<NNN>_<contactId>   case file ID photo, 1024 × 1280 — paper only
-///   avatar_<NNN>_<contactId>     informal photo, 512 × 512 — inside the phone only
+///   portrait_<NNN>_<contactId>   case file ID photo — paper only
+///   avatar_<NNN>_<contactId>     the same photo cropped on the face — inside the phone only
+///   photo_<NNN>_<photoId>        a photo of the seized phone (scripts/images/gen_images.py)
 ///   player_<elise|vincent>_<a|b>, npc_lacaze
 /// `<NNN>` = case number on 3 digits, `<contactId>` = the contact's id in the case (`me` = the owner).
 @MainActor
@@ -31,6 +32,12 @@ enum ArtLibrary {
     static func avatar(case number: Int?, contact: Contact?) -> UIImage? {
         guard let number, let contact else { return nil }
         return image(avatarName(case: number, contact: contact.id))
+    }
+
+    /// The picture of a photo of the seized phone, if there is one: documents and screenshots are text.
+    static func photo(case number: Int?, _ photo: Photo) -> UIImage? {
+        guard let number, photo.lines?.isEmpty ?? true else { return nil }
+        return image("photo_\(dossierNumber(number))_\(photo.id)")
     }
 
     /// Launch: the textures seen first.

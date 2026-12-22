@@ -434,6 +434,7 @@ struct MessageBubble: View {
                                 session.open(.photo(photoID))
                             } label: {
                                 PhotoBubbleCard(photo: photo)
+                                    .environment(\.caseNumber, session.caseFile.number)
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text(photo.caption))

@@ -22,3 +22,4 @@ __pycache__/
 
 # Voice takes to listen to (scripts/audio/gen_voices.py)
 scripts/audio/voices_out/
+scripts/images/out/
