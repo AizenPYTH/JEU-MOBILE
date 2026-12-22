@@ -1039,8 +1039,7 @@
        "id": "m_maman_005",
        "from": "maman",
        "at": "2026-11-08 16:20",
-       "text": "Le chat a encore dormi dans le panier à linge.",
-       "photo": "p_r_chat"
+       "text": "Le chat a encore dormi dans le panier à linge."
       },
       {
        "id": "m_maman_006",
@@ -1743,59 +1742,6 @@
    ],
    "photos": [
     {
-     "id": "p_old02",
-     "takenAt": "2020-07-12 16:45",
-     "source": "camera",
-     "scene": "garden_stairs",
-     "caption": "L'escalier du jardin, le jour où Léo l'a monté tout seul.",
-     "details": "Des marches en pierre au soleil, un petit seau oublié en haut. Été 2020.",
-     "style": "old",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 8"
-    },
-    {
-     "id": "p_old03",
-     "takenAt": "2022-03-14 20:30",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Le gâteau de mes 30 ans — 14 mars 2022.",
-     "details": "Des bougies en forme de 3 et de 0 plantées dans un gâteau au chocolat.",
-     "style": "old",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_old05",
-     "takenAt": "2024-12-24 19:40",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Réveillon chez Maman.",
-     "details": "Une table dressée, un sapin clignotant dans le coin.",
-     "style": "old",
-     "device": "iPhone 12",
-     "place": "Voiron"
-    },
-    {
-     "id": "p_n03",
-     "takenAt": "2026-10-23 20:02",
-     "source": "camera",
-     "scene": "office",
-     "caption": "La salle du conseil municipal de Vallières, avant l'ouverture.",
-     "details": "Une vingtaine de chaises, une table en U, un micro qui ne marche pas.",
-     "place": "Mairie de Vallières-en-Vercors",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n04",
-     "takenAt": "2026-10-27 11:05",
-     "source": "camera",
-     "scene": "mountain",
-     "caption": "La carrière vue depuis la route.",
-     "details": "Une saignée grise dans la forêt, deux camions-bennes. Trop loin pour lire quoi que ce soit.",
-     "style": "quick",
-     "device": "iPhone 12"
-    },
-    {
      "id": "p_n06",
      "takenAt": "2026-11-03 07:40",
      "source": "screenshot",
@@ -1830,16 +1776,6 @@
       "TOTAL TTC   312,00 €"
      ],
      "place": "Garage du Plateau",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n10",
-     "takenAt": "2026-11-12 07:30",
-     "source": "camera",
-     "scene": "snow",
-     "caption": "Premiers flocons sur le balcon.",
-     "details": "Une fine couche blanche sur la rambarde.",
-     "place": "Villard-de-Lans",
      "device": "iPhone 12"
     },
     {
@@ -1915,17 +1851,6 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_n22",
-     "takenAt": "2026-11-27 17:50",
-     "source": "camera",
-     "scene": "rain",
-     "caption": "La cour sous la pluie.",
-     "details": "Une pluie froide, la lampe du voisin allumée.",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 12",
-     "style": "night"
-    },
-    {
      "id": "p_n23",
      "takenAt": "2026-11-27 22:36",
      "source": "camera",
@@ -1934,17 +1859,6 @@
      "details": "Le tableau de bord allumé dans la nuit. Une pochette cartonnée posée sur le siège passager.",
      "style": "quick",
      "place": "Villard-de-Lans",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n24",
-     "takenAt": "2026-11-27 23:09",
-     "source": "camera",
-     "scene": "road_night",
-     "caption": "Le parking du col : rien que du brouillard.",
-     "details": "Aucune autre voiture. Le brouillard avale la lumière des phares à dix mètres.",
-     "style": "night",
-     "place": "Col de la Croix-Perrin",
      "device": "iPhone 12"
     },
     {
@@ -2036,18 +1950,6 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_r_chat",
-     "takenAt": "2026-11-08 16:15",
-     "source": "received",
-     "scene": "cat",
-     "caption": "Le chat de Maman dans le panier à linge.",
-     "details": "Un chat tigré roulé en boule sur des draps.",
-     "place": "Voiron",
-     "from": "maman",
-     "receivedAt": "2026-11-08 16:20",
-     "device": "iPhone SE"
-    },
-    {
      "id": "p_r_dent",
      "takenAt": "2026-11-21 19:38",
      "source": "received",
@@ -2058,6 +1960,103 @@
      "from": "romain",
      "receivedAt": "2026-11-21 19:40",
      "device": "iPhone 14"
+    },
+    {
+     "id": "p_scr_ecole",
+     "takenAt": "2026-11-05 18:25",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : mot de l'école.",
+     "details": "Sortie scolaire des petits.",
+     "lines": [
+      "École — message aux familles",
+      "Sortie au musée jeudi 12",
+      "Prévoir un pique-nique",
+      "Retour à 16h15"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_colis5",
+     "takenAt": "2026-11-09 12:31",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : suivi d'un colis.",
+     "details": "Des bottes d'enfant.",
+     "lines": [
+      "Votre colis est en point relais",
+      "Bottes enfant, taille 29",
+      "Retrait avant le 20 novembre"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_ticket_courses",
+     "takenAt": "2026-11-14 10:22",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Ticket de caisse du samedi.",
+     "details": "Les courses de la semaine.",
+     "lines": [
+      "MARCHÉ DU VERCORS",
+      "14/11/2026  10:20",
+      "LAIT x6         5,94",
+      "PÂTES           2,80",
+      "POMMES          3,45",
+      "PILES AAA       4,90",
+      "TOTAL          17,09 €"
+     ],
+     "style": "document",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_dentiste",
+     "takenAt": "2026-11-16 09:05",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : rappel de rendez-vous.",
+     "details": "Le dentiste de Léo.",
+     "lines": [
+      "Rappel de rendez-vous",
+      "Dentiste — Léo",
+      "Mercredi 2 décembre, 14:15",
+      "Répondre OUI pour confirmer"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_ski",
+     "takenAt": "2026-11-18 21:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : tarifs du ski-club.",
+     "details": "Inscriptions ouvertes pour les enfants.",
+     "lines": [
+      "Ski-club d'Autrans",
+      "Inscriptions 2026-2027",
+      "6 – 9 ans : 95 €",
+      "Première séance : 9 janvier"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_radio",
+     "takenAt": "2026-11-25 07:58",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : une chronique radio à réécouter.",
+     "details": "Vingt minutes sur les refuges de montagne.",
+     "lines": [
+      "À réécouter",
+      "Les refuges ferment, et après ?",
+      "22 min · diffusé le 24 novembre"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
     }
    ],
    "calendar": [
