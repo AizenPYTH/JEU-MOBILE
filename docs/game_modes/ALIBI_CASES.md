@@ -7,17 +7,16 @@
 
 Fichiers :
 
-| Affaire | JSON | Photos (requêtes du pipeline) |
-|---|---|---|
-| ALIBI #001 « LE DÎNER » | `ScreenshotKit/Sources/CaseLibrary/Resources/Cases/alibi_001.json` | `config/photo_queries/case_101.json` |
-| ALIBI #002 « LE DERNIER MÉTRO » | `…/Cases/alibi_002.json` | `config/photo_queries/case_102.json` |
-| ALIBI #003 « LE RENDEZ-VOUS » | `…/Cases/alibi_003.json` | `config/photo_queries/case_103.json` |
+| Affaire | JSON |
+|---|---|
+| ALIBI #001 « LE DÎNER » | `ScreenshotKit/Sources/CaseLibrary/Resources/Cases/alibi_001.json` |
+| ALIBI #002 « LE DERNIER MÉTRO » | `…/Cases/alibi_002.json` |
+| ALIBI #003 « LE RENDEZ-VOUS » | `…/Cases/alibi_003.json` |
 
 Répartition des réponses : **#001 contredit, #002 confirmé, #003 contredit**. Le joueur rencontre un alibi qui tient
 dès sa deuxième partie : il n'apprend jamais que « c'est toujours contredit ».
 
-Toutes les photos sont de vraies photos (lieux, objets, ambiances — jamais un personnage de l'affaire) ; seules les
-captures d'écran restent dessinées par le téléphone (`PROCEDURAL`).
+Aucune photo n'a d'image : une légende, une date, une source, et ce que l'analyse révèle.
 
 ---
 
@@ -148,10 +147,8 @@ Une affaire ALIBI est un fichier `Cases/alibi_NNN.json` (numéro `100 + N`), un 
 6. **Validateur** : ids uniques dans tout le fichier ; un message dans une conversation vient de `me` ou d'un
    participant ; une photo envoyée dans un message existe déjà ; une photo reçue a `from` et `receivedAt` (après
    `takenAt`) ; une preuve clé ne dépend jamais d'un évènement en direct.
-7. **Photos réelles uniquement** : lieux, objets, ambiances, jamais un personnage de l'affaire. Les preuves photo
-   reposent sur les métadonnées (heure, lieu, appareil, reçue de…). Écrire `config/photo_queries/case_10N.json` (une
-   entrée par photo : `REAL` avec `query`, `fallbacks`, `subject`, `night`, `evidence`, `shareWith` ; ou
-   `PROCEDURAL` pour une capture d'écran). Une photo d'extérieur entre 21h et 6h est une photo de nuit.
+7. **Photos sans image** : une légende courte et neutre. Les preuves photo reposent sur les métadonnées (heure, lieu,
+   appareil, reçue de…) et sur `details`, jamais sur une conclusion.
 8. **Vocabulaire** : Verser au dossier, Conclure, ALIBI CONFIRMÉ / ALIBI CONTREDIT. Aucun mot interdit (voir
    `LegacyWordsTests.swift` et `LocalizationTests.swift`). Villes françaises réelles, dates d'automne cohérentes
    (jour de la semaine, nuit, météo), SMS français plausibles, ton adulte, sans violence mise en avant.

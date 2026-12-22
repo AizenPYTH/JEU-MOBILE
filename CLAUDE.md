@@ -29,8 +29,8 @@ affaire avant que le temps soit écoulé. »
   La solution complète n'est montrée que sur demande, pour garder l'envie de rejouer.
 - **Identité** : mystérieuse, moderne, réaliste, légèrement sombre, premium, adulte (16–40 ans).
   Noir, blanc, gris, quelques accents, transparences, flou, lignes fines. Aucune illustration de
-  personnage, aucun style enfantin ou cartoon. Avatars = initiales (aucun portrait). **Photos = vraies photographies
-  uniquement** (jamais d'image IA) : voir « Photos (pipeline) ».
+  personnage, aucun style enfantin ou cartoon. Avatars = initiales (aucun portrait). **Aucune image dans les
+  téléphones** : voir « Photos (fiches, sans image) ».
 
 ## Structure du dépôt
 
@@ -56,10 +56,6 @@ docs/design_story/        Handoff « Mode Histoire » (NE PAS MODIFIER) — Bure
 docs/game_modes/          ALIBI.md, STORY.md (mode Histoire) ; docs/story/ : architecture, personnages, scènes,
                           progression, sauvegarde du mode Histoire (comment ajouter chapitre, scène, PNJ, décor…)
 DESIGN_INTEGRATION.md     État de l'intégration du handoff + conflits à trancher
-config/                   photo_pipeline.json (réglages du pipeline photo, à la main), photo_catalog.json (décision
-                          par photo, généré puis éditable), photo_sources.json (provenance, généré)
-config/photo_queries/     une fiche par affaire : décision et requêtes de chaque photo (REAL / PROCEDURAL / CUSTOM)
-docs/photo_pipeline/      PHOTO_PIPELINE (fonctionnement), PHOTO_AUDIT, PHOTO_SOURCES (générés), PHOTO_INTEGRATION
 docs/game_modes/          ALIBI.md (le mode), ALIBI_CASES.md (les vérifications livrées, écrire la suivante)
 docs/game_design/         difficulté et chemin minimal de chaque affaire (README + case_00N.md)
 ScreenshotKit/            Package Swift contenant tout le jeu
@@ -79,7 +75,7 @@ ScreenshotKit/            Package Swift contenant tout le jeu
                           pause, versement), InvestigationView (Carnet + Indice), EndScreens (09 conclusion, 10
                           vérification, 11 rapport, 12 affectation), DeskScreens (Bureau, Archives, Enquêteur),
                           MetaScreens (niveaux, archive, Paramètres)
-    Components/           Avatar/Portrait, GeneratedPhoto, Pinnable (toucher → étiquette « Verser au dossier », appui
+    Components/           Avatar/Portrait, PhotoCard (fiches photo), Pinnable (toucher → étiquette « Verser au dossier », appui
                           long = raccourci), FilingSheet (fiche « pièce versée »), CoachBubble (conseils),
                           Dossier (intercalaires, fiches suspect, tirages, fil rouge, chronologie lignée), Controls
     Story/                Mode Histoire en 2D (aucune 3D) : StoryCoordinator, scène en compte rendu d'entretien
@@ -96,8 +92,7 @@ ScreenshotKit/            Package Swift contenant tout le jeu
   Sources/CaseLint/       CLI : valide chaque affaire et vérifie qu'elle est résolvable dans le temps (+ l'histoire)
   Tests/                  CaseEngineTests (moteur), CaseLibraryTests (affaires, parties complètes,
                           traductions, absence de vocabulaire de l'ancien prototype), StoryEngineTests (histoire)
-scripts/                  test.sh, setup-linux-swift.sh, cases/ (générateurs d'affaires), audio/ (sons),
-                          photos.sh + photos/ (pipeline photo : Pexels / Openverse → Art.xcassets/Photos)
+scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (générateurs de l'histoire)
 ```
 
 ## Deux modes
@@ -188,18 +183,14 @@ Sous Linux (conteneur cloud, pas de Xcode) : `./scripts/setup-linux-swift.sh` pu
 `export PATH=/opt/swift/usr/libexec/swift/bin:$PATH LD_LIBRARY_PATH=/opt/swift/usr/lib/x86_64-linux-gnu`.
 L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (macOS) qui la vérifie.
 
-## Photos (pipeline)
+## Photos (fiches, sans image)
 
-- **Vraies photos uniquement, jamais d'image IA** (décision non négociable). Sources : Wikimedia Commons (API officielle),
-  Pexels (si le secret `PEXELS_API_KEY` existe), Openverse ; licences CC0 / domaine public / CC BY / CC BY-SA ; rejet
-  ferme des images IA, dessins, cartes, photos anciennes, personnes identifiables. Préparées par
-  `./scripts/photos.sh all` (workflow `photo-pipeline.yml`, le conteneur n'accède pas à ces API), livrées dans
-  `Art.xcassets/Photos/caseNNN_photo_<id>` ; `GeneratedPhoto` les affiche à la place du dessin.
-- Chaque affaire a sa fiche `config/photo_queries/case_NNN.json` (REAL / PROCEDURAL / CUSTOM). Si une vraie photo est
-  impossible, on **adapte le scénario** (lieu, objet, légende) sans toucher à la solution. Une photo ne montre jamais un
-  personnage de l'affaire. Captures d'écran, documents, tickets : rendus du téléphone (PROCEDURAL).
-- Jamais d'appel réseau dans le jeu ; crédits dans Paramètres › À propos. Voir docs/photo_pipeline/ (rapport REAL PHOTO
-  COMPLIANCE).
+- **Aucune image de photo** dans les téléphones : ni vraie photo, ni image IA, ni dessin (décision du porteur de
+  projet pour la 1.0, vérifiée par `NoPictureTests`). `PhotoCard.swift` affiche une fiche : icône du sujet, légende,
+  date, source ; les documents et captures gardent leur texte (`lines`).
+- « Analyser » (coût dans `rules.json`) révèle lieu, appareil et `details`. Un indice visuel y est décrit de façon
+  neutre, jamais conclu. 36 photos au plus par affaire, plus de 70 % sans rapport.
+- Les JSON des affaires sont la seule source : il n'y a plus de script générateur.
 
 ## CI / livraison
 
@@ -209,8 +200,6 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
   Options de lancement Debug pour les tests : `-UITestReset YES`, `-UITestDuration <s>`,
   `-UITestFirstLaunch skip|show` (skip = joueur déjà affecté, tutoriel vu ; show = tout premier lancement).
 - `tests-linux.yml` : `swift test` + `CaseLint` (image Docker `swift:6.0-noble`), à chaque push.
-- `photo-pipeline.yml` : tests du pipeline puis `photos.sh all` à chaque modification de `config/photo_*.json` ou
-  `scripts/photos/` (ou à la main) ; commite images, manifeste, crédits et rapports sur la branche.
 - `ios-testflight.yml` : macOS, manuel ou PR vers `main`. Tests, archive signée, export, envoi
   TestFlight via clé API. Build = `<run_number + BUILD_NUMBER_OFFSET>.<attempt>`. Sans secrets :
   compile pour le simulateur seulement.

@@ -1756,36 +1756,6 @@
      "device": "iPhone 13"
     },
     {
-     "id": "p_b03",
-     "takenAt": "2026-08-19 08:15",
-     "source": "camera",
-     "scene": "rain",
-     "caption": "Pluie sur la fenêtre du bureau.",
-     "details": "Des gouttes sur la vitre, la rue floue derrière.",
-     "place": "Agence Varenne",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b04",
-     "takenAt": "2026-08-20 13:02",
-     "source": "camera",
-     "scene": "street_day",
-     "caption": "Le cours Julien, en plein soleil.",
-     "details": "Des façades couvertes de graffitis, une vitrine de disquaire.",
-     "device": "iPhone 13",
-     "place": "Cours Julien"
-    },
-    {
-     "id": "p_b05",
-     "takenAt": "2026-08-21 22:10",
-     "source": "camera",
-     "scene": "concert",
-     "caption": "Concert au parc Borély — lumières violettes.",
-     "details": "La scène est loin, la photo est floue.",
-     "place": "Parc Borély",
-     "device": "iPhone 13"
-    },
-    {
      "id": "p_b06",
      "takenAt": "2026-08-22 23:15",
      "source": "camera",
@@ -1808,7 +1778,7 @@
     {
      "id": "p_b08",
      "takenAt": "2026-08-25 12:12",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : horaires de la salle d'escalade.",
      "details": "Lun–Ven 10h–23h, Sam–Dim 9h–21h.",
@@ -1819,7 +1789,8 @@
       "Lun – Ven   10:00 – 23:00",
       "Sam – Dim   09:00 – 21:00",
       "Fermé les jours fériés"
-     ]
+     ],
+     "style": "screenshot"
     },
     {
      "id": "p_b09",
@@ -1829,15 +1800,6 @@
      "caption": "Étagère de livres photo.",
      "details": "Une rangée de beaux livres de photographie, un appareil argentique posé devant.",
      "place": "Domicile",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b10",
-     "takenAt": "2026-08-28 09:30",
-     "source": "camera",
-     "scene": "sky",
-     "caption": "Ciel très bleu, une traînée d'avion.",
-     "details": "Rien d'autre.",
      "device": "iPhone 13"
     },
     {
@@ -1851,16 +1813,6 @@
      "device": "iPhone 13"
     },
     {
-     "id": "p_b13",
-     "takenAt": "2026-09-01 08:47",
-     "source": "camera",
-     "scene": "station",
-     "caption": "Gare Saint-Charles, le matin.",
-     "details": "Le grand hall, des voyageurs qui attendent sous le tableau des départs.",
-     "place": "Gare Saint-Charles",
-     "device": "iPhone 13"
-    },
-    {
      "id": "p_b14",
      "takenAt": "2026-09-02 19:05",
      "source": "camera",
@@ -1868,26 +1820,6 @@
      "caption": "Maquette Varenne à l'écran.",
      "details": "Un ordinateur portable ouvert sur le bureau, une maquette d'affiche à l'écran.",
      "place": "Agence Varenne",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b15",
-     "takenAt": "2026-09-03 21:40",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "La rue Vauban sous les réverbères.",
-     "details": "Une rue calme, une voiture garée.",
-     "place": "Domicile",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b16",
-     "takenAt": "2026-09-04 13:25",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Colis reçu : une nouvelle optique 35 mm.",
-     "details": "L'objectif posé sur le bureau, à côté de la boîte ouverte.",
-     "place": "Domicile",
      "device": "iPhone 13"
     },
     {
@@ -1901,29 +1833,9 @@
      "device": "iPhone 13"
     },
     {
-     "id": "p_b19",
-     "takenAt": "2026-09-05 22:15",
-     "source": "camera",
-     "scene": "gallery",
-     "caption": "Fin du vernissage : la table de la buvette.",
-     "details": "Des verres vides, des bouteilles, une nappe blanche.",
-     "place": "Local du collectif Lumen",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b20",
-     "takenAt": "2026-09-06 12:30",
-     "source": "camera",
-     "scene": "park",
-     "caption": "Balade au parc Borély le lendemain.",
-     "details": "Des feuilles qui commencent à jaunir.",
-     "device": "iPhone 13",
-     "place": "Parc Borély"
-    },
-    {
      "id": "p_b21",
      "takenAt": "2026-09-07 08:05",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : météo de la semaine.",
      "details": "Soleil jusqu'à samedi, orages dimanche.",
@@ -1935,27 +1847,8 @@
       "Mer  ☀  26°",
       "Sam  ⛅  24°",
       "Dim  ⛈  19°"
-     ]
-    },
-    {
-     "id": "p_b22",
-     "takenAt": "2026-09-08 19:10",
-     "source": "camera",
-     "scene": "climbing",
-     "caption": "Mur de bloc, voie bleue.",
-     "details": "Des traces de magnésie sur les prises.",
-     "place": "Salle d'escalade Bloc Out",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b23",
-     "takenAt": "2026-09-09 07:55",
-     "source": "camera",
-     "scene": "sky",
-     "caption": "Lever de soleil depuis la fenêtre.",
-     "details": "Rose et orange au-dessus des toits.",
-     "place": "Domicile",
-     "device": "iPhone 13"
+     ],
+     "style": "screenshot"
     },
     {
      "id": "p_b24",
@@ -1965,26 +1858,6 @@
      "caption": "Travaux devant l'agence.",
      "details": "Une pelleteuse bloque le trottoir.",
      "place": "Agence Varenne",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b25",
-     "takenAt": "2026-09-10 21:30",
-     "source": "camera",
-     "scene": "plant",
-     "caption": "Le pothos du salon a doublé de taille.",
-     "details": "Une plante verte près de la fenêtre.",
-     "place": "Domicile",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_b26",
-     "takenAt": "2026-09-11 18:55",
-     "source": "camera",
-     "scene": "climbing",
-     "caption": "Le haut du mur, vu d'en bas.",
-     "details": "Contre-jour, des prises de toutes les couleurs jusqu'au plafond. Tom vient de sortir la voie.",
-     "place": "Salle d'escalade Bloc Out",
      "device": "iPhone 13"
     },
     {
@@ -2028,17 +1901,6 @@
      "device": "iPhone 13"
     },
     {
-     "id": "p_old01",
-     "takenAt": "2019-07-14 22:41",
-     "source": "camera",
-     "scene": "sky",
-     "caption": "Feu d'artifice du 14 juillet, 2019.",
-     "details": "Des traînées floues au-dessus du port.",
-     "style": "old",
-     "place": "Vieux-Port",
-     "device": "iPhone 8"
-    },
-    {
      "id": "p_old02",
      "takenAt": "2020-04-02 16:10",
      "source": "camera",
@@ -2047,47 +1909,6 @@
      "details": "Des cartons, une guitare contre le mur.",
      "style": "old",
      "device": "iPhone 8"
-    },
-    {
-     "id": "p_old03",
-     "takenAt": "2021-08-09 11:25",
-     "source": "camera",
-     "scene": "beach",
-     "caption": "Plage des Catalans, août 2021.",
-     "details": "Des serviettes, un parasol rayé.",
-     "style": "old",
-     "place": "Plage des Catalans",
-     "device": "iPhone 8"
-    },
-    {
-     "id": "p_old04",
-     "takenAt": "2022-12-24 20:05",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Réveillon chez Maman.",
-     "details": "Une table dressée, des bougies.",
-     "style": "old",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_old05",
-     "takenAt": "2023-02-11 09:40",
-     "source": "camera",
-     "scene": "snow",
-     "caption": "Neige à la montagne, février 2023.",
-     "details": "Des sapins blancs, un télésiège au loin.",
-     "style": "old",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_old06",
-     "takenAt": "2024-06-21 23:12",
-     "source": "camera",
-     "scene": "concert",
-     "caption": "Fête de la musique 2024.",
-     "details": "Une foule, des lumières rouges.",
-     "style": "old",
-     "device": "iPhone 13"
     },
     {
      "id": "p_old07",
@@ -2101,16 +1922,6 @@
      "device": "iPhone 13"
     },
     {
-     "id": "p_self01",
-     "takenAt": "2026-08-19 08:02",
-     "source": "camera",
-     "scene": "office",
-     "caption": "Le café du matin, à l'agence.",
-     "details": "Un gobelet fumant sur le rebord de la fenêtre, la rue encore grise en bas.",
-     "place": "Agence Varenne",
-     "device": "iPhone 13"
-    },
-    {
      "id": "p_self02",
      "takenAt": "2026-08-29 17:48",
      "source": "camera",
@@ -2118,16 +1929,6 @@
      "caption": "Plage des Catalans, fin d'après-midi avec Lucas.",
      "details": "Deux serviettes, deux paires de tongs, le soleil bas sur l'eau.",
      "place": "Plage des Catalans",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_self03",
-     "takenAt": "2026-09-06 13:15",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Le lendemain du vernissage : café et fatigue.",
-     "details": "Une tasse sur la table du salon, les rideaux encore tirés.",
-     "place": "Domicile",
      "device": "iPhone 13"
     },
     {
@@ -2141,17 +1942,6 @@
      "device": "iPhone 13"
     },
     {
-     "id": "p_blur02",
-     "takenAt": "2026-08-31 07:12",
-     "source": "camera",
-     "scene": "ceiling",
-     "caption": "Le plafond de la chambre.",
-     "details": "Photo prise par erreur au réveil.",
-     "style": "blurry",
-     "place": "Domicile",
-     "device": "iPhone 13"
-    },
-    {
      "id": "p_blur03",
      "takenAt": "2026-09-12 21:22",
      "source": "camera",
@@ -2160,38 +1950,6 @@
      "details": "Une lampe, des reflets, des verres. Rien d'utile.",
      "style": "blurry",
      "place": "Le Levant",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_quick01",
-     "takenAt": "2026-08-27 12:05",
-     "source": "camera",
-     "scene": "street_day",
-     "caption": "Des affiches de concerts, prises en passant.",
-     "details": "Une colonne couverte d'affiches déchirées, au coin de la rue.",
-     "style": "quick",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_quick02",
-     "takenAt": "2026-09-09 13:02",
-     "source": "camera",
-     "scene": "car",
-     "caption": "Une voiture mal garée devant l'agence.",
-     "details": "Une berline noire sur le trottoir.",
-     "style": "quick",
-     "place": "Agence Varenne",
-     "device": "iPhone 13"
-    },
-    {
-     "id": "p_night01",
-     "takenAt": "2026-09-04 23:40",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "La rue en bas, depuis la fenêtre.",
-     "details": "Un scooter passe, trois réverbères.",
-     "style": "night",
-     "place": "Domicile",
      "device": "iPhone 13"
     },
     {
@@ -2245,7 +2003,7 @@
     {
      "id": "p_scr01",
      "takenAt": "2026-08-24 22:30",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : un mème envoyé par Tom.",
      "details": "Un chat en baudrier. « Moi au premier dévers ».",
@@ -2260,7 +2018,7 @@
     {
      "id": "p_scr02",
      "takenAt": "2026-09-02 08:14",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : itinéraire vers l'agence.",
      "details": "18 min en vélo.",
@@ -2277,7 +2035,7 @@
     {
      "id": "p_scr03",
      "takenAt": "2026-09-11 12:31",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : confirmation de commande.",
      "details": "Des sangles pour le pied photo.",

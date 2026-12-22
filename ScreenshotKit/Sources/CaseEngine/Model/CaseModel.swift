@@ -277,14 +277,13 @@ public struct Photo: Codable, Sendable, Identifiable, Hashable {
     /// Place stored in the metadata, if any.
     public var place: String?
     public var device: String?
-    /// Visual key used to render a generated, photographic-looking placeholder (no illustrations).
+    /// What the photo is about: picks the symbol of its card (the game shows no picture).
     public var scene: String
     /// What anyone sees at a glance.
     public var caption: String
     /// What a careful look reveals (shown after "Analyser").
     public var details: String
-    /// How the picture was taken (selfie, night shot, document, screenshot, blurry, old…); drives
-    /// how it is rendered. nil = an ordinary photo of its scene.
+    /// How it was taken (selfie, night shot, document, screenshot, blurry, old…). nil = ordinary.
     public var style: Style? = nil
     /// Text legible in the picture itself (a document, a screenshot). Only what anyone can read at
     /// a glance: what needs a careful look belongs in `details`.
@@ -294,8 +293,7 @@ public struct Photo: Codable, Sendable, Identifiable, Hashable {
         case standard, selfie, night, document, screenshot, blurry, old, quick
     }
 
-    /// Scenes the generated pictures know how to paint (ScreenshotUI's PhotoPainter). The validator
-    /// rejects any other key, so a case never shows an empty picture.
+    /// Subjects that have a symbol (ScreenshotUI's PhotoFormat). The validator rejects any other key.
     public static let scenes: Set<String> = [
         "sunset", "sky", "rain", "street_day", "street_night", "parking_night", "concert", "bar", "party", "group", "selfie",
         "gallery", "climbing", "cat", "books", "interior_warm", "bed", "station", "laptop", "desk_night", "car", "park",

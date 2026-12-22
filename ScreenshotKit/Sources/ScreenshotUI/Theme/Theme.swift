@@ -283,8 +283,7 @@ public enum Theme {
         public static let keypadGlyphRatio: CGFloat = 0.39
         /// The locked app's icon above the keypad.
         public static let lockGlyph: CGFloat = 64
-        public static let photoBubble: CGFloat = 200
-        public static let photoThumb: CGFloat = 110
+        public static let photoBubble: CGFloat = 230
         public static let unreadDot: CGFloat = 7
         public static let pinnedDot: CGFloat = 10
         public static let captureMark: CGFloat = 14

@@ -239,14 +239,7 @@ struct ExhibitSupport: View {
         case .photo, .photoInfo:
             if let photo = index.photo(ref.id) {
                 VStack(alignment: .leading, spacing: 8) {
-                    PhotoPrint(border: 4) {
-                        GeneratedPhoto(photo: photo).frame(height: compact ? 96 : 200)
-                    }
-                    .accessibilityHidden(true)
-                    if ref.kind == .photoInfo || !compact {
-                        Text(photo.caption).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.ink).lineLimit(compact ? 2 : nil)
-                            .fixedSize(horizontal: false, vertical: !compact)
-                    }
+                    PhotoSlip(photo: photo, compact: compact)
                     if ref.kind == .photoInfo, let place = photo.place {
                         Text(place).font(Trace.Fonts.caption).foregroundStyle(Trace.Colors.ink2).lineLimit(compact ? 1 : nil)
                     }
@@ -416,11 +409,7 @@ struct EvidenceVignette: View {
             switch ref.kind {
             case .photo, .photoInfo:
                 if let photo = game.index.photo(ref.id) {
-                    PhotoPrint(border: 4) {
-                        GeneratedPhoto(photo: photo)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: height)
-                    }
+                    slip(text: photo.caption, from: L10n.t("item.photo"), symbol: PhotoFormat.symbol(photo))
                 } else {
                     slip(text: PieceFormat.preview(ref, in: game), from: nil)
                 }
@@ -446,10 +435,10 @@ struct EvidenceVignette: View {
     }
 
     /// A white strip with the piece's words (the phone's type for a message: it keeps its look).
-    private func slip(text: String, from: String?) -> some View {
+    private func slip(text: String, from: String?, symbol: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 5) {
-                Image(systemName: Self.symbol(ref.kind))
+                Image(systemName: symbol ?? Self.symbol(ref.kind))
                 if let from { Text(from).lineLimit(1) }
             }
             .font(Theme.Fonts.caption)
@@ -726,10 +715,7 @@ struct EvidencePreview: View {
         case .photo, .photoInfo:
             if let photo = game.index.photo(ref.id) {
                 HStack(alignment: .top, spacing: 12) {
-                    PhotoPrint(border: 3) {
-                        GeneratedPhoto(photo: photo).frame(width: 84, height: 63)
-                    }
-                    .accessibilityHidden(true)
+                    PhotoStampTile(photo: photo)
                     Text(PieceFormat.preview(ref, in: game))
                         .font(Trace.Fonts.callout)
                         .foregroundStyle(Trace.Colors.ink)

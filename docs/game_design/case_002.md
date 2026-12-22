@@ -87,33 +87,6 @@ dans le métro.
 9. Pas de changement de durée (480 s en Détective) : le test `levelsAndHintsFollowTheRules` impose
    900/480/300. Le chemin minimal tient largement dans ce temps.
 
-## Photos (règle « vraies photos »)
-
-31 REAL, 7 PROCEDURAL, 0 CUSTOM. Les requêtes sont dans `config/photo_queries/case_002.json`. Les lieux lyonnais
-réels ont la priorité : passerelle Saint-Vincent, montée de la Grande-Côte, berges du Rhône / pont de la
-Guillotière, marché de la Croix-Rousse, métro de Lyon, rue de la République, anciennes usines Fagor pour la salle
-de La Friche Nord.
-
-| Photo | Avant → après | Pourquoi |
-|---|---|---|
-| p_old06 | « Selfie en cabine avec Yanis » → « La cabine du Silo, mai 2025 », deux casques sur les platines | pas de personnage à l'image |
-| p_loge01 | selfie dans le miroir → le miroir de la loge, un casque sur la tablette (style selfie retiré) | pas de personnage |
-| p_berges02 | selfie avec Lou → les berges du Rhône, le pont de la Guillotière | pas de personnage |
-| p_selfie01 | selfie en régie (scène selfie) → la salle vue depuis la régie, foule de dos (scène club, nuit) | pas de personnage |
-| p_quick01 | affiche lisible « Basses Fréquences… » → affiches superposées et arrachées sur un poteau | aucun texte lisible requis |
-| p_vinyl01 | étiquette « 12 € » → un autocollant de prix | aucun texte lisible requis |
-| p_old02 | « des gens qui dansent » → la foule vue de loin | pas de visage identifiable |
-| p_pistache_synth | chat assis sur le rack → chat couché à côté du rack | image réelle plus facile à trouver |
-| p_issue_1 / p_issue_2 | porte « marquée Sortie de secours » → porte verte, l'issue de secours de la cour ; même source (`shareWith`) | pas de texte lisible, même porte sur les deux |
-| p_apero_keys (preuve) | clés au porte-clés rouge « M » → table basse en bois clair, parquet, verres, bougies ; lieu « Quai Arloing — Vaise » | objet trop précis pour une photo libre ; l'indice passe par le lieu et le salon |
-| p_pocket_0309 (preuve, PROCEDURAL) | porte-clés « M » → parquet clair, pied de table basse en bois clair, flamme de bougie | cohérent avec la nouvelle photo de l'apéro |
-| p_booth_0248 (preuve) | « Yanis aux platines », horloge lisible 02:48 → silhouette à contre-jour vue de la piste | l'heure vient des métadonnées, le nom vient du message de Kader |
-| p_door_0304 (preuve) | reflet de la doudoune de Raphaël + heure sur l'enseigne → file de dos, prise depuis la porte par le téléphone de Raphaël | pas de personne identifiable ni de texte lisible ; l'alibi repose sur les métadonnées |
-
-Les autres photos réelles ne changent pas, puisqu'elles montrent déjà un lieu ou un objet. Photos PROCEDURAL :
-p_ceiling01, p_pocket_0309 (photos prises par erreur), p_receipt01, p_invoice01, p_contract (papiers), p_run_screen,
-p_meteo (captures).
-
 ## Risques restants
 
 - **Test** : `AllCasesTests.levelsAndHintsFollowTheRules` attend des coûts d'indices `[0, 8, 15]`. Les nouveaux

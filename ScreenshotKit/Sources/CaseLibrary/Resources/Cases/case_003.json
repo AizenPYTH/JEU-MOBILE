@@ -1940,7 +1940,7 @@
      "source": "received",
      "scene": "garden_stairs",
      "caption": "Le bas du jardin et l'escalier de la plage, pose longue : le lampadaire s'est allumé.",
-     "details": "Pose de 25 secondes, 02:14, depuis la terrasse. Le lampadaire à détecteur de présence de l'escalier de la plage est allumé : quelqu'un passait sur les marches à ce moment-là. Sur les poses de 02:06 et de 02:27, il est éteint.",
+     "details": "Pose de 25 secondes, 02:14, depuis la terrasse. Le lampadaire à détecteur de présence de l'escalier de la plage est allumé. Sur les poses de 02:06 et de 02:27, il est éteint.",
      "style": "night",
      "place": "Villa Les Oyats — terrasse",
      "from": "louise",
@@ -2056,20 +2056,9 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_old_2019",
-     "takenAt": "2019-09-07 19:20",
-     "source": "camera",
-     "scene": "sunset",
-     "caption": "Coucher de soleil au Pyla, 2019.",
-     "details": "Le banc d'Arguin au loin, des parapentes.",
-     "style": "old",
-     "place": "Pyla-sur-Mer",
-     "device": "iPhone 8"
-    },
-    {
      "id": "p_resa",
      "takenAt": "2026-07-02 21:14",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : réservation de la villa.",
      "details": "Confirmation affichée à l'écran.",
@@ -2086,56 +2075,6 @@
      "device": "iPhone 15"
     },
     {
-     "id": "p_selfie_mirror",
-     "takenAt": "2026-07-13 08:10",
-     "source": "camera",
-     "scene": "office",
-     "caption": "L'agence, 8h10 : premier café.",
-     "details": "Une tasse fumante et un échantillon de papier peint posés sur le bureau, la lumière du matin sur les plans.",
-     "place": "Castaing Intérieurs",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_sky_july",
-     "takenAt": "2026-07-17 07:45",
-     "source": "camera",
-     "scene": "sky",
-     "caption": "Ciel rose au-dessus des toits des Chartrons.",
-     "details": "Des martinets, une antenne. Rien d'autre.",
-     "place": "Chartrons, Bordeaux",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_cat",
-     "takenAt": "2026-07-26 10:12",
-     "source": "camera",
-     "scene": "cat",
-     "caption": "Le chat du voisin sur notre balcon.",
-     "details": "Un chat tigré, couché dans le bac à géraniums.",
-     "place": "Chartrons, Bordeaux",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_rain",
-     "takenAt": "2026-07-28 08:30",
-     "source": "camera",
-     "scene": "rain",
-     "caption": "Orage sur les quais.",
-     "details": "Des gouttes énormes sur la vitre du tram.",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_night_chartrons",
-     "takenAt": "2026-07-30 23:10",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "La rue Notre-Dame, la nuit.",
-     "details": "Des terrasses qui ferment, un vélo contre un réverbère.",
-     "style": "night",
-     "place": "Chartrons, Bordeaux",
-     "device": "iPhone 15"
-    },
-    {
      "id": "p_laptop",
      "takenAt": "2026-08-05 15:02",
      "source": "camera",
@@ -2143,27 +2082,6 @@
      "caption": "Plans 3D de la salle de bain Laborde.",
      "details": "Le zellige vert sauge en rendu 3D, une vasque blanche.",
      "place": "Castaing Intérieurs",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_ceiling",
-     "takenAt": "2026-08-09 08:02",
-     "source": "camera",
-     "scene": "ceiling",
-     "caption": "Le plafond de la chambre.",
-     "details": "Photo prise par erreur en attrapant le réveil.",
-     "style": "blurry",
-     "place": "Chartrons, Bordeaux",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_plant",
-     "takenAt": "2026-08-09 12:15",
-     "source": "camera",
-     "scene": "plant",
-     "caption": "Le monstera a fait une nouvelle feuille !!",
-     "details": "Une feuille encore roulée, vert clair.",
-     "place": "Chartrons, Bordeaux",
      "device": "iPhone 15"
     },
     {
@@ -2179,7 +2097,7 @@
     {
      "id": "p_meteo",
      "takenAt": "2026-08-20 18:10",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : météo marine du week-end.",
      "details": "Soleil samedi, vent faible.",
@@ -2194,19 +2112,9 @@
      "device": "iPhone 15"
     },
     {
-     "id": "p_quick_car",
-     "takenAt": "2026-08-21 19:32",
-     "source": "camera",
-     "scene": "car",
-     "caption": "Bouchons à la sortie de Bordeaux.",
-     "details": "Des feux stop à perte de vue sur la rocade.",
-     "style": "quick",
-     "device": "iPhone 15"
-    },
-    {
      "id": "p_marees",
      "takenAt": "2026-08-21 21:20",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : horaires des marées.",
      "details": "Samedi 22 août, Cap Ferret.",
@@ -2303,16 +2211,6 @@
      "caption": "L'apéro sur la terrasse : des paillettes partout.",
      "details": "Des coupes alignées sur la table en teck, un pot de paillettes renversé, la baie vitrée derrière.",
      "place": "Villa Les Oyats",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_pocket",
-     "takenAt": "2026-08-22 21:48",
-     "source": "camera",
-     "scene": "pocket",
-     "caption": "Photo prise dans une poche.",
-     "details": "Tout est noir, une lueur orange.",
-     "style": "blurry",
      "device": "iPhone 15"
     },
     {

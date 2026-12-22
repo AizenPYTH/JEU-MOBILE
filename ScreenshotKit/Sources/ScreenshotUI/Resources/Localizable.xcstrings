@@ -5256,57 +5256,6 @@
         }
       }
     },
-    "credits.button": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photo credits"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédits photos"
-          }
-        }
-      }
-    },
-    "credits.intro": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every photo on the phones is a real photograph under a free licence (Wikimedia Commons, Pexels, Openverse). None is AI-generated. Thanks to their authors."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toutes les photos des téléphones sont de vraies photographies, sous licence libre (Wikimedia Commons, Pexels, Openverse). Aucune n'est générée par IA. Merci à leurs auteurs."
-          }
-        }
-      }
-    },
-    "credits.pexels": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos provided by Pexels"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photos fournies par Pexels"
-          }
-        }
-      }
-    },
     "credits.source": {
       "extractionState": "manual",
       "localizations": {
@@ -5320,23 +5269,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Source"
-          }
-        }
-      }
-    },
-    "credits.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photo credits"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédits photos"
           }
         }
       }
@@ -9522,6 +9454,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reçue de"
+          }
+        }
+      }
+    },
+    "photos.sourceReceived": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reçue"
+          }
+        }
+      }
+    },
+    "photos.sourceReceivedFrom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reçue de %@"
+          }
+        }
+      }
+    },
+    "photos.sourceScreenshot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture d'écran"
           }
         }
       }

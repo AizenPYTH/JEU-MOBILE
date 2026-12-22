@@ -79,32 +79,6 @@ et 4 lectures, bien sous les 300 s du niveau expert.
 Rien n'a changé dans la solution, le coupable, les suspects, les ids ni la logique (substitution à 17:30,
 noir commandé, double de la clé, mobile d'assurance).
 
-## Adaptation des photos (vraies photos uniquement)
-
-Fichier : `config/photo_queries/case_004.json`. **32 REAL, 8 PROCEDURAL, 0 CUSTOM.**
-
-| Photo | Avant | Après |
-|---|---|---|
-| `p_vitrine_1752` (preuve) | collier en vitrine, 41 perles | inchangé (le compte et le fermoir sont dans l'analyse) ; vraie photo d'un collier de perles sur velours |
-| `p_b20` | pose du collier, Hélène tient la porte | plus de personne ; **partage la source** de `p_vitrine_1752` (même collier, autre recadrage : la copie ressemble au vrai) |
-| `p_vitrine_2216` (preuve) | vitrine vide | inchangé ; vitrine vide sous projecteur |
-| `p_b15` | essais lumière sur vitrine vide | **partage la source** de `p_vitrine_2216` (même vitrine sous la poursuite) |
-| `p_room_2213` (preuve) | Sterne reconnaissable, main dans la poche | salle vue du fond, une silhouette de dos devant la vitrine ; l'identité passe par le message de Noémie |
-| `p_stage_2214` (preuve) | Iris au micro | le micro sur pied d'Iris, dernier point éclairé ; l'alibi passe aussi par le message de Samir |
-| `p_regie_2215` (preuve) | écran lisible « Q47… » + reflet de Victor | console lumière dans le noir ; « Q47, 90 s » est dans le message de Victor |
-| `p_iris_look` | selfie d'Iris | la robe à sequins sur un cintre |
-| `p_jules` | enfant | la dent de lait |
-| `p_b17`, `p_b22` | selfies (Camille, Noémie) | table du dîner ; miroir de loge avec les badges |
-| `p_b10` | Samir essoufflé | temple de la Sibylle, Buttes-Chaumont |
-| `p_old01`, `p_old03` | Salomé de dos ; Camille et Jules | vases sur socles ; château de sable |
-| `p_b24` | Hélène au pupitre | pupitre de loin, flou |
-| `p_b16` | panneau d'affichage lisible | hall de la gare de Lyon |
-| `p_b02`, `p_b08` | écran à lire, rayure à voir | ordinateur en réunion ; vitrines emballées |
-| Lieux réels de Paris | — | tour Eiffel dans la brume (vue du perron, avenue du Président-Wilson), Belleville la nuit, Buttes-Chaumont, gare de Lyon |
-| PROCEDURAL | — | `p_b04`, `p_b09`, `p_b11`, `p_b12` (documents, captures, reçu), `p_scr01`, `p_scr02` (captures), `p_blur01`, `p_blur02` (photos accidentelles) |
-
-Une seule photo du chat Pistache (`p_b03`) : pas de partage nécessaire.
-
 ## Risques restants
 
 - `e_pearls` repose sur le texte de l'analyse (« on compte 41 perles ») : une vraie photo de collier ne se compte

@@ -22,19 +22,17 @@ struct PhotosGridView: View {
                 ForEach(days, id: \.self) { day in
                     let photos = byDay[day] ?? []
                     Section {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 3), spacing: 2) {
+                        LazyVStack(spacing: 0) {
                             ForEach(photos) { photo in
                                 Button {
                                     session.open(.photo(photo.id))
                                 } label: {
-                                    GeneratedPhoto(photo: photo)
-                                        .aspectRatio(1, contentMode: .fill)
-                                        .frame(minHeight: Theme.Size.photoThumb)
-                                        .clipped()
+                                    PhotoRow(photo: photo, game: game)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("photo.\(photo.id)")
                                 .pinnable(ItemRef(.photo, photo.id), session: session, radius: 0, selectOnTap: false)
+                                Divider().overlay(Theme.Colors.line1).padding(.leading, 72)
                             }
                         }
                     } header: {
@@ -119,45 +117,22 @@ struct AlbumChips: View {
     }
 }
 
-/// One photo: zoom, caption, and a paid close analysis (metadata + details).
+/// One photo: its card (caption, date, source), and a paid close analysis (metadata + details).
 struct PhotoDetailView: View {
     let photoID: String
     let session: GameSession
-    @State private var scale: CGFloat = 1
-    @State private var pinch: CGFloat = 1
 
     var body: some View {
         let game = session.game
         if let photo = game.index.photo(photoID) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.s5) {
-                    GeneratedPhoto(photo: photo)
-                        .aspectRatio(4 / 3, contentMode: .fit)
-                        .scaleEffect(min(4, max(1, scale * pinch)))
-                        .phonePinch { pinch = $0 } ended: { value in
-                            scale = min(4, max(1, scale * value))
-                            pinch = 1
-                        }
-                        .onTapGesture(count: 2) { withAnimation(Theme.Motion.springApp) { scale = scale > 1 ? 1 : 2.5 } }
-                        .clipped()
-                        // The photo itself is the piece (not the whole screen: the analysis panel
-                        // below is a piece of its own, and two nested long presses would both fire).
-                        .pinnable(ItemRef(.photo, photo.id), session: session, radius: 0)
-
-                    VStack(alignment: .leading, spacing: Theme.Spacing.s3) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(PhoneFormat.longDayCapitalized(photo.takenAt))
-                                .font(Theme.Fonts.headline)
-                            Spacer()
-                            Text(PhoneFormat.time(photo.takenAt))
-                                .font(Theme.Fonts.dataStrong)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                        }
-                        Text(photo.caption)
-                            .font(Theme.Fonts.body)
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                    }
-                    .padding(.horizontal, Theme.Spacing.s5)
+                    // The card itself is the piece (not the whole screen: the analysis panel below is a
+                    // piece of its own, and two nested long presses would both fire).
+                    PhotoSheet(photo: photo, game: game)
+                        .pinnable(ItemRef(.photo, photo.id), session: session, radius: Theme.Radius.md)
+                        .padding(.horizontal, Theme.Spacing.s5)
+                        .padding(.top, Theme.Spacing.s4)
 
                     if game.isAnalyzed(photo.id) {
                         PhotoInfoPanel(photo: photo, game: game)

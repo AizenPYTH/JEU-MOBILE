@@ -69,8 +69,7 @@ Règles vérifiées par `CaseValidator` et les tests (`AlibiTests`, `AlibiCasesT
   moitié du temps ;
 - 240 à 360 s ; 3 indices à 0 / 5 / 10 points ; pas d'`introScene` ;
 - un téléphone réaliste mais petit : plus de la moitié des messages ne sont pas des indices ;
-- photos : uniquement de vraies photographies (fiche `config/photo_queries/case_NNN.json`, voir
-  docs/photo_pipeline/PHOTO_PIPELINE.md), aucune personne de l'histoire à l'image ;
+- photos : aucune image, une fiche texte (voir docs/CASE_AUTHORING.md, « Photos ») ;
 - parmi les vérifications livrées, au moins une CONFIRMÉE et une CONTREDITE (le joueur ne doit pas apprendre que
   « c'est toujours contredit »).
 

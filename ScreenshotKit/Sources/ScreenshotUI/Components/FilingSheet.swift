@@ -303,10 +303,7 @@ struct FilingPreview: View {
     }
 
     private func thumbnail(_ photo: Photo) -> some View {
-        GeneratedPhoto(photo: photo)
-            .frame(width: 64, height: 64)
-            .clipped()
-            .accessibilityLabel(Text(photo.caption))
+        PhotoStampTile(photo: photo, size: 56)
     }
 }
 

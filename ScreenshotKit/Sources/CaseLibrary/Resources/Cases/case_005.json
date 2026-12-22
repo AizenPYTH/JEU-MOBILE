@@ -1660,17 +1660,6 @@
    ],
    "photos": [
     {
-     "id": "p_old01",
-     "takenAt": "2019-02-17 11:20",
-     "source": "camera",
-     "scene": "snow",
-     "caption": "Villard sous la neige, février 2019.",
-     "details": "Un toit blanc, des skis plantés dans la neige.",
-     "style": "old",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 8"
-    },
-    {
      "id": "p_old02",
      "takenAt": "2020-07-12 16:45",
      "source": "camera",
@@ -1693,17 +1682,6 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_old04",
-     "takenAt": "2023-06-03 10:15",
-     "source": "camera",
-     "scene": "park",
-     "caption": "Le parc Paul-Mistral, le jour des premiers pas de Nina.",
-     "details": "Une allée au printemps, une poussette vide au premier plan.",
-     "style": "old",
-     "place": "Grenoble",
-     "device": "iPhone 12"
-    },
-    {
      "id": "p_old05",
      "takenAt": "2024-12-24 19:40",
      "source": "camera",
@@ -1713,37 +1691,6 @@
      "style": "old",
      "device": "iPhone 12",
      "place": "Voiron"
-    },
-    {
-     "id": "p_old06",
-     "takenAt": "2025-06-27 18:30",
-     "source": "camera",
-     "scene": "office",
-     "caption": "Pot de départ de l'ancien secrétaire de rédaction.",
-     "details": "Des gobelets, des chips et une bouteille de crémant sur la table de réunion.",
-     "style": "old",
-     "place": "L'Écho des Alpes",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n01",
-     "takenAt": "2026-10-17 15:10",
-     "source": "camera",
-     "scene": "mountain",
-     "caption": "Le Moucherotte dans les nuages.",
-     "details": "Une crête sombre, la lumière perce sur la droite.",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n02",
-     "takenAt": "2026-10-18 14:25",
-     "source": "camera",
-     "scene": "forest",
-     "caption": "Balade en forêt avec les enfants.",
-     "details": "Un sentier couvert de feuilles rousses, les troncs dans la lumière d'octobre.",
-     "place": "Bois Barbu",
-     "device": "iPhone 12"
     },
     {
      "id": "p_n03",
@@ -1766,20 +1713,9 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_n05",
-     "takenAt": "2026-10-31 18:20",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Halloween : la citrouille devant la porte des voisins.",
-     "details": "Une citrouille sculptée, une bougie allumée à l'intérieur, sur le pas de la porte.",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 12",
-     "style": "night"
-    },
-    {
      "id": "p_n06",
      "takenAt": "2026-11-03 07:40",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : météo de la semaine.",
      "details": "Pluie, puis premiers flocons jeudi.",
@@ -1792,26 +1728,6 @@
       "Ven  ☁  3°",
       "Sam  ☀  5°"
      ],
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n07",
-     "takenAt": "2026-11-05 09:35",
-     "source": "camera",
-     "scene": "office",
-     "caption": "Conférence de rédaction.",
-     "details": "Un tableau blanc couvert de sujets, des gobelets de café.",
-     "place": "L'Écho des Alpes",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n08",
-     "takenAt": "2026-11-08 18:05",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Les dessins de Nina sur le frigo.",
-     "details": "Des dessins d'enfant aux feutres, tenus par des aimants sur la porte du frigo.",
-     "place": "Villard-de-Lans",
      "device": "iPhone 12"
     },
     {
@@ -1844,26 +1760,6 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_n11",
-     "takenAt": "2026-10-30 18:40",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Le gâteau d'anniversaire de Lina, en salle de conf.",
-     "details": "Un gâteau entamé, des gobelets et des serviettes en papier sur la table.",
-     "place": "L'Écho des Alpes",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n12",
-     "takenAt": "2026-11-15 10:12",
-     "source": "camera",
-     "scene": "pocket",
-     "caption": "Photo prise dans une poche.",
-     "details": "Du noir, un bout de doublure.",
-     "style": "blurry",
-     "device": "iPhone 12"
-    },
-    {
      "id": "p_n13",
      "takenAt": "2026-11-17 21:15",
      "source": "camera",
@@ -1884,7 +1780,7 @@
     {
      "id": "p_n14",
      "takenAt": "2026-11-19 07:55",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : mon article de ce matin.",
      "details": "Publié en page 3.",
@@ -1896,17 +1792,6 @@
       "de plus. Des riverains contestent.",
       "Par Solène Marchetti"
      ],
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n15",
-     "takenAt": "2026-11-21 07:02",
-     "source": "camera",
-     "scene": "ceiling",
-     "caption": "Le plafond de la chambre.",
-     "details": "Photo prise par erreur au réveil.",
-     "style": "blurry",
-     "place": "Villard-de-Lans",
      "device": "iPhone 12"
     },
     {
@@ -1930,30 +1815,9 @@
      "device": "iPhone 12"
     },
     {
-     "id": "p_n18",
-     "takenAt": "2026-11-25 19:40",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "Villard, la grande rue sous la pluie.",
-     "details": "Des guirlandes pas encore allumées, une voiture passe.",
-     "style": "night",
-     "place": "Villard-de-Lans",
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n19",
-     "takenAt": "2026-11-26 13:20",
-     "source": "camera",
-     "scene": "snow",
-     "caption": "Bois Barbu : première sortie en skating.",
-     "details": "Les traces sont fraîches, personne sur la piste.",
-     "place": "Bois Barbu",
-     "device": "iPhone 12"
-    },
-    {
      "id": "p_n20",
      "takenAt": "2026-11-26 07:45",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : état des routes du Vercors.",
      "details": "Brouillard annoncé sur les cols.",
@@ -1965,16 +1829,6 @@
       "D531 — Gorges de la Bourne",
       "Équipements hiver obligatoires"
      ],
-     "device": "iPhone 12"
-    },
-    {
-     "id": "p_n21",
-     "takenAt": "2026-11-27 09:20",
-     "source": "camera",
-     "scene": "office",
-     "caption": "La rédaction, avant la conf.",
-     "details": "Un café, des journaux empilés, l'écran d'Agathe allumé au fond.",
-     "place": "L'Écho des Alpes",
      "device": "iPhone 12"
     },
     {

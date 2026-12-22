@@ -1685,37 +1685,6 @@
      "device": "iPhone 11"
     },
     {
-     "id": "p_old02",
-     "takenAt": "2021-06-26 21:40",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Vernissage à Nantes, juin 2021.",
-     "details": "Des guirlandes lumineuses au-dessus d'une cour pavée, du monde au loin, de dos.",
-     "style": "old",
-     "place": "Nantes",
-     "device": "iPhone 11"
-    },
-    {
-     "id": "p_old03",
-     "takenAt": "2023-08-12 17:15",
-     "source": "camera",
-     "scene": "beach",
-     "caption": "Le château de sable de Jules, été 2023.",
-     "details": "Un seau rouge, un château de sable effondré, la mer au fond.",
-     "style": "old",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_old04",
-     "takenAt": "2024-12-30 15:02",
-     "source": "camera",
-     "scene": "snow",
-     "caption": "Neige au chalet, décembre 2024.",
-     "details": "Des sapins sous la neige, une luge contre un mur en bois.",
-     "style": "old",
-     "device": "iPhone 14"
-    },
-    {
      "id": "p_old05",
      "takenAt": "2025-05-09 20:30",
      "source": "camera",
@@ -1744,16 +1713,6 @@
      "caption": "Le plan v1 à l'écran, en réunion.",
      "details": "Un ordinateur ouvert sur une table, un plan de salle à l'écran, des gobelets de café autour.",
      "place": "Pavillon Mercure",
-     "device": "iPhone 16 Pro"
-    },
-    {
-     "id": "p_b03",
-     "takenAt": "2026-10-10 09:12",
-     "source": "camera",
-     "scene": "cat",
-     "caption": "Pistache sur la pile de catalogues.",
-     "details": "Un chat tigré endormi sur une pile d'épreuves imprimées.",
-     "place": "Domicile",
      "device": "iPhone 16 Pro"
     },
     {
@@ -1786,27 +1745,6 @@
      "device": "iPhone 16 Pro"
     },
     {
-     "id": "p_b06",
-     "takenAt": "2026-10-16 23:05",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "Belleville, la nuit, en rentrant.",
-     "details": "Une rue en pente, des réverbères, un scooter garé. Personne.",
-     "style": "night",
-     "place": "Domicile",
-     "device": "iPhone 16 Pro"
-    },
-    {
-     "id": "p_b07",
-     "takenAt": "2026-10-18 11:50",
-     "source": "camera",
-     "scene": "terrace",
-     "caption": "Café au Jourdain, un dimanche.",
-     "details": "Deux tasses, un croissant entamé, du soleil sur la table.",
-     "place": "Café du Jourdain",
-     "device": "iPhone 16 Pro"
-    },
-    {
      "id": "p_b08",
      "takenAt": "2026-10-21 11:45",
      "source": "camera",
@@ -1819,7 +1757,7 @@
     {
      "id": "p_b09",
      "takenAt": "2026-10-23 17:20",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : plan de salle v3.",
      "details": "La vitrine 4 est au centre, face à l'entrée.",
@@ -1881,26 +1819,6 @@
      "device": "iPhone 16 Pro"
     },
     {
-     "id": "p_b13",
-     "takenAt": "2026-11-02 16:40",
-     "source": "camera",
-     "scene": "books",
-     "caption": "Épreuves du catalogue.",
-     "details": "Des pages étalées sur le bureau, des post-it jaunes partout.",
-     "place": "Pavillon Mercure",
-     "device": "iPhone 16 Pro"
-    },
-    {
-     "id": "p_b14",
-     "takenAt": "2026-11-04 08:20",
-     "source": "camera",
-     "scene": "rain",
-     "caption": "Pluie sur la fenêtre du salon.",
-     "details": "Des gouttes, les toits gris derrière.",
-     "place": "Domicile",
-     "device": "iPhone 16 Pro"
-    },
-    {
      "id": "p_b15",
      "takenAt": "2026-11-06 21:15",
      "source": "camera",
@@ -1922,32 +1840,12 @@
      "device": "iPhone 16 Pro"
     },
     {
-     "id": "p_b17",
-     "takenAt": "2026-11-07 20:45",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Dîner avec Camille, à la maison.",
-     "details": "Deux verres de vin, une bougie allumée, deux assiettes vides.",
-     "place": "Domicile",
-     "device": "iPhone 16 Pro"
-    },
-    {
      "id": "p_b18",
      "takenAt": "2026-11-11 15:30",
      "source": "camera",
      "scene": "gallery",
      "caption": "Montage du 11 novembre.",
      "details": "Les vitrines en place, encore vides. Des escabeaux et des caisses partout.",
-     "place": "Pavillon Mercure",
-     "device": "iPhone 16 Pro"
-    },
-    {
-     "id": "p_b19",
-     "takenAt": "2026-11-12 08:41",
-     "source": "camera",
-     "scene": "view",
-     "caption": "Le matin, depuis le perron du Pavillon.",
-     "details": "La Seine en contrebas, la tour Eiffel dans la brume.",
      "place": "Pavillon Mercure",
      "device": "iPhone 16 Pro"
     },
@@ -2003,17 +1901,6 @@
      "device": "iPhone 16 Pro"
     },
     {
-     "id": "p_blur01",
-     "takenAt": "2026-10-19 07:10",
-     "source": "camera",
-     "scene": "ceiling",
-     "caption": "Le plafond de la chambre.",
-     "details": "Photo prise par erreur au réveil.",
-     "style": "blurry",
-     "place": "Domicile",
-     "device": "iPhone 16 Pro"
-    },
-    {
      "id": "p_blur02",
      "takenAt": "2026-11-12 22:14",
      "source": "camera",
@@ -2027,7 +1914,7 @@
     {
      "id": "p_scr01",
      "takenAt": "2026-11-12 07:40",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : météo de jeudi.",
      "details": "Pluie le matin, sec le soir.",
@@ -2044,7 +1931,7 @@
     {
      "id": "p_scr02",
      "takenAt": "2026-11-10 11:15",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : liste des badges.",
      "details": "Le tableau de Noémie.",
@@ -2065,7 +1952,7 @@
      "source": "camera",
      "scene": "vitrine",
      "caption": "La vitrine 4 sous les projecteurs, pour les réseaux (juste après le « nettoyage »).",
-     "details": "Un collier de perles sur un buste de velours noir. En zoomant : on compte 41 perles. Le fermoir est tourné vers le fond de la vitrine, invisible.",
+     "details": "Un collier de perles sur un buste de velours noir. On compte 41 perles. Le fermoir est tourné vers le fond de la vitrine, invisible.",
      "place": "Pavillon Mercure",
      "device": "iPhone 16 Pro"
     },
@@ -2075,7 +1962,7 @@
      "source": "camera",
      "scene": "vitrine_empty",
      "caption": "La vitrine 4, vide, sous la poursuite.",
-     "details": "La porte vitrée est entrouverte de deux centimètres. La serrure est intacte, sans rayure ni trace d'outil : elle a été ouverte avec une clé. Le buste de velours est vide.",
+     "details": "La porte vitrée est entrouverte de deux centimètres. La serrure est intacte, sans rayure ni trace d'outil. Le buste de velours est vide.",
      "place": "Pavillon Mercure",
      "device": "iPhone 16 Pro"
     },

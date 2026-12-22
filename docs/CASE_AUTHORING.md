@@ -12,12 +12,8 @@ cd ScreenshotKit && swift run CaseLint && swift test
 CaseLint signale tout id inconnu, doublon ou incohérence, et vérifie que l'affaire est résolvable
 dans son temps. Les tests échouent si une affaire est invalide.
 
-Chaque affaire est produite par un script (`scripts/cases/gen_case_00N.py`) : modifier le script,
-puis le relancer — ne pas éditer le JSON à la main :
-
-```bash
-python3 scripts/cases/gen_case_001.py ScreenshotKit/Sources/CaseLibrary/Resources/Cases/case_001.json
-```
+Le JSON est la seule source : il se modifie directement (les anciens scripts générateurs, qui n'étaient plus à
+jour, ont été retirés).
 
 Pour vérifier une affaire en cours d'écriture sans l'ajouter au jeu :
 
@@ -61,19 +57,22 @@ indices y font référence.
 | `conversations` | `participants` (sans le propriétaire), `messages`, `title` pour un groupe, `draft` (brouillon non envoyé). Un message : `from` (`"me"` = propriétaire), `at`, `text` et/ou `photo`. `deletedAt` = supprimé avant l'enquête → il n'apparaît que dans la Corbeille, jusqu'à récupération. `unread` = non lu. |
 | `calls` | `contact`, `direction` (`incoming` / `outgoing` / `missed`), `at`, `durationSeconds`. |
 | `places`, `tracks` | Lieux et historiques de position (le propriétaire `"me"` ou un ami qui partage sa position). `sharingStoppedAt` = a coupé le partage. Un lieu a `latitude` + `longitude` (vraie carte, MapKit) et `x`, `y` (0–1, carte stylisée de secours). `revealedBy` (refs `"type:id"`) : le lieu reste absent de la carte tant que le joueur n'a vu aucun de ces éléments (ou ouvert un historique qui y passe) ; sans `revealedBy`, il est connu dès le départ. |
-| `photos` | `takenAt` (date des métadonnées), `source` (`camera` / `received` / `screenshot`), `from` + `receivedAt` pour une photo reçue, `place`, `device`, `scene` (ambiance de l'image générée), `caption` (ce qu'on voit), `details` (ce qu'une analyse révèle). `style` (facultatif) : `standard`, `selfie`, `night`, `document`, `screenshot`, `blurry`, `old`, `quick` (cadrage, grain, flou, flash, sépia…). `lines` : le texte lisible sur un document ou une capture. |
+| `photos` | `takenAt` (date des métadonnées), `source` (`camera` / `received` / `screenshot`), `from` + `receivedAt` pour une photo reçue, `place`, `device`, `scene` (le sujet : choisit l'icône), `caption` (ce qu'on voit au premier coup d'œil), `details` (ce qu'une analyse révèle). `style` (facultatif) : `standard`, `selfie`, `night`, `document`, `screenshot`, `blurry`, `old`, `quick`. `lines` : le texte lisible sur un document ou une capture, affiché en entier. |
 | `calendar`, `notes`, `mails`, `browser` | Rendez-vous, notes, e-mails (`inbox` / `sent`, `attachments` = noms des pièces jointes, jamais téléchargées), historique web (`search` / `visit`, `summary` = contenu de la page). |
 | `lockedApps` | App protégée par un code (`app`, `code`, `hint`) ; le code doit être déductible ailleurs dans le téléphone. |
 | `wallpaper`, `batteryPercent` | L'apparence du téléphone : fond d'écran (`night`, `ice`, `shore`, `gold`, `storm`, `dusk`) et batterie au moment où il est remis (elle baisse pendant l'enquête). Chaque affaire a les siens. |
 | `liveEvents` | Ce qui arrive **pendant** l'enquête, après `afterSeconds` : `message` (dans `conversation`), `call`, `reminder`, `deletion` (quelqu'un supprime un de ses messages → « Ce message a été supprimé »). `title`/`body` = la notification, `opens` = ce qu'elle ouvre. |
 
-Scènes de photo disponibles : `sunset`, `sky`, `rain`, `street_day`, `street_night`, `parking_night`,
-`concert`, `bar`, `party`, `group`, `selfie`, `gallery`, `climbing`, `cat`, `books`, `interior_warm`,
-`bed`, `station`, `laptop`, `desk_night`, `car`, `park`, `plant`, `document`, `screenshot`, `beach`,
-`snow`, `ceiling`, `pocket`, `receipt`, `mirror`, `view`, `metro`, `club`, `road_night`, `forest`, `gala`,
-`vitrine`, `vitrine_empty`, `mountain`, `office`, `terrace`, `garden_stairs`, `villa_morning` (toute autre clé est
-refusée par le validateur). Une pellicule crédible mélange les années
-(photos `old`), des selfies, des photos ratées (`blurry` : poche, plafond), des captures, des tickets.
+### Photos : aucune image
+
+Le jeu n'affiche **aucune image** de photo (ni vraie photo, ni image IA, ni dessin). Une photo est une fiche : une
+icône (déduite de `scene`), sa légende, sa date, sa source. « Analyser » révèle le lieu, l'appareil et `details`.
+
+- Un indice visuel s'écrit dans `details`, de façon neutre : ce qu'on voit, jamais ce que ça prouve
+  (« le ciel est encore clair », pas « la photo n'a pas été prise le soir »).
+- La légende ne contient rien qu'il faudrait analyser pour savoir.
+- 25 à 35 photos au plus par enquête (la liste se lit), dont plus de 70 % sans rapport avec l'affaire.
+- Les clés de `scene` acceptées sont dans `Photo.scenes` (`CaseModel.swift`) ; toute autre est refusée.
 
 ## Niveaux de défi
 

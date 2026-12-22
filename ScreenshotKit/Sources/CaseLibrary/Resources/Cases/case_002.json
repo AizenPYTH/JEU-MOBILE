@@ -2141,27 +2141,6 @@
    ],
    "photos": [
     {
-     "id": "p_old01",
-     "takenAt": "2019-08-24 23:40",
-     "source": "camera",
-     "scene": "concert",
-     "caption": "Festival d'été, 2019. La scène au loin.",
-     "details": "Des lasers verts, la foule en contre-jour.",
-     "style": "old",
-     "device": "iPhone 8"
-    },
-    {
-     "id": "p_old02",
-     "takenAt": "2021-06-21 22:15",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "Fête de la musique 2021, rue de la République.",
-     "details": "Un sound system sur un trottoir, la foule vue de loin sous les guirlandes.",
-     "style": "old",
-     "place": "Lyon 2e",
-     "device": "iPhone 8"
-    },
-    {
      "id": "p_old03",
      "takenAt": "2022-02-03 21:05",
      "source": "camera",
@@ -2170,17 +2149,6 @@
      "details": "Un gâteau avec deux bougies « 2 » et « 5 », des guirlandes.",
      "style": "old",
      "device": "iPhone 8"
-    },
-    {
-     "id": "p_old04",
-     "takenAt": "2023-07-14 21:30",
-     "source": "camera",
-     "scene": "sunset",
-     "caption": "Coucher de soleil sur la Saône, juillet 2023.",
-     "details": "Des péniches, la passerelle en contre-jour.",
-     "style": "old",
-     "place": "Quai Saint-Vincent",
-     "device": "iPhone 14"
     },
     {
      "id": "p_old05",
@@ -2201,16 +2169,6 @@
      "details": "Lumière rouge, deux casques posés sur les platines, personne derrière.",
      "style": "old",
      "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_synth01",
-     "takenAt": "2026-09-06 17:20",
-     "source": "camera",
-     "scene": "desk_night",
-     "caption": "Le rack de modules, câbles partout.",
-     "details": "Une vingtaine de câbles colorés, une petite lampe orange. Rien d'autre.",
-     "place": "Domicile",
      "device": "iPhone 14"
     },
     {
@@ -2273,47 +2231,6 @@
      "device": "iPhone 14"
     },
     {
-     "id": "p_plant01",
-     "takenAt": "2026-09-28 08:50",
-     "source": "camera",
-     "scene": "plant",
-     "caption": "Le monstera de Bastien a une nouvelle feuille.",
-     "details": "Une plante près de la fenêtre, un arrosoir jaune.",
-     "place": "Domicile",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_ceiling01",
-     "takenAt": "2026-09-30 07:02",
-     "source": "camera",
-     "scene": "ceiling",
-     "caption": "Le plafond de la chambre.",
-     "details": "Photo prise par erreur au réveil.",
-     "style": "blurry",
-     "place": "Domicile",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_quick01",
-     "takenAt": "2026-10-02 14:12",
-     "source": "camera",
-     "scene": "street_day",
-     "caption": "Des affiches collées sur un poteau, pentes de la Croix-Rousse.",
-     "details": "Des affiches de concerts superposées, à moitié arrachées.",
-     "style": "quick",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_rain01",
-     "takenAt": "2026-10-06 08:20",
-     "source": "camera",
-     "scene": "rain",
-     "caption": "Pluie sur la fenêtre du salon.",
-     "details": "Des gouttes, la rue floue derrière.",
-     "place": "Domicile",
-     "device": "iPhone 14"
-    },
-    {
      "id": "p_friche01",
      "takenAt": "2026-10-08 14:50",
      "source": "camera",
@@ -2321,17 +2238,6 @@
      "caption": "La grande salle de La Friche Nord, vide.",
      "details": "Un plafond très haut, des passerelles métalliques, une console sous une bâche.",
      "place": "La Friche Nord",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_night01",
-     "takenAt": "2026-10-10 02:35",
-     "source": "camera",
-     "scene": "street_night",
-     "caption": "La montée de la Grande-Côte, de nuit.",
-     "details": "Les marches désertes, trois réverbères.",
-     "style": "night",
-     "place": "Domicile",
      "device": "iPhone 14"
     },
     {
@@ -2352,15 +2258,6 @@
      "caption": "Le marché de la Croix-Rousse.",
      "details": "Des étals de légumes, une file devant le fromager.",
      "place": "Marché de la Croix-Rousse",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_metro01",
-     "takenAt": "2026-09-22 09:02",
-     "source": "camera",
-     "scene": "metro",
-     "caption": "Métro presque vide, le matin.",
-     "details": "Un siège vide, une publicité floue.",
      "device": "iPhone 14"
     },
     {
@@ -2435,7 +2332,7 @@
     {
      "id": "p_run_screen",
      "takenAt": "2026-10-04 10:48",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : la course de dimanche.",
      "details": "12,1 km, parcours le long du Rhône.",
@@ -2470,7 +2367,7 @@
     {
      "id": "p_meteo",
      "takenAt": "2026-10-16 18:04",
-     "source": "camera",
+     "source": "screenshot",
      "scene": "screenshot",
      "caption": "Capture : météo de la nuit.",
      "details": "Il va faire froid.",

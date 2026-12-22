@@ -2,10 +2,10 @@
 import SwiftUI
 import UIKit
 
-// From iOS 18, a SwiftUI LongPressGesture / MagnifyGesture attached to an element inside a
+// From iOS 18, a SwiftUI LongPressGesture attached to an element inside a
 // ScrollView wins the touch: a drag that starts on a photo, a contact or a message no longer
 // scrolls the page (only the empty margins did). UIKit recognizers take part in UIKit's own
-// arbitration with the scroll view's pan, so on iOS 18+ the phone's long press and pinch use them;
+// arbitration with the scroll view's pan, so on iOS 18+ the phone's long press uses them;
 // iOS 17 keeps the SwiftUI gestures, which cooperate with scrolling there.
 
 /// A long press that reports the finger going down / up (for the paper ring) and fires once
@@ -38,30 +38,6 @@ struct PressRecognizer: UIGestureRecognizerRepresentable {
     }
 }
 
-/// A two-finger pinch reporting its current scale, then its final scale.
-@available(iOS 18.0, *)
-struct PinchRecognizer: UIGestureRecognizerRepresentable {
-    let onChanged: (CGFloat) -> Void
-    let onEnded: (CGFloat) -> Void
-
-    func makeCoordinator(converter: CoordinateSpaceConverter) -> SimultaneousDelegate { SimultaneousDelegate() }
-
-    func makeUIGestureRecognizer(context: Context) -> UIPinchGestureRecognizer {
-        let recognizer = UIPinchGestureRecognizer()
-        recognizer.cancelsTouchesInView = false
-        recognizer.delegate = context.coordinator
-        return recognizer
-    }
-
-    func handleUIGestureRecognizerAction(_ recognizer: UIPinchGestureRecognizer, context: Context) {
-        switch recognizer.state {
-        case .began, .changed: onChanged(recognizer.scale)
-        case .ended, .cancelled, .failed: onEnded(recognizer.scale)
-        default: break
-        }
-    }
-}
-
 /// Lets the phone's recognizers run alongside the scroll view, buttons and taps.
 final class SimultaneousDelegate: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
@@ -88,20 +64,6 @@ final class TouchReportingLongPress: UILongPressGestureRecognizer {
         guard value != pressed else { return }
         pressed = value
         onPressing?(value)
-    }
-}
-
-extension View {
-    /// Pinch to zoom that does not stop the page from scrolling (see above).
-    @ViewBuilder
-    func phonePinch(changed: @escaping (CGFloat) -> Void, ended: @escaping (CGFloat) -> Void) -> some View {
-        if #available(iOS 18.0, *) {
-            gesture(PinchRecognizer(onChanged: changed, onEnded: ended))
-        } else {
-            gesture(MagnifyGesture()
-                .onChanged { changed($0.magnification) }
-                .onEnded { ended($0.magnification) })
-        }
     }
 }
 #endif

@@ -1,6 +1,6 @@
 # Affaire #001 — « LE DERNIER MESSAGE » : révision de difficulté
 
-Fichier : `ScreenshotKit/Sources/CaseLibrary/Resources/Cases/case_001.json` · requêtes photo : `config/photo_queries/case_001.json`.
+Fichier : `ScreenshotKit/Sources/CaseLibrary/Resources/Cases/case_001.json`.
 
 Objectif de la révision : l'affaire #001 est le **tutoriel naturel** du jeu (explorer → verser une pièce → Carnet →
 conclure). Elle doit être **très accessible** sans que le jeu donne la réponse. La solution, la coupable (Emma), les
@@ -84,46 +84,6 @@ Lecture : Emma donne rendez-vous au Quai 9 à 22h (e_rdv), ment ensuite en envoy
    « Parc des Tilleuls » → Parc Borély ; rue du centre → Cours Julien.
 10. **Preuve du parking** (`e_parking`) réécrite : plus de silhouette en veste claire, mais la citadine grise (celle de
     Lucas) qui quitte le parking à 22:18 : la personne qu'il a déposée est restée avec Alex.
-
-## Adaptations des photos (vraies photos uniquement)
-
-Bilan : **48 REAL · 10 PROCEDURAL · 0 CUSTOM** (58 photos).
-
-| Photo | Avant → Après | Pourquoi |
-|---|---|---|
-| p_b01 | « Quai des Arts » → port vu de l'Esplanade du J4 | lieu réel de Marseille |
-| p_b02 | « Tom dans une voie jaune » → « La voie jaune que Tom a enchaînée » (prises jaunes) | personnage à l'image |
-| p_b04 | rue anonyme → Cours Julien, graffitis et disquaire | lieu réel |
-| p_b05 | Parc des Tilleuls → Parc Borély (nuit) | lieu réel |
-| p_b06 | « Inès rit » → guirlandes au-dessus de la terrasse | personnage à l'image |
-| p_b09 | noms d'auteurs lisibles → rangée de livres + appareil argentique | texte lisible non requis |
-| p_b12 | « Lucas fait un pouce levé » → canapé neuf et cartons | personnage à l'image |
-| p_b13 | Gare centrale, panneau « retard 10 min » → Gare Saint-Charles, hall | lieu réel, texte lisible |
-| p_b14 | « affiche bleue et orange » → portable ouvert, maquette | détail impossible à garantir |
-| p_b16 | scène `document` → `interior_warm`, objectif posé sur le bureau | c'est un objet, pas un papier |
-| p_b19 | « des visiteurs devant les tirages » → table de la buvette en fin de soirée | évite les visages |
-| p_b20 | parc anonyme → Parc Borély | lieu réel |
-| p_b26 | « Tom en haut du mur » → le haut du mur vu d'en bas | personnage à l'image |
-| p_b28 | Lucas, Sarah, Inès décrits → verres et téléphones sur la table | personnages à l'image |
-| p_b29 | « Tom montre une vidéo à Lucas » → écran de téléphone au-dessus des verres | personnages à l'image |
-| p_b30 | écran « bus dans 4 min » → abribus éclairé, direction Port en légende | texte lisible |
-| p_old07 | `group`, quatre silhouettes → `gallery`, quatre tirages et un escabeau | personnages à l'image |
-| p_self01 | selfie miroir d'Alex → gobelet de café à la fenêtre de l'agence (`office`) | personnage à l'image |
-| p_self02 | selfie avec Lucas → serviettes et tongs, Plage des Catalans | personnages à l'image |
-| p_self03 | selfie fatigué → tasse et rideaux tirés (`interior_warm`) | personnage à l'image |
-| p_blur03 | « un bras » → lampe, reflets, verres | partie de personne |
-| p_quick01 | affiche « Nuits du Port — 18 septembre » → colonne d'affiches déchirées | texte lisible |
-| p_night02 | + Notre-Dame de la Garde éclairée au loin | ancrage Marseille |
-| p_lucas_car | « La Clio grise », plaque cachée → « La citadine grise », devant l'atelier | pas de marque comme sujet |
-| p_vernissage | Emma, Inès, Alex, veste en jean → la salle vue du fond, visiteurs de dos (`gallery`) | personnages à l'image |
-| p_bar_selfie | selfie de six personnages → six verres, veste de Karim sur une chaise, chaise vide d'Emma (`bar`) | personnages à l'image |
-| p_emma_couch (preuve) | « Emma sous la couette » → « Chez moi » : couette, tasse, télé, jour à la fenêtre | personnage à l'image ; la preuve reste l'heure de prise (19:42) et la lumière du jour |
-| p_parking (preuve) | silhouette en veste claire + citadine → parking vide, feux arrière d'une citadine grise | détail vestimentaire impossible ; preuve réécrite (voir e_parking) |
-| p_sarah_jade (preuve) | Sarah et Jade au premier plan → jardin, guirlandes, ballons, invités | personnages à l'image ; l'alibi repose sur l'heure (22:19) et le lieu |
-| p_karim_desk (preuve) | logo « Le Cygne » et horloge lisible → comptoir, sonnette, clés, hall vide | texte/logo lisible ; l'alibi repose sur les métadonnées (22:47) |
-
-Restent **PROCEDURAL** (rendus par le téléphone) : p_b08, p_b21, p_scr01–03 (captures), p_doc01 (ticket),
-p_doc02 et p_invoice (documents), p_blur01 (poche), p_blur02 (plafond).
 
 ## Risques restants
 

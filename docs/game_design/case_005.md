@@ -79,40 +79,11 @@ La note affichée sur le dossier (`rating: 4`) reste juste.
 7. Indices h1/h2/h3 réécrits (coûts 0 / 5 / 10, h3 à 180 s).
 8. Nouveau champ `minimalPath` juste après `hints`.
 
-## Photos (config/photo_queries/case_005.json)
-
-29 REAL · 9 PROCEDURAL · 0 CUSTOM.
-
-- **PROCEDURAL** (captures et papiers à lire, photos accidentelles) : `p_n06`, `p_n09`, `p_n12`, `p_n13`,
-  `p_n14`, `p_n15`, `p_n20`, `p_doc_virements` (relevé, ligne du 12/09 à lire), `p_bat_2301` (BAT à lire).
-- **Personnages retirés de l'image** :
-  - `p_old02` Léo dans l'escalier → l'escalier du jardin, un seau oublié.
-  - `p_old03` silhouettes autour d'une table → le gâteau aux bougies 3 et 0.
-  - `p_old04` premiers pas de Nina → le parc Paul-Mistral, une poussette vide.
-  - `p_n02` silhouettes des enfants → le sentier en automne.
-  - `p_n05` Léo et Nina déguisés → la citrouille sur le pas de la porte (photo de nuit).
-  - `p_n11` selfie de groupe → le gâteau de Lina en salle de conf (date corrigée au 30/10).
-  - `p_r_dent` Léo sourit → la dent de lait dans la boîte d'allumettes.
-  - `p_kids_2305` (preuve, alibi de Romain) → la chambre des enfants, lits superposés, veilleuse ; la preuve
-    reste l'heure (23:04) et le lieu (Île Verte) des métadonnées.
-  - `p_platre` (preuve, alibi de Julien) → le couloir des urgences vu du brancard ; la preuve reste l'heure
-    (18:38), le lieu (CHU) et l'appareil (Galaxy A52, celui du relevé).
-- **Texte lisible retiré** : banderole « Bonne retraite Jacques » (`p_old06`), « papa » barré (`p_n08`),
-  « Accès interdit » (`p_n17`), thermomètre du tableau de bord (`p_n23`), panneau du col (`p_n24`),
-  macaron « ÉLU » et autocollant (`p_mairie_4x4`, `p_col_2314`).
-- **Même véhicule** : `p_col_2314` a `shareWith: p_mairie_4x4` (requête « dark grey SUV parked night ») :
-  deux recadrages de la même photo réelle, de nuit.
-- **Lieux réels du Vercors / de l'Isère** privilégiés : Villard-de-Lans, Moucherotte, Autrans, Bois Barbu,
-  col de la Croix-Perrin, parc Paul-Mistral (Grenoble). Vallières-en-Vercors est fictif : requêtes génériques.
-- Nuit (`night: true`) : `p_n05`, `p_n18`, `p_n22`, `p_n23`, `p_n24`, `p_mairie_4x4`, `p_col_2314`,
-  `p_kids_2305`.
-
 ## Risques restants
 
 - **Test `levelsAndHintsFollowTheRules`** (AllCasesTests) attend encore les coûts `[0, 8, 15]` : il faut
   l'aligner sur la nouvelle grille `[0, 5, 10]` (fichier hors de mon périmètre).
-- **Catalogue photo** (`config/photo_catalog.json`) : à régénérer (`./scripts/photos.sh audit`) ; le test
-  actuel impose CUSTOM_REQUIRED aux photos preuves alors que la nouvelle règle les veut REAL.
+
 - **Le 4×4** : l'identification repose désormais sur l'image partagée. Si le pipeline ne trouve pas de photo
   (rendu procédural en attendant), les scènes `parking_night` et `road_night` diffèrent : le lien passe alors
   par le texte seul (« 4×4 gris foncé » des deux côtés + place de l'adjoint). Plus faible qu'avant ; la preuve

@@ -433,9 +433,7 @@ struct MessageBubble: View {
                             Button {
                                 session.open(.photo(photoID))
                             } label: {
-                                GeneratedPhoto(photo: photo)
-                                    .frame(width: Theme.Size.photoBubble, height: Theme.Size.photoBubble * 0.75)
-                                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.sm, style: .continuous))
+                                PhotoBubbleCard(photo: photo)
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text(photo.caption))
@@ -466,7 +464,7 @@ struct MessageBubble: View {
             }
             .accessibilityElement(children: .combine)
             // A message removed by its sender reads as removed: its text stays hidden until recovered.
-            .accessibilityLabel(Text("\(session.game.name(of: message.from)), \(PhoneFormat.time(message.at)) : \(visible.state == .removedBySender ? L10n.t("messages.removed") : (message.text ?? L10n.t("item.photo")))"))
+            .accessibilityLabel(Text("\(session.game.name(of: message.from)), \(PhoneFormat.time(message.at)) : \(visible.state == .removedBySender ? L10n.t("messages.removed") : spokenText(message))"))
             .accessibilityIdentifier("message.\(message.id)")
             .overlay {
                 if spotlight { CoachRing(radius: Theme.Radius.bubble) }
@@ -483,6 +481,12 @@ struct MessageBubble: View {
         .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
         .padding(mine ? .leading : .trailing, Theme.Spacing.s10)
         .padding(.bottom, lastOfGroup ? 6 : 0)
+    }
+
+    /// What VoiceOver reads: the text, and the caption of the photo if there is one.
+    private func spokenText(_ message: Message) -> String {
+        let photo = message.photo.flatMap(session.game.index.photo).map { "\(L10n.t("item.photo")) : \($0.caption)" }
+        return [photo, message.text].compactMap { $0 }.joined(separator: ". ")
     }
 }
 

@@ -17,6 +17,5 @@ Package.resolved
 # Local reports
 reports/
 
-# Photo pipeline cache (search results, downloaded originals)
-cache/
+# Python
 __pycache__/

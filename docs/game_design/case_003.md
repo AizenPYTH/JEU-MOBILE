@@ -65,36 +65,6 @@ Coupable, suspects, solution et logique inchangés : **Maxime Rivière** a rejoi
   vêtement jaune de 02:14 → à qui il appartient → relire le message de 02:23.
 - `minimalPath` ajouté ; étapes de `solution.reveal` et `story` ajustées (même histoire).
 
-## Photos (réelles)
-
-Bilan : **32 REAL · 6 PROCEDURAL · 0 CUSTOM** (`config/photo_queries/case_003.json`).
-
-| Photo | Avant → Après | Pourquoi |
-|---|---|---|
-| p_group_2340 | Photo de groupe, Maxime en sweat jaune → le sweat moutarde seul sur une chaise du salon, légende « offert à Maxime » | Aucun groupe de personnages ; le sweat seul est photographiable et garde la preuve |
-| p_louise_0214 | Deux silhouettes (jaune / blanc) sur l'escalier → l'escalier la nuit, lampadaire allumé ; le « jaune » passe dans le message de Louise | Des personnes précises en couleur ne sont pas figurables ; le lampadaire à détecteur et l'heure le sont |
-| p_louise_0206 | Diane endormie derrière la baie → la baie vitrée avec la lampe du salon allumée ; Diane dans le message de Louise | Pas de personnage visible |
-| p_louise_0227 | « trépied dans le cadre » + « même cadrage » → même cadrage qu'à 02:06 (`shareWith` p_louise_0206) | Incohérence corrigée ; deux recadrages d'une même photo prouvent que l'appareil n'a pas bougé |
-| p_diane_biarritz | Lunettes écaille + veste bleu marine → deux tasses et les lunettes, face à l'océan | La veste n'est pas figurable ; les lunettes suffisent |
-| p_max_sunglasses | Maxime lisant à la plage Pereire → ses lunettes oubliées sur la table du balcon (`shareWith` p_diane_biarritz) | Plus de personnage ; les mêmes lunettes sur les deux photos |
-| p_paul_surf | Jeanne sur la planche → silhouette lointaine, méconnaissable, à Lacanau | Personne reconnaissable |
-| p_old_2003 | Jeanne et Paul enfants → le seau rouge sur la dune du Pilat, légende au dos | Idem |
-| p_old_2005 | Famille à Noël → la bûche, la nappe rouge | Idem |
-| p_porto | Maman de dos → rue d'azulejos seule | Idem |
-| p_old_2022 | Maxime assis par terre → cartons et plante | Idem |
-| p_selfie_mirror | Selfie → tasse et échantillon sur le bureau (scène `office`) | Idem |
-| p_phare | Maxime de dos → le phare seul | Idem |
-| p_dune | Paul et Grégoire à l'eau → deux planches plantées dans le sable | Idem |
-| p_selfie_louise | Selfie joue contre joue → coupes et paillettes sur la terrasse (scène `terrace`) | Idem |
-| p_cake | Visages éclairés → bougies dans le noir, mains en bord de cadre | Idem |
-| p_gift | Tirage de Jeanne et Paul enfants → tirage de la dune au seau rouge | Cohérence avec p_old_2003 |
-| p_zellige | scène `document` → `interior_warm` (vrais carreaux) | Photographiable, pas un document |
-| p_blur_party | inchangée (foule floue, tache jaune) | Foule floue non identifiable |
-| p_resa, p_meteo, p_marees, p_ticket, p_ceiling, p_pocket | PROCEDURAL | Captures, ticket, photos accidentelles |
-
-Lieux réels privilégiés : Phare du Cap Ferret, Dune du Pilat, Bassin d'Arcachon, Lacanau, Côte des Basques (Biarritz),
-rue Notre-Dame et Chartrons (Bordeaux), rocade de Bordeaux, Porto.
-
 ## Risques restants
 
 - `AllCasesTests.levelsAndHintsFollowTheRules` attend encore des coûts d'indices `[0, 8, 15]` : les nouveaux coûts
