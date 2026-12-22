@@ -140,4 +140,82 @@ final class AppStoreScreensTests: XCTestCase {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM"]
         tour()
     }
+
+    // MARK: - The screens of the 1.1 on the same phones
+
+    private func see(_ id: String, _ timeout: TimeInterval = 8) {
+        XCTAssertTrue(element(id).waitForExistence(timeout: timeout), "Missing: \(id)")
+    }
+
+    /// The day's case (the keypad), the two phones of #006, a confrontation and what comes after.
+    private func newScreens() {
+        app.launchArguments += ["-UITestSolved", "case_001", "-UITestDay", "1"]
+        app.launch()
+        see("mode.alibi", 25)
+        tap("daily.card")
+        see("daily.title")
+        snap("N1-affaire-du-jour")
+        for digit in "1946" { tap("daily.key.\(digit)") }
+        snap("N2-code")
+        tap("daily.submit")
+        see("daily.explanation")
+        snap("N3-explication")
+        tap("daily.back")
+
+        tap("case.case_006")
+        see("intro.start")
+        tap("intro.start")
+        see("phone.timer", 15)
+        see("phone.switch.dev_theo")
+        snapCalm("N4-telephone-de-blanche")
+        tap("phone.switch.dev_theo")
+        sleep(1)
+        XCTAssertTrue(element("phone.switch.dev_theo").isSelected, "Le téléphone de Théo en main")
+        snap("N5-telephone-de-theo")
+        openApp("phone")
+        clearBanner()
+        element("call.k_b_2151").press(forDuration: 1)
+        see("filing.confirm")
+        tap("filing.confirm")
+        sleep(1)
+        tap("phone.carnet")
+        tap("notebook.accuse")
+        if element("notebook.concludeAnyway").waitForExistence(timeout: 2) { element("notebook.concludeAnyway").tap() }
+        tap("accuse.suspect.s_didier")
+        snap("N6-qui-est-responsable")
+        element("accuse.hold").press(forDuration: 2.2)
+        see("confront.view", 10)
+        snap("N7-confrontation")
+        tap("confront.continue")
+        see("confront.lay")
+        snap("N8-declaration")
+        tap("confront.lay")
+        see("confront.piece.call:k_b_2151")
+        snap("N9-choisir-une-piece")
+        tap("confront.piece.call:k_b_2151")
+        see("confront.slip")
+        snap("N10-reaction")
+        for _ in 2...3 {
+            tap("confront.continue")
+            see("confront.pass")
+            tap("confront.pass")
+            see("confront.continue")
+        }
+        tap("confront.continue")
+        see("confront.maintain")
+        snap("N11-decision")
+        tap("confront.maintain")
+        see("result.read", 15)
+        snap("N12-rapport")
+        for _ in 0..<12 where !(element("result.epilogue").exists && element("result.epilogue").isHittable) { app.swipeUp(velocity: .slow) }
+        see("result.epilogue")
+        snap("N13-et-apres")
+    }
+
+    func testNewScreens() { newScreens() }
+
+    func testNewScreensLargeText() {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM"]
+        newScreens()
+    }
 }
