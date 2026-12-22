@@ -396,8 +396,7 @@
        "id": "m_anais_030",
        "from": "me",
        "at": "2026-10-10 12:35",
-       "text": "pistache a fait un patch",
-       "photo": "p_pistache_synth"
+       "text": "pistache a fait un patch"
       },
       {
        "id": "m_anais_031",
@@ -1294,8 +1293,7 @@
        "id": "m_staff_021",
        "from": "me",
        "at": "2026-10-10 22:30",
-       "text": "toujours les futs devant la sortie de secours",
-       "photo": "p_issue_2"
+       "text": "toujours les futs devant la sortie de secours"
       },
       {
        "id": "m_staff_022",
@@ -2219,77 +2217,6 @@
    ],
    "photos": [
     {
-     "id": "p_old03",
-     "takenAt": "2022-02-03 21:05",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Anniversaire, 25 ans.",
-     "details": "Un gâteau avec deux bougies « 2 » et « 5 », des guirlandes.",
-     "style": "old",
-     "device": "iPhone 8"
-    },
-    {
-     "id": "p_old05",
-     "takenAt": "2024-12-24 20:10",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Réveillon chez Papa.",
-     "details": "Une table, des bougies, une platine vinyle à l'ancienne sur le buffet.",
-     "style": "old",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_old06",
-     "takenAt": "2025-05-10 01:20",
-     "source": "camera",
-     "scene": "club",
-     "caption": "La cabine du Silo, mai 2025. Première saison avec Yanis.",
-     "details": "Lumière rouge, deux casques posés sur les platines, personne derrière.",
-     "style": "old",
-     "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_club01",
-     "takenAt": "2026-09-11 20:40",
-     "source": "camera",
-     "scene": "club",
-     "caption": "Le Silo vide, avant l'ouverture.",
-     "details": "La boule à facettes éteinte, les lumières de service allumées.",
-     "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_berges01",
-     "takenAt": "2026-09-13 09:58",
-     "source": "camera",
-     "scene": "park",
-     "caption": "Berges du Rhône, run du dimanche.",
-     "details": "Des platanes, un cycliste, le fleuve gris.",
-     "place": "Berges du Rhône",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_vinyl01",
-     "takenAt": "2026-09-16 18:05",
-     "source": "camera",
-     "scene": "books",
-     "caption": "Trois vinyles achetés chez le disquaire.",
-     "details": "Trois pochettes sans titre posées sur le parquet, un autocollant de prix.",
-     "place": "Domicile",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_loge01",
-     "takenAt": "2026-09-19 21:10",
-     "source": "camera",
-     "scene": "mirror",
-     "caption": "Le miroir de la loge, avant le service.",
-     "details": "Des ampoules autour du miroir, un casque posé sur la tablette, un gobelet de thé.",
-     "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
      "id": "p_view01",
      "takenAt": "2026-09-20 10:30",
      "source": "camera",
@@ -2300,15 +2227,6 @@
      "device": "iPhone 14"
     },
     {
-     "id": "p_sunset01",
-     "takenAt": "2026-09-24 19:30",
-     "source": "camera",
-     "scene": "sunset",
-     "caption": "Coucher de soleil depuis la passerelle Saint-Vincent.",
-     "details": "Le ciel orange, des gens assis sur les marches.",
-     "device": "iPhone 14"
-    },
-    {
      "id": "p_friche01",
      "takenAt": "2026-10-08 14:50",
      "source": "camera",
@@ -2316,57 +2234,6 @@
      "caption": "La grande salle de La Friche Nord, vide.",
      "details": "Un plafond très haut, des passerelles métalliques, une console sous une bâche.",
      "place": "La Friche Nord",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_berges02",
-     "takenAt": "2026-10-11 10:02",
-     "source": "camera",
-     "scene": "park",
-     "caption": "Les berges du Rhône après le run avec Lou.",
-     "details": "Le Rhône gris, les platanes, le pont de la Guillotière au loin.",
-     "place": "Berges du Rhône",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_market01",
-     "takenAt": "2026-10-11 11:10",
-     "source": "camera",
-     "scene": "street_day",
-     "caption": "Le marché de la Croix-Rousse.",
-     "details": "Des étals de légumes, une file devant le fromager.",
-     "place": "Marché de la Croix-Rousse",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_club02",
-     "takenAt": "2026-10-16 20:50",
-     "source": "camera",
-     "scene": "club",
-     "caption": "Le Silo avant la soirée Basses Fréquences.",
-     "details": "Les enceintes empilées de chaque côté de la scène, personne encore.",
-     "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_console01",
-     "takenAt": "2026-10-16 21:30",
-     "source": "camera",
-     "scene": "desk_night",
-     "caption": "La console son, prête.",
-     "details": "Des faders éclairés, une feuille de patch scotchée à côté.",
-     "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_selfie01",
-     "takenAt": "2026-10-16 23:40",
-     "source": "camera",
-     "scene": "club",
-     "caption": "La salle vue depuis la régie, soirée Basses Fréquences.",
-     "details": "La foule de dos, éclairée en bleu, des bras levés vers la scène.",
-     "style": "night",
-     "place": "Le Silo",
      "device": "iPhone 14"
     },
     {
@@ -2471,37 +2338,16 @@
      "device": "iPhone 14"
     },
     {
-     "id": "p_issue_2",
-     "takenAt": "2026-10-10 22:28",
-     "source": "camera",
-     "scene": "parking_night",
-     "caption": "La cour du Silo, encore les fûts.",
-     "details": "Huit fûts cette fois, devant la même porte verte. Un chariot est garé juste devant.",
-     "style": "night",
-     "place": "Le Silo",
-     "device": "iPhone 14"
-    },
-    {
      "id": "p_pistache",
      "takenAt": "2026-09-23 07:05",
      "source": "received",
      "scene": "cat",
      "caption": "Pistache, le chat d'Anaïs, couché sur une blouse.",
-     "details": "Un chat tigré roulé en boule sur un tissu bleu clair.",
+     "details": "Un chat tigré roulé en boule sur un tissu bleu.",
      "place": "Rue Paul-Bert",
      "from": "anais",
      "receivedAt": "2026-09-23 07:12",
      "device": "iPhone 13"
-    },
-    {
-     "id": "p_pistache_synth",
-     "takenAt": "2026-10-10 12:33",
-     "source": "camera",
-     "scene": "cat",
-     "caption": "Pistache couché à côté du rack de modules.",
-     "details": "Le chat allongé sur le bureau, une patte sur un câble. Des voyants rouges allumés.",
-     "place": "Domicile",
-     "device": "iPhone 14"
     },
     {
      "id": "p_apero_keys",
@@ -2548,6 +2394,23 @@
      "details": "Photo floue, prise par erreur. Un parquet clair, le pied d'une table basse en bois clair, la flamme d'une bougie.",
      "style": "blurry",
      "place": "Quai Arloing — Vaise",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_scr_tcl",
+     "takenAt": "2026-10-06 08:22",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : abonnement de transport renouvelé.",
+     "details": "Renouvellement mensuel automatique.",
+     "lines": [
+      "Abonnement mensuel",
+      "Renouvelé ✓",
+      "Octobre 2026",
+      "Zones 1 et 2",
+      "Prélèvement le 06/10"
+     ],
+     "style": "screenshot",
      "device": "iPhone 14"
     }
    ],
