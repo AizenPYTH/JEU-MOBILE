@@ -296,7 +296,7 @@ private enum StoryPaper {
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
                 }
-                PortraitOrInitials(image: nil, initials: initials, width: 74, height: 92)
+                PortraitOrInitials(image: ArtLibrary.investigator(named: name), initials: initials, width: 74, height: 92)
                 VStack(spacing: 3) {
                     Text(name)
                         .font(.custom(Trace.FontName.serifSemibold, size: 17, relativeTo: .headline))
@@ -588,7 +588,7 @@ struct StoryProfileView: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
         return layout {
-            StoryPlayerPrint(initials: StoryPaper.initials(player), width: Self.printWidth, height: Self.printHeight,
+            StoryPlayerPrint(initials: StoryPaper.initials(player), name: name, width: Self.printWidth, height: Self.printHeight,
                              label: L10n.f("story.profile.a11y.print", name))
                 .tilt("profile.print")
                 .padding(.top, 6)

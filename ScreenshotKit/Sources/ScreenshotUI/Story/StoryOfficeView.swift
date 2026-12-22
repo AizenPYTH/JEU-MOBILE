@@ -270,7 +270,7 @@ private struct BenCardMini: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            PortraitOrInitials(image: nil,
+            PortraitOrInitials(image: ArtLibrary.investigator(named: player.map { "\($0.firstName) \($0.lastName)" }),
                                initials: player.map { StoryCoordinator.initials($0.firstName, $0.lastName) } ?? "",
                                width: 30, height: 38)
             VStack(alignment: .leading, spacing: 2) {

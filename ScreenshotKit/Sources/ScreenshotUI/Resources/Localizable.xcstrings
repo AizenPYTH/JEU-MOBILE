@@ -1905,13 +1905,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Level: %@"
+            "value": "Your time: %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niveau : %@"
+            "value": "Votre temps : %@"
           }
         }
       }
@@ -1922,13 +1922,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows the levels and their duration."
+            "value": "Shows the available times."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Affiche les niveaux et leur durée."
+            "value": "Affiche les temps proposés."
           }
         }
       }
@@ -3364,13 +3364,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To discover the case."
+            "value": "To take your time and discover the case."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour découvrir l'affaire."
+            "value": "Pour prendre son temps et découvrir l'affaire."
           }
         }
       }
@@ -5255,23 +5255,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir son téléphone"
-          }
-        }
-      }
-    },
-    "first.time": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You have %lld minutes with the phone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous avez %lld minutes avec son téléphone."
           }
         }
       }
@@ -14657,6 +14640,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merci d'avoir enquêté"
+          }
+        }
+      }
+    },
+    "time.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your time"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre temps"
+          }
+        }
+      }
+    },
+    "time.minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutes"
+          }
+        }
+      }
+    },
+    "time.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same story, same evidence. You can change it for every case."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Même histoire, mêmes preuves. Vous pourrez changer à chaque affaire."
           }
         }
       }

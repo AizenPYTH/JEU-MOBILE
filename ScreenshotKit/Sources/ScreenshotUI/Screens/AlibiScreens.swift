@@ -79,11 +79,24 @@ private enum AlibiLayout {
 /// [Reprendre l'enquête]) and the time.
 struct AlibiBriefingView: View {
     let caseFile: CaseFile
-    let durationSeconds: Int
+    let durations: [Challenge: Int]
     let inProgress: Bool
-    let onStart: () -> Void
+    let onStart: (Challenge) -> Void
     let onResume: () -> Void
     let onClose: () -> Void
+
+    @State private var level: Challenge
+
+    init(caseFile: CaseFile, durations: [Challenge: Int], level: Challenge, inProgress: Bool,
+         onStart: @escaping (Challenge) -> Void, onResume: @escaping () -> Void, onClose: @escaping () -> Void) {
+        self.caseFile = caseFile
+        self.durations = durations
+        self.inProgress = inProgress
+        self.onStart = onStart
+        self.onResume = onResume
+        self.onClose = onClose
+        _level = State(initialValue: level)
+    }
 
     private var person: Contact? { AlibiText.person(of: caseFile) }
 
@@ -127,6 +140,10 @@ struct AlibiBriefingView: View {
                 .padding(.top, Trace.Spacing.xl)
             mission
                 .padding(.top, Trace.Spacing.xxl)
+            if !inProgress {
+                TimeChoice(durations: durations, selection: $level)
+                    .padding(.top, Trace.Spacing.xxl)
+            }
             context
                 .padding(.top, Trace.Spacing.xxl)
             PaperworkDots()
@@ -276,12 +293,12 @@ struct AlibiBriefingView: View {
                     Button(L10n.t("home.resume"), action: onResume)
                         .accessibilityIdentifier("alibi.briefingResume")
                 } else {
-                    Button(L10n.t("alibi.start"), action: onStart)
+                    Button(L10n.t("alibi.start")) { onStart(level) }
                         .accessibilityIdentifier("alibi.briefingStart")
                 }
             }
             .buttonStyle(CTAButtonStyle(kind: .primary))
-            Text(L10n.f("alibi.time", PhoneFormat.countdown(Double(durationSeconds))))
+            Text(L10n.f("alibi.time", PhoneFormat.countdown(Double(durations[level] ?? caseFile.durationSeconds))))
                 .font(Trace.Fonts.data)
                 .foregroundStyle(Trace.Colors.ivory2)
         }

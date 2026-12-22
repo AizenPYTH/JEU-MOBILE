@@ -157,8 +157,12 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   Carnet) reste visible en bas pendant toute l'enquête.
 - Premier lancement (décision du porteur de projet, remplace les handoffs) : le joueur est dans le téléphone de #001 en
   moins de 30 secondes et 3 touchers, avec une phrase de contexte et la mission. Le choix de l'enquêteur (Élise Morel /
-  Vincent Delmas), la carrière et le reste viennent après la première affaire. Conseils au fil de #001, une fois chacun
+  Vincent Delmas), la carrière et le reste viennent après la première affaire (ou au premier passage au Bureau si #001 est
+  quittée avant la fin). Conseils au fil de #001, une fois chacun
   (réinitialisables dans Paramètres). Lancements suivants : Bureau (Enquêtes | Alibi | Histoire).
+- Temps au choix : visible avant chaque enquête (premier écran et ALIBI : 2 durées, `TimeChoice` ; dossier : les niveaux,
+  dépliés tant que l'affaire n'a pas été jouée). Le dernier choix est gardé (`Preferences.levelKey`). « Temps détendu »
+  (×1,5) reste dans Paramètres. Le temps choisi ne change pas le calcul de la note.
 - Ouverture d'une enquête : écran noir, vibration, une seule notification tirée de l'affaire (`opening`), 3 s au plus,
   passable d'un toucher ; jamais un indice clé (testé). « Animations réduites » : simple fondu.
 - Le proche (`relative`) : un fil séparé du téléphone fouillé, 4 à 6 questions auxquelles on répond par une pièce du
@@ -205,7 +209,8 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
 ## Images (décision finale du porteur de projet, 1.0)
 
 - Images générées autorisées, **aucune vidéo**. 8 photos au plus par enquête (et pour l'affaire du mode Histoire),
-  5 par ALIBI, indices compris, plus **un seul portrait par suspect** (ALIBI : la personne de la déclaration). Les
+  5 par ALIBI, indices compris, plus **un seul portrait par suspect** (ALIBI : la personne de la déclaration) et un par
+  enquêteur (`Players/player_elise_a`, `player_vincent_a` ; mode Histoire : photo si le nom du modèle est gardé). Les
   factures, tickets et captures (`lines`) sont dessinés par l'app et ne comptent pas.
 - Indices et photos banales ont la même présentation. L'image ne contredit jamais l'heure, la saison, le lieu ni
   `details`. Vraie photo de téléphone : cadrage imparfait, lumière banale, décor français, aucun texte ni logo inventé.

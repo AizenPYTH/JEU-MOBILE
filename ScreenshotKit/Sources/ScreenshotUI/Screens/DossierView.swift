@@ -12,7 +12,7 @@ import CaseEngine
 /// MISSION framed by a 1.5 pt red rule; PERSONNES ENTENDUES (the suspects' identity photos, a tap
 /// opens the person's card); MÉTHODE (#001 only: Explorer · Verser · Relier · Conclure, between
 /// dashed rules); PREMIÈRES INFORMATIONS (first lead, place, last contact — the ones the case has);
-/// then the level (not on the very first #001) and the report of a case already played. The sheet
+/// then the report of a case already played. The sheet
 /// scrolls; the footer stays, on the `bar` colour: [Examiner le téléphone · Pièce 01] + « n pièces
 /// versées », or [Reprendre l'enquête · 06:58] + « Recommencer ». Opening (§5): the kraft cover
 /// swings open (rotateY 0 → −165°, left edge) while the sheet rises 12 pt, 450 ms; a 200 ms fade
@@ -34,6 +34,10 @@ struct DossierView: View {
     let onClose: () -> Void
     /// « ‹ Bureau » by default (« ‹ Histoire » for the story's case).
     var backTitle: String? = nil
+    /// The time the player chose last (`.detective` when it is not open on this case).
+    var preferred: Challenge = .detective
+    /// The levels shown (the story's case has no Expert).
+    var offered: [Challenge] = Challenge.allCases
 
     /// A person of the case, as shown on their card (never who lies).
     struct Person: Identifiable {
@@ -78,9 +82,6 @@ struct DossierView: View {
     private var expandMotion: Animation { noMotion ? .easeOut(duration: 0.2) : Trace.Motion.paper }
     private var facts: DossierFacts { DossierFacts(file: caseFile) }
     private var seconds: Int { durations[selected] ?? caseFile.durationSeconds }
-    /// The level choice is not offered on the first play of #001, before the assignment.
-    private var showsLevels: Bool { !(caseFile.number == 1 && !PlayerStore.isAssigned) }
-
     private static let openingDuration = 0.45
 
     var body: some View {
@@ -136,9 +137,8 @@ struct DossierView: View {
         }
         .task {
             guard !appeared else { return }
-            if !unlocked.contains(selected), let first = Challenge.allCases.first(where: { unlocked.contains($0) }) {
-                selected = first
-            }
+            selected = unlocked.contains(preferred) ? preferred : .detective
+            levelsOpen = attempts.isEmpty && saved == nil
             AudioDirector.shared.play(.folder, volume: 0.45)
             if noMotion {
                 coverGone = true
@@ -199,13 +199,14 @@ struct DossierView: View {
             header
             context
             mission
+            levelPicker
             people
             if caseFile.number == 1 {
                 method
             }
             firstInformation
-            if showsLevels || !attempts.isEmpty {
-                secondary
+            if let last = attempts.last {
+                reportLink(last)
             }
         }
         .padding(.horizontal, 20)
@@ -561,20 +562,10 @@ struct DossierView: View {
         return items
     }
 
-    // MARK: Secondary: level, report
+    // MARK: Time, report
 
-    private var secondary: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if showsLevels {
-                levelPicker
-            }
-            if let last = attempts.last {
-                reportLink(last)
-            }
-        }
-    }
-
-    /// « Niveau : Détective » in a thin ink frame, which opens the three levels.
+    /// « Votre temps : Détective · 08:00 » in a thin ink frame, over the levels. Open on a case never
+    /// played, so that the choice is seen; folded afterwards.
     private var levelPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
             Button {
@@ -605,7 +596,7 @@ struct DossierView: View {
             .accessibilityIdentifier("briefing.level")
             if levelsOpen {
                 VStack(alignment: .leading, spacing: 6) {
-                    ForEach(Challenge.allCases, id: \.self) { level in
+                    ForEach(offered, id: \.self) { level in
                         LevelRow(level: level, seconds: durations[level] ?? caseFile.durationSeconds,
                                  progress: levels[level], locked: !unlocked.contains(level),
                                  selected: selected == level) {

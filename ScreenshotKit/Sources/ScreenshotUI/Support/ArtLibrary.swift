@@ -22,6 +22,13 @@ enum ArtLibrary {
         "avatar_\(dossierNumber(number))_\(id)"
     }
 
+    /// The photo of Élise Morel or Vincent Delmas in the story mode, where names can be changed: a
+    /// player who kept a starting model has its photo, any other name keeps its initials.
+    static func investigator(named name: String?) -> UIImage? {
+        guard let id = PlayerID.allCases.first(where: { $0.fullName == name }) else { return nil }
+        return image("player_\(id.rawValue)_a")
+    }
+
     /// The case file photo of a contact, if delivered.
     static func portrait(case number: Int?, contact: Contact?) -> UIImage? {
         guard let number, let contact else { return nil }

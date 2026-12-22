@@ -10,6 +10,8 @@ enum Preferences {
     static let deskModeKey = "conclude.desk.mode"
     /// « Temps détendu » (final handoff §M): the timer is 1.5 × longer, without penalty.
     static let relaxedTimeKey = "conclude.relaxedTime"
+    /// The time the player chose last (a `Challenge`), offered again on the next case.
+    static let levelKey = "conclude.level"
 
     /// The App Store review request was made (once per install).
     static let reviewAskedKey = "conclude.reviewAsked"

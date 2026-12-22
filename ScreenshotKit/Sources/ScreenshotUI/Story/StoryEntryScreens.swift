@@ -117,7 +117,7 @@ struct StoryHubView: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
             layout {
-                StoryPlayerPrint(initials: StoryCoordinator.initials(player.firstName, player.lastName),
+                StoryPlayerPrint(initials: StoryCoordinator.initials(player.firstName, player.lastName), name: name,
                                  width: 72, height: 90, label: L10n.f("story.profile.a11y.print", name))
                     .tilt("hub.print")
                     .padding(.top, 6)
@@ -296,7 +296,7 @@ enum StoryTitles {
 
 // MARK: - Controls of the creator
 
-private struct SegmentOption<Value: Hashable> {
+struct SegmentOption<Value: Hashable> {
     let value: Value
     let label: String
     let id: String
@@ -304,7 +304,7 @@ private struct SegmentOption<Value: Hashable> {
 
 /// A segmented choice on paper: a 1.2 pt ink frame (radius 8), the chosen segment filled with ink
 /// (ivory text), the others ink on paper; 44 pt targets, Plex Sans 14.
-private struct PaperSegmented<Value: Hashable>: View {
+struct PaperSegmented<Value: Hashable>: View {
     let options: [SegmentOption<Value>]
     let selection: Value
     let onSelect: (Value) -> Void
@@ -523,7 +523,8 @@ struct CharacterCreatorView: View {
         return Button { apply(model) } label: {
             HStack(spacing: 10) {
                 PhotoPrint(border: 3) {
-                    PortraitOrInitials(image: nil, initials: StoryCoordinator.initials(model.firstName, model.lastName),
+                    PortraitOrInitials(image: ArtLibrary.investigator(named: "\(model.firstName) \(model.lastName)"),
+                                       initials: StoryCoordinator.initials(model.firstName, model.lastName),
                                        width: 36, height: 45)
                 }
                 Text(verbatim: "\(model.firstName) \(model.lastName)")
@@ -641,7 +642,7 @@ struct CharacterCreatorView: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
         return layout {
-            StoryPlayerPrint(initials: StoryCoordinator.initials(shownFirst, shownLast), width: 88, height: 110,
+            StoryPlayerPrint(initials: StoryCoordinator.initials(shownFirst, shownLast), name: name, width: 88, height: 110,
                              label: L10n.f("story.profile.a11y.print", name))
                 .tilt("creator.print")
                 .padding(.top, 6)

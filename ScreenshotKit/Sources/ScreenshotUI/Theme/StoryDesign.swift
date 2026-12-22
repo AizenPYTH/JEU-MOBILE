@@ -268,6 +268,8 @@ struct StoryFolderTab: View {
 /// face), white border, an optional staple.
 struct StoryPlayerPrint: View {
     let initials: String
+    /// First and last names: a starting model shows its photo.
+    let name: String
     var width: CGFloat = 78
     var height: CGFloat = 98
     var stapled = true
@@ -275,7 +277,7 @@ struct StoryPlayerPrint: View {
 
     var body: some View {
         PhotoPrint(border: 4) {
-            PortraitOrInitials(image: nil, initials: initials, width: width, height: height)
+            PortraitOrInitials(image: ArtLibrary.investigator(named: name), initials: initials, width: width, height: height)
         }
         .overlay(alignment: .top) { if stapled { Staple().offset(y: -4) } }
         .accessibilityElement(children: .ignore)

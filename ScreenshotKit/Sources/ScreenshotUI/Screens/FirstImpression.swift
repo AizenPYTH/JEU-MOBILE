@@ -8,8 +8,11 @@ import CaseEngine
 /// From the launch to the phone: one tap.
 struct FirstCaseView: View {
     let caseFile: CaseFile
-    let durationSeconds: Int
-    let onStart: () -> Void
+    let durations: [Challenge: Int]
+    let onStart: (Challenge) -> Void
+
+    /// Eight minutes unless the player asks for more: the choice never adds a tap.
+    @State private var level: Challenge = .detective
 
     @State private var shown = false
     @State private var started = false
@@ -36,7 +39,7 @@ struct FirstCaseView: View {
                 guard !started else { return }
                 started = true
                 Haptics.selection()
-                onStart()
+                onStart(level)
             }
             .buttonStyle(CTAButtonStyle(kind: .primary))
             .accessibilityIdentifier("first.start")
@@ -74,10 +77,7 @@ struct FirstCaseView: View {
                     .foregroundStyle(Trace.Colors.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(L10n.f("first.time", max(1, durationSeconds / 60)))
-                .font(Trace.Fonts.callout)
-                .foregroundStyle(Trace.Colors.ink2)
-                .fixedSize(horizontal: false, vertical: true)
+            TimeChoice(durations: durations, selection: $level)
         }
         .padding(.horizontal, Trace.Spacing.sheet)
         .padding(.vertical, Trace.Spacing.xxl)

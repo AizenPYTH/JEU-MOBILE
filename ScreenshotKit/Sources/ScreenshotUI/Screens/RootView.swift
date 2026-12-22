@@ -45,8 +45,9 @@ struct GameRoot: View {
     enum Stage {
         /// First launch only: one sentence, the mission, the phone.
         case firstCase(CaseFile)
-        /// Who investigates (once, after the first case; then the assignment).
-        case whoInvestigates(solved: Bool)
+        /// Who investigates (once): after the first case, then the assignment; or on the first way to the
+        /// Bureau when #001 was left before its end (`solved` nil), then the Bureau.
+        case whoInvestigates(solved: Bool?)
         /// 01 · the Bureau: the modes' segmented control (Enquêtes · Alibi · Histoire).
         case home
         /// HISTOIRE (hub, creator, scenes, chapter results, office…).
@@ -115,6 +116,7 @@ struct GameRoot: View {
     @State private var justFiled: String?
     /// The Bureau's mode segment, remembered (§6-01).
     @AppStorage(Preferences.deskModeKey) private var deskMode: DeskMode = .investigations
+    @AppStorage(Preferences.levelKey) private var levelChoice = Challenge.detective.rawValue
     /// The story mode (its own save).
     @State private var story = StoryCoordinator()
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
@@ -138,7 +140,7 @@ struct GameRoot: View {
         let first: Stage
         if inProgress {
             // The Bureau's CaseCard offers « Reprendre ».
-            first = .home
+            first = Self.bureau
         } else if !PlayerStore.isAssigned, let firstID,
                   PlayerStore.assignmentDue(attempts: boot.attempts, firstCaseID: firstID, filedAnyway: false) {
             // #001 was concluded but the game was left before its report was filed: screen 12 is owed.
@@ -148,7 +150,7 @@ struct GameRoot: View {
             // A brand-new player: straight to the phone of #001.
             first = .firstCase(firstCase)
         } else {
-            first = .home
+            first = Self.bureau
         }
         _stage = State(initialValue: first)
     }
@@ -202,8 +204,8 @@ struct GameRoot: View {
             switch stage {
             case .firstCase(let file):
                 FirstCaseView(caseFile: file,
-                              durationSeconds: durations(of: file)[.detective] ?? file.durationSeconds,
-                              onStart: { start(file, challenge: .detective) })
+                              durations: durations(of: file),
+                              onStart: { start(file, challenge: $0) })
                     .environment(\.caseNumber, file.number)
                     .transition(.opacity)
             case .whoInvestigates(let solved):
@@ -211,7 +213,7 @@ struct GameRoot: View {
                                       onContinue: { chosen in
                                           PlayerStore.identity = chosen
                                           identity = chosen
-                                          stage = .assignment(solved: solved)
+                                          if let solved { stage = .assignment(solved: solved) } else { goHome() }
                                       })
                     .transition(push)
             case .home:
@@ -250,22 +252,25 @@ struct GameRoot: View {
                 DossierView(caseFile: file,
                             rules: rules,
                             durations: durations(of: file),
-                            unlocked: [.detective],
+                            unlocked: [.investigator, .detective],
                             levels: [:],
                             saved: nil,
                             attempts: [],
                             archiveOpen: false,
-                            onStart: { _ in beginStory(file) },
+                            onStart: { beginStory(file, challenge: $0) },
                             onResume: {},
                             onClose: { stage = .story },
-                            backTitle: L10n.t("desk.mode.story"))
+                            backTitle: L10n.t("desk.mode.story"),
+                            preferred: preferredLevel,
+                            offered: [.investigator, .detective])
                     .environment(\.caseNumber, file.number)
                     .transition(push)
             case .alibiIntro(let file):
                 AlibiBriefingView(caseFile: file,
-                                  durationSeconds: durations(of: file)[.detective] ?? file.durationSeconds,
+                                  durations: durations(of: file),
+                                  level: min(preferredLevel, .detective),
                                   inProgress: resumable?.file.id == file.id,
-                                  onStart: { start(file, challenge: .detective) },
+                                  onStart: { start(file, challenge: $0) },
                                   onResume: resumeSaved,
                                   onClose: {
                                       deskMode = .alibi
@@ -302,7 +307,8 @@ struct GameRoot: View {
                             archiveOpen: progress[file.id]?.archiveOpen == true,
                             onStart: { start(file, challenge: $0) },
                             onResume: resumeSaved,
-                            onClose: leaveBriefing)
+                            onClose: leaveBriefing,
+                            preferred: preferredLevel)
                     .environment(\.caseNumber, file.number)
                     .transition(push)
             case .opening(let session):
@@ -362,9 +368,16 @@ struct GameRoot: View {
     private var mainCases: [CaseFile] { cases.filter(\.isMainInvestigation) }
     private var alibiCases: [CaseFile] { cases.filter(\.isAlibi) }
 
-    /// Seconds of each main case at its intended level (« Temps détendu » included).
+    /// The level chosen last, offered again on the next case.
+    private var preferredLevel: Challenge { Challenge(rawValue: levelChoice) ?? .detective }
+
+    /// Seconds of each main case at the player's level (« Temps détendu » included).
     private var mainDurations: [String: Int] {
-        Dictionary(uniqueKeysWithValues: mainCases.map { ($0.id, durations(of: $0)[.detective] ?? $0.durationSeconds) })
+        Dictionary(uniqueKeysWithValues: mainCases.map { file in
+            // Expert opens case by case: elsewhere, the card shows the intended time.
+            let open = rules?.isUnlocked(preferredLevel, solvedAt: solvedLevels(of: file)) ?? true
+            return (file.id, durations(of: file)[open ? preferredLevel : .detective] ?? file.durationSeconds)
+        })
     }
 
     /// Rank from the number of investigations solved (ENQUÊTEUR → INSPECTEUR → SENIOR → EXPÉRIMENTÉ).
@@ -424,7 +437,13 @@ struct GameRoot: View {
         attempts = ProgressStore.attempts()
         savedGame = SavedInvestigationStore.load()
         refreshStory()
-        stage = .home
+        stage = Self.bureau
+    }
+
+    /// The Bureau. A player who left #001 before its end has not met the investigators yet: they choose
+    /// one on the way, once.
+    private static var bureau: Stage {
+        PlayerStore.isAssigned || PlayerStore.hasChosen ? .home : .whoInvestigates(solved: nil)
     }
 
     /// « Voir le rapport » on a solved CaseCard: the report of its last solved attempt.
@@ -502,6 +521,7 @@ struct GameRoot: View {
     }
 
     private func begin(_ original: CaseFile, challenge: Challenge) {
+        levelChoice = challenge.rawValue
         guard let session = makeSession(original, challenge: challenge) else { return }
         SavedInvestigationStore.clear()
         savedGame = nil
@@ -554,8 +574,9 @@ struct GameRoot: View {
         stage = .storyIntro(file)
     }
 
-    private func beginStory(_ file: CaseFile) {
-        guard let session = makeSession(file, challenge: .detective, slot: .story) else { return }
+    private func beginStory(_ file: CaseFile, challenge: Challenge) {
+        levelChoice = challenge.rawValue
+        guard let session = makeSession(file, challenge: challenge, slot: .story) else { return }
         SavedInvestigationStore.clear(.story)
         stage = .opening(session)
     }
@@ -773,6 +794,7 @@ enum UITestHooks {
             // Lines appear at once in the tests (the typewriter is tested by its own timing).
             StoryPreferences.textSpeed = .instant
             defaults.removeObject(forKey: Preferences.relaxedTimeKey)
+            defaults.removeObject(forKey: Preferences.levelKey)
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
             defaults.removeObject(forKey: Preferences.thanksShownKey)

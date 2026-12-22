@@ -196,7 +196,7 @@ private struct PresentRow: View {
                 let speaking = person.id == speaker
                 VStack(spacing: 8) {
                     PhotoPrint(border: 4) {
-                        PortraitOrInitials(image: nil, initials: person.initials,
+                        PortraitOrInitials(image: person.id == "player" ? ArtLibrary.investigator(named: person.name) : nil, initials: person.initials,
                                            width: compact ? 50 : 62, height: compact ? 62 : 78)
                     }
                     .overlay(alignment: .top) {

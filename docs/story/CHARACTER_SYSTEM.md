@@ -4,7 +4,8 @@ Référence : `docs/design_story/CHARACTER_CUSTOMIZATION.md`, `NPC_DIRECTION.md`
 `docs/design_v4/` (rendu).
 
 **Aucune 3D** (décision du porteur de projet) : ni personnage modélisé, ni apparence à choisir. Chaque personne est
-une photo d'identité à **initiales** sur fond `photoBg` (jamais de portrait).
+une photo d'identité à **initiales** sur fond `photoBg` — ou la photo d'Élise Morel / Vincent Delmas si le nom du modèle est gardé
+(`ArtLibrary.investigator`).
 
 ## Le joueur
 

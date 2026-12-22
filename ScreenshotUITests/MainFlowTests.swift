@@ -328,8 +328,13 @@ final class MainFlowTests: XCTestCase {
         let launched = Date()
         let start = wait(element("first.start"), 8, "[Ouvrir son téléphone]")
         XCTAssertFalse(element("who.continue").exists, "Le choix de l'enquêteur vient après la première affaire")
+        // The time can be chosen here, without an extra tap: 8 minutes unless the player asks for more.
+        XCTAssertTrue(element("time.detective").isSelected, "8 minutes par défaut")
+        tapWhenReady(element("time.investigator"), "15 minutes")
+        XCTAssertTrue(element("time.investigator").isSelected, "15 minutes au choix")
         sleep(1)
         snap("F01-premier-ecran")
+        tapWhenReady(element("time.detective"), "8 minutes")
         start.tap()
         wait(element("opening.view"), 5, "l'ouverture")
         usleep(900_000)
@@ -761,6 +766,24 @@ final class MainFlowTests: XCTestCase {
         snap("85-expert-debloque")
         openPhone("Ouvrir le téléphone (Expert)")
         XCTAssertTrue(secondsLeft() <= 5 * 60, "Expert : 5 minutes")
+    }
+
+    // MARK: - #001 left before its end: the investigator is chosen on the way to the Bureau, once
+
+    func testLeavingTheFirstCaseOffersTheInvestigators() {
+        app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show"]
+        app.launch()
+        tapWhenReady(wait(element("time.investigator"), 20, "le choix du temps"), "15 minutes")
+        tap(element("first.start"), "Ouvrir son téléphone", expecting: element("phone.timer"), timeout: 10)
+        XCTAssertTrue(secondsLeft() > 14 * 60, "15 minutes choisies dès le premier écran (\(secondsLeft()) s)")
+        pauseInvestigation()
+        tap(wait(element("intro.close"), 10, "« ‹ Bureau »"), "‹ Bureau", expecting: element("who.continue"))
+        sleep(1)
+        snap("F20-qui-enquete-en-quittant")
+        tapWhenReady(element("who.vincent"), "Vincent")
+        tap(element("who.continue"), "Continuer", expecting: element("home.resume"), timeout: 10)
+        sleep(1)
+        snap("F21-bureau-avec-vincent")
     }
 
     // MARK: - The map: a real, explorable map; places appear as the player learns about them

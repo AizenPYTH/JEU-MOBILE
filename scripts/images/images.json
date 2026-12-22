@@ -983,6 +983,24 @@
         80,
         840
       ]
+    },
+    {
+      "case": "players",
+      "number": "",
+      "id": "player_elise_a",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 38, a plain-clothes police investigator, fair skin, oval face with broad cheekbones and fine expression lines, dark-blonde hair in a low ponytail with a few loose strands, grey-blue eyes, straight nose, calm and experienced look, closed lips, face to the camera. Dull daylight from an office window on her left, a corridor of an ordinary French administrative building blurred behind, taken by a colleague at eye level. Navy wool coat over a grey sweater. No badge, no weapon, no uniform.",
+      "take": 1
+    },
+    {
+      "case": "players",
+      "number": "",
+      "id": "player_vincent_a",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 40, a plain-clothes police investigator, fair skin, square face, short brown hair going grey at the temples, brown eyes, thick straight eyebrows, slightly broad nose, three-day salt-and-pepper stubble, solid build, steady and approachable look, closed lips, face to the camera. Overcast daylight in the courtyard of an ordinary French administrative building, blurred grey facade behind, taken by a colleague at eye level. Dark parka over a white shirt. No badge, no weapon, no uniform.",
+      "take": 1
     }
   ]
 }
