@@ -204,6 +204,8 @@ enum Highlighter {
 
 /// The bottom edge of the message the filing tip points at (a scroll target).
 private let coachEdge = "coach.edge"
+/// The whole page of messages (its bottom is where a conversation opens).
+private let messagesPage = "messages.page"
 
 /// Screen 10 — one conversation. You read, you don't write: no input field.
 /// In case #001, bubble 2 « VERSER AU DOSSIER » comes above the first piece of the conversation
@@ -217,6 +219,8 @@ struct ConversationView: View {
     /// The messages that had already arrived when the player came in (or asked for): the next ones
     /// wait behind « 1 nouveau message ».
     @State private var shownLive: Set<String>?
+    /// The page has reached its opening position.
+    @State private var settled = false
 
     /// Messages closer than this share one centered timestamp.
     private let groupGap: Int64 = 5 * 60
@@ -337,8 +341,24 @@ struct ConversationView: View {
                 }
                 .padding(.horizontal, Theme.Spacing.marginCompact)
                 .padding(.bottom, Theme.Spacing.bottomInset)
+                .id(messagesPage)
             }
             .defaultScrollAnchor(.bottom)
+            // The header takes its place while the page slides in and pushes the messages down by its own
+            // height: aim at the last one again, once (not when coming back from a photo).
+            .task {
+                guard !settled else { return }
+                for _ in 0..<2 {
+                    try? await Task.sleep(for: .milliseconds(200))
+                    guard !Task.isCancelled, session.coach.active != .file else { break }
+                    if let focus {
+                        proxy.scrollTo(focus, anchor: .center)
+                    } else {
+                        proxy.scrollTo(messagesPage, anchor: .bottom)
+                    }
+                }
+                settled = true
+            }
             .overlay(alignment: .bottom) {
                 if waiting > 0 {
                     NewItemsPill(text: L10n.f("n.newMessages", waiting)) {

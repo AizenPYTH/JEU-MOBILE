@@ -12,7 +12,7 @@
 #   ASC_ISSUER_ID               App Store Connect API issuer id
 #   ASC_KEY_P8                  content of the AuthKey_XXXX.p8 file
 # Optional repository variables:
-#   MACOS_RUNNER          runner label (default macos-15)
+#   MACOS_RUNNER          runner label (default macos-26)
 #   XCODE_VERSION         e.g. "16.4" to pin Xcode (default: newest stable on the runner)
 #   BUILD_NUMBER_OFFSET   added to the run number (use it if TestFlight already has higher builds)
 #
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 60
     env:
       APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}

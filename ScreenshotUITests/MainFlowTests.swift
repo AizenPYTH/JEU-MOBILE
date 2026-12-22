@@ -1503,9 +1503,12 @@ final class MainFlowTests: XCTestCase {
         tap(element("conversation.c_emma"), "conversation Emma", expecting: first("message."))
         let messages = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "message."))
         let last = messages.element(boundBy: max(0, messages.count - 1))
+        sleep(1)
+        snap("S2-conversation-ouverte")
         let before = last.frame.minY
         last.swipeDown(velocity: .slow)
         sleep(1)
+        snap("S2-apres-glissement")
         XCTAssertTrue(!last.exists || abs(last.frame.minY - before) > 40, "Glisser en partant d'un message ne fait pas défiler la conversation")
         XCTAssertFalse(element("filing.confirm").exists, "Un glissement a ouvert « Verser au dossier » (message)")
         snap("S2-messages-defilent")
