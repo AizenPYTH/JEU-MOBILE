@@ -5,11 +5,13 @@ Same credentials as asc.py. The logs are public: only states and yes/no are prin
 contact detail. Nothing is ever submitted to Apple's review from here.
 
   asc_listing.py status <app-id>
-  asc_listing.py screenshots <app-id> <locale> <folder>   (refuses when the listing already has some)
+  asc_listing.py screenshots <app-id> <locale> <folder>   (does nothing when the listing already has some)
+  asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
 """
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -104,7 +106,8 @@ def screenshots(app: str, locale: str, folder: str) -> None:
         sid = sets[0]["id"]
         there = call("GET", f"v1/appScreenshotSets/{sid}/appScreenshots")["data"]
         if there:
-            asc.fail("Already there, nothing changed: " + ", ".join(s["attributes"]["fileName"] for s in there))
+            print("Already there, nothing changed: " + ", ".join(s["attributes"]["fileName"] for s in there))
+            return
     else:
         made = call("POST", "v1/appScreenshotSets", {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": DISPLAY},
                     "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": lid}}}}})
@@ -140,5 +143,64 @@ def screenshots(app: str, locale: str, folder: str) -> None:
             asc.fail(f"{name} was not accepted.")
 
 
+# The answers of docs/appstore/APP_STORE_METADATA.md (« Âge »).
+AGE = dict.fromkeys(["advertising", "ageAssurance", "datingAndRelationships", "gambling", "healthOrWellnessTopics", "lootBox",
+                     "messagingAndChat", "parentalControls", "sharedLocation", "socialMedia", "socialMediaAgeRestricted",
+                     "unrestrictedWebAccess", "userGeneratedContent"], False)
+AGE |= dict.fromkeys(["contests", "gamblingSimulated", "gunsOrOtherWeapons", "medicalOrTreatmentInformation",
+                      "sexualContentGraphicAndNudity", "sexualContentOrNudity", "violenceCartoonOrFantasy",
+                      "violenceRealisticProlongedGraphicOrSadistic"], "NONE")
+AGE |= dict.fromkeys(["alcoholTobaccoOrDrugUseOrReferences", "horrorOrFearThemes", "matureOrSuggestiveThemes",
+                      "profanityOrCrudeHumor", "violenceRealistic"], "INFREQUENT_OR_MILD")
+
+
+def fill(app: str, locale: str, document: str) -> None:
+    text = open(document, encoding="utf-8").read()
+
+    def block(title: str) -> str:
+        return re.search(r"^## " + re.escape(title) + r".*?```\n(.*?)\n```", text, re.S | re.M).group(1)
+
+    def cell(title: str) -> str:
+        return re.search(r"^\| " + re.escape(title) + r"[^|]*\| `([^`]*)`", text, re.M).group(1)
+
+    problems = []
+
+    def patch(what: str, kind: str, id_: str, attributes: dict | None = None, relationships: dict | None = None) -> dict:
+        data = {"type": kind, "id": id_}
+        if attributes:
+            data["attributes"] = attributes
+        if relationships:
+            data["relationships"] = relationships
+        answer = call("PATCH", f"v1/{kind}/{id_}", {"data": data})
+        print(what + ":", answer.get("error", "ok"))
+        if "error" in answer:
+            problems.append(what)
+        return answer
+
+    version = version_of(app)
+    patch("version and copyright", "appStoreVersions", version["id"], {"versionString": "1.0.0", "copyright": cell("Copyright")})
+    page = next(l for l in call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"] if l["attributes"]["locale"] == locale)
+    patch("description, keywords, promotional text", "appStoreVersionLocalizations", page["id"],
+          {"description": block("Description"), "keywords": block("Mots-clés"), "promotionalText": block("Texte promotionnel")})
+    info = next(i for i in call("GET", f"v1/apps/{app}/appInfos")["data"] if i["attributes"].get("state") in EDITABLE)
+    names = next(l for l in call("GET", f"v1/appInfos/{info['id']}/appInfoLocalizations")["data"] if l["attributes"]["locale"] == locale)
+    patch("name", "appInfoLocalizations", names["id"], {"name": cell("Nom")})
+    patch("subtitle", "appInfoLocalizations", names["id"], {"subtitle": cell("Sous-titre")})
+    patch("categories", "appInfos", info["id"], relationships={
+        name: {"data": {"type": "appCategories", "id": value}} for name, value in
+        [("primaryCategory", "GAMES"), ("primarySubcategoryOne", "GAMES_PUZZLE"), ("primarySubcategoryTwo", "GAMES_ADVENTURE")]})
+    age = call("GET", f"v1/appInfos/{info['id']}/ageRatingDeclaration")["data"]
+    patch("age answers", "ageRatingDeclarations", age["id"], {k: v for k, v in AGE.items() if k in age["attributes"]})
+    if not call("GET", f"v1/appStoreVersions/{version['id']}/appStoreReviewDetail").get("data"):
+        made = call("POST", "v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails",
+                    "attributes": {"notes": block("Notes pour l'équipe"), "demoAccountRequired": False},
+                    "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
+        print("review notes:", made.get("error", "ok"))
+        if "error" in made:
+            problems.append("review notes")
+    if problems:
+        asc.fail("Refused by Apple: " + ", ".join(problems))
+
+
 if __name__ == "__main__":
-    {"status": status, "screenshots": screenshots}[sys.argv[1]](*sys.argv[2:])
+    {"status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
