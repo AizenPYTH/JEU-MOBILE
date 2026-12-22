@@ -2364,7 +2364,7 @@
    },
    "closing": {
     "gesture": "Il parle sans lever la tête.",
-    "text": "J'ai juste tenu le manteau. Je voulais juste qu'elle reste cinq minutes de plus."
+    "text": "Si elle se réveille, vous me laisserez entrer ? Ou c'est fini, ça ?"
    },
    "afterwards": {
     "full": "Après le verdict, Quentin a tout raconté : l'homme de la rue du Leughenaer, Maud à côté de lui, et le manteau qu'il a retenu trop fort.",
@@ -2718,12 +2718,12 @@
    {
     "kind": "message",
     "from": "Annick Deswarte",
-    "text": "On l'a démaquillée ce matin. Je connais ce visage. Ce n'est pas celui de ma fille."
+    "text": "On l'a démaquillée ce matin. Je l'ai regardée longtemps. Il y a quelque chose que je n'arrive pas à vous dire."
    },
    {
     "kind": "message",
-    "from": "Justine",
-    "text": "C'est moi. Je vais bien. Qui a fait ça à Maud ?"
+    "from": "Noémie Baert",
+    "text": "Je cherche Maud depuis dimanche soir. Tout le monde me parle de Justine. Et Maud, elle est où ?"
    }
   ],
   "timeout": [
