@@ -427,6 +427,8 @@ struct ResultView: View {
     let names: [SuspectID: String]
     let revealed: Bool
     let relaxed: Bool
+    /// The time the case was played with.
+    let level: Challenge
     let culprit: Contact?
     let accused: Contact?
     let onFile: () -> Void
@@ -740,6 +742,7 @@ struct ResultView: View {
                 .fieldLabel(Trace.Colors.ink2)
                 .padding(.bottom, Trace.Spacing.xs)
                 .accessibilityAddTraits(.isHeader)
+            DottedLedgerRow(label: L10n.t("result.timeChosen"), value: TimeText.chosen(caseFile.durationSeconds, level))
             DottedLedgerRow(label: L10n.t("result.timeLeft"), value: PhoneFormat.countdown(Double(verdict.remainingSeconds)))
             DottedLedgerRow(label: L10n.t("result.piecesUsed"), value: "\(verdict.pinnedCount)")
             DottedLedgerRow(label: L10n.t("result.cluesFound"), value: "\(verdict.foundCount)/\(verdict.totalCount)")
@@ -913,7 +916,8 @@ struct ResultView: View {
                     .buttonStyle(CTAButtonStyle())
                     .accessibilityIdentifier("result.file")
                 ShareResultLink(title: caseFile.title, verdict: verdict,
-                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds)
+                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds,
+                                timeChosen: caseFile.durationSeconds)
             } else if revealed {
                 // The solution was read: the case can only be filed (unsolved), not replayed at once.
                 Button(L10n.t("result.fileCase")) { file(.fileAnyway) }
@@ -960,9 +964,12 @@ struct ShareResultLink: View {
     let title: String
     let verdict: Verdict
     let timeUsed: Int
+    /// The whole time the player gave themselves: a result says little without it.
+    let timeChosen: Int
 
     var body: some View {
-        ShareLink(item: L10n.f("share.text", title.capitalizedFirst, PhoneFormat.countdown(Double(max(0, timeUsed))), verdict.score)) {
+        ShareLink(item: L10n.f("share.text", title.capitalizedFirst, PhoneFormat.countdown(Double(max(0, timeUsed))),
+                                  PhoneFormat.countdown(Double(timeChosen)), verdict.score)) {
             Label(L10n.t("share.button"), systemImage: "square.and.arrow.up")
         }
         .buttonStyle(TextLinkStyle())

@@ -2,6 +2,14 @@
 import SwiftUI
 import CaseEngine
 
+/// « 15:00 · Enquêteur »: the time a case was played with, on its result.
+enum TimeText {
+    @MainActor
+    static func chosen(_ seconds: Int, _ level: Challenge) -> String {
+        PhoneFormat.countdown(Double(seconds)) + " · " + L10n.t("challenge.\(level.rawValue)")
+    }
+}
+
 /// « VOTRE TEMPS »: the two times open to everyone, on paper, for the screens without the full list
 /// of levels (the very first screen, ALIBI). Same story, same evidence: only the clock changes.
 struct TimeChoice: View {

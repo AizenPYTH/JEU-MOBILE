@@ -39,6 +39,7 @@ struct FirstCaseView: View {
                 guard !started else { return }
                 started = true
                 Haptics.selection()
+                VoicePlayer.shared.stop()
                 onStart(level)
             }
             .buttonStyle(CTAButtonStyle(kind: .primary))

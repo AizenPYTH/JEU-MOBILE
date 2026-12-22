@@ -10141,6 +10141,23 @@
         }
       }
     },
+    "result.timeChosen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time chosen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps choisi"
+          }
+        }
+      }
+    },
     "result.timeLeft": {
       "extractionState": "manual",
       "localizations": {
@@ -10827,13 +10844,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONCLUDE: ENQUÊTES — I solved “%1$@” in %2$@, score %3$ld/100. Who would you name?"
+            "value": "CONCLUDE: ENQUÊTES — I solved “%1$@” in %2$@ out of %3$@, score %4$ld/100. Who would you name?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONCLUDE : ENQUÊTES — J'ai résolu « %1$@ » en %2$@, note %3$ld/100. Et vous, qui désigneriez-vous ?"
+            "value": "CONCLUDE : ENQUÊTES — J'ai résolu « %1$@ » en %2$@ sur %3$@, note %4$ld/100. Et vous, qui désigneriez-vous ?"
           }
         }
       }
@@ -14752,13 +14769,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Same story, same evidence. You can change it for every case."
+            "value": "Same story, same evidence: only the time changes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Même histoire, mêmes preuves. Vous pourrez changer à chaque affaire."
+            "value": "Même histoire, mêmes preuves : seul le temps change."
           }
         }
       }

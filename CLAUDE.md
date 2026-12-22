@@ -113,6 +113,7 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 - Ne jamais écrire « gratuit pour toujours », ni annoncer de contenu payant ou à venir.
 - Dernière enquête encore ouverte résolue → écran de remerciement, une fois (`ThanksView`, règle `GameCompletion`) :
   avis App Store et partage. Demande d'avis d'Apple après la 2ᵉ enquête résolue, jamais après un échec.
+- **1.0 gelée (22 décembre 2026)** : plus aucune nouveauté, seulement des corrections. Les idées vont dans `docs/IDEES_1_1.md`.
 - Enquêtes #006–#008 et ALIBI #004–#005 : reportées à une mise à jour (sur une branche à part le jour venu).
 - `site/` = site statique (accueil, confidentialité, assistance ; fr + en), publié depuis la branche `gh-pages`
   (`git subtree push --prefix site origin gh-pages`).
@@ -161,12 +162,12 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   quittée avant la fin). Conseils au fil de #001, une fois chacun
   (réinitialisables dans Paramètres). Lancements suivants : Bureau (Enquêtes | Alibi | Histoire).
 - Temps au choix : visible avant chaque enquête (premier écran et ALIBI : 2 durées, `TimeChoice` ; dossier : les niveaux,
-  dépliés tant que l'affaire n'a pas été jouée). Le dernier choix est gardé (`Preferences.levelKey`). « Temps détendu »
-  (×1,5) reste dans Paramètres. Le temps choisi ne change pas le calcul de la note.
+  dépliés tant que l'affaire n'a pas été jouée). Toujours le temps normal (Détective) par défaut. « Temps détendu » (×1,5)
+  reste dans Paramètres. Le temps choisi ne change pas le calcul de la note ; il est écrit sur le résultat et le partage.
 - Ouverture d'une enquête : écran noir, vibration, une seule notification tirée de l'affaire (`opening`), 3 s au plus,
   passable d'un toucher ; jamais un indice clé (testé). « Animations réduites » : simple fondu.
-- Vocal de Lacaze (`briefing`, 5 enquêtes) : sur le dossier (et le premier écran), joué seul une fois, gratuit, texte
-  lisible. Il ne sait rien et ne soupçonne personne (le validateur refuse le prénom d'un suspect). Français parlé, pas de formule.
+- Vocal de Lacaze (`briefing`) : sur le dossier (et le premier écran), joué seul une fois, gratuit, texte lisible, 15 s au
+  plus (10 pour #001), même voix partout. Il ne relit pas le dossier : une tension, un détail humain. Il ne sait rien et ne soupçonne personne (le validateur refuse le prénom d'un suspect). Français parlé, pas de formule.
 - Le proche (`relative`) : un fil séparé du téléphone fouillé, 4 à 6 questions auxquelles on répond par une pièce du
   Carnet. Facultatif, sans effet sur la note ; le proche ne dit jamais qui est coupable. Pas de proche en ALIBI.
 - Vocaux (`voice` sur un message) : coût `listenVoice`, transcription toujours disponible ; sans fichier audio, la

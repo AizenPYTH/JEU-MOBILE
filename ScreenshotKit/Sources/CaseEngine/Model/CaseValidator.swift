@@ -221,7 +221,7 @@ public enum CaseValidator {
 
         if let briefing = file.briefing {
             let words = briefing.text.split(whereSeparator: \.isWhitespace).count
-            if !(1...45).contains(briefing.seconds) || words > briefing.seconds * 4 {
+            if !(1...CaseBriefing.longest).contains(briefing.seconds) || words > briefing.seconds * 4 {
                 fail("the briefing lasts \(briefing.seconds) s for \(words) words")
             }
             let spoken = Set(briefing.text.lowercased().split { !$0.isLetter }.map(String.init))

@@ -22,9 +22,9 @@
  ],
  "objective": "Alex a quitté le Levant à 21:36 pour un rendez-vous. Trouvez qui il a rejoint, et qui ment sur sa soirée.",
  "briefing": {
-  "seconds": 28,
+  "seconds": 10,
   "audio": "brief_001_lacaze",
-  "text": "Ouais, c'est Lacaze. Bon… j'ai un gamin de vingt-six ans qu'on retrouve pas. Alex Moreau. Samedi soir il est au bar avec ses potes, il s'en va vers neuf heures et demie, et… plus rien. Sa mère est dans tous ses états, la pauvre. Les collègues ont ramassé son téléphone ce matin, sur le port. Je vous le fais passer. Regardez ce qu'il a fait ce soir-là, qui il devait voir, enfin… vous connaissez le boulot. Et rappelez-moi dès que vous avez quelque chose, hein."
+  "text": "C'est Lacaze. Sa mère m'a appelé trois fois ce matin. J'ai pas su quoi lui dire. Son téléphone est à vous. Trouvez quelque chose."
  },
  "opening": {
   "message": "m_c_lucas_025"

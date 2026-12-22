@@ -116,7 +116,6 @@ struct GameRoot: View {
     @State private var justFiled: String?
     /// The Bureau's mode segment, remembered (§6-01).
     @AppStorage(Preferences.deskModeKey) private var deskMode: DeskMode = .investigations
-    @AppStorage(Preferences.levelKey) private var levelChoice = Challenge.detective.rawValue
     /// The story mode (its own save).
     @State private var story = StoryCoordinator()
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
@@ -261,14 +260,12 @@ struct GameRoot: View {
                             onResume: {},
                             onClose: { stage = .story },
                             backTitle: L10n.t("desk.mode.story"),
-                            preferred: preferredLevel,
                             offered: [.investigator, .detective])
                     .environment(\.caseNumber, file.number)
                     .transition(push)
             case .alibiIntro(let file):
                 AlibiBriefingView(caseFile: file,
                                   durations: durations(of: file),
-                                  level: min(preferredLevel, .detective),
                                   inProgress: resumable?.file.id == file.id,
                                   onStart: { start(file, challenge: $0) },
                                   onResume: resumeSaved,
@@ -307,8 +304,7 @@ struct GameRoot: View {
                             archiveOpen: progress[file.id]?.archiveOpen == true,
                             onStart: { start(file, challenge: $0) },
                             onResume: resumeSaved,
-                            onClose: leaveBriefing,
-                            preferred: preferredLevel)
+                            onClose: leaveBriefing)
                     .environment(\.caseNumber, file.number)
                     .transition(push)
             case .opening(let session):
@@ -321,6 +317,7 @@ struct GameRoot: View {
                     .transition(.opacity)
             case .result(let play) where play.session.caseFile.isAlibi:
                 AlibiResultView(verdict: play.verdict, caseFile: play.session.caseFile, revealed: play.revealed,
+                                level: play.session.game.challenge,
                                 onFile: { fileAway(play, anyway: false) },
                                 onRetry: { retry(play) },
                                 onReveal: { reveal(play) })
@@ -331,6 +328,7 @@ struct GameRoot: View {
                 ResultView(verdict: play.verdict, caseFile: play.session.caseFile, names: names(play.session),
                            revealed: play.revealed,
                            relaxed: play.relaxed,
+                           level: play.session.game.challenge,
                            culprit: contact(play.session, play.verdict.culprit),
                            accused: contact(play.session, play.verdict.accused),
                            onFile: { fileAway(play, anyway: false) },
@@ -368,16 +366,9 @@ struct GameRoot: View {
     private var mainCases: [CaseFile] { cases.filter(\.isMainInvestigation) }
     private var alibiCases: [CaseFile] { cases.filter(\.isAlibi) }
 
-    /// The level chosen last, offered again on the next case.
-    private var preferredLevel: Challenge { Challenge(rawValue: levelChoice) ?? .detective }
-
-    /// Seconds of each main case at the player's level (« Temps détendu » included).
+    /// Seconds of each main case at its intended level (« Temps détendu » included).
     private var mainDurations: [String: Int] {
-        Dictionary(uniqueKeysWithValues: mainCases.map { file in
-            // Expert opens case by case: elsewhere, the card shows the intended time.
-            let open = rules?.isUnlocked(preferredLevel, solvedAt: solvedLevels(of: file)) ?? true
-            return (file.id, durations(of: file)[open ? preferredLevel : .detective] ?? file.durationSeconds)
-        })
+        Dictionary(uniqueKeysWithValues: mainCases.map { ($0.id, durations(of: $0)[.detective] ?? $0.durationSeconds) })
     }
 
     /// Rank from the number of investigations solved (ENQUÊTEUR → INSPECTEUR → SENIOR → EXPÉRIMENTÉ).
@@ -521,7 +512,6 @@ struct GameRoot: View {
     }
 
     private func begin(_ original: CaseFile, challenge: Challenge) {
-        levelChoice = challenge.rawValue
         guard let session = makeSession(original, challenge: challenge) else { return }
         SavedInvestigationStore.clear()
         savedGame = nil
@@ -575,7 +565,6 @@ struct GameRoot: View {
     }
 
     private func beginStory(_ file: CaseFile, challenge: Challenge) {
-        levelChoice = challenge.rawValue
         guard let session = makeSession(file, challenge: challenge, slot: .story) else { return }
         SavedInvestigationStore.clear(.story)
         stage = .opening(session)
@@ -794,7 +783,6 @@ enum UITestHooks {
             // Lines appear at once in the tests (the typewriter is tested by its own timing).
             StoryPreferences.textSpeed = .instant
             defaults.removeObject(forKey: Preferences.relaxedTimeKey)
-            defaults.removeObject(forKey: Preferences.levelKey)
             defaults.removeObject(forKey: Preferences.briefingsKey)
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)

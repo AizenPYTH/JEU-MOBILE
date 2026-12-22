@@ -41,10 +41,12 @@ struct VoiceAndRelativeTests {
         }
     }
 
-    /// Lacaze leaves a message with each of the five investigations; the validator keeps suspects out of it.
-    @Test func everyMainInvestigationHasABriefing() throws {
-        for file in try CaseLibrary.loadCases() where file.isMainInvestigation {
-            #expect(file.briefing != nil, "\(file.id)")
+    /// Lacaze's messages are short (10 s for the first launch), and the validator keeps suspects out of them.
+    @Test func briefingsAreShortAndNameNoSuspect() throws {
+        for file in try CaseLibrary.loadCases() {
+            if file.id == "case_001" { #expect(file.briefing != nil) }
+            guard let briefing = file.briefing else { continue }
+            #expect(briefing.seconds <= (file.id == "case_001" ? CaseBriefing.longestAtFirstLaunch : CaseBriefing.longest), "\(file.id)")
             var named = file
             let suspect = file.devices[0].contacts.first { $0.id == file.suspects[0].contact }
             named.briefing?.text += " " + (suspect?.name ?? "")

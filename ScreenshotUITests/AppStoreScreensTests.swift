@@ -60,7 +60,15 @@ final class AppStoreScreensTests: XCTestCase {
         tap("conversation.\(conversation)")
         let bubble = element("message.\(message)")
         XCTAssertTrue(bubble.waitForExistence(timeout: 6), "Missing: \(message)")
+        // The conversation settles first; a live notification can still take the press.
+        sleep(1)
+        clearBanner()
         bubble.press(forDuration: 1)
+        if !element("filing.confirm").waitForExistence(timeout: 4) {
+            snap("retry-\(message)")
+            clearBanner()
+            bubble.press(forDuration: 1)
+        }
         XCTAssertTrue(element("filing.confirm").waitForExistence(timeout: 5), "Missing: fiche")
     }
 

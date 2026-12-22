@@ -21,11 +21,6 @@
   "Vous avez quelques minutes pour retracer la nuit du téléphone et comprendre qui l'avait entre les mains."
  ],
  "objective": "Découvrir qui avait le téléphone de Clémence entre 2h30 et 5h du matin.",
- "briefing": {
-  "seconds": 28,
-  "audio": "brief_002_lacaze",
-  "text": "C'est Lacaze. Désolé, je sais qu'il est tôt. Clémence Aubry, vingt-neuf ans, elle fait le son dans une boîte à la Confluence. Elle a fini son service vers deux heures du mat', et… elle est pas rentrée. Son téléphone, un agent l'a trouvé à cinq heures sur un banc du métro. Tout seul, comme ça. Et le truc, c'est que dans la nuit, sa sœur a reçu un message, genre tout va bien. Bon. Je vous le fais porter. Dites-moi ce que vous y trouvez."
- },
  "opening": {
   "message": "m_anais_052"
  },

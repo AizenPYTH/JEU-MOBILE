@@ -10,8 +10,6 @@ enum Preferences {
     static let deskModeKey = "conclude.desk.mode"
     /// « Temps détendu » (final handoff §M): the timer is 1.5 × longer, without penalty.
     static let relaxedTimeKey = "conclude.relaxedTime"
-    /// The time the player chose last (a `Challenge`), offered again on the next case.
-    static let levelKey = "conclude.level"
 
     /// The cases whose briefing already played by itself (once per case; replayed on demand).
     static let briefingsKey = "conclude.briefingsPlayed"

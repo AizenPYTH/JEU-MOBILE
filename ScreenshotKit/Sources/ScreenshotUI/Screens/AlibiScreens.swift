@@ -85,18 +85,7 @@ struct AlibiBriefingView: View {
     let onResume: () -> Void
     let onClose: () -> Void
 
-    @State private var level: Challenge
-
-    init(caseFile: CaseFile, durations: [Challenge: Int], level: Challenge, inProgress: Bool,
-         onStart: @escaping (Challenge) -> Void, onResume: @escaping () -> Void, onClose: @escaping () -> Void) {
-        self.caseFile = caseFile
-        self.durations = durations
-        self.inProgress = inProgress
-        self.onStart = onStart
-        self.onResume = onResume
-        self.onClose = onClose
-        _level = State(initialValue: level)
-    }
+    @State private var level: Challenge = .detective
 
     private var person: Contact? { AlibiText.person(of: caseFile) }
 
@@ -499,6 +488,8 @@ struct AlibiResultView: View {
     let verdict: Verdict
     let caseFile: CaseFile
     let revealed: Bool
+    /// The time the check was played with.
+    let level: Challenge
     let onFile: () -> Void
     let onRetry: () -> Void
     let onReveal: () -> Void
@@ -662,6 +653,7 @@ struct AlibiResultView: View {
     /// Temps restant, Indices, then the mark in Newsreader 40.
     private var figures: some View {
         VStack(spacing: 0) {
+            PaperworkLedgerLine(label: L10n.t("result.timeChosen"), value: TimeText.chosen(caseFile.durationSeconds, level))
             PaperworkLedgerLine(label: L10n.t("result.timeLeft"), value: PhoneFormat.countdown(Double(verdict.remainingSeconds)))
             PaperworkLedgerLine(label: L10n.t("result.colHints"), value: "\(verdict.hintsUsed)")
             HStack(alignment: .lastTextBaseline, spacing: 6) {
@@ -703,7 +695,8 @@ struct AlibiResultView: View {
                     .buttonStyle(CTAButtonStyle(kind: .primary))
                     .accessibilityIdentifier("result.file")
                 ShareResultLink(title: caseFile.title, verdict: verdict,
-                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds)
+                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds,
+                                timeChosen: caseFile.durationSeconds)
             } else {
                 Button(L10n.t("alibi.retry"), action: onRetry)
                     .buttonStyle(CTAButtonStyle(kind: .primary))

@@ -34,8 +34,6 @@ struct DossierView: View {
     let onClose: () -> Void
     /// « ‹ Bureau » by default (« ‹ Histoire » for the story's case).
     var backTitle: String? = nil
-    /// The time the player chose last (`.detective` when it is not open on this case).
-    var preferred: Challenge = .detective
     /// The levels shown (the story's case has no Expert).
     var offered: [Challenge] = Challenge.allCases
 
@@ -137,7 +135,8 @@ struct DossierView: View {
         }
         .task {
             guard !appeared else { return }
-            selected = unlocked.contains(preferred) ? preferred : .detective
+            // The normal time by default, always: another one is a choice made here.
+            selected = .detective
             levelsOpen = attempts.isEmpty && saved == nil
             AudioDirector.shared.play(.folder, volume: 0.45)
             if noMotion {
@@ -159,7 +158,10 @@ struct DossierView: View {
     /// « ‹ Bureau » in ink on the kraft, and the OUVERT code stamp.
     private var topBar: some View {
         HStack(alignment: .center, spacing: 12) {
-            BackLink(title: backTitle ?? L10n.t("tab.bureau"), identifier: "intro.close", onPaper: true, action: onClose)
+            BackLink(title: backTitle ?? L10n.t("tab.bureau"), identifier: "intro.close", onPaper: true) {
+                VoicePlayer.shared.stop()
+                onClose()
+            }
             Spacer(minLength: 8)
             StampMark(text: L10n.t("briefing.status.opened"), size: 12)
                 .padding(.trailing, 6)
@@ -656,7 +658,10 @@ struct DossierView: View {
                         .accessibilityIdentifier("intro.restart")
                 }
             } else {
-                Button(startTitle) { onStart(selected) }
+                Button(startTitle) {
+                    VoicePlayer.shared.stop()
+                    onStart(selected)
+                }
                     .buttonStyle(CTAButtonStyle())
                     .accessibilityLabel(Text(startTitle + ", " + PhoneFormat.countdown(Double(seconds))))
                     .accessibilityIdentifier("intro.start")

@@ -98,61 +98,9 @@
       "case": "case_001",
       "message": "briefing",
       "character": "Commandant Lacaze",
-      "tone": "supérieur fatigué, laisse un vocal ; ne sait rien, ne soupçonne personne",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
       "voice_id": "aJ8RRtqcgodjLrJKLb0K",
-      "text": "[sighs] Ouais, c'est Lacaze. [exhales] Bon… j'ai un gamin de vingt-six ans qu'on retrouve pas. Alex Moreau. [tired] Samedi soir il est au bar avec ses potes, il s'en va vers neuf heures et demie, et… plus rien. [exhales] Sa mère est dans tous ses états, la pauvre. [clears throat] Les collègues ont ramassé son téléphone ce matin, sur le port. Je vous le fais passer. [hesitant] Regardez ce qu'il a fait ce soir-là, qui il devait voir, enfin… vous connaissez le boulot. [softly] Et rappelez-moi dès que vous avez quelque chose, hein.",
-      "settings": {
-        "stability": 0.3,
-        "similarity_boost": 0.8
-      }
-    },
-    {
-      "id": "brief_002_lacaze",
-      "case": "case_002",
-      "message": "briefing",
-      "character": "Commandant Lacaze",
-      "tone": "supérieur fatigué, laisse un vocal ; ne sait rien, ne soupçonne personne",
-      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
-      "text": "[exhales] C'est Lacaze. Désolé, je sais qu'il est tôt. [clears throat] Clémence Aubry, vingt-neuf ans, elle fait le son dans une boîte à la Confluence. Elle a fini son service vers deux heures du mat', et… elle est pas rentrée. [tired] Son téléphone, un agent l'a trouvé à cinq heures sur un banc du métro. Tout seul, comme ça. [hesitant] Et le truc, c'est que dans la nuit, sa sœur a reçu un message, genre tout va bien. [sighs] Bon. Je vous le fais porter. Dites-moi ce que vous y trouvez.",
-      "settings": {
-        "stability": 0.3,
-        "similarity_boost": 0.8
-      }
-    },
-    {
-      "id": "brief_003_lacaze",
-      "case": "case_003",
-      "message": "briefing",
-      "character": "Commandant Lacaze",
-      "tone": "supérieur fatigué, laisse un vocal ; ne sait rien, ne soupçonne personne",
-      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
-      "text": "[sighs] Ouais, Lacaze. Bon… ça va pas être un dimanche tranquille. [exhales] Une villa au Cap Ferret, un anniversaire, trente ans. Et ce matin, à sept heures, le frère, Paul Castaing, on le retrouve en bas de l'escalier de la plage. [quietly] Il est dans le coma. [hesitant] Alors, peut-être qu'il est tombé, hein. Peut-être pas. Tout le monde dormait, à ce qu'il paraît. [clears throat] Sa sœur, Jeanne, elle nous laisse son téléphone. Toute sa soirée est dedans. [softly] Allez-y doucement avec elle… et tenez-moi au courant.",
-      "settings": {
-        "stability": 0.3,
-        "similarity_boost": 0.8
-      }
-    },
-    {
-      "id": "brief_004_lacaze",
-      "case": "case_004",
-      "message": "briefing",
-      "character": "Commandant Lacaze",
-      "tone": "supérieur fatigué, laisse un vocal ; ne sait rien, ne soupçonne personne",
-      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
-      "text": "[exhales] C'est Lacaze. Vous êtes assis ? [chuckles] Hier soir, au Pavillon Mercure, le grand gala, tout le beau monde. À vingt-deux heures quatorze, plus de lumière. Une minute trente, dans le noir complet. [sighs] Et quand ça se rallume, le collier a disparu. Quatre millions, oui. Et pas une vitre cassée. [tired] Depuis, tout le monde m'appelle, et tout le monde a sa petite théorie. [hesitant] La commissaire de l'expo, Salomé Tessier, elle nous confie son téléphone. Regardez ça au calme, vous. Et rappelez-moi.",
-      "settings": {
-        "stability": 0.3,
-        "similarity_boost": 0.8
-      }
-    },
-    {
-      "id": "brief_005_lacaze",
-      "case": "case_005",
-      "message": "briefing",
-      "character": "Commandant Lacaze",
-      "tone": "supérieur fatigué, laisse un vocal ; ne sait rien, ne soupçonne personne",
-      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
-      "text": "[wind, exhales] Ouais, c'est Lacaze. Excusez-moi, je vous réveille. [worried] On a une voiture au col de la Croix-Perrin, dans le Vercors. Warnings allumés, moteur qui tourne, la portière ouverte… et personne. [exhales] C'est une journaliste. Solène Marchetti, trente-quatre ans. Son téléphone était resté sur le siège. [hesitant] Avec ce brouillard, les équipes voient pas à dix mètres. [quietly] Donc là, ce que vous avez entre les mains, c'est à peu près tout ce qu'on a. Faites vite, hein. S'il vous plaît.",
+      "text": "[sighs] C'est Lacaze. Sa mère m'a appelé trois fois ce matin. [tired] J'ai pas su quoi lui dire. Son téléphone est à vous. [softly] Trouvez quelque chose.",
       "settings": {
         "stability": 0.3,
         "similarity_boost": 0.8
