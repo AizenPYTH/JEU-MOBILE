@@ -24,6 +24,60 @@
  "opening": {
   "message": "m_paul_0201"
  },
+ "relative": {
+  "name": "Martine Castaing",
+  "relation": "Mère de Paul et Jeanne",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Ici la maman de Paul et Jeanne. Nous sommes coincés à Porto jusqu'à ce soir. Personne ne nous explique rien. Vous pouvez m'aider à comprendre ?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "On me dit que tout le monde dormait. Paul aussi, il dormait ?",
+    "accepts": [
+     "call:k_paul_0209",
+     "message:m_paul_0203",
+     "message:m_paul_0201",
+     "message:m_paul_0158"
+    ],
+    "reaction": "Il voulait parler à sa sœur, en pleine nuit… Mon pauvre garçon.",
+    "otherwise": "Ça ne me dit pas s'il dormait. Il n'a pas essayé de joindre Jeanne ?"
+   },
+   {
+    "id": "rq2",
+    "text": "Il était seul, sur cet escalier ?",
+    "accepts": [
+     "message:m_louise_019",
+     "photo:p_louise_0214",
+     "photoInfo:p_louise_0214"
+    ],
+    "reaction": "Alors il y avait quelqu'un. Et personne n'a appelé les secours avant 7h ?",
+    "otherwise": "Non, je parle de l'escalier de la plage. Personne n'a rien vu, dehors ?"
+   },
+   {
+    "id": "rq3",
+    "text": "Diane me jure qu'elle a dormi à côté de lui.",
+    "accepts": [
+     "message:m_louise_018",
+     "photo:p_louise_0206",
+     "photoInfo:p_louise_0206"
+    ],
+    "reaction": "Sur le canapé… Pourquoi elle ne me l'a pas dit ?",
+    "otherwise": "Je ne sais toujours pas où elle a dormi. Louise est restée dehors tard, elle a peut-être vu quelque chose."
+   },
+   {
+    "id": "rq4",
+    "text": "Et Grégoire ? C'est lui qui l'a trouvé. Il était où, pendant la nuit ?",
+    "accepts": [
+     "track:t_gregoire",
+     "message:m_mamie_0207"
+    ],
+    "reaction": "Il ramenait Odette, c'est vrai. Je m'en veux d'avoir douté.",
+    "otherwise": "Ça ne me dit pas où il était. Il devait raccompagner Odette à Arcachon."
+   }
+  ],
+  "closing": "On embarque ce soir. Dites-moi la vérité quand vous la saurez. Même si elle fait mal."
+ },
  "firstLead": "Tous disent avoir dormi. Qui écrivait encore, vers 2h du matin ?",
  "difficulty": 2,
  "durationSeconds": 480,
@@ -882,6 +936,18 @@
        "from": "mamie",
        "at": "2026-08-23 09:05",
        "text": "Ta mère m'a appelée... Je ne comprends rien... Rappelle-moi ma chérie... Mamie"
+      },
+      {
+       "id": "m_mamie_voice",
+       "from": "mamie",
+       "at": "2026-08-23 10:05",
+       "text": "Jeanne, c'est Mamie. J'ai appuyé sur le petit micro, j'espère que c'est bien ça. Ta mère cherche un avion. Toi, reste près de ton frère. Et mange quelque chose, ma chérie. Même un peu.",
+       "unread": true,
+       "voice": {
+        "seconds": 16,
+        "audio": "vm_003_mamie",
+        "tone": "âgée, lente, tendre"
+       }
       }
      ]
     },

@@ -56,6 +56,11 @@ public struct RelativeQuestion: Codable, Sendable, Identifiable, Hashable {
 public struct RelativeAnswer: Codable, Sendable, Hashable {
     public var question: String
     public var piece: ItemRef?
+
+    public init(question: String, piece: ItemRef?) {
+        self.question = question
+        self.piece = piece
+    }
 }
 
 /// A line of the thread, as displayed.

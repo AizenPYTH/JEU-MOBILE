@@ -233,8 +233,8 @@ struct FilingPreview: View {
                     if let photoID = message.photo, let photo = index.photo(photoID) {
                         thumbnail(photo)
                     }
-                    if let text = message.text {
-                        quote(text)
+                    if message.text != nil {
+                        quote(MessageText.shown(message, in: game))
                     }
                 }
             }

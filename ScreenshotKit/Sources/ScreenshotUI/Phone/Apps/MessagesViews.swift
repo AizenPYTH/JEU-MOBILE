@@ -149,7 +149,7 @@ struct ConversationRow: View {
         guard let last = summary.last else { return "" }
         if last.state == .removedBySender { return L10n.t("messages.removed") }
         let prefix = summary.conversation.isGroup ? "\(game.name(of: last.message.from).split(separator: " ").first ?? "") : " : ""
-        return prefix + (last.message.text ?? L10n.t("item.photo"))
+        return prefix + MessageText.shown(last.message, in: game)
     }
 }
 
@@ -169,7 +169,7 @@ struct SearchHitRow: View {
                     .font(Theme.Fonts.data)
                     .foregroundStyle(Theme.Colors.textTertiary)
             }
-            Text(Highlighter.attributed("\(game.name(of: message.from)) : \(message.text ?? L10n.t("item.photo"))", query: query))
+            Text(Highlighter.attributed("\(game.name(of: message.from)) : \(MessageText.shown(message, in: game))", query: query))
                 .font(Theme.Fonts.callout)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .lineLimit(2)
@@ -438,14 +438,17 @@ struct MessageBubble: View {
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text(photo.caption))
                         }
-                        if let text = message.text {
+                        if let voice = message.voice {
+                            VoiceBubble(message: message, voice: voice, session: session,
+                                        color: mine ? Theme.Colors.bubbleOutText : Theme.Colors.textPrimary)
+                        } else if let text = message.text {
                             Text(text)
                                 .font(Theme.Fonts.body)
                                 .foregroundStyle(mine ? Theme.Colors.bubbleOutText : Theme.Colors.textPrimary)
                         }
                     }
-                    .padding(.horizontal, message.text == nil ? 4 : 13)
-                    .padding(.vertical, message.text == nil ? 4 : 9)
+                    .padding(.horizontal, message.text == nil && message.voice == nil ? 4 : 13)
+                    .padding(.vertical, message.text == nil && message.voice == nil ? 4 : 9)
                     .background(shape.fill(mine ? Theme.Colors.bubbleOut : Theme.Colors.bgBubbleIn))
                     .background {
                         if let senderColor { shape.fill(senderColor.opacity(Theme.groupBubbleTintOpacity)) }
@@ -462,7 +465,8 @@ struct MessageBubble: View {
                     )
                 }
             }
-            .accessibilityElement(children: .combine)
+            // A voice message keeps its own play button; any other bubble reads as one element.
+            .accessibilityElement(children: message.voice == nil ? .combine : .contain)
             // A message removed by its sender reads as removed: its text stays hidden until recovered.
             .accessibilityLabel(Text("\(session.game.name(of: message.from)), \(PhoneFormat.time(message.at)) : \(visible.state == .removedBySender ? L10n.t("messages.removed") : spokenText(message))"))
             .accessibilityIdentifier("message.\(message.id)")
@@ -486,7 +490,7 @@ struct MessageBubble: View {
     /// What VoiceOver reads: the text, and the caption of the photo if there is one.
     private func spokenText(_ message: Message) -> String {
         let photo = message.photo.flatMap(session.game.index.photo).map { "\(L10n.t("item.photo")) : \($0.caption)" }
-        return [photo, message.text].compactMap { $0 }.joined(separator: ". ")
+        return [photo, message.voice == nil ? message.text : MessageText.shown(message, in: session.game)].compactMap { $0 }.joined(separator: ". ")
     }
 }
 

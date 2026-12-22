@@ -14,6 +14,64 @@
   "opening": {
     "message": "m_so_015"
   },
+  "relative": {
+    "name": "Juliette Rocher",
+    "relation": "Sœur de Maëlle",
+    "contact": "juliette",
+    "afterSeconds": 45,
+    "intro": "Bonjour, Juliette, la sœur de Maëlle. Elle est effondrée. Je sais qu'elle n'y est pour rien, mais ça ne suffit pas, j'imagine. Je peux vous aider ?",
+    "questions": [
+      {
+        "id": "rq1",
+        "text": "Jeudi soir, elle était chez moi. Vous avez de quoi le montrer ?",
+        "accepts": [
+          "photo:p_vincennes_2230",
+          "photoInfo:p_vincennes_2230",
+          "message:m_fa_015",
+          "message:m_fa_016",
+          "message:m_ju_005",
+          "message:m_ju_006",
+          "message:m_ju_011"
+        ],
+        "reaction": "Voilà. J'y étais, je peux le signer si vous voulez.",
+        "otherwise": "Non, je parle de mon anniversaire, jeudi soir. Elle a pris des photos."
+      },
+      {
+        "id": "rq2",
+        "text": "Mais alors, qui d'autre avait son code ?",
+        "accepts": [
+          "message:m_th_2152",
+          "message:m_th_2201"
+        ],
+        "reaction": "Elle l'a donné par message… Ma sœur fait confiance à tout le monde.",
+        "otherwise": "Ça ne me dit pas à qui elle l'a donné. Elle regardait son téléphone pendant le dîner."
+      },
+      {
+        "id": "rq3",
+        "text": "Sonia est glaciale avec elle depuis ce matin. Et elle, elle était où ?",
+        "accepts": [
+          "mail:mail_eticket",
+          "message:m_at_035"
+        ],
+        "reaction": "Dans le train. Bon. Je vais arrêter d'imaginer des choses.",
+        "otherwise": "Ça ne me dit pas où était Sonia jeudi soir. Elle rentrait de Lyon, je crois."
+      },
+      {
+        "id": "rq4",
+        "text": "Et le petit jeune, Adrien ? Maëlle le trouve bizarre en ce moment.",
+        "accepts": [
+          "photo:p_adrien_cigale",
+          "photoInfo:p_adrien_cigale",
+          "message:m_ad_laurier",
+          "message:m_in_laurier",
+          "calendar:cal_adrien_absent"
+        ],
+        "reaction": "D'accord. Chacun ses secrets. Est-ce que ça explique jeudi soir, je ne sais pas.",
+        "otherwise": "Ce n'est pas de lui que je parlais. Adrien, l'architecte."
+      }
+    ],
+    "closing": "Merci. Elle a tellement peur de perdre son travail. Dites-lui que je passe ce soir."
+  },
   "firstLead": "L'alarme a été désarmée jeudi à 22:31 avec le code de Maëlle. Où était son téléphone à ce moment-là ?",
   "difficulty": 1,
   "durationSeconds": 420,
@@ -975,6 +1033,18 @@
               "from": "me",
               "at": "2026-10-09 13:12",
               "text": "Non, ça va aller. On me demande mon téléphone, tu ne pourras pas me joindre cet aprèm."
+            },
+            {
+              "id": "m_sa_voice",
+              "from": "samuel",
+              "at": "2026-10-09 14:05",
+              "text": "Maëlle, c'est moi. Je sais, t'as pas ton téléphone, c'est idiot de t'appeler. Je voulais juste te dire que je te crois. Voilà. Je rentre tôt ce soir.",
+              "unread": true,
+              "voice": {
+                "seconds": 14,
+                "audio": "vm_201_samuel",
+                "tone": "tendre, un peu gêné"
+              }
             }
           ]
         },

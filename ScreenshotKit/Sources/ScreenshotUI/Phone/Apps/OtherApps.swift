@@ -542,7 +542,7 @@ struct TrashCard: View {
                 Spacer()
             }
             if item.isRecovered {
-                Text(item.message.text ?? L10n.t("item.photo"))
+                Text(MessageText.shown(item.message, in: session.game))
                     .font(Theme.Fonts.body)
                     .foregroundStyle(Theme.Colors.textPrimary)
                 Label(L10n.t("trash.recovered"), systemImage: "checkmark.circle.fill")

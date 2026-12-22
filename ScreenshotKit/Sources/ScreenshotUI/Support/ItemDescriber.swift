@@ -19,7 +19,7 @@ enum ItemDescriber {
         case .message:
             if let m = index.message(ref.id) {
                 let app: AppID = m.deletedAt != nil ? .trash : .messages
-                return Item(at: m.at, label: "\(game.name(of: m.from)) · « \(m.text ?? L10n.t("item.photo")) »", app: app, person: m.from)
+                return Item(at: m.at, label: "\(game.name(of: m.from)) · « \(MessageText.shown(m, in: game)) »", app: app, person: m.from)
             }
         case .draft:
             if let d = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) {

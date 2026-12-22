@@ -23,6 +23,57 @@
  "opening": {
   "message": "m_team_042"
  },
+ "relative": {
+  "name": "Camille Tessier",
+  "relation": "Sœur de Salomé",
+  "contact": "camille",
+  "afterSeconds": 45,
+  "intro": "bonsoir, camille, la sœur de salomé. elle répond plus et sur les réseaux y a des gens qui disent que c'est elle ?? je peux vous demander des trucs ?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "tout le monde parle du serveur qui s'est enfui. il était où pendant le noir ?",
+    "accepts": [
+     "message:m_josiane_2240"
+    ],
+    "reaction": "ah. il éclairait la dame du vestiaire. et tout le monde lui tombe dessus, le pauvre",
+    "otherwise": "ça dit pas où il était pendant le noir. quelqu'un était forcément avec lui"
+   },
+   {
+    "id": "rq2",
+    "text": "et la panne, c'était vraiment une panne ?",
+    "accepts": [
+     "mail:mail_conducteur",
+     "message:m_victor_2216",
+     "photoInfo:p_regie_2215"
+    ],
+    "reaction": "attends, c'était PRÉVU ? mais qui demande un truc pareil un soir de gala",
+    "otherwise": "je parlais de la lumière. le régisseur doit bien avoir un papier avec ses horaires"
+   },
+   {
+    "id": "rq3",
+    "text": "la vitrine a pas été forcée apparemment. ma sœur était la seule à avoir la clé ?",
+    "accepts": [
+     "message:m_sterne_key",
+     "message:m_helene_008"
+    ],
+    "reaction": "donc elle était pas la seule. ok. je respire un peu",
+    "otherwise": "ça parle pas de la clé. regardez ses messages d'avant le gala"
+   },
+   {
+    "id": "rq4",
+    "text": "elle vérifie toujours tout dix fois. ce collier, il était normal avant l'ouverture ?",
+    "accepts": [
+     "photo:p_vitrine_1752",
+     "photoInfo:p_vitrine_1752",
+     "mail:mail_expertise"
+    ],
+    "reaction": "faudrait comparer sa photo d'avant l'ouverture avec le papier de l'expert, non ? ligne par ligne",
+    "otherwise": "elle a dû le prendre en photo avant d'ouvrir, je la connais"
+   }
+  ],
+  "closing": "merci. dites-lui que je prends le premier train demain. et que je l'ai jamais crue capable de ça"
+ },
  "firstLead": "La vitrine 4 était vide quand la lumière est revenue. Reconstituez la journée du 12 novembre, pas seulement les 90 secondes.",
  "difficulty": 2,
  "durationSeconds": 480,
@@ -1080,6 +1131,18 @@
        "from": "camille",
        "at": "2026-11-12 23:06",
        "text": "ok. je t'aime"
+      },
+      {
+       "id": "m_camille_voice",
+       "from": "camille",
+       "at": "2026-11-12 23:12",
+       "text": "Salo, je sais que t'as dit demain, mais je tourne en rond. Y a des gens qui écrivent n'importe quoi sur toi. Les lis pas, d'accord ? Appelle-moi. Même à trois heures du matin.",
+       "unread": true,
+       "voice": {
+        "seconds": 14,
+        "audio": "vm_004_camille",
+        "tone": "chuchote, un enfant dort à côté"
+       }
       }
      ]
     },

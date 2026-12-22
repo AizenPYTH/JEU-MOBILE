@@ -9,7 +9,89 @@
       "character": "Maman (mère d'Alex)",
       "voice_id": "1cNpTcbDy2UA0duXppd5",
       "text": "[worried] Alex, c'est maman. [exhales] Bon… tu réponds toujours pas. [softly] Écoute, je suis pas fâchée, hein. Je veux juste entendre ta voix. [voice trembling] Rappelle-moi. Même deux secondes… [exhales] S'il te plaît.",
-      "settings": { "stability": 0.35, "similarity_boost": 0.8 }
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "tone": "inquiète, à voix basse"
+    },
+    {
+      "id": "vm_002_anais",
+      "case": "case_002",
+      "message": "m_anais_voice",
+      "character": "Anaïs (sœur de Clémence)",
+      "tone": "en voiture, elle se retient de paniquer",
+      "voice_id": null,
+      "text": "[worried] Clem, je suis dans la voiture, là, j'arrive au Silo. [forced laugh] T'as intérêt à m'engueuler parce que je me suis inquiétée pour rien. [exhales] Décroche. [voice trembling] Juste une fois, décroche.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_002_papa",
+      "case": "case_002",
+      "message": "m_papa_voice",
+      "character": "Papa (père de Clémence)",
+      "tone": "maladroit avec le téléphone, digne",
+      "voice_id": null,
+      "text": "[hesitant] Clémence, c'est papa. Bon… je ne sais jamais si ça enregistre, ce truc. [exhales] Je garde le téléphone dans la main, alors tu m'appelles quand tu veux, ma grande. [softly] Voilà. C'était papa.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_003_mamie",
+      "case": "case_003",
+      "message": "m_mamie_voice",
+      "character": "Mamie Odette",
+      "tone": "âgée, lente, tendre",
+      "voice_id": null,
+      "text": "[softly] Jeanne, c'est Mamie. J'ai appuyé sur le petit micro, j'espère que c'est bien ça. [sighs] Ta mère cherche un avion. Toi, reste près de ton frère. [gently] Et mange quelque chose, ma chérie. Même un peu.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_004_camille",
+      "case": "case_004",
+      "message": "m_camille_voice",
+      "character": "Camille (sœur de Salomé)",
+      "tone": "chuchote, un enfant dort à côté",
+      "voice_id": null,
+      "text": "[whispers] Salo, je sais que t'as dit demain, mais je tourne en rond. [worried] Y a des gens qui écrivent n'importe quoi sur toi. Les lis pas, d'accord ? [exhales] Appelle-moi. Même à trois heures du matin.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_005_beatrice",
+      "case": "case_005",
+      "message": "m_beatrice_voice",
+      "character": "Béatrice (collègue de Solène)",
+      "tone": "essoufflée, dehors dans le froid",
+      "voice_id": null,
+      "text": "[breathing heavily] Solène, c'est Béa. Agathe te cherche partout. [worried] Dis-moi que t'es pas sur la route, avec ce brouillard, on voit même pas le bout du capot. [exhales] Rappelle-moi dès que tu captes. Dès que tu captes, hein.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_201_samuel",
+      "case": "story_001",
+      "message": "m_sa_voice",
+      "character": "Samuel (compagnon de Maëlle)",
+      "tone": "tendre, un peu gêné",
+      "voice_id": null,
+      "text": "[softly] Maëlle, c'est moi. [chuckles] Je sais, t'as pas ton téléphone, c'est idiot de t'appeler. [gently] Je voulais juste te dire que je te crois. [exhales] Voilà. Je rentre tôt ce soir.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

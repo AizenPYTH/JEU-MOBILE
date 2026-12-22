@@ -1057,6 +1057,45 @@ final class MainFlowTests: XCTestCase {
         snap("H23-bureau-depuis-hub")
     }
 
+    // MARK: - Voice messages and the victim's relative
+
+    /// A voice message costs time once and shows its transcript; then the relative writes, and a
+    /// filed piece answers the first question.
+    func testVoiceMessageAndRelative() {
+        startCase()
+        openApp("messages")
+        tap(element("conversation.c_maman"), "conversation Maman", expecting: element("voice.m_c_maman_voice"))
+        let transcript = element("voice.transcript.m_c_maman_voice")
+        XCTAssertFalse(transcript.exists, "La transcription se paie d'abord")
+        sleep(1)
+        snap("V1-vocal")
+        tap(element("voice.m_c_maman_voice"), "Écouter", expecting: transcript)
+        XCTAssertTrue(transcript.label.hasPrefix("Alex, c'est maman."))
+        snap("V2-vocal-transcription")
+
+        openApp("messages")
+        tap(element("conversation.c_ines"), "conversation Inès", expecting: element("message.m_c_ines_003"))
+        file(element("message.m_c_ines_003"), "V3-verser")
+        wait(element("phone.relative"), 60, "le proche écrit")
+        dismissUrgentBanner()
+        snap("V4-proche-ecrit")
+        tap(element("phone.relative"), "messages du proche", expecting: element("relative.answer"))
+        sleep(1)
+        snap("V5-proche-question")
+        // Two questions left aside: the third one is answered by Alex's words to Inès.
+        element("relative.skip").tap()
+        element("relative.skip").tap()
+        let piece = element("relative.piece.message:m_c_ines_003")
+        tap(element("relative.answer"), "Répondre avec une pièce", expecting: piece)
+        snap("V6-proche-choisir")
+        piece.tap()
+        wait(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'beaucoup de boulot'")).firstMatch, 5, "réaction du proche")
+        sleep(1)
+        snap("V7-proche-reaction")
+        tap(element("relative.close"), "Téléphone", expecting: element("phone.timer"))
+        XCTAssertTrue(element("phone.carnet").isHittable)
+    }
+
     // MARK: - ALIBI mode
 
     /// Bureau → ALIBI → « Le dîner » → the phone → file a call → Carnet (« Contredit », no suspect

@@ -24,6 +24,65 @@
  "opening": {
   "message": "m_c_lucas_025"
  },
+ "relative": {
+  "name": "Nathalie Moreau",
+  "relation": "Mère d'Alex",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Bonjour, je suis la maman d'Alex. La police m'a donné votre numéro. Je peux vous poser quelques questions ? Je deviens folle à attendre.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Il avait rendez-vous avec quelqu'un hier soir ? À quelle heure ?",
+    "accepts": [
+     "message:m_emma_del1",
+     "message:m_live_ines_rdv",
+     "calendar:c_quai9"
+    ],
+    "reaction": "Un rendez-vous, un samedi soir… Il ne m'en a pas parlé.",
+    "otherwise": "Je ne vois pas de rendez-vous là-dedans. Il note tout dans son calendrier, vous savez."
+   },
+   {
+    "id": "rq2",
+    "text": "Il allait encore bien après 22h ? Dites-moi que oui.",
+    "accepts": [
+     "draft:d_sarah",
+     "photo:p_parking",
+     "photoInfo:p_parking"
+    ],
+    "reaction": "Donc il tenait encore son téléphone. Merci. Je m'accroche à ça.",
+    "otherwise": "Ça ne me dit pas s'il allait bien après 22h. Il a peut-être écrit quelque chose, ou pris une photo ?"
+   },
+   {
+    "id": "rq3",
+    "text": "Il avait mauvaise mine depuis des jours. Qu'est-ce qui le travaillait comme ça ?",
+    "accepts": [
+     "mail:mail_comptable",
+     "note:n_lumen",
+     "photo:p_invoice",
+     "photoInfo:p_invoice",
+     "message:m_c_ines_003"
+    ],
+    "reaction": "À moi, il a dit « beaucoup de boulot ». J'aurais dû insister.",
+    "otherwise": "Non, il y avait autre chose. Un souci dont il n'osait pas parler."
+   },
+   {
+    "id": "rq4",
+    "text": "Ses amis me disent tous de ne pas m'inquiéter. Il y en a un qui ne dit pas tout ?",
+    "accepts": [
+     "photoInfo:p_emma_couch",
+     "track:t_lucas",
+     "track:t_emma",
+     "message:m_live_lucas_port",
+     "message:m_live_emma_quit",
+     "message:m_group_lucas_2340"
+    ],
+    "reaction": "Je les connais depuis des années, ces gamins. Ils ont mangé à ma table.",
+    "otherwise": "Je ne vois pas de mensonge là-dedans. Regardez ce qu'ils racontent de leur soirée."
+   }
+  ],
+  "closing": "Merci. Je vous laisse travailler. Mercredi, c'est son anniversaire. Ramenez-le-moi."
+ },
  "firstLead": "Samedi, 21:36 : Alex quitte le Levant pour un rendez-vous. Que dit son téléphone juste après ?",
  "difficulty": 1,
  "durationSeconds": 480,
@@ -1033,6 +1092,18 @@
        "at": "2026-09-13 09:31",
        "text": "Je suis très inquiète",
        "unread": true
+      },
+      {
+       "id": "m_c_maman_voice",
+       "from": "maman",
+       "at": "2026-09-13 09:44",
+       "text": "Alex, c'est maman. Bon… tu réponds toujours pas. Écoute, je suis pas fâchée, hein. Je veux juste entendre ta voix. Rappelle-moi. Même deux secondes… S'il te plaît.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_001_maman",
+        "tone": "inquiète, à voix basse"
+       }
       }
      ]
     },

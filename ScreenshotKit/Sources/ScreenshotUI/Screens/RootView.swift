@@ -684,6 +684,7 @@ struct GameRoot: View {
         let entries = play.session.game.notebook
         session.begin()
         session.restoreNotebook(entries, seen: play.session.game.seen)
+        session.restoreRelative(from: play.session.game)
         stage = .playing(session)
     }
 

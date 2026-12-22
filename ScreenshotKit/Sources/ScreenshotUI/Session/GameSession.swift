@@ -181,6 +181,7 @@ final class GameSession {
 
     func pause() {
         investigation.pause()
+        VoicePlayer.shared.stop()
         isPaused = phase == .investigating
         loop?.cancel()
         loop = nil
@@ -236,6 +237,10 @@ final class GameSession {
                 changed = true
             case .relativeWrote:
                 Haptics.notification()
+                AudioDirector.shared.play(.vibrate, volume: 0.6)
+                if let relative = investigation.relative {
+                    showToast(L10n.f("relative.toast", relative.name), detail: relative.relation, seconds: 3.5)
+                }
                 changed = true
             case .timeSpent(let seconds, _):
                 flashCost(seconds)
@@ -255,6 +260,7 @@ final class GameSession {
                 receipt = nil
                 selected = nil
                 isPaused = false
+                VoicePlayer.shared.stop()
             }
         }
         let minute = Self.minute(of: investigation.phoneNow)
@@ -439,6 +445,32 @@ final class GameSession {
         let hint = investigation.useHint()
         refresh()
         return hint
+    }
+
+    // MARK: The victim's relative
+
+    func relativeRead() {
+        guard investigation.unreadRelativeLines > 0 else { return }
+        investigation.markRelativeRead()
+        refresh()
+    }
+
+    func answerRelative(with piece: ItemRef) {
+        guard investigation.answerRelative(with: piece) else { return }
+        Haptics.selection()
+        refresh()
+    }
+
+    func skipRelativeQuestion() {
+        investigation.skipRelativeQuestion()
+        Haptics.selection()
+        refresh()
+    }
+
+    /// « Reprendre l'enquête »: the exchange goes on where it was.
+    func restoreRelative(from previous: Investigation) {
+        investigation.restoreRelative(answers: previous.relativeAnswers, linesRead: previous.relativeLinesRead)
+        refresh()
     }
 
     // MARK: Notebook

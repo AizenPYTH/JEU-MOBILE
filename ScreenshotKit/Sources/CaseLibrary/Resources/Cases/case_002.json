@@ -24,6 +24,57 @@
  "opening": {
   "message": "m_anais_052"
  },
+ "relative": {
+  "name": "Anaïs Aubry",
+  "relation": "Sœur de Clémence",
+  "contact": "anais",
+  "afterSeconds": 45,
+  "intro": "c'est anaïs la soeur de clem. on m'a dit que vous aviez son tel ??? je peux vous poser des questions stp",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "à 3h07 elle m'a écrit qu'elle dormait chez yanis. il était où son tel à ce moment là ???",
+    "accepts": [
+     "track:t_me",
+     "photo:p_pocket_0309",
+     "photoInfo:p_pocket_0309"
+    ],
+    "reaction": "mais yanis il habite villeurbanne... je comprends plus rien",
+    "otherwise": "ça me dit pas où était le tel à 3h07. y a pas un historique de position ??"
+   },
+   {
+    "id": "rq2",
+    "text": "yanis il répond pas depuis cette nuit. il était où lui ???",
+    "accepts": [
+     "photo:p_booth_0248",
+     "photoInfo:p_booth_0248",
+     "mail:mail_running_order"
+    ],
+    "reaction": "ok... il jouait. je l'ai insulté sur son répondeur pour rien",
+    "otherwise": "ça me dit pas où il était lui"
+   },
+   {
+    "id": "rq3",
+    "text": "elle a essayé de m'appeler à 2h46 et ça a coupé. elle avait parlé à qui juste avant ??",
+    "accepts": [
+     "call:k_mathilde_0219"
+    ],
+    "reaction": "presque 2 minutes au tel à cette heure là ? personne m'en a parlé...",
+    "otherwise": "je crois que c'est pas la dernière personne. regardez ses appels après 2h15"
+   },
+   {
+    "id": "rq4",
+    "text": "elle avait des soucis au taf ? elle me disait tkt tout le temps",
+    "accepts": [
+     "mail:mail_inspection_ack",
+     "message:m_mathilde_2240"
+    ],
+    "reaction": "et elle m'a rien dit. c'est tout elle ça",
+    "otherwise": "hmm non je parle d'un vrai souci. dans ses mails peut être ?"
+   }
+  ],
+  "closing": "merci. je reste collée à mon tel. dites moi si vous la trouvez, même à n'importe quelle heure"
+ },
  "firstLead": "À 3h07, Anaïs, la sœur de Clémence, reçoit un message rassurant. Commencez par là.",
  "difficulty": 1,
  "durationSeconds": 480,
@@ -471,6 +522,18 @@
        "at": "2026-10-17 06:05",
        "text": "je vais au silo",
        "unread": true
+      },
+      {
+       "id": "m_anais_voice",
+       "from": "anais",
+       "at": "2026-10-17 06:20",
+       "text": "Clem, je suis dans la voiture, là, j'arrive au Silo. T'as intérêt à m'engueuler parce que je me suis inquiétée pour rien. Décroche. Juste une fois, décroche.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_002_anais",
+        "tone": "en voiture, elle se retient de paniquer"
+       }
       },
       {
        "id": "m_anais_051",
@@ -1548,6 +1611,18 @@
        "at": "2026-10-17 07:10",
        "text": "Clémence, ta sœur m'a appelé. Rappelle-moi. Papa",
        "unread": true
+      },
+      {
+       "id": "m_papa_voice",
+       "from": "papa",
+       "at": "2026-10-17 07:18",
+       "text": "Clémence, c'est papa. Bon… je ne sais jamais si ça enregistre, ce truc. Je garde le téléphone dans la main, alors tu m'appelles quand tu veux, ma grande. Voilà. C'était papa.",
+       "unread": true,
+       "voice": {
+        "seconds": 15,
+        "audio": "vm_002_papa",
+        "tone": "maladroit avec le téléphone, digne"
+       }
       }
      ]
     },

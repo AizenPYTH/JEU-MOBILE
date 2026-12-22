@@ -24,6 +24,74 @@
  "opening": {
   "message": "m_romain_2348"
  },
+ "relative": {
+  "name": "Françoise Marchetti",
+  "relation": "Mère de Solène",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Bonsoir, je suis la maman de Solène. Les gendarmes disent que sa voiture est vide. Je ne peux pas rester sans rien faire. Je peux vous poser des questions ?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Qu'est-ce qu'elle allait faire au col, par ce brouillard ? Quelqu'un l'attendait ?",
+    "accepts": [
+     "message:m_new_2140",
+     "message:m_jnew_006",
+     "contact:jnew"
+    ],
+    "reaction": "Et elle y est allée seule. Je lui avais dit de ne pas ressortir.",
+    "otherwise": "Ça ne me dit pas qui l'attendait là-haut."
+   },
+   {
+    "id": "rq2",
+    "text": "Elle m'avait parlé d'un Julien, qui l'aidait. Il allait bien, ce soir ?",
+    "accepts": [
+     "message:m_julien_2103",
+     "message:m_julien_1802",
+     "message:m_julien_platre",
+     "photo:p_platre",
+     "photoInfo:p_platre",
+     "call:k_julien_1912"
+    ],
+    "reaction": "À l'hôpital ? Mais alors, il ne pouvait pas être là-haut…",
+    "otherwise": "Je ne sais toujours pas comment allait ce Julien."
+   },
+   {
+    "id": "rq3",
+    "text": "Elle photographie tout, depuis petite. Elle n'a rien pris, là-haut ?",
+    "accepts": [
+     "photo:p_col_2314",
+     "photoInfo:p_col_2314"
+    ],
+    "reaction": "C'est bien ma fille, ça. Vous la reconnaissez, cette voiture ?",
+    "otherwise": "Ce n'est pas une photo du col. Regardez les toutes dernières."
+   },
+   {
+    "id": "rq4",
+    "text": "Qui peut en vouloir à une journaliste pour une histoire de cailloux ?",
+    "accepts": [
+     "photo:p_doc_virements",
+     "photoInfo:p_doc_virements",
+     "note:n_enquete",
+     "mail:mail_brassac"
+    ],
+    "reaction": "Je lui disais de laisser tomber. Elle ne laisse jamais tomber.",
+    "otherwise": "Je veux dire : sur cette carrière, qu'est-ce qu'elle avait trouvé ?"
+   },
+   {
+    "id": "rq5",
+    "text": "Romain et elle se disputent les enfants. J'ai honte de demander… il était bien chez lui ?",
+    "accepts": [
+     "track:t_romain",
+     "photo:p_kids_2305",
+     "photoInfo:p_kids_2305"
+    ],
+    "reaction": "Merci. Je n'aurais pas dû penser ça de lui. Je vais l'appeler.",
+    "otherwise": "Ça ne me dit pas où il était, lui."
+   }
+  ],
+  "closing": "Merci. Je laisse la lumière allumée. Retrouvez-la, je vous en prie."
+ },
  "firstLead": "Solène avait rendez-vous au col. Avec qui a-t-elle échangé ce vendredi soir ?",
  "difficulty": 3,
  "durationSeconds": 480,
@@ -1084,6 +1152,18 @@
        "at": "2026-11-27 23:58",
        "text": "tu dors ? agathe dit que tu réponds plus",
        "unread": true
+      },
+      {
+       "id": "m_beatrice_voice",
+       "from": "beatrice",
+       "at": "2026-11-28 00:20",
+       "text": "Solène, c'est Béa. Agathe te cherche partout. Dis-moi que t'es pas sur la route, avec ce brouillard, on voit même pas le bout du capot. Rappelle-moi dès que tu captes. Dès que tu captes, hein.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_005_beatrice",
+        "tone": "essoufflée, dehors dans le froid"
+       }
       }
      ]
     },

@@ -94,7 +94,7 @@ enum PieceFormat {
     static func preview(_ ref: ItemRef, in game: Investigation) -> String {
         switch ref.kind {
         case .message:
-            if let message = game.index.message(ref.id) { return "« \(message.text ?? L10n.t("item.photo")) »" }
+            if let message = game.index.message(ref.id) { return "« \(MessageText.shown(message, in: game)) »" }
         case .draft:
             if let draft = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) { return "« \(draft.text) »" }
         case .call:
@@ -219,7 +219,7 @@ struct ExhibitSupport: View {
             }
         case .message:
             if let message = index.message(ref.id) {
-                capture(from: game.name(of: message.from), text: message.text ?? L10n.t("item.photo"), mine: message.isFromOwner)
+                capture(from: game.name(of: message.from), text: MessageText.shown(message, in: game), mine: message.isFromOwner)
             }
         case .draft:
             if let draft = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) {
@@ -387,7 +387,7 @@ struct EvidenceVignette: View {
                 }
             case .message:
                 if let message = game.index.message(ref.id) {
-                    slip(text: message.text ?? L10n.t("item.photo"), from: game.name(of: message.from))
+                    slip(text: MessageText.shown(message, in: game), from: game.name(of: message.from))
                 } else {
                     slip(text: PieceFormat.preview(ref, in: game), from: nil)
                 }

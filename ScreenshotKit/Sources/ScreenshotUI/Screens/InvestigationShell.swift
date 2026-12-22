@@ -18,6 +18,8 @@ struct InvestigationView: View {
     /// The Carnet is pushed over the phone.
     @State private var carnetOpen = false
     @State private var carnetFocus: NotebookFocus?
+    /// The thread with the victim's relative is over the phone.
+    @State private var relativeOpen = false
     /// « Mettre l'enquête en pause ? »
     @State private var asksPause = false
     /// Pieces whose slip is still on the phone or gliding to « Carnet »: the counter waits for them.
@@ -50,6 +52,7 @@ struct InvestigationView: View {
                     .overlay { veil }
                 InvestigationRim(session: session, shown: shown, celebrating: celebrating,
                                  onDossier: { askToPause() }, onCarnet: { openNotebook(nil) },
+                                 onRelative: { openRelative() },
                                  onCarnetFrame: { carnetFrame = $0 })
             }
             // The slip lies over the phone only, but glides above the rim to « Carnet ».
@@ -58,7 +61,7 @@ struct InvestigationView: View {
                     .frame(height: phoneHeight)
             }
             .background(Trace.Colors.desk.ignoresSafeArea())
-            .accessibilityHidden(carnetOpen)
+            .accessibilityHidden(carnetOpen || relativeOpen)
 
             if carnetOpen {
                 ZStack {
@@ -77,6 +80,14 @@ struct InvestigationView: View {
                 )
                 .transition(reduceMotion ? .opacity : .move(edge: .trailing))
                 .zIndex(2)
+            }
+
+            if relativeOpen, let relative = session.caseFile.relative {
+                RelativeView(session: session, relative: relative, onBack: { closeRelative() })
+                    .environment(\.caseNumber, session.caseFile.number)
+                    .background(Trace.Colors.desk.ignoresSafeArea())
+                    .transition(reduceMotion ? .opacity : .move(edge: .trailing))
+                    .zIndex(2)
             }
 
             if scenePhase != .active {
@@ -105,7 +116,7 @@ struct InvestigationView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
                 session.pause()
-            } else if carnetOpen || session.receipt != nil {
+            } else if carnetOpen || relativeOpen || session.receipt != nil {
                 // Back in the Carnet or on the EvidenceSlip: the clock goes on (the Carnet is part of
                 // the timed investigation). Back on the phone itself: « En pause » until the first tap.
                 session.resume()
@@ -249,6 +260,20 @@ struct InvestigationView: View {
         session.coach.carnetClosed()
     }
 
+    // MARK: The relative's thread
+
+    private func openRelative() {
+        guard session.phase == .investigating else { return }
+        if session.receipt != nil { session.cancelFiling() }
+        session.clearSelection()
+        if session.isPaused { session.resume() }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : Trace.Motion.standard) { relativeOpen = true }
+    }
+
+    private func closeRelative() {
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : Trace.Motion.standard) { relativeOpen = false }
+    }
+
     /// « Conclure l'enquête » (the Carnet's own button): straight to the conclusion.
     private func conclude() {
         closeEverythingAtOnce()
@@ -303,6 +328,7 @@ struct InvestigationView: View {
                 session.coach.carnetClosed()
             }
             carnetFocus = nil
+            relativeOpen = false
             asksPause = false
             departing = nil
             departed = false
@@ -346,6 +372,7 @@ struct InvestigationRim: View {
     let celebrating: Bool
     let onDossier: () -> Void
     let onCarnet: () -> Void
+    var onRelative: () -> Void = {}
     var onCarnetFrame: (CGRect) -> Void = { _ in }
 
     var body: some View {
@@ -356,9 +383,12 @@ struct InvestigationRim: View {
             Button(action: onDossier) {
                 HStack(spacing: 3) {
                     Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold))
-                    Text(back).font(Trace.Fonts.link)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
+                    // « Dossier #001 », or « Dossier » when the relative's button takes the room.
+                    ViewThatFits(in: .horizontal) {
+                        Text(back).lineLimit(1)
+                        Text(L10n.t("rim.back")).lineLimit(1).minimumScaleFactor(0.75)
+                    }
+                    .font(Trace.Fonts.link)
                 }
                 .foregroundStyle(Trace.Colors.ink)
                 .frame(minHeight: Trace.Height.hit)
@@ -372,23 +402,28 @@ struct InvestigationRim: View {
 
             timerLabel(file: file, filed: filed)
 
-            Button(action: onCarnet) {
-                Text(L10n.t("carnet.title"))
+            HStack(spacing: 4) {
+                if let relative = session.game.relative, session.game.hasRelativeWritten {
+                    RelativeButton(name: relative.name, unread: session.game.unreadRelativeLines, action: onRelative)
+                }
+                Button(action: onCarnet) {
+                    Text(L10n.t("carnet.title"))
+                }
+                .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true, height: Trace.Height.hit))
+                .fixedSize()
+                .overlay {
+                    RoundedRectangle(cornerRadius: Trace.Radius.button + 3, style: .continuous)
+                        .strokeBorder(Trace.Colors.red, lineWidth: 2)
+                        .padding(-4)
+                        .opacity(celebrating ? 1 : 0)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(investigationSpace)) } action: { onCarnetFrame($0) }
+                .accessibilityLabel(Text(L10n.f("a11y.carnet", filed)))
+                .accessibilityIdentifier("phone.carnet")
             }
-            .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true, height: Trace.Height.hit))
-            .fixedSize()
-            .overlay {
-                RoundedRectangle(cornerRadius: Trace.Radius.button + 3, style: .continuous)
-                    .strokeBorder(Trace.Colors.red, lineWidth: 2)
-                    .padding(-4)
-                    .opacity(celebrating ? 1 : 0)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(investigationSpace)) } action: { onCarnetFrame($0) }
             .frame(maxWidth: .infinity, alignment: .trailing)
-            .accessibilityLabel(Text(L10n.f("a11y.carnet", filed)))
-            .accessibilityIdentifier("phone.carnet")
         }
         .padding(.horizontal, 16)
         .padding(.top, 9)

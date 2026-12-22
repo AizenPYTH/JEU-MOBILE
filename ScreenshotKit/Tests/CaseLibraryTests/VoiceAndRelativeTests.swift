@@ -1,0 +1,74 @@
+import Foundation
+import Testing
+import CaseEngine
+@testable import CaseLibrary
+
+@Suite("Relatives and voice messages of the shipped cases")
+struct VoiceAndRelativeTests {
+    private struct Script: Decodable {
+        struct Voice: Decodable { var id, message, text: String; var `case`: String }
+        var voices: [Voice]
+    }
+
+    private static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+
+    private static func voices(_ file: CaseFile) -> [Message] {
+        file.devices.flatMap(\.conversations).flatMap(\.messages).filter { $0.voice != nil }
+    }
+
+    @Test func everyInvestigationHasARelativeAndOneOrTwoVoices() throws {
+        for file in try CaseLibrary.loadCases() where !file.isAlibi {
+            #expect(file.relative != nil, "\(file.id)")
+            #expect((1...2).contains(Self.voices(file).count), "\(file.id)")
+        }
+    }
+
+    /// Every question can be answered in a real game: its piece exists and can be filed.
+    @Test func everyQuestionCanBeAnswered() throws {
+        let rules = try CaseLibrary.loadRules()
+        for file in try CaseLibrary.loadCases() {
+            guard let relative = file.relative else { continue }
+            let clock = ManualClock()
+            let game = Investigation(caseFile: file, rules: rules, clock: clock)
+            game.start()
+            while !game.hasRelativeWritten { clock.advance(by: 1); game.tick() }
+            for question in relative.questions {
+                #expect(game.openQuestion?.id == question.id, "\(file.id)")
+                game.togglePin(question.accepts[0])
+                #expect(game.answerRelative(with: question.accepts[0]), "\(file.id) \(question.id)")
+            }
+            #expect(game.openQuestion == nil)
+        }
+    }
+
+    /// The words the player reads are the words recorded, without any acting tag.
+    @Test func transcriptsMatchTheRecordingScript() throws {
+        let url = Self.root.deletingLastPathComponent().appendingPathComponent("scripts/audio/voices.json")
+        let script = try JSONDecoder().decode(Script.self, from: Data(contentsOf: url))
+        var written: [String: (id: String, text: String)] = [:]
+        for file in try CaseLibrary.loadCases() {
+            for message in Self.voices(file) {
+                let text = message.text ?? ""
+                #expect(!text.contains("[") && !text.contains("]"), "\(message.id)")
+                written[file.id + "/" + message.id] = (message.voice?.audio ?? "", text)
+            }
+        }
+        #expect(written.count == script.voices.count)
+        for voice in script.voices {
+            let spoken = voice.text.replacingOccurrences(of: "\\[[^\\]]*\\]", with: "", options: .regularExpression)
+                .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            let shown = written[voice.case + "/" + voice.message]
+            #expect(shown?.text == spoken, "\(voice.id)")
+            #expect(shown?.id == voice.id, "\(voice.id)")
+        }
+    }
+
+    /// A recording in the app always belongs to a voice message.
+    @Test func recordingsAreAllUsed() throws {
+        let folder = Self.root.appendingPathComponent("Sources/ScreenshotUI/Resources/Voices")
+        let files = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".m4a") }
+        let names = Set(try CaseLibrary.loadCases().flatMap(Self.voices).compactMap(\.voice?.audio))
+        #expect(files.contains("vm_001_maman.m4a"))
+        for file in files { #expect(names.contains(String(file.dropLast(4))), "\(file)") }
+    }
+}

@@ -88,6 +88,10 @@ def main():
     if unknown:
         sys.exit(f"Inconnu dans voices.json : {', '.join(sorted(unknown))}")
 
+    for entry in [v for v in entries if not v["voice_id"]]:
+        print(f"- {entry['id']} : aucune voix choisie (voice_id vide), ignoré")
+    entries = [v for v in entries if v["voice_id"]]
+
     jobs = []
     for entry in entries:
         for take in range(1, args.takes + 1):
