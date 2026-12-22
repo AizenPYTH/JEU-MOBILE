@@ -52,10 +52,7 @@ struct NoPictureTests {
             let evidence = Set(file.evidence.flatMap(\.refs).filter { $0.kind == .photo || $0.kind == .photoInfo }.map(\.id))
             let noise = Double(photos.filter { !evidence.contains($0.id) }.count) / Double(max(1, photos.count))
             #expect(photos.count <= 36, "\(file.id): \(photos.count) photos")
-            // With 8 pictures at most, clues weigh more in the gallery; the phone as a whole stays above
-            // 70 % of noise (ShippedCasesTests).
-            let illustrated = try !ArtAssetsTests.pictures(of: file).isEmpty
-            #expect(noise > (illustrated ? 0.6 : 0.7), "\(file.id): only \(Int(noise * 100)) % of the photos are noise")
+            #expect(noise > 0.7, "\(file.id): only \(Int(noise * 100)) % of the photos are noise")
         }
     }
 

@@ -9,9 +9,11 @@
 
 Reads scripts/images/images.json (case, id, kind, prompt, format, take kept). Raw takes go to
 scripts/images/out/ (not committed). What every take really cost is kept in costs.json; the script
-stops before the budget is passed. The key comes from OPENAI_API_KEY and is never printed or written.
+stops before the budget is passed (and at the warning level first, unless --past-warning).
+« ref » : a picture of the same case shown to the model, so that an object stays the same from one
+photo to the next. « made_by » : finished by another script from a « base » picture. The key comes from OPENAI_API_KEY and is never printed or written.
 """
-import argparse, base64, json, os, sys, threading, urllib.error, urllib.request
+import argparse, base64, json, os, sys, threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,6 +29,17 @@ PRICE_IMAGE, PRICE_TEXT = 30.0, 8.0
 # Image tokens of a 1024 x 1024 picture, rounded up from real calls; only used for the estimate.
 ESTIMATE = {"low": 300, "medium": 700, "high": 2800}
 lock = threading.Lock()
+# The account may ask for 20 pictures a minute: one start every PACE seconds keeps under it.
+PACE = 3.6
+next_start = 0.0
+
+
+def wait_turn():
+    global next_start
+    with lock:
+        start = max(time.monotonic(), next_start)
+        next_start = start + PACE
+    time.sleep(max(0, start - time.monotonic()))
 
 
 def load(path, default=None):
@@ -53,16 +66,36 @@ def estimate(entry, settings):
     return ESTIMATE[settings["quality"]] * w * h / (1024 * 1024) * PRICE_IMAGE / 1e6 + 0.002
 
 
-def generate(entry, settings, take):
-    prompt = " ".join([settings["style_" + entry["kind"]], entry["prompt"], settings["avoid"]])
+def multipart(fields, image):
+    edge = uuid.uuid4().hex
+    body = b"".join(f'--{edge}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+    body += f'--{edge}\r\nContent-Disposition: form-data; name="image"; filename="ref.png"\r\nContent-Type: image/png\r\n\r\n'.encode()
+    return body + image + f"\r\n--{edge}--\r\n".encode(), "multipart/form-data; boundary=" + edge
+
+
+def generate(entry, settings, take, reference=None):
+    style = [settings["style_" + entry["kind"]]]
+    if entry["kind"] == "photo" and entry["source"] == "camera":
+        style.append(settings["case_style"].get(entry["case"], ""))
+    prompt = " ".join(style + [entry["prompt"], settings["avoid"]])
     body = {"model": settings["model"], "prompt": prompt, "n": 1, "size": SIZES[entry["format"]],
             "quality": settings["quality"], "output_format": "png"}
-    request = urllib.request.Request("https://api.openai.com/v1/images/generations", json.dumps(body).encode(),
-                                     {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": "application/json"})
-    try:
-        answer = json.load(urllib.request.urlopen(request, timeout=300))
-    except urllib.error.HTTPError as error:
-        raise RuntimeError(f"HTTP {error.code} : {error.read().decode(errors='replace')}")
+    route, data, kind = "generations", json.dumps(body).encode(), "application/json"
+    if reference:
+        route = "edits"
+        data, kind = multipart(body, reference.read_bytes())
+    request = urllib.request.Request("https://api.openai.com/v1/images/" + route, data,
+                                     {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": kind})
+    for attempt in range(4):
+        wait_turn()
+        try:
+            answer = json.load(urllib.request.urlopen(request, timeout=300))
+            break
+        except urllib.error.HTTPError as error:
+            message = error.read().decode(errors="replace")
+            if "rate_limit_exceeded" not in message or attempt == 3:
+                raise RuntimeError(f"HTTP {error.code} : {message}")
+            time.sleep(20)
     use = answer["usage"]
     cost = (use["output_tokens"] * PRICE_IMAGE + use["input_tokens"] * PRICE_TEXT) / 1e6
     (OUT / f"{entry['case']}_{entry['id']}_take{take}.png").write_bytes(base64.b64decode(answer["data"][0]["b64_json"]))
@@ -106,6 +139,8 @@ def install(entries):
     from PIL import Image
     total = 0
     for entry in entries:
+        if entry.get("base"):
+            continue
         path = kept(entry)
         if not path:
             sys.exit(f"{entry['id']} : aucune image à installer")
@@ -126,12 +161,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--case")
     parser.add_argument("--only", nargs="*")
-    for flag in ("dry-run", "force", "sheet", "install"):
+    for flag in ("dry-run", "force", "sheet", "install", "past-warning"):
         parser.add_argument("--" + flag, action="store_true")
     args = parser.parse_args()
     data = load(LIST)
     settings = data["settings"]
     entries = [e for e in data["images"] if (not args.case or e["case"] == args.case) and (not args.only or e["id"] in args.only)]
+    cases = HERE.parents[1] / "ScreenshotKit/Sources/CaseLibrary/Resources/Cases"
+    photos = {(c, p["id"]): p for c in {e["case"] for e in entries} for p in load(cases / f"{c}.json")["devices"][0]["photos"]}
+    for entry in entries:
+        entry["source"] = photos.get((entry["case"], entry["id"]), {}).get("source", "camera")
     OUT.mkdir(exist_ok=True)
     if args.sheet:
         return sheet(entries, OUT / f"sheet_{args.case or 'all'}.jpg")
@@ -140,6 +179,8 @@ def main():
 
     jobs = []
     for entry in entries:
+        if entry.get("made_by"):
+            continue
         done = len(takes(entry))
         if done and not args.force:
             print(f"= {entry['id']} existe déjà (--force pour une autre prise)")
@@ -153,18 +194,26 @@ def main():
     print(f"À faire : {len(jobs)} image(s), coût estimé au plus {expected:.2f} $ · déjà dépensé {ledger['total_usd']:.2f} $ sur {settings['budget_usd']} $")
     if ledger["total_usd"] + expected > settings["budget_usd"]:
         sys.exit("Arrêt : le budget serait dépassé.")
+    if ledger["total_usd"] + expected > settings["warn_usd"] and not args.past_warning:
+        sys.exit("Arrêt : le seuil d'alerte serait dépassé (--past-warning avec l'accord du porteur de projet).")
     if args.dry_run or not jobs:
         return
     if not os.environ.get("OPENAI_API_KEY"):
         sys.exit("OPENAI_API_KEY n'est pas définie.")
     failed = []
-    with ThreadPoolExecutor(4) as pool:
-        for (entry, _), future in [(job, pool.submit(generate, job[0], settings, job[1])) for job in jobs]:
-            try:
-                future.result()
-            except Exception as error:
-                failed.append(entry["id"])
-                print(f"✗ {entry['id']} : {error}")
+    # The pictures shown as a reference to others are made first.
+    for wave in ([j for j in jobs if not j[0].get("ref")], [j for j in jobs if j[0].get("ref")]):
+        with ThreadPoolExecutor(8) as pool:
+            started = []
+            for entry, take in wave:
+                other = next((e for e in data["images"] if e["case"] == entry["case"] and e["id"] == entry.get("ref")), None)
+                started.append((entry, pool.submit(generate, entry, settings, take, kept(other) if other else None)))
+            for entry, future in started:
+                try:
+                    future.result()
+                except Exception as error:
+                    failed.append(entry["id"])
+                    print(f"✗ {entry['id']} : {error}")
     print(f"Total dépensé : {load(COSTS)['total_usd']:.3f} $")
     if failed:
         sys.exit("Échec : " + ", ".join(failed))

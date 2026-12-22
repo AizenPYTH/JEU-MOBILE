@@ -3,9 +3,21 @@
     "model": "gpt-image-2.5-sunburst",
     "quality": "medium",
     "budget_usd": 20,
-    "style_photo": "An ordinary, unretouched photo from someone's phone camera roll. Mundane and unposed, imperfect framing, natural phone-camera exposure and noise, real wear and clutter, no cinematic look, no colour grading.",
+    "style_photo": "An ordinary, unretouched photo from someone's phone camera roll. Mundane and unposed, imperfect framing, natural phone-camera exposure and noise, real wear and clutter, no cinematic look, no colour grading. Everything is set in France: French buildings, sockets, road markings and cars.",
     "style_portrait": "An ordinary, unretouched phone photo of a fictional adult, head and shoulders, the whole head in the frame. Real skin with pores, small asymmetries and blemishes, everyday clothes, no beauty retouching, no studio look, no colour grading.",
-    "avoid": "No readable text, no logo, no brand badge, no watermark, no border."
+    "avoid": "No readable text, no logo, no brand badge, no watermark, no border.",
+    "warn_usd": 10,
+    "case_style": {
+      "case_001": "",
+      "case_002": "This phone's owner is a sound engineer who works at night: hurried shots, crooked horizon, underexposed, mixed artificial light.",
+      "case_003": "This phone's owner is an interior designer: bright, airy shots, attentive to materials, but casual.",
+      "case_004": "This phone's owner is an exhibition curator: frontal, level, documentary shots on a recent phone, crisp and neutral.",
+      "case_005": "This phone's owner is a local reporter with an old phone: wide, quick shots, cold colours, slightly soft, a little smudge on the lens.",
+      "story_001": "This phone's owner is an office manager: simple centred shots, slightly too warm, taken standing, a bit too much ceiling or floor.",
+      "alibi_001": "This phone's owner is a graphic designer: tight, graphic crops, often from above, casual.",
+      "alibi_002": "This phone's owner does not care about photos: careless, soft, badly framed, noisy.",
+      "alibi_003": "This phone's owner is a contractor: practical photos taken on the go, one hand, wide lens distortion."
+    }
   },
   "images": [
     {
@@ -135,6 +147,842 @@
         780
       ],
       "take": 2
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_booth_0248",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Inside a packed techno club, from the middle of the dance floor, looking up at the DJ booth against strong red lasers and haze: only the black silhouette of a DJ behind the decks, one headphone cup held to an ear, face completely unreadable, raised blurred arms of dancers in the foreground.",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_door_0304",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Night, outside a converted riverside warehouse club in Lyon, seen from the entrance behind steel crowd barriers: a queue of about thirty young people in coats, all turned away or with backs to the camera, breath in the cold air, white LED street lamps along the quay, dark river behind. No sign.",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_apero_keys",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Early evening drinks in a flat in Lyon: a low coffee table in light oak on a pale oak parquet floor, five glasses of red wine, two lit pillar candles, a bowl of crisps, a sofa edge, warm evening light coming through a tall window. Seen from someone sitting on the sofa. Nobody visible.",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_pocket_0309",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The same flat, same pale oak parquet and the leg of the same light oak coffee table, but photographed by accident in the middle of the night while putting a phone down: very blurry, dark, tilted almost ninety degrees, motion smear, floor-level, one candle flame stretched into a streak of light, half the frame covered by shadow. Clearly a spoilt photo.",
+      "ref": "p_apero_keys",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_issue_1",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Night, small back courtyard of a warehouse lit by one harsh wall lamp with flash: exactly six steel beer kegs stacked in two rows of three against a green metal emergency exit door, blocking its horizontal panic bar. Wet concrete, a drain, a cigarette bin.",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_pistache",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Early morning in a small bedroom, soft grey window light: a brown tabby cat curled in a ball on a light-blue nurse's scrub top left on an unmade bed, seen from above at arm's length, a phone charger cable next to it.",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_friche01",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Afternoon, a huge empty concert hall in a former factory: very high ceiling with metal walkways, daylight falling from high dusty skylights onto a bare concrete floor, a mixing desk under a grey tarpaulin far away in the middle. Wide view, tiny in scale, nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "p_view01",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Mid-September, mid-morning haze over Lyon seen from the top of a steep street on the Croix-Rousse hill: ochre and pink façades, terracotta roofs and chimneys, trees with full green leaves, the Fourvière hill and its white basilica faint in the mist, a black iron handrail cutting the bottom of the frame.",
+      "take": 2
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "portrait_mathilde",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 41, wavy dark blonde shoulder-length hair with darker roots, light brown eyes, laugh lines, an open friendly smile with teeth. On a sunny terrace in spring, soft shade from a parasol, taken across a table. Black t-shirt, thin silver necklace.",
+      "take": 1,
+      "face": [
+        114,
+        50,
+        720
+      ]
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "portrait_yanis",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 32 of Kabyle descent, thick black curly hair, clean-shaven, round face, thick black eyebrows, headphones around the neck, amused look slightly off camera. Daylight from a large window in an apartment full of plants, taken from the side. Mustard overshirt.",
+      "take": 1,
+      "face": [
+        100,
+        75,
+        760
+      ]
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "portrait_bastien",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 30, tall and thin, long light-brown hair tied in a low bun, sparse ginger beard, blue eyes, shy half smile. In a bright shared flat in the morning, taken from slightly above, a mug in front of him. Grey knitted cardigan.",
+      "take": 1,
+      "face": [
+        95,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "portrait_raphael",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French Black man of 35 of Senegalese descent, shaved head, short beard, broad shoulders, gentle eyes, relaxed wide smile. Outdoors by a river on an overcast day after a jog, taken by a friend at eye level. Light grey hoodie.",
+      "take": 1,
+      "face": [
+        139,
+        150,
+        700
+      ]
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_group_2340",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Night, a bright holiday villa living room: a mustard-yellow hooded sweatshirt with a kangaroo pocket thrown over the back of a rattan dining chair, beside a large sliding glass door reflecting the lamps, a few empty glasses on the table edge. Flat indoor light, seen from standing.",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_louise_0206",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A long-exposure night photo by an amateur astronomer with a phone on a tripod, from the terrace of a modern wooden villa among maritime pines: the Milky Way above the flat roof line, thousands of sharp stars, and at the bottom of the frame a large sliding glass door behind which one small lamp glows near a sofa in an otherwise dark living room. Nobody visible.",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_louise_0227",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Exactly the same photo, same tripod, same framing, same villa and same small lamp behind the glass door, taken twenty minutes later: only the stars and the Milky Way have shifted slightly to the right, and a thin veil of cloud is starting on the left.",
+      "ref": "p_louise_0206",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_stairs_day",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Bright afternoon at a villa in Cap Ferret: looking down from the top of a long steep stone staircase, about forty steps, going from a pine garden to a beach on the Arcachon basin. A wooden handrail on the right side only, one lamp post halfway down, the lowest steps greenish and wet, pale sand and calm water below.",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_louise_0214",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The same stone staircase and its lamp post at night, seen from a terrace across the dark garden, a twenty-five-second long exposure on a tripod: the lamp post halfway down is switched on and overexposed, lighting pines and the top steps. On the steps a faint, transparent, ghostly mustard-yellow blur of someone moving down, no face, no shape of a person; lower down, an even fainter pale smudge. Stars above, dark sea behind.",
+      "ref": "p_stairs_day",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_diane_biarritz",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Late morning on a windy café terrace above a surf beach in Biarritz: a small round table with two empty espresso cups, a crumpled napkin, and a pair of men's sunglasses with thick brown tortoiseshell frames folded next to the saucer; the Atlantic with white waves behind. Taken from a seat. Nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_max_sunglasses",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The same pair of men's thick brown tortoiseshell sunglasses, forgotten on a small green folding metal table on a city balcony in Bordeaux on a hot afternoon, beside a stained coffee cup and a dry basil plant; blond limestone façades across the street. Seen from above, strong shadows of the railing.",
+      "ref": "p_diane_biarritz",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "p_old_2003",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A scan of a faded 2003 family print from a cheap film camera: a child's red plastic bucket and a spade stuck in the sand, the immense pale slope of a sand dune behind, washed-out cyan sky, soft focus, light leak, dust and a crease in a corner. Nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "portrait_maxime",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 34, chestnut hair swept back, light tan, trimmed stubble, green eyes, confident easy smile. On a boat pontoon at noon with hard sun, taken from slightly below by a friend. White linen shirt with rolled sleeves.",
+      "take": 1,
+      "face": [
+        96,
+        40,
+        680
+      ]
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "portrait_diane",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 31, long straight strawberry-blonde hair blown by the wind, pale skin, hazel eyes, laughing with eyes nearly closed. On a beach under a white cloudy sky, framed a bit too low. Navy striped sailor jumper.",
+      "take": 1,
+      "face": [
+        137,
+        140,
+        700
+      ]
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "portrait_louise",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 30 with olive skin and short tousled black hair, a small nose ring, bright curious look, small smile. In an artist's studio with prints pinned behind, cool north light, three-quarter view. Paint-stained denim shirt.",
+      "take": 1,
+      "face": [
+        139,
+        75,
+        740
+      ]
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "portrait_gregoire",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 36, sun-bleached messy blond hair, weathered freckled face, full blond beard, calm smile, wet hair. In front of a wooden surf school hut at sunrise, taken at close range. Faded green sweatshirt.",
+      "take": 1,
+      "face": [
+        179,
+        120,
+        760
+      ]
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_vitrine_1752_base",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A museum display case seen straight from the front under white spotlights in a grey exhibition room: tall clear glass box on a black plinth, inside it a plain matte black velvet necklace display bust, completely bare, no jewel at all, neck and wide smooth shoulders filling the middle of the frame. Slight reflections of spotlights on the glass. The bust is empty.",
+      "base": true,
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_vitrine_1752",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "",
+      "made_by": "pearls.py",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_vitrine_2216",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The same display case with the same completely empty black velvet bust, now in a dark crowded room at night, lit only by one hard white follow-spot from the left: the hinged glass front door stands ajar by two centimetres, its small steel lock intact and unscratched. The rest of the room is black.",
+      "ref": "p_vitrine_1752_base",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_b20",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The same display case and black velvet bust in the afternoon during the installation, seen from about five metres away across a grey exhibition room, small in the frame: its glass door is wide open, a string of pearls with a bright diamond clasp at the front centre lies on the bust, a white cotton glove and a step ladder nearby. Too far to see details.",
+      "ref": "p_vitrine_1752_base",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_room_2213",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A gala evening in the same exhibition room, now dark, taken from the very back over the dark shoulders of guests in evening dress who all look towards the left. Far on the left, a small round white follow-spot on a low stage with a tiny figure in a black dress at a microphone stand. On the right, about ten metres away, the same glass display case on its black plinth, softly lit inside, with the black velvet bust wearing a pearl necklace. Alone in front of it, a tall man seen strictly from behind in a dark jacket, one hand in his trouser pocket, his head entirely in shadow against the black background so that hair and age cannot be made out. Underexposed, grainy.",
+      "take": 2,
+      "ref": "p_vitrine_1752_base"
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_stage_2214",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A gala hall at the exact moment the lights go out, taken from the front row: almost everything is black, the only thing still lit is a chrome microphone on a stand on an empty-looking stage, a last dying glow of the spotlight, silhouettes of shoulders in the foreground. No face.",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_regie_2215",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A lighting console in a dark technical booth on a mezzanine: rows of small glowing faders and buttons, a gooseneck lamp turned low, a hand-worn intercom headset, a paper cue sheet with unreadable scribbles, and beyond the railing a pitch-black hall. Close, slightly blurry.",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_iris_look",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A short black sequin evening dress on a hanger on a hook in a shop fitting room, grey curtain, neon ceiling light, a tote bag and trainers on the floor, taken quickly. The mirror is out of frame. Nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "p_b16",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Saturday morning in the great hall of the Gare de Lyon in Paris: tall steel and glass roof, trains at the buffers, a crowd of travellers with suitcases seen from behind and far away, pale daylight. Waiting, taken from beside a pillar. Boards too far to read.",
+      "take": 1
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "portrait_enzo",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 23, dark brown skin, short twisted hair, slim, smooth face, bright wide smile, one earring. On a housing-estate football pitch in evening sun, taken by a friend, slight motion blur in the background. Red tracksuit top without any logo.",
+      "take": 1,
+      "face": [
+        163,
+        50,
+        760
+      ]
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "portrait_victor",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 47 of Portuguese descent, stocky, salt-and-pepper curly hair, thick moustache, reading glasses pushed up on his forehead, warm teasing smile. In a cluttered garage workshop under a neon tube, taken from the side. Dark green work shirt.",
+      "take": 1,
+      "face": [
+        146,
+        25,
+        800
+      ]
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "portrait_iris",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French-Japanese woman of 34, long black hair with one bleached front strand, round face, red lipstick, playful look straight into the lens. Selfie in the street at dusk with blurred shop lights, from slightly above. Leather jacket.",
+      "take": 1,
+      "face": [
+        22,
+        40,
+        900
+      ]
+    },
+    {
+      "case": "case_004",
+      "number": "004",
+      "id": "portrait_sterne",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 61, tall, neatly parted white hair, thin clean-shaven face, blue eyes, courteous relaxed smile. In a sunny garden in the afternoon, holding pruning shears just out of frame, taken by a relative at eye level. Pale blue shirt, beige cardigan.",
+      "take": 1,
+      "face": [
+        150,
+        50,
+        740
+      ]
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_mairie_4x4",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Evening, dark: the gravel courtyard of a small village town hall in the Vercors mountains, stone building with a French flag, one street lamp. A single vehicle, a dark grey five-door mid-size four-wheel-drive car with roof rails, parked alone under the lamp, three-quarter rear view from across the yard, plate out of view behind a low wall.",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_col_2314",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The same dark grey four-wheel-drive car with roof rails at night on a mountain-pass car park in very thick fog, a few metres away, headlights on and blooming in the fog, snow patches on the ground, black fir trees barely visible. Taken in a hurry, tilted, noisy, number plate dissolved in glare. Nobody visible.",
+      "ref": "p_mairie_4x4",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_platre",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A French hospital emergency corridor seen from low down, from someone lying on a stretcher: neon lights on the ceiling, a row of empty stretchers along a scuffed pale-green wall, a drip stand, swing doors at the end; at the bottom of the frame, a fresh white plaster cast up to the knee under a thin sheet. Nobody else in focus.",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_kids_2305",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A children's bedroom at night, almost dark: pine bunk beds with two shapes under duvets, no face visible, a crescent-moon night light glowing yellow on a shelf, toys and a small pair of slippers on the carpet, the door frame in the foreground as someone looks in.",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_n23",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Inside a small car at night before leaving: the dashboard lit up, light rain on the windscreen, and on the passenger seat a thick cardboard document folder with an elastic band, a scarf and a parking ticket. Taken from the driver's seat, downward.",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_n17",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A limestone quarry in the Vercors seen from a forest track on a grey November morning: a stepped grey rock face with a yellow hydraulic excavator clearly visible on the middle terrace, a closed red-and-white barrier across the muddy track in the foreground, bare beech trees.",
+      "take": 2
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_n16",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Early afternoon on a snowy plateau in the Vercors: cross-country ski tracks in thin fresh snow, a wooden bench half covered, dark fir forest, low white sun behind cloud, a glove on the edge of the frame.",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "p_r_dent",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Macro photo at a family table: a tiny milk tooth lying in an open plain matchbox on cotton wool, a child's felt-tip drawing underneath out of focus, warm lamp light, the shadow of the phone falling over it.",
+      "take": 1
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "portrait_gilles",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 54, round face, thinning grey-brown hair, rosy cheeks, brown eyes, jovial smile, slight double chin. At a village fête in summer with blurred bunting behind, taken by a friend, noon light under a marquee. Checked short-sleeved shirt.",
+      "take": 1,
+      "face": [
+        135,
+        90,
+        800
+      ]
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "portrait_thierry",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 61, square tanned face, very short grey hair, bushy eyebrows, broad laugh. In the mountains on a hike with green slopes behind, windy, taken from below. Orange fleece jacket.",
+      "take": 1,
+      "face": [
+        262,
+        60,
+        720
+      ]
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "portrait_romain",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 37, light brown wavy hair, rectangular dark-framed glasses, soft tired smile, three-day beard. On a playground bench on a mild autumn day, yellow leaves, taken at eye level. Navy duffle coat.",
+      "take": 1,
+      "face": [
+        114,
+        75,
+        760
+      ]
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "portrait_agathe",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 49, short silver-grey pixie cut, dark eyes, large amber earrings, lively smile with raised eyebrows. In a newsroom office by a window, daylight, piles of newspapers out of focus, taken from across a desk. Bottle-green blouse.",
+      "take": 1,
+      "face": [
+        122,
+        40,
+        780
+      ]
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "portrait_julien",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 29, sturdy, shaved sides with short dark-red hair on top, freckles, grey eyes, awkward sincere smile. In front of a wooden chalet in light snow, slightly too close, selfie. Black beanie in his hand at the edge, brown canvas jacket.",
+      "take": 1,
+      "face": [
+        109,
+        50,
+        880
+      ]
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_vincennes_2230",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A raspberry birthday cake on a messy dining table at night with the lights off: two lit numeral candles, a 3 and a 6, glowing, raspberries and cream, crumpled paper napkins, half-empty glasses, the edge of clapping hands blurred. Candlelight only, no face.",
+      "take": 1
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_adrien_cigale",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A rock concert in a small old Parisian music hall for a thousand people, seen from the first row of its single low balcony, close to the stage: red spotlights, haze, a few musicians reduced to backlit silhouettes, a standing crowd seen from behind just below with a few phones raised, gilded plaster on one side, a balcony rail across the bottom.",
+      "take": 2
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_nas_orange",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A cramped technical cupboard in an office: a small black four-bay network storage box on a metal shelf, one drive light glowing orange, the others green, a tangle of blue network cables, dust, a mop handle. Lit by the ceiling bulb, taken close.",
+      "take": 1
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_dahlias",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Big red and orange dahlias in full sun against an old stone garden wall, one flower head drooping, a watering can half visible, slightly overexposed, a fingertip blurring one corner of the lens.",
+      "take": 1
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_maquette",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An architecture model of a public library in plain grey cardboard on a large work table: a square patio in the middle, little foam trees, cutter shavings and a glue bottle around, late-afternoon light in a Paris studio with a glass roof. Seen from standing.",
+      "take": 1
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_chateau",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A mild early-October night: the tall floodlit medieval keep of the Château de Vincennes seen from an empty avenue lined with trees still full of green leaves, a red traffic light glowing in the foreground, dry pavement, taken while walking, slightly tilted.",
+      "take": 2
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_canal",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A calm Sunday morning on the Canal Saint-Martin in Paris: a green arched iron footbridge over still green water, plane trees with the first yellow leaves, a parked bicycle, pale sky.",
+      "take": 1
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "p_lea_chat",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A large grey-striped tabby cat stretched on its back on a grey woollen blanket on a sofa at night, paws in the air, blurred television glow in blue, taken from very low at the cat's level.",
+      "take": 1
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "portrait_thomas",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 41, dark brown hair greying at the temples, slightly hollow cheeks, short goatee, friendly squinting eyes, small smile. On a bicycle ride by a canal on a bright cloudy day, taken by a friend. Blue rain jacket, helmet strap undone.",
+      "take": 1,
+      "face": [
+        110,
+        60,
+        820
+      ]
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "portrait_adrien",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 27, tousled dark blond hair, thin moustache, pale skin, brown eyes, dreamy look slightly away, corner smile. In a record shop aisle with warm light, taken from the side. Oversized corduroy shirt.",
+      "take": 1,
+      "face": [
+        125,
+        20,
+        640
+      ]
+    },
+    {
+      "case": "story_001",
+      "number": "201",
+      "id": "portrait_sonia",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 52 of Moroccan descent, thick dark curly hair with a grey streak, strong nose, dark eyes, direct warm smile. In an architecture studio under a glass roof, soft daylight, taken from slightly below. Black turtleneck, big wooden necklace.",
+      "take": 1,
+      "face": [
+        184,
+        110,
+        760
+      ]
+    },
+    {
+      "case": "alibi_001",
+      "number": "101",
+      "id": "p_table",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A dinner table for four in a small fisherman's house, seen from a seat: four plates just served with a steaming gratin, tall candles, an open bottle of red wine, glasses, bread on the bare wood, blue-painted wall behind. Night, candlelight and one ceiling lamp. A forearm at the edge, no face.",
+      "take": 1
+    },
+    {
+      "case": "alibi_001",
+      "number": "101",
+      "id": "p_gateau",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "One single slice of chocolate cake alone on a white plate, a fork beside it, on a worn pale-wood worktop next to a washing-up rack, harsh ceiling light, blue-painted wall, taken from above, a bit crooked. No wall sockets in the frame.",
+      "take": 2
+    },
+    {
+      "case": "alibi_001",
+      "number": "101",
+      "id": "p_grue",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Night on the quays of the Île de Nantes: a huge old yellow harbour crane lit from below, seen from its foot, tilted, on a wet concrete quay with reflections, the black Loire behind, taken in a hurry with motion blur.",
+      "take": 1
+    },
+    {
+      "case": "alibi_001",
+      "number": "101",
+      "id": "p_velo",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A close shot of the rear wheel of a city bicycle locked to a steel hoop on a pavement: the tyre has completely lost its air, squashed flat under the rim, rubber folded and spread out on the ground on both sides, the metal rim almost touching the granite paving. Dead leaves, morning light.",
+      "take": 2
+    },
+    {
+      "case": "alibi_001",
+      "number": "101",
+      "id": "p_affiche",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "From directly above: printed poster proofs with abstract coloured shapes, no lettering, spread over a large studio table, a cutter, a steel ruler, tape, a hand-drawn grid, white daylight.",
+      "take": 1
+    },
+    {
+      "case": "alibi_001",
+      "number": "101",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 31, medium-length wavy black hair, light brown skin, clean-shaven with a dimple, clear plastic-framed glasses, cheerful grin. On a ferry deck on a grey windy day, taken by a friend. Yellow raincoat.",
+      "take": 1,
+      "face": [
+        159,
+        40,
+        760
+      ]
+    },
+    {
+      "case": "alibi_002",
+      "number": "102",
+      "id": "p2_rame",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Inside a small, narrow, almost empty automatic metro carriage in Lille late at night: rows of worn moulded seats, a yellow handrail, doors just closed, dark tunnel in the windows, greenish ceiling light. Nobody visible.",
+      "take": 1
+    },
+    {
+      "case": "alibi_002",
+      "number": "102",
+      "id": "p2_rue",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A narrow bar street in Lille at one in the morning: red-brick Flemish façades, a knot of people in front of a bar seen from behind and blurred, blue police lights flashing far at the end, wet cobbles, a hand-held shaky zoomed shot. No readable sign, no face.",
+      "take": 1
+    },
+    {
+      "case": "alibi_002",
+      "number": "102",
+      "id": "p2_pintes",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Two pints of amber beer on a sticky dark wooden bar counter, orange bar light, a coaster, a bowl of peanuts, blurry bottles behind, taken from too close.",
+      "take": 1
+    },
+    {
+      "case": "alibi_002",
+      "number": "102",
+      "id": "p2_citadelle",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A park alley covered with yellow dead leaves on a grey Sunday morning in Lille, an empty green bench, tall bare poplars, a puddle, brick wall of a fortress behind the trees.",
+      "take": 1
+    },
+    {
+      "case": "alibi_002",
+      "number": "102",
+      "id": "p2_code",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A computer screen full of coloured code lines too blurred to read, photographed at an angle with moiré, a chipped mug with a tea bag, a keyboard full of crumbs, open-plan office in the background.",
+      "take": 1
+    },
+    {
+      "case": "alibi_002",
+      "number": "102",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 28, tall, thin face, short straight sandy hair, prominent ears, light grey eyes, amused closed-mouth smile. In an ordinary living room on a sofa, lamp light, taken by a flatmate. Burgundy hoodie.",
+      "take": 1,
+      "face": [
+        153,
+        70,
+        700
+      ]
+    },
+    {
+      "case": "alibi_003",
+      "number": "103",
+      "id": "p3_pluie",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A November day with heavy rain on a car windscreen, from the driver's seat, daytime: big drops in sharp focus, behind them, very blurred, a row of parked cars, a market square and trees almost bare with a few brown leaves, grey light, a bit of dashboard.",
+      "take": 2
+    },
+    {
+      "case": "alibi_003",
+      "number": "103",
+      "id": "p3_kleber",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A rainy late-November afternoon on Place Kléber in Strasbourg: a wide paved square, glistening paving, the bronze statue on its plinth off-centre, the long pink sandstone façade behind, leafless trees, a few people with umbrellas far away, dark clouds, light already fading. Taken while walking.",
+      "take": 2
+    },
+    {
+      "case": "alibi_003",
+      "number": "103",
+      "id": "p3_chantier",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A bathroom under renovation: grey-green tiles laid halfway up the wall with small plastic spacers, buckets of adhesive, a trowel, a work light on the floor, dust sheets, a wide shot from the doorway.",
+      "take": 1
+    },
+    {
+      "case": "alibi_003",
+      "number": "103",
+      "id": "p3_tram",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An early-November morning under a flat white sky in the centre of Strasbourg, no snow, dry ground: a modern low-floor tram stopped at a station under a large circular glass canopy, commuters in coats seen from behind, brown leaves on the ground, taken while crossing the tracks. No readable text.",
+      "take": 2
+    },
+    {
+      "case": "alibi_003",
+      "number": "103",
+      "id": "p3_petitefrance",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Half-timbered houses along a canal in the Petite France quarter of Strasbourg on a soft autumn morning, geraniums, reflection in green water, a stone bridge parapet in the foreground.",
+      "take": 1
+    },
+    {
+      "case": "alibi_003",
+      "number": "103",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 34, broad face, dark hair cropped short, thick beard, brown eyes, tired but kind smile, sawdust on his shoulder. In a half-renovated room with a window, daylight, taken by a colleague. Khaki work sweater.",
+      "take": 1,
+      "face": [
+        83,
+        80,
+        840
+      ]
     }
   ]
 }

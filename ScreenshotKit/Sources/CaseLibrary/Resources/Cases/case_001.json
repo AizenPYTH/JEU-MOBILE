@@ -2039,6 +2039,22 @@
      "from": "karim",
      "receivedAt": "2026-09-12 22:48",
      "device": "Galaxy S22"
+    },
+    {
+     "id": "p_scr04",
+     "takenAt": "2026-08-31 21:16",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : une playlist de Tom.",
+     "details": "Six titres pour la grimpe.",
+     "lines": [
+      "Playlist — Bloc du mardi",
+      "par Tom D.",
+      "12 titres · 47 min",
+      "Écoutée 34 fois"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 13"
     }
    ],
    "calendar": [
