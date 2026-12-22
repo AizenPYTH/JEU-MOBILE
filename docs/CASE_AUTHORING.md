@@ -61,7 +61,7 @@ indices y font référence.
 | `calendar`, `notes`, `mails`, `browser` | Rendez-vous, notes, e-mails (`inbox` / `sent`, `attachments` = noms des pièces jointes, jamais téléchargées), historique web (`search` / `visit`, `summary` = contenu de la page). |
 | `lockedApps` | App protégée par un code (`app`, `code`, `hint`) ; le code doit être déductible ailleurs dans le téléphone. |
 | `wallpaper`, `batteryPercent` | L'apparence du téléphone : fond d'écran (`night`, `ice`, `shore`, `gold`, `storm`, `dusk`) et batterie au moment où il est remis (elle baisse pendant l'enquête). Chaque affaire a les siens. |
-| `liveEvents` | Ce qui arrive **pendant** l'enquête, après `afterSeconds` : `message` (dans `conversation`), `call`, `reminder`, `deletion` (quelqu'un supprime un de ses messages → « Ce message a été supprimé »). `title`/`body` = la notification, `opens` = ce qu'elle ouvre. |
+| `liveEvents` | Ce qui arrive **pendant** l'enquête, après `afterSeconds` : `message` (dans `conversation`), `call`, `reminder`, `deletion` (quelqu'un supprime un de ses messages → « Ce message a été supprimé », récupérable dans la Corbeille), `typing` (`from` écrit pendant `lastsSeconds` puis renonce). Un `call` avec `lastsSeconds` sonne avant d'être manqué. `title`/`body` = la notification, `opens` = ce qu'elle ouvre. |
 
 ### Photos, documents et portraits
 

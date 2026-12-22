@@ -3344,5 +3344,98 @@
     "silent": "Grégoire a serré les dents. Il a demandé des nouvelles de Paul avant de partir."
    }
   }
- ]
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Martine, la mère de Paul",
+    "text": "Il m'a serré la main. Le médecin parle de réflexe. Moi, je connais mon fils."
+   },
+   {
+    "kind": "press",
+    "from": "Le Journal du Bassin",
+    "title": "Cap Ferret : l'homme de l'escalier est sorti du coma",
+    "text": "Paul C., 33 ans, a pu parler aux enquêteurs. Un proche de la famille est mis en examen."
+   },
+   {
+    "kind": "message",
+    "from": "Mamie Odette",
+    "text": "C'est Mamie. J'ai appris à faire une capture d'écran. Au cas où."
+   },
+   {
+    "kind": "message",
+    "from": "Jeanne",
+    "text": "J'ai rendu les clés de la villa. J'ai laissé son sweat jaune sur la chaise."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Journal du Bassin",
+    "title": "Cap Ferret : un proche mis en examen, et muré dans le silence",
+    "text": "Paul C., 33 ans, est sorti du coma. Il ne se souvient que d'une lumière qui s'allume."
+   },
+   {
+    "kind": "message",
+    "from": "Jeanne",
+    "text": "Il m'a dit « je te jure ». Et puis plus rien. Même pas pardon."
+   },
+   {
+    "kind": "message",
+    "from": "Paul",
+    "text": "Je revois la lumière, et une couleur. Le reste, c'est à lui de le dire."
+   },
+   {
+    "kind": "message",
+    "from": "Martine, la mère de Paul",
+    "text": "On sera six à Noël. J'ai déjà enlevé une chaise."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Journal du Bassin",
+    "title": "Villa des Oyats : retour à la case départ",
+    "text": "La personne entendue dimanche soir a été relâchée. Les gendarmes ont repris des photos de l'escalier."
+   },
+   {
+    "kind": "message",
+    "from": "Martine, la mère de Paul",
+    "text": "Ce n'était pas la bonne personne. À table, plus personne ne regarde personne."
+   },
+   {
+    "kind": "message",
+    "from": "Mamie Odette",
+    "text": "C'est Mamie. Personne ne me demande jamais rien. Je ne dormais pas, moi, dans la voiture."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Gendarmerie",
+    "text": "Le téléphone de Mme Castaing lui a été rendu à midi. L'enquête suit son cours."
+   },
+   {
+    "kind": "message",
+    "from": "Jeanne",
+    "text": "On m'a rendu mon téléphone. Toute la soirée est dedans. J'ose pas l'ouvrir."
+   },
+   {
+    "kind": "message",
+    "from": "Martine, la mère de Paul",
+    "text": "Il dort toujours. Je lui raconte la fête. Je m'arrête à une heure du matin, après je sais pas."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 6,
+   "audio": "end_003_ok",
+   "text": "C'est Lacaze. L'hôpital vient d'appeler. Il a demandé un café. Un café, vous vous rendez compte ?"
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_003_ko",
+   "text": "Lacaze. J'ai relu le dossier toute la soirée. Il me manque un bout de la nuit. Vous me le trouvez ?"
+  }
+ }
 }

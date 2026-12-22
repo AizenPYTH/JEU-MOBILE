@@ -54,6 +54,21 @@ struct VoiceAndRelativeTests {
         }
     }
 
+    /// Every investigation says what came next, for each of the four endings, and a failure never
+    /// names the culprit.
+    @Test func everyInvestigationHasItsEpilogue() throws {
+        for file in try CaseLibrary.loadCases() where file.isMainInvestigation {
+            let epilogue = try #require(file.epilogue, "\(file.id)")
+            #expect(Set(Epilogue.Ending.allCases.map { epilogue[$0] }).count == 4, "\(file.id)")
+            #expect(epilogue.lacazeSolved.text != epilogue.lacazeFailed.text)
+            var spoiled = file
+            let culprit = file.suspects.first { $0.id == file.solution.culprit }?.contact
+            let name = file.devices[0].contacts.first { $0.id == culprit }?.name ?? ""
+            spoiled.epilogue?.wrong[0].text += " " + name
+            #expect(CaseValidator.validate(spoiled).contains { "\($0)".contains("names the culprit") }, "\(file.id)")
+        }
+    }
+
     /// The words the player reads are the words recorded, without any acting tag.
     @Test func transcriptsMatchTheRecordingScript() throws {
         let url = Self.root.deletingLastPathComponent().appendingPathComponent("scripts/audio/voices.json")
@@ -66,6 +81,10 @@ struct VoiceAndRelativeTests {
                 written[file.id + "/" + message.id] = (message.voice?.audio ?? "", text)
             }
             if let briefing = file.briefing { written[file.id + "/briefing"] = (briefing.audio ?? "", briefing.text) }
+            if let epilogue = file.epilogue {
+                written[file.id + "/epilogue.solved"] = (epilogue.lacazeSolved.audio ?? "", epilogue.lacazeSolved.text)
+                written[file.id + "/epilogue.failed"] = (epilogue.lacazeFailed.audio ?? "", epilogue.lacazeFailed.text)
+            }
         }
         #expect(written.count == script.voices.count)
         for voice in script.voices {
@@ -82,7 +101,8 @@ struct VoiceAndRelativeTests {
         let folder = Self.root.appendingPathComponent("Sources/ScreenshotUI/Resources/Voices")
         let files = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".m4a") }
         let cases = try CaseLibrary.loadCases()
-        let names = Set(cases.flatMap(Self.voices).compactMap(\.voice?.audio) + cases.compactMap(\.briefing?.audio))
+        let names = Set(cases.flatMap(Self.voices).compactMap(\.voice?.audio) + cases.compactMap(\.briefing?.audio)
+            + cases.compactMap(\.epilogue).flatMap { [$0.lacazeSolved, $0.lacazeFailed] }.compactMap(\.audio))
         #expect(files.contains("vm_001_maman.m4a"))
         for file in files { #expect(names.contains(String(file.dropLast(4))), "\(file)") }
     }

@@ -253,6 +253,7 @@ public enum CaseValidator {
         validateOpening(file, fail: fail)
         validateRelative(file, known: known, fail: fail)
         validateConfrontations(file, known: known, fail: fail)
+        validateEpilogue(file, fail: fail)
         for device in file.devices {
             for m in device.conversations.flatMap(\.messages) + device.liveEvents.compactMap(\.message) {
                 guard let voice = m.voice else { continue }

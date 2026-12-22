@@ -131,6 +131,9 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 - **Le téléphone vivant** (`LiveEvent` : `call` + `lastsSeconds` = ça sonne puis « manqué » ; `typing` = « est en train
   d'écrire… » puis rien ; `deletion`) : `Investigation.liveSignal`, `SignalBanner`, `NewItemsPill`. Jamais nécessaire, jamais
   une pièce clé, un message supprimé reste récupérable, et une liste ouverte ne bouge jamais.
+- **Et après ?** (`epilogue`, `Model/Epilogue.swift`, `EpilogueSection`) : 3 ou 4 messages ou coupures de presse sur le
+  rapport, une version par fin (`solved`, `solvedSilent`, `wrong`, `timeout`), et une phrase de Lacaze (8 s au plus). Un échec
+  ne nomme jamais le responsable (validateur).
 
 ## Architecture — règles
 

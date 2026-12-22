@@ -6,7 +6,7 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - [x] 1. La Confrontation (5 enquêtes, 21 face-à-face)
 - [x] 2. L'affaire du jour (60 défis)
 - [x] 3. Le téléphone vivant
-- [ ] 4. Et après ? (épilogues, phrases de Lacaze)
+- [x] 4. Et après ? (épilogues, phrases de Lacaze)
 - [ ] 5. Enquêtes #006, #007, #008
 - [ ] Contrôle final, textes App Store, version 1.1.0, TestFlight
 
@@ -25,3 +25,6 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - Téléphone vivant : un appel sonne 8 s (« Vous ne pouvez pas décrocher »), quelqu'un écrit 8 s puis renonce (jamais le
   responsable), un message est supprimé. Un message supprimé sous les yeux du joueur va dans la Corbeille : récupérable.
 - Dans une liste ouverte, ce qui arrive attend derrière « 1 nouveau message » : rien ne bouge sous les yeux ni sous le doigt.
+- Et après ? : sur le rapport, 3 ou 4 messages ou coupures de presse selon la fin (résolu, résolu sans aveux, mauvaise
+  personne, temps écoulé), et une phrase de Lacaze (8 s au plus). Après un échec, rien ne nomme le responsable (testé).
+  Les 10 phrases ont été retranscrites par machine et correspondent au texte ; le ton reste à écouter.

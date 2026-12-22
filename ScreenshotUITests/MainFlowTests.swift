@@ -1015,6 +1015,8 @@ final class MainFlowTests: XCTestCase {
         scrollTo(stamp)
         XCTAssertTrue(stamp.label.lowercased().contains("aveux partiels"), "Le tampon de la confrontation (\(stamp.label))")
         snap("67-tampon-confrontation")
+        scrollTo(element("result.epilogue"))
+        snap("68-et-apres")
     }
 
     // MARK: - Time runs out, wrong conclusion, « Reprendre l'enquête », the solution

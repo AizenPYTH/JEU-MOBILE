@@ -3230,5 +3230,99 @@
     "silent": "Sterne n'a rien reconnu. On a trouvé la copie dans la doublure de son manteau."
    }
   }
- ]
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Collier Aurore : le prêteur s'était volé lui-même",
+    "text": "La copie était dans la doublure de son manteau. L'original, vendu avant le gala, est recherché à l'étranger."
+   },
+   {
+    "kind": "message",
+    "from": "Enzo, le serveur",
+    "text": "bonjour, madame Tessier m'a donné votre numéro. merci d'avoir vérifié. d'habitude quand je cours, on vérifie pas"
+   },
+   {
+    "kind": "message",
+    "from": "Victor, le régisseur",
+    "text": "J'ai encadré la page du conducteur. 22:14, noir total. Elle est dans ma cabine."
+   },
+   {
+    "kind": "message",
+    "from": "Camille, la sœur de Salomé",
+    "text": "Elle lit toutes ses pièces jointes, maintenant. Toutes. Elle en est à 214."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Collier Aurore : le collectionneur ne dit rien",
+    "text": "Il a demandé un verre d'eau, puis son avocat. L'original reste introuvable."
+   },
+   {
+    "kind": "message",
+    "from": "Salomé",
+    "text": "Il m'a saluée dans le couloir, comme un soir de gala. Pas un mot de plus."
+   },
+   {
+    "kind": "message",
+    "from": "Enzo, le serveur",
+    "text": "bonjour, on m'a rendu mes papiers. relais interim me propose un autre soir. j'ai dit oui"
+   },
+   {
+    "kind": "message",
+    "from": "Valmont Art, assurance",
+    "text": "Nous confirmons que l'indemnité de 4,2 millions ne sera pas versée."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Pavillon Mercure : une garde à vue pour rien",
+    "text": "La personne soupçonnée est ressortie libre. La vitrine 4 est toujours vide, et les visiteurs font la queue pour la voir."
+   },
+   {
+    "kind": "message",
+    "from": "Camille, la sœur de Salomé",
+    "text": "Elle dort plus. Elle compte les perles sur ses photos, elle dit que ça la calme. Elle trouve jamais pareil."
+   },
+   {
+    "kind": "message",
+    "from": "Hélène, du Pavillon",
+    "text": "Le conseil se réunit demain. Il me faut un nom. Le bon, cette fois."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Valmont Art, assurance",
+    "text": "Sans élément nouveau, le dossier du collier Aurore sera réglé sous trente jours."
+   },
+   {
+    "kind": "message",
+    "from": "Camille, la sœur de Salomé",
+    "text": "Ils ont repris son téléphone. Elle dit qu'elle a raté un mail important. Elle sait plus lequel."
+   },
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Quatre-vingt-dix secondes de trop",
+    "text": "Pas de vitre cassée, pas de serrure forcée, trois cents témoins dans le noir. Le Pavillon Mercure cherche encore."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 7,
+   "audio": "end_004_ok",
+   "text": "C'est Lacaze. Plus personne m'appelle. C'est ça, le bruit d'une affaire finie. Beau travail."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_004_ko",
+   "text": "Lacaze. Ils voulaient un nom tout de suite. On leur a donné le mauvais. Allez. On regarde encore, calmement."
+  }
+ }
 }

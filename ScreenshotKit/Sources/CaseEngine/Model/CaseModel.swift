@@ -53,6 +53,8 @@ public struct CaseFile: Codable, Sendable, Identifiable {
     public var relative: Relative? = nil
     /// One per suspect: the face to face between the designation and the verdict (1.1).
     public var confrontations: [Confrontation]? = nil
+    /// « Et après ? », on the report.
+    public var epilogue: Epilogue? = nil
 
     public var isAlibi: Bool { mode == .alibi }
     /// An investigation written for the Story mode (played from a chapter, never listed in ENQUÊTES).

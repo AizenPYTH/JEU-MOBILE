@@ -543,6 +543,9 @@ struct ResultView: View {
             responsibleBlock
             explanation
             confrontationSection
+            if let epilogue = caseFile.epilogue {
+                EpilogueSection(epilogue: epilogue, ending: verdict.ending, caseID: caseFile.id)
+            }
             figures
             missedSection
             timelineSection

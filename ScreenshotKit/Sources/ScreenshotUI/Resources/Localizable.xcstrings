@@ -5786,6 +5786,23 @@
         }
       }
     },
+    "epilogue.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHAT CAME NEXT"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ET APRÈS ?"
+          }
+        }
+      }
+    },
     "error.damaged": {
       "extractionState": "manual",
       "localizations": {

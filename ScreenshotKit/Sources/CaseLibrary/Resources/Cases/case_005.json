@@ -3398,5 +3398,99 @@
     "silent": "Julien s'est endormi dans son fauteuil. En se réveillant, il a demandé si on l'avait trouvée."
    }
   }
- ]
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Françoise, la mère de Solène",
+    "text": "Elle a froid, elle a faim, elle est de mauvaise humeur. C'est bien ma fille."
+   },
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "Carrière de Vallières : nos documents",
+    "text": "Par Solène Marchetti. Un adjoint au maire est en garde à vue. Nous publions aujourd'hui les virements."
+   },
+   {
+    "kind": "message",
+    "from": "Agathe, de la rédaction",
+    "text": "Deuxième tirage à midi. J'aurais dû lui dire oui plus tôt. Je lui ai dit, d'ailleurs."
+   },
+   {
+    "kind": "message",
+    "from": "Julien Faure",
+    "text": "c est julien. le vrai. j ai tjrs pas change de numero"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "L'adjoint se tait, les virements parlent",
+    "text": "Par Solène Marchetti. Vingt-cinq mille euros, une signature, huit jours d'écart. Nous publions tout."
+   },
+   {
+    "kind": "message",
+    "from": "Solène",
+    "text": "Il ne dira rien. Ce n'est pas grave. J'ai gardé la clé USB dans ma poche, moi."
+   },
+   {
+    "kind": "message",
+    "from": "Françoise, la mère de Solène",
+    "text": "Elle a déjà réclamé son ordinateur. Elle tient même pas debout."
+   },
+   {
+    "kind": "message",
+    "from": "Julien Faure",
+    "text": "c est julien. le vrai. merci d avoir verifie le numero"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "Solène, on te cherche",
+    "text": "La personne entendue cette nuit a été relâchée. Toute la rédaction est montée au col avec des lampes."
+   },
+   {
+    "kind": "message",
+    "from": "Françoise, la mère de Solène",
+    "text": "Les gendarmes sont redescendus à quatre heures. J'ai laissé ma lampe à la fenêtre."
+   },
+   {
+    "kind": "message",
+    "from": "Lina, de la rédaction",
+    "text": "J'ai relu ses derniers messages. Il y en a qui ressemblent pas aux autres. C'est idiot, hein ?"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Gendarmerie de Villard",
+    "text": "Téléphone placé sous scellés à 0 h 58. Les recherches reprennent au jour."
+   },
+   {
+    "kind": "message",
+    "from": "Béatrice, de la rédaction",
+    "text": "personne veut rentrer. on a mis son mug sur son bureau, avec du café dedans"
+   },
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "Brouillard sur le plateau",
+    "text": "Une voiture, des feux de détresse, une portière ouverte. Qui savait que notre journaliste montait au col ?"
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 6,
+   "audio": "end_005_ok",
+   "text": "C'est Lacaze. Ils l'ont redescendue. Elle a les mains gelées, et elle veut déjà écrire. Allez dormir."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_005_ko",
+   "text": "C'est moi. La neige reprend, là-haut. Je bouge pas d'ici. Reprenez ce téléphone, on a encore la nuit."
+  }
+ }
 }

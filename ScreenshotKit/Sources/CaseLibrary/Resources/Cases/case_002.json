@@ -3617,5 +3617,99 @@
     "silent": "Raphaël est resté dans son rôle jusqu'au bout. On a retrouvé son badge sur la chaise."
    }
   }
- ]
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "elle est à côté de moi. elle râle parce que le lit d'hôpital grince. c'est la plus belle phrase que j'ai entendue de ma vie"
+   },
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Le Silo ferme ses portes",
+    "text": "L'inspection du travail a trouvé l'issue de secours bloquée. L'exploitante du club, elle, s'explique devant la police."
+   },
+   {
+    "kind": "message",
+    "from": "Le père de Clémence",
+    "text": "Clémence m'a montré comment on envoie un cœur. Je m'entraîne. ❤️"
+   },
+   {
+    "kind": "message",
+    "from": "Clémence",
+    "text": "anaïs dit que vous avez tiqué sur les majuscules. merci de lire comme ça"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Affaire du Silo : l'exploitante garde le silence",
+    "text": "Clémence A. a été retrouvée vivante sur les berges de Vaise. Le club est fermé jusqu'à nouvel ordre."
+   },
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "elle m'a écrit avec le téléphone de ma sœur. et maintenant elle a plus rien à dire. bizarre"
+   },
+   {
+    "kind": "message",
+    "from": "Kader",
+    "text": "le silo rouvre pas. vendredi c'est chez moi, clem choisit la musique"
+   },
+   {
+    "kind": "message",
+    "from": "Clémence",
+    "text": "moi je sais ce qui s'est passé. il va falloir que ça me suffise"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Disparue du premier métro : la piste s'effondre",
+    "text": "La personne placée en garde à vue est rentrée chez elle. La police refait le trajet du téléphone."
+   },
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "c'était pas ça. je relis son message de 3h07 en boucle. y a un truc qui sonne faux et j'arrive pas à dire quoi"
+   },
+   {
+    "kind": "message",
+    "from": "Le père de Clémence",
+    "text": "Bonjour. Je voulais savoir s'il y avait du nouveau. Je garde le téléphone allumé."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Secrétariat de la brigade",
+    "text": "Téléphone de Mme Aubry restitué ce matin. Le dossier change de bureau."
+   },
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "maintenant c'est quelqu'un d'autre qui s'en occupe. il m'a demandé si ma sœur écrivait bien. bah justement non"
+   },
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Terreaux-Sud : qui a posé ce téléphone ?",
+    "text": "Un appareil sur un banc, avant le premier métro. Et une jeune femme que personne n'a vue descendre sur le quai."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 6,
+   "audio": "end_002_ok",
+   "text": "C'est Lacaze. Son téléphone a encore sonné. C'était elle. J'ai décroché, pour une fois."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_002_ko",
+   "text": "C'est moi. Il sonne toujours, ce téléphone. Y a personne pour répondre. Reprenez-le, vous voulez bien ?"
+  }
+ }
 }

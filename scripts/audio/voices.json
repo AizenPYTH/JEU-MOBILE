@@ -157,6 +157,136 @@
         "stability": 0.3,
         "similarity_boost": 0.8
       }
+    },
+    {
+      "id": "end_001_ok",
+      "case": "case_001",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. Sa mère m'a rappelé. [exhales] Cette fois, j'ai su quoi lui dire. [softly] Rentrez dormir.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_001_ko",
+      "case": "case_001",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est Lacaze. On n'y est pas encore. [exhales] J'ai gardé le téléphone sur mon bureau. [softly] Revenez, je laisse allumé.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_002_ok",
+      "case": "case_002",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. Son téléphone a encore sonné. [exhales] C'était elle. [warmly] J'ai décroché, pour une fois.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_002_ko",
+      "case": "case_002",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est moi. Il sonne toujours, ce téléphone. [exhales] Y a personne pour répondre. [softly] Reprenez-le, vous voulez bien ?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_003_ok",
+      "case": "case_003",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. L'hôpital vient d'appeler. [warmly] Il a demandé un café. [laughs softly] Un café, vous vous rendez compte ?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_003_ko",
+      "case": "case_003",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[sighs] Lacaze. J'ai relu le dossier toute la soirée. [tired] Il me manque un bout de la nuit. [softly] Vous me le trouvez ?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_004_ok",
+      "case": "case_004",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. Plus personne m'appelle. [exhales] C'est ça, le bruit d'une affaire finie. [warmly] Beau travail.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_004_ko",
+      "case": "case_004",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] Lacaze. Ils voulaient un nom tout de suite. [exhales] On leur a donné le mauvais. [softly] Allez. On regarde encore, calmement.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_005_ok",
+      "case": "case_005",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. Ils l'ont redescendue. [warmly] Elle a les mains gelées, et elle veut déjà écrire. [softly] Allez dormir.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_005_ko",
+      "case": "case_005",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est moi. La neige reprend, là-haut. [exhales] Je bouge pas d'ici. [softly] Reprenez ce téléphone, on a encore la nuit.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

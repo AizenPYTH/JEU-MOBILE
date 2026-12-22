@@ -3310,5 +3310,99 @@
     "silent": "Emma n'a rien reconnu. Ce sont vos pièces qui ont parlé à sa place."
    }
   }
- ]
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "press",
+    "from": "Le Courrier du Port",
+    "title": "Le disparu du Levant retrouvé vivant",
+    "text": "Alex M., 26 ans, attendait les secours depuis samedi soir dans un entrepôt du Quai 9. Une personne de son entourage est entendue."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, la mère d'Alex",
+    "text": "Il a ouvert les yeux. Il m'a demandé son téléphone. J'ai ri, j'ai pleuré, je sais plus dans quel ordre."
+   },
+   {
+    "kind": "message",
+    "from": "Inès",
+    "text": "On a fermé le groupe des Levantins. On en a ouvert un autre. Il est dedans, et il répond."
+   },
+   {
+    "kind": "message",
+    "from": "Alex",
+    "text": "On m'a dit que quelqu'un avait lu tout mon téléphone. C'est super gênant. Merci."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Courrier du Port",
+    "title": "Retrouvé vivant, et toujours pas d'explication",
+    "text": "Alex M., 26 ans, a été découvert dans un entrepôt du Quai 9. La personne mise en examen ne répond à aucune question."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, la mère d'Alex",
+    "text": "Il est vivant, je demandais rien d'autre. Mais il veut savoir pourquoi, et moi j'ai rien à lui dire."
+   },
+   {
+    "kind": "message",
+    "from": "Lucas",
+    "text": "Je lui ai écrit. Elle a lu. Elle a pas répondu."
+   },
+   {
+    "kind": "message",
+    "from": "Alex",
+    "text": "J'aurais juste aimé qu'elle le dise. Une fois."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Courrier du Port",
+    "title": "Disparition d'Alex M. : une personne relâchée",
+    "text": "Interrogée toute la nuit, elle est ressortie libre au matin. Les recherches continuent sur le port."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, la mère d'Alex",
+    "text": "On m'a dit que ce n'était pas la bonne personne. Je vous en veux pas. Mais lui, il est toujours dehors."
+   },
+   {
+    "kind": "message",
+    "from": "Inès",
+    "text": "Alex parlait pas beaucoup. Mais il notait tout. Vraiment tout."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Service des scellés",
+    "text": "Le téléphone de M. Moreau est parti au laboratoire. Une autre équipe reprend le dossier lundi."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, la mère d'Alex",
+    "text": "Un nouveau policier m'a appelée. Il m'a fait épeler son nom. J'ai compris qu'il repartait de zéro."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier du Port",
+    "title": "Port de Marseille : deuxième nuit sans nouvelles",
+    "text": "Les amis d'Alex M. ont collé des affiches jusqu'à la rocade. Personne ne sait où il allait en quittant le bar."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 7,
+   "audio": "end_001_ok",
+   "text": "C'est Lacaze. Sa mère m'a rappelé. Cette fois, j'ai su quoi lui dire. Rentrez dormir."
+  },
+  "lacazeFailed": {
+   "seconds": 7,
+   "audio": "end_001_ko",
+   "text": "C'est Lacaze. On n'y est pas encore. J'ai gardé le téléphone sur mon bureau. Revenez, je laisse allumé."
+  }
+ }
 }
