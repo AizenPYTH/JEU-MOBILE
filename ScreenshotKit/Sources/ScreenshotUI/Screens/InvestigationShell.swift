@@ -383,10 +383,12 @@ struct InvestigationRim: View {
             Button(action: onDossier) {
                 HStack(spacing: 3) {
                     Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold))
-                    // « Dossier #001 », or « Dossier » when the relative's button takes the room.
+                    // « Dossier #001 », « Dossier » when the relative's button takes the room, or a folder
+                    // rather than a cut word (small iPhone, large text).
                     ViewThatFits(in: .horizontal) {
                         Text(back).lineLimit(1)
-                        Text(L10n.t("rim.back")).lineLimit(1).minimumScaleFactor(0.75)
+                        Text(L10n.t("rim.back")).lineLimit(1)
+                        Image(systemName: "folder")
                     }
                     .font(Trace.Fonts.link)
                 }
