@@ -80,14 +80,21 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
 
+      # « [only testName] » in the commit message plays that test alone (the whole series otherwise).
       - name: UI tests on the simulator (main path)
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set +e
+          ONLY=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[only \(test[A-Za-z0-9]*\)\].*/\1/p' | head -1)
+          SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests"
+          [ -n "$ONLY" ] && SCOPE="-only-testing:ScreenshotUITests/MainFlowTests/$ONLY"
+          echo "Scope: $SCOPE"
           xcodebuild test \
             -project Screenshot.xcodeproj -scheme Screenshot -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath "$RUNNER_TEMP/UITests.xcresult" \
-            -skip-testing:ScreenshotUITests/AppStoreScreensTests \
+            "$SCOPE" \
             -skipPackagePluginValidation > "$RUNNER_TEMP/uitests.log" 2>&1
           status=$?
           set -e

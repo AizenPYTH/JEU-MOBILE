@@ -348,6 +348,7 @@ final class MainFlowTests: XCTestCase {
 
         // Bubble 2 after 2 s of reading in a conversation that holds a piece.
         if element("coach.bubble.2").waitForExistence(timeout: 6) {
+            sleep(1) // the conversation settles on the message
             snap("F06-bulle-2")
         }
         scrollTo(alibi, maxSwipes: 4)

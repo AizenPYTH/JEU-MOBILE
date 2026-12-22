@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The App Store listing: reads what is filled in, and puts the screenshots of docs/appstore/screenshots.
+"""The App Store listing: reads what is filled in, chooses the build, and puts the screenshots of docs/appstore/screenshots.
 
 Same credentials as asc.py. The logs are public: only states and yes/no are printed, never a
 contact detail. Nothing is ever submitted to Apple's review from here.

@@ -195,6 +195,9 @@ enum Highlighter {
     }
 }
 
+/// The bottom edge of the message the filing tip points at (a scroll target).
+private let coachEdge = "coach.edge"
+
 /// Screen 10 — one conversation. You read, you don't write: no input field.
 /// In case #001, bubble 2 « VERSER AU DOSSIER » comes above the first piece of the conversation
 /// after 2 s of reading (final handoff §D).
@@ -295,6 +298,12 @@ struct ConversationView: View {
                                     }
                                 }
                             }
+                            // Its bottom edge, to scroll to whatever the message's height.
+                            .overlay(alignment: .bottom) {
+                                if isCoachTarget {
+                                    Color.clear.frame(height: 1).id(coachEdge).accessibilityHidden(true).allowsHitTesting(false)
+                                }
+                            }
                             .zIndex(isCoachTarget ? 1 : 0)
                     }
                     // Like a real messenger: the owner's last message, if nothing came after it.
@@ -329,11 +338,16 @@ struct ConversationView: View {
                     withAnimation(Theme.Motion.standard()) { proxy.scrollTo(target, anchor: anchor) }
                 }
                 // The first scroll aims with estimated row heights: a tall message (a photo) would end
-                // under the bar. Once it is laid out, aim again.
+                // under the bar. Once it is laid out, bring its bottom edge (its words, which the player
+                // touches) above the bar, then once more without animation, which is exact.
                 Task {
+                    let edge = UnitPoint(x: 0.5, y: 0.88)
                     try? await Task.sleep(for: .milliseconds(450))
                     guard session.coach.active == .file else { return }
-                    withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(target, anchor: anchor) }
+                    withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(coachEdge, anchor: edge) }
+                    try? await Task.sleep(for: .milliseconds(300))
+                    guard session.coach.active == .file else { return }
+                    proxy.scrollTo(coachEdge, anchor: edge)
                 }
             }
         }
