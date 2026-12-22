@@ -21,6 +21,11 @@
   "Jeanne vous confie son téléphone : sa soirée y est entière, heure par heure."
  ],
  "objective": "Paul n'est pas tombé seul. Établir qui l'a rejoint sur l'escalier de la plage, entre 2h10 et 2h20.",
+ "briefing": {
+  "seconds": 13,
+  "audio": "brief_003_lacaze",
+  "text": "C'est Lacaze. Je raccroche avec l'hôpital. Il est toujours pas réveillé. Je déteste ces dimanches-là. Sa sœur nous a donné son téléphone sans poser une question. Allez-y doucement avec elle."
+ },
  "opening": {
   "message": "m_paul_0201"
  },

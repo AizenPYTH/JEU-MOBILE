@@ -20,6 +20,11 @@
   "La commissaire de l'exposition, Salomé Tessier, vous confie son téléphone. Tout le monde a une théorie : l'extra qui s'est enfui, le régisseur qui a lancé le noir, l'animatrice qui l'a annoncé en ligne. Le prêteur, lui, se dit anéanti."
  ],
  "objective": "Découvrir qui a fait disparaître le collier Aurore, et comment.",
+ "briefing": {
+  "seconds": 12,
+  "audio": "brief_004_lacaze",
+  "text": "C'est Lacaze. On m'a appelé six fois avant le premier café. Tout le monde veut une réponse, tout de suite. Moi, je veux juste quelqu'un qui regarde calmement. Alors j'ai pensé à vous."
+ },
  "opening": {
   "message": "m_team_042"
  },

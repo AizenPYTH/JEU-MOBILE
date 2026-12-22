@@ -105,6 +105,58 @@
         "stability": 0.3,
         "similarity_boost": 0.8
       }
+    },
+    {
+      "id": "brief_002_lacaze",
+      "case": "case_002",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[exhales] C'est Lacaze. Son téléphone est posé devant moi, il a sonné toute la matinée. [tired] J'ai fini par le retourner sur la table. [softly] Prenez-le, vous. Moi, je peux plus l'entendre.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_003_lacaze",
+      "case": "case_003",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[sighs] C'est Lacaze. Je raccroche avec l'hôpital. Il est toujours pas réveillé. [tired] Je déteste ces dimanches-là. Sa sœur nous a donné son téléphone sans poser une question. [softly] Allez-y doucement avec elle.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_004_lacaze",
+      "case": "case_004",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[sighs] C'est Lacaze. On m'a appelé six fois avant le premier café. Tout le monde veut une réponse, tout de suite. [tired] Moi, je veux juste quelqu'un qui regarde calmement. [softly] Alors j'ai pensé à vous.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_005_lacaze",
+      "case": "case_005",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[exhales] C'est Lacaze. Il gèle, là-haut, et ils cherchent encore, à la lampe. [tired] Trente ans que je fais ce métier, je m'y fais pas. [softly] Je reste à côté du téléphone. Appelez, même en pleine nuit.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

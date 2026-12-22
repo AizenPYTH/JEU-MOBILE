@@ -44,7 +44,7 @@ struct VoiceAndRelativeTests {
     /// Lacaze's messages are short (10 s for the first launch), and the validator keeps suspects out of them.
     @Test func briefingsAreShortAndNameNoSuspect() throws {
         for file in try CaseLibrary.loadCases() {
-            if file.id == "case_001" { #expect(file.briefing != nil) }
+            if file.isMainInvestigation { #expect(file.briefing != nil, "\(file.id)") }
             guard let briefing = file.briefing else { continue }
             #expect(briefing.seconds <= (file.id == "case_001" ? CaseBriefing.longestAtFirstLaunch : CaseBriefing.longest), "\(file.id)")
             var named = file

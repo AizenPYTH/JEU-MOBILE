@@ -21,6 +21,11 @@
   "Cinq personnes avaient une raison de la croiser cette nuit. Le brouillard est tombé sur le plateau. Le temps presse."
  ],
  "objective": "Identifier la personne qui a donné rendez-vous à Solène au col.",
+ "briefing": {
+  "seconds": 13,
+  "audio": "brief_005_lacaze",
+  "text": "C'est Lacaze. Il gèle, là-haut, et ils cherchent encore, à la lampe. Trente ans que je fais ce métier, je m'y fais pas. Je reste à côté du téléphone. Appelez, même en pleine nuit."
+ },
  "opening": {
   "message": "m_romain_2348"
  },
