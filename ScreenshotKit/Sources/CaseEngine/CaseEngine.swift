@@ -6,5 +6,5 @@
 /// - No tuning numbers in code: time costs, scoring… come from `GameRules` (JSON).
 /// - Real time always comes from an injected `GameClock`, never from `Date()` directly.
 public enum CaseEngine {
-    public static let version = "0.2.0"
+    public static let version = "1.0.0"
 }

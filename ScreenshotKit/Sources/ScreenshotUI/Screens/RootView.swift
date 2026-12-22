@@ -68,6 +68,8 @@ struct GameRoot: View {
         case result(Play)
         /// 12 · official assignment to the BEN (once, after #001).
         case assignment(solved: Bool)
+        /// Every investigation solved (once): thanks, share, App Store review.
+        case thanks
         /// « Voir le rapport » of a played case.
         case archived(CaseFile, Attempt)
     }
@@ -162,7 +164,7 @@ struct GameRoot: View {
         .animation(noMotion ? .easeInOut(duration: 0.2) : Trace.Motion.paper, value: stageKey)
         .onChange(of: stageKey) { _, key in
             // The stamp belongs to the return to the Bureau (through the assignment, once).
-            if key != "home" && key != "assignment" && key != "who" { justFiled = nil }
+            if key != "home" && key != "assignment" && key != "who" && key != "thanks" { justFiled = nil }
         }
         .sheet(item: $replaceAsk, onDismiss: {
             guard let pending = replaceConfirmed else { return }
@@ -342,6 +344,9 @@ struct GameRoot: View {
                                    goHome()
                                })
                     .transition(.opacity)
+            case .thanks:
+                ThanksView(solvedCases: mainCases.count, onDesk: goHome)
+                    .transition(.opacity)
             case .archived(let file, let attempt):
                 ArchivedCaseView(caseFile: file, attempt: attempt, onClose: { selectTab(archivedReturn) },
                                  backTitle: L10n.t(archivedReturn == .bureau ? "tab.bureau" : "tab.archives"))
@@ -403,6 +408,7 @@ struct GameRoot: View {
         case .playing: "playing"
         case .result(let p): "result-\(p.revealed)"
         case .assignment: "assignment"
+        case .thanks: "thanks"
         case .archived(_, let a): "archived-\(a.id)"
         }
     }
@@ -652,6 +658,15 @@ struct GameRoot: View {
         attempts = ProgressStore.attempts()
         deskMode = .investigations
         justFiled = play.verdict.isCorrect ? play.session.caseFile.id : nil
+        let thanksDue = GameCompletion.thanksDue(
+            cases: Set(mainCases.map(\.id)), solved: Set(attempts.filter(\.solved).map(\.caseID)),
+            justSolved: justFiled, alreadyShown: UserDefaults.standard.bool(forKey: Preferences.thanksShownKey))
+        if thanksDue {
+            // The screen has its own review button: no system request on top of it.
+            UserDefaults.standard.set(true, forKey: Preferences.thanksShownKey)
+            stage = .thanks
+            return
+        }
         askForReviewIfDue(justSolved: play.verdict.isCorrect)
         if let firstCase, play.session.caseFile.id == firstCase.id,
            PlayerStore.assignmentDue(attempts: attempts, firstCaseID: firstCase.id, filedAnyway: filedAnyway) {
@@ -731,6 +746,7 @@ struct DamagedFileView: View {
 /// Launch arguments used by the UI tests (Debug builds only; ignored in Release):
 /// `-UITestReset YES` clears the saved attempts and the investigation in progress,
 /// `-UITestDuration <seconds>` shortens every case,
+/// `-UITestSolved <ids>` starts with these cases already solved (comma-separated),
 /// `-UITestFirstLaunch skip|show`: `skip` = a returning, assigned player (Élise A, tutorial seen);
 /// `show` = a brand-new player (first screen, tutorial bubbles, who investigates after #001). The
 /// reset also clears the story's save and the Bureau's remembered mode, and makes the story's lines
@@ -759,6 +775,11 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.relaxedTimeKey)
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
+            defaults.removeObject(forKey: Preferences.thanksShownKey)
+            for id in (defaults.string(forKey: "UITestSolved") ?? "").split(separator: ",") {
+                ProgressStore.record(Attempt(caseID: String(id), date: .now, score: 80, solved: true, ranked: true,
+                                             found: 5, total: 8, hintsUsed: 0))
+            }
         }
         switch defaults.string(forKey: "UITestFirstLaunch") {
         case "skip":

@@ -1,75 +1,108 @@
-# App Store Connect — fiche de l'application (brouillon)
+# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.0
 
-Valeurs **vérifiées dans le projet** marquées ✓ ; valeurs **à décider / saisir** par le porteur de projet marquées ☐.
+À copier tel quel. ✓ = vérifié dans le projet. ☐ = à faire par le porteur de projet dans App Store Connect.
 
-## Identité et build
+## Identité
 
-| Champ | Valeur | Source |
-|---|---|---|
-| Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer : TestFlight y est lié) | `Configs/Screenshot.xcconfig` |
-| Nom sous l'icône | « Conclude » ✓ | `INFOPLIST_KEY_CFBundleDisplayName`, `Screenshot/InfoPlist.xcstrings` |
-| Nom App Store (30 car. max) | ☐ « CONCLUDE : ENQUÊTES » (logo, CLAUDE.md) **ou** « CONCLUE : ENQUÊTES » (brief) — **à trancher**, puis vérifier la disponibilité dans App Store Connect | — |
-| Version | 0.2.0 ✓ (☐ passer à 1.0.0 pour la sortie) | `MARKETING_VERSION` |
-| Build | `<run_number + BUILD_NUMBER_OFFSET>.<attempt>` ✓ | `ios-testflight.yml` |
-| Cible | iOS 17.0 ✓, iPhone uniquement ✓ (`TARGETED_DEVICE_FAMILY = 1`), portrait ✓, plein écran ✓ | `project.pbxproj` |
-| Catégorie | Jeux › Réflexion (`public.app-category.puzzle-games`) ✓ ; secondaire ☐ Aventure | `LSApplicationCategoryType` |
-| Écran de lancement | fond + tuile du logo ✓ | `Configs/Info.plist` |
-| Icône | 1024 × 1024, un seul fichier ✓ | `Screenshot/Assets.xcassets/AppIcon.appiconset` |
-| Chiffrement | `ITSAppUsesNonExemptEncryption = NO` ✓ (aucun chiffrement propre) | `project.pbxproj` |
-| Copyright | ☐ « © 2026 NOREL GAMES » | — |
+| Champ | Valeur |
+|---|---|
+| Nom (30 max) | `CONCLUDE : ENQUÊTES` |
+| Sous-titre (30 max) | `Fouillez. Croisez. Concluez.` |
+| Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
+| Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
+| Version | 1.0.0 ✓ |
+| Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
+| Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
+| Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
+| Copyright | `2026 NOREL GAMES` |
+| Langue principale | Français |
+| Pays | France, Belgique, Suisse, Luxembourg, Monaco, Canada (les affaires sont écrites en français) |
+| URL de confidentialité | ☐ la page `confidentialite.html` du site |
+| URL d'assistance | ☐ la page `assistance.html` du site |
+
+## Mots-clés (100 max)
+
+```
+détective,mystère,téléphone,indices,suspect,alibi,polar,énigme,investigation,messages,crime
+```
+
+## Texte promotionnel (170 max)
+
+```
+Un téléphone, quelques minutes, un responsable à désigner. 5 enquêtes, 3 alibis à vérifier et un mode Histoire. Sans pub, sans achat intégré, sans compte.
+```
+
+## Description (4000 max)
+
+```
+On vous confie le téléphone d'une personne liée à une affaire. Vous avez quelques minutes pour le fouiller, croiser les informations et désigner le responsable.
+
+LE TÉLÉPHONE EST LE JEU
+Messages, appels, photos, messages vocaux, agenda, notes, carte, e-mails, corbeille : tout est là, au milieu de la vie ordinaire de son propriétaire. À vous de voir ce qui compte.
+
+CHAQUE GESTE COÛTE DU TEMPS
+Lire, chercher, analyser une photo, ouvrir une localisation : le chrono avance. Cette information vaut-elle les secondes qu'elle coûte ?
+
+LE JEU NE CONCLUT JAMAIS À VOTRE PLACE
+Versez au dossier ce qui vous semble important, reliez les pièces aux suspects, puis concluez. Si vous vous trompez, le rapport vous dit ce que vous aviez vu juste et ce que vous avez manqué. La solution n'est montrée que si vous la demandez.
+
+DANS LE JEU
+• 5 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
+• 3 vérifications ALIBI : une personne, une déclaration, vraie ou fausse ?
+• Un mode HISTOIRE en 2 chapitres
+• Un proche de la victime qui vous écrit pendant l'enquête
+• Un temps détendu pour jouer sans pression
+
+SANS PUB, SANS ACHAT INTÉGRÉ, SANS COMPTE
+Tout le contenu est accessible. Le jeu fonctionne hors connexion (seul le fond de carte vient d'Apple Plans) et ne collecte aucune donnée.
+
+Les affaires sont écrites en français. Les personnes, les conversations et les situations sont fictives. Les images ont été créées pour le jeu avec une IA : aucune ne montre une vraie personne.
+```
+
+## Nouveautés de la version
+
+```
+Première version.
+```
+
+## Notes pour l'équipe de validation Apple (anglais)
+
+```
+CONCLUDE: ENQUÊTES is a single-player investigation game. The whole game takes place inside a FICTIONAL phone interface: the messages, contacts, photos, calls, mails and locations shown are written for the game. The app never reads the user's own messages, photos, contacts or location, and requests no permission.
+
+No account, no sign-in, no in-app purchase, no ads, no third-party SDK, no server. All content is available from the start or by simply playing (the Alibi and Story tabs appear once the first case has been filed).
+
+How to test in two minutes: launch the app, tap the main button, tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
+
+Fictional images were generated with an AI tool for the game; no real person is depicted. The cases are in French; the interface also exists in English.
+```
 
 ## Confidentialité (« App Privacy »)
 
-- **Données collectées : aucune** (« Data Not Collected ») ✓ — aucun SDK tiers, aucune analyse, aucun compte,
-  aucune publicité, aucun achat (vérifié dans le code : pas d'URLSession, pas de StoreKit, pas d'ATT, pas de CloudKit).
-- **Suivi (tracking) : non** ✓ (`NSPrivacyTracking = false`, aucun domaine de suivi).
-- **Manifeste de confidentialité** ✓ `Screenshot/PrivacyInfo.xcprivacy` : API à justification — `UserDefaults`
-  (CA92.1). Pas d'horodatage de fichiers, d'uptime ni d'espace disque utilisés (vérifié).
-- **Autorisations** : aucune clé `NS…UsageDescription` ✓ — le jeu n'en demande aucune (MapKit n'affiche que des lieux
-  fictifs, sans position de l'utilisateur).
-- **URL de politique de confidentialité** : ☐ **obligatoire** — publier `docs/appstore/PRIVACY_POLICY.md`.
-- **URL d'assistance** : ☐ **obligatoire** — une page avec un moyen de contact.
+- **Données collectées : aucune** (« Data Not Collected ») ✓ — ni compte, ni pub, ni achat, ni outil de mesure, ni SDK tiers.
+- Suivi : non ✓. Manifeste `Screenshot/PrivacyInfo.xcprivacy` : `UserDefaults`, raison CA92.1 ✓.
+- Autorisations demandées : aucune ✓. Chiffrement : `ITSAppUsesNonExemptEncryption = NO` ✓.
 
-## Classification par âge (questionnaire) — proposition ☐
+## Âge (questionnaire Apple)
 
-Contenu vérifié dans les affaires : disparitions, chute grave (coma), vol, fraude, mentions d'alcool en soirée
-(« ivre »), aucune image violente, aucune scène sexuelle, pas de jeu d'argent, pas de contenu généré par
-d'autres joueurs, pas de navigateur web réel.
-Réponses proposées : violence réaliste **rare / légère** ; thèmes matures ou suggestifs **rares / légers** ;
-alcool, tabac, drogues **rare / léger** ; tout le reste **aucun**. Résultat attendu : **12+** (à confirmer).
+| Question | Réponse |
+|---|---|
+| Violence réaliste | Rare / légère (une chute, un accident, des disparitions ; rien n'est montré) |
+| Thèmes matures ou suggestifs | Rares / légers |
+| Alcool, tabac, drogues | Rare / léger (des verres sur une table, « ivre ») |
+| Horreur ou peur | Rare / légère |
+| Langage grossier | Rare / léger |
+| Sexe ou nudité, armes, jeux d'argent, concours | Aucun |
+| Web sans restriction, contenus d'autres joueurs, messagerie, publicité | Non |
 
-## Textes (fr)
+Apple calcule la tranche d'âge à partir de ces réponses.
 
-- **Sous-titre** (30 car.) ☐ : « Un téléphone. À vous de conclure. »
-- **Mots-clés** (100 car.) ☐ : `enquête,détective,mystère,téléphone,indices,suspect,alibi,polar,énigme,investigation`
-- **Texte promotionnel** ☐ : « Fouillez le téléphone d'une personne disparue. Chaque action coûte du temps. »
-- **Description** ☐ :
+## Captures d'écran (iPhone 6,9 pouces, 1320 × 2868)
 
-  > On vous confie le téléphone d'une personne liée à une affaire. Quelques minutes pour le fouiller : messages,
-  > appels, photos, agenda, notes, lieux. Chaque action coûte du temps.
-  >
-  > Versez au dossier ce qui compte, reliez les pièces et les personnes, puis désignez le responsable. Le jeu ne
-  > conclut jamais à votre place : un mauvais choix s'explique, et la solution complète n'est montrée que si vous
-  > la demandez.
-  >
-  > • 5 enquêtes, de très accessible à intermédiaire
-  > • Mode ALIBI : une déclaration, un téléphone, vérifiez-la
-  > • Mode HISTOIRE : votre carrière au Bureau des enquêtes numériques
-  > • Aucune publicité, aucun compte, aucune donnée collectée
-  >
-  > Toutes les personnes, conversations et lieux sont fictifs. Les images ont été
-  > créées pour le jeu avec une IA : aucune ne montre une vraie personne.
+Faites par la CI (message de commit contenant `[captures]`) sur la branche `ci/captures-appstore`. Aucune ne montre une solution.
 
-## Captures d'écran ☐ (bloquant pour la soumission)
+## Droits
 
-- Requises : iPhone 6,9" (1320 × 2868 ou 1290 × 2796) ; 6,5" facultatif si 6,9" fourni. 3 à 10 par langue.
-- Source possible : les captures des tests d'interface publiées par la CI sur la branche `ci/ui-screenshots`
-  (simulateur), **une fois le design UX V3 validé** ; à refaire en taille 6,9".
-- Suggestion d'ordre : Bureau · Dossier #001 · Téléphone (Messages) · « Verser au dossier » · Carnet ›
-  Connexions · Conclusion · Rapport.
-
-## Divers
-
-- Pas d'achat intégré, pas d'abonnement, pas de Game Center, pas de connexion : rien à déclarer.
-- Images : photos et portraits générés pour le jeu (IA) ; aucune photo de tiers, aucun crédit à afficher ✓.
-- Polices : Newsreader, IBM Plex Sans, IBM Plex Mono — OFL ✓ (licences dans `Resources/Fonts`).
+- Images : créées pour le jeu avec une IA ; aucune photo de tiers.
+- Vocal de « Maman » (#001) : voix de synthèse. Les autres vocaux n'ont que leur transcription.
+- Polices Newsreader, IBM Plex Sans, IBM Plex Mono, Caveat : licence OFL ✓.

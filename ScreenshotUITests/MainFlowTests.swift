@@ -550,6 +550,28 @@ final class MainFlowTests: XCTestCase {
         snap("23-archives")
     }
 
+    // MARK: - The last investigation solved: thanks, share, review
+
+    func testThanksAfterTheLastInvestigation() {
+        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005"]
+        startCase()
+        concludeFromCarnet()
+        choose(element("accuse.suspect.s_emma"))
+        holdToConclude()
+        readReport("T1-dernier-rapport")
+        let fileIt = element("result.file")
+        scrollTo(fileIt)
+        fileIt.tap()
+        wait(element("thanks.view"), 10, "écran de remerciement")
+        sleep(1)
+        snap("T2-remerciement")
+        XCTAssertTrue(element("thanks.review").exists, "L'avis App Store")
+        XCTAssertTrue(element("thanks.share").exists, "Le partage")
+        element("thanks.desk").tap()
+        bureau(10, "retour au Bureau")
+        snap("T3-bureau-tout-classe")
+    }
+
     // MARK: - Phone-wide search
 
     func testGlobalSearchAcrossApps() {

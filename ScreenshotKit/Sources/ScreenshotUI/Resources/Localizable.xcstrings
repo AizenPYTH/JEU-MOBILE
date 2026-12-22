@@ -195,23 +195,6 @@
         }
       }
     },
-    "a11y.pinned": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In the file"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Au dossier"
-          }
-        }
-      }
-    },
     "a11y.resume": {
       "extractionState": "manual",
       "localizations": {
@@ -280,88 +263,6 @@
         }
       }
     },
-    "accuse.a11y.against": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld piece against"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld pieces against"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld pièce à charge"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld pièces à charge"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "accuse.a11y.favour": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld piece in favour"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld pieces in favour"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld pièce à décharge"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld pièces à décharge"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "accuse.back": {
       "extractionState": "manual",
       "localizations": {
@@ -413,57 +314,6 @@
         }
       }
     },
-    "accuse.conclude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclude"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclure"
-          }
-        }
-      }
-    },
-    "accuse.concludeFor": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclude: %@ is responsible"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclure : %@ est responsable"
-          }
-        }
-      }
-    },
-    "accuse.confirm": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONFIRM"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONFIRMER"
-          }
-        }
-      }
-    },
     "accuse.confirmFor": {
       "extractionState": "manual",
       "localizations": {
@@ -477,40 +327,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ est responsable ?"
-          }
-        }
-      }
-    },
-    "accuse.confirmMessage": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You name %@ as the one responsible. This choice is final."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous désignez %@ comme responsable. Ce choix est définitif."
-          }
-        }
-      }
-    },
-    "accuse.confirmTitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclude the investigation?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclure l'enquête ?"
           }
         }
       }
@@ -787,23 +603,6 @@
         }
       }
     },
-    "alibi.inProgress": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A check is in progress."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une vérification est en cours."
-          }
-        }
-      }
-    },
     "alibi.linkConfirms": {
       "extractionState": "manual",
       "localizations": {
@@ -851,23 +650,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérifications"
-          }
-        }
-      }
-    },
-    "alibi.mode": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ALIBI"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ALIBI"
           }
         }
       }
@@ -953,23 +735,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lieu déclaré"
-          }
-        }
-      }
-    },
-    "alibi.progress": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$ld of %2$ld checked"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$ld sur %2$ld vérifiées"
           }
         }
       }
@@ -1225,23 +990,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déclaration"
-          }
-        }
-      }
-    },
-    "alibi.tagline": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CHECK. CROSS. CONCLUDE."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VÉRIFIER. CROISER. CONCLURE."
           }
         }
       }
@@ -1787,23 +1535,6 @@
         }
       }
     },
-    "archives.openCTA": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consult"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consulter"
-          }
-        }
-      }
-    },
     "archives.solved": {
       "extractionState": "manual",
       "localizations": {
@@ -2253,125 +1984,6 @@
         }
       }
     },
-    "briefing.rule.conclude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name who is responsible before time runs out."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désignez le responsable avant la fin du temps."
-          }
-        }
-      }
-    },
-    "briefing.rule.cost": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reading, searching, analysing: every action costs time."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lire, chercher, analyser : chaque action consomme du temps."
-          }
-        }
-      }
-    },
-    "briefing.rule.file": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press and hold anything in the phone, then add it to the file."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maintenez un élément du téléphone, puis versez-le au dossier."
-          }
-        }
-      }
-    },
-    "briefing.rules": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RULES"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RÈGLES"
-          }
-        }
-      }
-    },
-    "briefing.rulesDone": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Got it"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compris"
-          }
-        }
-      }
-    },
-    "briefing.rulesLink": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rules reminder"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rappel des règles"
-          }
-        }
-      }
-    },
-    "briefing.start": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the phone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir le téléphone"
-          }
-        }
-      }
-    },
     "briefing.status": {
       "extractionState": "manual",
       "localizations": {
@@ -2419,176 +2031,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvert"
-          }
-        }
-      }
-    },
-    "briefing.step.conclude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "by naming who is responsible."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "en désignant le responsable."
-          }
-        }
-      }
-    },
-    "briefing.step.explore": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@'s phone: messages, calls, photos, places."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "le téléphone de %@ : messages, appels, photos, lieux."
-          }
-        }
-      }
-    },
-    "briefing.step.exploreElided": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@'s phone: messages, calls, photos, places."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "le téléphone d'%@ : messages, appels, photos, lieux."
-          }
-        }
-      }
-    },
-    "briefing.step.exploreNoName": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "the phone: messages, calls, photos, places."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "le téléphone : messages, appels, photos, lieux."
-          }
-        }
-      }
-    },
-    "briefing.step.file": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "what matters."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "les éléments qui comptent."
-          }
-        }
-      }
-    },
-    "briefing.tab": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No. %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "N° %@"
-          }
-        }
-      }
-    },
-    "briefing.time": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TIME: %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TEMPS : %@"
-          }
-        }
-      }
-    },
-    "briefing.verb.conclude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONCLUDE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONCLURE"
-          }
-        }
-      }
-    },
-    "briefing.verb.explore": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EXPLORE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EXPLORER"
-          }
-        }
-      }
-    },
-    "briefing.verb.file": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ADD TO THE FILE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VERSER AU DOSSIER"
           }
         }
       }
@@ -3049,23 +2491,6 @@
         }
       }
     },
-    "carnet.backToPhone": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back to the phone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retour au téléphone"
-          }
-        }
-      }
-    },
     "carnet.conclude": {
       "extractionState": "manual",
       "localizations": {
@@ -3117,23 +2542,6 @@
         }
       }
     },
-    "carnet.connectionsTab": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connections"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexions"
-          }
-        }
-      }
-    },
     "carnet.dossierLink": {
       "extractionState": "manual",
       "localizations": {
@@ -3147,40 +2555,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dossier"
-          }
-        }
-      }
-    },
-    "carnet.emptyState.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In the phone, press and hold a message, a photo or a call to add it here."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans le téléphone, maintenez un message, une photo ou un appel pour le verser ici."
-          }
-        }
-      }
-    },
-    "carnet.emptyState.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file is empty for now."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le dossier est vide pour l'instant."
           }
         }
       }
@@ -3491,74 +2865,6 @@
         }
       }
     },
-    "carnet.next.conclude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file is solid: conclude when you are ready."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le dossier est solide : concluez quand vous êtes prêt."
-          }
-        }
-      }
-    },
-    "carnet.next.link": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "For each piece, say what it shows: AGAINST or IN FAVOUR, then pick the person."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour chaque pièce, dites ce qu'elle montre : L'ACCUSE ou LE DISCULPE, puis choisissez la personne."
-          }
-        }
-      }
-    },
-    "carnet.next.linkAlibi": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "For each piece, say whether it CONTRADICTS or CONFIRMS the statement."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour chaque pièce, dites si elle CONTREDIT ou CONFIRME la déclaration."
-          }
-        }
-      }
-    },
-    "carnet.next.progress": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$ld piece(s) filed · %2$ld linked. Keep going, or conclude when ready."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$ld pièce(s) versée(s) · %2$ld reliée(s). Continuez, ou concluez quand vous êtes prêt."
-          }
-        }
-      }
-    },
     "carnet.noPieces.body": {
       "extractionState": "manual",
       "localizations": {
@@ -3763,91 +3069,6 @@
         }
       }
     },
-    "carnet.status.accusedMany": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld incriminate"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld l'accusent"
-          }
-        }
-      }
-    },
-    "carnet.status.accusedOne": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld incriminates"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld l'accuse"
-          }
-        }
-      }
-    },
-    "carnet.status.clearedMany": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld clear"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld le disculpent"
-          }
-        }
-      }
-    },
-    "carnet.status.clearedOne": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld clears"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%ld le disculpe"
-          }
-        }
-      }
-    },
-    "carnet.status.neutral": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing noted"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien de relevé"
-          }
-        }
-      }
-    },
     "carnet.suspects": {
       "extractionState": "manual",
       "localizations": {
@@ -3882,23 +3103,6 @@
         }
       }
     },
-    "carnet.tab.pieces": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pieces · %ld"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pièces · %ld"
-          }
-        }
-      }
-    },
     "carnet.tab.threads": {
       "extractionState": "manual",
       "localizations": {
@@ -3929,23 +3133,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cette pièce…"
-          }
-        }
-      }
-    },
-    "carnet.timeline": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timeline"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chronologie"
           }
         }
       }
@@ -4082,47 +3269,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non résolue"
-          }
-        }
-      }
-    },
-    "cases.suspects": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld suspect"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld suspects"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld suspect"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld suspects"
-                }
-              }
-            }
           }
         }
       }
@@ -4372,23 +3518,6 @@
         }
       }
     },
-    "chrono.empty": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No dated piece in the file."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune pièce datée dans le dossier."
-          }
-        }
-      }
-    },
     "chrono.emptyBody": {
       "extractionState": "manual",
       "localizations": {
@@ -4402,23 +3531,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuez votre enquête. Les pièces datées s'afficheront ici."
-          }
-        }
-      }
-    },
-    "chrono.emptyTip": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "file pieces: they line up here by time"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "versez des pièces : elles se rangent ici par heure"
           }
         }
       }
@@ -4470,142 +3582,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déclarations"
-          }
-        }
-      }
-    },
-    "coach.explore.action": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap Messages"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touchez Messages"
-          }
-        }
-      }
-    },
-    "coach.explore.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start with the messages. Anything on this phone may matter."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commencez par les messages. Tout ce qui est dans ce téléphone peut compter."
-          }
-        }
-      }
-    },
-    "coach.explore.verb": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EXPLORE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EXPLORER"
-          }
-        }
-      }
-    },
-    "coach.file.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Does a detail look important? Press and hold it, then file it."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un détail vous semble important ? Maintenez-le, puis versez-le au dossier."
-          }
-        }
-      }
-    },
-    "coach.file.verb": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ADD TO THE FILE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VERSER AU DOSSIER"
-          }
-        }
-      }
-    },
-    "coach.kicker": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld / 3 · %2$@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld / 3 · %2$@"
-          }
-        }
-      }
-    },
-    "coach.link.body": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Say what the piece proves: it points to a suspect or clears one. When you are sure, conclude."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dites ce que prouve la pièce : elle accuse ou disculpe un suspect. Quand vous êtes sûr, concluez."
-          }
-        }
-      }
-    },
-    "coach.link.verb": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONNECT"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RELIER"
           }
         }
       }
@@ -4729,23 +3705,6 @@
         }
       }
     },
-    "connection.delete": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete the connection"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer la connexion"
-          }
-        }
-      }
-    },
     "connection.deleteThread": {
       "extractionState": "manual",
       "localizations": {
@@ -4793,40 +3752,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune connexion"
-          }
-        }
-      }
-    },
-    "connection.new": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New connection"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouvelle connexion"
-          }
-        }
-      }
-    },
-    "connection.options": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection options"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Options de la connexion"
           }
         }
       }
@@ -4967,23 +3892,6 @@
         }
       }
     },
-    "connection.short": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection %ld"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion %ld"
-          }
-        }
-      }
-    },
     "connection.threadOptions": {
       "extractionState": "manual",
       "localizations": {
@@ -5031,23 +3939,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fil %1$ld · %2$@"
-          }
-        }
-      }
-    },
-    "connection.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection %1$ld · %2$@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion %1$ld · %2$@"
           }
         }
       }
@@ -5256,23 +4147,6 @@
         }
       }
     },
-    "credits.source": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source"
-          }
-        }
-      }
-    },
     "desk.allClosed": {
       "extractionState": "manual",
       "localizations": {
@@ -5375,40 +4249,6 @@
         }
       }
     },
-    "desk.lockedAfter": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After #%@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Après #%@"
-          }
-        }
-      }
-    },
-    "desk.minutes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld min"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld min"
-          }
-        }
-      }
-    },
     "desk.mode.alibi": {
       "extractionState": "manual",
       "localizations": {
@@ -5460,23 +4300,6 @@
         }
       }
     },
-    "desk.nextInvestigation": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next investigation"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prochaine enquête"
-          }
-        }
-      }
-    },
     "desk.openArchives": {
       "extractionState": "manual",
       "localizations": {
@@ -5494,23 +4317,6 @@
         }
       }
     },
-    "desk.openFile": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open file"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dossier en cours"
-          }
-        }
-      }
-    },
     "desk.otherCases": {
       "extractionState": "manual",
       "localizations": {
@@ -5524,40 +4330,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autres affaires"
-          }
-        }
-      }
-    },
-    "desk.otherFiles": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other files"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autres dossiers"
-          }
-        }
-      }
-    },
-    "desk.otherMode": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other mode"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autre mode"
           }
         }
       }
@@ -5885,23 +4657,6 @@
         }
       }
     },
-    "dossier.inProgress": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IN PROGRESS · %@ LEFT"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EN COURS · %@ RESTANTES"
-          }
-        }
-      }
-    },
     "dossier.info.lead": {
       "extractionState": "manual",
       "localizations": {
@@ -5983,40 +4738,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "DOSSIER #%@"
-          }
-        }
-      }
-    },
-    "dossier.numberLong": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FILE No. %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DOSSIER N° %@"
-          }
-        }
-      }
-    },
-    "dossier.people": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "People"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Personnes"
           }
         }
       }
@@ -6143,23 +4864,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contexte"
-          }
-        }
-      }
-    },
-    "dossier.tabNumber": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "#%@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "#%@"
           }
         }
       }
@@ -6500,40 +5204,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voir la pièce"
-          }
-        }
-      }
-    },
-    "filing.alreadyFiled": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · already in the file"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · déjà au dossier"
-          }
-        }
-      }
-    },
-    "filing.cancel": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annuler"
           }
         }
       }
@@ -10281,23 +8951,6 @@
         }
       }
     },
-    "profile.identity": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Identity"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Identité"
-          }
-        }
-      }
-    },
     "profile.nextRank": {
       "extractionState": "manual",
       "localizations": {
@@ -10689,23 +9342,6 @@
         }
       }
     },
-    "report.caseTitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File %1$@ — %2$@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dossier %1$@ — %2$@"
-          }
-        }
-      }
-    },
     "report.culpritFound": {
       "extractionState": "manual",
       "localizations": {
@@ -10859,23 +9495,6 @@
         }
       }
     },
-    "result.alibi": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THEIR ALIBI"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SON ALIBI"
-          }
-        }
-      }
-    },
     "result.closingReport": {
       "extractionState": "manual",
       "localizations": {
@@ -10978,23 +9597,6 @@
         }
       }
     },
-    "result.culpritWas": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ was responsible."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ était responsable."
-          }
-        }
-      }
-    },
     "result.figures": {
       "extractionState": "manual",
       "localizations": {
@@ -11080,23 +9682,6 @@
         }
       }
     },
-    "result.header": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "REPORT · #%@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RAPPORT · #%@"
-          }
-        }
-      }
-    },
     "result.hideMissed": {
       "extractionState": "manual",
       "localizations": {
@@ -11148,23 +9733,6 @@
         }
       }
     },
-    "result.keyHidden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A piece in the %@ app"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une pièce dans l'app %@"
-          }
-        }
-      }
-    },
     "result.keyHiddenGeneric": {
       "extractionState": "manual",
       "localizations": {
@@ -11178,81 +9746,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une pièce non trouvée"
-          }
-        }
-      }
-    },
-    "result.keyPieces": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Key pieces · %1$ld / %2$ld found"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pièces clés · %1$ld / %2$ld trouvées"
-          }
-        }
-      }
-    },
-    "result.missed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What you missed (%ld)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce que vous avez manqué (%ld)"
-          }
-        }
-      }
-    },
-    "result.missedCount": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld missed"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld missed"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld manquée"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%ld manquées"
-                }
-              }
-            }
           }
         }
       }
@@ -11597,23 +10090,6 @@
         }
       }
     },
-    "result.solvedBadge": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Case solved"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Affaire résolue"
-          }
-        }
-      }
-    },
     "result.timeLeft": {
       "extractionState": "manual",
       "localizations": {
@@ -11661,23 +10137,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "LE PIÈGE"
-          }
-        }
-      }
-    },
-    "result.unsolvedBadge": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Case not solved"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Affaire non résolue"
           }
         }
       }
@@ -12039,23 +10498,6 @@
         }
       }
     },
-    "settings.legibleHandwriting": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Legible handwriting"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Écriture manuscrite lisible"
-          }
-        }
-      }
-    },
     "settings.model": {
       "extractionState": "manual",
       "localizations": {
@@ -12362,23 +10804,6 @@
         }
       }
     },
-    "stamp.cleared": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CLEARED"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DISCULPÉ"
-          }
-        }
-      }
-    },
     "stamp.confidential": {
       "extractionState": "manual",
       "localizations": {
@@ -12392,57 +10817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "CONFIDENTIEL"
-          }
-        }
-      }
-    },
-    "stamp.mention": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "COMMENDED"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MENTION"
-          }
-        }
-      }
-    },
-    "stamp.perfect": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FLAWLESS"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SANS FAUTE"
-          }
-        }
-      }
-    },
-    "stamp.revealed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOLUTION VIEWED"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SOLUTION CONSULTÉE"
           }
         }
       }
@@ -12671,23 +11045,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réponse donnée la première fois"
-          }
-        }
-      }
-    },
-    "story.a11y.hold": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hold to confirm, or double-tap"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maintenez pour confirmer, ou touchez deux fois"
           }
         }
       }
@@ -14617,23 +12974,6 @@
         }
       }
     },
-    "story.paper.stampNew": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveau"
-          }
-        }
-      }
-    },
     "story.profile.a11y.print": {
       "extractionState": "manual",
       "localizations": {
@@ -16202,6 +14542,125 @@
         }
       }
     },
+    "thanks.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You solved all %ld investigations of CONCLUDE. Thank you for searching, cross-checking and concluding to the very end.\n\nIf you enjoyed the game, an App Store review helps other players find it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez résolu les %ld enquêtes de CONCLUDE. Merci d'avoir fouillé, croisé et conclu jusqu'au bout.\n\nSi le jeu vous a plu, un avis sur l'App Store aide d'autres joueurs à le trouver."
+          }
+        }
+      }
+    },
+    "thanks.desk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the Bureau"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour au Bureau"
+          }
+        }
+      }
+    },
+    "thanks.kicker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every investigation is closed"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les enquêtes sont classées"
+          }
+        }
+      }
+    },
+    "thanks.review": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a review"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donner mon avis"
+          }
+        }
+      }
+    },
+    "thanks.share": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share the game"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager le jeu"
+          }
+        }
+      }
+    },
+    "thanks.shareText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONCLUDE: ENQUÊTES — a phone to search, a few minutes, someone to name. I closed every investigation. Will you?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONCLUDE : ENQUÊTES — un téléphone à fouiller, quelques minutes, un responsable à désigner. J'ai classé toutes les enquêtes. Et vous ?"
+          }
+        }
+      }
+    },
+    "thanks.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for investigating"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci d'avoir enquêté"
+          }
+        }
+      }
+    },
     "timer.paused": {
       "extractionState": "manual",
       "localizations": {
@@ -16270,74 +14729,6 @@
         }
       }
     },
-    "title.hook": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One phone. One disappearance. Someone is lying."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un téléphone. Une disparition. Quelqu'un ment."
-          }
-        }
-      }
-    },
-    "title.inProgress": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "INVESTIGATION IN PROGRESS"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ENQUÊTE EN COURS"
-          }
-        }
-      }
-    },
-    "title.mission": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search the phone, add the clues to the file and name the one responsible."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fouillez le téléphone, versez les indices au dossier et désignez le responsable."
-          }
-        }
-      }
-    },
-    "title.remaining": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ left"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ restantes"
-          }
-        }
-      }
-    },
     "title.start": {
       "extractionState": "manual",
       "localizations": {
@@ -16351,74 +14742,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commencer l'enquête"
-          }
-        }
-      }
-    },
-    "title.toDesk": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Go to the Desk"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aller au Bureau"
-          }
-        }
-      }
-    },
-    "title.verb.conclude": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONCLUDE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONCLURE"
-          }
-        }
-      }
-    },
-    "title.verb.explore": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EXPLORE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EXPLORER"
-          }
-        }
-      }
-    },
-    "title.verb.file": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ADD TO THE FILE"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VERSER AU DOSSIER"
           }
         }
       }
@@ -16678,23 +15001,6 @@
         }
       }
     },
-    "tutorial.nudge": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tip · Press and hold an item to file it."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Astuce · Maintenez un élément pour le verser au dossier."
-          }
-        }
-      }
-    },
     "verdict.checking": {
       "extractionState": "manual",
       "localizations": {
@@ -16708,23 +15014,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "VÉRIFICATION DU DOSSIER…"
-          }
-        }
-      }
-    },
-    "verdict.closed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File closed"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dossier clos"
           }
         }
       }
@@ -17014,57 +15303,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qui enquête ?"
-          }
-        }
-      }
-    },
-    "widget.battery": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Battery"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Batterie"
-          }
-        }
-      }
-    },
-    "widget.noEvent": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No upcoming events"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun événement à venir"
-          }
-        }
-      }
-    },
-    "widget.upNext": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Up next"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À venir"
           }
         }
       }

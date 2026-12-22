@@ -103,6 +103,17 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   ALIBI CONTREDIT. Carte secondaire sur le Bureau. `mode: "alibi"`, `claim`, `solution.alibiHolds`, numéros ≥ 101
   (affichés ALIBI #001). Voir docs/game_modes/ALIBI.md.
 
+## Modèle de la 1.0 (décision du porteur de projet, 22 décembre 2026)
+
+- **1.0 entièrement gratuite** : aucun achat intégré, aucune pub, aucun abonnement, aucun compte, aucune donnée collectée.
+  Tout est accessible : 5 enquêtes, 3 ALIBI, chapitres 01 et 02 de l'Histoire, avec la progression normale du jeu.
+  `StoreKit` ne sert qu'à la demande d'avis d'Apple. `FreeReleaseTests` refuse tout code d'achat.
+- Ne jamais écrire « gratuit pour toujours », ni annoncer de contenu payant ou à venir.
+- Dernière enquête encore ouverte résolue → écran de remerciement, une fois (`ThanksView`, règle `GameCompletion`) :
+  avis App Store et partage. Demande d'avis d'Apple après la 2ᵉ enquête résolue, jamais après un échec.
+- Enquêtes #006–#008 et ALIBI #004–#005 : reportées à une mise à jour (sur une branche à part le jour venu).
+- `site/` = site statique (accueil, confidentialité, assistance ; fr + en), publié à la main par `pages.yml`.
+
 ## Architecture — règles
 
 1. **CaseEngine et StoryEngine n'importent jamais SwiftUI/UIKit/SceneKit.** Foundation uniquement.
@@ -207,6 +218,9 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
 
 ## CI / livraison
 
+- `[captures]` dans un message de commit : `ios-build.yml` fait aussi les captures App Store 6,9 pouces et le tour du jeu sur
+  iPhone SE, en taille normale et en grand texte (branches `ci/captures-appstore` et `ci/captures-small`).
+
 - `ios-build.yml` : compilation de l'app pour le simulateur (sans signature) sur macOS, puis tests
   d'interface `ScreenshotUITests` (parcours complet) sur simulateur, à chaque push touchant l'app.
   Captures de chaque étape publiées sur la branche `ci/ui-screenshots` (+ `results.txt`).
@@ -249,5 +263,5 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
 - [ ] Mode HISTOIRE : voix, musiques (docs/story/SCENE_SYSTEM.md), chapitres 03–05
 - [ ] Affaires #006–#015 (6 suspects, 8–10 min), vérifications ALIBI #004+
 - [ ] Plusieurs téléphones par affaire (le modèle `devices` le permet déjà ; UI de bascule à faire)
-- [ ] Monnaie / tickets d'indices, iCloud
+- [ ] iCloud
 - [ ] Sons, haptiques fines, finitions d'animation, accessibilité avancée

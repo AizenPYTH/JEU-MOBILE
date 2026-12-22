@@ -235,7 +235,7 @@ branche de travail dans `main`, puis GitHub → dépôt → **Settings** → **G
 
 **Numéros de build** : le workflow utilise `<numéro du run>.<tentative>`, par ex. `12.1`, puis `12.2`
 si tu relances ce run, puis `13.1`. Ils augmentent toujours et ne se répètent jamais, donc TestFlight
-les accepte tous. La version affichée (`0.2.0`) se change dans `Configs/Screenshot.xcconfig`
+les accepte tous. La version affichée (`1.0.0`) se change dans `Configs/Screenshot.xcconfig`
 (`MARKETING_VERSION`).
 
 ---

@@ -13,6 +13,8 @@ enum Preferences {
 
     /// The App Store review request was made (once per install).
     static let reviewAskedKey = "conclude.reviewAsked"
+    /// The thank-you screen (every investigation solved) was shown.
+    static let thanksShownKey = "conclude.thanksShown"
 
     static var sounds: Bool {
         UserDefaults.standard.object(forKey: soundsKey) as? Bool ?? true
