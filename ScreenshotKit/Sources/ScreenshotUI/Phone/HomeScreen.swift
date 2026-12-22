@@ -40,7 +40,7 @@ struct HomeScreen: View {
                 .accessibilityHidden(!ownerShown)
 
             if game.caseFile.devices.count > 1 {
-                PhoneSwitch(session: session)
+                PhoneSwitch(inHand: game.device.id, session: session)
                     .padding(.horizontal, Theme.Spacing.s6)
                     .padding(.bottom, Theme.Spacing.s6)
             }
@@ -264,30 +264,38 @@ struct AppTile: View {
 /// The tip's ring around a 62 pt icon (its radius is 15).
 private let phoneTileRingRadius: CGFloat = 15
 
+private struct SeizedPhone: Identifiable, Equatable {
+    let id: String
+    let label: String
+    let inHand: Bool
+}
+
 /// Two phones were seized: which one is in hand. Always at the same place, on both home screens.
 struct PhoneSwitch: View {
+    /// The phone in hand, given as a value: the engine is a class, and a row that only holds it is not
+    /// drawn again when the phone changes (the buttons kept showing the first one).
+    let inHand: String
     let session: GameSession
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let game = session.game
+        let phones = session.caseFile.devices.map { SeizedPhone(id: $0.id, label: $0.label, inHand: $0.id == inHand) }
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
         layout {
-            ForEach(game.caseFile.devices) { phone in
-                let inHand = phone.id == game.device.id
+            ForEach(phones) { phone in
                 Button { session.takePhone(phone.id) } label: {
                     Text(phone.label)
                         .font(Theme.Fonts.calloutStrong)
-                        .foregroundStyle(inHand ? Theme.Colors.textOnLight : Theme.Colors.textPrimary)
+                        .foregroundStyle(phone.inHand ? Theme.Colors.textOnLight : Theme.Colors.textPrimary)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
                         .padding(.horizontal, Theme.Spacing.s2)
                         .background(RoundedRectangle(cornerRadius: Theme.Radius.banner, style: .continuous)
-                            .fill(inHand ? Theme.Colors.textPrimary : .clear))
+                            .fill(phone.inHand ? Theme.Colors.textPrimary : .clear))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityAddTraits(inHand ? .isSelected : [])
+                .accessibilityAddTraits(phone.inHand ? .isSelected : [])
                 .accessibilityIdentifier("phone.switch.\(phone.id)")
             }
         }
