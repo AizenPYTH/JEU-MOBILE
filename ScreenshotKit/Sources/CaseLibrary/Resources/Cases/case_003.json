@@ -989,8 +989,7 @@
        "id": "m_family_004",
        "from": "paul",
        "at": "2026-07-25 12:10",
-       "text": "Jeanne a tenu debout quatre secondes sur la planche. Record familial.",
-       "photo": "p_paul_surf"
+       "text": "Jeanne a tenu debout quatre secondes sur la planche. Record familial."
       },
       {
        "id": "m_family_005",
@@ -1180,8 +1179,7 @@
        "id": "m_party_014",
        "from": "me",
        "at": "2026-08-22 23:20",
-       "text": "30 bougies je suis vieille 😭",
-       "photo": "p_cake"
+       "text": "30 bougies je suis vieille 😭"
       },
       {
        "id": "m_party_015",
@@ -1302,12 +1300,6 @@
        "photo": "p_old_2003"
       },
       {
-       "id": "m_maman_009",
-       "from": "maman",
-       "at": "2026-08-22 09:05",
-       "photo": "p_old_2005"
-      },
-      {
        "id": "m_maman_010",
        "from": "me",
        "at": "2026-08-22 09:30",
@@ -1337,8 +1329,7 @@
        "id": "m_papa_000",
        "from": "papa",
        "at": "2026-08-15 13:02",
-       "text": "Porto. Ta mère a déjà acheté trois nappes.",
-       "photo": "p_porto"
+       "text": "Porto. Ta mère a déjà acheté trois nappes."
       },
       {
        "id": "m_papa_001",
@@ -1444,8 +1435,7 @@
        "id": "m_chloe_004",
        "from": "chloe",
        "at": "2026-07-16 11:22",
-       "text": "Seb a déposé les échantillons",
-       "photo": "p_zellige"
+       "text": "Seb a déposé les échantillons"
       },
       {
        "id": "m_chloe_005",
@@ -2052,18 +2042,6 @@
      "device": "iPhone 15"
     },
     {
-     "id": "p_paul_surf",
-     "takenAt": "2026-07-25 11:32",
-     "source": "received",
-     "scene": "beach",
-     "caption": "Moi debout sur une planche (presque), vue de très loin.",
-     "details": "La plage centrale de Lacanau, une vague minuscule, une silhouette en combinaison au loin, trop petite pour qu'on la reconnaisse.",
-     "place": "Lacanau — plage centrale",
-     "from": "paul",
-     "receivedAt": "2026-07-25 12:10",
-     "device": "iPhone 12"
-    },
-    {
      "id": "p_old_2003",
      "takenAt": "2003-07-20 15:30",
      "source": "received",
@@ -2075,54 +2053,6 @@
      "from": "maman",
      "receivedAt": "2026-08-22 09:05",
      "device": "Scan"
-    },
-    {
-     "id": "p_old_2005",
-     "takenAt": "2005-12-24 20:10",
-     "source": "received",
-     "scene": "interior_warm",
-     "caption": "Noël 2005 chez Mamie, à Arcachon.",
-     "details": "Une nappe rouge, des bougies, la bûche entamée au milieu de la table.",
-     "style": "old",
-     "place": "Arcachon",
-     "from": "maman",
-     "receivedAt": "2026-08-22 09:05",
-     "device": "Scan"
-    },
-    {
-     "id": "p_porto",
-     "takenAt": "2026-08-15 12:48",
-     "source": "received",
-     "scene": "street_day",
-     "caption": "Une rue de Porto, des nappes brodées en vitrine.",
-     "details": "Des azulejos bleus sur une façade, une boutique de linge de maison, des nappes brodées suspendues à l'entrée.",
-     "place": "Porto",
-     "from": "papa",
-     "receivedAt": "2026-08-15 13:02",
-     "device": "Galaxy A52"
-    },
-    {
-     "id": "p_zellige",
-     "takenAt": "2026-07-16 11:15",
-     "source": "received",
-     "scene": "interior_warm",
-     "caption": "Deux échantillons de zellige, blanc et vert sauge.",
-     "details": "Posés sur le plan de travail de Mme Laborde. Le vert est plus foncé qu'en catalogue.",
-     "place": "Caudéran, Bordeaux",
-     "from": "chloe",
-     "receivedAt": "2026-07-16 11:22",
-     "device": "iPhone 14"
-    },
-    {
-     "id": "p_old_2022",
-     "takenAt": "2022-06-18 17:05",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "Emménagement aux Chartrons, juin 2022.",
-     "details": "Des cartons partout, une plante sur le rebord de la fenêtre, un parquet qui brille.",
-     "style": "old",
-     "place": "Chartrons, Bordeaux",
-     "device": "iPhone 12"
     },
     {
      "id": "p_resa",
@@ -2141,26 +2071,6 @@
       "Accès plage par escalier privé",
       "Total : 1 480,00 €"
      ],
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_laptop",
-     "takenAt": "2026-08-05 15:02",
-     "source": "camera",
-     "scene": "laptop",
-     "caption": "Plans 3D de la salle de bain Laborde.",
-     "details": "Le zellige vert sauge en rendu 3D, une vasque blanche.",
-     "place": "Castaing Intérieurs",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_chantier",
-     "takenAt": "2026-08-13 15:10",
-     "source": "camera",
-     "scene": "interior_warm",
-     "caption": "La salle de bain Laborde, terminée.",
-     "details": "Zellige vert sauge du sol au plafond, lumière de fin d'après-midi.",
-     "place": "Caudéran, Bordeaux",
      "device": "iPhone 15"
     },
     {
@@ -2201,16 +2111,6 @@
      "device": "iPhone 15"
     },
     {
-     "id": "p_sunset_bassin",
-     "takenAt": "2026-08-21 20:58",
-     "source": "camera",
-     "scene": "sunset",
-     "caption": "Premier coucher de soleil sur le bassin.",
-     "details": "Des pinasses au mouillage, la dune du Pilat en face, toute rose.",
-     "place": "Villa Les Oyats",
-     "device": "iPhone 15"
-    },
-    {
      "id": "p_ticket",
      "takenAt": "2026-08-22 10:15",
      "source": "camera",
@@ -2233,26 +2133,6 @@
      "device": "iPhone 15"
     },
     {
-     "id": "p_phare",
-     "takenAt": "2026-08-22 10:52",
-     "source": "camera",
-     "scene": "view",
-     "caption": "Le phare du Cap Ferret, vu d'en bas.",
-     "details": "Le phare blanc au sommet rouge, un ciel sans nuage, des pins autour.",
-     "place": "Phare du Cap Ferret",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_huitres",
-     "takenAt": "2026-08-22 12:40",
-     "source": "camera",
-     "scene": "terrace",
-     "caption": "Pause huîtres au port.",
-     "details": "Une douzaine d'huîtres sur un plateau en bois, deux verres de vin blanc, les pinasses derrière.",
-     "place": "Port du Cap Ferret",
-     "device": "iPhone 15"
-    },
-    {
      "id": "p_stairs_day",
      "takenAt": "2026-08-22 16:05",
      "source": "camera",
@@ -2263,65 +2143,85 @@
      "device": "iPhone 15"
     },
     {
-     "id": "p_dune",
-     "takenAt": "2026-08-22 17:40",
-     "source": "camera",
-     "scene": "beach",
-     "caption": "La dune du Pilat, en face, de l'autre côté du bassin.",
-     "details": "Du sable très blanc, des bateaux au mouillage, deux planches de surf plantées dans le sable au premier plan.",
-     "place": "Plage de la Pointe",
+     "id": "p_scr_playlist",
+     "takenAt": "2026-08-18 22:04",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la playlist de samedi.",
+     "details": "La liste des morceaux choisis par Nour.",
+     "lines": [
+      "Playlist — 30 ans de Jeanne",
+      "créée par Nour",
+      "86 titres · 5 h 41",
+      "Dernier ajout : hier"
+     ],
+     "style": "screenshot",
      "device": "iPhone 15"
     },
     {
-     "id": "p_selfie_louise",
-     "takenAt": "2026-08-22 19:30",
-     "source": "camera",
-     "scene": "terrace",
-     "caption": "L'apéro sur la terrasse : des paillettes partout.",
-     "details": "Des coupes alignées sur la table en teck, un pot de paillettes renversé, la baie vitrée derrière.",
-     "place": "Villa Les Oyats",
+     "id": "p_scr_location",
+     "takenAt": "2026-08-12 19:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : liste de matériel pour la terrasse.",
+     "details": "Des guirlandes et des rallonges.",
+     "lines": [
+      "À louer",
+      "Guirlande guinguette 20 m  ×2",
+      "Rallonge extérieure  ×2",
+      "Glacière 40 L  ×1",
+      "Retrait : jeudi 20 août"
+     ],
+     "style": "screenshot",
      "device": "iPhone 15"
     },
     {
-     "id": "p_cake",
-     "takenAt": "2026-08-22 23:15",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Le gâteau et ses deux bougies « 3 » et « 0 ».",
-     "details": "Deux bougies allumées dans le noir, la crème qui brille, des mains qui applaudissent en bordure du cadre.",
-     "place": "Villa Les Oyats",
+     "id": "p_scr_colis",
+     "takenAt": "2026-08-11 12:47",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : suivi d'un colis.",
+     "details": "Un colis pour le bureau.",
+     "lines": [
+      "Suivi de colis",
+      "Échantillons lin — 3 coloris",
+      "En cours de livraison",
+      "Prévu : mercredi 12 août"
+     ],
+     "style": "screenshot",
      "device": "iPhone 15"
     },
     {
-     "id": "p_gift",
-     "takenAt": "2026-08-22 23:48",
+     "id": "p_ticket_parking",
+     "takenAt": "2026-08-14 17:32",
      "source": "camera",
-     "scene": "gallery",
-     "caption": "Le cadeau de Louise : un tirage encadré.",
-     "details": "La photo de la dune du Pilat avec le seau rouge, été 2003, retirée en grand format, cadre en chêne.",
-     "place": "Villa Les Oyats",
+     "scene": "receipt",
+     "caption": "Ticket de parking, centre de Bordeaux.",
+     "details": "Deux heures de stationnement.",
+     "lines": [
+      "PARKING CENTRE",
+      "14/08/2026",
+      "Entrée  15:26",
+      "Sortie  17:31",
+      "TOTAL    5,40 €"
+     ],
+     "style": "document",
      "device": "iPhone 15"
     },
     {
-     "id": "p_blur_party",
-     "takenAt": "2026-08-23 00:12",
-     "source": "camera",
-     "scene": "party",
-     "caption": "Tout le monde danse dans le salon.",
-     "details": "Photo floue : des bras levés, une guirlande lumineuse, une tache jaune moutarde au milieu.",
-     "style": "blurry",
-     "place": "Villa Les Oyats",
-     "device": "iPhone 15"
-    },
-    {
-     "id": "p_night_garden",
-     "takenAt": "2026-08-23 00:40",
-     "source": "camera",
-     "scene": "garden_stairs",
-     "caption": "Le jardin la nuit, depuis la terrasse.",
-     "details": "Le lampadaire de l'escalier est éteint. Il s'allume quand quelqu'un passe devant.",
-     "style": "night",
-     "place": "Villa Les Oyats",
+     "id": "p_scr_trajet",
+     "takenAt": "2026-08-21 13:35",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : itinéraire Bordeaux → Cap Ferret.",
+     "details": "Des ralentissements à l'entrée de la presqu'île.",
+     "lines": [
+      "Itinéraire",
+      "Chartrons → Cap Ferret",
+      "1 h 24 · 71 km",
+      "Ralentissements après Lège"
+     ],
+     "style": "screenshot",
      "device": "iPhone 15"
     }
    ],
