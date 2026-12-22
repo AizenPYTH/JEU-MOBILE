@@ -656,13 +656,13 @@ struct NotificationsView: View {
 
     var body: some View {
         let game = session.game
-        let shown = game.notifications.filter { known?.contains($0.id) != false }
-        let waiting = game.notifications.count - shown.count
+        let shown = game.phoneNotifications.filter { known?.contains($0.id) != false }
+        let waiting = game.phoneNotifications.count - shown.count
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.s3) {
-                AppSectionHeader(title: L10n.t("notif.today"), count: game.notifications.count, color: Theme.appAccent(.notifications))
+                AppSectionHeader(title: L10n.t("notif.today"), count: game.phoneNotifications.count, color: Theme.appAccent(.notifications))
                     .padding(.horizontal, -Theme.Spacing.marginCompact)
-                if game.notifications.isEmpty {
+                if game.phoneNotifications.isEmpty {
                     EmptyStateView(title: L10n.t("notif.emptyTitle"), message: L10n.t("notif.empty"))
                 }
                 ForEach(shown) { notification in
@@ -704,7 +704,7 @@ struct NotificationsView: View {
     }
 
     private func showAll() {
-        known = Set(session.game.notifications.map(\.id))
+        known = Set(session.game.phoneNotifications.map(\.id))
         session.perform { $0.markNotificationsRead() }
     }
 }

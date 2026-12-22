@@ -1,6 +1,9 @@
 /// Fast id → item lookups across all devices of a case.
 public struct CaseIndex: Sendable {
     private let devices: [String: Device]
+    /// The phone each item is in (every id is unique in a case, but the contacts').
+    private let deviceOfItem: [String: String]
+    private let drafts: [String: Draft]
     private let contacts: [ContactID: Contact]
     private let conversations: [String: Conversation]
     private let messages: [String: Message]
@@ -22,6 +25,16 @@ public struct CaseIndex: Sendable {
         }
         let all = file.devices
         devices = dict(all, \.id)
+        drafts = dict(all.flatMap(\.conversations).compactMap(\.draft), \.id)
+        var home: [String: String] = [:]
+        for device in all {
+            var ids = device.conversations.flatMap { [$0.id] + $0.messages.map(\.id) + ($0.draft.map { [$0.id] } ?? []) }
+            ids += device.calls.map(\.id) + device.photos.map(\.id) + device.tracks.map(\.id) + device.calendar.map(\.id)
+            ids += device.notes.map(\.id) + device.mails.map(\.id) + device.browser.map(\.id)
+            ids += device.liveEvents.flatMap { [$0.id, $0.message?.id, $0.call?.id].compactMap { $0 } }
+            for id in ids { home[id] = device.id }
+        }
+        deviceOfItem = home
         contacts = dict(all.flatMap(\.contacts), \.id)
         conversations = dict(all.flatMap(\.conversations), \.id)
         let liveMessages = all.flatMap(\.liveEvents).compactMap { event in event.message.map { (event.conversation ?? "", $0) } }
@@ -41,6 +54,9 @@ public struct CaseIndex: Sendable {
     }
 
     public func device(_ id: String) -> Device? { devices[id] }
+    /// The phone that holds an item, a conversation or a live event (nil for a contact or an app).
+    public func device(of id: String) -> Device? { deviceOfItem[id].flatMap { devices[$0] } }
+    public func draft(_ id: String) -> Draft? { drafts[id] }
     public func contact(_ id: ContactID) -> Contact? { contacts[id] }
     public func conversation(_ id: String) -> Conversation? { conversations[id] }
     public func message(_ id: String) -> Message? { messages[id] }

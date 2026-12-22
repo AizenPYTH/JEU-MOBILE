@@ -239,7 +239,7 @@ struct FilingPreview: View {
                 }
             }
         case .draft:
-            if let draft = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) {
+            if let draft = game.index.draft(ref.id) {
                 quote(draft.text)
             }
         case .photo, .photoInfo:

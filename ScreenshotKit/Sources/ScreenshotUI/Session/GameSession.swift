@@ -376,8 +376,18 @@ final class GameSession {
     /// Opens an app from the home screen or a notification (replaces the current stack).
     func launch(_ app: AppID, then route: PhoneRoute? = nil) {
         guard receipt == nil else { return }
+        // Something that is in the other seized phone: that phone comes in hand.
+        if let device = route?.itemID.flatMap({ investigation.index.device(of: $0) }) { investigation.selectDevice(device.id) }
         path = []
         setPath(route.map { [.app(app), $0] } ?? [.app(app)])
+    }
+
+    /// Takes another seized phone in hand, on its home screen (free: the time is in the reading).
+    func takePhone(_ id: String) {
+        guard id != investigation.currentDeviceID, receipt == nil else { return }
+        investigation.selectDevice(id)
+        Haptics.selection()
+        goHome()
     }
 
     func goHome() {
@@ -408,6 +418,7 @@ final class GameSession {
     func open(_ notification: PhoneNotification) {
         dismissBanner()
         selected = nil
+        if let device = notification.device { investigation.selectDevice(device) }
         guard let ref = notification.opens else { launch(notification.app); return }
         switch ref.kind {
         case .message:

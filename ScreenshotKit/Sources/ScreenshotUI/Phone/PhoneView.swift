@@ -319,6 +319,11 @@ struct NotificationBanner: View {
                         Spacer()
                         Text(L10n.t("notif.now")).font(Theme.Fonts.dataSmall).opacity(0.6)
                     }
+                    // Two phones were seized, and it is the other one that rings.
+                    if let phone = notification.device, phone != session.game.currentDeviceID,
+                       let label = session.game.index.device(phone)?.label {
+                        Text(label).font(Theme.Fonts.dataSmall).opacity(0.6)
+                    }
                     Text(notification.body)
                         .font(urgent ? Theme.Fonts.body : Theme.Fonts.notificationBody)
                         .lineLimit(urgent ? 4 : 3)

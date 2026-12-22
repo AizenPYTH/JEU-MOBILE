@@ -10,9 +10,12 @@ public struct PhoneNotification: Identifiable, Hashable, Sendable {
     public var at: Moment
     public var opens: ItemRef?
     public var level: LiveEvent.Level = .normal
+    /// The phone it arrived on (nil: the one in hand).
+    public var device: String? = nil
 
     public init(id: String, app: AppID, title: String, body: String, at: Moment,
-                opens: ItemRef? = nil, level: LiveEvent.Level = .normal) {
+                opens: ItemRef? = nil, level: LiveEvent.Level = .normal, device: String? = nil) {
+        self.device = device
         self.id = id
         self.app = app
         self.title = title
@@ -293,7 +296,8 @@ public final class Investigation {
             event.call?.at = at
             deliveredEvents.append(event)
             let notification = PhoneNotification(id: event.id, app: event.app, title: event.title,
-                                                 body: event.body, at: at, opens: event.opens, level: event.level ?? .normal)
+                                                 body: event.body, at: at, opens: event.opens, level: event.level ?? .normal,
+                                                 device: index.device(of: event.id)?.id)
             notifications.insert(notification, at: 0)
             pendingEvents.append(.notification(notification))
         }
@@ -319,12 +323,23 @@ public final class Investigation {
         currentDeviceID = id
     }
 
-    public func contact(_ id: ContactID) -> Contact? { index.contact(id) }
+    /// Someone, as the phone in hand names them, or else as another seized phone does.
+    public func contact(_ id: ContactID) -> Contact? { device.contacts.first { $0.id == id } ?? index.contact(id) }
 
     /// Display name of a sender: the contact's name, or the owner's.
-    public func name(of id: ContactID) -> String {
+    public func name(of id: ContactID) -> String { name(of: id, on: device) }
+
+    /// The same, for the sender or the caller of an item: the names are those of the phone it is in.
+    public func name(of id: ContactID, in ref: ItemRef) -> String { name(of: id, on: index.device(of: ref.id) ?? device) }
+
+    private func name(of id: ContactID, on device: Device) -> String {
         if id == ownerContactID { return device.contacts.first { $0.isOwner == true }?.name ?? id }
-        return contact(id)?.name ?? id
+        return (device.contacts.first { $0.id == id } ?? index.contact(id))?.name ?? id
+    }
+
+    /// « Téléphone de Théo », to tell the pieces apart when several phones were seized.
+    public func phoneLabel(of ref: ItemRef) -> String? {
+        caseFile.devices.count > 1 ? index.device(of: ref.id)?.label : nil
     }
 
     public func title(of conversation: Conversation) -> String {
@@ -417,14 +432,17 @@ public final class Investigation {
 
     /// Call history, most recent first (includes calls received during the investigation).
     public var calls: [Call] {
-        let live = deliveredEvents.compactMap(\.call)
+        let live = deliveredEvents.compactMap(\.call).filter { index.device(of: $0.id)?.id == device.id }
         return (device.calls + live).sorted { $0.at > $1.at }
     }
 
     /// Photo library in the order of the metadata date — like a real library.
     public var photos: [Photo] { device.photos.sorted { $0.takenAt > $1.takenAt } }
 
-    public var unreadNotificationsCount: Int { notifications.filter { !readNotifications.contains($0.id) }.count }
+    /// The notifications of the phone in hand.
+    public var phoneNotifications: [PhoneNotification] { notifications.filter { ($0.device ?? device.id) == device.id } }
+
+    public var unreadNotificationsCount: Int { phoneNotifications.filter { !readNotifications.contains($0.id) }.count }
 
     public func access(to app: AppID) -> AppAccess {
         let locked = device.lockedApps.contains { $0.app == app }
@@ -593,7 +611,7 @@ public final class Investigation {
     }
 
     public func markNotificationsRead() {
-        for n in notifications { readNotifications.insert(n.id) }
+        for n in phoneNotifications { readNotifications.insert(n.id) }
     }
 
     // MARK: - Notebook (free: organising is not investigating)

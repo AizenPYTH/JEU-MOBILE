@@ -14,5 +14,14 @@ enum PhoneRoute: Hashable, Codable {
     case note(String)
     case mail(String)
     case browserEntry(String)
+
+    /// The conversation or item opened (a contact can be in several phones).
+    var itemID: String? {
+        switch self {
+        case .conversation(let id, _), .photo(let id), .track(let id), .calendarEvent(let id), .note(let id), .mail(let id),
+             .browserEntry(let id): id
+        case .app, .search, .contact: nil
+        }
+    }
 }
 #endif

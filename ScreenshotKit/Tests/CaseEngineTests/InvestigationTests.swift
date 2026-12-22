@@ -164,6 +164,40 @@ struct PhoneContentTests {
         #expect(before == (game.visibleMessages(in: "c_lucas").count, game.notifications.count))
     }
 
+    /// Two seized phones: the same person in both, each with their owner, their calls and their notifications.
+    @Test func twoPhonesDoNotMix() throws {
+        var file = Fixtures.caseFile
+        let owner = file.devices[0].contacts.first { $0.isOwner == true }
+        var other = file.devices[0]
+        other.id = "dev_other"; other.label = "Téléphone de Nour"
+        other.conversations = [Conversation(id: "c_o", title: nil, participants: ["lucas"], messages: [
+            Message(id: "o1", from: "me", at: Fixtures.m("2026-09-12 20:00"), text: "Salut", photo: nil, deletedAt: nil, unread: nil),
+        ], draft: Draft(id: "o_draft", text: "Je", at: Fixtures.m("2026-09-12 20:01")))]
+        other.contacts = other.contacts.filter { $0.id == "lucas" || $0.isOwner == true }
+        for i in other.contacts.indices where other.contacts[i].isOwner == true { other.contacts[i].name = "Nour" }
+        other.calls = [Call(id: "o_call", contact: "lucas", direction: .incoming, at: Fixtures.m("2026-09-12 21:00"), durationSeconds: 12)]
+        other.places = []; other.tracks = []; other.photos = []; other.calendar = []; other.notes = []; other.mails = []
+        other.browser = []; other.lockedApps = []
+        other.liveEvents = [LiveEvent(id: "o_lv", afterSeconds: 3, kind: .call, app: .phone, title: "Appel manqué", body: "Lucas",
+                                      call: Call(id: "o_live", contact: "lucas", direction: .missed, at: Fixtures.m("2026-09-12 21:00"), durationSeconds: 0))]
+        file.devices.append(other)
+        #expect(CaseValidator.validate(file).isEmpty, "\(CaseValidator.validate(file))")
+        let clock = ManualClock()
+        let game = Investigation(caseFile: file, rules: Fixtures.rules, clock: clock)
+        game.start()
+        for _ in 0..<5 { clock.advance(by: 1); game.tick() }
+        #expect(!game.calls.contains { $0.id.hasPrefix("o_") })
+        #expect(!game.phoneNotifications.contains { $0.id == "o_lv" })
+        game.selectDevice("dev_other")
+        #expect(game.calls.map(\.id) == ["o_live", "o_call"])
+        #expect(game.phoneNotifications.map(\.id) == ["o_lv"])
+        #expect(game.name(of: "me") == "Nour")
+        // A piece keeps the names of the phone it comes from.
+        #expect(game.name(of: "me", in: ItemRef(.message, "l5")) == owner?.name)
+        #expect(game.phoneLabel(of: ItemRef(.draft, "o_draft")) == "Téléphone de Nour")
+        #expect(game.index.draft("o_draft")?.text == "Je")
+    }
+
     /// A message deleted under the player's eyes can still be recovered: nothing is lost for good.
     @Test func aMessageDeletedLiveIsInTheTrash() {
         let (game, clock) = Fixtures.investigation()

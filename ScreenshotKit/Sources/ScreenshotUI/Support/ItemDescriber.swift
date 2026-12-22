@@ -19,15 +19,15 @@ enum ItemDescriber {
         case .message:
             if let m = index.message(ref.id) {
                 let app: AppID = m.deletedAt != nil ? .trash : .messages
-                return Item(at: m.at, label: "\(game.name(of: m.from)) · « \(MessageText.shown(m, in: game)) »", app: app, person: m.from)
+                return Item(at: m.at, label: "\(game.name(of: m.from, in: ref)) · « \(MessageText.shown(m, in: game)) »", app: app, person: m.from)
             }
         case .draft:
-            if let d = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) {
+            if let d = game.index.draft(ref.id) {
                 return Item(at: d.at, label: "\(L10n.t("messages.draft")) · « \(d.text) »", app: .messages, person: ownerContactID)
             }
         case .call:
             if let c = index.call(ref.id) {
-                return Item(at: c.at, label: "\(game.name(of: c.contact)) · \(CallsFormat.label(c))", app: .phone, person: c.contact)
+                return Item(at: c.at, label: "\(game.name(of: c.contact, in: ref)) · \(CallsFormat.label(c))", app: .phone, person: c.contact)
             }
         case .photo:
             if let p = index.photo(ref.id) { return Item(at: p.takenAt, label: p.caption, app: .photos, person: p.from) }
@@ -38,7 +38,7 @@ enum ItemDescriber {
         case .track:
             if let t = index.track(ref.id) {
                 let last = t.points.max { $0.at < $1.at }
-                return Item(at: last?.at, label: L10n.f("item.track", game.name(of: t.contact)), app: .location,
+                return Item(at: last?.at, label: L10n.f("item.track", game.name(of: t.contact, in: ref)), app: .location,
                             person: t.contact, place: last.flatMap { index.place($0.place)?.name })
             }
         case .calendar:

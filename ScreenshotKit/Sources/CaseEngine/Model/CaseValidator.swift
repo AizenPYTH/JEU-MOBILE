@@ -32,7 +32,10 @@ public enum CaseValidator {
         }
 
         var known = Set<ItemRef>()
+        // The same person can be in several seized phones, under the same id.
+        var people = Set<ContactID>()
         for device in file.devices {
+            if Set(device.contacts.map(\.id)).count != device.contacts.count { fail("device '\(device.id)' has the same contact twice") }
             register(device.id, "device")
             let contactIDs = Set(device.contacts.map(\.id)).union([ownerContactID])
             let placeIDs = Set(device.places.map(\.id))
@@ -40,7 +43,8 @@ public enum CaseValidator {
             let conversationIDs = Set(device.conversations.map(\.id))
 
             for contact in device.contacts {
-                register(contact.id, "contact"); known.insert(ItemRef(.contact, contact.id))
+                if people.insert(contact.id).inserted { register(contact.id, "contact") }
+                known.insert(ItemRef(.contact, contact.id))
             }
             for place in device.places {
                 register(place.id, "place")

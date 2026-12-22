@@ -66,7 +66,7 @@ enum PieceFormat {
     /// Who the piece comes from, when the phone says it: sender, caller, photographer, contact.
     static func source(_ ref: ItemRef, in game: Investigation) -> String? {
         if ref.kind == .mail { return game.index.mail(ref.id)?.fromName }
-        return ItemDescriber.describe(ref, in: game).person.map { game.name(of: $0) }
+        return ItemDescriber.describe(ref, in: game).person.map { game.name(of: $0, in: ref) }
     }
 
     /// The source, or else the app the piece comes from (« Notes », « Agenda »).
@@ -77,7 +77,7 @@ enum PieceFormat {
     /// "MESSAGE · LUCAS FERRAND · 12.09 22:47": {TYPE} · {SOURCE} · {DATE HEURE} (final handoff §F-06).
     static func header(_ ref: ItemRef, in game: Investigation) -> String {
         let at = ItemDescriber.describe(ref, in: game).at
-        return [kind(ref, in: game), source(ref, in: game)?.uppercased(), at.map { dayTime($0) }]
+        return [kind(ref, in: game), source(ref, in: game)?.uppercased(), at.map { dayTime($0) }, game.phoneLabel(of: ref)?.uppercased()]
             .compactMap { $0 }
             .joined(separator: " · ")
     }
@@ -85,7 +85,7 @@ enum PieceFormat {
     /// « Message · Lucas Ferrand · 22:47 » (UX V3 §5 EvidenceCard « type · source »).
     static func caption(_ ref: ItemRef, in game: Investigation) -> String {
         let at = ItemDescriber.describe(ref, in: game).at
-        return [type(ref, in: game), origin(ref, in: game), at.map { PhoneFormat.time($0) }]
+        return [type(ref, in: game), origin(ref, in: game), at.map { PhoneFormat.time($0) }, game.phoneLabel(of: ref)]
             .compactMap { $0 }
             .joined(separator: " · ")
     }
@@ -96,7 +96,7 @@ enum PieceFormat {
         case .message:
             if let message = game.index.message(ref.id) { return "« \(MessageText.shown(message, in: game)) »" }
         case .draft:
-            if let draft = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) { return "« \(draft.text) »" }
+            if let draft = game.index.draft(ref.id) { return "« \(draft.text) »" }
         case .call:
             if let call = game.index.call(ref.id) { return CallsFormat.label(call) }
         case .app:
@@ -219,10 +219,10 @@ struct ExhibitSupport: View {
             }
         case .message:
             if let message = index.message(ref.id) {
-                capture(from: game.name(of: message.from), text: MessageText.shown(message, in: game), mine: message.isFromOwner)
+                capture(from: game.name(of: message.from, in: ref), text: MessageText.shown(message, in: game), mine: message.isFromOwner)
             }
         case .draft:
-            if let draft = game.device.conversations.compactMap(\.draft).first(where: { $0.id == ref.id }) {
+            if let draft = game.index.draft(ref.id) {
                 capture(from: L10n.t("messages.draft"), text: draft.text, mine: true)
             }
         case .call:
@@ -398,7 +398,7 @@ struct EvidenceVignette: View {
                 }
             case .message:
                 if let message = game.index.message(ref.id) {
-                    slip(text: MessageText.shown(message, in: game), from: game.name(of: message.from))
+                    slip(text: MessageText.shown(message, in: game), from: game.name(of: message.from, in: ref))
                 } else {
                     slip(text: PieceFormat.preview(ref, in: game), from: nil)
                 }

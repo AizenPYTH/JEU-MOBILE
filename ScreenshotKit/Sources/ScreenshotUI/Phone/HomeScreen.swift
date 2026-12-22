@@ -36,8 +36,14 @@ struct HomeScreen: View {
                 .minimumScaleFactor(0.8)
                 .opacity(ownerShown ? 1 : 0)
                 .padding(.top, Theme.Spacing.s4)
-                .padding(.bottom, Theme.Spacing.s6)
+                .padding(.bottom, game.caseFile.devices.count > 1 ? Theme.Spacing.s3 : Theme.Spacing.s6)
                 .accessibilityHidden(!ownerShown)
+
+            if game.caseFile.devices.count > 1 {
+                PhoneSwitch(session: session)
+                    .padding(.horizontal, Theme.Spacing.s6)
+                    .padding(.bottom, Theme.Spacing.s6)
+            }
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.s4), count: columns),
                       spacing: Theme.Spacing.s6) {
@@ -257,4 +263,36 @@ struct AppTile: View {
 
 /// The tip's ring around a 62 pt icon (its radius is 15).
 private let phoneTileRingRadius: CGFloat = 15
+
+/// Two phones were seized: which one is in hand. Always at the same place, on both home screens.
+struct PhoneSwitch: View {
+    let session: GameSession
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let game = session.game
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
+        layout {
+            ForEach(game.caseFile.devices) { phone in
+                let inHand = phone.id == game.device.id
+                Button { session.takePhone(phone.id) } label: {
+                    Text(phone.label)
+                        .font(Theme.Fonts.calloutStrong)
+                        .foregroundStyle(inHand ? Theme.Colors.textOnLight : Theme.Colors.textPrimary)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: Theme.Size.hit)
+                        .padding(.horizontal, Theme.Spacing.s2)
+                        .background(RoundedRectangle(cornerRadius: Theme.Radius.banner, style: .continuous)
+                            .fill(inHand ? Theme.Colors.textPrimary : .clear))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(inHand ? .isSelected : [])
+                .accessibilityIdentifier("phone.switch.\(phone.id)")
+            }
+        }
+        .padding(4)
+        .background(RoundedRectangle(cornerRadius: Theme.Radius.banner + 4, style: .continuous).fill(Theme.Colors.bgRaised.opacity(0.85)))
+    }
+}
 #endif

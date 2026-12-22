@@ -1554,7 +1554,9 @@ struct SuspectFileView: View {
     /// What the seized phone holds about this person: facts and shortcuts, never a reading.
     @ViewBuilder
     private func phoneFacts(_ suspect: Suspect, game: Investigation) -> some View {
-        let conversation = game.device.conversations.first { !$0.isGroup && $0.participants == [suspect.contact] }
+        // The phone in hand first, then the others.
+        let phones = [game.device] + game.caseFile.devices.filter { $0.id != game.device.id }
+        let conversation = phones.lazy.flatMap(\.conversations).first { !$0.isGroup && $0.participants == [suspect.contact] }
         let messages = conversation.map { game.visibleMessages(in: $0.id).count } ?? 0
         let calls = game.calls.filter { $0.contact == suspect.contact }.count
         VStack(alignment: .leading, spacing: 0) {
