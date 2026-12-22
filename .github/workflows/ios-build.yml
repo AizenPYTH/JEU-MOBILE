@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # publishes the UI test screenshots to the ci/ui-screenshots branch
+  contents: write   # publishes the UI test screenshots to the ci/11-ui-screenshots branch
 
 concurrency:
   group: ios-compile-${{ github.ref }}
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   compile:
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -111,7 +111,7 @@ jobs:
           ls "$RUNNER_TEMP/screenshots" | head -80
           exit $status
 
-      - name: Publish the screenshots to the ci/ui-screenshots branch
+      - name: Publish the screenshots to the ci/11-ui-screenshots branch
         if: always()
         run: |
           OUT="$RUNNER_TEMP/publish"
@@ -134,12 +134,12 @@ jobs:
           grep -B 45 "error: -" "$RUNNER_TEMP/uitests.log" | cut -c1-220 > "$OUT/failures.txt" || true
           echo "commit ${{ github.sha }}" >> "$OUT/results.txt"
           cd "$OUT"
-          git init -q -b ci/ui-screenshots
+          git init -q -b ci/11-ui-screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -q -m "UI test screenshots for ${{ github.sha }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/ui-screenshots
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/11-ui-screenshots
 
       - name: Keep the UI test screenshots
         if: always()
@@ -171,7 +171,7 @@ jobs:
   # both also with large text. Published on the ci/captures-<device> branches.
   captures:
     if: contains(github.event.head_commit.message, '[captures]')
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -224,8 +224,8 @@ jobs:
           PY
           grep -E "Test Case .*(passed|failed)|error:|Missing:|Hors" "$RUNNER_TEMP/tour.log" > "$OUT/results.txt" || true
           cat "$OUT/results.txt"
-          cd "$OUT" && git init -q -b "ci/captures-${{ matrix.name }}"
+          cd "$OUT" && git init -q -b "ci/11-captures-${{ matrix.name }}"
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git add -A && git commit -q -m "Captures for ${{ github.sha }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "ci/captures-${{ matrix.name }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "ci/11-captures-${{ matrix.name }}"
           exit $status
