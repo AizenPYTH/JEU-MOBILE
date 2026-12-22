@@ -165,6 +165,8 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   (×1,5) reste dans Paramètres. Le temps choisi ne change pas le calcul de la note.
 - Ouverture d'une enquête : écran noir, vibration, une seule notification tirée de l'affaire (`opening`), 3 s au plus,
   passable d'un toucher ; jamais un indice clé (testé). « Animations réduites » : simple fondu.
+- Vocal de Lacaze (`briefing`, 5 enquêtes) : sur le dossier (et le premier écran), joué seul une fois, gratuit, texte
+  lisible. Il ne sait rien et ne soupçonne personne (le validateur refuse le prénom d'un suspect). Français parlé, pas de formule.
 - Le proche (`relative`) : un fil séparé du téléphone fouillé, 4 à 6 questions auxquelles on répond par une pièce du
   Carnet. Facultatif, sans effet sur la note ; le proche ne dit jamais qui est coupable. Pas de proche en ALIBI.
 - Vocaux (`voice` sur un message) : coût `listenVoice`, transcription toujours disponible ; sans fichier audio, la

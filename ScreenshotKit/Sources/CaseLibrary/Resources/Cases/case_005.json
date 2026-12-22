@@ -21,6 +21,11 @@
   "Cinq personnes avaient une raison de la croiser cette nuit. Le brouillard est tombé sur le plateau. Le temps presse."
  ],
  "objective": "Identifier la personne qui a donné rendez-vous à Solène au col.",
+ "briefing": {
+  "seconds": 27,
+  "audio": "brief_005_lacaze",
+  "text": "Ouais, c'est Lacaze. Excusez-moi, je vous réveille. On a une voiture au col de la Croix-Perrin, dans le Vercors. Warnings allumés, moteur qui tourne, la portière ouverte… et personne. C'est une journaliste. Solène Marchetti, trente-quatre ans. Son téléphone était resté sur le siège. Avec ce brouillard, les équipes voient pas à dix mètres. Donc là, ce que vous avez entre les mains, c'est à peu près tout ce qu'on a. Faites vite, hein. S'il vous plaît."
+ },
  "opening": {
   "message": "m_romain_2348"
  },

@@ -1899,6 +1899,23 @@
         }
       }
     },
+    "briefing.hideText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the text"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer le texte"
+          }
+        }
+      }
+    },
     "briefing.level": {
       "extractionState": "manual",
       "localizations": {
@@ -1967,6 +1984,40 @@
         }
       }
     },
+    "briefing.play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter"
+          }
+        }
+      }
+    },
+    "briefing.readText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the text"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire le texte"
+          }
+        }
+      }
+    },
     "briefing.replay": {
       "extractionState": "manual",
       "localizations": {
@@ -2031,6 +2082,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvert"
+          }
+        }
+      }
+    },
+    "briefing.voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice message from Commander Lacaze"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vocal du commandant Lacaze"
           }
         }
       }

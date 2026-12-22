@@ -197,6 +197,9 @@ struct DossierView: View {
     private var caseSheet: some View {
         VStack(alignment: .leading, spacing: 28) {
             header
+            if let briefing = caseFile.briefing {
+                BriefingNote(caseID: caseFile.id, briefing: briefing, quiet: saved != nil || !attempts.isEmpty)
+            }
             context
             mission
             levelPicker

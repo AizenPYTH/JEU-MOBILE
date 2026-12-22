@@ -325,22 +325,29 @@ final class MainFlowTests: XCTestCase {
 
         // One screen: the context, the mission, one button. One tap to the phone of #001.
         wait(element("first.view"), 20, "premier écran")
-        let launched = Date()
         let start = wait(element("first.start"), 8, "[Ouvrir son téléphone]")
         XCTAssertFalse(element("who.continue").exists, "Le choix de l'enquêteur vient après la première affaire")
+        XCTAssertTrue(element("briefing.voice").exists, "Le vocal de Lacaze est sur la feuille")
+        tapWhenReady(element("briefing.read"), "Lire le texte")
+        XCTAssertTrue(element("briefing.text").waitForExistence(timeout: 3), "Le texte du vocal")
+        snap("F01a-vocal-lacaze")
+        tapWhenReady(element("briefing.read"), "Masquer le texte")
         // The time can be chosen here, without an extra tap: 8 minutes unless the player asks for more.
         XCTAssertTrue(element("time.detective").isSelected, "8 minutes par défaut")
+        scrollTo(element("time.investigator"))
         tapWhenReady(element("time.investigator"), "15 minutes")
         XCTAssertTrue(element("time.investigator").isSelected, "15 minutes au choix")
         sleep(1)
         snap("F01-premier-ecran")
         tapWhenReady(element("time.detective"), "8 minutes")
+        // Nothing on this screen is required: from its button, the phone is there within seconds.
+        let launched = Date()
         start.tap()
         wait(element("opening.view"), 5, "l'ouverture")
         usleep(900_000)
         snap("F02-ouverture")
         wait(element("phone.timer"), 10, "le téléphone de l'enquête")
-        XCTAssertTrue(Date().timeIntervalSince(launched) < 30, "Le téléphone en moins de 30 s")
+        XCTAssertTrue(Date().timeIntervalSince(launched) < 15, "Le téléphone en moins de 15 s après le bouton")
         XCTAssertTrue(secondsLeft() >= 8 * 60 - 8, "Le chrono démarre quand le téléphone est en main (\(secondsLeft()) s)")
         let bubble1 = wait(element("coach.bubble.1"), 6, "bulle 1 EXPLORER")
         snap("F05-telephone-bulle-1")
@@ -773,7 +780,9 @@ final class MainFlowTests: XCTestCase {
     func testLeavingTheFirstCaseOffersTheInvestigators() {
         app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show"]
         app.launch()
-        tapWhenReady(wait(element("time.investigator"), 20, "le choix du temps"), "15 minutes")
+        wait(element("first.view"), 20, "premier écran")
+        scrollTo(element("time.investigator"))
+        tapWhenReady(element("time.investigator"), "15 minutes")
         tap(element("first.start"), "Ouvrir son téléphone", expecting: element("phone.timer"), timeout: 10)
         XCTAssertTrue(secondsLeft() > 14 * 60, "15 minutes choisies dès le premier écran (\(secondsLeft()) s)")
         pauseInvestigation()

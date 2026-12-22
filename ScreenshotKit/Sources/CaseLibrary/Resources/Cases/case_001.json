@@ -21,6 +21,11 @@
   "Quatre personnes gravitaient autour de lui ce soir-là : Sarah, son ex ; Karim, à qui il devait de l'argent ; Lucas, son meilleur ami ; Emma, avec qui il dirige le collectif photo Lumen. Toutes n'ont pas dit la vérité."
  ],
  "objective": "Alex a quitté le Levant à 21:36 pour un rendez-vous. Trouvez qui il a rejoint, et qui ment sur sa soirée.",
+ "briefing": {
+  "seconds": 28,
+  "audio": "brief_001_lacaze",
+  "text": "Ouais, c'est Lacaze. Bon… j'ai un gamin de vingt-six ans qu'on retrouve pas. Alex Moreau. Samedi soir il est au bar avec ses potes, il s'en va vers neuf heures et demie, et… plus rien. Sa mère est dans tous ses états, la pauvre. Les collègues ont ramassé son téléphone ce matin, sur le port. Je vous le fais passer. Regardez ce qu'il a fait ce soir-là, qui il devait voir, enfin… vous connaissez le boulot. Et rappelez-moi dès que vous avez quelque chose, hein."
+ },
  "opening": {
   "message": "m_c_lucas_025"
  },

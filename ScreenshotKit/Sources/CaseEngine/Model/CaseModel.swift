@@ -45,6 +45,8 @@ public struct CaseFile: Codable, Sendable, Identifiable {
     /// « PREMIÈRE PISTE » on the case file: one sentence saying where to start, never who
     /// (the validator refuses the culprit's name). Presentation only.
     public var firstLead: String? = nil
+    /// The voice message the player's superior leaves with the case file (free, optional, before the clock).
+    public var briefing: CaseBriefing? = nil
     /// The opening of the case: the one notification shown on the black screen before the phone.
     public var opening: OpeningNotice? = nil
     /// Someone close to the victim who writes to the player during the investigation.
@@ -55,6 +57,15 @@ public struct CaseFile: Codable, Sendable, Identifiable {
     public var isStory: Bool { mode == .story }
     /// Listed in the ENQUÊTES mode (not an ALIBI check, not a story case).
     public var isMainInvestigation: Bool { mode == nil || mode == .investigation }
+}
+
+/// Commander Lacaze's voice message: what is known, and the phone. He knows no more than the file: he
+/// suspects nobody (the validator refuses the name of any suspect).
+public struct CaseBriefing: Codable, Sendable, Hashable {
+    public var seconds: Int
+    /// Name of the recording (without extension); without its file, only the text is offered.
+    public var audio: String? = nil
+    public var text: String
 }
 
 /// The opening of a case (black screen, vibration, one notification, 3 seconds at most). It shows a

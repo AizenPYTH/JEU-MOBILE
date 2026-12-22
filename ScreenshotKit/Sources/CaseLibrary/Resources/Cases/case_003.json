@@ -21,6 +21,11 @@
   "Jeanne vous confie son téléphone : sa soirée y est entière, heure par heure."
  ],
  "objective": "Paul n'est pas tombé seul. Établir qui l'a rejoint sur l'escalier de la plage, entre 2h10 et 2h20.",
+ "briefing": {
+  "seconds": 31,
+  "audio": "brief_003_lacaze",
+  "text": "Ouais, Lacaze. Bon… ça va pas être un dimanche tranquille. Une villa au Cap Ferret, un anniversaire, trente ans. Et ce matin, à sept heures, le frère, Paul Castaing, on le retrouve en bas de l'escalier de la plage. Il est dans le coma. Alors, peut-être qu'il est tombé, hein. Peut-être pas. Tout le monde dormait, à ce qu'il paraît. Sa sœur, Jeanne, elle nous laisse son téléphone. Toute sa soirée est dedans. Allez-y doucement avec elle… et tenez-moi au courant."
+ },
  "opening": {
   "message": "m_paul_0201"
  },

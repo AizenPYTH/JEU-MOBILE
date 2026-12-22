@@ -795,6 +795,7 @@ enum UITestHooks {
             StoryPreferences.textSpeed = .instant
             defaults.removeObject(forKey: Preferences.relaxedTimeKey)
             defaults.removeObject(forKey: Preferences.levelKey)
+            defaults.removeObject(forKey: Preferences.briefingsKey)
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
             defaults.removeObject(forKey: Preferences.thanksShownKey)

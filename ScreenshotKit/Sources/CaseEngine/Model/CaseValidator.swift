@@ -219,6 +219,20 @@ public enum CaseValidator {
             }
         }
 
+        if let briefing = file.briefing {
+            let words = briefing.text.split(whereSeparator: \.isWhitespace).count
+            if !(1...45).contains(briefing.seconds) || words > briefing.seconds * 4 {
+                fail("the briefing lasts \(briefing.seconds) s for \(words) words")
+            }
+            let spoken = Set(briefing.text.lowercased().split { !$0.isLetter }.map(String.init))
+            for suspect in file.suspects {
+                let name = file.devices.lazy.compactMap { $0.contacts.first { $0.id == suspect.contact } }.first?.name ?? ""
+                // A family name can be the victim's own: the first name is what designates someone.
+                if let first = name.lowercased().split(whereSeparator: { !$0.isLetter }).first, spoken.contains(String(first)) {
+                    fail("the briefing names a suspect (« \(first) »)")
+                }
+            }
+        }
         validateOpening(file, fail: fail)
         validateRelative(file, known: known, fail: fail)
         for device in file.devices {

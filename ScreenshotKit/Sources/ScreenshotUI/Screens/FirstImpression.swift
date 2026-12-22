@@ -69,6 +69,9 @@ struct FirstCaseView: View {
                 .fill(Trace.Colors.ink)
                 .frame(height: 1.5)
                 .accessibilityHidden(true)
+            if let briefing = caseFile.briefing {
+                BriefingNote(caseID: caseFile.id, briefing: briefing)
+            }
             VStack(alignment: .leading, spacing: Trace.Spacing.s) {
                 Text(L10n.t("first.mission"))
                     .fieldLabel(Trace.Colors.red)

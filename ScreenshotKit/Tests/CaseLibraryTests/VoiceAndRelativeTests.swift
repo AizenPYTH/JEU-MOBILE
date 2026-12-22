@@ -41,6 +41,17 @@ struct VoiceAndRelativeTests {
         }
     }
 
+    /// Lacaze leaves a message with each of the five investigations; the validator keeps suspects out of it.
+    @Test func everyMainInvestigationHasABriefing() throws {
+        for file in try CaseLibrary.loadCases() where file.isMainInvestigation {
+            #expect(file.briefing != nil, "\(file.id)")
+            var named = file
+            let suspect = file.devices[0].contacts.first { $0.id == file.suspects[0].contact }
+            named.briefing?.text += " " + (suspect?.name ?? "")
+            #expect(CaseValidator.validate(named).contains { "\($0)".contains("briefing") }, "\(file.id)")
+        }
+    }
+
     /// The words the player reads are the words recorded, without any acting tag.
     @Test func transcriptsMatchTheRecordingScript() throws {
         let url = Self.root.deletingLastPathComponent().appendingPathComponent("scripts/audio/voices.json")
@@ -52,6 +63,7 @@ struct VoiceAndRelativeTests {
                 #expect(!text.contains("[") && !text.contains("]"), "\(message.id)")
                 written[file.id + "/" + message.id] = (message.voice?.audio ?? "", text)
             }
+            if let briefing = file.briefing { written[file.id + "/briefing"] = (briefing.audio ?? "", briefing.text) }
         }
         #expect(written.count == script.voices.count)
         for voice in script.voices {
@@ -67,7 +79,8 @@ struct VoiceAndRelativeTests {
     @Test func recordingsAreAllUsed() throws {
         let folder = Self.root.appendingPathComponent("Sources/ScreenshotUI/Resources/Voices")
         let files = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".m4a") }
-        let names = Set(try CaseLibrary.loadCases().flatMap(Self.voices).compactMap(\.voice?.audio))
+        let cases = try CaseLibrary.loadCases()
+        let names = Set(cases.flatMap(Self.voices).compactMap(\.voice?.audio) + cases.compactMap(\.briefing?.audio))
         #expect(files.contains("vm_001_maman.m4a"))
         for file in files { #expect(names.contains(String(file.dropLast(4))), "\(file)") }
     }

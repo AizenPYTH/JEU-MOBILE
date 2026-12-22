@@ -20,6 +20,11 @@
   "La commissaire de l'exposition, Salomé Tessier, vous confie son téléphone. Tout le monde a une théorie : l'extra qui s'est enfui, le régisseur qui a lancé le noir, l'animatrice qui l'a annoncé en ligne. Le prêteur, lui, se dit anéanti."
  ],
  "objective": "Découvrir qui a fait disparaître le collier Aurore, et comment.",
+ "briefing": {
+  "seconds": 30,
+  "audio": "brief_004_lacaze",
+  "text": "C'est Lacaze. Vous êtes assis ? Hier soir, au Pavillon Mercure, le grand gala, tout le beau monde. À vingt-deux heures quatorze, plus de lumière. Une minute trente, dans le noir complet. Et quand ça se rallume, le collier a disparu. Quatre millions, oui. Et pas une vitre cassée. Depuis, tout le monde m'appelle, et tout le monde a sa petite théorie. La commissaire de l'expo, Salomé Tessier, elle nous confie son téléphone. Regardez ça au calme, vous. Et rappelez-moi."
+ },
  "opening": {
   "message": "m_team_042"
  },

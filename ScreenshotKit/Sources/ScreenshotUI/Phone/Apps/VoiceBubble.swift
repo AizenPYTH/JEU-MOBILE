@@ -80,7 +80,7 @@ struct VoiceBubble: View {
 }
 
 /// The bars of a voice message: always the same for the same message.
-private struct VoiceWave: Shape {
+struct VoiceWave: Shape {
     let seed: String
 
     func path(in rect: CGRect) -> Path {
