@@ -206,6 +206,8 @@ struct RelativeButton: View {
                     if unread > 0 {
                         Text(verbatim: "\(unread)")
                             .font(Trace.Fonts.pieceNumber)
+                            // Large text: the count must not hide the envelope.
+                            .dynamicTypeSize(...DynamicTypeSize.xLarge)
                             .foregroundStyle(Trace.Colors.ivory)
                             .padding(.horizontal, 5)
                             .padding(.vertical, 1)
