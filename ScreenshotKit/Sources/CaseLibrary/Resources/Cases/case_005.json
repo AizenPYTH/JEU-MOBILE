@@ -21,6 +21,9 @@
   "Cinq personnes avaient une raison de la croiser cette nuit. Le brouillard est tombé sur le plateau. Le temps presse."
  ],
  "objective": "Identifier la personne qui a donné rendez-vous à Solène au col.",
+ "opening": {
+  "message": "m_romain_2348"
+ },
  "firstLead": "Solène avait rendez-vous au col. Avec qui a-t-elle échangé ce vendredi soir ?",
  "difficulty": 3,
  "durationSeconds": 480,

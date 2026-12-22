@@ -11,6 +11,10 @@
     "Il a remis son téléphone au Bureau. Vérifiez ce qu'il affirme."
   ],
   "objective": "Vérifiez l'alibi de Mathis : était-il au dîner, à Rezé, entre 20h et minuit ?",
+  "opening": {
+    "message": "m_y04",
+    "excerpt": "Mathis, le portable de l'atelier a disparu cette nuit."
+  },
   "difficulty": 1,
   "durationSeconds": 300,
   "challengeDurations": {

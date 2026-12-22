@@ -149,10 +149,6 @@ struct AppLockView: View {
 
 struct Shake: GeometryEffect {
     var animatableData: CGFloat
-
-    func effectValue(size: CGSize) -> ProjectionTransform {
-        ProjectionTransform(CGAffineTransform(translationX: 8 * sin(animatableData * .pi * 4), y: 0))
-    }
 }
 
 struct NotesListView: View {

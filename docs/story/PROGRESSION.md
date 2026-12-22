@@ -10,8 +10,11 @@ chapitre terminé.
 |---|---|---|---|
 | Enquêteur / Enquêtrice / Agent | 0 | — | OFFICE_01 |
 | Inspecteur | 1 | 01 | OFFICE_02 |
-| Inspecteur senior | 20 | 04 | OFFICE_03 |
-| Expérimenté | 30 | 07 | OFFICE_04 |
+| Inspecteur senior | 4 | 02 | OFFICE_03 |
+| Expérimenté | 6 | 02 | OFFICE_04 |
+
+Version 1.0 : les seuils (20 et 30 affaires, chapitres 04 et 07) ont été ramenés au contenu réellement jouable ;
+`ShippedStoryTests.nothingIsAnnounced` vérifie que chaque rang peut être atteint.
 
 Ces seuils remplacent, pour un joueur qui a créé son enquêteur, l'échelle 0 / 1 / 2–3 / 4–5 du mode ENQUÊTES
 (pensée pour 5 affaires). Sans enquêteur créé, le mode ENQUÊTES garde son échelle (voir DESIGN_INTEGRATION.md).
@@ -31,8 +34,7 @@ débloque au même moment. Ancienneté affichée : 3 mois de jeu par chapitre te
   DOSSIERS, CARTE BEN, puis ARCHIVES, RÉCOMPENSES, TABLEAU, COFFRE, et les objets de récompense) est une fiche posée
   sur le sous-main, avec une punaise rouge tant qu'elle n'a pas été ouverte ; un toucher ouvre sa feuille (nom,
   provenance). Étiquette « Niveau n / 4 ».
-- Rang : tampon de rang sur la fiche d'enquêteur (PNG `stamp_<rang>_rouge` quand le mot imprimé est le titre
-  affiché, sinon tampon dessiné avec le titre accordé).
+- Rang : tampon de rang sur la fiche d'enquêteur (dessiné avec le titre accordé).
 
 ## Relations
 

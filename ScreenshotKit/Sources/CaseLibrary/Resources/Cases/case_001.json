@@ -21,6 +21,9 @@
   "Quatre personnes gravitaient autour de lui ce soir-là : Sarah, son ex ; Karim, à qui il devait de l'argent ; Lucas, son meilleur ami ; Emma, avec qui il dirige le collectif photo Lumen. Toutes n'ont pas dit la vérité."
  ],
  "objective": "Alex a quitté le Levant à 21:36 pour un rendez-vous. Trouvez qui il a rejoint, et qui ment sur sa soirée.",
+ "opening": {
+  "message": "m_c_lucas_025"
+ },
  "firstLead": "Samedi, 21:36 : Alex quitte le Levant pour un rendez-vous. Que dit son téléphone juste après ?",
  "difficulty": 1,
  "durationSeconds": 480,

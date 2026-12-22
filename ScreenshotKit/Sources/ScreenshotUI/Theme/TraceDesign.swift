@@ -73,8 +73,6 @@ enum Trace {
         static let holdTrack = Color(hex: 0x2A2522)
         /// Ruled page lines, every 28 pt.
         static let ruledLine = Color(red: 52 / 255, green: 66 / 255, blue: 84 / 255, opacity: 0.12)
-        /// The seal's clear bag.
-        static let sealBag = Color(red: 220 / 255, green: 225 / 255, blue: 230 / 255, opacity: 0.18)
 
         /// Background of a small semantic label: the colour at 16 %.
         static func tint(_ color: Color) -> Color { color.opacity(0.16) }
@@ -91,44 +89,19 @@ enum Trace {
         static let text3 = ivory2
         /// The former blue accent: the red of stamps and thread, with ivory text on it.
         static let ben = red
-        static let benPressed = Color(hex: 0x8A1F18)
-        /// Links and numbers on the desk.
-        static let benText = kraft
         static let critical = redOnDesk
-        static let criticalOnDark = redOnDesk
         static let success = green
         static let successText = Color(hex: 0x86C09C)
         static let warning = Color(hex: 0xD9A441)
-        static let onFill = ivory
 
         // MARK: Older names (TRACE v2 / final V3 paper), on the V4 palette
         static let launch = desk
-        static let deskLight = Color(hex: 0x2A2119)
-        static let graphite = Color(hex: 0x2A2825)
         static let tabBar = bar
-        static let paperAged = Color(hex: 0xE3DAC4)
         static let print = photoBorder
         static let notebook = Color(hex: 0xEFE9DA)
-        static let noteYellow = postIt
         static let label = Color(hex: 0xF7F3E8)
-        static let kraftLight = Color(hex: 0xC9B387)
-        static let kraftMid = Color(hex: 0xBEA67B)
-        static let kraftSealed = Color(hex: 0x8E7D5C)
         static let kraftInk = Color(hex: 0x2B2519)
-        static let kraftLabel = Color(hex: 0x5A4C33)
-        static let inkSoft = ink2
-        static let inkFaint = Color(hex: 0x8A8174)
-        static let bone = ivory
-        static let bone2 = ivory2
-        static let bone3 = Color(hex: 0x6F6A61)
         static let stamp = red
-        static let stampOnDark = redOnDesk
-        static let stampDeep = Color(hex: 0x3A1512)
-        static let stampText = ivory
-        static let metal = staple
-        static let tape = tapeColor
-        static let ruled = Color(hex: 0x1C1A17, opacity: 0.065)
-        static let notebookRule = ruledLine
         static let marginRed = Color(hex: 0xA3261E, opacity: 0.45)
         static let highlight = Color(hex: 0xC8573F, opacity: 0.16)
         static let shadow = Color.black.opacity(0.4)
@@ -142,7 +115,6 @@ enum Trace {
         static let sans = "IBMPlexSans"
         static let sansMedium = "IBMPlexSans-Medm"
         static let sansSemibold = "IBMPlexSans-SmBld"
-        static let sansBold = "IBMPlexSans-Bold"
         static let mono = "IBMPlexMono-Regular"
         static let monoMedium = "IBMPlexMono-Medium"
         static let monoSemibold = "IBMPlexMono-SemiBold"
@@ -186,9 +158,7 @@ enum Trace {
         static let name = personName
         static let nameLarge = Font.custom(FontName.serifSemibold, size: 24, relativeTo: .title2)
         static let prose = body
-        static let proseSmall = callout
         static let quote = Font.custom(FontName.serif, size: 19, relativeTo: .body)
-        static let quoteLarge = Font.custom(FontName.serif, size: 22, relativeTo: .title3)
         static let fieldLabel = section
         static let fieldValue = Font.custom(FontName.monoSemibold, size: 12, relativeTo: .caption)
         static let fieldValueLarge = Font.custom(FontName.monoSemibold, size: 14, relativeTo: .callout)
@@ -199,7 +169,6 @@ enum Trace {
         static let monoSmall = Font.custom(FontName.mono, size: 11, relativeTo: .caption2)
         static let hand = note
         static let handSmall = Font.custom(FontName.hand, size: 18, relativeTo: .body)
-        static let ui = callout
         static let uiSmall = Font.custom(FontName.sansMedium, size: 11, relativeTo: .caption2)
         static let score = Font.custom(FontName.serifSemibold, fixedSize: 40)
         static func stamp(_ size: CGFloat) -> Font { .custom(FontName.monoBold, fixedSize: max(9, size)) }
@@ -215,7 +184,6 @@ enum Trace {
         static let button: CGFloat = 9
         /// Cards on the desk (V3 names).
         static let card: CGFloat = 12
-        static let largeCard: CGFloat = 12
         static let badge: CGFloat = 13
         static let segmented: CGFloat = 8
         static let segment: CGFloat = 8
@@ -305,9 +273,6 @@ extension View {
     func fieldLabel(_ color: Color = Trace.Colors.ink2) -> some View {
         font(Trace.Fonts.section).tracking(1.1).foregroundStyle(color).textCase(.uppercase)
     }
-
-    /// Pressed state of a tappable card: scale 0.98 + slightly darker, 90 ms.
-    func pressable() -> some View { buttonStyle(PressableStyle()) }
 }
 
 struct PaperSurface: ViewModifier {
@@ -448,25 +413,6 @@ struct Pin: View {
     }
 }
 
-/// A paperclip (outline).
-struct Paperclip: View {
-    var body: some View {
-        Canvas { context, size in
-            var p = Path()
-            let w = size.width, h = size.height
-            p.move(to: CGPoint(x: w * 0.3, y: h * 0.25))
-            p.addLine(to: CGPoint(x: w * 0.3, y: h * 0.8))
-            p.addArc(center: CGPoint(x: w * 0.5, y: h * 0.8), radius: w * 0.2, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: true)
-            p.addLine(to: CGPoint(x: w * 0.7, y: h * 0.15))
-            p.addArc(center: CGPoint(x: w * 0.5, y: h * 0.15), radius: w * 0.2, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: true)
-            p.addLine(to: CGPoint(x: w * 0.3, y: h * 0.65))
-            context.stroke(p, with: .color(Trace.Colors.staple), style: StrokeStyle(lineWidth: 2, lineCap: .round))
-        }
-        .frame(width: 16, height: 40)
-        .accessibilityHidden(true)
-    }
-}
-
 /// A print: `photoBorder` edge (`border` pt, three times more at the bottom for a caption), the
 /// print shadow; an optional handwritten caption in the bottom margin.
 struct PhotoPrint<Content: View>: View {
@@ -542,27 +488,6 @@ struct StampMark: View {
     }
 }
 
-/// A small state label (V3 layouts on the desk): symbol + text in a tinted capsule.
-struct StatusBadge: View {
-    let text: String
-    var color: Color = Trace.Colors.kraft
-    var symbol: String? = nil
-
-    var body: some View {
-        HStack(spacing: 5) {
-            if let symbol { Text(verbatim: symbol) }
-            Text(text).lineLimit(1).minimumScaleFactor(0.8)
-        }
-        .font(.custom(Trace.FontName.sansSemibold, size: 12, relativeTo: .caption))
-        .foregroundStyle(color)
-        .padding(.horizontal, 10)
-        .frame(minHeight: Trace.Height.badge)
-        .background(Capsule().fill(color.opacity(0.16)))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(text))
-    }
-}
-
 /// A stamp that falls (§5): scale 1.35 → 1 in 180 ms, then a 60 ms settle; rigid haptic. With
 /// reduced motion it just appears.
 struct FallingStamp: View {
@@ -598,82 +523,6 @@ struct FallingStamp: View {
 
 // MARK: - Fields, meters, labels
 
-/// LABEL / VALUE on a card line.
-struct FieldRow: View {
-    let label: String
-    let value: String
-    var valueColor: Color = Trace.Colors.text
-    var divider = true
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(label).font(Trace.Fonts.caption).foregroundStyle(Trace.Colors.text2)
-            Text(value).font(Trace.Fonts.callout).foregroundStyle(valueColor)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 8)
-        .overlay(alignment: .bottom) { if divider { Rectangle().fill(Trace.Colors.line).frame(height: 1) } }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// Label ........ value on one line (report, forms).
-struct LedgerRow: View {
-    let label: String
-    let value: String
-    var valueColor: Color = Trace.Colors.text
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(label).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.text2)
-            Spacer(minLength: 12)
-            Text(value).font(Trace.Fonts.data).foregroundStyle(valueColor).multilineTextAlignment(.trailing)
-        }
-        .frame(minHeight: Trace.Height.row)
-        .overlay(alignment: .bottom) { Rectangle().fill(Trace.Colors.line).frame(height: 1) }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// Difficulty: n filled dots out of 5, then « n/5 ».
-struct DifficultyMeter: View {
-    let level: Int
-    var color: Color = Trace.Colors.benText
-
-    var body: some View {
-        HStack(spacing: 4) {
-            ForEach(0..<5, id: \.self) { i in
-                Circle()
-                    .fill(i < level ? color : Trace.Colors.surface3)
-                    .frame(width: 7, height: 7)
-            }
-            Text(verbatim: "\(level)/5").font(Trace.Fonts.data).foregroundStyle(Trace.Colors.text2).padding(.leading, 4)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(L10n.f("a11y.difficulty", level)))
-    }
-}
-
-/// A small paper label glued on a piece (« P.04 Golf 22:08 »): Plex Mono on `label` paper, ink,
-/// a slight tilt.
-struct EvidenceLabel: View {
-    let text: String
-    var seed: String = ""
-
-    var body: some View {
-        Text(text)
-            .font(Trace.Fonts.pieceNumber)
-            .foregroundStyle(Trace.Colors.ink)
-            .lineLimit(1)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 3)
-            .background(Trace.Colors.label)
-            .shadow(color: .black.opacity(0.2), radius: 1.5, y: 1)
-            .tilt(seed.isEmpty ? text : seed)
-    }
-}
-
 /// A handwritten note (Caveat, `pen` blue) — only the player's notes, Lacaze's and the thread's
 /// words, never information the player needs; its words are also in the VoiceOver label.
 struct Handwritten: View {
@@ -693,27 +542,6 @@ struct Handwritten: View {
 
 // MARK: - Buttons (ActionButton, §5)
 
-/// The former ink button: the main action (ben).
-struct InkButtonStyle: ButtonStyle {
-    var height: CGFloat = 56
-    var fill: Color = Trace.Colors.ben
-    var text: Color = Trace.Colors.onFill
-
-    func makeBody(configuration: Configuration) -> some View {
-        CTAButtonStyle(kind: .primary, height: height).makeBody(configuration: configuration)
-    }
-}
-
-/// The former paper button: a secondary action (surface2), or tertiary (outlined).
-struct PaperButtonStyle: ButtonStyle {
-    var height: CGFloat = 54
-    var outlined = false
-
-    func makeBody(configuration: Configuration) -> some View {
-        CTAButtonStyle(kind: outlined ? .tertiary : .outline, height: height).makeBody(configuration: configuration)
-    }
-}
-
 /// Pressed state of any tappable card: scale 0.98 + slightly darker, 90 ms.
 struct PressableStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
@@ -725,60 +553,6 @@ struct PressableStyle: ButtonStyle {
 }
 
 // MARK: - Segmented control (NotebookTab, modes)
-
-/// A segmented control (§5 NotebookTab): 40 pt segments in a `surface` track (radius 12), the
-/// active one on `surface3` (radius 9) with `text`/600; the background slides from one to the
-/// other (250 ms spring). Each segment has a 44 pt target. The former divider tabs.
-struct DividerTabs<Value: Hashable>: View {
-    let tabs: [(value: Value, label: String)]
-    @Binding var selection: Value
-    var identifier: String? = nil
-    var sheetColor: Color = Trace.Colors.surface
-    /// A count shown after each label (Plex Mono 10), by index; nil = none.
-    var counts: [Int?] = []
-    @Namespace private var slider
-
-    var body: some View {
-        HStack(spacing: 0) {
-            ForEach(Array(tabs.enumerated()), id: \.offset) { index, tab in
-                let active = tab.value == selection
-                Button {
-                    withAnimation(Trace.Motion.tab) { selection = tab.value }
-                    Haptics.selection()
-                } label: {
-                    HStack(spacing: 5) {
-                        Text(tab.label)
-                            .font(active ? .custom(Trace.FontName.sansSemibold, size: 14, relativeTo: .subheadline)
-                                         : .custom(Trace.FontName.sans, size: 14, relativeTo: .subheadline))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                        if index < counts.count, let count = counts[index] {
-                            Text(verbatim: "\(count)")
-                                .font(.custom(Trace.FontName.monoSemibold, fixedSize: 10))
-                                .foregroundStyle(Trace.Colors.text2)
-                        }
-                    }
-                    .foregroundStyle(active ? Trace.Colors.text : Trace.Colors.text2)
-                    .frame(maxWidth: .infinity, minHeight: Trace.Height.segment)
-                    .background {
-                        if active {
-                            RoundedRectangle(cornerRadius: Trace.Radius.segment, style: .continuous)
-                                .fill(Trace.Colors.surface3)
-                                .matchedGeometryEffect(id: "segment", in: slider)
-                        }
-                    }
-                    .frame(minHeight: Trace.Height.hit)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(active ? .isSelected : [])
-                .accessibilityIdentifier(identifier.map { "\($0).\(index)" } ?? "")
-            }
-        }
-        .padding(2)
-        .background(RoundedRectangle(cornerRadius: Trace.Radius.segmented, style: .continuous).fill(Trace.Colors.surface))
-    }
-}
 
 // MARK: - Tab bar
 

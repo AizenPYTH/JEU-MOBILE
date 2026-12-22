@@ -33,13 +33,8 @@ final class TutorialCoach {
         case firstPiece = "tip_first_piece"
     }
 
-    /// Former flag of the three-bubble tutorial (cleared by `replay()` too).
-    static let seenKey = "conclude.tutorialSeen"
     private static let legacyKeys = ["conclude.tutorialSeen", "conclude.tutorial.nudge",
                                      "conclude.tutorial.done1", "conclude.tutorial.done2", "conclude.tutorial.done3"]
-
-    /// Kept for callers; tips no longer depend on the time left.
-    static let minimumRemaining: Double = 0
 
     /// The #001 bubbles run in this session (case #001, tips not seen yet).
     let enabled: Bool
@@ -127,9 +122,6 @@ final class TutorialCoach {
         Self.setSeen(.firstPiece)
         return [L10n.t("tip.firstPiece")]
     }
-
-    /// The former 90 s nudge: gone (V3 §7, « aucun autre texte d'aide »).
-    func shouldNudge(elapsed: Double, pieces: Int) -> Bool { false }
 
     // MARK: State
 

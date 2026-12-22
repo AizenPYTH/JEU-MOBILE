@@ -11,6 +11,10 @@
     "Son téléphone est sur votre bureau. Est-ce qu'il dit vrai ?"
   ],
   "objective": "Vérifiez l'alibi de Léo : était-il chez lui, à Villeneuve-d'Ascq, entre 00h30 et 01h30 ?",
+  "opening": {
+    "message": "m2_g13",
+    "excerpt": "La police m'a appelé ce matin. Ils demandaient qui s'était embrouillé avec Dylan…"
+  },
   "difficulty": 1,
   "durationSeconds": 300,
   "challengeDurations": {

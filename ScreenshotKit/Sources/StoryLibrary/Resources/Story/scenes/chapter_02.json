@@ -1366,7 +1366,7 @@
     },
     {
       "id": "S02-04",
-      "title": "Cent quatorze",
+      "title": "Archives",
       "location": "ENV_BEN_ARCHIVES",
       "place": "BEN · ARCHIVES · 20:10",
       "participants": [
@@ -1697,18 +1697,18 @@
         {
           "id": "c_where",
           "speaker": "colette",
-          "text": "Allée F. Je sais où il est.",
+          "text": "Allée F. Je l'ai ressorti ce soir.",
           "emotion": "neutral"
         },
         {
           "id": "c_request",
           "speaker": "colette",
-          "text": "Pour l'ouvrir, il me faut une demande signée du commandant.",
+          "text": "Une seule feuille. Bellec jurait n'avoir rien vu. On l'avait cru.",
           "emotion": "neutral",
           "choices": [
             {
               "id": "c02_ask_lacaze",
-              "text": "Je la demanderai demain à Lacaze.",
+              "text": "Il faudrait y joindre le dossier Varin.",
               "kind": "narrative",
               "shot": {
                 "kind": "overShoulder",
@@ -1771,13 +1771,13 @@
         {
           "id": "p_ask",
           "speaker": "player",
-          "text": "Je la demanderai demain à Lacaze.",
+          "text": "Il faudrait y joindre le dossier Varin.",
           "next": "c_tomorrow"
         },
         {
           "id": "c_tomorrow",
           "speaker": "colette",
-          "text": "Demain, alors. Il reste ici.",
+          "text": "Lacaze a signé tout à l'heure. Il savait que vous descendriez.",
           "emotion": "neutral",
           "shot": {
             "kind": "closeUp",
@@ -1794,7 +1794,7 @@
         {
           "id": "c_exists",
           "speaker": "colette",
-          "text": "Il existe.",
+          "text": "Il existe. Et ce soir, il sert.",
           "emotion": "neutral",
           "shot": {
             "kind": "closeUp",
@@ -1805,20 +1805,27 @@
         {
           "id": "c_aside",
           "speaker": "colette",
-          "text": "Je le garde de côté. Le soir, personne ne descend.",
+          "text": "Oui. Ça se passe de commentaire.",
           "emotion": "warm"
         },
         {
           "id": "c_nobody",
           "speaker": "colette",
-          "text": "Personne ne l'a demandé en sept ans. Vous êtes {g:le premier|la première|la première personne}.",
+          "text": "Personne ne l'avait demandé en sept ans. Vous êtes {g:le premier|la première|la première personne}.",
           "emotion": "neutral"
         },
         {
           "id": "c_light",
           "speaker": "colette",
-          "text": "Il est léger.",
-          "emotion": "neutral"
+          "text": "Il était léger. Avec votre rapport, il ne l'est plus.",
+          "emotion": "neutral",
+          "next": "c_end"
+        },
+        {
+          "id": "c_end",
+          "speaker": "colette",
+          "text": "Cette fois, c'est classé. Bonne nuit, {player.lastName}.",
+          "emotion": "warm"
         }
       ]
     }

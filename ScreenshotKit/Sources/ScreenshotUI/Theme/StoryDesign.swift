@@ -12,16 +12,10 @@ extension Trace {
         static let paper = Trace.Colors.paper
         static let card = Trace.Colors.paperCard
         static let ink = Trace.Colors.ink
-        static let inkSecondary = Trace.Colors.ink2
         static let rule = Trace.Colors.ink.opacity(0.14)
         static let folder = Trace.Colors.kraft
-        static let folderLight = Trace.Colors.kraftLight
         // Older names, kept for callers: now paper and ink.
-        static let alibiPaper = Trace.Colors.paperCard
-        static let alibiInk = Trace.Colors.ink
-        static let alibiInkSecondary = Trace.Colors.ink2
         static let kraftInk = Trace.Colors.ink
-        static let greyStamp = Trace.Colors.ink2
         static let selection = Trace.Colors.paperSelected
         /// The dialogue on its sheet; the player's own lines in ink2 (italic).
         static let dialogue = Trace.Colors.ink
@@ -36,16 +30,10 @@ extension Trace {
         static let deskRule = Trace.Colors.ivory.opacity(0.28)
 
         // The lamp's pool for every mode (V4 `deskLamp`).
-        static let deskInvestigations: [Color] = Trace.Colors.deskLamp
-        static let deskAlibi: [Color] = Trace.Colors.deskLamp
-        static let deskStory: [Color] = Trace.Colors.deskLamp
-        static let deskMain: [Color] = Trace.Colors.deskLamp
     }
 
     // Type (V4 §2 « Typographie »).
     enum StoryFonts {
-        static let h1 = Font.custom(FontName.serifSemibold, size: 30, relativeTo: .largeTitle)
-        static let h1Hero = Font.custom(FontName.serifSemibold, size: 32, relativeTo: .largeTitle)
         static let h2 = Font.custom(FontName.serifSemibold, size: 24, relativeTo: .title)
         static let h3 = Font.custom(FontName.serifSemibold, size: 20, relativeTo: .title3)
         /// Short capital labels: Plex Mono 11/700 (use with tracking and caps: `StoryLabel`).
@@ -56,7 +44,6 @@ extension Trace {
         static let technical = Font.custom(FontName.monoSemibold, size: 12, relativeTo: .caption)
         /// A line of the interview report: Newsreader 20 (19–22 with the subtitle size).
         static let dialogue = Font.custom(FontName.serif, size: 20, relativeTo: .title3)
-        static let dialogueQuestion = Font.custom(FontName.serif, size: 19, relativeTo: .title3)
         static let dialogueName = Font.custom(FontName.monoBold, size: 12, relativeTo: .caption)
         static let dialogueRole = Font.custom(FontName.sans, size: 12, relativeTo: .caption)
         static let choice = Font.custom(FontName.sans, size: 16, relativeTo: .body)
@@ -105,18 +92,6 @@ struct StoryLabel: View {
     var body: some View {
         Text(text)
             .fieldLabel(color)
-    }
-}
-
-/// A state stamped on a sheet (NOUVEAU, CLASSÉ…): the code stamp (red 2 pt frame, Plex Mono,
-/// −8°), in `color`.
-struct StateStamp: View {
-    let text: String
-    var color: Color = Trace.Colors.red
-    var size: CGFloat = 12
-
-    var body: some View {
-        StampMark(text: text, color: color, size: size)
     }
 }
 

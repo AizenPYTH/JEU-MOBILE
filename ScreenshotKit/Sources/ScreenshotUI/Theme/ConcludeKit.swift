@@ -10,20 +10,10 @@ import UIKit
 extension Trace.Colors {
     /// A selected paper card.
     static let paperSelected = Color(hex: 0xF0E9D8)
-    /// The white border of a print.
-    static let printWhite = photoBorder
     /// Secondary ink on paper.
     static let inkMid = Color(hex: 0x3A3631)
-    /// Secondary text on the desk.
-    static let boneMid = ivoryMid
     /// Background of an identity photo and of its initials.
     static let benBlue = photoBg
-    /// The player's handwriting.
-    static let handInk = pen
-    /// Text on a red fill.
-    static let criticalText = ivory
-    static let deskWarm = Color(hex: 0x3A2D20)
-    static let deskDeep = Color(hex: 0x100D0A)
 }
 
 extension Trace.Fonts {
@@ -31,8 +21,6 @@ extension Trace.Fonts {
     static let cta = Font.custom(Trace.FontName.sansSemibold, size: 16, relativeTo: .body)
     /// A short capital label: Plex Mono 11/700.
     static let kicker = Font.custom(Trace.FontName.monoBold, size: 11, relativeTo: .caption)
-    /// Screen title: Newsreader 30/600.
-    static let monoTitle = Font.custom(Trace.FontName.serifSemibold, size: 30, relativeTo: .title)
     /// Plex Sans 15/600: names in a row, verbs, values.
     static let monoStrong = Font.custom(Trace.FontName.sansSemibold, size: 15, relativeTo: .subheadline)
     /// Links: Plex Sans 15.
@@ -40,7 +28,6 @@ extension Trace.Fonts {
     /// Interface text: Plex Sans 16.
     static let uiBody = Font.custom(Trace.FontName.sans, size: 16, relativeTo: .body)
     /// A line in Newsreader 26.
-    static let tagline = Font.custom(Trace.FontName.serif, size: 26, relativeTo: .title)
     /// Newsreader titles.
     static func serifTitle(_ size: CGFloat) -> Font { .custom(Trace.FontName.serifSemibold, size: size, relativeTo: .title2) }
 }
@@ -245,27 +232,6 @@ struct BenHoldButton: View {
     }
 }
 
-/// ReportCard (§5): a caption label and a data value (19/500) in its semantic colour.
-struct ReportCard: View {
-    let label: String
-    let value: String
-    var color: Color = Trace.Colors.text
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(Trace.Fonts.caption).foregroundStyle(Trace.Colors.text2)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(value).font(.custom(Trace.FontName.monoMedium, size: 19, relativeTo: .title3)).foregroundStyle(color)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .benCard()
-        .accessibilityElement(children: .combine)
-    }
-}
-
 // MARK: - Logo (§H)
 
 /// The app-icon tile (screens 01 and Paramètres › À propos). Never recoloured, never animated
@@ -287,20 +253,6 @@ struct LogoTile: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(Brand.full))
         .accessibilityAddTraits(.isImage)
-    }
-}
-
-/// The logo mention (V3: « CONCLUDE : ENQUÊTES » in Plex Mono 15/600, no paper banner).
-struct LogoWordmark: View {
-    var width: CGFloat = 330
-
-    var body: some View {
-        Group {
-            LogoText()
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(Brand.full))
-        .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -532,12 +484,4 @@ struct PostItNote: View {
 
 // MARK: - Motion
 
-/// True when either the system or the game asks for reduced motion.
-struct ReducedMotionReader<Content: View>: View {
-    @Environment(\.accessibilityReduceMotion) private var system
-    @AppStorage(Preferences.reduceMotionKey) private var app = false
-    let content: (Bool) -> Content
-
-    var body: some View { content(system || app) }
-}
 #endif

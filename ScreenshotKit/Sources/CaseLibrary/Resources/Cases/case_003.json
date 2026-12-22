@@ -21,6 +21,9 @@
   "Jeanne vous confie son téléphone : sa soirée y est entière, heure par heure."
  ],
  "objective": "Paul n'est pas tombé seul. Établir qui l'a rejoint sur l'escalier de la plage, entre 2h10 et 2h20.",
+ "opening": {
+  "message": "m_paul_0201"
+ },
  "firstLead": "Tous disent avoir dormi. Qui écrivait encore, vers 2h du matin ?",
  "difficulty": 2,
  "durationSeconds": 480,

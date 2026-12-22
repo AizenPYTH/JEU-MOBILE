@@ -785,15 +785,6 @@ struct DossierView: View {
 // MARK: - Mission card (desk)
 
 extension View {
-    /// A `surface` card with a 3 pt ben rule on its left edge (the ALIBI briefing's statement, on
-    /// the desk).
-    func missionCard() -> some View {
-        let shape = RoundedRectangle(cornerRadius: Trace.Radius.card, style: .continuous)
-        return background(alignment: .leading) { Trace.Colors.ben.frame(width: 3) }
-            .background(Trace.Colors.surface)
-            .clipShape(shape)
-            .overlay(shape.strokeBorder(Trace.Colors.line, lineWidth: 1))
-    }
 }
 
 // MARK: - Pieces of the sheet

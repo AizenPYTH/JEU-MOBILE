@@ -164,11 +164,6 @@ struct AccusationView: View {
     }
 }
 
-/// A suspect sheet opened from a list (the case file's suspects).
-struct SuspectSheetID: Identifiable {
-    let id: SuspectID
-}
-
 /// PinnedSuspect (V4 §3): a print (photoBorder edge, 176 pt photo, the name in Plex Sans 17/600 ink
 /// and the relation in ink2 on its bottom margin) with a pin on top. Normal: a small deterministic
 /// rotation (±2°, the handoff's value for this component; none with « Augmenter le contraste »),
@@ -234,69 +229,6 @@ private struct PinnedSuspect: View {
         var hash: UInt64 = 1469598103934665603
         for byte in seed.utf8 { hash = (hash ^ UInt64(byte)) &* 1099511628211 }
         return (Double(hash % 1000) / 1000 * 2 - 1) * 2
-    }
-}
-
-/// Hold to confirm with separate VoiceOver activation (the ALIBI verdict's former hold), on the V4
-/// hold: track #2A2522, filled in red from left to right while held (linear, 1.6 s); released
-/// early, it empties in 250 ms and nothing is sent. Light haptic at the start, rigid at the end.
-/// Assistive technologies: the default action calls `onActivate` (the caller confirms), the named
-/// action `actionName` concludes directly.
-struct ConclusionHoldButton: View {
-    let title: String
-    let enabled: Bool
-    let actionName: String
-    let onActivate: () -> Void
-    let onComplete: () -> Void
-
-    @State private var progress: CGFloat = 0
-    @State private var done = false
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: Trace.Radius.button, style: .continuous)
-        Text(title)
-            .font(Trace.Fonts.cta)
-            .multilineTextAlignment(.center)
-            .lineLimit(2)
-            .minimumScaleFactor(0.8)
-            .foregroundStyle(enabled ? Trace.Colors.ivory : Trace.Colors.ivory2)
-            .padding(.horizontal, Trace.Spacing.l)
-            .padding(.vertical, Trace.Spacing.s + 2)
-            .frame(maxWidth: .infinity, minHeight: Trace.Height.hold)
-            .background(alignment: .leading) {
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Trace.Colors.holdTrack
-                        Trace.Colors.redOnDesk.frame(width: geo.size.width * progress)
-                    }
-                }
-            }
-            .clipShape(shape)
-            .contentShape(shape)
-            .onLongPressGesture(minimumDuration: Trace.Motion.holdToClose, maximumDistance: 40) {
-                guard enabled, !done else { return }
-                done = true
-                Haptics.rigid()
-                onComplete()
-            } onPressingChanged: { pressing in
-                guard enabled, !done else { return }
-                if pressing {
-                    Haptics.light()
-                    withAnimation(.linear(duration: Trace.Motion.holdToClose)) { progress = 1 }
-                } else {
-                    withAnimation(.easeOut(duration: 0.25)) { progress = 0 }
-                }
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(title))
-            .accessibilityHint(Text(L10n.t("a11y.holdHint")))
-            .accessibilityAddTraits(.isButton)
-            .accessibilityAction { if enabled { onActivate() } }
-            .accessibilityAction(named: Text(actionName)) {
-                guard enabled, !done else { return }
-                done = true
-                onComplete()
-            }
     }
 }
 
@@ -980,6 +912,8 @@ struct ResultView: View {
                 Button(L10n.t("result.fileCase")) { file(.file) }
                     .buttonStyle(CTAButtonStyle())
                     .accessibilityIdentifier("result.file")
+                ShareResultLink(title: caseFile.title, verdict: verdict,
+                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds)
             } else if revealed {
                 // The solution was read: the case can only be filed (unsolved), not replayed at once.
                 Button(L10n.t("result.fileCase")) { file(.fileAnyway) }
@@ -1017,6 +951,23 @@ struct ResultView: View {
             withAnimation(.easeIn(duration: 0.6)) { sheetDown = true }
         }
         withAnimation(.easeOut(duration: 0.15)) { filing = action }
+    }
+}
+
+/// « Partager mon résultat »: a short text (the case's title, the time, the mark) for the system's
+/// share sheet. Never the culprit, never a clue.
+struct ShareResultLink: View {
+    let title: String
+    let verdict: Verdict
+    let timeUsed: Int
+
+    var body: some View {
+        ShareLink(item: L10n.f("share.text", title.capitalizedFirst, PhoneFormat.countdown(Double(max(0, timeUsed))), verdict.score)) {
+            Label(L10n.t("share.button"), systemImage: "square.and.arrow.up")
+        }
+        .buttonStyle(TextLinkStyle())
+        .frame(maxWidth: .infinity)
+        .accessibilityIdentifier("result.share")
     }
 }
 

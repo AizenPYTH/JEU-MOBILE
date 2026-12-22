@@ -3,9 +3,8 @@ import XCTest
 /// Plays CONCLUDE : ENQUÊTES on a simulator, like a player would, and keeps a screenshot of every
 /// step (published by CI on the `ci/ui-screenshots` branch).
 ///
-/// First launch (UX V3 handoff §7): Lancement → Première impression → Qui enquête ? → Dossier #001 →
-/// ouverture → téléphone with its tips → « + Verser au dossier » → Carnet → conclure → vérification →
-/// rapport → affectation → Bureau. Then, as a returning player: the apps, the search, pause and
+/// First launch (1.0): Lancement → one screen → ouverture → téléphone with its tips → « + Verser au
+/// dossier » → Carnet → conclure → vérification → rapport → Qui enquête ? → affectation → Bureau. Then, as a returning player: the apps, the search, pause and
 /// resume, the challenge levels, the map, the opening of cases #002–#005, time up and a wrong
 /// conclusion with « Reprendre l'enquête ».
 final class MainFlowTests: XCTestCase {
@@ -281,16 +280,10 @@ final class MainFlowTests: XCTestCase {
         }
     }
 
-    /// From the briefing to the phone: the opening transition (automatic unlock for #001; the lock
-    /// screen of cases #002–#005 waits for the player).
+    /// From the briefing to the phone: the opening (one notification, 3 s) hands over by itself.
     private func openPhone(_ what: String = "Ouvrir le téléphone") {
         tapWhenReady(element("intro.start"), what)
-        let timer = element("phone.timer")
-        let unlock = element("opening.unlock")
-        if !timer.waitForExistence(timeout: 5), unlock.waitForExistence(timeout: 3) {
-            tapWhenReady(unlock, "déverrouiller")
-        }
-        wait(timer, 10, "le téléphone de l'enquête")
+        wait(element("phone.timer"), 15, "le téléphone de l'enquête")
     }
 
     private func startCase() {
@@ -318,45 +311,25 @@ final class MainFlowTests: XCTestCase {
         confirm.tap()
     }
 
-    // MARK: - First launch: 4 taps to the phone, the tutorial of #001, the assignment
+    // MARK: - First launch: 1 tap to the phone, the tutorial of #001, the assignment
 
     func testFirstLaunchToTheBureau() {
         app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show"]
         app.launch()
 
-        // 01 · Launch, then 00 · Première impression: five steps light up, the line, [Commencer] at 4.5 s.
-        wait(element("first.impression"), 20, "première impression")
+        // One screen: the context, the mission, one button. One tap to the phone of #001.
+        wait(element("first.view"), 20, "premier écran")
+        let launched = Date()
+        let start = wait(element("first.start"), 8, "[Ouvrir son téléphone]")
+        XCTAssertFalse(element("who.continue").exists, "Le choix de l'enquêteur vient après la première affaire")
         sleep(1)
-        snap("F01a-premiere-impression-debut")
-        // A tap anywhere shows the final state at once (§6-00).
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
-        let line = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "À vous de conclure")).firstMatch
-        wait(line, 6, "la phrase « Un téléphone. Une disparition. À vous de conclure. »")
-        let start = wait(element("first.start"), 8, "[Commencer]")
-        sleep(1)
-        snap("F01b-premiere-impression")
-        XCTAssertFalse(element("title.start").exists, "Plus d'écran titre")
-
-        // 03 · Who investigates: Élise preselected, no service number, no rank.
-        tap(start, "Commencer", expecting: element("who.continue"))
-        let elise = element("who.elise")
-        XCTAssertTrue(elise.isSelected, "Élise est présélectionnée")
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'BEN-0'")).firstMatch.exists, "Aucun matricule avant l'affectation")
-        snap("F02-qui-enquete")
-        tapWhenReady(element("who.vincent"), "Vincent")
-        XCTAssertTrue(element("who.vincent").isSelected, "Vincent choisi")
-        snap("F03-vincent")
-        tapWhenReady(elise, "Élise")
-
-        // 04 · The briefing of #001: the mission and the three steps.
-        tap(element("who.continue"), "Continuer", expecting: element("intro.start"))
-        sleep(1)
-        snap("F04-briefing")
-        XCTAssertFalse(element("challenge.expert").exists, "Pas de choix de niveau à la première partie")
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'BEN-0'")).firstMatch.exists)
-
-        // The opening (automatic unlock), then the phone: bubble 1 under Messages.
-        openPhone()
+        snap("F01-premier-ecran")
+        start.tap()
+        wait(element("opening.view"), 5, "l'ouverture")
+        usleep(900_000)
+        snap("F02-ouverture")
+        wait(element("phone.timer"), 10, "le téléphone de l'enquête")
+        XCTAssertTrue(Date().timeIntervalSince(launched) < 30, "Le téléphone en moins de 30 s")
         XCTAssertTrue(secondsLeft() >= 8 * 60 - 8, "Le chrono démarre quand le téléphone est en main (\(secondsLeft()) s)")
         let bubble1 = wait(element("coach.bubble.1"), 6, "bulle 1 EXPLORER")
         snap("F05-telephone-bulle-1")
@@ -412,12 +385,22 @@ final class MainFlowTests: XCTestCase {
         scrollTo(fileIt)
 
         // 12 · Assignment (once), then 13 · the Bureau.
-        tap(fileIt, "Classer le dossier", expecting: element("assignment.desk"), timeout: 10)
+        XCTAssertTrue(element("result.share").exists, "Partager mon résultat")
+        tap(fileIt, "Classer le dossier", expecting: element("who.continue"), timeout: 10)
+        let elise = element("who.elise")
+        XCTAssertTrue(elise.isSelected, "Élise est présélectionnée")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'BEN-0'")).firstMatch.exists, "Aucun matricule avant l'affectation")
+        snap("F14b-qui-enquete")
+        tapWhenReady(element("who.vincent"), "Vincent")
+        XCTAssertTrue(element("who.vincent").isSelected, "Vincent choisi")
+        tapWhenReady(elise, "Élise")
+        tap(element("who.continue"), "Continuer", expecting: element("assignment.desk"), timeout: 10)
         sleep(2)
         snap("F15-affectation")
         tap(element("assignment.desk"), "Aller au Bureau", expecting: element("mode.investigations"))
         sleep(1)
         snap("F16-bureau")
+        XCTAssertTrue(element("desk.next").exists, "L'affaire suivante est proposée")
         bureau()
 
         // The profile now shows the service number and the rank.
@@ -808,11 +791,12 @@ final class MainFlowTests: XCTestCase {
                 if n == 1 { snap("B\(n)0b-\(item.id)-autre-enquete-en-cours") }
                 tapWhenReady(element("start.confirmReplace"), "Commencer quand même \(item.id)")
             }
-            let unlock = wait(element("opening.unlock"), 8, "écran verrouillé de \(item.id)")
-            sleep(1)
-            snap("B\(n)1-\(item.id)-verrouille")
-            XCTAssertFalse(element("phone.timer").exists, "Le chrono ne tourne pas avant le déverrouillage")
-            tap(unlock, "déverrouiller \(item.id)", expecting: element("phone.timer"))
+            let opening = wait(element("opening.view"), 8, "ouverture de \(item.id)")
+            usleep(800_000)
+            snap("B\(n)1-\(item.id)-ouverture")
+            // A tap skips it (it also ends by itself).
+            if opening.exists { opening.tap() }
+            wait(element("phone.timer"), 8, "téléphone de \(item.id)")
             XCTAssertTrue(secondsLeft() >= 8 * 60 - 6, "Le chrono démarre au déverrouillage (\(secondsLeft()) s)")
             dismissUrgentBanner()
             snap("B\(n)2-\(item.id)-accueil-telephone")
@@ -1090,12 +1074,7 @@ final class MainFlowTests: XCTestCase {
         snap("A2-alibi-dossier")
 
         tapWhenReady(element("alibi.briefingStart"), "Commencer la vérification")
-        let timer = element("phone.timer")
-        let unlock = element("opening.unlock")
-        if !timer.waitForExistence(timeout: 5), unlock.waitForExistence(timeout: 3) {
-            tapWhenReady(unlock, "déverrouiller")
-        }
-        wait(timer, 10, "le téléphone de la vérification")
+        wait(element("phone.timer"), 15, "le téléphone de la vérification")
         XCTAssertTrue(secondsLeft() <= 5 * 60 && secondsLeft() > 4 * 60, "Une vérification dure 5 min (\(secondsLeft()) s)")
         dismissUrgentBanner()
         snap("A3-alibi-telephone")

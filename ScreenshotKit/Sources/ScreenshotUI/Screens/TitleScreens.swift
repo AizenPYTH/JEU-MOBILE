@@ -24,38 +24,31 @@ private enum WhoLayout {
     /// Tilts of the print not chosen (≤ 1.5°, V4 §2).
     static let tiltElise: Double = -1.2
     static let tiltVincent: Double = 1.2
-    /// Photo A / B (from the profile): 72 pt prints.
-    static let appearancePrint: CGFloat = 72
 }
 
 // MARK: - Qui enquête ?
 
 /// « Qui enquête ? » (UX V3 §7 step 2, simplified): one choice screen and its confirmation. On the
 /// desk, the two investigators of the BEN as stapled prints (portrait, name in Newsreader on the
-/// white margin), the current one preselected (Élise on a first launch). The chosen print lies
+/// white margin), the current one preselected (Élise by default). The chosen print lies
 /// straight, lifted, pinned in red with a red rule and « ✓ CHOISIE » under it; the other is slightly
-/// tilted, at 55 %. No service number, no rank here. Opened from the profile (`allowsAppearance`), it
-/// also offers the photo A / B of the chosen investigator, and saves instead of continuing.
+/// tilted, at 55 %. No service number, no rank here. Shown once after the first case, without a way
+/// back (`onBack` nil); opened from the profile, it saves instead of continuing.
 struct WhoInvestigatesScreen: View {
     let initial: PlayerIdentity
-    let allowsAppearance: Bool
     let onContinue: (PlayerIdentity) -> Void
-    let onBack: () -> Void
+    let onBack: (() -> Void)?
 
     @State private var selected: PlayerID
-    @State private var appearance: Appearance
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
 
-    init(initial: PlayerIdentity, allowsAppearance: Bool,
-         onContinue: @escaping (PlayerIdentity) -> Void, onBack: @escaping () -> Void) {
+    init(initial: PlayerIdentity, onContinue: @escaping (PlayerIdentity) -> Void, onBack: (() -> Void)? = nil) {
         self.initial = initial
-        self.allowsAppearance = allowsAppearance
         self.onContinue = onContinue
         self.onBack = onBack
         _selected = State(initialValue: initial.id)
-        _appearance = State(initialValue: initial.appearance)
     }
 
     private var noMotion: Bool { systemReduceMotion || appReduceMotion }
@@ -63,20 +56,18 @@ struct WhoInvestigatesScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                BackLink(title: L10n.t("common.back"), identifier: "who.back", action: onBack)
-                Spacer()
+            if let onBack {
+                HStack {
+                    BackLink(title: L10n.t("common.back"), identifier: "who.back", action: onBack)
+                    Spacer()
+                }
+                .padding(.horizontal, Trace.Spacing.l)
             }
-            .padding(.horizontal, Trace.Spacing.l)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     header
                     prints
                         .padding(.top, Trace.Spacing.xxl + Trace.Spacing.s)
-                    if allowsAppearance {
-                        appearancePicker
-                            .padding(.top, Trace.Spacing.xxl)
-                    }
                     Text(L10n.t("who.note"))
                         .font(Trace.Fonts.callout)
                         .foregroundStyle(Trace.Colors.ivoryMid)
@@ -88,8 +79,8 @@ struct WhoInvestigatesScreen: View {
                 .padding(.bottom, Trace.Spacing.m)
             }
             .scrollBounceBehavior(.basedOnSize)
-            Button(allowsAppearance ? L10n.t("who.save") : L10n.f("who.continueWith", selected.firstName)) {
-                onContinue(PlayerIdentity(id: selected, appearance: appearance))
+            Button(onBack != nil ? L10n.t("who.save") : L10n.f("who.continueWith", selected.firstName)) {
+                onContinue(PlayerIdentity(id: selected, appearance: initial.appearance))
             }
             .buttonStyle(CTAButtonStyle(kind: .primary))
             .accessibilityIdentifier("who.continue")
@@ -107,7 +98,7 @@ struct WhoInvestigatesScreen: View {
                 .foregroundStyle(Trace.Colors.ivory)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(allowsAppearance ? L10n.t("who.subtitleEdit") : L10n.t("who.subtitle"))
+            Text(onBack != nil ? L10n.t("who.subtitleEdit") : L10n.t("who.subtitle"))
                 .font(Trace.Fonts.body)
                 .foregroundStyle(Trace.Colors.ivoryMid)
                 .fixedSize(horizontal: false, vertical: true)
@@ -134,8 +125,7 @@ struct WhoInvestigatesScreen: View {
 
     private func choice(_ id: PlayerID) -> some View {
         let isChosen = id == selected
-        // Appearance A on the prints; the chosen photo when it can be changed here.
-        let shown = PlayerIdentity(id: id, appearance: allowsAppearance && isChosen ? appearance : .a)
+        let shown = PlayerIdentity(id: id, appearance: .a)
         return Button {
             choose(id)
         } label: {
@@ -162,44 +152,6 @@ struct WhoInvestigatesScreen: View {
         guard id != selected else { return }
         Haptics.selection()
         selected = id
-    }
-
-    /// « Apparence »: photo A or B of the chosen investigator (from the profile only).
-    private var appearancePicker: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: L10n.t("who.appearance"), color: Trace.Colors.ivory2)
-            HStack(alignment: .top, spacing: Trace.Spacing.xl) {
-                appearanceOption(.a)
-                appearanceOption(.b)
-            }
-        }
-    }
-
-    private func appearanceOption(_ look: Appearance) -> some View {
-        let isChosen = look == appearance
-        let letter = look.rawValue.uppercased()
-        return Button {
-            guard look != appearance else { return }
-            Haptics.selection()
-            appearance = look
-        } label: {
-            VStack(spacing: Trace.Spacing.s) {
-                PlayerPrint(identity: PlayerIdentity(id: selected, appearance: look), width: WhoLayout.appearancePrint,
-                            border: 4)
-                    .overlay(Rectangle().strokeBorder(Trace.Colors.red, lineWidth: WhoLayout.rule).opacity(isChosen ? 1 : 0))
-                Text(verbatim: letter)
-                    .font(Trace.Fonts.data)
-                    .foregroundStyle(isChosen ? Trace.Colors.ivory : Trace.Colors.ivory2)
-            }
-            .opacity(isChosen ? 1 : WhoLayout.dimmed)
-            .animation(.easeInOut(duration: 0.2), value: isChosen)
-            .frame(minWidth: Trace.Height.hit, minHeight: Trace.Height.hit)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(L10n.f("who.appearanceOption", letter)))
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
-        .accessibilityIdentifier("who.appearance.\(look.rawValue)")
     }
 }
 

@@ -219,6 +219,8 @@ public enum CaseValidator {
             }
         }
 
+        validateOpening(file, fail: fail)
+
         if let dossier = file.dossier, let subject = dossier.subjectContact,
            !file.devices.contains(where: { $0.contacts.contains { $0.id == subject } }) {
             fail("the dossier's subject '\(subject)' is not a contact")
@@ -266,5 +268,29 @@ public enum CaseValidator {
             }
         }
         return issues
+    }
+
+    /// The opening never gives a clue away: its message is in the phone, is no evidence, does not
+    /// come from the culprit and does not name them (an ALIBI has no culprit to hide).
+    private static func validateOpening(_ file: CaseFile, fail: (String) -> Void) {
+        guard let opening = file.opening else { return }
+        let found = file.devices.lazy.compactMap { device in
+            device.conversations.lazy.flatMap(\.messages).first { $0.id == opening.message }.map { (device, $0) }
+        }.first
+        guard let (device, message) = found else { fail("the opening shows unknown message '\(opening.message)'"); return }
+        if message.isFromOwner { fail("the opening's message is sent by the phone's owner") }
+        if message.deletedAt != nil { fail("the opening shows a deleted message") }
+        let text = opening.excerpt ?? message.text ?? ""
+        if text.isEmpty { fail("the opening's message has no text") }
+        if text.count > OpeningNotice.maximumLength { fail("the opening is too long to be read (\(text.count) characters)") }
+        if let excerpt = opening.excerpt, message.text?.hasPrefix(excerpt) != true { fail("the opening's excerpt is not the beginning of its message") }
+        if file.evidence.contains(where: { $0.refs.contains(ItemRef(.message, message.id)) }) { fail("the opening gives evidence away") }
+        guard !file.isAlibi, let culprit = file.suspects.first(where: { $0.id == file.solution.culprit }) else { return }
+        if message.from == culprit.contact { fail("the opening's message comes from the culprit") }
+        let name = device.contacts.first { $0.id == culprit.contact }?.name ?? ""
+        let words = Set(text.lowercased().split { !$0.isLetter }.map(String.init))
+        for part in name.lowercased().split(separator: " ") where part.count > 2 && words.contains(String(part)) {
+            fail("the opening names the culprit (« \(part) »)")
+        }
     }
 }

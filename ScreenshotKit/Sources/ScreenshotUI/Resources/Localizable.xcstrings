@@ -5279,13 +5279,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New cases are coming soon."
+            "value": "You can read your reports again or replay a case in the Archives."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "De nouvelles affaires arrivent bientôt."
+            "value": "Vous pouvez relire vos rapports ou rejouer une affaire aux Archives."
           }
         }
       }
@@ -5341,19 +5341,19 @@
         }
       }
     },
-    "desk.hello": {
+    "desk.helloNew": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hello, %@"
+            "value": "Hello"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bonjour, %@"
+            "value": "Bonjour"
           }
         }
       }
@@ -6555,206 +6555,53 @@
         }
       }
     },
+    "first.mission": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your mission"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre mission"
+          }
+        }
+      }
+    },
     "first.start": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start"
+            "value": "Open the phone"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commencer"
+            "value": "Ouvrir son téléphone"
           }
         }
       }
     },
-    "first.step1.line": {
+    "first.time": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are handed a case."
+            "value": "You have %lld minutes with the phone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "On vous confie une affaire."
-          }
-        }
-      }
-    },
-    "first.step1.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A case file"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un dossier"
-          }
-        }
-      }
-    },
-    "first.step2.line": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The phone of the person involved."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celui de la personne concernée."
-          }
-        }
-      }
-    },
-    "first.step2.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A phone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un téléphone"
-          }
-        }
-      }
-    },
-    "first.step3.line": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep what matters."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gardez ce qui compte."
-          }
-        }
-      }
-    },
-    "first.step3.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add to the file"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verser au dossier"
-          }
-        }
-      }
-    },
-    "first.step4.line": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If it helps, link pieces and people to see clearly."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si besoin, reliez pièces et personnes pour y voir clair."
-          }
-        }
-      }
-    },
-    "first.step4.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connect"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Relier"
-          }
-        }
-      }
-    },
-    "first.step5.line": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name the one responsible before time runs out."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désignez le responsable avant la fin du temps."
-          }
-        }
-      }
-    },
-    "first.step5.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclude"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conclure"
-          }
-        }
-      }
-    },
-    "first.tagline": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One phone. One disappearance. Your call to conclude."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un téléphone. Une disparition. À vous de conclure."
+            "value": "Vous avez %lld minutes avec son téléphone."
           }
         }
       }
@@ -9101,53 +8948,19 @@
         }
       }
     },
-    "opening.openSeal": {
+    "opening.skip": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the evidence bag"
+            "value": "Double-tap to open the phone."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir le scellé"
-          }
-        }
-      }
-    },
-    "opening.seal": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EVIDENCE No. %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SCELLÉ N° %@"
-          }
-        }
-      }
-    },
-    "opening.unlock": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déverrouiller"
+            "value": "Touchez deux fois pour ouvrir le téléphone."
           }
         }
       }
@@ -11784,23 +11597,6 @@
         }
       }
     },
-    "seal.lastOn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last switched on: %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernier allumage : %@"
-          }
-        }
-      }
-    },
     "search.all": {
       "extractionState": "manual",
       "localizations": {
@@ -12307,6 +12103,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vibrations"
+          }
+        }
+      }
+    },
+    "share.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share my result"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager mon résultat"
+          }
+        }
+      }
+    },
+    "share.text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONCLUDE: ENQUÊTES — I solved “%1$@” in %2$@, score %3$ld/100. Who would you name?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONCLUDE : ENQUÊTES — J'ai résolu « %1$@ » en %2$@, note %3$ld/100. Et vous, qui désigneriez-vous ?"
           }
         }
       }
@@ -13345,40 +13175,6 @@
         }
       }
     },
-    "story.chapter.nextSoon": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The next chapter is coming soon."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le chapitre suivant sera bientôt disponible."
-          }
-        }
-      }
-    },
-    "story.chapter.soon": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coming soon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bientôt disponible"
-          }
-        }
-      }
-    },
     "story.chapter.tab": {
       "extractionState": "manual",
       "localizations": {
@@ -14065,13 +13861,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "TO BE CONTINUED"
+            "value": "STORY COMPLETE"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À SUIVRE"
+            "value": "HISTOIRE TERMINÉE"
           }
         }
       }
@@ -14082,13 +13878,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next chapter coming soon"
+            "value": "Your chapters are filed"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chapitre suivant bientôt disponible"
+            "value": "Vos chapitres sont classés"
           }
         }
       }
@@ -16780,40 +16576,6 @@
         }
       }
     },
-    "who.appearance": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appearance"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apparence"
-          }
-        }
-      }
-    },
-    "who.appearanceOption": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appearance %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apparence %@"
-          }
-        }
-      }
-    },
     "who.chosenF": {
       "extractionState": "manual",
       "localizations": {
@@ -16939,13 +16701,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change investigator or appearance."
+            "value": "Change investigator."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changer d'enquêteur ou d'apparence."
+            "value": "Changer d'enquêteur."
           }
         }
       }

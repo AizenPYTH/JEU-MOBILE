@@ -459,10 +459,10 @@ struct BureauView: View {
 
     private static let avatar: CGFloat = 36
 
-    /// « Bonjour, Inspectrice Morel » once assigned (the rank and the last name), « Bonjour, Élise
-    /// Morel » before.
+    /// « Bonjour, Inspectrice Morel » once assigned (the rank and the last name), « Bonjour » before
+    /// (nobody chose an investigator yet).
     private var greeting: String {
-        guard modesUnlocked else { return L10n.f("desk.hello", identity.id.fullName) }
+        guard modesUnlocked else { return L10n.t("desk.helloNew") }
         let solved = cases.filter { progress[$0.id]?.solved == true }.count
         let rank = Rank.forSolved(solved).title(feminine: identity.id.isFeminine).capitalizedFirst
         return L10n.f("desk.helloRank", rank, identity.id.lastName)
@@ -1433,7 +1433,7 @@ struct InvestigatorView: View {
         }
         .background(DeskBackdrop())
         .fullScreenCover(isPresented: $changing) {
-            WhoInvestigatesScreen(initial: identity, allowsAppearance: assigned,
+            WhoInvestigatesScreen(initial: identity,
                                   onContinue: { chosen in
                                       onChangeIdentity(chosen)
                                       changing = false

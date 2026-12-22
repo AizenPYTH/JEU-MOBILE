@@ -34,8 +34,6 @@ final class GameSession {
     /// The EvidenceSheet on screen (UX V3 §6-05): the element just filed (or already in the file),
     /// its piece number and the help line. nil = no sheet.
     private(set) var receipt: FilingReceipt?
-    /// The element whose EvidenceSheet is open (kept for callers: `receipt?.ref`).
-    var filingCandidate: ItemRef? { receipt?.ref }
     /// The last piece filed: a copy of it flies to the Carnet button (§6-05).
     private(set) var lastFiled: FiledPiece?
     /// The element of the phone the player touched (§6-04): it wears a ben ring and the

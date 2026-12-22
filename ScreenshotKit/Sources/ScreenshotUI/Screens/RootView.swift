@@ -1,4 +1,5 @@
 #if os(iOS)
+import StoreKit
 import SwiftUI
 import CaseEngine
 import CaseLibrary
@@ -36,16 +37,16 @@ public struct RootView: View {
 
 /// The game's flow (UX V3 §4, §7).
 ///
-/// First launch: 00 Première impression → Qui enquête ? → Dossier #001 → Téléphone. After the
-/// first report of #001: Affectation (12) → Bureau. Later launches: the Bureau directly (its
-/// CaseCard offers « Reprendre » when an investigation is in progress). In a case: Dossier →
-/// ouverture → Téléphone ⇄ Carnet → Conclusion → Vérification + Rapport → Bureau.
+/// First launch (1.0): one screen (context + mission) → ouverture → Téléphone of #001, one tap. After
+/// the first report of #001: Qui enquête ? → Affectation (12) → Bureau. Later launches: the Bureau
+/// directly (its CaseCard offers « Reprendre » when an investigation is in progress). In a case:
+/// Dossier → ouverture → Téléphone ⇄ Carnet → Conclusion → Vérification + Rapport → Bureau.
 struct GameRoot: View {
     enum Stage {
-        /// 00 · first launch only.
-        case firstImpression
-        /// Who investigates (first launch).
-        case whoInvestigates
+        /// First launch only: one sentence, the mission, the phone.
+        case firstCase(CaseFile)
+        /// Who investigates (once, after the first case; then the assignment).
+        case whoInvestigates(solved: Bool)
         /// 01 · the Bureau: the modes' segmented control (Enquêtes · Alibi · Histoire).
         case home
         /// HISTOIRE (hub, creator, scenes, chapter results, office…).
@@ -60,7 +61,7 @@ struct GameRoot: View {
         case intro(CaseFile)
         /// ALIBI: one check's mini-file (the list is the Bureau's Alibi segment).
         case alibiIntro(CaseFile)
-        /// From the case file to the phone: the sealed bag, the zoom, the lock screen.
+        /// From the case file to the phone: black screen, one notification (3 s at most).
         case opening(GameSession)
         case playing(GameSession)
         /// Verification, then the closing report.
@@ -116,6 +117,7 @@ struct GameRoot: View {
     @State private var story = StoryCoordinator()
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.requestReview) private var requestReview
     private let cases: [CaseFile]
     private let rules: GameRules?
     private let loadError: String?
@@ -138,10 +140,11 @@ struct GameRoot: View {
         } else if !PlayerStore.isAssigned, let firstID,
                   PlayerStore.assignmentDue(attempts: boot.attempts, firstCaseID: firstID, filedAnyway: false) {
             // #001 was concluded but the game was left before its report was filed: screen 12 is owed.
-            first = .assignment(solved: boot.attempts.contains { $0.caseID == firstID && $0.solved })
-        } else if !PlayerStore.isAssigned && !PlayerStore.hasChosen {
-            // A brand-new player: 00 · Première impression.
-            first = .firstImpression
+            let solved = boot.attempts.contains { $0.caseID == firstID && $0.solved }
+            first = PlayerStore.hasChosen ? .assignment(solved: solved) : .whoInvestigates(solved: solved)
+        } else if !PlayerStore.isAssigned, boot.attempts.isEmpty, let firstCase = boot.cases.first(where: { $0.id == firstID }) {
+            // A brand-new player: straight to the phone of #001.
+            first = .firstCase(firstCase)
         } else {
             first = .home
         }
@@ -159,7 +162,7 @@ struct GameRoot: View {
         .animation(noMotion ? .easeInOut(duration: 0.2) : Trace.Motion.paper, value: stageKey)
         .onChange(of: stageKey) { _, key in
             // The stamp belongs to the return to the Bureau (through the assignment, once).
-            if key != "home" && key != "assignment" { justFiled = nil }
+            if key != "home" && key != "assignment" && key != "who" { justFiled = nil }
         }
         .sheet(item: $replaceAsk, onDismiss: {
             guard let pending = replaceConfirmed else { return }
@@ -195,17 +198,19 @@ struct GameRoot: View {
             DamagedFileView(detail: loadError, onRetry: onRetry)
         } else {
             switch stage {
-            case .firstImpression:
-                FirstImpressionView(onStart: beginFirstCase)
+            case .firstCase(let file):
+                FirstCaseView(caseFile: file,
+                              durationSeconds: durations(of: file)[.detective] ?? file.durationSeconds,
+                              onStart: { start(file, challenge: .detective) })
+                    .environment(\.caseNumber, file.number)
                     .transition(.opacity)
-            case .whoInvestigates:
-                WhoInvestigatesScreen(initial: identity, allowsAppearance: false,
+            case .whoInvestigates(let solved):
+                WhoInvestigatesScreen(initial: identity,
                                       onContinue: { chosen in
                                           PlayerStore.identity = chosen
                                           identity = chosen
-                                          openFirstCase()
-                                      },
-                                      onBack: { stage = .firstImpression })
+                                          stage = .assignment(solved: solved)
+                                      })
                     .transition(push)
             case .home:
                 BureauView(identity: identity,
@@ -383,7 +388,7 @@ struct GameRoot: View {
 
     private var stageKey: String {
         switch stage {
-        case .firstImpression: "firstImpression"
+        case .firstCase: "firstCase"
         case .whoInvestigates: "who"
         case .home: "home"
         case .story: "story"
@@ -400,15 +405,6 @@ struct GameRoot: View {
         case .assignment: "assignment"
         case .archived(_, let a): "archived-\(a.id)"
         }
-    }
-
-    /// 00 [Commencer] → Qui enquête ? (if nobody chose yet) → Dossier #001.
-    private func beginFirstCase() {
-        if PlayerStore.hasChosen { openFirstCase() } else { stage = .whoInvestigates }
-    }
-
-    private func openFirstCase() {
-        if let firstCase { stage = .intro(firstCase) } else { goHome() }
     }
 
     /// « ‹ Bureau » from a case file that was not started.
@@ -656,11 +652,27 @@ struct GameRoot: View {
         attempts = ProgressStore.attempts()
         deskMode = .investigations
         justFiled = play.verdict.isCorrect ? play.session.caseFile.id : nil
+        askForReviewIfDue(justSolved: play.verdict.isCorrect)
         if let firstCase, play.session.caseFile.id == firstCase.id,
            PlayerStore.assignmentDue(attempts: attempts, firstCaseID: firstCase.id, filedAnyway: filedAnyway) {
-            stage = .assignment(solved: play.verdict.isCorrect)
+            let solved = play.verdict.isCorrect
+            stage = PlayerStore.hasChosen ? .assignment(solved: solved) : .whoInvestigates(solved: solved)
         } else {
             goHome()
+        }
+    }
+
+    /// Apple's review request, once, from the second investigation solved, when the Bureau has settled.
+    private func askForReviewIfDue(justSolved: Bool) {
+        let solved = mainCases.filter { progress[$0.id]?.solved == true }.count
+        guard ReviewPrompt.isDue(solvedCases: solved, justSolved: justSolved,
+                                 alreadyAsked: UserDefaults.standard.bool(forKey: Preferences.reviewAskedKey)),
+              !UITestHooks.isTesting else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            guard case .home = stage else { return }
+            UserDefaults.standard.set(true, forKey: Preferences.reviewAskedKey)
+            requestReview()
         }
     }
 
@@ -719,11 +731,20 @@ struct DamagedFileView: View {
 /// `-UITestReset YES` clears the saved attempts and the investigation in progress,
 /// `-UITestDuration <seconds>` shortens every case,
 /// `-UITestFirstLaunch skip|show`: `skip` = a returning, assigned player (Élise A, tutorial seen);
-/// `show` = a brand-new player (00 Première impression, who investigates, tutorial bubbles). The
+/// `show` = a brand-new player (first screen, tutorial bubbles, who investigates after #001). The
 /// reset also clears the story's save and the Bureau's remembered mode, and makes the story's lines
 /// appear at once.
 @MainActor
 enum UITestHooks {
+    /// The app was started by the UI tests (no system alert over the screens).
+    static var isTesting: Bool {
+        #if DEBUG
+        UserDefaults.standard.object(forKey: "UITestReset") != nil
+        #else
+        false
+        #endif
+    }
+
     static func applyAtLaunch() {
         #if DEBUG
         let defaults = UserDefaults.standard
@@ -737,8 +758,6 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.relaxedTimeKey)
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
-            // The seal (screen 03) is shown once per case: shown again after a reset.
-            defaults.removeObject(forKey: "conclude.sealOpened.v1")
         }
         switch defaults.string(forKey: "UITestFirstLaunch") {
         case "skip":

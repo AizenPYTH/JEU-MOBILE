@@ -55,6 +55,18 @@ struct ShippedStoryTests {
         #expect(chapter.steps.compactMap(\.scene) == ["S01-01", "S01-01B", "S01-02", "S01-03"])
     }
 
+    /// 1.0: only chapters that can be played are shown, and every rank can really be reached.
+    @Test func nothingIsAnnounced() throws {
+        let campaign = try Self.content().campaign
+        #expect(campaign.chapters.allSatisfy { $0.status == .playable && !$0.steps.isEmpty })
+        let cases = try CaseLibrary.loadCases()
+        let solvable = Set(cases.filter(\.isMainInvestigation).map(\.id) + campaign.chapters.flatMap(\.steps).compactMap(\.caseID)).count
+        for tier in campaign.career {
+            #expect(tier.cases <= solvable, "\(tier.rank): \(tier.cases) cases for \(solvable)")
+            #expect((tier.chapter ?? 0) <= campaign.chapters.count, "\(tier.rank): chapter \(tier.chapter ?? 0)")
+        }
+    }
+
     /// Every playable chapter can be played to its end, whatever the player answers and whatever
     /// the investigations give — and the first chapter moves the career on.
     @Test func everyPlayableChapterCanBeFinished() throws {

@@ -58,8 +58,6 @@ enum Rank: Int, CaseIterable, Comparable {
     /// The rank as it applies to the investigator: « INSPECTRICE » for Élise, « INSPECTEUR » for
     /// Vincent (the Bureau's greeting, the BEN card).
     func title(feminine: Bool) -> String { L10n.t(feminine ? "rank.\(key)F" : "rank.\(key)") }
-    /// Inked rank stamp (Art.xcassets/Stamps).
-    var stampAsset: String { "stamp_\(key)_rouge" }
     /// Cases to solve to reach the next rank (nil at the top).
     var nextThreshold: Int? {
         switch self {
@@ -118,14 +116,6 @@ enum PlayerStore {
     }
 
     static var assignedDate: Date? { UserDefaults.standard.object(forKey: assignedDateKey) as? Date }
-
-    /// Players of earlier versions (finished cases, but screen 03 never answered) go straight to the
-    /// desk, already assigned, as Élise A until they choose otherwise in their profile. A new player
-    /// is never assigned here: screen 12 does it.
-    static func migrate(attempts: [Attempt]) {
-        guard !isAssigned, !hasChosen, !attempts.isEmpty else { return }
-        isAssigned = true
-    }
 
     /// Screen 12 is due (once): case #001 solved, or failed twice, or filed anyway.
     static func assignmentDue(attempts: [Attempt], firstCaseID: String, filedAnyway: Bool) -> Bool {

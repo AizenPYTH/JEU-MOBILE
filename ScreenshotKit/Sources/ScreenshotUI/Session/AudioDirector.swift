@@ -2,34 +2,21 @@
 import AVFoundation
 import Foundation
 
-/// The game's few sounds, each with a narrative job: the street and the sirens of the opening, the
-/// seized phone vibrating, its notifications, the unlock, the keypad. Plus the reporter's voice
-/// (system speech). Sounds follow the "Sons" setting and the silent switch (ambient session), and
-/// never interrupt the player's own music.
+/// The game's few sounds, each with a narrative job: the seized phone (vibration, notifications,
+/// unlock, keypad) and the case file (stamp, paper, folder). The story's rooms are named by its
+/// scenes. Sounds follow the "Sons" setting and the silent switch (ambient session), and never
+/// interrupt the player's own music.
 @MainActor
 final class AudioDirector {
     static let shared = AudioDirector()
 
     enum Sound: String, CaseIterable {
-        case street, sirens, crowd, vibrate, notification, unlock, key, tick, sting
-        case metro, chime, train, room, sea, gulls, hall, powerdown, rain, engine, ring
-        /// The case file: a dry stamp, a sheet of paper, a folder, a typewriter key.
-        case stamp, paper, folder, typewriter
-    }
-
-    /// Relative level of each looping ambience (the loudest ones are pulled back).
-    static func ambienceVolume(_ name: String) -> Float {
-        switch name {
-        case "sirens": 0.45
-        case "engine": 0.35
-        case "hall", "rain": 0.5
-        case "room": 0.4
-        default: 0.55
-        }
+        case vibrate, notification, unlock, key, tick
+        /// The case file: a dry stamp, a sheet of paper, a folder.
+        case stamp, paper, folder
     }
 
     private var players: [String: AVAudioPlayer] = [:]
-    private let speech = AVSpeechSynthesizer()
     private var sessionReady = false
 
     private init() {}
@@ -58,7 +45,7 @@ final class AudioDirector {
         // The session is set to « ambient, mix with others » before any player is primed: a primed
         // player on the default session would stop the music the player is listening to.
         prepareSession()
-        for sound in [Sound.paper, .stamp, .folder, .typewriter, .notification, .unlock, .key, .tick, .sting, .vibrate] {
+        for sound in Sound.allCases {
             _ = player(for: sound.rawValue)
         }
     }
@@ -97,23 +84,6 @@ final class AudioDirector {
                 if player.volume == 0 { player.stop() }
             }
         }
-    }
-
-    /// Reads a line with the system's French voice.
-    func speak(_ text: String) {
-        guard enabled else { return }
-        prepareSession()
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: Locale.current.language.languageCode?.identifier == "en" ? "en-GB" : "fr-FR")
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 1.02
-        utterance.pitchMultiplier = 1.05
-        utterance.volume = 0.95
-        speech.speak(utterance)
-    }
-
-    func stopAll() {
-        speech.stopSpeaking(at: .immediate)
-        for player in players.values { player.stop() }
     }
 }
 #endif

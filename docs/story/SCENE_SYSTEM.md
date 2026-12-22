@@ -43,7 +43,7 @@ Plans (`beats`) : `place`, `enter`, `move`, `exit`, `face`, `animate`, `camera`,
 caché apparaît : la chemise sortie du tiroir, le sachet de scellé, la carte BEN). `condition` sur un plan, une
 réplique ou un choix (`flag`, `notFlag`, `lastCaseSolved`, confiance d'un PNJ).
 
-Les scènes, décors et la campagne sont écrits par les générateurs de `scripts/story/` (voir son README).
+Les JSON de `StoryLibrary/Resources/Story/` sont la seule source (les anciens générateurs Python ont été retirés).
 
 **Règles vérifiées par le validateur** (tests + CaseLint) : une scène = un lieu ; 3 personnes au plus ; premier plan
 WIDE ; jamais plus de 2 CLOSE d'affilée ; au moins un plan muet de 2 à 4 s ; uniquement des caméras nommées du

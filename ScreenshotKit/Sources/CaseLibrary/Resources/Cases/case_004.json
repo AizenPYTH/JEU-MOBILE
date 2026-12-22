@@ -20,6 +20,9 @@
   "La commissaire de l'exposition, Salomé Tessier, vous confie son téléphone. Tout le monde a une théorie : l'extra qui s'est enfui, le régisseur qui a lancé le noir, l'animatrice qui l'a annoncé en ligne. Le prêteur, lui, se dit anéanti."
  ],
  "objective": "Découvrir qui a fait disparaître le collier Aurore, et comment.",
+ "opening": {
+  "message": "m_team_042"
+ },
  "firstLead": "La vitrine 4 était vide quand la lumière est revenue. Reconstituez la journée du 12 novembre, pas seulement les 90 secondes.",
  "difficulty": 2,
  "durationSeconds": 480,

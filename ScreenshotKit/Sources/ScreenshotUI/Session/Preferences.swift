@@ -11,6 +11,9 @@ enum Preferences {
     /// « Temps détendu » (final handoff §M): the timer is 1.5 × longer, without penalty.
     static let relaxedTimeKey = "conclude.relaxedTime"
 
+    /// The App Store review request was made (once per install).
+    static let reviewAskedKey = "conclude.reviewAsked"
+
     static var sounds: Bool {
         UserDefaults.standard.object(forKey: soundsKey) as? Bool ?? true
     }

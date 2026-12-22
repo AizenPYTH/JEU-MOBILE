@@ -13,10 +13,10 @@ public enum Theme {
     // MARK: Colours (§C)
 
     public enum Colors {
-        /// Narrative screens: intro, notebook, accusation, results.
-        public static let ink0 = Color(hex: 0x0B0E13)
         /// Background of the phone's apps.
         public static let bgBase = Color(hex: 0xFFFFFF)
+        /// The black screen of a case's opening (the phone is still off).
+        public static let openingBlack = Color(hex: 0x000000)
         /// Cards, sheets.
         public static let bgSurface = Color(hex: 0xF6F6F8)
         /// Fields, tiles, grouped cells.
@@ -42,9 +42,6 @@ public enum Theme {
         /// Timer ≤ 00:10, missed call, error, destructive.
         public static let alert = Color(hex: 0xE5484D)
         public static let alertText = Color(hex: 0xD1343A)
-        public static let alertTint = Color(hex: 0xE5484D, opacity: 0.14)
-        /// Location, tappable addresses.
-        public static let trace = Color(hex: 0x2F6FE4)
         /// Solved (end screens only).
         public static let clear = Color(hex: 0x1E8E5A)
 
@@ -57,25 +54,14 @@ public enum Theme {
         /// Information, navigation, links, "you are here".
         public static let info = Color(hex: 0x2F6FE4)
         public static let infoTint = Color(hex: 0x2F6FE4, opacity: 0.12)
-        /// Confirmed / found.
-        public static let clearTint = Color(hex: 0x3FB27F, opacity: 0.16)
         /// Investigation element: a link between an item and a suspect, the decision.
         public static let special = Color(hex: 0x6E4FD8)
-        public static let specialTint = Color(hex: 0x6E4FD8, opacity: 0.12)
 
         /// Sent message bubbles (the familiar "my messages are coloured" convention).
         public static let bubbleOut = Color(hex: 0x2F6FE4)
         public static let bubbleOutText = Color(hex: 0xFFFFFF)
 
-        /// The seized phone's body: brushed dark metal, glass edge, camera island.
-        public static let deviceFrameTop = Color(hex: 0x3A3E45)
-        public static let deviceFrameBottom = Color(hex: 0x1B1D21)
-        public static let deviceEdge = Color(hex: 0x6C717A)
         public static let deviceBezel = Color(hex: 0x030304)
-        public static let deviceButton = Color(hex: 0x2C2F35)
-        public static let deviceGlare = Color(hex: 0xFFFFFF, opacity: 0.06)
-        /// Behind the phone (the "desk"): a faint cold glow so the device stands out.
-        public static let deskGlow = Color(hex: 0x0B0E13)
 
         /// Wallpaper: deep night gradient with two soft lights.
         public static let wallpaperTop = Color(hex: 0x141B2E)
@@ -90,16 +76,7 @@ public enum Theme {
         public static let mapRiver = Color(hex: 0xAACBEB)
         public static let mapPark = Color(hex: 0xCFE5C9)
         public static let mapPin = Color(hex: 0xE5484D)
-        /// App icons: glass sheen, hairline edge, and the little map drawn on the Maps icon.
-        public static let iconSheen = Color(hex: 0xFFFFFF, opacity: 0.22)
-        public static let iconEdge = Color(hex: 0xFFFFFF, opacity: 0.14)
-        public static let iconMapPark = Color(hex: 0x4E8F63)
-        public static let iconMapRiver = Color(hex: 0x5FA8E8)
-        public static let iconMapRoad = Color(hex: 0xF2C14E)
-        public static let iconMapStreet = Color(hex: 0xF5F5F2, opacity: 0.55)
         public static let mapLabelHalo = Color(hex: 0xFFFFFF, opacity: 0.9)
-        /// Primary button pressed.
-        public static let primaryPressed = Color(hex: 0x3A3A3C)
     }
 
     // MARK: Typography — the system font (UX V3: the phone is the only place it is used)
@@ -171,7 +148,6 @@ public enum Theme {
 
     public enum Fonts {
         public static let display = sf(40, .semibold, .largeTitle)
-        public static let titleLarge = sf(34, .bold, .largeTitle)
         public static let title2 = sf(28, .bold, .title1)
         public static let title = sf(22, .bold, .title2)
         public static let headline = sf(17, .semibold, .headline)
@@ -180,19 +156,12 @@ public enum Theme {
         public static let callout = sf(15, .regular, .callout)
         public static let calloutStrong = sf(15, .semibold, .callout)
         public static let caption = sf(12.5, .regular, .caption1)
-        public static let tabLabel = Font.system(size: 11)
         public static let overline = sf(12, .semibold, .caption1)
         public static let data = sf(13, .regular, .footnote).monospacedDigit()
         public static let dataStrong = sf(13, .semibold, .footnote).monospacedDigit()
         public static let dataSmall = sf(11, .regular, .caption2).monospacedDigit()
         public static let timer = Font.system(size: 14, weight: .semibold).monospacedDigit()
-        public static let timerCritical = Font.system(size: 14, weight: .bold).monospacedDigit()
-        public static let timerIntro = Font.system(size: 34, weight: .semibold).monospacedDigit()
-        public static let timerTimeUp = Font.system(size: 88, weight: .semibold).monospacedDigit()
-        public static let timerScore = Font.system(size: 108, weight: .semibold).monospacedDigit()
         public static let narrative = Font.custom("Newsreader-Italic", size: 25, relativeTo: .title2)
-        public static let narrativeSmall = Font.custom("Newsreader-Italic", size: 20, relativeTo: .title3)
-        public static let homeClock = Font.system(size: 64, weight: .light)
         public static let appTile = Font.system(size: 21, weight: .medium)
         public static let notificationTitle = sf(15, .semibold, .subheadline)
         public static let notificationBody = sf(15, .regular, .subheadline)
@@ -217,12 +186,10 @@ public enum Theme {
         public static let s6: CGFloat = 20
         public static let s7: CGFloat = 24
         public static let s8: CGFloat = 32
-        public static let s9: CGFloat = 48
         public static let s10: CGFloat = 64
         /// Screen margins: compact apps / lists / game screens.
         public static let marginCompact: CGFloat = 16
         public static let marginList: CGFloat = 20
-        public static let marginGame: CGFloat = 24
         /// Bottom inset of scrollable content: the last item scrolls clear of the dossier bar (64 pt,
         /// its 12 pt margin and the home indicator).
         public static let bottomInset: CGFloat = 150
@@ -243,30 +210,18 @@ public enum Theme {
 
     public enum Size {
         public static let hit: CGFloat = 44
-        /// The seized phone: outer body radius, bezel, frame thickness, camera island.
-        public static let deviceRadius: CGFloat = 50
-        public static let deviceFrame: CGFloat = 4
         public static let deviceBezel: CGFloat = 5
-        public static let island = CGSize(width: 104, height: 30)
         /// Icon inside an app header.
         public static let headerIcon: CGFloat = 30
         public static let statusBar: CGFloat = 54
-        public static let timerPill: CGFloat = 26
-        public static let timerDot: CGFloat = 6
-        public static let progressTrack: CGFloat = 2
-        public static let carnetBar: CGFloat = 46
         public static let appTile: CGFloat = 62
         public static let badge: CGFloat = 20
         public static let avatarS: CGFloat = 36
         public static let avatarM: CGFloat = 48
         public static let avatarL: CGFloat = 96
         public static let portrait: CGFloat = 120
-        public static let buttonL: CGFloat = 56
-        public static let buttonM: CGFloat = 52
-        public static let buttonS: CGFloat = 44
         public static let conversationRow: CGFloat = 78
         public static let callRow: CGFloat = 62
-        public static let evidenceRow: CGFloat = 48
         public static let searchField: CGFloat = 40
         public static let segmented: CGFloat = 38
         public static let homeIndicator = CGSize(width: 134, height: 5)
@@ -285,8 +240,6 @@ public enum Theme {
         public static let lockGlyph: CGFloat = 64
         public static let photoBubble: CGFloat = 230
         public static let unreadDot: CGFloat = 7
-        public static let pinnedDot: CGFloat = 10
-        public static let captureMark: CGFloat = 14
     }
 
     // MARK: Motion (§I)
@@ -295,12 +248,6 @@ public enum Theme {
         public static let fast: Double = 0.15
         public static let base: Double = 0.26
         public static let slow: Double = 0.4
-        public static let hero: Double = 0.8
-        public static let holdToConfirm: Double = 0.9
-        public static let revealStep: Double = 0.7
-        public static let timeUpHold: Double = 1.8
-        public static let introLine: Double = 0.4
-        public static let introGap: Double = 0.6
 
         /// (.32, .72, 0, 1) — navigation, search.
         public static func standard(_ d: Double = 0.3) -> Animation { .timingCurve(0.32, 0.72, 0, 1, duration: d) }
@@ -308,8 +255,6 @@ public enum Theme {
         public static func emphasized(_ d: Double = 0.42) -> Animation { .timingCurve(0.2, 0.8, 0.2, 1, duration: d) }
         /// (.65, 0, .35, 1) — time up, unlock.
         public static func dramatic(_ d: Double = 0.7) -> Animation { .timingCurve(0.65, 0, 0.35, 1, duration: d) }
-        public static var springApp: Animation { .interpolatingSpring(mass: 1, stiffness: 280, damping: 30) }
-        public static var springSheet: Animation { .interpolatingSpring(mass: 1, stiffness: 260, damping: 32) }
         public static var springNotification: Animation { .interpolatingSpring(mass: 1, stiffness: 300, damping: 28) }
     }
 
@@ -330,14 +275,6 @@ public enum Theme {
         case .trash: (top: Color(hex: 0xE2625A), bottom: Color(hex: 0x9B2C27))
         case .settings: (top: Color(hex: 0x8E949E), bottom: Color(hex: 0x484D55))
         case .notifications: (top: Color(hex: 0xB28CFF), bottom: Color(hex: 0x6B45D1))
-        }
-    }
-
-    /// Glyph colour on the icon (dark on the two light "paper" icons).
-    public static func iconGlyph(_ app: AppKind) -> Color {
-        switch app {
-        case .calendar, .notes: Color(hex: 0x1C1D20)
-        default: Color(hex: 0xFAFAF8)
         }
     }
 
@@ -385,38 +322,10 @@ public enum Theme {
 // MARK: - Elevation & state modifiers (§E)
 
 public extension View {
-    /// e0: outline only.
-    func elevation0(_ radius: CGFloat) -> some View {
-        overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Theme.Colors.line1, lineWidth: 1))
-    }
-
-    /// e1: floating (capsule, toast).
-    func elevation1<S: InsettableShape>(_ shape: S) -> some View {
-        overlay(shape.strokeBorder(Theme.Colors.line2, lineWidth: 1))
-            .shadow(color: .black.opacity(0.5), radius: 16, y: 12)
-    }
 
     /// e2: banner, menu.
     func elevation2() -> some View {
         shadow(color: .black.opacity(0.7), radius: 30, y: 24)
-    }
-
-    /// Pinned element: 2 pt amber ring + 10 pt dot (state is never colour alone: the dot is a symbol).
-    func pinnedRing(_ pinned: Bool, radius: CGFloat) -> some View {
-        overlay {
-            if pinned {
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(Theme.Colors.clear, lineWidth: 2)
-            }
-        }
-        .overlay(alignment: .topTrailing) {
-            if pinned {
-                Circle().fill(Theme.Colors.clear)
-                    .frame(width: Theme.Size.pinnedDot, height: Theme.Size.pinnedDot)
-                    .offset(x: 3, y: -3)
-                    .accessibilityLabel(Text(L10n.t("a11y.pinned")))
-            }
-        }
     }
 
     /// Overline style: small caps header, like a system grouped-list header.

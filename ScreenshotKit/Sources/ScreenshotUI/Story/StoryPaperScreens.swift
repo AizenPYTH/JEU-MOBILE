@@ -877,7 +877,7 @@ struct StoryCareerView: View {
 /// A chapter as a kraft folder « CHAPITRE 0N » holding its sheet: the title, the synopsis, the
 /// steps (✓ done · ● current · ○ to come, 45 %, « ··· » for a surprise), the RÉSOLU stamp (or
 /// « Classé ») once finished. One button at the bottom: « Continuer · Scène n » (current),
-/// « Chapitre suivant » (finished), none for a chapter not written yet (« Bientôt disponible »).
+/// « Chapitre suivant » (finished, when there is one).
 struct StoryChapterView: View {
     let story: StoryCoordinator
     let chapterID: String
@@ -886,7 +886,7 @@ struct StoryChapterView: View {
 
     @State private var continuing = false
 
-    private enum Phase { case finished, current, available, locked, planned }
+    private enum Phase { case finished, current, available, locked }
     private enum StepState { case done, current, future }
 
     private var chapter: StoryChapter? { story.content?.campaign.chapter(chapterID) }
@@ -898,7 +898,7 @@ struct StoryChapterView: View {
                 folder(chapter, phase: phase(of: chapter))
                     .padding(.top, 8)
             } else {
-                Text(L10n.t("story.chapter.soon"))
+                Text(L10n.t("story.hub.error"))
                     .font(Trace.StoryFonts.body)
                     .foregroundStyle(Trace.Colors.ivoryMid)
                     .padding(.top, 24)
@@ -913,7 +913,6 @@ struct StoryChapterView: View {
     // MARK: State
 
     private func phase(of chapter: StoryChapter) -> Phase {
-        if chapter.status == .planned { return .planned }
         guard let save = story.save else { return .locked }
         let here = save.replay == nil && save.position.chapterID == chapter.id
         let inProgress = here && save.position.stepIndex < chapter.steps.count
@@ -933,7 +932,7 @@ struct StoryChapterView: View {
             return index == current ? .current : .future
         case .available:
             return index == 0 ? .current : .future
-        case .locked, .planned:
+        case .locked:
             return .future
         }
     }
@@ -956,7 +955,7 @@ struct StoryChapterView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .kraft()
         }
-        .opacity(phase == .planned || phase == .locked ? 0.7 : 1)
+        .opacity(phase == .locked ? 0.7 : 1)
     }
 
     private func sheet(_ chapter: StoryChapter, phase: Phase) -> some View {
@@ -988,9 +987,6 @@ struct StoryChapterView: View {
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
             switch phase {
-            case .planned:
-                StoryLabel(text: L10n.t("story.chapter.soon"))
-                    .padding(.top, 4)
             case .locked:
                 StoryLabel(text: lockedLine(chapter))
                     .fixedSize(horizontal: false, vertical: true)
@@ -1103,17 +1099,8 @@ struct StoryChapterView: View {
                         .buttonStyle(CTAButtonStyle())
                         .accessibilityIdentifier("story.chapter.next")
                 }
-            } else if nextIsPlanned(after: chapter) {
-                StoryFooter {
-                    Text(L10n.t("story.chapter.nextSoon"))
-                        .font(Trace.StoryFonts.caption)
-                        .foregroundStyle(Trace.Colors.ivoryMid)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(minHeight: 44)
-                }
             }
-        case .locked, .planned:
+        case .locked:
             EmptyView()
         }
     }
@@ -1131,11 +1118,6 @@ struct StoryChapterView: View {
         guard !story.endOfContent, let next = story.content?.campaign.chapter(after: chapter.id),
               next.status == .playable else { return false }
         return story.currentChapter?.id == next.id
-    }
-
-    private func nextIsPlanned(after chapter: StoryChapter) -> Bool {
-        guard let next = story.content?.campaign.chapter(after: chapter.id) else { return true }
-        return next.status == .planned
     }
 
     /// Once: the screen changes right after.

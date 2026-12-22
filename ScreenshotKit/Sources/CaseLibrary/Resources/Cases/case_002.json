@@ -21,6 +21,9 @@
   "Vous avez quelques minutes pour retracer la nuit du téléphone et comprendre qui l'avait entre les mains."
  ],
  "objective": "Découvrir qui avait le téléphone de Clémence entre 2h30 et 5h du matin.",
+ "opening": {
+  "message": "m_anais_052"
+ },
  "firstLead": "À 3h07, Anaïs, la sœur de Clémence, reçoit un message rassurant. Commencez par là.",
  "difficulty": 1,
  "durationSeconds": 480,

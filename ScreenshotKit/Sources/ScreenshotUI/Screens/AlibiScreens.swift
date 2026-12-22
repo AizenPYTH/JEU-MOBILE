@@ -685,6 +685,8 @@ struct AlibiResultView: View {
                 Button(L10n.t("result.fileCase"), action: onFile)
                     .buttonStyle(CTAButtonStyle(kind: .primary))
                     .accessibilityIdentifier("result.file")
+                ShareResultLink(title: caseFile.title, verdict: verdict,
+                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds)
             } else {
                 Button(L10n.t("alibi.retry"), action: onRetry)
                     .buttonStyle(CTAButtonStyle(kind: .primary))

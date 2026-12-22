@@ -1,52 +1,6 @@
 #if os(iOS)
 import SwiftUI
 
-/// ButtonPrimary: off-white fill, black text, r 14, h 56/52/44; pressed = scale .98 + darker.
-struct PrimaryButtonStyle: ButtonStyle {
-    var height: CGFloat = Theme.Size.buttonL
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(Theme.Fonts.headline)
-            .foregroundStyle(isEnabled ? Theme.Colors.textOnLight : Theme.Colors.textTertiary)
-            .frame(maxWidth: .infinity, minHeight: height)
-            .background(
-                RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous)
-                    .fill(isEnabled ? (configuration.isPressed ? Theme.Colors.primaryPressed : Theme.Colors.textPrimary) : Theme.Colors.line1)
-            )
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(Theme.Motion.standard(Theme.Motion.fast), value: configuration.isPressed)
-    }
-}
-
-/// ButtonSecondary: line.1 fill + line.2 outline.
-struct SecondaryButtonStyle: ButtonStyle {
-    var height: CGFloat = Theme.Size.buttonM
-    var tint: Color = Theme.Colors.textPrimary
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(Theme.Fonts.headline)
-            .foregroundStyle(tint)
-            .frame(maxWidth: .infinity, minHeight: height)
-            .background(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous).fill(Theme.Colors.line1))
-            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous).strokeBorder(Theme.Colors.line2))
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-    }
-}
-
-/// ButtonTertiary: secondary text only.
-struct TertiaryButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(Theme.Fonts.callout)
-            .foregroundStyle(Theme.Colors.textSecondary)
-            .frame(minHeight: Theme.Size.hit)
-            .opacity(configuration.isPressed ? 0.6 : 1)
-    }
-}
-
 /// SegmentedControl (the phone's, iOS style): h 38, pad 3, the active segment white on the grey track, r 9.
 struct Segmented<Value: Hashable>: View {
     let options: [(value: Value, label: String)]

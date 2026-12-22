@@ -45,12 +45,48 @@ public struct CaseFile: Codable, Sendable, Identifiable {
     /// « PREMIÈRE PISTE » on the case file: one sentence saying where to start, never who
     /// (the validator refuses the culprit's name). Presentation only.
     public var firstLead: String? = nil
+    /// The opening of the case: the one notification shown on the black screen before the phone.
+    public var opening: OpeningNotice? = nil
 
     public var isAlibi: Bool { mode == .alibi }
     /// An investigation written for the Story mode (played from a chapter, never listed in ENQUÊTES).
     public var isStory: Bool { mode == .story }
     /// Listed in the ENQUÊTES mode (not an ALIBI check, not a story case).
     public var isMainInvestigation: Bool { mode == nil || mode == .investigation }
+}
+
+/// The opening of a case (black screen, vibration, one notification, 3 seconds at most). It shows a
+/// message that is really in the phone, so the player finds it there; the validator refuses a
+/// message that is evidence, comes from the culprit or names them.
+public struct OpeningNotice: Codable, Sendable, Hashable {
+    /// Longest text that can be read in the time of the opening.
+    public static let maximumLength = 90
+
+    /// The message shown.
+    public var message: String
+    /// The beginning of the message, when the whole text is too long to be read in time.
+    public var excerpt: String? = nil
+
+    public init(message: String, excerpt: String? = nil) {
+        self.message = message
+        self.excerpt = excerpt
+    }
+}
+
+extension CaseFile {
+    /// Who wrote the opening's message and what it says (nil: no opening, straight to the phone).
+    public var openingNotification: (sender: String, group: String?, text: String)? {
+        guard let opening else { return nil }
+        for device in devices {
+            for conversation in device.conversations {
+                guard let message = conversation.messages.first(where: { $0.id == opening.message }),
+                      let text = opening.excerpt ?? message.text else { continue }
+                let sender = device.contacts.first { $0.id == message.from }?.name ?? message.from
+                return (sender, conversation.isGroup ? conversation.title : nil, text)
+            }
+        }
+        return nil
+    }
 }
 
 /// The two ways to play a case.

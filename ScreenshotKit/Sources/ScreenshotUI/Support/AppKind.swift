@@ -23,15 +23,6 @@ extension AppID {
         }
     }
 
-    /// Symbol colour on the icon background.
-    var symbolColor: Color {
-        switch self {
-        case .photos, .calendar: Color(hex: 0xFF453A)
-        case .notes: Color(hex: 0x3A3A3C)
-        default: .white
-        }
-    }
-
     var title: String { L10n.t("app.\(rawValue)") }
 
     /// Apps pinned to the dock (handoff: Ct, Ap, Ms, Ph).

@@ -197,34 +197,6 @@ struct PaperCardBackground: View {
 
 // MARK: - Exhibit (a piece of the file)
 
-/// One exhibit on paper: what the piece shows (`ExhibitSupport`) on a `paperCard` slip, then
-/// « PIÈCE nn · Type · HH:MM ».
-struct ExhibitView: View {
-    let ref: ItemRef
-    let game: Investigation
-    var compact = true
-
-    var body: some View {
-        let number = game.pieceNumber(of: ref)
-        let item = ItemDescriber.describe(ref, in: game)
-        VStack(alignment: .leading, spacing: 8) {
-            ExhibitSupport(ref: ref, game: game, compact: compact)
-            HStack(alignment: .firstTextBaseline) {
-                if let number {
-                    Text(PieceFormat.title(number)).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ink)
-                }
-                Spacer(minLength: 4)
-                Text(PieceFormat.type(ref, in: game) + (item.at.map { " · " + PhoneFormat.time($0) } ?? ""))
-                    .font(Trace.Fonts.caption).foregroundStyle(Trace.Colors.ink2).lineLimit(1)
-            }
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(PaperCardBackground())
-        .accessibilityElement(children: .combine)
-    }
-}
-
 /// What an exhibit shows, on paper (ink): the photo as a print, the message capture (the phone's
 /// light screen, like the screen it came from), the call record, the map extract, the diary entry,
 /// the note… Shared by the exhibits, the Carnet's piece detail and the filing slip.
@@ -734,48 +706,6 @@ struct EvidencePreview: View {
 }
 
 // MARK: - SuspectSheet (§3, screen 06)
-
-/// What the player's readings say about a suspect: accused (↑ n l'accusent), cleared (↓ n le
-/// disculpent) or neutral (« Rien de relevé »). Counts only what the player decided, never a verdict.
-enum SuspectStanding: Equatable {
-    case neutral
-    case accused(Int)
-    case cleared(Int)
-    case split(against: Int, favour: Int)
-
-    init(against: Int, favour: Int) {
-        if against == 0 && favour == 0 { self = .neutral }
-        else if against > favour { self = .accused(against) }
-        else if favour > against { self = .cleared(favour) }
-        else { self = .split(against: against, favour: favour) }
-    }
-
-    var text: String {
-        switch self {
-        case .neutral: L10n.t("carnet.status.neutral")
-        case .accused(let n): L10n.f(n == 1 ? "carnet.status.accusedOne" : "carnet.status.accusedMany", n)
-        case .cleared(let n): L10n.f(n == 1 ? "carnet.status.clearedOne" : "carnet.status.clearedMany", n)
-        case .split(let a, let f): "↑ \(a) · ↓ \(f)"
-        }
-    }
-
-    var symbol: String? {
-        switch self {
-        case .neutral, .split: nil
-        case .accused: "↑"
-        case .cleared: "↓"
-        }
-    }
-
-    /// On paper.
-    var color: Color {
-        switch self {
-        case .neutral, .split: Trace.Colors.ink2
-        case .accused: Trace.Colors.red
-        case .cleared: Trace.Colors.green
-        }
-    }
-}
 
 /// « ↑ 2 contre   ↓ 1 pour » (Plex Mono 13/700): red and green on paper, ink2 at zero — always
 /// with the arrow and the word, never the colour alone.

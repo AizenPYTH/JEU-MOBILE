@@ -11,6 +11,9 @@
     "Son agenda dit la même chose. Vérifiez le reste du téléphone."
   ],
   "objective": "Vérifiez l'alibi d'Élias : était-il à son rendez-vous, place Kléber, entre 14h et 15h ?",
+  "opening": {
+    "message": "m3_m03"
+  },
   "difficulty": 2,
   "durationSeconds": 360,
   "challengeDurations": {

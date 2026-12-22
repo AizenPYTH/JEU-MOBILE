@@ -16,14 +16,13 @@ struct BootData {
 }
 
 /// The real start-up work: fonts, the player's saves, the rules, each case file (decoded off the
-/// main thread), the interface sounds, the portraits. `boot` is published as soon as the game can
-/// start (saves, rules, cases); `portraitsReady` once the pictures seen first (§F-01: case #001's
-/// suspects, the investigators) are decoded. The other cases' portraits follow in the background.
+/// main thread), the interface sounds, the paper textures. `boot` is published as soon as the game
+/// can start (saves, rules, cases); `picturesReady` once the textures are decoded.
 @MainActor
 @Observable
 final class LaunchLoader {
     private(set) var boot: BootData?
-    private(set) var portraitsReady = false
+    private(set) var picturesReady = false
 
     private var started = false
 
@@ -43,8 +42,6 @@ final class LaunchLoader {
         UITestHooks.applyAtLaunch()
         data.attempts = ProgressStore.attempts()
         data.savedGame = SavedInvestigationStore.load()
-        // Players of earlier versions keep their desk: already assigned to the BEN.
-        PlayerStore.migrate(attempts: data.attempts)
 
         do {
             data.rules = try await Task.detached(priority: .userInitiated) { try CaseLibrary.loadRules() }.value
@@ -74,18 +71,8 @@ final class LaunchLoader {
         // The game can start: the launch screen leaves once its minimum time is over.
         boot = data
 
-        // First the pictures seen first: the case in progress (or #001), then the investigators.
-        let loaded = data.cases
-        let inProgress = data.savedGame.flatMap { game in loaded.first { $0.id == game.snapshot.caseID } }
-        let first = inProgress ?? loaded.first { $0.number == 1 } ?? loaded.first
-        await ArtLibrary.warmUp(names: ArtLibrary.launchNames(first: first))
-        portraitsReady = true
-
-        // Then every other case's portraits, once the next screen has faded in, one per turn.
-        Task {
-            try? await Task.sleep(for: .seconds(1.5))
-            await ArtLibrary.warmUp(portraitsOf: loaded)
-        }
+        await ArtLibrary.warmUp(names: ArtLibrary.launchNames)
+        picturesReady = true
     }
 }
 
@@ -95,8 +82,8 @@ final class LaunchLoader {
 /// exactly where the system launch screen drew it (188 pt, centred in the whole screen), and
 /// « NOREL GAMES » in Plex Mono ivory2, 58 pt from the bottom edge. No bar, no spinner. The system
 /// launch screen is the flat desk (#1A140F); the lamp's pool (`deskLamp`) comes up over 600 ms, so the
-/// hand-over is seamless. It stays at least 1.6 s; it leaves when the game can start and the first
-/// portraits are decoded, and never waits past 4 s for the portraits (they fall back to initials).
+/// hand-over is seamless. It stays at least 1.2 s; it leaves when the game can start and the paper
+/// textures are decoded, and never waits past 4 s for them.
 /// Then the logo fades out (250 ms) and RootView fades the next screen in (350 ms).
 struct LoadingScreen: View {
     let loader: LaunchLoader
@@ -108,8 +95,8 @@ struct LoadingScreen: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
     /// Shortest time on screen, so the brand is seen even on a fast iPhone.
-    private static let minimumDuration: Duration = .milliseconds(1600)
-    /// Longest wait for the portraits (the case files themselves are always waited for).
+    private static let minimumDuration: Duration = .milliseconds(1200)
+    /// Longest wait for the textures (the case files themselves are always waited for).
     private static let maximumDuration: Duration = .seconds(4)
     /// Fade to black before handing over.
     private static let fadeOut: Duration = .milliseconds(250)
@@ -149,7 +136,7 @@ struct LoadingScreen: View {
         }
     }
 
-    /// Waits for the case files (however long), the minimum time, and the first portraits (at most
+    /// Waits for the case files (however long), the minimum time, and the textures (at most
     /// until the maximum time), then fades to black and hands the boot data over.
     private func drive() async {
         let clock = ContinuousClock()
@@ -157,7 +144,7 @@ struct LoadingScreen: View {
         while !Task.isCancelled {
             let elapsed = start.duration(to: clock.now)
             if loader.boot != nil, elapsed >= Self.minimumDuration,
-               loader.portraitsReady || elapsed >= Self.maximumDuration {
+               loader.picturesReady || elapsed >= Self.maximumDuration {
                 break
             }
             try? await Task.sleep(for: .milliseconds(40))

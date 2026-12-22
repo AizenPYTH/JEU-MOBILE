@@ -33,22 +33,8 @@ enum ArtLibrary {
         return image(avatarName(case: number, contact: contact.id))
     }
 
-    /// Player appearances (« Qui enquête ? », profile) and the commander (assignment).
-    enum Player: String, CaseIterable { case eliseA = "player_elise_a", eliseB = "player_elise_b", vincentA = "player_vincent_a", vincentB = "player_vincent_b" }
-    static func player(_ player: Player) -> UIImage? { image(player.rawValue) }
-    static var commander: UIImage? { image("npc_lacaze") }
-
-    /// Launch (final handoff §F-01): the pictures seen first, in order — the title banner, the paper
-    /// and kraft textures, the suspects of `file` (case #001, or the case in progress), then the
-    /// four investigator photos.
-    static func launchNames(first file: CaseFile?) -> [String] {
-        var names = ["logo_wordmark", "tex_paper_grain", "tex_kraft_fibers"]
-        if let file {
-            names += file.suspects.map { portraitName(case: file.number, contact: $0.contact) }
-        }
-        names += Player.allCases.map(\.rawValue)
-        return names
-    }
+    /// Launch: the textures seen first.
+    static let launchNames = ["tex_paper_grain", "tex_kraft_fibers"]
 
     /// Decodes the named pictures ahead of display, in order, one per main-actor turn, so the screen
     /// that shows them first does not stutter. Missing ones are remembered as missing (initials);
@@ -60,14 +46,6 @@ enum ArtLibrary {
             if let ready = image.preparingForDisplay() { cache[name] = ready }
             await Task.yield()
         }
-    }
-
-    /// The delivered portraits of every case (after the launch screen, in the background).
-    static func warmUp(portraitsOf cases: [CaseFile]) async {
-        let names: [String] = cases.flatMap { file in
-            file.devices.flatMap(\.contacts).map { portraitName(case: file.number, contact: $0.id) }
-        }
-        await warmUp(names: names)
     }
 
     private static var cache: [String: UIImage] = [:]

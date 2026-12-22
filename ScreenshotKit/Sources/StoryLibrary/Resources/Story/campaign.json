@@ -118,34 +118,10 @@
           "id": "c02_archives",
           "kind": "scene",
           "scene": "S02-04",
-          "title": "BEN-2019-114",
+          "title": "Archives",
           "surprise": true
         }
       ]
-    },
-    {
-      "id": "chapter_03",
-      "number": 3,
-      "title": "UNE ANOMALIE DANS UN ANCIEN DOSSIER",
-      "status": "planned",
-      "steps": [],
-      "synopsis": "Un dossier classé en 2019, BEN-2019-114, refait surface dans une signature de mail. Colette retrouve le carton ; il y manque une extraction."
-    },
-    {
-      "id": "chapter_04",
-      "number": 4,
-      "title": "UNE AFFAIRE QUI TOUCHE LE BEN",
-      "status": "planned",
-      "steps": [],
-      "synopsis": "Une nouvelle affaire croise l'ancienne, et les registres du laboratoire montrent une erreur de procédure commise au BEN même."
-    },
-    {
-      "id": "chapter_05",
-      "number": 5,
-      "title": "CE QUE LE BEN N'A JAMAIS DIT",
-      "status": "planned",
-      "steps": [],
-      "synopsis": "Pourquoi Bernard Lacaze a-t-il classé BEN-2019-114 ? Face à sa propre signature, le commandant doit s'expliquer, et vous devez décider de ce que vous en faites."
     }
   ],
   "career": [
@@ -160,13 +136,13 @@
     },
     {
       "rank": "senior",
-      "cases": 20,
-      "chapter": 4
+      "cases": 4,
+      "chapter": 2
     },
     {
       "rank": "experimente",
-      "cases": 30,
-      "chapter": 7
+      "cases": 6,
+      "chapter": 2
     }
   ],
   "monthsPerChapter": 3
