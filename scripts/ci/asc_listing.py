@@ -18,6 +18,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import asc
 
@@ -212,7 +213,11 @@ def fill(app: str, locale: str, document: str) -> None:
         return answer
 
     version = version_of(app)
-    patch("version and copyright", "appStoreVersions", version["id"], {"versionString": "1.0.0", "copyright": cell("Copyright")})
+    # Never write this branch's texts on the listing of another version (the 1.0 while it is being released).
+    mine = re.search(r"^MARKETING_VERSION = (\S+)", (Path(__file__).parents[2] / "Configs/Screenshot.xcconfig").read_text(), re.M).group(1)
+    if version["attributes"]["versionString"] != mine:
+        asc.fail(f"The listing being edited is {version['attributes']['versionString']}, this branch is {mine}: nothing written.")
+    patch("version and copyright", "appStoreVersions", version["id"], {"copyright": cell("Copyright")})
     page = next(l for l in call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"] if l["attributes"]["locale"] == locale)
     patch("description, keywords, promotional text", "appStoreVersionLocalizations", page["id"],
           {"description": block("Description"), "keywords": block("Mots-clés"), "promotionalText": block("Texte promotionnel"),
