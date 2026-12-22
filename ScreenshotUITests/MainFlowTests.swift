@@ -108,7 +108,12 @@ final class MainFlowTests: XCTestCase {
     private func scrollTo(_ element: XCUIElement, maxSwipes: Int = 12) {
         var swipes = 0
         while !(element.exists && element.isHittable) && swipes < maxSwipes {
-            app.swipeUp()
+            // Already above the screen (a conversation opens on its last message): go back up to it.
+            if element.exists, element.frame.maxY < app.frame.height * 0.2 {
+                app.swipeDown()
+            } else {
+                app.swipeUp()
+            }
             swipes += 1
         }
         XCTAssertTrue(element.exists && element.isHittable, "Could not scroll to \(element.debugDescription)")

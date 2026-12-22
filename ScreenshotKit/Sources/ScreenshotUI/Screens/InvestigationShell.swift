@@ -466,7 +466,9 @@ struct InvestigationRim: View {
         )
         .overlay(alignment: .topTrailing) {
             // The time an action just cost (« −8 s »), above the label's corner: the digits stay readable.
+            // (Standing on the corner's point: alignment guides are lost through the `if`.)
             if let cost = session.lastCost {
+                Color.clear.frame(width: 0, height: 0).overlay(alignment: .bottom) {
                 Text(L10n.f("bar.cost", cost.seconds))
                     .font(Trace.Fonts.pieceNumber)
                     .foregroundStyle(Trace.Colors.red)
@@ -474,8 +476,8 @@ struct InvestigationRim: View {
                     .padding(.horizontal, 5)
                     .padding(.vertical, 2)
                     .background(Rectangle().fill(Trace.Colors.label).shadow(color: Trace.Shadow.print.color, radius: 2, y: 1))
-                    .alignmentGuide(.top) { d in d.height - 3 }
-                    .alignmentGuide(.trailing) { d in d.width / 2 }
+                    .offset(y: 3)
+                }
                     .id(cost.id)
                     .transition(.opacity)
                     .allowsHitTesting(false)

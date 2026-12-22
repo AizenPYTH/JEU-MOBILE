@@ -282,12 +282,17 @@ struct ConversationView: View {
                             .id(visible.id)
                             .onAppear { session.markSeen(ItemRef(.message, visible.id)) }
                             .overlay(alignment: coachAlignment) {
+                                // A point on the message's top edge, the bubble standing on it (alignment
+                                // guides are lost through the `if`).
                                 if isCoachTarget {
+                                    Color.clear.frame(width: coachWidth, height: 0).overlay(alignment: .bottom) {
                                     CoachBubble(bubble: .file, arrow: .bottom, arrowOffset: coachArrow) {
                                         session.coach.dismiss()
                                     }
                                     .frame(width: coachWidth)
-                                    .alignmentGuide(.top) { d in d[.bottom] + 16 }
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .padding(.bottom, 16)
+                                    }
                                 }
                             }
                             .zIndex(isCoachTarget ? 1 : 0)
@@ -322,6 +327,13 @@ struct ConversationView: View {
                     proxy.scrollTo(target, anchor: anchor)
                 } else {
                     withAnimation(Theme.Motion.standard()) { proxy.scrollTo(target, anchor: anchor) }
+                }
+                // The first scroll aims with estimated row heights: a tall message (a photo) would end
+                // under the bar. Once it is laid out, aim again.
+                Task {
+                    try? await Task.sleep(for: .milliseconds(450))
+                    guard session.coach.active == .file else { return }
+                    withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(target, anchor: anchor) }
                 }
             }
         }

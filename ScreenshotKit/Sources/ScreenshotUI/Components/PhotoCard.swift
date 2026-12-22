@@ -150,10 +150,13 @@ struct PhotoBubbleCard: View {
 
     var body: some View {
         if let picture = ArtLibrary.photo(case: caseNumber, photo) {
+            // The exact size of the picture: the bubble hugs it, no empty margin beside it.
+            let scale = min(Theme.Size.photoBubble / picture.size.width, Theme.Size.photoBubbleHeight / picture.size.height)
+            let size = CGSize(width: picture.size.width * scale, height: picture.size.height * scale)
             Image(uiImage: picture)
                 .resizable()
                 .scaledToFit()
-                .frame(maxWidth: Theme.Size.photoBubble, maxHeight: Theme.Size.photoBubbleHeight)
+                .frame(width: size.width, height: size.height)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.md, style: .continuous))
                 .accessibilityLabel(Text(photo.caption))
         } else {

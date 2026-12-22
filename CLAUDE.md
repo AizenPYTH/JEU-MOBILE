@@ -114,7 +114,8 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 - Dernière enquête encore ouverte résolue → écran de remerciement, une fois (`ThanksView`, règle `GameCompletion`) :
   avis App Store et partage. Demande d'avis d'Apple après la 2ᵉ enquête résolue, jamais après un échec.
 - Enquêtes #006–#008 et ALIBI #004–#005 : reportées à une mise à jour (sur une branche à part le jour venu).
-- `site/` = site statique (accueil, confidentialité, assistance ; fr + en), publié à la main par `pages.yml`.
+- `site/` = site statique (accueil, confidentialité, assistance ; fr + en), publié depuis la branche `gh-pages`
+  (`git subtree push --prefix site origin gh-pages`).
 
 ## Architecture — règles
 

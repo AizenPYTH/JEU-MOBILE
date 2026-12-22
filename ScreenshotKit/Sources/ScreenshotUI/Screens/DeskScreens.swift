@@ -464,7 +464,8 @@ struct BureauView: View {
     private var greeting: String {
         guard modesUnlocked else { return L10n.t("desk.helloNew") }
         let solved = cases.filter { progress[$0.id]?.solved == true }.count
-        let rank = Rank.forSolved(solved).title(feminine: identity.id.isFeminine).capitalizedFirst
+        // « Senior » and « Expérimentée » do not stand before a name: the greeting stops at Inspectrice.
+        let rank = min(Rank.forSolved(solved), .inspecteur).title(feminine: identity.id.isFeminine).capitalizedFirst
         return L10n.f("desk.helloRank", rank, identity.id.lastName)
     }
 
