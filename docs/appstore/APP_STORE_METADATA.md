@@ -17,8 +17,8 @@
 | Copyright | `2026 Akaito Games` |
 | Langue principale | Français |
 | Pays | France, Belgique, Suisse, Luxembourg, Monaco, Canada (les affaires sont écrites en français) |
-| URL de confidentialité | ☐ la page `confidentialite.html` du site |
-| URL d'assistance | ☐ la page `assistance.html` du site |
+| URL de confidentialité | `https://aizenpyth.github.io/JEU-MOBILE/confidentialite.html` |
+| URL d'assistance | `https://aizenpyth.github.io/JEU-MOBILE/assistance.html` |
 
 ## Mots-clés (100 max)
 

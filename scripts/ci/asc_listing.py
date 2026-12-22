@@ -144,7 +144,7 @@ def screenshots(app: str, locale: str, folder: str) -> None:
             asc.fail(f"{name} was not accepted.")
 
 
-SITE = "https://aizenpyth.github.io/jeu-mobile/"
+SITE = "https://aizenpyth.github.io/JEU-MOBILE/"
 
 # The answers of docs/appstore/APP_STORE_METADATA.md (« Âge »).
 AGE = dict.fromkeys(["advertising", "ageAssurance", "datingAndRelationships", "gambling", "healthOrWellnessTopics", "lootBox",
