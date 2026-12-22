@@ -190,9 +190,10 @@ public enum Theme {
         /// Screen margins: compact apps / lists / game screens.
         public static let marginCompact: CGFloat = 16
         public static let marginList: CGFloat = 20
-        /// Bottom inset of scrollable content: the last item scrolls clear of the dossier bar (64 pt,
-        /// its 12 pt margin and the home indicator).
-        public static let bottomInset: CGFloat = 150
+        /// Bottom inset of scrollable content: the last item scrolls clear of the phone's home indicator,
+        /// with room for its « Verser au dossier » tag. The investigation bar is under the phone, not
+        /// over it. (Most screens get it twice: their own padding and the phone's content margin.)
+        public static let bottomInset: CGFloat = 56
     }
 
     public enum Radius {

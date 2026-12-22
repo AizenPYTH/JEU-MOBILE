@@ -63,13 +63,23 @@ final class AppStoreScreensTests: XCTestCase {
         // The conversation settles first; a live notification can still take the press.
         sleep(1)
         clearBanner()
+        bringBelowHeader(bubble)
         bubble.press(forDuration: 1)
         if !element("filing.confirm").waitForExistence(timeout: 4) {
             snap("retry-\(message)")
             clearBanner()
+            bringBelowHeader(bubble)
             bubble.press(forDuration: 1)
         }
         XCTAssertTrue(element("filing.confirm").waitForExistence(timeout: 5), "Missing: fiche")
+    }
+
+    /// A message that has just arrived pushes the others up: the bubble may be under the header.
+    private func bringBelowHeader(_ bubble: XCUIElement) {
+        for _ in 0..<4 where bubble.exists && bubble.frame.minY < 130 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.4))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.6)))
+        }
     }
 
     private func openApp(_ id: String) {
