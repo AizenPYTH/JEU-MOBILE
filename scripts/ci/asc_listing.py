@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""The App Store listing: reads what is filled in, and puts the screenshots of docs/appstore/screenshots.
+
+Same credentials as asc.py. The logs are public: only states and yes/no are printed, never a
+contact detail. Nothing is ever submitted to Apple's review from here.
+
+  asc_listing.py status <app-id>
+  asc_listing.py screenshots <app-id> <locale> <folder>   (refuses when the listing already has some)
+"""
+import hashlib
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+import asc
+
+EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
+DISPLAY = "APP_IPHONE_67"  # the 6.9-inch pictures (1320 x 2868) go in this set
+
+
+def call(method: str, path: str, body: dict | None = None):
+    request = urllib.request.Request(f"https://api.appstoreconnect.apple.com/{path}", method=method,
+                                     data=json.dumps(body).encode() if body else None,
+                                     headers={"Authorization": f"Bearer {asc.token()}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            raw = response.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as error:
+        details = error.read().decode(errors="replace")
+        try:
+            details = "; ".join(e.get("detail", e.get("title", "")) for e in json.loads(details)["errors"])
+        except (ValueError, KeyError):
+            details = details[:300]
+        return {"error": f"{error.code} {details}"}
+
+
+def version_of(app: str) -> dict:
+    found = call("GET", f"v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10")
+    if "error" in found:
+        asc.fail(found["error"])
+    for v in found["data"]:
+        a = v["attributes"]
+        print(f"Version {a['versionString']}: {a.get('appStoreState')} / {a.get('appVersionState')}, release {a.get('releaseType')}, copyright {a.get('copyright')}")
+    editable = [v for v in found["data"] if a_state(v) in EDITABLE]
+    if not editable:
+        asc.fail("No version of the app can be edited.")
+    return editable[0]
+
+
+def a_state(version: dict) -> str:
+    return version["attributes"].get("appVersionState") or version["attributes"].get("appStoreState") or ""
+
+
+def filled(attributes: dict, keys: list[str]) -> str:
+    return ", ".join(f"{k}: {len(attributes[k]) if attributes.get(k) else 'EMPTY'}" for k in keys)
+
+
+def status(app: str) -> None:
+    info = call("GET", f"v1/apps/{app}")["data"]["attributes"]
+    print("App:", info["name"], "| primary language", info["primaryLocale"], "| content rights", info.get("contentRightsDeclaration"))
+    version = version_of(app)
+    vid = version["id"]
+    for loc in call("GET", f"v1/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]:
+        print(f"[{loc['attributes']['locale']}]", filled(loc["attributes"], ["description", "keywords", "promotionalText", "supportUrl", "marketingUrl", "whatsNew"]))
+        for s in call("GET", f"v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets?include=appScreenshots")["data"]:
+            print("   screenshots", s["attributes"]["screenshotDisplayType"], len(s["relationships"]["appScreenshots"].get("data", [])))
+    build = call("GET", f"v1/appStoreVersions/{vid}/build")
+    print("Build chosen:", (build.get("data") or {}).get("attributes", {}).get("version", "NONE"))
+    review = call("GET", f"v1/appStoreVersions/{vid}/appStoreReviewDetail").get("data")
+    print("Review details:", {k: bool(v) for k, v in review["attributes"].items()} if review else "NONE")
+    for i in call("GET", f"v1/apps/{app}/appInfos").get("data", []):
+        print("App info:", i["attributes"].get("state"), "| age", i["attributes"].get("appStoreAgeRating"))
+        for name in ["primaryCategory", "primarySubcategoryOne", "primarySubcategoryTwo", "secondaryCategory"]:
+            print("  ", name, (call("GET", f"v1/appInfos/{i['id']}/{name}").get("data") or {}).get("id", "NONE"))
+        for loc in call("GET", f"v1/appInfos/{i['id']}/appInfoLocalizations").get("data", []):
+            a = loc["attributes"]
+            print(f"   [{a['locale']}] name {a.get('name')} | subtitle {a.get('subtitle')} | privacy URL {bool(a.get('privacyPolicyUrl'))}")
+        age = call("GET", f"v1/appInfos/{i['id']}/ageRatingDeclaration")
+        if age.get("data"):
+            print("   age answers missing:", [k for k, v in age["data"]["attributes"].items() if v is None])
+    for title, path in [("Price", f"v1/apps/{app}/appPriceSchedule?include=manualPrices"), ("Countries", f"v1/apps/{app}/appAvailabilityV2")]:
+        r = call("GET", path)
+        print(title + ":", r.get("error") or ("set, new countries " + str(r["data"].get("attributes", {}).get("availableInNewTerritories"))))
+    builds = call("GET", f"v1/builds?filter[app]={app}&sort=-uploadedDate&limit=3&include=preReleaseVersion")
+    for b in builds.get("data", []):
+        a = b["attributes"]
+        print("Build", a["version"], a["processingState"], "expired" if a["expired"] else "valid", a["uploadedDate"])
+
+
+def screenshots(app: str, locale: str, folder: str) -> None:
+    version = version_of(app)
+    locales = call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]
+    match = [l for l in locales if l["attributes"]["locale"] == locale]
+    if not match:
+        asc.fail(f"The listing has no {locale} page (it has {[l['attributes']['locale'] for l in locales]}).")
+    lid = match[0]["id"]
+    sets = [s for s in call("GET", f"v1/appStoreVersionLocalizations/{lid}/appScreenshotSets")["data"]
+            if s["attributes"]["screenshotDisplayType"] == DISPLAY]
+    if sets:
+        sid = sets[0]["id"]
+        there = call("GET", f"v1/appScreenshotSets/{sid}/appScreenshots")["data"]
+        if there:
+            asc.fail("Already there, nothing changed: " + ", ".join(s["attributes"]["fileName"] for s in there))
+    else:
+        made = call("POST", "v1/appScreenshotSets", {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": DISPLAY},
+                    "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": lid}}}}})
+        if "error" in made:
+            asc.fail(made["error"])
+        sid = made["data"]["id"]
+    ids = []
+    for name in sorted(f for f in os.listdir(folder) if f.endswith((".jpg", ".png"))):
+        data = open(os.path.join(folder, name), "rb").read()
+        shot = call("POST", "v1/appScreenshots", {"data": {"type": "appScreenshots", "attributes": {"fileName": name, "fileSize": len(data)},
+                    "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": sid}}}}})
+        if "error" in shot:
+            asc.fail(f"{name}: {shot['error']}")
+        shot = shot["data"]
+        for op in shot["attributes"]["uploadOperations"]:
+            part = data[op["offset"]:op["offset"] + op["length"]]
+            urllib.request.urlopen(urllib.request.Request(op["url"], data=part, method=op["method"],
+                                   headers={h["name"]: h["value"] for h in op["requestHeaders"]}), timeout=120).read()
+        done = call("PATCH", f"v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"],
+                    "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+        if "error" in done:
+            asc.fail(f"{name}: {done['error']}")
+        ids.append((name, shot["id"]))
+        print("sent", name)
+    for name, sid_ in ids:
+        for _ in range(30):
+            state = call("GET", f"v1/appScreenshots/{sid_}")["data"]["attributes"]["assetDeliveryState"]
+            if state["state"] in ("COMPLETE", "FAILED"):
+                break
+            time.sleep(4)
+        print(name, state["state"], state.get("errors") or "")
+        if state["state"] != "COMPLETE":
+            asc.fail(f"{name} was not accepted.")
+
+
+if __name__ == "__main__":
+    {"status": status, "screenshots": screenshots}[sys.argv[1]](*sys.argv[2:])
