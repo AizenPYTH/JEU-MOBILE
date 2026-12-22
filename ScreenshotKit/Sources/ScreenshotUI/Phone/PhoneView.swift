@@ -79,6 +79,12 @@ struct PhoneView: View {
                     .padding(.top, statusBar + Theme.Spacing.s2)
                     .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                     .zIndex(4)
+            } else if let signal = session.signal {
+                SignalBanner(signal: signal, session: session)
+                    .padding(.horizontal, 10)
+                    .padding(.top, statusBar + Theme.Spacing.s2)
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                    .zIndex(4)
             }
 
             // Short confirmations (« Retirée du dossier »…): a taped paper label at the top, under
@@ -104,6 +110,7 @@ struct PhoneView: View {
             }
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : Theme.Motion.springNotification, value: session.banner)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : Theme.Motion.springNotification, value: session.signal?.id)
         .animation(Theme.Motion.emphasized(0.2), value: session.toast)
     }
 
@@ -356,6 +363,72 @@ struct NotificationBanner: View {
         .accessibilityElement(children: urgent ? .contain : .combine)
         .accessibilityAddTraits(urgent ? [] : .isButton)
         .accessibilityIdentifier("phone.banner")
+    }
+}
+
+/// While it lasts: « Maman · Appel entrant » (the investigator does not pick up), or « Karim est en
+/// train d'écrire… » and then nothing. Over the header, never in the layout: nothing moves.
+struct SignalBanner: View {
+    let signal: LiveEvent
+    let session: GameSession
+
+    var body: some View {
+        let game = session.game
+        let calling = signal.kind == .call
+        let person = game.contact(signal.call?.contact ?? signal.from ?? "")
+        HStack(spacing: Theme.Spacing.s4) {
+            Avatar(contact: person, size: Theme.Size.avatarS)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(person?.name ?? signal.title).font(Theme.Fonts.notificationTitle).lineLimit(1)
+                Text(L10n.t(calling ? "live.calling" : "live.writing"))
+                    .font(Theme.Fonts.notificationBody)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: calling ? "phone.down.fill" : "ellipsis.bubble")
+                .font(Theme.Fonts.headline)
+                .foregroundStyle(calling ? Theme.Colors.alert : Theme.Colors.textTertiary)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(Theme.Colors.textPrimary)
+        .padding(Theme.Spacing.s4)
+        .background(RoundedRectangle(cornerRadius: Theme.Radius.banner, style: .continuous).fill(Theme.Colors.bgBubbleIn.opacity(0.9)))
+        .background(RoundedRectangle(cornerRadius: Theme.Radius.banner, style: .continuous).fill(.ultraThinMaterial))
+        .elevation2()
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if let conversation = signal.conversation { session.launch(.messages, then: .conversation(conversation)) }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(calling ? [] : .isButton)
+        .accessibilityIdentifier("phone.signal")
+        .onAppear {
+            AccessibilityNotification.Announcement("\(person?.name ?? signal.title), \(L10n.t(calling ? "live.calling" : "live.writing"))").post()
+        }
+    }
+}
+
+/// « 1 nouveau message »: what arrived in the list the player is reading. It waits for a tap, so
+/// nothing moves under the eyes or the finger.
+struct NewItemsPill: View {
+    let text: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(text, systemImage: "arrow.down")
+                .font(Theme.Fonts.calloutStrong)
+                .foregroundStyle(Theme.Colors.textOnLight)
+                .padding(.horizontal, Theme.Spacing.s5)
+                .frame(minHeight: Theme.Size.hit)
+                .background(Capsule().fill(Theme.Colors.textPrimary))
+                .elevation2()
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .padding(.bottom, Theme.Spacing.s8)
+        .accessibilityIdentifier("live.new")
     }
 }
 

@@ -1019,6 +1019,32 @@ final class MainFlowTests: XCTestCase {
 
     // MARK: - Time runs out, wrong conclusion, « Reprendre l'enquête », the solution
 
+    // MARK: - The living phone (1.1)
+
+    /// In the group chat of #001: the phone rings (and stops), a message arrives without moving the
+    /// conversation, and shows when asked for.
+    func testLivingPhone() {
+        startCase()
+        openApp("messages")
+        tapWhenReady(element("conversation.c_group"), "groupe")
+        let last = element("message.m_c_group_038")
+        wait(last, 8, "dernier message")
+        wait(element("phone.signal"), 90, "le téléphone sonne")
+        snap("80-appel-entrant")
+        XCTAssertTrue(element("phone.signal").waitForNonExistence(timeout: 15), "L'appel s'arrête")
+        let before = last.frame
+        wait(element("live.new"), 90, "un message est arrivé")
+        XCTAssertEqual(last.frame.minY, before.minY, accuracy: 1, "La conversation n'a pas bougé")
+        XCTAssertFalse(element("message.m_lv03").exists, "Il attend")
+        snap("81-nouveau-message")
+        element("live.new").tap()
+        wait(element("message.m_lv03"), 6, "le message arrivé")
+        // Someone starts writing, then gives up.
+        wait(element("phone.signal"), 120, "quelqu'un écrit")
+        snap("82-en-train-d-ecrire")
+        XCTAssertTrue(element("phone.signal").waitForNonExistence(timeout: 15), "Il renonce")
+    }
+
     // MARK: - « L'affaire du jour » (1.1)
 
     /// Three days in a row: a lie missed twice (explained), a code found, an order found at the second

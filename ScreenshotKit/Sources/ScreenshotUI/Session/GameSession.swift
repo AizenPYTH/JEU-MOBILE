@@ -58,6 +58,10 @@ final class GameSession {
     private let investigation: Investigation
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var ticksSinceSave = 0
+    /// The phone is ringing, or someone is writing to it: shows for a few seconds.
+    private(set) var signal: LiveEvent?
+    /// Vibrations of the call under way.
+    @ObservationIgnored private var rings = 0
     @ObservationIgnored private var bannerTask: Task<Void, Never>?
     @ObservationIgnored private var bannerQueue: [PhoneNotification] = []
     @ObservationIgnored private var costTask: Task<Void, Never>?
@@ -264,6 +268,7 @@ final class GameSession {
                 VoicePlayer.shared.stop()
             }
         }
+        if updateSignal() { changed = true }
         let minute = Self.minute(of: investigation.phoneNow)
         if minute != phoneTime {
             phoneTime = minute
@@ -273,6 +278,29 @@ final class GameSession {
             revision += 1
             save()
         }
+    }
+
+    /// Follows the call or the « est en train d'écrire… » of the moment. True when it starts or stops.
+    private func updateSignal() -> Bool {
+        let current = investigation.liveSignal
+        if let current, current.kind == .call, !isPaused {
+            // It vibrates again every 3 s, like a phone left on a table.
+            let due = 1 + Int(investigation.elapsedSeconds - Double(current.afterSeconds)) / 3
+            if signal?.id != current.id { rings = 0 }
+            if due > rings {
+                rings = due
+                Haptics.phoneBuzz()
+            }
+        }
+        guard signal?.id != current?.id else { return false }
+        signal = current
+        if current?.kind == .typing { Haptics.notification() }
+        return true
+    }
+
+    /// Who is writing in a conversation at this moment.
+    func isWriting(in conversationID: String) -> Bool {
+        signal?.kind == .typing && signal?.conversation == conversationID
     }
 
     /// The seized phone's own "Batterie faible" alert, once, when it reaches 10 % (display only:

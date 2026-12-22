@@ -6,10 +6,14 @@ import CaseEngine
 struct CallsView: View {
     let session: GameSession
     @State private var missedOnly = false
+    /// The calls when the list appeared: one that arrives waits for a tap, the rows do not move.
+    @State private var known: Set<String>?
 
     var body: some View {
         let game = session.game
-        let calls = game.calls.filter { !missedOnly || $0.direction == .missed }
+        let listed = game.calls.filter { known?.contains($0.id) != false }
+        let waiting = game.calls.count - listed.count
+        let calls = listed.filter { !missedOnly || $0.direction == .missed }
         let missed = game.calls.filter { $0.direction == .missed }.count
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -48,6 +52,12 @@ struct CallsView: View {
             }
             .padding(.bottom, Theme.Spacing.bottomInset)
         }
+        .overlay(alignment: .bottom) {
+            if waiting > 0 {
+                NewItemsPill(text: L10n.f("n.newCalls", waiting)) { known = Set(session.game.calls.map(\.id)) }
+            }
+        }
+        .onAppear { known = Set(session.game.calls.map(\.id)) }
         .appRoot(.phone, subtitle: L10n.f("n.calls", game.calls.count) + " · " + L10n.f("n.missed", missed), session: session)
     }
 }

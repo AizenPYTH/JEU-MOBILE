@@ -2443,7 +2443,8 @@
       "durationSeconds": 0
      },
      "opens": "call:k_lv02",
-     "level": "important"
+     "level": "important",
+     "lastsSeconds": 8
     },
     {
      "id": "lv03",
@@ -2495,6 +2496,17 @@
      },
      "opens": "message:m_lv04",
      "level": "important"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 205,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Karim Haddad",
+     "body": "",
+     "conversation": "c_karim",
+     "from": "karim",
+     "lastsSeconds": 8
     },
     {
      "id": "lv05",

@@ -2447,7 +2447,8 @@
       "durationSeconds": 0
      },
      "opens": "call:k_lv02",
-     "level": "normal"
+     "level": "normal",
+     "lastsSeconds": 8
     },
     {
      "id": "lv03",
@@ -2484,6 +2485,17 @@
      "level": "important"
     },
     {
+     "id": "lv_type",
+     "afterSeconds": 225,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Romain Vidal",
+     "body": "",
+     "conversation": "c_romain",
+     "from": "romain",
+     "lastsSeconds": 8
+    },
+    {
      "id": "lv05",
      "afterSeconds": 260,
      "kind": "message",
@@ -2498,6 +2510,18 @@
       "text": "solène les gendarmes m appellent, qu est ce qui se passe ?? je suis tjrs a l hopital"
      },
      "opens": "message:m_live_julien",
+     "level": "important"
+    },
+    {
+     "id": "lv_del",
+     "afterSeconds": 298,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Romain Vidal",
+     "body": "Romain a supprimé un message",
+     "conversation": "c_romain",
+     "deletesMessage": "m_romain_020",
+     "opens": "message:m_romain_020",
      "level": "important"
     },
     {

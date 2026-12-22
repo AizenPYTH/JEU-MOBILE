@@ -284,8 +284,8 @@ public final class Investigation {
     private func deliverDueEvents() {
         let done = Set(deliveredEvents.map(\.id))
         let due = caseFile.devices.flatMap(\.liveEvents)
-            .filter { !done.contains($0.id) && Double($0.afterSeconds) <= elapsedSeconds }
-            .sorted { $0.afterSeconds < $1.afterSeconds }
+            .filter { $0.kind != .typing && !done.contains($0.id) && Double($0.dueSeconds) <= elapsedSeconds }
+            .sorted { $0.dueSeconds < $1.dueSeconds }
         for var event in due {
             let at = caseFile.phoneStartTime.adding(seconds: Int64(event.afterSeconds))
             // A live message is timestamped when it arrives.
@@ -296,6 +296,16 @@ public final class Investigation {
                                                  body: event.body, at: at, opens: event.opens, level: event.level ?? .normal)
             notifications.insert(notification, at: 0)
             pendingEvents.append(.notification(notification))
+        }
+    }
+
+    /// What is happening right now and will leave no trace, or not yet: the phone rings, someone is
+    /// writing. A time cost may jump over it: it is never needed.
+    public var liveSignal: LiveEvent? {
+        guard phase == .investigating else { return nil }
+        return caseFile.devices.lazy.flatMap(\.liveEvents).first { event in
+            guard event.kind == .typing || event.kind == .call, let lasts = event.lastsSeconds else { return false }
+            return Double(event.afterSeconds) <= elapsedSeconds && elapsedSeconds < Double(event.afterSeconds + lasts)
         }
     }
 
@@ -325,19 +335,22 @@ public final class Investigation {
     /// (deleted ones only once recovered; live ones once arrived; sender deletions as tombstones).
     public func visibleMessages(in conversationID: String) -> [VisibleMessage] {
         guard let conversation = index.conversation(conversationID) else { return [] }
-        let deletedBySender = Set(deliveredEvents.filter { $0.kind == .deletion }.compactMap(\.deletesMessage))
+        let deletedBySender = Set(liveDeletions.keys)
+        func state(_ id: String) -> VisibleMessage.State {
+            deletedBySender.contains(id) ? (recoveredMessages.contains(id) ? .recovered : .removedBySender) : .normal
+        }
         var result: [VisibleMessage] = []
         for message in conversation.messages {
             if message.deletedAt != nil {
                 if recoveredMessages.contains(message.id) { result.append(VisibleMessage(message: message, state: .recovered)) }
                 continue
             }
-            result.append(VisibleMessage(message: message, state: deletedBySender.contains(message.id) ? .removedBySender : .normal))
+            result.append(VisibleMessage(message: message, state: state(message.id)))
         }
         for event in deliveredEvents where event.kind == .message && event.conversation == conversationID {
             if let message = event.message {
                 result.append(VisibleMessage(message: message,
-                                             state: deletedBySender.contains(message.id) ? .removedBySender : .normal,
+                                             state: state(message.id),
                                              isLive: true))
             }
         }
@@ -354,7 +367,8 @@ public final class Investigation {
     /// The part of the conversation already loaded on screen (the most recent pages).
     public func loadedMessages(in conversationID: String) -> [VisibleMessage] {
         let all = visibleMessages(in: conversationID)
-        let count = max(1, loadedPages[conversationID] ?? 1) * rules.messagesPageSize
+        // Messages arrived since come on top of the pages: they never push the oldest one out.
+        let count = max(1, loadedPages[conversationID] ?? 1) * rules.messagesPageSize + all.filter(\.isLive).count
         return Array(all.suffix(count))
     }
 
@@ -380,11 +394,20 @@ public final class Investigation {
         .sorted { ($0.last?.message.at ?? Moment(seconds: 0)) > ($1.last?.message.at ?? Moment(seconds: 0)) }
     }
 
-    /// "Récemment supprimés": messages deleted before the investigation.
+    /// Messages their sender deleted during the investigation, and when.
+    private var liveDeletions: [String: Moment] {
+        Dictionary(deliveredEvents.filter { $0.kind == .deletion }.compactMap { event in
+            event.deletesMessage.map { ($0, caseFile.phoneStartTime.adding(seconds: Int64(event.afterSeconds))) }
+        }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /// "Récemment supprimés": messages deleted before the investigation, or under the player's eyes
+    /// (nothing is ever lost for good).
     public var trash: [TrashItem] {
-        device.conversations.flatMap { conversation in
+        let live = liveDeletions
+        return device.conversations.flatMap { conversation in
             conversation.messages.compactMap { message -> TrashItem? in
-                guard let deletedAt = message.deletedAt else { return nil }
+                guard let deletedAt = message.deletedAt ?? live[message.id] else { return nil }
                 return TrashItem(message: message, conversationID: conversation.id, deletedAt: deletedAt,
                                  isRecovered: recoveredMessages.contains(message.id))
             }
@@ -532,7 +555,7 @@ public final class Investigation {
 
     /// Restores a deleted message from the Trash back into its conversation.
     public func recoverMessage(_ id: String) {
-        guard let message = index.message(id), message.deletedAt != nil, !recoveredMessages.contains(id) else { return }
+        guard let message = index.message(id), message.deletedAt != nil || liveDeletions[id] != nil, !recoveredMessages.contains(id) else { return }
         recoveredMessages.insert(id)
         seen.insert(ItemRef(.message, id))
         spend(.recoverMessage, seconds: rules.timeCosts.recoverMessage)

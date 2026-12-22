@@ -5,7 +5,7 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 
 - [x] 1. La Confrontation (5 enquêtes, 21 face-à-face)
 - [x] 2. L'affaire du jour (60 défis)
-- [ ] 3. Le téléphone vivant
+- [x] 3. Le téléphone vivant
 - [ ] 4. Et après ? (épilogues, phrases de Lacaze)
 - [ ] 5. Enquêtes #006, #007, #008
 - [ ] Contrôle final, textes App Store, version 1.1.0, TestFlight
@@ -22,3 +22,6 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - « Jours de suite » compte les jours joués, réussis ou non. Rien n'est dit quand la série s'arrête.
 - Les 60 défis ont été résolus à partir de leurs seuls textes ; trois étaient ambigus et ont été réécrits. C'est l'auteur
   des défis qui les a relus : un essai par une vraie personne reste utile.
+- Téléphone vivant : un appel sonne 8 s (« Vous ne pouvez pas décrocher »), quelqu'un écrit 8 s puis renonce (jamais le
+  responsable), un message est supprimé. Un message supprimé sous les yeux du joueur va dans la Corbeille : récupérable.
+- Dans une liste ouverte, ce qui arrive attend derrière « 1 nouveau message » : rien ne bouge sous les yeux ni sous le doigt.

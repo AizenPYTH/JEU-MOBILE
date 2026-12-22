@@ -7,9 +7,14 @@ struct MessagesListView: View {
     let session: GameSession
     @State private var query = ""
     @State private var results: [SearchHit]?
+    /// The order when the list appeared: a message arriving does not move the rows under the finger.
+    @State private var order: [String] = []
 
     var body: some View {
         let game = session.game
+        let conversations = game.conversations.enumerated().sorted {
+            (order.firstIndex(of: $0.element.id) ?? $0.offset) < (order.firstIndex(of: $1.element.id) ?? $1.offset)
+        }.map(\.element)
         let unread = game.conversations.reduce(0) { $0 + $1.unread }
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -41,11 +46,11 @@ struct MessagesListView: View {
                     if game.conversations.isEmpty {
                         EmptyStateView(title: L10n.t("empty.messagesTitle"), message: L10n.t("empty.messagesMessage"))
                     }
-                    ForEach(game.conversations) { summary in
+                    ForEach(conversations) { summary in
                         Button {
                             session.open(.conversation(summary.id))
                         } label: {
-                            ConversationRow(summary: summary, game: game)
+                            ConversationRow(summary: summary, game: game, writing: session.isWriting(in: summary.id))
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("conversation.\(summary.id)")
@@ -55,6 +60,7 @@ struct MessagesListView: View {
             .padding(.bottom, Theme.Spacing.bottomInset)
         }
         .background(Theme.Colors.bgBase)
+        .onAppear { order = session.game.conversations.map(\.id) }
         .appRoot(.messages, subtitle: L10n.f("n.conversations", game.conversations.count) + (unread > 0 ? " · " + L10n.f("n.unread", unread) : ""), session: session)
     }
 }
@@ -100,6 +106,7 @@ struct SearchField: View {
 struct ConversationRow: View {
     let summary: ConversationSummary
     let game: Investigation
+    var writing = false
 
     var body: some View {
         let conversation = summary.conversation
@@ -123,7 +130,7 @@ struct ConversationRow: View {
                             .foregroundStyle(unread ? Theme.Colors.info : Theme.Colors.textTertiary)
                     }
                 }
-                Text(preview)
+                Text(writing ? L10n.t("live.writing") : preview)
                     .font(Theme.Fonts.callout)
                     .foregroundStyle(unread ? Theme.Colors.textPrimary : Theme.Colors.textSecondary)
                     .lineLimit(1)
@@ -207,6 +214,9 @@ struct ConversationView: View {
     let session: GameSession
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
+    /// The messages that had already arrived when the player came in (or asked for): the next ones
+    /// wait behind « 1 nouveau message ».
+    @State private var shownLive: Set<String>?
 
     /// Messages closer than this share one centered timestamp.
     private let groupGap: Int64 = 5 * 60
@@ -216,7 +226,9 @@ struct ConversationView: View {
     var body: some View {
         let game = session.game
         let conversation = game.index.conversation(conversationID)
-        let messages = game.loadedMessages(in: conversationID)
+        let loaded = game.loadedMessages(in: conversationID)
+        let messages = loaded.filter { !$0.isLive || shownLive?.contains($0.id) != false }
+        let waiting = loaded.count - messages.count
         let other = conversation.flatMap { $0.isGroup ? nil : game.contact($0.participants[0]) }
         let stopped = other.flatMap { contact in game.device.tracks.first { $0.contact == contact.id }?.sharingStoppedAt }
         let coachTarget = session.coach.active == .file ? session.coach.fileTarget : nil
@@ -325,7 +337,20 @@ struct ConversationView: View {
                 .padding(.bottom, Theme.Spacing.bottomInset)
             }
             .defaultScrollAnchor(.bottom)
+            .overlay(alignment: .bottom) {
+                if waiting > 0 {
+                    NewItemsPill(text: L10n.f("n.newMessages", waiting)) {
+                        showArrived()
+                        if let last = loaded.last?.id {
+                            Task { withAnimation(systemReduceMotion || appReduceMotion ? nil : Theme.Motion.standard()) { proxy.scrollTo(last, anchor: .bottom) } }
+                        }
+                    }
+                    .transition(.opacity)
+                }
+            }
+            .animation(.easeOut(duration: 0.2), value: waiting)
             .onAppear {
+                showArrived()
                 if let focus { proxy.scrollTo(focus, anchor: .center) }
             }
             // Bubble 2 appears: bring its message into view, with room above it for the bubble.
@@ -379,6 +404,10 @@ struct ConversationView: View {
         .onDisappear { session.coach.conversationClosed() }
     }
 
+    private func showArrived() {
+        shownLive = Set(session.game.loadedMessages(in: conversationID).filter(\.isLive).map(\.id))
+    }
+
     /// The first message on screen that is a piece of the case (not a false lead): bubble 2 points at it.
     private func firstPiece() -> String? {
         let pieces = Set(session.caseFile.evidence
@@ -393,6 +422,7 @@ struct ConversationView: View {
 
     private func meta(_ conversation: Conversation?, other: Contact?, game: Investigation) -> String {
         guard let conversation else { return "" }
+        if session.isWriting(in: conversation.id) { return L10n.t("live.writing") }
         let count = game.visibleMessages(in: conversation.id).count
         if let relation = other?.relation { return L10n.f("messages.meta", relation, count) }
         return L10n.f("messages.metaGroup", conversation.participants.count + 1, count)
@@ -446,14 +476,16 @@ struct MessageBubble: View {
                     .padding(.top, Theme.Spacing.s3)
             }
             ZStack {
-                if visible.state == .removedBySender {
+                let removed = visible.state == .removedBySender
+                if removed {
                     Text(L10n.t("messages.removed"))
                         .font(Theme.Fonts.body.italic())
                         .foregroundStyle(Theme.Colors.textSecondary)
                         .padding(.horizontal, 13)
                         .padding(.vertical, 9)
-                        .overlay(shape.stroke(Theme.Colors.line3, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
-                } else {
+                }
+                // A message deleted under the player's eyes keeps its place: nothing moves.
+                Group {
                     VStack(alignment: .leading, spacing: 6) {
                         if let photoID = message.photo, let photo = session.game.index.photo(photoID) {
                             Button {
@@ -490,6 +522,14 @@ struct MessageBubble: View {
                         shape.stroke(visible.state == .recovered ? Theme.Colors.signalLine : (highlighted ? Theme.Colors.line3 : .clear),
                                      style: StrokeStyle(lineWidth: 1, dash: visible.state == .recovered ? [4, 3] : []))
                     )
+                }
+                .opacity(removed ? 0 : 1)
+                .allowsHitTesting(!removed)
+                .accessibilityHidden(removed)
+            }
+            .overlay {
+                if visible.state == .removedBySender {
+                    shape.stroke(Theme.Colors.line3, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                 }
             }
             // A voice message keeps its own play button; any other bubble reads as one element.

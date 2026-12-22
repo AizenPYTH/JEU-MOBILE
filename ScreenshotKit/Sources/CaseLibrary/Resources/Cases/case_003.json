@@ -2556,7 +2556,8 @@
       "durationSeconds": 0
      },
      "opens": "call:k_lv02",
-     "level": "important"
+     "level": "important",
+     "lastsSeconds": 8
     },
     {
      "id": "lv03",
@@ -2591,6 +2592,17 @@
      },
      "opens": "message:m_lv04",
      "level": "important"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 218,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Louise Ferrer",
+     "body": "",
+     "conversation": "c_louise",
+     "from": "louise",
+     "lastsSeconds": 8
     },
     {
      "id": "lv05",

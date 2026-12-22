@@ -2369,7 +2369,8 @@
       "durationSeconds": 0
      },
      "opens": "call:k_lv_sterne",
-     "level": "important"
+     "level": "important",
+     "lastsSeconds": 8
     },
     {
      "id": "lv03",
@@ -2406,6 +2407,17 @@
      "level": "normal"
     },
     {
+     "id": "lv_type",
+     "afterSeconds": 220,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Enzo Barros",
+     "body": "",
+     "conversation": "c_enzo",
+     "from": "enzo",
+     "lastsSeconds": 8
+    },
+    {
      "id": "lv05",
      "afterSeconds": 250,
      "kind": "message",
@@ -2420,6 +2432,18 @@
       "text": "Je leur ai donné le conducteur. Ils me regardent comme si c'était moi."
      },
      "opens": "message:m_live_victor_cue",
+     "level": "important"
+    },
+    {
+     "id": "lv_del",
+     "afterSeconds": 285,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Iris Nakamura",
+     "body": "Iris a supprimé un message",
+     "conversation": "c_iris",
+     "deletesMessage": "m_iris_014",
+     "opens": "message:m_iris_014",
      "level": "important"
     },
     {

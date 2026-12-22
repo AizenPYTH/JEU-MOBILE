@@ -128,6 +128,9 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   chronologies, 15 codes) dans `Resources/Daily/daily.json`, **écrit par `scripts/daily/gen_daily.py`** (jamais à la main).
   Date locale, 2 essais, une explication, partage sans la réponse, jours de suite. Carte sur le Bureau après la première
   enquête. Aucune notification. Un défi modifié se résout de nouveau sans la réponse (`--blind`, puis `DailyTests`).
+- **Le téléphone vivant** (`LiveEvent` : `call` + `lastsSeconds` = ça sonne puis « manqué » ; `typing` = « est en train
+  d'écrire… » puis rien ; `deletion`) : `Investigation.liveSignal`, `SignalBanner`, `NewItemsPill`. Jamais nécessaire, jamais
+  une pièce clé, un message supprimé reste récupérable, et une liste ouverte ne bouge jamais.
 
 ## Architecture — règles
 

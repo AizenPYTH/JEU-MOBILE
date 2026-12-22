@@ -427,6 +427,9 @@ public struct LiveEvent: Codable, Sendable, Identifiable {
         case reminder
         /// Someone deletes one of their messages (`deletesMessage`): it becomes "Message supprimé".
         case deletion
+        /// Someone starts writing in `conversation` (`from`, for `lastsSeconds`), then gives up:
+        /// nothing arrives, nothing is kept (1.1).
+        case typing
     }
 
     /// Banner priority: normal (4 s), important (6 s, outlined), urgent (inverted, stays until acted on).
@@ -451,6 +454,13 @@ public struct LiveEvent: Codable, Sendable, Identifiable {
     public var deletesMessage: String?
     /// Item opened when the player taps the notification.
     public var opens: ItemRef?
+    /// `typing`: who writes.
+    public var from: ContactID? = nil
+    /// `typing`, `call`: how long it shows (the call is missed when it stops ringing).
+    public var lastsSeconds: Int? = nil
+
+    /// When it is over and listed: at once, or once the phone has stopped ringing.
+    var dueSeconds: Int { afterSeconds + (kind == .call ? lastsSeconds ?? 0 : 0) }
 }
 
 // MARK: - Suspects, evidence, hints, solution

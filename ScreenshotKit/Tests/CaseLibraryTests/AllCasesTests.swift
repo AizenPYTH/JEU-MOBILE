@@ -150,6 +150,24 @@ struct AllCasesTests {
         }
     }
 
+    /// The living phone: in each investigation the phone rings, someone starts writing and gives up,
+    /// a message is deleted. The shortest path to the solution needs none of it.
+    @Test func everyInvestigationIsAlive() throws {
+        for file in try Self.cases() where !file.isAlibi {
+            let events = file.devices.flatMap(\.liveEvents)
+            #expect(events.contains { $0.kind == .call && $0.lastsSeconds != nil }, "\(file.id): no ringing call")
+            #expect(events.contains { $0.kind == .typing }, "\(file.id): nobody writes and gives up")
+            #expect(events.contains { $0.kind == .deletion }, "\(file.id): no message deleted")
+            let culprit = file.suspects.first { $0.id == file.solution.culprit }?.contact
+            #expect(!events.contains { $0.kind == .typing && $0.from == culprit }, "\(file.id): the hesitation points at the culprit")
+            let live = Set(events.compactMap { $0.message?.id ?? $0.call?.id } + events.compactMap(\.deletesMessage))
+            for id in file.minimalPath ?? [] {
+                let evidence = try #require(file.evidence.first { $0.id == id })
+                #expect(evidence.refs.contains { !live.contains($0.id) }, "\(file.id): \(id) needs a live event")
+            }
+        }
+    }
+
     /// Every case has a typed cover (type, city, place, subject) for its folder.
     @Test func everyCaseHasItsFolderCover() throws {
         for file in try Self.cases() {

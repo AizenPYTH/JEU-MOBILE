@@ -2792,7 +2792,8 @@
       "durationSeconds": 0
      },
      "opens": "call:k_lv_papa",
-     "level": "normal"
+     "level": "normal",
+     "lastsSeconds": 8
     },
     {
      "id": "lv03",
@@ -2839,6 +2840,17 @@
      "level": "normal"
     },
     {
+     "id": "lv_type",
+     "afterSeconds": 285,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Bastien Kermarrec",
+     "body": "",
+     "conversation": "c_bastien",
+     "from": "bastien",
+     "lastsSeconds": 8
+    },
+    {
      "id": "lv06",
      "afterSeconds": 310,
      "kind": "message",
@@ -2853,6 +2865,18 @@
       "text": "la police est au silo, ils demandent les vidéos du parking des docks"
      },
      "opens": "message:m_live_staff_police",
+     "level": "important"
+    },
+    {
+     "id": "lv_del",
+     "afterSeconds": 340,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Raphaël Sané",
+     "body": "Raphaël a supprimé un message",
+     "conversation": "c_raphael",
+     "deletesMessage": "m_raphael_008",
+     "opens": "message:m_raphael_008",
      "level": "important"
     },
     {

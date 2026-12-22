@@ -133,6 +133,60 @@ struct PhoneContentTests {
         #expect(game.phoneNow == before)
     }
 
+    /// The phone rings, then the call is missed; someone writes, then gives up and nothing is left.
+    @Test func ringingAndTypingComeAndGo() {
+        var file = Fixtures.caseFile
+        file.devices[0].liveEvents += [
+            LiveEvent(id: "lv_ring", afterSeconds: 80, kind: .call, app: .phone, title: "Appel manqué", body: "Emma",
+                      call: Call(id: "k_live", contact: "emma", direction: .missed, at: Fixtures.m("2026-09-13 10:00"), durationSeconds: 0),
+                      lastsSeconds: 8),
+            LiveEvent(id: "lv_type", afterSeconds: 100, kind: .typing, app: .messages, title: "Lucas", body: "",
+                      conversation: "c_lucas", from: "lucas", lastsSeconds: 6),
+        ]
+        #expect(CaseValidator.validate(file).filter { "\($0)".contains("lv_") }.isEmpty)
+        let clock = ManualClock()
+        let game = Investigation(caseFile: file, rules: Fixtures.rules, clock: clock)
+        game.start()
+        func advance(to second: Int) { while Int(game.elapsedSeconds) < second { clock.advance(by: 1); game.tick() } }
+        advance(to: 79)
+        #expect(game.liveSignal == nil)
+        advance(to: 84)
+        #expect(game.liveSignal?.id == "lv_ring" && !game.calls.contains { $0.id == "k_live" })
+        advance(to: 88)
+        #expect(game.liveSignal == nil && game.notifications.first?.id == "lv_ring")
+        // Missed at the time it started ringing.
+        #expect(game.calls.first { $0.id == "k_live" }?.at.description == "2026-09-13 10:01:20")
+        let before = (game.visibleMessages(in: "c_lucas").count, game.notifications.count)
+        advance(to: 102)
+        #expect(game.liveSignal?.id == "lv_type")
+        advance(to: 110)
+        #expect(game.liveSignal == nil)
+        #expect(before == (game.visibleMessages(in: "c_lucas").count, game.notifications.count))
+    }
+
+    /// A message deleted under the player's eyes can still be recovered: nothing is lost for good.
+    @Test func aMessageDeletedLiveIsInTheTrash() {
+        let (game, clock) = Fixtures.investigation()
+        game.start()
+        #expect(!game.trash.contains { $0.id == "l5" })
+        for _ in 0..<61 { clock.advance(by: 1); game.tick() }
+        #expect(game.trash.first { $0.id == "l5" }?.isRecovered == false)
+        game.recoverMessage("l5")
+        #expect(game.visibleMessages(in: "c_lucas").first { $0.id == "l5" }?.state == .recovered)
+        #expect(game.trash.first { $0.id == "l5" }?.isRecovered == true)
+    }
+
+    /// Messages that arrive never push the oldest loaded one out of the page.
+    @Test func arrivingMessagesDoNotMoveThePage() {
+        let (game, clock) = Fixtures.investigation()
+        game.start()
+        game.openConversation("c_lucas")
+        let first = game.loadedMessages(in: "c_lucas").first?.id
+        for _ in 0..<31 { clock.advance(by: 1); game.tick() }
+        #expect(game.loadedMessages(in: "c_lucas").last?.isLive == true)
+        #expect(game.loadedMessages(in: "c_lucas").first?.id == first)
+    }
+
     @Test func senderDeletionLeavesATombstone() {
         let (game, clock) = Fixtures.investigation()
         game.start()

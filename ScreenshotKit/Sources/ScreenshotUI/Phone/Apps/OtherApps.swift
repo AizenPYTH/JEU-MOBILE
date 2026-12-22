@@ -651,9 +651,13 @@ struct SettingsView: View {
 /// Notification centre: every notification received during the investigation, as cards.
 struct NotificationsView: View {
     let session: GameSession
+    /// The notifications when the list appeared (see `CallsView`).
+    @State private var known: Set<String>?
 
     var body: some View {
         let game = session.game
+        let shown = game.notifications.filter { known?.contains($0.id) != false }
+        let waiting = game.notifications.count - shown.count
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.s3) {
                 AppSectionHeader(title: L10n.t("notif.today"), count: game.notifications.count, color: Theme.appAccent(.notifications))
@@ -661,7 +665,7 @@ struct NotificationsView: View {
                 if game.notifications.isEmpty {
                     EmptyStateView(title: L10n.t("notif.emptyTitle"), message: L10n.t("notif.empty"))
                 }
-                ForEach(game.notifications) { notification in
+                ForEach(shown) { notification in
                     Button {
                         session.open(notification)
                     } label: {
@@ -693,7 +697,15 @@ struct NotificationsView: View {
             .padding(.bottom, Theme.Spacing.bottomInset)
         }
         .appRoot(.notifications, subtitle: game.unreadNotificationsCount == 0 ? L10n.t("common.allRead") : L10n.f("n.unreadF", game.unreadNotificationsCount), session: session)
-        .onAppear { session.perform { $0.markNotificationsRead() } }
+        .overlay(alignment: .bottom) {
+            if waiting > 0 { NewItemsPill(text: L10n.f("n.newNotifications", waiting), action: showAll) }
+        }
+        .onAppear(perform: showAll)
+    }
+
+    private func showAll() {
+        known = Set(session.game.notifications.map(\.id))
+        session.perform { $0.markNotificationsRead() }
     }
 }
 #endif

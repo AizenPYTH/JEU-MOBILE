@@ -118,11 +118,28 @@ public enum CaseValidator {
                     }
                 case .reminder:
                     break
+                case .typing:
+                    let people = event.conversation.flatMap { id in device.conversations.first { $0.id == id } }?.participants ?? []
+                    if event.from.map({ people.contains($0) }) != true { fail("typing '\(event.id)' needs 'conversation' and one of its people in 'from'") }
+                    if event.lastsSeconds == nil { fail("typing '\(event.id)' needs 'lastsSeconds'") }
+                }
+                if let lasts = event.lastsSeconds {
+                    if !(4...12).contains(lasts) { fail("live event '\(event.id)' lasts \(lasts) s (4 to 12)") }
+                    let end = event.afterSeconds + lasts
+                    if end >= file.durationSeconds { fail("live event '\(event.id)' ends after the investigation") }
+                    // One thing at a time.
+                    if let other = device.liveEvents.first(where: { $0.id != event.id && (event.afterSeconds - 6...end + 2).contains($0.afterSeconds) }) {
+                        fail("live events '\(event.id)' and '\(other.id)' come together")
+                    }
                 }
             }
             for event in device.liveEvents where event.kind == .deletion {
                 if let target = event.deletesMessage, !messageIDs.contains(target) {
                     fail("deletion '\(event.id)' targets unknown message '\(target)'")
+                }
+                // A deleted message costs time to recover: never what the case is solved with.
+                if file.evidence.contains(where: { $0.importance == .key && $0.refs.contains { $0.id == event.deletesMessage } }) {
+                    fail("deletion '\(event.id)' takes a key piece away")
                 }
             }
             for lock in device.lockedApps where lock.code.isEmpty { fail("empty code for locked app '\(lock.app.rawValue)'") }
