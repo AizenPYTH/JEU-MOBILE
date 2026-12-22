@@ -7,6 +7,7 @@ contact detail. Nothing is ever submitted to Apple's review from here.
   asc_listing.py status <app-id>
   asc_listing.py screenshots <app-id> <locale> <folder>   (does nothing when the listing already has some)
   asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
+  asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
 """
 import hashlib
 import json
@@ -236,5 +237,15 @@ def fill(app: str, locale: str, document: str) -> None:
         asc.fail("Refused by Apple: " + ", ".join(problems))
 
 
+def manual(app: str) -> None:
+    """Once approved, the version waits for the developer to release it."""
+    version = version_of(app)
+    done = call("PATCH", f"v1/appStoreVersions/{version['id']}", {"data": {"type": "appStoreVersions", "id": version["id"],
+                "attributes": {"releaseType": "MANUAL", "earliestReleaseDate": None}}})
+    if "error" in done:
+        asc.fail(done["error"])
+    print("release:", done["data"]["attributes"]["releaseType"], done["data"]["attributes"].get("earliestReleaseDate"))
+
+
 if __name__ == "__main__":
-    {"status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"manual": manual, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])

@@ -41,6 +41,9 @@ jobs:
         if: contains(github.event.head_commit.message, '[fill listing]')
         continue-on-error: true
         run: python3 scripts/ci/asc_listing.py fill 6815301974 fr-FR docs/appstore/APP_STORE_METADATA.md
+      - name: Manual release
+        if: contains(github.event.head_commit.message, '[manual release]')
+        run: python3 scripts/ci/asc_listing.py manual 6815301974
       - name: What the page holds
         run: python3 scripts/ci/asc_listing.py status 6815301974
       - name: Result
