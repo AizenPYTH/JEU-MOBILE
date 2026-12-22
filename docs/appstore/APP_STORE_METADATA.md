@@ -104,5 +104,10 @@ Faites par la CI (message de commit contenant `[captures]`) sur la branche `ci/c
 ## Droits
 
 - Images : créées pour le jeu avec une IA ; aucune photo de tiers.
-- Vocal de « Maman » (#001) : voix de synthèse. Les autres vocaux n'ont que leur transcription.
+- Vocaux de Lacaze (#001 à #005) et de « Maman » (#001) : voix de synthèse, usage commercial autorisé. Les autres vocaux
+  n'ont que leur transcription.
+
+## Build
+
+1.0.0 (39.2), envoyé sur TestFlight et associé à la fiche le 22 décembre 2026. La validation App Store n'est pas demandée.
 - Polices Newsreader, IBM Plex Sans, IBM Plex Mono, Caveat : licence OFL ✓.
