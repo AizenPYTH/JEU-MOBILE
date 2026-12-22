@@ -63,16 +63,35 @@ indices y font référence.
 | `wallpaper`, `batteryPercent` | L'apparence du téléphone : fond d'écran (`night`, `ice`, `shore`, `gold`, `storm`, `dusk`) et batterie au moment où il est remis (elle baisse pendant l'enquête). Chaque affaire a les siens. |
 | `liveEvents` | Ce qui arrive **pendant** l'enquête, après `afterSeconds` : `message` (dans `conversation`), `call`, `reminder`, `deletion` (quelqu'un supprime un de ses messages → « Ce message a été supprimé »). `title`/`body` = la notification, `opens` = ce qu'elle ouvre. |
 
-### Photos : aucune image
+### Photos, documents et portraits
 
-Le jeu n'affiche **aucune image** de photo (ni vraie photo, ni image IA, ni dessin). Une photo est une fiche : une
-icône (déduite de `scene`), sa légende, sa date, sa source. « Analyser » révèle le lieu, l'appareil et `details`.
+Une photo sans `lines` a une image générée ; une photo avec `lines` (facture, ticket, capture) est dessinée par l'app.
 
-- Un indice visuel s'écrit dans `details`, de façon neutre : ce qu'on voit, jamais ce que ça prouve
+- 8 photos avec image au plus par enquête, 5 par ALIBI, indices compris ; un portrait par suspect. Les textes ne
+  comptent pas dans cette limite. Au moins 12 éléments dans la galerie d'une enquête, 36 au plus.
+- **Plus de 70 % de la galerie n'est pas un indice** (testé, ne pas assouplir) : 5 indices demandent au moins 17
+  éléments. Ajouter des captures banales plutôt que des images.
+- Écrire d'abord la légende et `details`, puis l'image dans `scripts/images/images.json`, et vérifier l'image contre la
+  date, l'heure, la saison, le lieu et `details`. `"ref": "<id>"` : garde le même objet d'une photo à l'autre.
+- Un indice visuel est aussi écrit dans `details`, de façon neutre : ce qu'on voit, jamais ce que ça prouve
   (« le ciel est encore clair », pas « la photo n'a pas été prise le soir »).
 - La légende ne contient rien qu'il faudrait analyser pour savoir.
-- 25 à 35 photos au plus par enquête (la liste se lit), dont plus de 70 % sans rapport avec l'affaire.
 - Les clés de `scene` acceptées sont dans `Photo.scenes` (`CaseModel.swift`) ; toute autre est refusée.
+
+```bash
+OPENAI_API_KEY=… python3 scripts/images/gen_images.py --case case_006 --dry-run   # coût estimé
+OPENAI_API_KEY=… python3 scripts/images/gen_images.py --case case_006             # génère ce qui manque
+python3 scripts/images/gen_images.py --case case_006 --sheet                      # planche de contrôle
+python3 scripts/images/gen_images.py --case case_006 --install                    # met les prises gardées dans l'app
+```
+
+### Ouverture, proche et vocaux
+
+- `opening` : `{ "message": "<id>" }` (un message de l'affaire) ou une accroche écrite. Jamais une pièce clé (testé).
+- `relative` : `name`, `relation`, `contact`, `afterSeconds`, `intro`, `questions` (4 à 6 : `id`, `text`, `accepts` = refs
+  acceptées, réactions). Sans effet sur la note ; aucune réaction ne nomme le coupable.
+- `voice` sur un message : `seconds`, `audio` (fichier de `Resources/Voices`, facultatif), `tone`. `text` = la
+  transcription, sans balise de jeu.
 
 ## Niveaux de défi
 

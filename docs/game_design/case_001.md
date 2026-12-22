@@ -54,7 +54,7 @@ quatre suspects et la logique d'ensemble sont inchangés.
 | **Secondaires** | `e_calendar`, `e_sharing` (partage de position coupé à 21:31), `e_lucas_route` (Lucas passe rue Paradis puis au port), `e_parking` (la citadine grise qui repart à 22:18), `e_quit`, `e_lucas_confession`, `e_draft` |
 | **Alibis des innocents** | `e_sarah_alibi`, `e_karim_alibi`, `e_draft` (Lucas) |
 | **Fausses pistes** | `f_sarah_threat`, `f_karim_debt`, `f_note_k`, `f_lucas_lie` |
-| **Ambiance** | Le groupe « Les Levantins », Maman, Élodie, Tom, Hugo, banque, colis, 48 photos du quotidien, navigateur, agenda |
+| **Ambiance** | Le groupe « Les Levantins », Maman, Élodie, Tom, Hugo, banque, colis, photos et captures du quotidien, navigateur, agenda |
 | **Inutiles (bruit pur)** | Notes Wi-Fi / Lisbonne / idées d'expo, captures (horaires, météo, mème, itinéraire, commande), mails promo |
 
 Lecture : Emma donne rendez-vous au Quai 9 à 22h (e_rdv), ment ensuite en envoyant une vieille photo « au lit »
@@ -89,9 +89,8 @@ Lecture : Emma donne rendez-vous au Quai 9 à 22h (e_rdv), ment ensuite en envoy
 
 - **Tests à mettre à jour** (hors de mon périmètre) : `AllCasesTests.levelsAndHintsFollowTheRules` attend encore
   des indices à `[0, 8, 15]` et un dernier indice avec `unlockAtRemainingSeconds` ; la nouvelle grille est `[0, 5, 10]`
-  sans délai pour #001. `scripts/photos/test_pipeline.py` attend encore `p_b02` et `p_emma_couch` en
-  CUSTOM_REQUIRED.
-- La vraie photo de `p_parking` peut ne pas montrer de feux arrière : le détail reste dans le texte d'analyse, et la
+  sans délai pour #001.
+- Les feux arrière de `p_parking` sont petits sur l'image : le détail reste dans le texte d'analyse, et la
   preuve fonctionne surtout avec la position de Lucas (Quai 9 à 22:17).
 - `p_emma_couch` doit être une photo de jour (fenêtre claire) : c'est ce qui rend la contradiction visible.
 - Le Calendrier « E. » peut encore faire hésiter avec Élodie ; c'est voulu, et levé par les messages effacés.

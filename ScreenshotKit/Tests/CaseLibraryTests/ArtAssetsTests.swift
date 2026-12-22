@@ -139,15 +139,12 @@ struct ArtAssetsTests {
         return Set(try imageSets().map(\.name).filter { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) })
     }
 
-    /// An illustrated case is illustrated in full: 8 pictures at most (5 in ALIBI), every photo that is
+    /// Every case is illustrated in full: 8 pictures at most (5 in ALIBI), every photo that is
     /// not a text has its picture, and every suspect has a face, on paper and in the phone.
-    @Test func illustratedCasesAreComplete() throws {
+    @Test func everyCaseIsIllustrated() throws {
         let names = Set(try Self.imageSets().map(\.name))
-        var illustrated = 0
         for file in try CaseLibrary.loadCases() {
             let pictures = try Self.pictures(of: file)
-            guard !pictures.isEmpty else { continue }
-            illustrated += 1
             #expect(pictures.count <= (file.isAlibi ? 5 : 8), "\(file.id): \(pictures.count) pictures")
             let expected = Set(file.devices.flatMap(\.photos).filter { ($0.lines ?? []).isEmpty }.map(\.id))
             #expect(pictures == expected, "\(file.id): \(pictures.symmetricDifference(expected).sorted())")
@@ -156,6 +153,5 @@ struct ArtAssetsTests {
                 #expect(names.contains("portrait_" + key) && names.contains("avatar_" + key), "\(key)")
             }
         }
-        #expect(illustrated >= 1)
     }
 }

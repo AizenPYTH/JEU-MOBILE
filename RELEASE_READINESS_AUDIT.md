@@ -3,6 +3,9 @@
 **Date :** 29 septembre 2026 · **Studio :** NOREL GAMES · **Branche :** `claude/busy-hopper-5dgev5`
 **Audit précédent (671 constats, état d'avant V3) :** archivé dans `docs/archive/RELEASE_READINESS_AUDIT_2026-09-26.md`.
 
+> Audit d'avant la 1.0, gardé pour mémoire : ce qu'il dit des photos, de leurs crédits, du scellé et du premier
+> lancement n'est plus vrai (voir CLAUDE.md).
+
 ## Verdict
 
 **Pas encore prêt pour publication sur l'App Store.** Le jeu est complet, compile, et passe tous ses tests

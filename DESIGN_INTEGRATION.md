@@ -3,6 +3,16 @@
 Sources : `docs/design_final/` (V3, parcours), `docs/design_trace/`, `docs/design/` (non modifiés). Ce document dit ce qui est intégré, ce qui reste à faire, et
 les points où le handoff contredit le brief ou le moteur — **à trancher par le porteur de projet**.
 
+## Décisions de la 1.0 (décembre 2026) — priment sur les handoffs
+
+- **Premier lancement** : dans le téléphone de #001 en moins de 30 s et 3 touchers. « Qui enquête ? », la lettre
+  d'affectation et la carrière passent après la première affaire.
+- **Ouverture** : écran noir, vibration, une notification (3 s au plus) à la place du scellé (`CaseOpening.swift`).
+- **Images** : photos et portraits générés, avec les limites de CLAUDE.md « Images ». Les anciennes photos libres de
+  droits, leur pipeline et l'écran des crédits n'existent plus.
+- **Le proche** et les **vocaux** : ajouts sans équivalent dans les maquettes (`RelativeView`, `VoiceBubble`).
+- **Histoire** : seuls les chapitres jouables sont montrés, rien n'est annoncé.
+
 ## Handoff V4 « Dossier lisible » (29 septembre 2026) — design en vigueur
 
 Source : `docs/design_v4/HANDOFF_V4_DOSSIER.md` (+ `05_PERSONNAGES_phase2.md`). **La maquette citée

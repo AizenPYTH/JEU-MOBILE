@@ -97,5 +97,4 @@ dans le métro.
   dépend donc des images que le pipeline choisira. La preuve reste secondaire, et la géolocalisation quai Arloing
   la porte.
 - Le h3 est très directif (Vaise, puis l'appel juste après la sortie). C'est voulu pour une affaire ACCESSIBLE.
-- La requête « cat synthesizer » (p_pistache_synth) peut ne rien donner : les requêtes de secours ramènent un chat
   sur un bureau.

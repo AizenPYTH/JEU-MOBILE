@@ -317,7 +317,7 @@ public struct Photo: Codable, Sendable, Identifiable, Hashable {
     /// Place stored in the metadata, if any.
     public var place: String?
     public var device: String?
-    /// What the photo is about: picks the symbol of its card (the game shows no picture).
+    /// What the photo is about: picks the symbol shown while a picture is missing.
     public var scene: String
     /// What anyone sees at a glance.
     public var caption: String

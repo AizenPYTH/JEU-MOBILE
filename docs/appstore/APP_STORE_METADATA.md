@@ -57,8 +57,8 @@ alcool, tabac, drogues **rare / léger** ; tout le reste **aucun**. Résultat at
   > • Mode HISTOIRE : votre carrière au Bureau des enquêtes numériques
   > • Aucune publicité, aucun compte, aucune donnée collectée
   >
-  > Toutes les personnes, conversations et lieux sont fictifs. Photographies réelles sous licence libre (crédits
-  > dans l'application).
+  > Toutes les personnes, conversations et lieux sont fictifs. Les images ont été
+  > créées pour le jeu avec une IA : aucune ne montre une vraie personne.
 
 ## Captures d'écran ☐ (bloquant pour la soumission)
 
@@ -71,5 +71,5 @@ alcool, tabac, drogues **rare / léger** ; tout le reste **aucun**. Résultat at
 ## Divers
 
 - Pas d'achat intégré, pas d'abonnement, pas de Game Center, pas de connexion : rien à déclarer.
-- Crédits photos (CC BY / CC BY-SA / CC0) affichés dans Paramètres › À propos ✓ (`PhotoCredits.json`).
+- Images : photos et portraits générés pour le jeu (IA) ; aucune photo de tiers, aucun crédit à afficher ✓.
 - Polices : Newsreader, IBM Plex Sans, IBM Plex Mono — OFL ✓ (licences dans `Resources/Fonts`).

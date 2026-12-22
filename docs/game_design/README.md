@@ -26,7 +26,7 @@ Ce qui a changé partout :
 - **Carnet** : en tête des pièces, l'objectif (ou la déclaration en ALIBI) et la prochaine étape en une ligne
   (« dites ce que montre chaque pièce » → « x versées · y reliées » → « le dossier est solide : concluez »).
 - **Difficulté affichée** sur les dossiers : #001 ●, #002 ●●, #003–#004 ●●●, #005 ●●●● (sur 5).
-- **Photos** : aucune image. Chaque photo est une fiche (légende, date, source) ; l'analyse donne le lieu,
+- **Photos** : 8 images au plus par enquête, avec légende, date et source ; l'analyse donne le lieu,
   l'appareil et ce qu'on remarque. Un indice visuel est toujours écrit, de façon neutre.
 
 Le détail par affaire (audit, chemin minimal : essentiels / secondaires / ambiance / fausses pistes / inutiles, liste

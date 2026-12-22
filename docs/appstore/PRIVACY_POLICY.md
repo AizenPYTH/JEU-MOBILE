@@ -25,11 +25,10 @@ figurer dans la sauvegarde de l'iPhone (iCloud ou ordinateur) gérée par Apple,
 
 ## Connexions réseau
 
-Le jeu ne contacte aucun serveur de NOREL GAMES. Deux cas passent par des services d'Apple ou votre navigateur :
+Le jeu ne contacte aucun serveur de NOREL GAMES. Un seul cas passe par un service d'Apple :
 - **Cartes** : dans certaines enquêtes, une carte Apple Plans (MapKit) affiche des lieux fictifs ; les fonds de
   carte sont chargés par le système depuis les serveurs d'Apple. Le jeu ne demande pas et n'utilise pas votre
   position.
-- **Crédits photos** (Paramètres › À propos) : si vous touchez un lien, il s'ouvre dans votre navigateur.
 
 ## Autorisations
 
@@ -52,6 +51,6 @@ Pour toute question : **[adresse e-mail de contact à renseigner]**.
 CONCLUDE : ENQUÊTES collects **no personal data**. No account, no ads, no analytics, no tracking, no in-app
 purchase. Your progress, settings and the investigator you choose are stored **only on your iPhone** (removed with
 the app; included in your device backup like any app data). The game contacts no NOREL GAMES server. Apple Maps
-(MapKit) loads map tiles from Apple's servers in some cases; the game never asks for or uses your location. Photo
-credit links open in your browser only if you tap them. The game requests no permission. Contact:
+(MapKit) loads map tiles from Apple's servers in some cases; the game never asks for or uses your location. The
+game requests no permission. Contact:
 **[contact e-mail]**.

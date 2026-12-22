@@ -69,7 +69,7 @@ Règles vérifiées par `CaseValidator` et les tests (`AlibiTests`, `AlibiCasesT
   moitié du temps ;
 - 240 à 360 s ; 3 indices à 0 / 5 / 10 points ; pas d'`introScene` ;
 - un téléphone réaliste mais petit : plus de la moitié des messages ne sont pas des indices ;
-- photos : aucune image, une fiche texte (voir docs/CASE_AUTHORING.md, « Photos ») ;
+- 5 photos avec image au plus et le portrait de la personne ; plus de 70 % de la galerie sans rapport ;
 - parmi les vérifications livrées, au moins une CONFIRMÉE et une CONTREDITE (le joueur ne doit pas apprendre que
   « c'est toujours contredit »).
 

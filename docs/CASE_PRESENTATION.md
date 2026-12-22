@@ -14,9 +14,8 @@ BUREAU ─ tap sur l'affaire ─▶ DOSSIER #00N (écran 02) ─ [OUVRIR LE TÉL
 - **Dossier** : un seul écran qui se lit de haut en bas en quelques secondes. Le contenu défile, le bouton
   principal reste fixe en bas. Rien ne se déclenche seul : le joueur lit à son rythme et ouvre le téléphone quand
   il veut (moins de 10 s suffisent).
-- **Ouverture** (`CaseOpeningView`) : le sachet de scellé glisse, le téléphone en sort (1,8 s au plus). Un toucher
-  passe directement au téléphone. #001 se déverrouille seul ; #002–#005 attendent un glissement vers le haut sur
-  l'écran verrouillé. Le chrono ne tourne pas pendant l'ouverture.
+- **Ouverture** (`CaseOpeningView`) : écran noir, vibration, une notification tirée de l'affaire (`opening`), 3 s au plus.
+  Un toucher passe directement au téléphone. Le chrono ne tourne pas pendant l'ouverture.
 - **Reprise** : si l'affaire est en cours, le bouton devient « Reprendre l'enquête » (temps restant, pièces gardées).
 
 ## Les sections du dossier et leurs données
@@ -27,7 +26,7 @@ BUREAU ─ tap sur l'affaire ─▶ DOSSIER #00N (écran 02) ─ [OUVRIR LE TÉL
 | Statut · difficulté | état de la partie ; `dossier.rating` (1–5, sinon `difficulty` + 1) | Ouvert / en cours / classé |
 | CONTEXTE | `synopsis` : le 1ᵉʳ paragraphe visible, la suite dépliable | 2 à 4 paragraphes courts (testé) |
 | VOTRE MISSION | `objective` | Une phrase |
-| PERSONNES CONCERNÉES | `dossier.subjectContact` + `suspects` (nom du contact, `role`) | Initiales, jamais de portrait ; rien ne dit qui ment |
+| PERSONNES CONCERNÉES | `dossier.subjectContact` + `suspects` (nom du contact, `role`) | Le portrait des suspects ; rien ne dit qui ment |
 | COMMENT ENQUÊTER | #001 seulement : Explorer · Verser · Relier · Conclure | Tutoriel |
 | PREMIÈRE PISTE | `firstLead` | Où commencer, jamais qui : le validateur refuse le nom du responsable ; 20–160 caractères (testé) |
 

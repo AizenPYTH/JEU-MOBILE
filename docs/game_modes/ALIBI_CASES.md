@@ -16,7 +16,7 @@ Fichiers :
 Répartition des réponses : **#001 contredit, #002 confirmé, #003 contredit**. Le joueur rencontre un alibi qui tient
 dès sa deuxième partie : il n'apprend jamais que « c'est toujours contredit ».
 
-Aucune photo n'a d'image : une légende, une date, une source, et ce que l'analyse révèle.
+Chaque photo a une image, une légende, une date, une source, et ce que l'analyse révèle.
 
 ---
 
@@ -147,7 +147,7 @@ Une affaire ALIBI est un fichier `Cases/alibi_NNN.json` (numéro `100 + N`), un 
 6. **Validateur** : ids uniques dans tout le fichier ; un message dans une conversation vient de `me` ou d'un
    participant ; une photo envoyée dans un message existe déjà ; une photo reçue a `from` et `receivedAt` (après
    `takenAt`) ; une preuve clé ne dépend jamais d'un évènement en direct.
-7. **Photos sans image** : une légende courte et neutre. Les preuves photo reposent sur les métadonnées (heure, lieu,
+7. **Photos** : 5 images au plus, une légende courte et neutre. Les preuves photo reposent sur les métadonnées (heure, lieu,
    appareil, reçue de…) et sur `details`, jamais sur une conclusion.
 8. **Vocabulaire** : Verser au dossier, Conclure, ALIBI CONFIRMÉ / ALIBI CONTREDIT. Aucun mot interdit (voir
    `LegacyWordsTests.swift` et `LocalizationTests.swift`). Villes françaises réelles, dates d'automne cohérentes

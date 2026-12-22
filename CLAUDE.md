@@ -29,8 +29,8 @@ affaire avant que le temps soit écoulé. »
   La solution complète n'est montrée que sur demande, pour garder l'envie de rejouer.
 - **Identité** : mystérieuse, moderne, réaliste, légèrement sombre, premium, adulte (16–40 ans).
   Noir, blanc, gris, quelques accents, transparences, flou, lignes fines. Aucune illustration de
-  personnage, aucun style enfantin ou cartoon. Avatars = initiales (aucun portrait). **Aucune image dans les
-  téléphones** : voir « Photos (fiches, sans image) ».
+  personnage, aucun style enfantin ou cartoon. **Photos et portraits générés**, comme de vraies
+  photos de téléphone : voir « Images ».
 
 ## Structure du dépôt
 
@@ -71,18 +71,18 @@ ScreenshotKit/            Package Swift contenant tout le jeu
                           choisi, rangs, affectation), Tutorial (3 bulles du #001), AudioDirector (sons)
     Phone/                Le téléphone : barre d'état, accueil, bannières, et chaque app (Apps/)
     Screens/              RootView (flux), AlibiScreens (mode ALIBI), LaunchScreen (01), TitleScreens (02 titre, 02b reprise, 03 qui enquête ?),
-                          DossierView (04 briefing), CaseOpening (sachet → téléphone), InvestigationShell (téléphone,
+                          DossierView (04 briefing), CaseOpening (notification → téléphone), InvestigationShell (téléphone,
                           pause, versement), InvestigationView (Carnet + Indice), EndScreens (09 conclusion, 10
                           vérification, 11 rapport, 12 affectation), DeskScreens (Bureau, Archives, Enquêteur),
                           MetaScreens (niveaux, archive, Paramètres)
-    Components/           Avatar/Portrait, PhotoCard (fiches photo), Pinnable (toucher → étiquette « Verser au dossier », appui
+    Components/           Avatar/Portrait, PhotoCard (photos, documents), Pinnable (toucher → étiquette « Verser au dossier », appui
                           long = raccourci), FilingSheet (fiche « pièce versée »), CoachBubble (conseils),
                           Dossier (intercalaires, fiches suspect, tirages, fil rouge, chronologie lignée), Controls
     Story/                Mode Histoire en 2D (aucune 3D) : StoryCoordinator, scène en compte rendu d'entretien
                           (StoryScenePlayer), écrans h01–h19 sur papier, StoryRootView
     Theme/, Support/      Tokens du téléphone (Theme.swift), du dossier V4 (TraceDesign.swift + ConcludeKit.swift :
                           bureau, kraft, papier, encre, tampons, tirages, boutons ; StoryDesign.swift), L10n, dates,
-                          ArtLibrary (images livrées)
+                          ArtLibrary (images livrées : Art.xcassets)
     Resources/            Localizable.xcstrings (fr + en), Sounds/ (générés : scripts/audio/gen_sounds.py, sons du mode
                           Histoire : gen_story_sounds.py), Fonts/ (Newsreader, IBM Plex Sans, IBM Plex Mono,
                           Caveat — OFL)
@@ -139,15 +139,20 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   de Lacaze, verbes des fils, états vides — jamais une information indispensable, toujours doublée pour VoiceOver).
   Un seul bouton principal par écran (ivoire sur le bureau, encre sur papier).
 - Le téléphone : `Theme.*` (Theme.swift) — clair, police système, couleurs d'app standard, rebord kraft autour. On y
-  entre par le **scellé** (une fois par affaire, puis directement). La barre d'enquête (« ‹ Dossier » · chrono ·
+  entre par la notification d'ouverture (une fois par affaire, puis directement). La barre d'enquête (« ‹ Dossier » · chrono ·
   Carnet) reste visible en bas pendant toute l'enquête.
-- Premier lancement : Lancement → Première impression → Qui enquête ? (Élise Morel / Vincent Delmas) → Dossier #001 →
-  scellé → téléphone, avec 2 conseils (« Commencez par les messages. », « Touchez un message pour le verser au
-  dossier. ») et « Retrouvez-la dans le Carnet. » à la 1ʳᵉ pièce, une fois chacun (réinitialisables dans Paramètres).
-  La couche carrière (matricule, rang) n'apparaît qu'après la lettre d'affectation (après #001). Lancements suivants :
-  Bureau (chemises à onglets Enquêtes | Alibi | Histoire ; Alibi/Histoire après l'affectation).
+- Premier lancement (décision du porteur de projet, remplace les handoffs) : le joueur est dans le téléphone de #001 en
+  moins de 30 secondes et 3 touchers, avec une phrase de contexte et la mission. Le choix de l'enquêteur (Élise Morel /
+  Vincent Delmas), la carrière et le reste viennent après la première affaire. Conseils au fil de #001, une fois chacun
+  (réinitialisables dans Paramètres). Lancements suivants : Bureau (Enquêtes | Alibi | Histoire).
+- Ouverture d'une enquête : écran noir, vibration, une seule notification tirée de l'affaire (`opening`), 3 s au plus,
+  passable d'un toucher ; jamais un indice clé (testé). « Animations réduites » : simple fondu.
+- Le proche (`relative`) : un fil séparé du téléphone fouillé, 4 à 6 questions auxquelles on répond par une pièce du
+  Carnet. Facultatif, sans effet sur la note ; le proche ne dit jamais qui est coupable. Pas de proche en ALIBI.
+- Vocaux (`voice` sur un message) : coût `listenVoice`, transcription toujours disponible ; sans fichier audio, la
+  transcription seule. `scripts/audio/voices.json` + `gen_voices.py` : aucune voix générée sans l'accord du porteur.
 - **Aucune cinématique, aucune vidéo, jamais** (décision définitive du porteur de projet) : l'affaire est
-  présentée par son dossier (docs/CASE_PRESENTATION.md : contexte, mission, personnes, `firstLead`) et le scellé.
+  présentée par son dossier (docs/CASE_PRESENTATION.md : contexte, mission, personnes, `firstLead`) et une notification.
   `introScene` et le champ `video` des scènes n'existent plus ; `NoCinematicTests` refuse tout fichier vidéo, lecteur
   vidéo ou clé de données qui en demanderait.
 - **Aucune 3D** (décision du porteur de projet, 29 septembre 2026) : le mode Histoire n'utilise plus SceneKit ; ses
@@ -183,14 +188,22 @@ Sous Linux (conteneur cloud, pas de Xcode) : `./scripts/setup-linux-swift.sh` pu
 `export PATH=/opt/swift/usr/libexec/swift/bin:$PATH LD_LIBRARY_PATH=/opt/swift/usr/lib/x86_64-linux-gnu`.
 L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (macOS) qui la vérifie.
 
-## Photos (fiches, sans image)
+## Images (décision finale du porteur de projet, 1.0)
 
-- **Aucune image de photo** dans les téléphones : ni vraie photo, ni image IA, ni dessin (décision du porteur de
-  projet pour la 1.0, vérifiée par `NoPictureTests`). `PhotoCard.swift` affiche une fiche : icône du sujet, légende,
-  date, source ; les documents et captures gardent leur texte (`lines`).
-- « Analyser » (coût dans `rules.json`) révèle lieu, appareil et `details`. Un indice visuel y est décrit de façon
-  neutre, jamais conclu. 36 photos au plus par affaire, plus de 70 % sans rapport.
-- Les JSON des affaires sont la seule source : il n'y a plus de script générateur.
+- Images générées autorisées, **aucune vidéo**. 8 photos au plus par enquête (et pour l'affaire du mode Histoire),
+  5 par ALIBI, indices compris, plus **un seul portrait par suspect** (ALIBI : la personne de la déclaration). Les
+  factures, tickets et captures (`lines`) sont dessinés par l'app et ne comptent pas.
+- Indices et photos banales ont la même présentation. L'image ne contredit jamais l'heure, la saison, le lieu ni
+  `details`. Vraie photo de téléphone : cadrage imparfait, lumière banale, décor français, aucun texte ni logo inventé.
+  Personne n'a l'air plus coupable ; aucun suspect reconnaissable hors de son portrait.
+- **Plus de 70 % de la galerie n'est pas un indice**, partout (`NoPictureTests`) : s'il en manque, ajouter une capture
+  banale (`source: screenshot`, `style: screenshot`, `lines`), jamais assouplir le test.
+- « Analyser » (coût dans `rules.json`) révèle lieu, appareil et `details`. Un indice visuel y est aussi décrit de façon
+  neutre, jamais conclu : le jeu reste jouable avec VoiceOver.
+- `scripts/images/images.json` = la liste (description, prise gardée, cadrage du visage) ; `gen_images.py` génère, tient
+  les comptes (`costs.json`, alerte à 10 $, arrêt à 20 $) et installe (`--install`) dans `Art.xcassets/{Photos,Portraits,
+  Avatars}` ; `pearls.py` pose les 41 perles de #004 ; `sheets.py` met tout côte à côte. La clé vient de
+  `OPENAI_API_KEY`, jamais d'un fichier. `ArtAssetsTests` vérifie qu'aucune image ne manque ni n'est en trop.
 
 ## CI / livraison
 
@@ -223,9 +236,8 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
 - [x] Handoff final V3 : premier lancement en 4 écrans, choix de l'enquêteur, tutoriel en 3 bulles, appui long
       + feuille « Verser au dossier » dans toutes les apps, barre du dossier, Carnet en 3 onglets, conclusion
       nommée, rapport, affectation au BEN, rangs, temps détendu ; cinématiques retirées (docs/design_final)
-- [x] Retour testeurs : difficulté inutile retirée (chemin minimal, indices en 3 plis, Carnet orienté), photos réelles
-      uniquement (Wikimedia Commons, portraits IA supprimés), mode ALIBI (3 vérifications)
-- [x] Mode ALIBI (vérifications courtes) et photos réelles (Wikimedia Commons / Openverse)
+- [x] Retour testeurs : difficulté inutile retirée (chemin minimal, indices en 3 plis, Carnet orienté), mode ALIBI (3 vérifications)
+- [x] Mode ALIBI (vérifications courtes)
 - [x] Mode HISTOIRE (handoff docs/design_story) : Bureau à 3 modes, création de l'enquêteur, scènes 3D SceneKit,
       chapitres 01–02 jouables (03–05 annoncés), carrière commune, bureau à 4 niveaux, sauvegarde séparée versionnée
 - [x] Handoff UX V3 (docs/design_ux_v3) : BEN plat sombre, téléphone clair, barre d'enquête, « + Verser au dossier »,
@@ -233,6 +245,7 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
       impression ; cinématiques supprimées définitivement ; aucune règle de jeu modifiée
 - [x] Handoff V4 « Dossier lisible » (docs/design_v4) : bureau en bois, chemises kraft, feuilles, tirages, scellé,
       Carnet à intercalaires, fil rouge, tampons ; mode Histoire sans 3D (SceneKit retiré, scènes sur papier)
+- [x] Images de la 1.0 : 63 photos et 27 portraits générés (scripts/images), anciennes photos et crédits supprimés
 - [ ] Mode HISTOIRE : voix, musiques (docs/story/SCENE_SYSTEM.md), chapitres 03–05
 - [ ] Affaires #006–#015 (6 suspects, 8–10 min), vérifications ALIBI #004+
 - [ ] Plusieurs téléphones par affaire (le modèle `devices` le permet déjà ; UI de bascule à faire)
