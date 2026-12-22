@@ -104,8 +104,7 @@ Faites par la CI (message de commit contenant `[captures]`) sur la branche `ci/c
 ## Droits
 
 - Images : créées pour le jeu avec une IA ; aucune photo de tiers.
-- Vocaux de Lacaze (#001 à #005) et de « Maman » (#001) : voix de synthèse, usage commercial autorisé. Les autres vocaux
-  n'ont que leur transcription.
+- Tous les vocaux (Lacaze dans #001 à #005, messages vocaux des affaires) : voix de synthèse, usage commercial autorisé.
 
 ## Build
 
