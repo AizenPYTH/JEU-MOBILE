@@ -363,8 +363,13 @@ struct ConversationView: View {
                 if waiting > 0 {
                     NewItemsPill(text: L10n.f("n.newMessages", waiting)) {
                         showArrived()
-                        if let last = loaded.last?.id {
-                            Task { withAnimation(systemReduceMotion || appReduceMotion ? nil : Theme.Motion.standard()) { proxy.scrollTo(last, anchor: .bottom) } }
+                        // To the end of the page, whose bottom margin clears the dossier bar (the message's own
+                        // edge would stop under it). Once laid out, then once more without animation, which is exact.
+                        Task {
+                            try? await Task.sleep(for: .milliseconds(50))
+                            withAnimation(systemReduceMotion || appReduceMotion ? nil : Theme.Motion.standard()) { proxy.scrollTo(messagesPage, anchor: .bottom) }
+                            try? await Task.sleep(for: .milliseconds(450))
+                            proxy.scrollTo(messagesPage, anchor: .bottom)
                         }
                     }
                     .transition(.opacity)

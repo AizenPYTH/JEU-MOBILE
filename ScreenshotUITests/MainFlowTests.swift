@@ -927,8 +927,16 @@ final class MainFlowTests: XCTestCase {
         wait(element("call.k_a_2231"), 8, "l'appel de 22 h 31")
         snap("91-appel-blanche")
         element("phone.home").tap()
-        element("phone.switch.dev_theo").tap()
-        XCTAssertTrue(element("phone.switch.dev_theo").isSelected, "Le téléphone de Théo en main")
+        let theo = element("phone.switch.dev_theo")
+        let inHand = NSPredicate(format: "selected == true")
+        tapWhenReady(theo, "Téléphone de Théo")
+        // A tap during the way back to the home screen can be swallowed: once more, with a picture of it.
+        if XCTWaiter().wait(for: [expectation(for: inHand, evaluatedWith: theo)], timeout: 4) != .completed {
+            snap("retry-telephone-de-theo")
+            theo.tap()
+        }
+        XCTAssertEqual(XCTWaiter().wait(for: [expectation(for: inHand, evaluatedWith: theo)], timeout: 4), .completed,
+                       "Le téléphone de Théo en main")
         sleep(1)
         snap("92-deux-telephones-theo")
         openApp("phone")
@@ -1080,6 +1088,10 @@ final class MainFlowTests: XCTestCase {
         snap("81-nouveau-message")
         element("live.new").tap()
         wait(element("message.m_lv03"), 6, "le message arrivé")
+        sleep(1)
+        snap("81b-message-arrive")
+        XCTAssertLessThan(element("message.m_lv03").frame.maxY, element("phone.home").frame.maxY,
+                          "Le message arrivé se lit en entier, au-dessus de la barre")
         // Someone starts writing, then gives up.
         wait(element("phone.signal"), 120, "quelqu'un écrit")
         snap("82-en-train-d-ecrire")

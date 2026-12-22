@@ -328,7 +328,7 @@ public extension View {
 
     /// e2: banner, menu.
     func elevation2() -> some View {
-        shadow(color: .black.opacity(0.7), radius: 30, y: 24)
+        shadow(color: .black.opacity(0.3), radius: 18, y: 8)
     }
 
     /// Overline style: small caps header, like a system grouped-list header.
