@@ -102,7 +102,7 @@ def status(app: str) -> None:
         for t in lands.get("data", []):
             (open_ if t["attributes"].get("available") else closed).append(
                 f"{t['relationships']['territory']['data']['id']} {t['attributes'].get('contentStatuses')}")
-        print("   open:", lands.get("error") or open_, "| closed:", len(closed))
+        print("   open:", lands.get("error") or open_, "| closed:", len(closed), "| Monaco in the list:", any("MCO" in t for t in open_ + closed))
     print("Purchases:", {k: (lambda r: r.get("error") or len(r["data"]))(call("GET", f"v1/apps/{app}/{k}?limit=5")) for k in ["inAppPurchasesV2", "subscriptionGroups"]})
     print("Encryption, custom licence:", {k: (lambda r: r.get("error") or bool(r.get("data")))(call("GET", f"v1/apps/{app}/{k}")) for k in ["appEncryptionDeclarations", "endUserLicenseAgreement"]})
     sent = call("GET", f"v1/reviewSubmissions?filter[app]={app}&limit=10")
