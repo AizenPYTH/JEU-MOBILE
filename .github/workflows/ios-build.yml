@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   compile:
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -171,7 +171,7 @@ jobs:
   # both also with large text. Published on the ci/captures-<device> branches.
   captures:
     if: contains(github.event.head_commit.message, '[captures]')
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15' }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
