@@ -102,15 +102,6 @@ for _ in range(60):
         env[i] += math.exp(-((i - c) / (width / 2.5)) ** 2) * random.uniform(0.3, 1)
 write("crowd", env_loop([m * (0.25 + e) for m, e in zip(murmur, env)]))
 
-# Vibration on a table: two buzzes with the rattle of the table.
-buzz = []
-for i in range(int(1.1 * RATE)):
-    t = i / RATE
-    on = (t < 0.4) or (0.55 < t < 0.95)
-    a = 1 if on else 0
-    buzz.append(a * (math.sin(2 * math.pi * 170 * t) * 0.6 + (random.uniform(-1, 1) * 0.35 if on else 0)))
-write("vibrate", lowpass(buzz, 1200))
-
 # Notification: two soft bell tones.
 note = [0.0] * int(0.9 * RATE)
 for start, f in ((0.0, 1318.5), (0.12, 1975.5)):

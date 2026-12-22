@@ -64,8 +64,7 @@ struct CaseOpeningView: View {
         guard session.caseFile.openingNotification != nil else { return await light() }
         try? await Task.sleep(for: Timing.black)
         guard !Task.isCancelled, !finished else { return }
-        Haptics.urgent()
-        AudioDirector.shared.play(.vibrate, volume: 0.8)
+        Haptics.phoneBuzz()
         AudioDirector.shared.play(.notification, volume: 0.7)
         withAnimation(noMotion ? .easeInOut(duration: 0.2) : Theme.Motion.springNotification) { shown = true }
         guard !UIAccessibility.isVoiceOverRunning else { return }

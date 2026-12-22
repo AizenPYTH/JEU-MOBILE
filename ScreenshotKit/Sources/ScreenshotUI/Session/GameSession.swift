@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import CaseEngine
 #if canImport(UIKit)
+import AudioToolbox
 import UIKit
 #endif
 
@@ -237,7 +238,7 @@ final class GameSession {
                 changed = true
             case .relativeWrote:
                 Haptics.notification()
-                AudioDirector.shared.play(.vibrate, volume: 0.6)
+                AudioDirector.shared.play(.notification, volume: 0.4)
                 if let relative = investigation.relative {
                     showToast(L10n.f("relative.toast", relative.name), detail: relative.relation, seconds: 3.5)
                 }
@@ -769,6 +770,15 @@ enum Haptics {
         } else {
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
         }
+        #endif
+    }
+
+    /// The seized phone vibrates: the iPhone's own vibration, as for a real message (no recorded
+    /// buzz: the motor makes the true sound).
+    static func phoneBuzz() {
+        guard Preferences.vibrations else { return }
+        #if canImport(UIKit)
+        AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
         #endif
     }
 

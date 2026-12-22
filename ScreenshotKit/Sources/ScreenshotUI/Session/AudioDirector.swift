@@ -2,7 +2,7 @@
 import AVFoundation
 import Foundation
 
-/// The game's few sounds, each with a narrative job: the seized phone (vibration, notifications,
+/// The game's few sounds, each with a narrative job: the seized phone (notifications,
 /// unlock, keypad) and the case file (stamp, paper, folder). The story's rooms are named by its
 /// scenes. Sounds follow the "Sons" setting and the silent switch (ambient session), and never
 /// interrupt the player's own music.
@@ -11,7 +11,7 @@ final class AudioDirector {
     static let shared = AudioDirector()
 
     enum Sound: String, CaseIterable {
-        case vibrate, notification, unlock, key, tick
+        case notification, unlock, key, tick
         /// The case file: a dry stamp, a sheet of paper, a folder.
         case stamp, paper, folder
     }

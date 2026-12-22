@@ -22,7 +22,7 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "..", "ScreenshotKit", "Sour
 os.makedirs(OUT, exist_ok=True)
 
 # Files owned by gen_sounds.py: never overwritten from here.
-EXISTING = {"street", "sirens", "crowd", "vibrate", "notification", "unlock", "key", "tick", "sting", "metro", "chime",
+EXISTING = {"street", "sirens", "crowd", "notification", "unlock", "key", "tick", "sting", "metro", "chime",
             "train", "room", "sea", "gulls", "hall", "powerdown", "rain", "engine", "ring", "stamp", "paper", "folder",
             "typewriter"}
 
