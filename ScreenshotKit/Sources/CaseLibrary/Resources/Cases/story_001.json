@@ -1624,39 +1624,6 @@
       ],
       "photos": [
         {
-          "id": "p_old_etretat",
-          "takenAt": "2024-08-14 17:20",
-          "source": "camera",
-          "scene": "beach",
-          "caption": "Les falaises d'Étretat, août 2024.",
-          "details": "La porte d'Aval, la mer vert pâle, des galets au premier plan.",
-          "place": "Étretat",
-          "device": "iPhone 11",
-          "style": "old"
-        },
-        {
-          "id": "p_old_fete",
-          "takenAt": "2025-06-21 22:40",
-          "source": "camera",
-          "scene": "street_night",
-          "caption": "Fête de la musique, rue Oberkampf.",
-          "details": "La rue noire de monde vue de loin, sous les lampadaires.",
-          "place": "Paris 11e",
-          "device": "iPhone 11",
-          "style": "old"
-        },
-        {
-          "id": "p_old_sapin",
-          "takenAt": "2025-12-24 19:10",
-          "source": "camera",
-          "scene": "interior_warm",
-          "caption": "Le sapin chez les parents, Orléans.",
-          "details": "Des guirlandes dorées, des paquets au pied du sapin.",
-          "place": "Orléans",
-          "device": "iPhone 11",
-          "style": "old"
-        },
-        {
           "id": "p_canal",
           "takenAt": "2026-09-13 10:15",
           "source": "camera",
@@ -1674,26 +1641,6 @@
           "caption": "La maquette de la médiathèque, avant la mise en couleur.",
           "details": "Carton gris, un patio au centre, des arbres en mousse.",
           "place": "Atelier Varin — Paris 11e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_coulee",
-          "takenAt": "2026-09-18 12:50",
-          "source": "camera",
-          "scene": "park",
-          "caption": "La Coulée verte, pause de midi.",
-          "details": "Une allée sous les arbres, au-dessus de l'avenue Daumesnil.",
-          "place": "Promenade plantée — Paris 12e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_aligre",
-          "takenAt": "2026-09-19 10:40",
-          "source": "camera",
-          "scene": "street_day",
-          "caption": "Marché d'Aligre, samedi.",
-          "details": "Des cagettes de pommes, des étals sous les bâches.",
-          "place": "Place d'Aligre — Paris 12e",
           "device": "iPhone 13"
         },
         {
@@ -1730,40 +1677,10 @@
           "source": "received",
           "scene": "cat",
           "caption": "Pistou, le chat de Léa, sur le canapé.",
-          "details": "Un chat tigré roulé en boule sur un plaid gris.",
+          "details": "Un chat tigré étalé sur le dos, sur un plaid gris.",
           "from": "lea",
           "receivedAt": "2026-09-26 21:00",
           "device": "iPhone 15"
-        },
-        {
-          "id": "p_buttes",
-          "takenAt": "2026-09-27 16:20",
-          "source": "camera",
-          "scene": "park",
-          "caption": "Parc des Buttes-Chaumont, le temple de la Sibylle.",
-          "details": "Le belvédère sur son rocher, le lac en contrebas.",
-          "place": "Buttes-Chaumont — Paris 19e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_tirages",
-          "takenAt": "2026-09-29 17:10",
-          "source": "camera",
-          "scene": "office",
-          "caption": "Les tirages A0 étalés sur la grande table.",
-          "details": "Des plans, des règles métalliques, un cutter, un rouleau d'adhésif.",
-          "place": "Atelier Varin — Paris 11e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_verriere",
-          "takenAt": "2026-10-01 08:50",
-          "source": "camera",
-          "scene": "rain",
-          "caption": "Pluie sur la verrière de l'atelier.",
-          "details": "Des gouttes sur le verre, le ciel gris au-dessus de la cour.",
-          "place": "Atelier Varin — Paris 11e",
-          "device": "iPhone 13"
         },
         {
           "id": "p_ticket",
@@ -1784,26 +1701,6 @@
           ]
         },
         {
-          "id": "p_daumesnil",
-          "takenAt": "2026-10-03 11:30",
-          "source": "camera",
-          "scene": "park",
-          "caption": "Le lac Daumesnil, samedi matin.",
-          "details": "Des barques amarrées, l'île, les arbres qui jaunissent.",
-          "place": "Bois de Vincennes — Paris 12e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_cirque",
-          "takenAt": "2026-10-04 15:10",
-          "source": "camera",
-          "scene": "street_day",
-          "caption": "Le Cirque d'Hiver, en rentrant.",
-          "details": "La façade ronde, les colonnes, le ciel bleu.",
-          "place": "Rue Amelot — Paris 11e",
-          "device": "iPhone 13"
-        },
-        {
           "id": "p_nas_orange",
           "takenAt": "2026-10-05 09:38",
           "source": "camera",
@@ -1811,36 +1708,6 @@
           "caption": "Le serveur du local technique, voyant orange.",
           "details": "Une baie noire, des câbles bleus, un voyant orange sur un des disques.",
           "place": "Atelier Varin — Paris 11e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_plante",
-          "takenAt": "2026-10-06 08:55",
-          "source": "camera",
-          "scene": "plant",
-          "caption": "Le pothos du bureau reprend.",
-          "details": "Une plante sur une étagère blanche, près de la fenêtre.",
-          "place": "Atelier Varin — Paris 11e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_belleville",
-          "takenAt": "2026-10-07 19:05",
-          "source": "camera",
-          "scene": "sunset",
-          "caption": "Coucher de soleil depuis le parc de Belleville.",
-          "details": "Paris en contrebas, la tour Eiffel minuscule dans le ciel orange.",
-          "place": "Parc de Belleville — Paris 20e",
-          "device": "iPhone 13"
-        },
-        {
-          "id": "p_republique",
-          "takenAt": "2026-10-08 13:15",
-          "source": "camera",
-          "scene": "street_day",
-          "caption": "Place de la République, pause de midi.",
-          "details": "La statue, les platanes, des skateurs au loin.",
-          "place": "Place de la République — Paris",
           "device": "iPhone 13"
         },
         {
@@ -1874,17 +1741,6 @@
           "details": "Le donjon éclairé, l'avenue vide, un feu rouge.",
           "place": "Vincennes",
           "device": "iPhone 13"
-        },
-        {
-          "id": "p_poche",
-          "takenAt": "2026-10-09 09:12",
-          "source": "camera",
-          "scene": "pocket",
-          "caption": "Photo prise par erreur.",
-          "details": "Du noir, un peu de tissu, un reflet.",
-          "place": "Atelier Varin — Paris 11e",
-          "device": "iPhone 13",
-          "style": "blurry"
         },
         {
           "id": "p_depot_capture",
