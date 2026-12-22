@@ -18,6 +18,9 @@ struct ArtAssetsTests {
     /// group, file extension and size in pixels.
     static let designAssets: [String: (group: String, ext: String, size: (Int, Int))] = [
         "logo_tile": ("Brand", "png", (564, 564)),
+        "akaito_left": ("Brand", "svg", (240, 290)),
+        "akaito_right": ("Brand", "svg", (240, 290)),
+        "akaito_name": ("Brand", "svg", (240, 290)),
         "stamp_resolu_rouge_marque": ("Stamps", "png", (558, 184)),
         "stamp_confidentiel_rouge_marque": ("Stamps", "png", (996, 184)),
         "stamp_element_cle_rouge_marque": ("Stamps", "png", (923, 184)),
@@ -111,6 +114,11 @@ struct ArtAssetsTests {
     @Test func picturesHaveTheirSpecifiedSize() throws {
         for set in try Self.imageSets() {
             if let design = Self.designAssets[set.name] {
+                if design.ext == "svg" {
+                    let svg = try String(contentsOf: set.file, encoding: .utf8)
+                    #expect(svg.contains("viewBox=\"0 0 \(design.size.0) \(design.size.1)\""), "\(set.name)")
+                    continue
+                }
                 let size = try #require(try design.ext == "png" ? Self.pngSize(set.file) : Self.jpegSize(set.file), "\(set.name): unreadable")
                 #expect(size.width == design.size.0 && size.height == design.size.1, "\(set.name): \(size.width)×\(size.height)")
                 continue

@@ -78,79 +78,96 @@ final class LaunchLoader {
 
 // MARK: - 01 · Lancement
 
-/// Screen 01 · Lancement (V4 « Dossier lisible »): the logo tile laid on the dark wooden desk,
-/// exactly where the system launch screen drew it (188 pt, centred in the whole screen), and
-/// « NOREL GAMES » in Plex Mono ivory2, 58 pt from the bottom edge. No bar, no spinner. The system
-/// launch screen is the flat desk (#1A140F); the lamp's pool (`deskLamp`) comes up over 600 ms, so the
-/// hand-over is seamless. It stays at least 1.2 s; it leaves when the game can start and the paper
-/// textures are decoded, and never waits past 4 s for them.
-/// Then the logo fades out (250 ms) and RootView fades the next screen in (350 ms).
+/// Screen 01 · Lancement: the studio's logo drawn on the desk (the A, the red thread pulled through it,
+/// the name on the snap of `akaito_intro_son`), then the game's logo tile. 3.4 s at most when the game
+/// is ready; a tap skips to the next screen as soon as the case files are loaded. Drawn in SwiftUI:
+/// no video, ever. The system launch screen is the same flat desk (#1A140F), so the hand-over is
+/// seamless; the lamp's pool comes up over 600 ms. « Animations réduites »: the finished logo, faded in.
+/// Then everything fades out (250 ms) and RootView fades the next screen in (350 ms).
 struct LoadingScreen: View {
     let loader: LaunchLoader
     let onFinished: (BootData) -> Void
 
-    @State private var leaving = false
+    private enum Step { case studio, game, leaving }
+
+    @State private var step = Step.studio
+    @State private var skipped = false
     /// The lamp comes up over the flat desk of the system launch screen.
     @State private var lampOn = false
+    @State private var letter: CGFloat = 0
+    @State private var thread: CGFloat = 0
+    @State private var title: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
 
-    /// Shortest time on screen, so the brand is seen even on a fast iPhone.
-    private static let minimumDuration: Duration = .milliseconds(1200)
+    private var reduceMotion: Bool { systemReduceMotion || appReduceMotion }
+
+    /// The thread snaps tight, and the name lands, on the sound's hit.
+    private static let snap: TimeInterval = 1.42
+    private static let studioDuration: Duration = .milliseconds(2500)
+    /// Shortest time of the game's tile, so the brand is seen even on a fast iPhone.
+    private static let gameDuration: Duration = .milliseconds(900)
     /// Longest wait for the textures (the case files themselves are always waited for).
-    private static let maximumDuration: Duration = .seconds(4)
-    /// Fade to black before handing over.
+    private static let maximumDuration: Duration = .seconds(5)
     private static let fadeOut: Duration = .milliseconds(250)
     private static let tileSize: CGFloat = 188
-    private static let studioBottom: CGFloat = 58
-    /// The studio's name: not translated.
-    private static let studio = "NOREL GAMES"
-    /// Plex Mono 10/500, tracking +32 %.
-    private static let studioFont = Font.custom(Trace.FontName.monoMedium, fixedSize: 10)
-    private static let studioTracking: CGFloat = 3.2
+    private static let logoWidth: CGFloat = 210
 
     var body: some View {
         ZStack {
             Trace.Colors.desk
             TraceDesk()
                 .opacity(lampOn ? 1 : 0)
+            StudioLogo(width: Self.logoWidth, letter: letter, thread: thread, title: title)
+                .opacity(step == .studio ? 1 : 0)
             LogoTile(size: Self.tileSize)
-                .shadow(color: lampOn ? Trace.Shadow.print.color : .clear, radius: Trace.Shadow.print.radius, y: Trace.Shadow.print.y)
-                .opacity(leaving ? 0 : 1)
-            Text(verbatim: Self.studio)
-                .font(Self.studioFont)
-                .tracking(Self.studioTracking)
-                .foregroundStyle(Trace.Colors.ivory2)
-                .opacity(leaving ? 0 : 1)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                .padding(.bottom, Self.studioBottom)
+                .shadow(color: Trace.Shadow.print.color, radius: Trace.Shadow.print.radius, y: Trace.Shadow.print.y)
+                .opacity(step == .game ? 1 : 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .ignoresSafeArea()
+        .contentShape(Rectangle())
+        .onTapGesture { skipped = true }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(L10n.t("launch.loading")))
+        .accessibilityLabel(Text(verbatim: StudioLogo.name + ", " + L10n.t("launch.loading")))
         .accessibilityIdentifier("launch.loading")
         .task { await loader.run() }
         .task { await drive() }
-        .onAppear {
-            withAnimation(.easeOut(duration: systemReduceMotion ? 0.2 : 0.6)) { lampOn = true }
+        .onAppear(perform: draw)
+    }
+
+    private func draw() {
+        withAnimation(.easeOut(duration: reduceMotion ? 0.2 : 0.6)) { lampOn = true }
+        AudioDirector.shared.play("akaito_intro_son", volume: 0.8)
+        if reduceMotion {
+            (letter, thread) = (1, 1)
+            withAnimation(.easeOut(duration: 0.3)) { title = 1 }
+        } else {
+            withAnimation(.easeInOut(duration: 0.8).delay(0.1)) { letter = 1 }
+            withAnimation(.easeIn(duration: Self.snap - 0.6).delay(0.6)) { thread = 1 }
+            withAnimation(.easeOut(duration: 0.2).delay(Self.snap)) { title = 1 }
         }
     }
 
-    /// Waits for the case files (however long), the minimum time, and the textures (at most
-    /// until the maximum time), then fades to black and hands the boot data over.
+    /// The studio, then the game's tile; waits for the case files (however long) and the textures
+    /// (at most until the maximum time), then fades out and hands the boot data over.
     private func drive() async {
         let clock = ContinuousClock()
         let start = clock.now
         while !Task.isCancelled {
             let elapsed = start.duration(to: clock.now)
-            if loader.boot != nil, elapsed >= Self.minimumDuration,
+            if step == .studio, skipped || elapsed >= Self.studioDuration {
+                withAnimation(.easeInOut(duration: 0.3)) { step = .game }
+            }
+            if loader.boot != nil, skipped || elapsed >= Self.studioDuration + Self.gameDuration,
                loader.picturesReady || elapsed >= Self.maximumDuration {
                 break
             }
             try? await Task.sleep(for: .milliseconds(40))
         }
         guard !Task.isCancelled, let boot = loader.boot else { return }
-        withAnimation(.easeIn(duration: 0.25)) { leaving = true }
+        if skipped { AudioDirector.shared.fadeOut("akaito_intro_son") }
+        withAnimation(.easeIn(duration: 0.25)) { step = .leaving }
         try? await Task.sleep(for: Self.fadeOut)
         onFinished(boot)
     }

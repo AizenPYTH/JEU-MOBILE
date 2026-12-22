@@ -28,6 +28,14 @@ struct FreeReleaseTests {
         }
     }
 
+    /// The studio is Akaito Games everywhere the player or Apple can read it.
+    @Test func theStudioIsAkaitoGames() throws {
+        let texts = files(in: ["site", "docs/appstore", "ScreenshotKit/Sources", "Screenshot"], ending: ["html", "md", "xcstrings", "swift"])
+        for file in texts {
+            #expect(!(try String(contentsOf: file, encoding: .utf8)).lowercased().contains("norel"), "\(file.lastPathComponent)")
+        }
+    }
+
     @Test func noPromiseAboutThePrice() throws {
         let texts = files(in: ["site", "docs/appstore", "ScreenshotKit/Sources/ScreenshotUI/Resources"], ending: ["html", "md", "xcstrings"])
         #expect(texts.count > 5)

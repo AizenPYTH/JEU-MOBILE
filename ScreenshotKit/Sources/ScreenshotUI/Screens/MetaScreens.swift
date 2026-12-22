@@ -341,12 +341,12 @@ struct GameSettingsView: View {
 }
 
 /// Paramètres › À propos (V4): a paper sheet — the logo tile (96 pt) laid on it like a print, the
-/// studio, the version.
+/// studio's logo, the version.
 private struct AboutSheet: View {
     let onClose: () -> Void
 
-    private static let studio = "NOREL GAMES"
     private static let tile: CGFloat = 96
+    private static let studioWidth: CGFloat = 92
 
     var body: some View {
         VStack(spacing: Trace.Spacing.m) {
@@ -354,10 +354,7 @@ private struct AboutSheet: View {
             LogoTile(size: Self.tile)
                 .shadow(color: Trace.Shadow.print.color, radius: Trace.Shadow.print.radius, y: Trace.Shadow.print.y)
                 .padding(.bottom, Trace.Spacing.m)
-            Text(verbatim: Self.studio)
-                .font(Trace.Fonts.data)
-                .tracking(2)
-                .foregroundStyle(Trace.Colors.ink)
+            StudioLogo(width: Self.studioWidth, color: Trace.Colors.ink)
             Text(Self.version)
                 .font(Trace.Fonts.data)
                 .foregroundStyle(Trace.Colors.ink2)

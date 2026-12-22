@@ -14,7 +14,7 @@
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
-| Copyright | `2026 NOREL GAMES` |
+| Copyright | `2026 Akaito Games` |
 | Langue principale | Français |
 | Pays | France, Belgique, Suisse, Luxembourg, Monaco, Canada (les affaires sont écrites en français) |
 | URL de confidentialité | ☐ la page `confidentialite.html` du site |

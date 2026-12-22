@@ -52,8 +52,10 @@ final class AudioDirector {
 
     /// A one-off sound (unknown names are ignored: a case may name sounds a later version adds).
     func play(_ name: String, volume: Float = 1) {
-        guard enabled, let player = player(for: name) else { return }
+        guard enabled else { return }
+        // Before the player exists: see `warmUp`.
         prepareSession()
+        guard let player = player(for: name) else { return }
         player.numberOfLoops = 0
         player.volume = volume
         player.currentTime = 0
@@ -61,6 +63,11 @@ final class AudioDirector {
     }
 
     func play(_ sound: Sound, volume: Float = 1) { play(sound.rawValue, volume: volume) }
+
+    /// Fades a one-off sound out (the studio's jingle, when the player skips it).
+    func fadeOut(_ name: String, duration: TimeInterval = 0.3) {
+        players[name]?.setVolume(0, fadeDuration: duration)
+    }
 
     /// A looping ambience, faded in.
     func loop(_ name: String, volume: Float = 0.6, fadeIn: TimeInterval = 1.2) {

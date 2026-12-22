@@ -50,6 +50,8 @@ enum Trace {
         static let ivoryMid = Color(hex: 0xC9C3B6)
         /// Thread, pins, stamps, the mission, the accusation, « contre » — on paper…
         static let red = Color(hex: 0xA3261E)
+        /// The red thread of the Akaito Games logo (docs/brand/akaito_*.svg).
+        static let studioThread = Color(hex: 0xD0493C)
         /// … and on the desk.
         static let redOnDesk = Color(hex: 0xD0493C)
         /// « En faveur ».

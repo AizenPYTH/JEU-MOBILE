@@ -162,7 +162,7 @@ Source : `docs/design_final/FINAL_DESIGN_HANDOFF_CONCLUDE.md` (lecture seule) et
 
 | Écran / règle | Où |
 |---|---|
-| 01 Lancement : fond #0A0908, tuile 188 pt, « NOREL GAMES », 1,6–4 s, préchargement réel (portraits du #001 et des joueurs d'abord) ; écran de lancement système identique (`Configs/Info.plist`, `LaunchTile`, `LaunchBackground`) | `LaunchScreen.swift` |
+| 01 Lancement : bureau uni (écran système sans image), logo Akaito Games dessiné en SwiftUI sur son son (2,5 s), puis tuile du jeu (0,9 s) ; un toucher passe ; préchargement réel | `LaunchScreen.swift`, `StudioLogo.swift` |
 | 02 Titre (bandeau logo −1,5°, accroche, mission, 3 verbes, un bouton, ⚙) · 02b Titre-reprise · 03 Qui enquête ? (Élise présélectionnée, « ✓ CHOISIE », aucun matricule) | `TitleScreens.swift` |
 | 04 Briefing : chemise kraft, feuille texturée, en-tête catégorie/ville, tirage, titre, résumé, VOTRE MISSION, 3 étapes (#001) ou « Rappel des règles », pied « n SUSPECTS · TEMPS », [OUVRIR LE TÉLÉPHONE] ; niveau replié (caché à la 1re partie) | `DossierView.swift` |
 | Ouverture : sachet de scellé → téléphone (≤ 1,8 s), déverrouillage automatique au #001, écran verrouillé des #002–#005 ; le chrono démarre au premier écran d'accueil | `CaseOpening.swift` |
@@ -201,7 +201,7 @@ Source : `docs/design_final/FINAL_DESIGN_HANDOFF_CONCLUDE.md` (lecture seule) et
 - **Niveaux Enquêteur · Détective · Expert** : conservés, repliés sous « NIVEAU : … » dans le briefing et
   cachés à la toute première partie. ⚠ Le nom du niveau « Enquêteur » est aussi celui du premier rang
   (ENQUÊTEUR) : à renommer si cela gêne (décision du porteur de projet).
-- **Paramètres › À propos** : tuile 96 pt + « NOREL GAMES » + version ; pas de carte de partage (P2).
+- **Paramètres › À propos** : tuile 96 pt + « Akaito Games » + version ; pas de carte de partage (P2).
 - **Sauvegardes** : aucun changement de format. Un joueur d'une version précédente qui a déjà des parties
   est considéré comme affecté (Élise A par défaut, modifiable dans le profil).
 

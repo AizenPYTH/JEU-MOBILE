@@ -316,6 +316,7 @@ final class MainFlowTests: XCTestCase {
     func testFirstLaunchToTheBureau() {
         app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show"]
         app.launch()
+        snap("F00-studio")
 
         // One screen: the context, the mission, one button. One tap to the phone of #001.
         wait(element("first.view"), 20, "premier écran")

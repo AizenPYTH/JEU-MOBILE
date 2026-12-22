@@ -3,8 +3,10 @@
 Nom du jeu : **CONCLUDE : ENQUÊTES** (nom sous l'icône : « Conclude »). Anciens noms de travail : SCREENSHOT,
 TRACE — ils restent dans les identifiants internes (cible Xcode `Screenshot`, package `ScreenshotKit`,
 `Trace.*` pour le design, bundle `com.aizenpyth.screenshot`, à ne pas changer : TestFlight y est lié).
-Studio : NOREL GAMES. Logo maître : `docs/brand/logo_conclude_master.png` ; dérivés (handoff final §H) : icône
-`Screenshot/Assets.xcassets/AppIcon.appiconset`, tuile de lancement `LaunchTile`, `Art.xcassets/Brand/{logo_tile, logo_wordmark}`.
+Studio : Akaito Games. Logo maître : `docs/brand/logo_conclude_master.png` ; dérivés (handoff final §H) : icône
+`Screenshot/Assets.xcassets/AppIcon.appiconset`, `Art.xcassets/Brand/logo_tile`. Logos du studio :
+`docs/brand/akaito_*.svg` (fil rouge `Trace.Colors.studioThread`) ; au lancement, `StudioLogo` est dessiné en SwiftUI sur le
+son `akaito_intro_son`, puis la tuile du jeu (3,4 s, passable d'un toucher, aucune vidéo).
 
 Jeu iOS d'**enquête psychologique / investigation numérique** qui se joue entièrement dans
 l'interface d'un téléphone. Le joueur a un accès temporaire au téléphone d'une personne liée à une
