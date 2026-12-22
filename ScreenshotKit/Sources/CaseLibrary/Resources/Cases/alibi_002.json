@@ -575,26 +575,6 @@
           "details": "Un dimanche matin. Des feuilles jaunes, un banc vide."
         },
         {
-          "id": "p2_grandplace",
-          "takenAt": "2026-10-18 15:30",
-          "source": "camera",
-          "place": "Lille — Grand-Place",
-          "device": "iPhone 13",
-          "scene": "street_day",
-          "caption": "La Vieille Bourse et la Grand-Place, un après-midi gris.",
-          "details": "Des pavés mouillés, des parapluies au loin."
-        },
-        {
-          "id": "p2_velo",
-          "takenAt": "2026-10-19 18:10",
-          "source": "camera",
-          "place": "Villeneuve-d'Ascq — Triolo",
-          "device": "iPhone 13",
-          "scene": "interior_warm",
-          "caption": "Un vélo appuyé contre le mur d'une entrée d'appartement.",
-          "details": "Le vélo de Léo, dans l'entrée étroite de la coloc. Le phare avant pend."
-        },
-        {
           "id": "p2_code",
           "takenAt": "2026-10-20 16:45",
           "source": "camera",
@@ -653,14 +633,19 @@
           "details": "Reçue de Warren à 01:15. Prise à 01:14 avec un Galaxy S23 — pas avec ce téléphone."
         },
         {
-          "id": "p2_ciel",
-          "takenAt": "2026-10-24 08:22",
-          "source": "camera",
-          "place": "Villeneuve-d'Ascq — Triolo",
-          "device": "iPhone 13",
-          "scene": "sky",
-          "caption": "Un ciel bas et gris au-dessus des immeubles.",
-          "details": "Métadonnées : 24/10/2026, 08:22, Triolo. Le matin, en partant au bureau."
+          "id": "p2_scr_pizza",
+          "takenAt": "2026-10-15 20:12",
+          "source": "screenshot",
+          "scene": "screenshot",
+          "caption": "Capture : une livraison en route.",
+          "details": "Le repas du jeudi soir.",
+          "lines": [
+            "Votre commande est en route",
+            "2 pizzas",
+            "Arrivée prévue : 20:35"
+          ],
+          "style": "screenshot",
+          "device": "iPhone 13"
         }
       ],
       "calendar": [
