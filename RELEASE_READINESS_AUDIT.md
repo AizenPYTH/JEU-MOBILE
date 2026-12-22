@@ -66,9 +66,9 @@ du rapport en capitales.
 | Manifeste de confidentialité (aucun suivi, aucune donnée collectée, UserDefaults CA92.1) | ✓ |
 | Autorisations (`NS…UsageDescription`) | ✓ aucune — et aucune n'est utilisée |
 | SDK tiers, publicité, analytics, comptes, achats, iCloud | ✓ aucun |
-| Réseau | Seulement MapKit (fonds de carte Apple) et les liens de crédits ouverts dans le navigateur |
+| Réseau | Seulement MapKit (fonds de carte Apple), le lien de l'avis App Store et le partage |
 | Localisation fr / en | ✓ testée (clés, traductions, mots bannis) |
-| Crédits photos (CC) et licences des polices (OFL) | ✓ |
+| Images générées pour le jeu (aucun crédit à afficher) et licences des polices (OFL) | ✓ |
 
 ## Blockers (à lever avant soumission)
 
