@@ -20,4 +20,11 @@ public enum CaseLibrary {
         guard let data = try? Data(contentsOf: rulesURL) else { throw CaseLoadError.missingFile("rules.json") }
         return try CaseLoader.loadRules(data)
     }
+
+    /// « L'affaire du jour »: the 60 challenges (`Resources/Daily`, see scripts/daily/gen_daily.py).
+    public static func loadDaily() throws -> DailyCatalog {
+        let url = Bundle.module.url(forResource: "Daily", withExtension: nil)?.appendingPathComponent("daily.json")
+        guard let url, let data = try? Data(contentsOf: url) else { throw CaseLoadError.missingFile("daily.json") }
+        return try JSONDecoder().decode(DailyCatalog.self, from: data)
+    }
 }

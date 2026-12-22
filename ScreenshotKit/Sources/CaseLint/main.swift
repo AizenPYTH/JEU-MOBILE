@@ -70,6 +70,16 @@ do {
     print("Failed to load cases: \(error)")
     failed = true
 }
+// « L'affaire du jour » (Resources/Daily).
+do {
+    let daily = try CaseLibrary.loadDaily()
+    let issues = DailyValidator.validate(daily)
+    print("DAILY · \(daily.challenges.count) challenges")
+    if issues.isEmpty { print("  ✓ valid") } else { failed = true; issues.forEach { print("  ✗ \($0)") } }
+} catch {
+    print("Failed to load the daily challenges: \(error)")
+    failed = true
+}
 // The story mode (Resources/Story): valid, and a summary of what each chapter plays.
 do {
     let story = try StoryLibrary.load()

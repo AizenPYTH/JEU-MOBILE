@@ -50,6 +50,8 @@ struct GameRoot: View {
         case whoInvestigates(solved: Bool?)
         /// 01 · the Bureau: the modes' segmented control (Enquêtes · Alibi · Histoire).
         case home
+        /// « L'affaire du jour »: a one-minute challenge, from its card on the Bureau.
+        case daily(DailyToday)
         /// HISTOIRE (hub, creator, scenes, chapter results, office…).
         case story
         /// A story case's briefing (its own save slot; back to the story).
@@ -116,6 +118,9 @@ struct GameRoot: View {
     @State private var justFiled: String?
     /// The Bureau's mode segment, remembered (§6-01).
     @AppStorage(Preferences.deskModeKey) private var deskMode: DeskMode = .investigations
+    /// Today's challenge (nil if its file cannot be read: the card is simply not there).
+    @State private var daily: DailyToday?
+    @Environment(\.scenePhase) private var scenePhase
     /// The story mode (its own save).
     @State private var story = StoryCoordinator()
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
@@ -162,6 +167,11 @@ struct GameRoot: View {
             content
         }
         .preferredColorScheme(.dark)
+        .onAppear(perform: refreshDaily)
+        .onChange(of: scenePhase) { _, phase in
+            // Back after midnight: a new day.
+            if phase == .active { refreshDaily() }
+        }
         .animation(noMotion ? .easeInOut(duration: 0.2) : Trace.Motion.paper, value: stageKey)
         .onChange(of: stageKey) { _, key in
             // The stamp belongs to the return to the Bureau (through the assignment, once).
@@ -189,6 +199,8 @@ struct GameRoot: View {
                 .presentationBackground(Trace.Colors.paper)
         }
     }
+
+    private func refreshDaily() { daily = DailyStore.today() }
 
     /// Screens slide in (fade + 24 pt); with reduced motion, they only fade.
     private var push: AnyTransition {
@@ -229,6 +241,9 @@ struct GameRoot: View {
                            alibiCases: alibiCases,
                            alibiInProgressID: resumable?.file.isAlibi == true ? resumable?.file.id : nil,
                            story: storySummary,
+                           // Nothing new before the end of the first investigation.
+                           daily: attempts.isEmpty ? nil : daily,
+                           onDaily: { if let daily { stage = .daily(daily) } },
                            onOpen: { stage = .intro($0) },
                            onResume: resumeSaved,
                            onReport: openReport,
@@ -241,6 +256,12 @@ struct GameRoot: View {
                            onProfile: { selectTab(.investigator) },
                            onTab: selectTab)
                     .transition(.opacity)
+            case .daily(let today):
+                DailyView(today: today, onClose: {
+                    refreshDaily()
+                    goHome()
+                })
+                .transition(push)
             case .story:
                 StoryRootView(story: story, caseInfo: storyCaseInfo, onExit: {
                     deskMode = .story
@@ -400,6 +421,7 @@ struct GameRoot: View {
         case .firstCase: "firstCase"
         case .whoInvestigates: "who"
         case .home: "home"
+        case .daily: "daily"
         case .story: "story"
         case .storyIntro(let f): "storyIntro-\(f.id)"
         case .cases: "cases"
@@ -788,6 +810,7 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
             defaults.removeObject(forKey: Preferences.thanksShownKey)
+            DailyStore.reset()
             for id in (defaults.string(forKey: "UITestSolved") ?? "").split(separator: ",") {
                 ProgressStore.record(Attempt(caseID: String(id), date: .now, score: 80, solved: true, ranked: true,
                                              found: 5, total: 8, hintsUsed: 0))

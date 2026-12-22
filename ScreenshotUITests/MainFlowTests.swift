@@ -1019,6 +1019,90 @@ final class MainFlowTests: XCTestCase {
 
     // MARK: - Time runs out, wrong conclusion, « Reprendre l'enquête », the solution
 
+    // MARK: - « L'affaire du jour » (1.1)
+
+    /// Three days in a row: a lie missed twice (explained), a code found, an order found at the second
+    /// try; the days in a row are kept from one launch to the next.
+    func testDailyChallenge() {
+        app.launchArguments += ["-UITestSolved", "case_001", "-UITestDay", "0"]
+        app.launch()
+        bureau()
+        scrollTo(element("daily.card"))
+        snap("70-bureau-affaire-du-jour")
+        element("daily.card").tap()
+        wait(element("daily.title"), 8, "affaire du jour")
+        snap("71-mensonge")
+        XCTAssertFalse(element("daily.submit").isEnabled, "Rien à valider avant de choisir")
+        for piece in ["a", "b"] {
+            scrollTo(element("daily.piece.\(piece)"))
+            element("daily.piece.\(piece)").tap()
+            scrollTo(element("daily.submit"))
+            element("daily.submit").tap()
+            if piece == "a" {
+                wait(element("daily.failure"), 4, "un essai restant")
+                snap("72-mensonge-rate")
+            }
+        }
+        wait(element("daily.explanation"), 6, "explication")
+        sleep(1)
+        snap("73-mensonge-explique")
+        XCTAssertTrue(element("daily.share").exists, "Partage")
+        element("daily.back").tap()
+        bureau(8, "retour au Bureau")
+
+        nextDay(1)
+        for digit in "1946".map(String.init) {
+            scrollTo(element("daily.key.\(digit)"))
+            element("daily.key.\(digit)").tap()
+        }
+        scrollTo(element("daily.submit"))
+        snap("74-code")
+        element("daily.submit").tap()
+        wait(element("daily.explanation"), 6, "code trouvé")
+
+        nextDay(2)
+        order("bcdae")
+        wait(element("daily.failure"), 4, "ordre faux")
+        snap("75-chronologie")
+        // Taken back from the fourth piece, then the right end.
+        for piece in ["a", "e", "a"] {
+            scrollTo(element("daily.piece.\(piece)"))
+            element("daily.piece.\(piece)").tap()
+        }
+        scrollTo(element("daily.submit"))
+        element("daily.submit").tap()
+        wait(element("daily.solution"), 6, "ordre trouvé")
+        sleep(1)
+        snap("76-chronologie-trouvee")
+        element("daily.back").tap()
+        bureau(8, "retour au Bureau")
+        scrollTo(element("daily.card"))
+        XCTAssertTrue(element("daily.card").label.contains("3 jours de suite"), "Série : \(element("daily.card").label)")
+        snap("77-serie")
+    }
+
+    /// The game is left and opened again a day later (`-UITestDay`), its saves kept.
+    private func nextDay(_ day: Int) {
+        app.terminate()
+        for (key, value) in [("-UITestReset", "NO"), ("-UITestDay", String(day))] {
+            if let i = app.launchArguments.firstIndex(of: key) { app.launchArguments[i + 1] = value }
+        }
+        app.launch()
+        bureau()
+        scrollTo(element("daily.card"))
+        element("daily.card").tap()
+        wait(element("daily.title"), 8, "affaire du jour \(day)")
+    }
+
+    private func order(_ pieces: String) {
+        for piece in pieces.map(String.init) {
+            scrollTo(element("daily.piece.\(piece)"))
+            element("daily.piece.\(piece)").tap()
+        }
+        scrollTo(element("daily.submit"))
+        element("daily.submit").tap()
+    }
+
     func testTimeUpWrongConclusionThenRetry() {
         app.launchArguments += ["-UITestDuration", "40"]
         startCase()

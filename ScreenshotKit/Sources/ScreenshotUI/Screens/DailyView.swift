@@ -1,0 +1,446 @@
+#if os(iOS)
+import SwiftUI
+import UIKit
+import CaseEngine
+
+extension DailyChallenge.Format {
+    var title: String {
+        switch self {
+        case .lie: L10n.t("daily.lie")
+        case .order: L10n.t("daily.order")
+        case .code: L10n.t("daily.code")
+        }
+    }
+
+    /// What is asked, in one sentence.
+    var instruction: String {
+        switch self {
+        case .lie: L10n.t("daily.lie.ask")
+        case .order: L10n.t("daily.order.ask")
+        case .code: L10n.t("daily.code.ask")
+        }
+    }
+}
+
+private extension DailyPiece.Kind {
+    var symbol: String {
+        switch self {
+        case .message: "bubble.left"
+        case .photo: "photo"
+        case .ticket: "ticket"
+        case .call: "phone"
+        case .note: "pencil.line"
+        case .mail: "envelope"
+        case .agenda: "calendar"
+        case .log: "list.bullet.rectangle"
+        case .control: "person.text.rectangle"
+        }
+    }
+}
+
+// MARK: - The Bureau's card
+
+/// A sheet on the desk: « L'AFFAIRE DU JOUR », today's title, the days in a row. Quiet: no badge,
+/// no reminder.
+struct DailyCard: View {
+    let today: DailyToday
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L10n.f("daily.kicker", today.number)).fieldLabel(Trace.Colors.red)
+                Text(today.challenge.title)
+                    .font(Trace.Fonts.nameLarge)
+                    .foregroundStyle(Trace.Colors.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(line)
+                    .font(Trace.Fonts.callout)
+                    .foregroundStyle(Trace.Colors.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .paper(Trace.Colors.paperCard)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("daily.card")
+    }
+
+    private var line: String {
+        let state = today.play.isOver ? L10n.t(today.play.solved ? "daily.card.solved" : "daily.card.explained")
+            : today.challenge.format.title.capitalizedFirst + " · " + L10n.t("daily.card.minute")
+        guard today.streak > 1 else { return state }
+        return state + " · " + L10n.f("daily.streak", today.streak)
+    }
+}
+
+// MARK: - The challenge
+
+/// One sheet, one question, two tries, then the explanation. Pieces are drawn by the app. No clock.
+struct DailyView: View {
+    let onClose: () -> Void
+
+    @State private var today: DailyToday
+    /// `lie`: the chosen piece; `order`: the pieces in the order they were touched.
+    @State private var chosen: [String] = []
+    @State private var digits = ""
+    @State private var shake = 0
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
+    @AccessibilityFocusState private var verdictFocused: Bool
+
+    init(today: DailyToday, onClose: @escaping () -> Void) {
+        self.onClose = onClose
+        _today = State(initialValue: today)
+    }
+
+    private var challenge: DailyChallenge { today.challenge }
+    private var play: DailyPlay { today.play }
+    private var still: Bool { systemReduceMotion || appReduceMotion }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                BackLink(title: L10n.t("tab.bureau"), identifier: "daily.back", action: onClose)
+                Spacer(minLength: 8)
+            }
+            .padding(.horizontal, 16)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        header
+                        statement
+                        if play.isOver {
+                            verdict.id("verdict")
+                        }
+                        if challenge.format == .order, play.isOver {
+                            solution
+                        } else {
+                            pieces
+                        }
+                        if !play.isOver {
+                            answerArea
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 32)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .onChange(of: play.isOver) { _, over in
+                    guard over else { return }
+                    withAnimation(still ? nil : Trace.Motion.standard) { proxy.scrollTo("verdict", anchor: .center) }
+                    verdictFocused = true
+                }
+            }
+        }
+        .background(DeskBackdrop())
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("daily.view")
+    }
+
+    // MARK: The question
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(L10n.f("daily.kicker", today.number)).fieldLabel(Trace.Colors.ivory2)
+            Text(challenge.title)
+                .font(Trace.Fonts.title)
+                .foregroundStyle(Trace.Colors.ivory)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("daily.title")
+            if !play.isOver {
+                Text(challenge.format.instruction)
+                    .font(Trace.Fonts.body)
+                    .foregroundStyle(Trace.Colors.ivoryMid)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var statement: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(challenge.format == .lie ? challenge.who ?? "" : challenge.format.title).fieldLabel(Trace.Colors.red)
+            Text(challenge.format == .lie ? "« \(challenge.context) »" : challenge.context)
+                .font(challenge.format == .lie ? Trace.Fonts.quote : Trace.Fonts.body)
+                .foregroundStyle(Trace.Colors.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .paper()
+        .accessibilityElement(children: .combine)
+    }
+
+    private var pieces: some View {
+        VStack(spacing: 10) {
+            ForEach(challenge.pieces) { piece in
+                if challenge.format == .code || play.isOver {
+                    DailyPieceCard(piece: piece, mark: play.isOver && challenge.answer == [piece.id] ? .key : .none)
+                        .accessibilityElement(children: .combine)
+                } else {
+                    Button { touch(piece) } label: { DailyPieceCard(piece: piece, mark: mark(of: piece)) }
+                        .buttonStyle(PressableStyle())
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(chosen.contains(piece.id) ? [.isButton, .isSelected] : .isButton)
+                        .accessibilityIdentifier("daily.piece.\(piece.id)")
+                }
+            }
+        }
+    }
+
+    private func mark(of piece: DailyPiece) -> DailyPieceCard.Mark {
+        if challenge.format == .lie {
+            if chosen == [piece.id] { return .chosen }
+            return play.answers.contains([piece.id]) ? .discarded : .none
+        }
+        return chosen.firstIndex(of: piece.id).map { .rank($0 + 1) } ?? .toRank
+    }
+
+    private func touch(_ piece: DailyPiece) {
+        Haptics.selection()
+        if challenge.format == .lie {
+            chosen = chosen == [piece.id] ? [] : [piece.id]
+        } else if let index = chosen.firstIndex(of: piece.id) {
+            // Taken back, with the ones placed after it.
+            chosen.removeSubrange(index...)
+        } else {
+            chosen.append(piece.id)
+        }
+    }
+
+    // MARK: The answer
+
+    private var answerArea: some View {
+        VStack(spacing: 16) {
+            if challenge.format == .code { keypad }
+            if let message = failure {
+                Text(message)
+                    .font(Trace.Fonts.body)
+                    .foregroundStyle(Trace.Colors.ivory)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .modifier(Shake(animatableData: CGFloat(shake)))
+                    .accessibilityIdentifier("daily.failure")
+            }
+            Button(L10n.t("daily.submit"), action: submit)
+                .buttonStyle(CTAButtonStyle())
+                .disabled(!isComplete)
+                .accessibilityIdentifier("daily.submit")
+            Text(L10n.f("n.tries", play.triesLeft))
+                .font(Trace.Fonts.caption)
+                .foregroundStyle(Trace.Colors.ivory2)
+        }
+    }
+
+    private var current: [String] { challenge.format == .code ? digits.map(String.init) : chosen }
+    private var isComplete: Bool { current.count == challenge.answer.count && !play.answers.contains(current) }
+
+    private var failure: String? {
+        guard !play.answers.isEmpty, !play.solved else { return nil }
+        guard let placed = play.wellPlaced(in: challenge) else { return L10n.t("daily.wrong.lie") }
+        return L10n.f(challenge.format == .order ? "daily.wrong.order" : "daily.wrong.code", placed)
+    }
+
+    private func submit() {
+        guard today.play.answer(current, to: challenge) else { return }
+        today.streak = DailyStore.record(today.play)
+        if play.isOver {
+            AudioDirector.shared.play(.stamp)
+            if play.solved { Haptics.success() } else { Haptics.selection() }
+        } else {
+            Haptics.warning()
+            withAnimation(still ? nil : .default) { shake += 1 }
+            AccessibilityNotification.Announcement(failure ?? "").post()
+            if challenge.format == .code { digits = "" } else if challenge.format == .lie { chosen = [] }
+        }
+    }
+
+    private static let keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"]
+
+    private var keypad: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 12) {
+                ForEach(0..<4, id: \.self) { index in
+                    Text(index < digits.count ? String(Array(digits)[index]) : "–")
+                        .font(Trace.Fonts.caseTitle)
+                        .foregroundStyle(index < digits.count ? Trace.Colors.ink : Trace.Colors.ink2)
+                        .frame(width: 48, height: 58)
+                        .paper(Trace.Colors.paperCard)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(L10n.t("daily.typed")))
+            .accessibilityValue(Text(digits.map(String.init).joined(separator: " ")))
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(84), spacing: 10), count: 3), spacing: 10) {
+                ForEach(Self.keys, id: \.self) { key in
+                    if key.isEmpty {
+                        Color.clear.frame(height: 50).accessibilityHidden(true)
+                    } else {
+                        Button { press(key) } label: {
+                            Text(key)
+                                .font(Trace.Fonts.dataLarge)
+                                .foregroundStyle(Trace.Colors.ivory)
+                                .frame(width: 84, height: 50)
+                                .benCard(radius: Trace.Radius.button)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressableStyle())
+                        .accessibilityLabel(Text(key == "⌫" ? L10n.t("daily.erase") : key))
+                        .accessibilityIdentifier("daily.key.\(key == "⌫" ? "erase" : key)")
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    private func press(_ key: String) {
+        AudioDirector.shared.play(.key, volume: 0.5)
+        if key == "⌫" { _ = digits.popLast() } else if digits.count < 4 { digits += key }
+    }
+
+    // MARK: After
+
+    private var verdict: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            StampMark(text: L10n.t(play.solved ? "daily.stamp.solved" : "daily.stamp.explained"),
+                      color: play.solved ? Trace.Colors.green : Trace.Colors.ink2, size: 16, angle: -2)
+                .accessibilityIdentifier("daily.result")
+                .accessibilityFocused($verdictFocused)
+            if challenge.format == .code {
+                Text(challenge.answer.joined(separator: " "))
+                    .font(Trace.Fonts.caseTitle)
+                    .foregroundStyle(Trace.Colors.ink)
+            }
+            if let explanation = challenge.explanation {
+                Text(explanation)
+                    .font(Trace.Fonts.body)
+                    .foregroundStyle(Trace.Colors.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("daily.explanation")
+            }
+            if today.streak > 1 {
+                Text(L10n.f("daily.streak", today.streak)).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ink2)
+            }
+            Text(L10n.t("daily.tomorrow")).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.ink2)
+            ShareLink(item: DailyShare.text(today)) {
+                Label(L10n.t("share.button"), systemImage: "square.and.arrow.up")
+            }
+            .buttonStyle(CTAButtonStyle(onPaper: true))
+            .accessibilityIdentifier("daily.share")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .paper()
+    }
+
+    /// The five pieces in their right order, each with its reason.
+    private var solution: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(challenge.answer.enumerated()), id: \.offset) { index, id in
+                if let piece = challenge.pieces.first(where: { $0.id == id }) {
+                    if index > 0, let reason = challenge.steps?[safe: index - 1] {
+                        Text(reason)
+                            .font(Trace.Fonts.callout)
+                            .foregroundStyle(Trace.Colors.ivoryMid)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.leading, 16)
+                    }
+                    DailyPieceCard(piece: piece, mark: .rank(index + 1))
+                        .accessibilityElement(children: .combine)
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("daily.solution")
+    }
+}
+
+private extension Array {
+    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+
+// MARK: - A piece
+
+/// One piece on its slip: what it is, where it comes from, its words.
+struct DailyPieceCard: View {
+    enum Mark: Equatable { case none, chosen, discarded, key, toRank, rank(Int) }
+
+    let piece: DailyPiece
+    let mark: Mark
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Label {
+                    Text(piece.source).font(Trace.Fonts.fieldValue).fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: piece.kind.symbol).font(.system(size: 12, weight: .semibold)).accessibilityHidden(true)
+                }
+                .foregroundStyle(Trace.Colors.ink2)
+                Text(piece.text)
+                    .font(Trace.Fonts.body)
+                    .foregroundStyle(Trace.Colors.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            badge
+        }
+        .padding(14)
+        .paper(Trace.Colors.paperCard)
+        .overlay {
+            if mark == .chosen || mark == .key {
+                Rectangle().strokeBorder(Trace.Colors.red, lineWidth: 2)
+            }
+        }
+        .opacity(mark == .discarded ? 0.55 : 1)
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private var badge: some View {
+        switch mark {
+        case .none, .discarded:
+            EmptyView()
+        case .chosen, .key:
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 22))
+                .foregroundStyle(Trace.Colors.red)
+                .accessibilityHidden(true)
+        case .toRank:
+            Circle().strokeBorder(Trace.Colors.ink2, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                .frame(width: 30, height: 30)
+                .accessibilityHidden(true)
+        case .rank(let rank):
+            Text(String(rank))
+                .font(Trace.Fonts.data)
+                .foregroundStyle(Trace.Colors.paperCard)
+                .frame(width: 30, height: 30)
+                .background(Circle().fill(Trace.Colors.red))
+                .accessibilityLabel(Text(L10n.f("daily.rank", rank)))
+        }
+    }
+}
+
+// MARK: - Share
+
+/// Three lines, never the answer.
+enum DailyShare {
+    static func text(_ today: DailyToday) -> String {
+        let result = today.play.solved ? L10n.f("daily.share.solved", today.play.answers.count) : L10n.t("daily.share.missed")
+        return [L10n.f("daily.share.title", today.number),
+                "\(today.challenge.format.title.capitalizedFirst) : « \(today.challenge.title) »",
+                today.streak > 1 ? result + " · " + L10n.f("daily.streak", today.streak) : result]
+            .joined(separator: "\n")
+    }
+}
+#endif

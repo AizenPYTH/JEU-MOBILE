@@ -369,6 +369,9 @@ struct BureauView: View {
     let alibiCases: [CaseFile]
     let alibiInProgressID: String?
     let story: StoryDeskSummary
+    /// « L'affaire du jour » (nil before the end of the first investigation).
+    var daily: DailyToday? = nil
+    var onDaily: () -> Void = {}
     let onOpen: (CaseFile) -> Void
     let onResume: () -> Void
     let onReport: (CaseFile) -> Void
@@ -541,6 +544,9 @@ struct BureauView: View {
     @ViewBuilder
     private var belowFolder: some View {
         let featured = self.featured
+        if let daily {
+            DailyCard(today: daily, action: onDaily)
+        }
         if let file = featured, justFiled == file.id, let next = nextCase(after: file) {
             Button(L10n.f("desk.nextCase", shownNumber(next.number))) { onOpen(next) }
                 .buttonStyle(CTAButtonStyle())

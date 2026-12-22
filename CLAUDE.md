@@ -124,6 +124,10 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   responsable ? » et la vérification, chrono arrêté. 3 déclarations, une pièce du Carnet ou « Laisser passer » ; deux
   erreurs = avocat. Même mise en scène pour tous, aucun jugement à l'écran, aucun effet sur la note. « Revenir au
   dossier » une seule fois, s'il reste du temps. Tampon AVEUX COMPLETS / AVEUX PARTIELS / SILENCE. Pas en ALIBI.
+- **L'affaire du jour** (`Model/Daily.swift`, `DailyStore`, `DailyView`) : 60 défis d'une minute (30 mensonges, 15
+  chronologies, 15 codes) dans `Resources/Daily/daily.json`, **écrit par `scripts/daily/gen_daily.py`** (jamais à la main).
+  Date locale, 2 essais, une explication, partage sans la réponse, jours de suite. Carte sur le Bureau après la première
+  enquête. Aucune notification. Un défi modifié se résout de nouveau sans la réponse (`--blind`, puis `DailyTests`).
 
 ## Architecture — règles
 
