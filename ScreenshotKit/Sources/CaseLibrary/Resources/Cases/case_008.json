@@ -1,0 +1,2758 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "AGRESSION",
+  "city": "Dunkerque",
+  "place": "Quai des Hollandais",
+  "subject": "Justine Deswarte",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 31,
+  "subjectContact": "me",
+  "lastContact": "2027-02-07 23:14"
+ },
+ "schemaVersion": 1,
+ "id": "case_008",
+ "number": 8,
+ "title": "SOUS LE MAQUILLAGE",
+ "tagline": "Une nuit de carnaval. Personne ne reconnaît personne.",
+ "synopsis": [
+  "Dimanche 7 février, nuit de carnaval à Dunkerque. À 23h52, un couple trouve une femme inconsciente au pied des marches du quai, en fourrure, le visage entièrement peint. Elle est tombée vers 23h35, et elle n'était pas seule.",
+  "Dans la poche de la fourrure, il y avait ce téléphone. C'est celui de Justine Deswarte, 31 ans, maître-nageuse. Sa famille est à l'hôpital.",
+  "Les médecins n'ont pas encore pu la démaquiller. Sa mère vous a donné le code. Il reste 12 % de batterie."
+ ],
+ "objective": "Découvrir qui était avec elle sur le quai, dimanche à 23h35.",
+ "briefing": {
+  "seconds": 15,
+  "audio": "brief_008_lacaze",
+  "text": "C'est Lacaze. J'ai interrogé onze témoins, ce matin. Deux homards, un curé, trois mariées à moustache. Personne sait à qui il parlait. Moi non plus, d'ailleurs. Commencez par le téléphone, lui au moins il est pas déguisé."
+ },
+ "opening": {
+  "message": "m_noe_personne"
+ },
+ "relative": {
+  "name": "Annick Deswarte",
+  "relation": "Mère de Justine",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Bonjour, je suis la maman de Justine. Je suis à côté d'elle, je n'ai pas le droit d'allumer la lumière. Écrivez-moi, ça m'occupe les mains.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "On m'a rendu ses vêtements dans un sac. Il y a une robe de mariée. Elle m'avait dit une marinière. Vous comprenez, vous ?",
+    "accepts": [
+     "message:m_maud_fourrure",
+     "photo:p_masques",
+     "photoInfo:p_masques",
+     "note:n8_costume",
+     "message:m_noe_mariniere",
+     "message:m_maud_mariee"
+    ],
+    "reaction": "C'est Maud qui avait la robe ? Et la fourrure de ma mère ?… Attendez. Attendez, je regarde ses mains.",
+    "otherwise": "Non, je parle du costume. Qui portait quoi, dimanche ?"
+   },
+   {
+    "id": "rq2",
+    "text": "Ce tatouage me travaille. Ma fille tourne de l'œil quand on lui montre une épingle à nourrice. Vous avez vu ses poignets quelque part ?",
+    "accepts": [
+     "photoInfo:p_poignet",
+     "photo:p_poignet",
+     "message:m_ju_aiguille",
+     "message:m_maud_pommes"
+    ],
+    "reaction": "Alors… ce n'est pas ma fille ? Je tiens la main de qui, depuis minuit ?",
+    "otherwise": "Je cherche une photo de sa main, ou quelque chose qu'elle aurait écrit sur les aiguilles."
+   },
+   {
+    "id": "rq3",
+    "text": "Maud ne va pas bien depuis des semaines. Elle a dit quelque chose à Justine ?",
+    "accepts": [
+     "message:m_maud_voiture",
+     "message:m_maud_attendu",
+     "message:m_maud_voice",
+     "calendar:c8_maud"
+    ],
+    "reaction": "L'an dernier, après la bande… Maud n'est plus jamais venue manger à la maison, depuis. Je croyais que c'était ma cuisson.",
+    "otherwise": "Je pensais à leurs messages à toutes les deux, la semaine dernière."
+   },
+   {
+    "id": "rq4",
+    "text": "Un monsieur m'a appelée la semaine dernière, pour la voiture. Qu'est-ce qu'il voulait à ma fille ?",
+    "accepts": [
+     "message:m_yohan_pere",
+     "message:m_yohan_payer",
+     "message:m_yoh_phare",
+     "browser:w8_appel",
+     "note:n8_voiture"
+    ],
+    "reaction": "Mon Dieu. Un homme renversé. Et personne ne m'a rien dit. On me protège toujours, dans cette famille.",
+    "otherwise": "Il parlait d'un phare et de son père. Vous n'avez rien là-dessus ?"
+   }
+  ],
+  "closing": "Je reste avec elle. Fille ou pas fille, quelqu'un doit lui tenir la main."
+ },
+ "firstLead": "Dimanche soir, tout le monde était déguisé. Commencez par savoir qui portait quoi.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-02-08 07:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m_maman_001",
+       "from": "maman",
+       "at": "2027-01-24 18:02",
+       "text": "Tu manges ici dimanche ? J'ai fait trop de waterzoï"
+      },
+      {
+       "id": "m_maman_002",
+       "from": "me",
+       "at": "2027-01-24 18:09",
+       "text": "Tu fais toujours trop de waterzoï. J'arrive."
+      },
+      {
+       "id": "m_maman_003",
+       "from": "maman",
+       "at": "2027-01-30 11:15",
+       "text": "Tu as fait ta prise de sang ?"
+      },
+      {
+       "id": "m_maman_004",
+       "from": "me",
+       "at": "2027-01-30 11:20",
+       "text": "Non"
+      },
+      {
+       "id": "m_maman_005",
+       "from": "maman",
+       "at": "2027-01-30 11:20",
+       "text": "Justine."
+      },
+      {
+       "id": "m_ju_ramasser",
+       "from": "me",
+       "at": "2027-01-30 11:22",
+       "text": "Maman tu SAIS. La dernière fois j'ai cassé la chaise de l'infirmière en tombant"
+      },
+      {
+       "id": "m_maman_007",
+       "from": "maman",
+       "at": "2027-02-07 12:05",
+       "text": "Mets des collants sous ta robe, il va geler"
+      },
+      {
+       "id": "m_maman_008",
+       "from": "me",
+       "at": "2027-02-07 12:07",
+       "text": "Je suis en marinière maman. Avec deux pulls."
+      },
+      {
+       "id": "m_maman_009",
+       "from": "maman",
+       "at": "2027-02-07 12:08",
+       "text": "Et prends la fourrure de mamie Irène, elle est faite pour ça"
+      },
+      {
+       "id": "m_maman_010",
+       "from": "maman",
+       "at": "2027-02-08 00:12",
+       "text": "Ma chérie on m'appelle de l'hôpital, je ne comprends pas ce qu'ils disent, tu es où",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_famille",
+     "participants": [
+      "maman",
+      "quentin"
+     ],
+     "messages": [
+      {
+       "id": "m_famille_001",
+       "from": "quentin",
+       "at": "2027-01-17 19:30",
+       "text": "qui a pris ma perceuse"
+      },
+      {
+       "id": "m_famille_002",
+       "from": "me",
+       "at": "2027-01-17 19:34",
+       "text": "Toi, en 2024, chez moi."
+      },
+      {
+       "id": "m_famille_003",
+       "from": "maman",
+       "at": "2027-01-17 19:35",
+       "text": "On ne se dispute pas avant le dessert"
+      },
+      {
+       "id": "m_famille_004",
+       "from": "maman",
+       "at": "2027-02-06 20:10",
+       "text": "Demain soir personne ne conduit. PERSONNE. Il y a la navette."
+      },
+      {
+       "id": "m_famille_005",
+       "from": "quentin",
+       "at": "2027-02-06 20:15",
+       "text": "oui maman"
+      },
+      {
+       "id": "m_famille_006",
+       "from": "me",
+       "at": "2027-02-06 20:16",
+       "text": "Oui maman"
+      },
+      {
+       "id": "m_famille_007",
+       "from": "maman",
+       "at": "2027-02-07 16:20",
+       "text": "Je vous regarde passer du balcon !! Je ne reconnais personne, c'est formidable"
+      },
+      {
+       "id": "m_fam_rentre",
+       "from": "quentin",
+       "at": "2027-02-07 21:06",
+       "text": "je rentre les filles, je bosse à 5 h. amusez vous"
+      },
+      {
+       "id": "m_famille_009",
+       "from": "maman",
+       "at": "2027-02-07 21:08",
+       "text": "Bonne nuit mon grand"
+      },
+      {
+       "id": "m_famille_010",
+       "from": "maman",
+       "at": "2027-02-08 00:31",
+       "text": "Quentin réponds. Justine est à l'hôpital, elle est tombée au quai",
+       "unread": true
+      },
+      {
+       "id": "m_fam_dormais",
+       "from": "quentin",
+       "at": "2027-02-08 01:20",
+       "text": "désolé maman je dormais depuis 21h30, j'arrive",
+       "unread": true
+      },
+      {
+       "id": "m_fam_tatouage",
+       "from": "maman",
+       "at": "2027-02-08 01:38",
+       "text": "On m'a laissée lui tenir la main deux minutes. Elle est encore toute peinte, je ne voyais que ses doigts. Depuis quand elle a un tatouage au poignet ?",
+       "unread": true
+      },
+      {
+       "id": "m_fam_ete",
+       "from": "quentin",
+       "at": "2027-02-08 01:41",
+       "text": "elle l'a fait cet été. elle osait pas te le dire",
+       "unread": true
+      },
+      {
+       "id": "m_famille_014",
+       "from": "maman",
+       "at": "2027-02-08 01:42",
+       "text": "Ma petite fille. Comme si j'allais me fâcher.",
+       "unread": true
+      }
+     ],
+     "title": "Chez Deswarte 🏠"
+    },
+    {
+     "id": "c_quentin",
+     "participants": [
+      "quentin"
+     ],
+     "messages": [
+      {
+       "id": "m_q_plot",
+       "from": "quentin",
+       "at": "2026-02-16 08:12",
+       "text": "j'ai rendu ta voiture. j'ai pris un plot hier en rentrant, le phare a morflé. je te refais ça au garage, tu paies rien"
+      },
+      {
+       "id": "m_quentin_002",
+       "from": "me",
+       "at": "2026-02-16 08:40",
+       "text": "T'as conduit après la bande ???"
+      },
+      {
+       "id": "m_quentin_003",
+       "from": "quentin",
+       "at": "2026-02-16 08:44",
+       "text": "300 m. pour la rapprocher. relax"
+      },
+      {
+       "id": "m_quentin_004",
+       "from": "me",
+       "at": "2026-02-16 08:47",
+       "text": "T'es pénible. Merci pour le phare."
+      },
+      {
+       "id": "m_quentin_005",
+       "from": "quentin",
+       "at": "2026-05-10 14:00",
+       "text": "tu me prêtes 50 balles"
+      },
+      {
+       "id": "m_quentin_006",
+       "from": "me",
+       "at": "2026-05-10 14:03",
+       "text": "Tu me rends les 50 d'avril ?"
+      },
+      {
+       "id": "m_quentin_007",
+       "from": "quentin",
+       "at": "2026-05-10 14:04",
+       "text": "laisse tomber"
+      },
+      {
+       "id": "m_quentin_008",
+       "from": "quentin",
+       "at": "2026-07-21 19:12",
+       "text": "Maud vient samedi ?"
+      },
+      {
+       "id": "m_quentin_009",
+       "from": "me",
+       "at": "2026-07-21 19:20",
+       "text": "Oui pourquoi"
+      },
+      {
+       "id": "m_quentin_010",
+       "from": "quentin",
+       "at": "2026-07-21 19:21",
+       "text": "pour savoir"
+      },
+      {
+       "id": "m_quentin_011",
+       "from": "me",
+       "at": "2026-07-21 19:30",
+       "text": "Vous vous parlez plus depuis le carnaval, c'est quoi votre problème"
+      },
+      {
+       "id": "m_quentin_012",
+       "from": "quentin",
+       "at": "2026-07-21 19:41",
+       "text": "aucun problème"
+      },
+      {
+       "id": "m_quentin_013",
+       "from": "me",
+       "at": "2026-08-14 12:10",
+       "text": "Joyeux anniversaire en retard à ta camionnette"
+      },
+      {
+       "id": "m_quentin_014",
+       "from": "quentin",
+       "at": "2026-08-14 12:11",
+       "text": "300 000 km. elle pleure un peu dans les côtes"
+      },
+      {
+       "id": "m_quentin_015",
+       "from": "me",
+       "at": "2026-08-14 12:12",
+       "text": "Il n'y a pas de côtes ici"
+      },
+      {
+       "id": "m_quentin_016",
+       "from": "quentin",
+       "at": "2026-08-14 12:13",
+       "text": "elle pleure quand même"
+      },
+      {
+       "id": "m_quentin_017",
+       "from": "quentin",
+       "at": "2026-10-03 10:10",
+       "text": "contrôle technique ok pour ta voiture"
+      },
+      {
+       "id": "m_quentin_018",
+       "from": "me",
+       "at": "2026-10-03 10:15",
+       "text": "T'es le meilleur demi-frère de la rue."
+      },
+      {
+       "id": "m_quentin_019",
+       "from": "quentin",
+       "at": "2026-10-03 10:16",
+       "text": "y a que moi dans la rue"
+      },
+      {
+       "id": "m_quentin_020",
+       "from": "quentin",
+       "at": "2026-12-24 17:55",
+       "text": "j'ai rien pour maman"
+      },
+      {
+       "id": "m_quentin_021",
+       "from": "me",
+       "at": "2026-12-24 17:56",
+       "text": "Je t'ai mis sur ma carte. Comme chaque année."
+      },
+      {
+       "id": "m_quentin_022",
+       "from": "quentin",
+       "at": "2026-12-24 17:57",
+       "text": "❤️"
+      },
+      {
+       "id": "m_ju_sang",
+       "from": "me",
+       "at": "2027-01-12 12:30",
+       "text": "Tu m'accompagnes à la prise de sang ? Il me faut quelqu'un pour me ramasser"
+      },
+      {
+       "id": "m_quentin_024",
+       "from": "quentin",
+       "at": "2027-01-12 12:36",
+       "text": "ptdr non. la dernière fois t'as vomi sur mes chaussures"
+      },
+      {
+       "id": "m_quentin_025",
+       "from": "quentin",
+       "at": "2027-01-28 18:20",
+       "text": "t'as vu Maud récemment ?"
+      },
+      {
+       "id": "m_quentin_026",
+       "from": "me",
+       "at": "2027-01-28 18:31",
+       "text": "Ce matin. Pourquoi ?"
+      },
+      {
+       "id": "m_q_pasbien",
+       "from": "quentin",
+       "at": "2027-01-28 18:33",
+       "text": "elle a pas l'air bien c'est tout"
+      },
+      {
+       "id": "m_q_untruc",
+       "from": "quentin",
+       "at": "2027-02-05 22:03",
+       "text": "Maud t'a parlé d'un truc ?"
+      },
+      {
+       "id": "m_quentin_029",
+       "from": "me",
+       "at": "2027-02-05 22:20",
+       "text": "Elle veut me parler dimanche. Tu sais de quoi ?"
+      },
+      {
+       "id": "m_quentin_030",
+       "from": "quentin",
+       "at": "2027-02-05 22:21",
+       "text": "aucune idée. elle dramatise tout"
+      }
+     ]
+    },
+    {
+     "id": "c_maud",
+     "participants": [
+      "maud"
+     ],
+     "messages": [
+      {
+       "id": "m_maud_001",
+       "from": "maud",
+       "at": "2026-07-18 11:02",
+       "text": "C'EST FAIT 🐦 regarde comme elle est belle"
+      },
+      {
+       "id": "m_maud_002",
+       "from": "me",
+       "at": "2026-07-18 11:05",
+       "text": "Montre pas l'aiguille montre pas l'aiguille"
+      },
+      {
+       "id": "m_maud_pommes",
+       "from": "maud",
+       "at": "2026-07-18 11:06",
+       "text": "Ju t'étais assise à côté de moi et t'es tombée dans les pommes. À cause de MON tatouage"
+      },
+      {
+       "id": "m_maud_004",
+       "from": "me",
+       "at": "2026-07-18 11:08",
+       "text": "Je maintiens que le sol était mou."
+      },
+      {
+       "id": "m_maud_005",
+       "from": "maud",
+       "at": "2027-01-19 20:40",
+       "text": "t'as déjà gardé un truc trop longtemps ?"
+      },
+      {
+       "id": "m_maud_006",
+       "from": "me",
+       "at": "2027-01-19 20:44",
+       "text": "Un yaourt ?"
+      },
+      {
+       "id": "m_maud_007",
+       "from": "maud",
+       "at": "2027-01-19 20:45",
+       "text": "oui voilà. un yaourt"
+      },
+      {
+       "id": "m_ju_aiguille",
+       "from": "me",
+       "at": "2027-02-02 21:30",
+       "text": "J'ai re-raté ma prise de sang. Jamais une aiguille dans ce bras, jamais de la vie"
+      },
+      {
+       "id": "m_maud_009",
+       "from": "maud",
+       "at": "2027-02-02 21:33",
+       "text": "tu vas mourir en bonne santé et sans preuve"
+      },
+      {
+       "id": "m_maud_voiture",
+       "from": "maud",
+       "at": "2027-02-04 22:48",
+       "text": "Ju faut que je te parle. de l'an dernier, après la bande. c'est sur ta voiture"
+      },
+      {
+       "id": "m_maud_011",
+       "from": "me",
+       "at": "2027-02-04 22:50",
+       "text": "Ma voiture ??? le plot ?"
+      },
+      {
+       "id": "m_maud_attendu",
+       "from": "maud",
+       "at": "2027-02-04 22:52",
+       "text": "pas par message. dimanche, quand on sera toutes les deux. j'ai trop attendu"
+      },
+      {
+       "id": "m_maud_013",
+       "from": "me",
+       "at": "2027-02-04 22:53",
+       "text": "Tu me fais peur."
+      },
+      {
+       "id": "m_maud_mariee",
+       "from": "maud",
+       "at": "2027-02-07 14:10",
+       "text": "je suis en mariée. une mariée de 1m80 avec des moustaches"
+      },
+      {
+       "id": "m_maud_015",
+       "from": "me",
+       "at": "2027-02-07 14:12",
+       "text": "Magnifique. Enfin quelqu'un va t'épouser."
+      },
+      {
+       "id": "m_maud_voice",
+       "from": "maud",
+       "at": "2027-02-07 21:40",
+       "text": "Ju, c'est moi, je suis à dix mètres de toi, mais y a trop de bruit. Tout à l'heure, tu m'écoutes jusqu'au bout, d'accord ? Même si tu me détestes après. Voilà. Allez, je retourne danser.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_008_maud",
+        "tone": "elle crie un peu, puis elle devient grave"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_filles",
+     "participants": [
+      "maud",
+      "noemie8",
+      "coralie"
+     ],
+     "messages": [
+      {
+       "id": "m_filles_001",
+       "from": "noemie8",
+       "at": "2027-01-31 19:00",
+       "text": "J-7 !! qui a du fond de teint blanc"
+      },
+      {
+       "id": "m_filles_002",
+       "from": "maud",
+       "at": "2027-01-31 19:04",
+       "text": "j'ai de la peinture à tableau"
+      },
+      {
+       "id": "m_filles_003",
+       "from": "me",
+       "at": "2027-01-31 19:05",
+       "text": "On va finir aux urgences dermato"
+      },
+      {
+       "id": "m_filles_004",
+       "from": "noemie8",
+       "at": "2027-02-07 15:02",
+       "text": "RDV devant la gare. Je suis le homard."
+      },
+      {
+       "id": "m_filles_005",
+       "from": "coralie",
+       "at": "2027-02-07 15:04",
+       "text": "laquelle des trois homards"
+      },
+      {
+       "id": "m_filles_006",
+       "from": "noemie8",
+       "at": "2027-02-07 17:45",
+       "text": "photo de groupe !! on reconnaît PERSONNE",
+       "photo": "p_bande"
+      },
+      {
+       "id": "m_cora_passe",
+       "from": "coralie",
+       "at": "2027-02-07 22:10",
+       "text": "Bon courage pour la suite les filles. Moi je vais bosser, y en a qui n'ont pas de passe-droit"
+      },
+      {
+       "id": "m_filles_008",
+       "from": "me",
+       "at": "2027-02-07 22:12",
+       "text": "C'est quoi ce message Coralie ?"
+      },
+      {
+       "id": "m_cora_poste",
+       "from": "coralie",
+       "at": "2027-02-07 22:13",
+       "text": "tu sais très bien. le poste"
+      },
+      {
+       "id": "m_filles_010",
+       "from": "noemie8",
+       "at": "2027-02-07 22:38",
+       "text": "les deux plus belles",
+       "photo": "p_masques"
+      },
+      {
+       "id": "m_maud_fourrure",
+       "from": "maud",
+       "at": "2027-02-07 22:49",
+       "text": "Ju je t'ai piqué ta fourrure, je suis en robe et je gèle. je prends l'air dix minutes 😘",
+       "unread": true
+      },
+      {
+       "id": "m_noe_personne",
+       "from": "noemie8",
+       "at": "2027-02-08 00:20",
+       "text": "vous êtes où ??? j'ai les clés de personne",
+       "unread": true
+      },
+      {
+       "id": "m_filles_013",
+       "from": "noemie8",
+       "at": "2027-02-08 00:58",
+       "text": "Maud répond pas non plus",
+       "unread": true
+      },
+      {
+       "id": "m_noe_introuvable",
+       "from": "noemie8",
+       "at": "2027-02-08 06:40",
+       "text": "On me dit que c'est Ju, à l'hôpital. Et Maud est introuvable, elle est pas rentrée chez elle. Je deviens folle",
+       "unread": true
+      }
+     ],
+     "title": "Les Harengs Saurs 🐟"
+    },
+    {
+     "id": "c_kevin",
+     "participants": [
+      "kevin"
+     ],
+     "messages": [
+      {
+       "id": "m_kev_echarpe",
+       "from": "kevin",
+       "at": "2027-01-09 23:40",
+       "text": "tu portes encore mon écharpe ?"
+      },
+      {
+       "id": "m_kevin_002",
+       "from": "me",
+       "at": "2027-01-09 23:52",
+       "text": "Je l'ai donnée à Emmaüs, Kévin. Avec le reste."
+      },
+      {
+       "id": "m_kev_blond",
+       "from": "kevin",
+       "at": "2027-01-22 01:14",
+       "text": "c'est qui le blond sur ta photo"
+      },
+      {
+       "id": "m_kevin_004",
+       "from": "me",
+       "at": "2027-01-22 09:30",
+       "text": "Mon élève. Il a 9 ans."
+      },
+      {
+       "id": "m_kevin_menace",
+       "from": "kevin",
+       "at": "2027-02-07 20:15",
+       "text": "je sais que t'es en marinière. je t'ai vue. si je te croise ce soir avec quelqu'un je réponds de rien"
+      },
+      {
+       "id": "m_kevin_006",
+       "from": "me",
+       "at": "2027-02-07 20:22",
+       "text": "Rentre chez toi."
+      },
+      {
+       "id": "m_kevin_urgences",
+       "from": "kevin",
+       "at": "2027-02-07 23:36",
+       "text": "je me suis pété la cheville en descendant d'un lampadaire. aux urgences. t'es contente ?",
+       "photo": "p_urgences",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_yohan",
+     "participants": [
+      "yohan"
+     ],
+     "messages": [
+      {
+       "id": "m_yohan_pere",
+       "from": "yohan",
+       "at": "2027-01-25 18:00",
+       "text": "Bonjour, je suis Yohan Pruvost. Mon père est l'homme qui s'est fait renverser l'an dernier, rue du Leughenaer. J'aimerais vous parler de votre voiture."
+      },
+      {
+       "id": "m_yohan_002",
+       "from": "me",
+       "at": "2027-01-25 18:31",
+       "text": "Bonjour. Je suis désolée pour votre papa. Mais je ne vois pas le rapport ?"
+      },
+      {
+       "id": "m_yoh_phare",
+       "from": "yohan",
+       "at": "2027-01-25 18:40",
+       "text": "Vous avez un phare neuf et une aile repeinte"
+      },
+      {
+       "id": "m_q_plot2",
+       "from": "me",
+       "at": "2027-01-25 18:44",
+       "text": "Mon frère a touché un plot."
+      },
+      {
+       "id": "m_yohan_005",
+       "from": "yohan",
+       "at": "2027-01-25 18:45",
+       "text": "Un plot."
+      },
+      {
+       "id": "m_yohan_payer",
+       "from": "yohan",
+       "at": "2027-02-06 19:20",
+       "text": "Il marche avec deux cannes. Quelqu'un dans votre famille va payer pour ça. J'irai jusqu'au bout"
+      },
+      {
+       "id": "m_yohan_007",
+       "from": "me",
+       "at": "2027-02-06 19:31",
+       "text": "Si vous avez une preuve, allez à la police. Moi aussi je veux savoir maintenant."
+      }
+     ]
+    },
+    {
+     "id": "c_piscine",
+     "participants": [
+      "dorothee",
+      "coralie",
+      "sylvain"
+     ],
+     "messages": [
+      {
+       "id": "m_piscine_001",
+       "from": "dorothee",
+       "at": "2027-01-20 09:00",
+       "text": "Rappel : un seul poste de titulaire cette année. Entretiens le 12 février."
+      },
+      {
+       "id": "m_piscine_002",
+       "from": "sylvain",
+       "at": "2027-01-20 09:12",
+       "text": "bonne chance les filles"
+      },
+      {
+       "id": "m_piscine_003",
+       "from": "me",
+       "at": "2027-01-20 09:15",
+       "text": "Que la meilleure gagne. Ou celle qui supporte le chlore."
+      },
+      {
+       "id": "m_piscine_004",
+       "from": "coralie",
+       "at": "2027-02-03 16:20",
+       "text": "qui a changé mon planning de jeudi ?"
+      },
+      {
+       "id": "m_piscine_005",
+       "from": "dorothee",
+       "at": "2027-02-03 16:24",
+       "text": "Moi. Justine prend les bébés nageurs."
+      },
+      {
+       "id": "m_cora_evid",
+       "from": "coralie",
+       "at": "2027-02-03 16:26",
+       "text": "évidemment"
+      },
+      {
+       "id": "m_piscine_007",
+       "from": "sylvain",
+       "at": "2027-02-05 12:30",
+       "text": "le 25 m est à 26 degrés, qui a touché au chauffage"
+      },
+      {
+       "id": "m_piscine_008",
+       "from": "me",
+       "at": "2027-02-05 12:33",
+       "text": "Pas moi, moi je nage en eau froide comme les vrais"
+      }
+     ],
+     "title": "Piscine Paul-Asseman — équipe"
+    },
+    {
+     "id": "c_coralie",
+     "participants": [
+      "coralie"
+     ],
+     "messages": [
+      {
+       "id": "m_cora_quasi",
+       "from": "coralie",
+       "at": "2027-02-01 20:11",
+       "text": "Dorothée m'a dit que c'était quasi fait pour toi. Merci de m'avoir prévenue"
+      },
+      {
+       "id": "m_coralie_002",
+       "from": "me",
+       "at": "2027-02-01 20:15",
+       "text": "Rien n'est fait ! Je l'aurais su !"
+      },
+      {
+       "id": "m_coralie_003",
+       "from": "coralie",
+       "at": "2027-02-01 20:16",
+       "text": "c'est ça"
+      },
+      {
+       "id": "m_coralie_004",
+       "from": "me",
+       "at": "2027-02-07 21:58",
+       "text": "On peut se parler sans crier devant tout le monde ?"
+      },
+      {
+       "id": "m_cora_navette",
+       "from": "coralie",
+       "at": "2027-02-07 22:15",
+       "text": "Je prends la navette de 22 h 30, je conduis jusqu'à 2 h. Je te partage ma position, viens me crier dessus à un arrêt"
+      }
+     ]
+    },
+    {
+     "id": "c_rolande",
+     "participants": [
+      "rolande"
+     ],
+     "messages": [
+      {
+       "id": "m_rolande_001",
+       "from": "rolande",
+       "at": "2027-01-15 10:00",
+       "text": "ALLO JUSTINE C EST TANTE ROLANDE J AI UN PORTABLE"
+      },
+      {
+       "id": "m_rolande_002",
+       "from": "me",
+       "at": "2027-01-15 10:04",
+       "text": "BRAVO TATA. Tu peux enlever les majuscules"
+      },
+      {
+       "id": "m_rolande_003",
+       "from": "rolande",
+       "at": "2027-01-15 10:20",
+       "text": "NON"
+      },
+      {
+       "id": "m_rolande_cle",
+       "from": "rolande",
+       "at": "2027-02-06 17:00",
+       "text": "SI TU ES FATIGUEE DEMAIN LA CLE EST SOUS LE POT. JE DORS SANS MES OREILLES"
+      },
+      {
+       "id": "m_rolande_005",
+       "from": "me",
+       "at": "2027-02-06 17:05",
+       "text": "T'es la meilleure. J'irai peut-être, c'est à côté."
+      }
+     ]
+    },
+    {
+     "id": "c_nageurs",
+     "participants": [
+      "sylvain",
+      "odette8",
+      "bruno8"
+     ],
+     "messages": [
+      {
+       "id": "m_nageurs_001",
+       "from": "odette8",
+       "at": "2027-01-10 11:40",
+       "text": "6 degrés. J'ai connu pire. En 1987."
+      },
+      {
+       "id": "m_nageurs_002",
+       "from": "bruno8",
+       "at": "2027-01-10 11:44",
+       "text": "j'ai perdu un orteil je crois"
+      },
+      {
+       "id": "m_nageurs_003",
+       "from": "me",
+       "at": "2027-01-10 11:45",
+       "text": "Tu en avais dix ce matin, on recompte."
+      },
+      {
+       "id": "m_nageurs_004",
+       "from": "sylvain",
+       "at": "2027-01-17 09:02",
+       "text": "qui vient ? vent de nord-est"
+      },
+      {
+       "id": "m_nageurs_005",
+       "from": "me",
+       "at": "2027-01-17 09:05",
+       "text": "Moi."
+      },
+      {
+       "id": "m_nageurs_006",
+       "from": "bruno8",
+       "at": "2027-01-17 09:06",
+       "text": "moi mais je le dis sans conviction"
+      },
+      {
+       "id": "m_nageurs_007",
+       "from": "odette8",
+       "at": "2027-01-31 12:10",
+       "text": "Le premier qui met une combinaison paie le café."
+      },
+      {
+       "id": "m_nageurs_008",
+       "from": "bruno8",
+       "at": "2027-01-31 12:15",
+       "text": "elle est à combien la combinaison"
+      },
+      {
+       "id": "m_nageurs_009",
+       "from": "sylvain",
+       "at": "2027-02-06 18:20",
+       "text": "pas de bain demain, c'est la bande"
+      },
+      {
+       "id": "m_nageurs_010",
+       "from": "odette8",
+       "at": "2027-02-06 18:24",
+       "text": "Moi je me baigne quand même. En costume."
+      }
+     ],
+     "title": "Bain d'hiver Malo ❄️"
+    },
+    {
+     "id": "c_proprio",
+     "participants": [
+      "verhulst"
+     ],
+     "messages": [
+      {
+       "id": "m_proprio_001",
+       "from": "verhulst",
+       "at": "2027-01-12 10:00",
+       "text": "Bonjour, le plombier passe jeudi entre 8 h et 18 h."
+      },
+      {
+       "id": "m_proprio_002",
+       "from": "me",
+       "at": "2027-01-12 10:12",
+       "text": "Bonjour, vous n'auriez pas plus précis ?"
+      },
+      {
+       "id": "m_proprio_003",
+       "from": "verhulst",
+       "at": "2027-01-12 10:40",
+       "text": "Entre 8 h et 17 h."
+      },
+      {
+       "id": "m_proprio_004",
+       "from": "me",
+       "at": "2027-01-14 17:20",
+       "text": "Il est venu. Il a dit « ah oui ». Et il est reparti."
+      },
+      {
+       "id": "m_proprio_005",
+       "from": "verhulst",
+       "at": "2027-01-14 17:45",
+       "text": "C'est bon signe."
+      },
+      {
+       "id": "m_proprio_006",
+       "from": "verhulst",
+       "at": "2027-02-03 08:30",
+       "text": "Il revient mardi avec la pièce."
+      }
+     ]
+    },
+    {
+     "id": "c_parents",
+     "participants": [
+      "dorothee",
+      "papa_leon",
+      "maman_ines"
+     ],
+     "messages": [
+      {
+       "id": "m_parents_001",
+       "from": "dorothee",
+       "at": "2027-02-03 17:10",
+       "text": "Bonjour à tous, Justine assurera la séance de jeudi."
+      },
+      {
+       "id": "m_parents_002",
+       "from": "papa_leon",
+       "at": "2027-02-03 17:22",
+       "text": "Léon mange les canards en plastique, c'est normal ?"
+      },
+      {
+       "id": "m_parents_003",
+       "from": "me",
+       "at": "2027-02-03 17:25",
+       "text": "C'est un gourmet. On lui en donnera un gros."
+      },
+      {
+       "id": "m_parents_004",
+       "from": "maman_ines",
+       "at": "2027-02-04 12:40",
+       "text": "Inès a mis la tête sous l'eau !!! Merci Justine"
+      },
+      {
+       "id": "m_parents_005",
+       "from": "me",
+       "at": "2027-02-04 12:44",
+       "text": "Elle a même fait exprès. Bravo à elle."
+      },
+      {
+       "id": "m_parents_006",
+       "from": "papa_leon",
+       "at": "2027-02-04 12:50",
+       "text": "Léon a mangé un canard"
+      }
+     ],
+     "title": "Bébés nageurs — jeudi"
+    },
+    {
+     "id": "c_noemie",
+     "participants": [
+      "noemie8"
+     ],
+     "messages": [
+      {
+       "id": "m_noemie_001",
+       "from": "noemie8",
+       "at": "2027-01-14 21:00",
+       "text": "on se fait un film"
+      },
+      {
+       "id": "m_noemie_002",
+       "from": "me",
+       "at": "2027-01-14 21:04",
+       "text": "Rien avec des seringues, des hôpitaux ou des moustiques"
+      },
+      {
+       "id": "m_noemie_003",
+       "from": "noemie8",
+       "at": "2027-01-14 21:05",
+       "text": "donc un documentaire sur les loutres"
+      },
+      {
+       "id": "m_noemie_004",
+       "from": "me",
+       "at": "2027-01-14 21:05",
+       "text": "Voilà."
+      },
+      {
+       "id": "m_noemie_005",
+       "from": "noemie8",
+       "at": "2027-02-03 13:10",
+       "text": "tu trouves pas que Maud est bizarre en ce moment"
+      },
+      {
+       "id": "m_noemie_006",
+       "from": "me",
+       "at": "2027-02-03 13:18",
+       "text": "Si. Elle dit qu'elle a gardé un yaourt trop longtemps"
+      },
+      {
+       "id": "m_noemie_007",
+       "from": "noemie8",
+       "at": "2027-02-03 13:19",
+       "text": "???"
+      },
+      {
+       "id": "m_noe_mariniere",
+       "from": "noemie8",
+       "at": "2027-02-07 22:52",
+       "text": "t'es partie ?? j'ai vu une marinière filer vers la rue de l'église",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k8_01",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2027-01-24 18:15",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k8_02",
+     "contact": "maud",
+     "direction": "incoming",
+     "at": "2027-01-28 19:02",
+     "durationSeconds": 1120
+    },
+    {
+     "id": "k8_03",
+     "contact": "noemie8",
+     "direction": "outgoing",
+     "at": "2027-01-31 11:20",
+     "durationSeconds": 365
+    },
+    {
+     "id": "k8_04",
+     "contact": "coralie",
+     "direction": "missed",
+     "at": "2027-02-01 20:20",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_05",
+     "contact": "dorothee",
+     "direction": "incoming",
+     "at": "2027-02-03 08:10",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k8_06",
+     "contact": "quentin",
+     "direction": "incoming",
+     "at": "2027-02-05 22:25",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k8_07",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2027-02-06 10:30",
+     "durationSeconds": 610
+    },
+    {
+     "id": "k8_08",
+     "contact": "yohan",
+     "direction": "incoming",
+     "at": "2027-02-06 19:35",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k8_09",
+     "contact": "maud",
+     "direction": "incoming",
+     "at": "2027-02-07 13:20",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k8_10",
+     "contact": "noemie8",
+     "direction": "incoming",
+     "at": "2027-02-07 14:40",
+     "durationSeconds": 40
+    },
+    {
+     "id": "k8_11",
+     "contact": "kevin",
+     "direction": "missed",
+     "at": "2027-02-07 20:18",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_12",
+     "contact": "kevin",
+     "direction": "missed",
+     "at": "2027-02-07 20:19",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_quentin_2314",
+     "contact": "quentin",
+     "direction": "incoming",
+     "at": "2027-02-07 23:14",
+     "durationSeconds": 168
+    },
+    {
+     "id": "k8_14",
+     "contact": "maman",
+     "direction": "missed",
+     "at": "2027-02-08 00:14",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_15",
+     "contact": "noemie8",
+     "direction": "missed",
+     "at": "2027-02-08 00:19",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_16",
+     "contact": "noemie8",
+     "direction": "missed",
+     "at": "2027-02-08 00:59",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_bal",
+     "name": "Bal de la Citadelle",
+     "kind": "bar",
+     "x": 0.42,
+     "y": 0.4,
+     "latitude": 51.0442,
+     "longitude": 2.3713
+    },
+    {
+     "id": "pl_quai",
+     "name": "Quai des Hollandais — marches",
+     "kind": "street",
+     "x": 0.5,
+     "y": 0.55,
+     "latitude": 51.0375,
+     "longitude": 2.3745
+    },
+    {
+     "id": "pl_justine",
+     "name": "Chez Justine",
+     "kind": "home",
+     "x": 0.7,
+     "y": 0.35,
+     "latitude": 51.0469,
+     "longitude": 2.392
+    },
+    {
+     "id": "pl_piscine",
+     "name": "Piscine Paul-Asseman",
+     "kind": "work",
+     "x": 0.66,
+     "y": 0.5,
+     "latitude": 51.048,
+     "longitude": 2.387
+    },
+    {
+     "id": "pl_gare",
+     "name": "Gare — arrêt navette",
+     "kind": "station",
+     "x": 0.3,
+     "y": 0.8,
+     "latitude": 51.0312,
+     "longitude": 2.3686
+    },
+    {
+     "id": "pl_malo",
+     "name": "Digue de Malo — arrêt navette",
+     "kind": "district",
+     "x": 0.86,
+     "y": 0.2,
+     "latitude": 51.0522,
+     "longitude": 2.403
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_maud",
+     "contact": "maud",
+     "points": [
+      {
+       "id": "tp8m_1",
+       "at": "2027-02-07 15:00",
+       "place": "pl_gare"
+      },
+      {
+       "id": "tp8m_2",
+       "at": "2027-02-07 19:40",
+       "place": "pl_bal"
+      },
+      {
+       "id": "tp8m_3",
+       "at": "2027-02-07 22:47",
+       "place": "pl_bal"
+      },
+      {
+       "id": "tp8m_4",
+       "at": "2027-02-07 22:58",
+       "place": "pl_quai"
+      },
+      {
+       "id": "tp8m_5",
+       "at": "2027-02-07 23:36",
+       "place": "pl_quai",
+       "note": "Position perdue, batterie vide"
+      }
+     ]
+    },
+    {
+     "id": "t_coralie",
+     "contact": "coralie",
+     "points": [
+      {
+       "id": "tp8c_1",
+       "at": "2027-02-07 22:21",
+       "place": "pl_gare"
+      },
+      {
+       "id": "tp8c_2",
+       "at": "2027-02-07 23:12",
+       "place": "pl_malo"
+      },
+      {
+       "id": "tp8c_3",
+       "at": "2027-02-07 23:34",
+       "place": "pl_gare",
+       "note": "Arrêt de 4 min"
+      },
+      {
+       "id": "tp8c_4",
+       "at": "2027-02-07 23:58",
+       "place": "pl_malo"
+      },
+      {
+       "id": "tp8c_5",
+       "at": "2027-02-08 02:06",
+       "place": "pl_gare"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_masques",
+     "takenAt": "2027-02-07 22:37",
+     "source": "received",
+     "scene": "party",
+     "caption": "Deux silhouettes maquillées, bras dessus bras dessous.",
+     "details": "À gauche, une marinière et un chapeau à plumes. À droite, une robe de mariée sous une grosse fourrure ; au poignet de celle-ci, une petite hirondelle bleue.",
+     "from": "noemie8",
+     "receivedAt": "2027-02-07 22:38",
+     "place": "Bal de la Citadelle",
+     "device": "iPhone 13",
+     "style": "night"
+    },
+    {
+     "id": "p_bande",
+     "takenAt": "2027-02-07 17:40",
+     "source": "received",
+     "scene": "street_day",
+     "caption": "La bande dans la rue, des plumes et des parapluies partout.",
+     "details": "Une vingtaine de visages peints. Personne n'est reconnaissable.",
+     "from": "noemie8",
+     "receivedAt": "2027-02-07 17:45",
+     "place": "Rue de l'Amiral-Ronarc'h",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_poignet",
+     "takenAt": "2027-02-04 12:20",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Un sandwich à deux mains au bord du bassin.",
+     "details": "Deux mains, deux poignets nus. Les gradins sont vides.",
+     "place": "Piscine Paul-Asseman",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_urgences",
+     "takenAt": "2027-02-07 23:31",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "Une cheville sur une chaise, un pantalon de pirate retroussé.",
+     "details": "L'horloge murale marque 23 h 31. Au mur, une affiche sur le lavage des mains.",
+     "from": "kevin",
+     "receivedAt": "2027-02-07 23:36",
+     "place": "Urgences de Dunkerque",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_fifre",
+     "takenAt": "2027-02-07 23:34",
+     "source": "received",
+     "scene": "concert",
+     "caption": "La scène du bal, des musiciens en ciré.",
+     "details": "Prise par Noémie. Au premier rang, un joueur de fifre barbu, un bonnet rouge.",
+     "from": "noemie8",
+     "receivedAt": "2027-02-08 00:21",
+     "place": "Bal de la Citadelle",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_fourrure",
+     "takenAt": "2027-02-06 18:30",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Une grosse fourrure brune sur un cintre, devant une armoire.",
+     "details": "Une poche intérieure, un bouton remplacé par un bouton rouge.",
+     "place": "Dunkerque",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_plage",
+     "takenAt": "2027-01-10 11:12",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "La digue de Malo, la mer très loin.",
+     "details": "Une paire de bottes, des traces de chien.",
+     "place": "Malo-les-Bains",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_phare",
+     "takenAt": "2026-02-21 15:30",
+     "source": "camera",
+     "scene": "car",
+     "caption": "Une petite voiture blanche devant un garage, le phare tout neuf.",
+     "details": "L'aile avant droite est encore en apprêt gris.",
+     "place": "Carrosserie Loridan",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_navette",
+     "takenAt": "2027-02-06 20:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : navettes du carnaval.",
+     "details": "Les horaires de nuit.",
+     "style": "screenshot",
+     "lines": [
+      "NAVETTE CARNAVAL",
+      "Gare ↔ Malo ↔ Citadelle",
+      "Toutes les 20 min",
+      "de 22 h 30 à 2 h 00"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_marees",
+     "takenAt": "2027-01-10 09:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : marées.",
+     "details": "Pour la baignade d'hiver.",
+     "style": "screenshot",
+     "lines": [
+      "Dunkerque",
+      "Basse mer   11:20",
+      "Pleine mer  17:06",
+      "Eau : 6 °C"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_planning",
+     "takenAt": "2027-02-03 16:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le planning de la piscine.",
+     "details": "Affiché au vestiaire.",
+     "style": "document",
+     "lines": [
+      "Semaine 5",
+      "Jeudi 10 h : bébés nageurs",
+      "JUSTINE (au lieu de CORALIE)",
+      "Vendredi : scolaires"
+     ],
+     "place": "Piscine Paul-Asseman",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_paroles",
+     "takenAt": "2027-02-07 11:15",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : paroles de chansons.",
+     "details": "À apprendre avant la bande.",
+     "style": "screenshot",
+     "lines": [
+      "Ah ! Donnez-nous",
+      "des harengs !",
+      "(on lance)",
+      "Refrain x4"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_ordonnance",
+     "takenAt": "2027-01-08 17:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Ordonnance pour une prise de sang.",
+     "details": "Toujours pas faite.",
+     "style": "document",
+     "lines": [
+      "Dr Vanhée — Dunkerque",
+      "08/01/2027",
+      "Bilan sanguin à jeun",
+      "Très anxieuse : allonger"
+     ],
+     "place": "Dunkerque",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_bottes",
+     "takenAt": "2027-01-28 21:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : bottes fourrées.",
+     "details": "Trop chères.",
+     "style": "screenshot",
+     "lines": [
+      "Bottes caoutchouc fourrées",
+      "Pointure 39",
+      "74,90 €",
+      "Il en reste 2"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_perruque",
+     "takenAt": "2027-01-30 16:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Ticket de la boutique de déguisements.",
+     "details": "Un chapeau, des plumes.",
+     "style": "document",
+     "lines": [
+      "AUX MASQUES DU NORD",
+      "Chapeau matelot   12,00",
+      "Plumes x20   8,00",
+      "TOTAL   20,00 €"
+     ],
+     "place": "Dunkerque",
+     "device": "Galaxy A34"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c8_bande",
+     "start": "2027-02-07 15:00",
+     "end": "2027-02-08 02:00",
+     "title": "LA BANDE 🐟",
+     "location": "Dunkerque",
+     "notes": "Fourrure de mamie Irène. Rien de fragile."
+    },
+    {
+     "id": "c8_maud",
+     "start": "2027-02-07 23:00",
+     "title": "Parler avec Maud",
+     "notes": "Toutes les deux. Elle a dit : pas avant."
+    },
+    {
+     "id": "c8_entretien",
+     "start": "2027-02-12 10:00",
+     "title": "Entretien poste titulaire",
+     "location": "Piscine"
+    },
+    {
+     "id": "c8_sang",
+     "start": "2027-02-10 08:00",
+     "title": "Prise de sang (courage)",
+     "location": "Labo du Port"
+    },
+    {
+     "id": "c8_eau",
+     "start": "2027-02-14 11:00",
+     "title": "Bain d'hiver à Malo"
+    },
+    {
+     "id": "c8_loto",
+     "start": "2027-02-20 14:00",
+     "title": "Loto de tante Rolande"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n8_voiture",
+     "title": "voiture",
+     "createdAt": "2027-02-05 23:10",
+     "modifiedAt": "2027-02-06 19:50",
+     "body": "15 février 2026.\nQuentin a rendu la voiture le 16.\nMaud était rentrée avec lui.\nUn plot ?? Quel plot. Il n'y a pas de plots rue du Leughenaer.\n\nAttendre Maud dimanche."
+    },
+    {
+     "id": "n8_bebes",
+     "title": "Bébés nageurs",
+     "createdAt": "2027-02-03 17:00",
+     "modifiedAt": "2027-02-04 12:30",
+     "body": "canards x12\neau à 32\nne pas appeler tous les papas « monsieur »"
+    },
+    {
+     "id": "n8_costume",
+     "title": "Costume",
+     "createdAt": "2027-01-30 16:40",
+     "modifiedAt": "2027-02-06 18:40",
+     "body": "marinière, 2 pulls, chapeau\nlaisser les bijoux\ntéléphone dans la poche intérieure de la fourrure (le bouton rouge ferme bien)"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail8_poste",
+     "folder": "inbox",
+     "fromName": "Dorothée Lams",
+     "fromAddress": "d.lams@piscine-dunkerque.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-01 09:00",
+     "subject": "Poste de titulaire",
+     "body": "Bonjour Justine,\n\nTon dossier est le plus complet, je te le dis en confidence. Coralie a envoyé une lettre à ton sujet. On en parle le 12.\n\nDorothée"
+    },
+    {
+     "id": "mail8_assur",
+     "folder": "inbox",
+     "fromName": "Assurance Nord Mutuelle",
+     "fromAddress": "contact@nord-mutuelle.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-05 10:12",
+     "subject": "Votre demande",
+     "body": "Bonjour,\n\nAprès vérification, aucun sinistre n'a été déclaré sur votre véhicule en février 2026.\n\nCordialement"
+    },
+    {
+     "id": "mail8_labo",
+     "folder": "inbox",
+     "fromName": "Laboratoire du Port",
+     "fromAddress": "rdv@labo-du-port.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-02 18:00",
+     "subject": "Nouveau rendez-vous",
+     "body": "Bonjour,\n\nVotre prise de sang est reportée au 10 février, 8 h. Pensez à venir accompagnée, comme la dernière fois.\n\nLe secrétariat"
+    },
+    {
+     "id": "mail8_navette",
+     "folder": "inbox",
+     "fromName": "Ville de Dunkerque",
+     "fromAddress": "infos@ville-carnaval.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-05 17:00",
+     "subject": "Carnaval : bien rentrer",
+     "body": "Bonjour,\n\nNavettes gratuites de 22 h 30 à 2 h. Les quais sont glissants : ne descendez pas les marches."
+    },
+    {
+     "id": "mail8_out",
+     "folder": "sent",
+     "fromName": "Justine Deswarte",
+     "fromAddress": "justine.deswarte@posteo.fr",
+     "to": "contact@nord-mutuelle.fr",
+     "at": "2027-02-05 08:15",
+     "subject": "Question sur l'an dernier",
+     "body": "Bonjour,\n\nPouvez-vous me dire si un accident a été déclaré avec ma voiture en février 2026 ? C'est important.\n\nJustine Deswarte"
+    }
+   ],
+   "browser": [
+    {
+     "id": "w8_01",
+     "at": "2027-01-28 21:35",
+     "kind": "search",
+     "text": "bottes fourrées pas chères"
+    },
+    {
+     "id": "w8_02",
+     "at": "2027-02-02 21:40",
+     "kind": "search",
+     "text": "peur des aiguilles comment guérir"
+    },
+    {
+     "id": "w8_03",
+     "at": "2027-02-04 23:05",
+     "kind": "search",
+     "text": "accident carnaval dunkerque 2026"
+    },
+    {
+     "id": "w8_appel",
+     "at": "2027-02-04 23:09",
+     "kind": "visit",
+     "text": "Appel à témoins après la bande",
+     "url": "phare-des-dunes.fr/appel-temoins-2026",
+     "summary": "Un homme de 58 ans renversé rue du Leughenaer, le 15 février 2026 vers 23 heures. Le conducteur ne s'est pas arrêté. Une petite voiture blanche, phare avant droit cassé."
+    },
+    {
+     "id": "w8_05",
+     "at": "2027-02-05 08:05",
+     "kind": "search",
+     "text": "délit de fuite passager responsable"
+    },
+    {
+     "id": "w8_06",
+     "at": "2027-02-05 08:08",
+     "kind": "visit",
+     "text": "Se taire après un accident",
+     "url": "droits-simples.fr/temoin-accident",
+     "summary": "Un passager peut témoigner à tout moment, même longtemps après."
+    },
+    {
+     "id": "w8_07",
+     "at": "2027-02-06 09:20",
+     "kind": "visit",
+     "text": "Navettes du carnaval",
+     "url": "ville-carnaval.fr/navettes",
+     "summary": "Navettes gratuites entre la gare, Malo et la Citadelle, de 22 h 30 à 2 heures."
+    },
+    {
+     "id": "w8_08",
+     "at": "2027-02-06 20:44",
+     "kind": "search",
+     "text": "maquillage blanc qui tient sous la pluie"
+    },
+    {
+     "id": "w8_09",
+     "at": "2027-02-07 11:10",
+     "kind": "visit",
+     "text": "Paroles des chansons de la bande",
+     "url": "bande-dunkerque.fr/paroles",
+     "summary": "Pour chanter juste, ou au moins fort."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv8_1",
+     "afterSeconds": 30,
+     "kind": "message",
+     "app": "messages",
+     "title": "Noémie Baert",
+     "body": "Je suis devant chez Maud. Volets fermés. Son chat hurle.",
+     "level": "normal",
+     "conversation": "c_filles",
+     "message": {
+      "id": "m_lv8_1",
+      "from": "noemie8",
+      "at": "2027-02-08 07:30",
+      "text": "Je suis devant chez Maud. Volets fermés. Son chat hurle."
+     },
+     "opens": "message:m_lv8_1"
+    },
+    {
+     "id": "lv8_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Dorothée Lams",
+     "level": "normal",
+     "call": {
+      "id": "k_lv8_2",
+      "contact": "dorothee",
+      "direction": "missed",
+      "at": "2027-02-08 07:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv8_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv8_3",
+     "afterSeconds": 180,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Coralie Hochart",
+     "body": "",
+     "level": "normal",
+     "conversation": "c_coralie",
+     "from": "coralie",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv8_4",
+     "afterSeconds": 255,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Kévin Dewaele",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c_kevin",
+     "deletesMessage": "m_kevin_menace"
+    },
+    {
+     "id": "lv8_5",
+     "afterSeconds": 390,
+     "kind": "message",
+     "app": "messages",
+     "title": "Tante Rolande",
+     "body": "C EST JUSTINE. J AI DORMI CHEZ ROLANDE. QUI A MON TELEPHONE ???",
+     "level": "urgent",
+     "conversation": "c_rolande",
+     "message": {
+      "id": "m_lv8_5",
+      "from": "rolande",
+      "at": "2027-02-08 07:36",
+      "text": "C EST JUSTINE. J AI DORMI CHEZ ROLANDE. QUI A MON TELEPHONE ???"
+     },
+     "opens": "message:m_lv8_5"
+    }
+   ],
+   "id": "dev_justine",
+   "label": "Téléphone de Justine",
+   "model": "Galaxy A34",
+   "wallpaper": "storm",
+   "batteryPercent": 12,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Justine Deswarte",
+     "phone": "+33 6 36 72 19 04",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "justine.deswarte@posteo.fr",
+     "birthday": "14/06/1995",
+     "isOwner": true
+    },
+    {
+     "id": "maman",
+     "name": "Maman",
+     "phone": "+33 6 82 30 47 15",
+     "relation": "",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "quentin",
+     "name": "Quentin Loridan",
+     "phone": "+33 6 47 59 83 20",
+     "relation": "Demi-frère — Carrosserie Loridan",
+     "avatarHue": 0.3,
+     "birthday": "21/03/1991"
+    },
+    {
+     "id": "maud",
+     "name": "Maud Lecocq",
+     "phone": "+33 6 15 38 64 72",
+     "relation": "🐦",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "noemie8",
+     "name": "Noémie Baert",
+     "phone": "+33 6 90 27 11 58",
+     "relation": "Le homard",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "coralie",
+     "name": "Coralie Hochart",
+     "phone": "+33 6 58 04 92 36",
+     "relation": "Piscine",
+     "avatarHue": 0.72
+    },
+    {
+     "id": "kevin",
+     "name": "Kévin Dewaele",
+     "phone": "+33 7 49 63 05 81",
+     "relation": "NE PAS RÉPONDRE",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "yohan",
+     "name": "Yohan Pruvost",
+     "phone": "+33 6 26 81 50 97",
+     "relation": "Son père — accident",
+     "avatarHue": 0.44
+    },
+    {
+     "id": "dorothee",
+     "name": "Dorothée Lams",
+     "phone": "+33 3 28 29 41 66",
+     "relation": "Responsable de bassin",
+     "avatarHue": 0.84
+    },
+    {
+     "id": "sylvain",
+     "name": "Sylvain Top",
+     "phone": "+33 6 73 16 28 45",
+     "relation": "Piscine",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "odette8",
+     "name": "Odette Vermeersch",
+     "phone": "+33 6 41 27 08 93",
+     "relation": "Bain d'hiver",
+     "avatarHue": 0.04
+    },
+    {
+     "id": "bruno8",
+     "name": "Bruno Carlier",
+     "phone": "+33 6 88 50 61 34",
+     "relation": "Bain d'hiver",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "verhulst",
+     "name": "M. Verhulst",
+     "phone": "+33 3 28 63 17 50",
+     "relation": "Propriétaire",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "papa_leon",
+     "name": "Papa de Léon",
+     "phone": "+33 6 17 72 45 08",
+     "relation": "Bébés nageurs",
+     "avatarHue": 0.58
+    },
+    {
+     "id": "maman_ines",
+     "name": "Maman d'Inès",
+     "phone": "+33 6 53 09 84 26",
+     "relation": "Bébés nageurs",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "rolande",
+     "name": "Tante Rolande",
+     "phone": "+33 6 04 95 37 62",
+     "relation": "Rue de l'Église",
+     "avatarHue": 0.9
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_kevin",
+   "contact": "kevin",
+   "role": "Ancien compagnon de Justine",
+   "age": 33,
+   "address": "Dunkerque — Rosendaël",
+   "statement": "« J'ai fait la bande, comme tout le monde. Justine, je l'ai vue de loin, dans l'après-midi. »",
+   "verdict": "Kévin Dewaele ne laisse pas Justine tranquille, et ce n'est pas à son honneur. Mais à l'heure de la chute, il était aux urgences, la cheville cassée.",
+   "alibi": "À 23h31, il est aux urgences : l'horloge du mur est sur sa photo.",
+   "alibiEvidence": "e_hospital",
+   "trap": "« Si je te croise ce soir avec quelqu'un, je réponds de rien. » Trois heures plus tard, il tombait d'un lampadaire."
+  },
+  {
+   "id": "s_yohan",
+   "contact": "yohan",
+   "role": "Musicien, fils de l'homme renversé en 2026",
+   "age": 29,
+   "address": "Saint-Pol-sur-Mer",
+   "statement": "« J'ai joué toute la soirée au bal de la Citadelle. Cette dame, je lui ai écrit deux fois, pour mon père. »",
+   "verdict": "Yohan Pruvost cherchait depuis un an le conducteur qui a renversé son père. Il était tout près de la vérité. Dimanche soir, il était sur scène.",
+   "alibi": "À 23h34, une photo de Noémie le montre sur la scène du bal, un fifre aux lèvres.",
+   "alibiEvidence": "e_stage8",
+   "trap": "« Quelqu'un dans votre famille va payer pour ça. » Il avait raison sur la famille, et il attendait la police."
+  },
+  {
+   "id": "s_quentin",
+   "contact": "quentin",
+   "role": "Demi-frère de Justine, carrossier",
+   "age": 35,
+   "address": "Coudekerque-Branche",
+   "statement": "« Je suis rentré à 21 heures, je me lève à 4 heures et demie. C'est ma mère qui m'a réveillé, vers une heure. »",
+   "verdict": "Quentin Loridan était sur le quai avec Maud. Elle allait dire à Justine ce qu'ils cachaient depuis un an. Il l'a retenue, elle est tombée, il s'est enfui. Puis il a laissé sa mère croire que c'était sa fille."
+  },
+  {
+   "id": "s_coralie",
+   "contact": "coralie",
+   "role": "Collègue de Justine à la piscine",
+   "age": 30,
+   "address": "Dunkerque — Petite-Synthe",
+   "statement": "« On s'est disputées, oui, tout le monde a entendu. Après, j'ai conduit la navette jusqu'à 2 heures. »",
+   "verdict": "Coralie Hochart voulait le même poste que Justine, et elle a écrit une lettre dont elle n'est pas fière. Mais à 23h34, elle était au volant de la navette, devant la gare.",
+   "alibi": "À 23h34, sa position partagée la place à l'arrêt de la gare, au volant de la navette.",
+   "alibiEvidence": "e_shuttle",
+   "trap": "Une dispute en public, une heure et demie avant la chute. Elles s'étaient déjà quittées."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_swap",
+   "title": "L'hirondelle",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "photoInfo:p_masques",
+    "message:m_maud_fourrure"
+   ],
+   "meaning": "À 22h38, c'est Maud qui porte la fourrure, et le téléphone de Justine est dans la poche. L'hirondelle au poignet est la sienne. La femme du quai n'est pas Justine.",
+   "anyOf": true
+  },
+  {
+   "id": "e_tattoo_lie",
+   "title": "« Elle l'a fait cet été »",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "message:m_fam_ete"
+   ],
+   "meaning": "Justine tombe dans les pommes devant une aiguille : elle n'a jamais eu de tatouage. Son frère le savait. Il savait donc aussi que ce n'était pas elle."
+  },
+  {
+   "id": "e_call",
+   "title": "2 minutes 48",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "call:k_quentin_2314"
+   ],
+   "meaning": "Quentin dit qu'il dormait depuis 21h30. À 23h14, il appelle, et quelqu'un décroche. Celle qui portait le téléphone, c'était Maud."
+  },
+  {
+   "id": "e_motive",
+   "title": "Le plot de l'an dernier",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "message:m_q_plot",
+    "browser:w8_appel"
+   ],
+   "meaning": "Le 15 février 2026, un homme est renversé par une voiture blanche au phare cassé. Le lendemain, Quentin rend la voiture de Justine, le phare cassé."
+  },
+  {
+   "id": "e_maud_knew",
+   "title": "« J'ai trop attendu »",
+   "importance": "supporting",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "message:m_maud_voiture",
+    "message:m_maud_attendu",
+    "message:m_maud_voice"
+   ],
+   "meaning": "Maud était dans la voiture. Dimanche soir, elle allait tout dire à Justine.",
+   "anyOf": true
+  },
+  {
+   "id": "e_wrist",
+   "title": "Un poignet nu",
+   "importance": "supporting",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "photoInfo:p_poignet",
+    "message:m_ju_aiguille"
+   ],
+   "meaning": "Quatre jours avant le carnaval, les poignets de Justine sont nus. Et les aiguilles la font tomber.",
+   "anyOf": true
+  },
+  {
+   "id": "e_quay",
+   "title": "La dernière position de Maud",
+   "importance": "supporting",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "track:t_maud"
+   ],
+   "meaning": "Maud est au quai de 22h58 à 23h36. C'est elle qu'on a trouvée au pied des marches."
+  },
+  {
+   "id": "e_hospital",
+   "title": "La cheville de Kévin",
+   "importance": "supporting",
+   "suspects": [
+    "s_kevin"
+   ],
+   "refs": [
+    "photo:p_urgences",
+    "message:m_kevin_urgences"
+   ],
+   "meaning": "À 23h31, Kévin est aux urgences, sous une horloge qui le prouve.",
+   "anyOf": true
+  },
+  {
+   "id": "e_stage8",
+   "title": "Le fifre au bonnet rouge",
+   "importance": "supporting",
+   "suspects": [
+    "s_yohan"
+   ],
+   "refs": [
+    "photo:p_fifre"
+   ],
+   "meaning": "À 23h34, Yohan joue sur la scène du bal, devant tout le monde."
+  },
+  {
+   "id": "e_shuttle",
+   "title": "La navette de Coralie",
+   "importance": "supporting",
+   "suspects": [
+    "s_coralie"
+   ],
+   "refs": [
+    "track:t_coralie"
+   ],
+   "meaning": "Coralie conduit la navette. À 23h34, elle est arrêtée devant la gare."
+  },
+  {
+   "id": "f_kevin",
+   "title": "« Je réponds de rien »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_kevin"
+   ],
+   "refs": [
+    "message:m_kevin_menace"
+   ],
+   "meaning": "Il a surtout répondu d'un lampadaire. Il est tombé tout seul."
+  },
+  {
+   "id": "f_yohan",
+   "title": "« Quelqu'un va payer »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yohan"
+   ],
+   "refs": [
+    "message:m_yohan_payer",
+    "message:m_yohan_pere"
+   ],
+   "meaning": "Il cherchait celui qui a renversé son père. Il ne s'était trompé que d'un prénom.",
+   "anyOf": true
+  },
+  {
+   "id": "f_coralie",
+   "title": "Un seul poste pour deux",
+   "importance": "falseLead",
+   "suspects": [
+    "s_coralie"
+   ],
+   "refs": [
+    "message:m_cora_poste",
+    "message:m_cora_passe",
+    "mail:mail8_poste"
+   ],
+   "meaning": "Une rivalité de bassin, et une lettre dont elle a honte. Rien de plus.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Regardez la photo de 22h38, et analysez-la. Lequel des deux masques porte la fourrure ?",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "La femme du quai a un tatouage au poignet. Cherchez ce que Justine pense des aiguilles, puis relisez le groupe de la famille.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Quelqu'un a parlé 2 min 48 avec elle, à 23h14, alors qu'il disait dormir. Et tout commence un an plus tôt, avec un phare cassé.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e_swap",
+  "e_tattoo_lie",
+  "e_call",
+  "e_motive"
+ ],
+ "solution": {
+  "culprit": "s_quentin",
+  "headline": "Quentin Loridan était sur le quai. Avec Maud, pas avec Justine.",
+  "summary": "Un manteau prêté, un visage peint, et tout le monde s'est trompé de victime. Tout le monde, sauf lui.",
+  "reveal": [
+   {
+    "at": "2026-02-15 23:00",
+    "text": "Un homme est renversé rue du Leughenaer. La voiture ne s'arrête pas",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2026-02-16 08:12",
+    "text": "« J'ai pris un plot, le phare a morflé »",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2027-02-04 22:52",
+    "text": "Maud : « dimanche, quand on sera toutes les deux. J'ai trop attendu »",
+    "evidence": "e_maud_knew"
+   },
+   {
+    "at": "2027-02-07 22:38",
+    "text": "La fourrure a changé d'épaules. L'hirondelle aussi",
+    "evidence": "e_swap"
+   },
+   {
+    "at": "2027-02-07 23:14",
+    "text": "Quentin appelle le téléphone de Justine. Maud décroche",
+    "evidence": "e_call"
+   },
+   {
+    "at": "2027-02-07 23:36",
+    "text": "La dernière position de Maud : le quai",
+    "evidence": "e_quay"
+   },
+   {
+    "at": "2027-02-08 01:38",
+    "text": "« Depuis quand elle a un tatouage ? »",
+    "evidence": "e_wrist"
+   },
+   {
+    "at": "2027-02-08 01:41",
+    "text": "« Elle l'a fait cet été »",
+    "evidence": "e_tattoo_lie"
+   }
+  ],
+  "story": [
+   "Le 15 février 2026, après la bande, Quentin a trop bu et prend la voiture de Justine. Maud est à côté de lui. Rue du Leughenaer, il renverse un homme, et il ne s'arrête pas. Il fait promettre à Maud de se taire.",
+   "Maud tient un an. Le fils du blessé finit par écrire à Justine, et Maud ne supporte plus de lui parler comme si de rien n'était. Elle lui dira tout dimanche, après la bande.",
+   "Vers 22h40, Justine, fatiguée, s'en va dormir chez sa tante, à deux rues. Maud a froid dans sa robe de mariée. Elle lui a emprunté la fourrure. Le téléphone de Justine est resté dans la poche.",
+   "À 23h14, Quentin appelle sa sœur, pour savoir si Maud a parlé. C'est Maud qui répond : pas encore, mais ce soir. Il la rejoint au quai. Il la retient par le manteau. Elle se dégage, elle tombe. Il s'enfuit.",
+   "À l'hôpital, tout le monde croit que c'est Justine : la fourrure, le téléphone, le visage peint. Quand sa mère parle du tatouage, Quentin répond « elle l'a fait cet été ». Il gagne quelques heures. C'est cette phrase qui le perd.",
+   "Grâce à votre enquête, on a su qui était sur ce lit. Justine est arrivée à l'hôpital à 10 heures, en marinière. Elle a tenu la main de Maud à son tour."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_quentin",
+   "opening": {
+    "gesture": "Il sent encore la peinture de carrosserie.",
+    "text": "Ma sœur est dans le coma et vous me convoquez, moi. D'accord. Allez-y."
+   },
+   "statements": [
+    {
+     "id": "s_quentin_1",
+     "statement": {
+      "gesture": "Il regarde droit devant lui.",
+      "text": "Dimanche, je suis rentré à 21 heures. À 21h30 je dormais. Je commence à 5 heures, moi."
+     },
+     "pieces": [
+      "call:k_quentin_2314",
+      "message:m_fam_dormais",
+      "message:m_fam_rentre"
+     ],
+     "reaction": {
+      "gesture": "Il se frotte les yeux.",
+      "text": "J'ai dû appeler en dormant à moitié. Pour savoir si elle était rentrée. On a parlé de rien, je m'en souviens même pas."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "21h30. Au lit."
+     },
+     "unchallenged": {
+      "gesture": "Il étouffe un bâillement.",
+      "text": "Le carnaval, à mon âge, on le paie le lendemain."
+     }
+    },
+    {
+     "id": "s_quentin_2",
+     "statement": {
+      "gesture": "Sa voix se casse un peu.",
+      "text": "C'est ma petite sœur, sur ce lit. Je l'ai reconnue tout de suite."
+     },
+     "pieces": [
+      "photoInfo:p_masques",
+      "photo:p_masques",
+      "message:m_maud_fourrure",
+      "message:m_fam_ete",
+      "message:m_fam_tatouage",
+      "message:m_maud_pommes",
+      "message:m_ju_aiguille",
+      "message:m_ju_ramasser",
+      "message:m_ju_sang",
+      "photoInfo:p_poignet",
+      "photo:p_poignet",
+      "track:t_maud",
+      "note:n8_costume",
+      "message:m_noe_mariniere",
+      "photo:p_8_ordonnance",
+      "photoInfo:p_8_ordonnance",
+      "browser:w8_02",
+      "mail:mail8_labo",
+      "message:m_noe_introuvable",
+      "message:m_rolande_cle",
+      "message:m_lv8_5"
+     ],
+     "reaction": {
+      "gesture": "Il ouvre la bouche, et rien ne vient.",
+      "text": "Elle était peinte jusqu'au cou… Maman disait que c'était elle. J'allais pas… J'ai pas osé contredire maman."
+     },
+     "otherwise": {
+      "gesture": "Il s'essuie le nez.",
+      "text": "On reconnaît sa sœur. Même sous dix couches."
+     },
+     "unchallenged": {
+      "gesture": "Il fixe ses mains.",
+      "text": "Elle avait froid aux doigts."
+     }
+    },
+    {
+     "id": "s_quentin_3",
+     "statement": {
+      "gesture": "Il se redresse.",
+      "text": "Maud ? On n'a rien à se dire, Maud et moi. Depuis un an on se croise, c'est tout."
+     },
+     "pieces": [
+      "message:m_q_plot",
+      "browser:w8_appel",
+      "message:m_maud_voiture",
+      "message:m_maud_attendu",
+      "message:m_maud_voice",
+      "message:m_q_pasbien",
+      "message:m_q_untruc",
+      "note:n8_voiture",
+      "mail:mail8_assur",
+      "mail:mail8_out",
+      "message:m_yoh_phare",
+      "message:m_yohan_pere",
+      "message:m_q_plot2",
+      "photo:p_phare",
+      "photoInfo:p_phare",
+      "calendar:c8_maud"
+     ],
+     "reaction": {
+      "gesture": "Il se lève à demi, puis retombe.",
+      "text": "Un an ! Un an que ça va, que personne dit rien, et elle, elle veut tout casser un soir de carnaval ?"
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Des histoires de filles."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde l'heure.",
+      "text": "Demandez à Justine. Quand elle ira mieux."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se ferme d'un coup.",
+    "text": "J'ai plus rien à dire. Je veux un avocat."
+   },
+   "closing": {
+    "gesture": "Il parle sans lever la tête.",
+    "text": "J'ai juste tenu le manteau. Je voulais juste qu'elle reste cinq minutes de plus."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Quentin a tout raconté : l'homme de la rue du Leughenaer, Maud à côté de lui, et le manteau qu'il a retenu trop fort.",
+    "partial": "Après le verdict, Quentin a reconnu l'accident de l'an dernier. Pour le quai, il répète qu'il voulait seulement parler.",
+    "silent": "Quentin n'a rien dit. Sa mère a attendu trois heures dans le couloir. Il n'est pas allé la voir."
+   }
+  },
+  {
+   "suspect": "s_kevin",
+   "opening": {
+    "gesture": "Il pose ses béquilles contre le bureau, elles tombent.",
+    "text": "Super. Ça commence bien. Je vous écoute."
+   },
+   "statements": [
+    {
+     "id": "s_kevin_1",
+     "statement": {
+      "gesture": "Il croise les bras.",
+      "text": "Justine, c'est du passé. J'ai tourné la page."
+     },
+     "pieces": [
+      "message:m_kev_echarpe",
+      "message:m_kev_blond",
+      "message:m_kevin_menace"
+     ],
+     "reaction": {
+      "gesture": "Il rougit jusqu'aux oreilles.",
+      "text": "Bon. La page est lourde. J'écris la nuit, le matin j'ai honte, et le soir je recommence."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Page tournée. Livre fermé."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde son plâtre.",
+      "text": "Un an et demi, déjà."
+     }
+    },
+    {
+     "id": "s_kevin_2",
+     "statement": {
+      "gesture": "Il bombe le torse.",
+      "text": "Dimanche soir je faisais la bande, comme tout le monde. Je me suis bien amusé."
+     },
+     "pieces": [
+      "message:m_kevin_urgences",
+      "photo:p_urgences",
+      "photoInfo:p_urgences"
+     ],
+     "reaction": {
+      "gesture": "Il grimace.",
+      "text": "Je suis tombé d'un lampadaire. En pirate. J'étais monté pour voir si je la voyais. Vous êtes content ?"
+     },
+     "otherwise": {
+      "gesture": "Il sourit.",
+      "text": "Une très belle bande."
+     },
+     "unchallenged": {
+      "gesture": "Il se gratte sous le plâtre.",
+      "text": "On chante, on boit, on oublie."
+     }
+    },
+    {
+     "id": "s_kevin_3",
+     "statement": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Je n'ai plus rien à elle. Plus rien du tout."
+     },
+     "pieces": [
+      "message:m_kev_echarpe",
+      "message:m_kevin_menace",
+      "message:m_cora_navette",
+      "note:n8_costume"
+     ],
+     "reaction": {
+      "gesture": "Il sort une clé de sa poche, et la pose doucement.",
+      "text": "Celle de chez elle. Je ne m'en suis jamais servi. Je voulais juste… pas être celui qui la rend."
+     },
+     "otherwise": {
+      "gesture": "Il opine.",
+      "text": "Rien. Ni écharpe, ni photo."
+     },
+     "unchallenged": {
+      "gesture": "Il range ses mains dans ses poches.",
+      "text": "C'est mieux comme ça."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il reprend ses béquilles.",
+    "text": "Stop. Avocat. Et un antidouleur, si vous avez."
+   },
+   "closing": {
+    "gesture": "Il s'arrête à la porte.",
+    "text": "Si elle se réveille, dites-lui rien pour le lampadaire."
+   },
+   "afterwards": {
+    "full": "Kévin a tout raconté : les messages de la nuit, le lampadaire, et la clé qu'il gardait depuis un an et demi. Il l'a laissée sur le bureau.",
+    "partial": "Kévin a reconnu ses messages. Pour la clé, il a demandé une enveloppe, et il a écrit « Justine » dessus.",
+    "silent": "Kévin est reparti sur ses béquilles, sans un mot. La clé est arrivée par la poste, trois jours plus tard."
+   }
+  },
+  {
+   "suspect": "s_yohan",
+   "opening": {
+    "gesture": "Il pose son étui à fifre sur ses genoux.",
+    "text": "Je sais pourquoi je suis là. J'aurais dû venir vous voir le premier."
+   },
+   "statements": [
+    {
+     "id": "s_yohan_1",
+     "statement": {
+      "gesture": "Il choisit ses mots.",
+      "text": "J'ai contacté Mme Deswarte une fois, poliment, pour une histoire de voiture."
+     },
+     "pieces": [
+      "message:m_yohan_payer",
+      "message:m_yohan_pere",
+      "message:m_yoh_phare",
+      "call:k8_08"
+     ],
+     "reaction": {
+      "gesture": "Il baisse la tête.",
+      "text": "Poliment, non. J'ai écrit que quelqu'un allait payer. Mon père met vingt minutes à descendre un étage, vous comprenez ?"
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Une fois. Elle a été correcte."
+     },
+     "unchallenged": {
+      "gesture": "Il caresse la boucle de l'étui.",
+      "text": "Elle avait l'air de découvrir."
+     }
+    },
+    {
+     "id": "s_yohan_2",
+     "statement": {
+      "gesture": "Il se tient droit.",
+      "text": "Mon père, je m'en occupe. On ne demande rien à personne."
+     },
+     "pieces": [
+      "browser:w8_appel",
+      "photo:p_phare",
+      "photoInfo:p_phare",
+      "mail:mail8_assur",
+      "note:n8_voiture"
+     ],
+     "reaction": {
+      "gesture": "Il reste un moment sans parler.",
+      "text": "J'ai photographié des phares pendant un an. Toutes les voitures blanches de Dunkerque. Mon père croit que je fais du vélo."
+     },
+     "otherwise": {
+      "gesture": "Il se détend.",
+      "text": "On est fiers, dans la famille."
+     },
+     "unchallenged": {
+      "gesture": "Il sourit à peine.",
+      "text": "Il recommence à râler. C'est bon signe."
+     }
+    },
+    {
+     "id": "s_yohan_3",
+     "statement": {
+      "gesture": "Il montre l'étui.",
+      "text": "Dimanche, j'ai joué. Du début à la fin, sans penser à rien."
+     },
+     "pieces": [
+      "photo:p_fifre",
+      "photoInfo:p_fifre"
+     ],
+     "reaction": {
+      "gesture": "Il souffle.",
+      "text": "Sans penser à rien… J'ai joué en regardant la salle. Je cherchais une fourrure et une marinière. J'ai raté l'entrée du deuxième air, tout le monde l'a entendu."
+     },
+     "otherwise": {
+      "gesture": "Il opine.",
+      "text": "Quatre heures de fifre. J'ai les lèvres en feu."
+     },
+     "unchallenged": {
+      "gesture": "Il fait jouer ses doigts.",
+      "text": "C'est la musique qui tient la bande."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève, l'étui sous le bras.",
+    "text": "Je vais m'arrêter là. On m'a donné le nom d'un avocat, pour mon père."
+   },
+   "closing": {
+    "gesture": "Il hésite.",
+    "text": "Trouvez celui de l'an dernier aussi, s'il vous plaît. Je crois que c'est la même histoire."
+   },
+   "afterwards": {
+    "full": "Yohan a tout dit : les menaces, les photos de phares, et un an de recherches en cachette de son père.",
+    "partial": "Yohan a reconnu ses menaces. Il a laissé une enveloppe sur le bureau : quarante photos de phares.",
+    "silent": "Yohan n'a plus rien dit. Il est rentré à pied, et il a joué sur la digue."
+   }
+  },
+  {
+   "suspect": "s_coralie",
+   "opening": {
+    "gesture": "Elle a encore du blanc dans les sourcils.",
+    "text": "J'ai conduit jusqu'à 2 heures. Alors excusez ma tête."
+   },
+   "statements": [
+    {
+     "id": "s_coralie_1",
+     "statement": {
+      "gesture": "Elle pince les lèvres.",
+      "text": "Avec Justine, on est collègues. Le poste, que la meilleure gagne."
+     },
+     "pieces": [
+      "message:m_cora_poste",
+      "message:m_cora_passe",
+      "message:m_cora_quasi",
+      "message:m_cora_evid",
+      "photo:p_8_planning",
+      "photoInfo:p_8_planning"
+     ],
+     "reaction": {
+      "gesture": "Elle rougit.",
+      "text": "J'ai crié devant tout le bal. Avec un nez rouge. J'ai jamais eu aussi honte de ma vie."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "Franc jeu."
+     },
+     "unchallenged": {
+      "gesture": "Elle range une mèche.",
+      "text": "Le chlore, ça crée des liens."
+     }
+    },
+    {
+     "id": "s_coralie_2",
+     "statement": {
+      "gesture": "Elle soutient votre regard.",
+      "text": "Je n'ai jamais dit de mal d'elle. À personne."
+     },
+     "pieces": [
+      "mail:mail8_poste"
+     ],
+     "reaction": {
+      "gesture": "Elle regarde le bureau.",
+      "text": "J'ai écrit à Dorothée. Que Justine s'évanouissait pour un rien. C'est vrai, mais c'était bas. Je voulais la reprendre, cette lettre."
+     },
+     "otherwise": {
+      "gesture": "Elle respire mieux.",
+      "text": "À personne. C'est pas mon genre."
+     },
+     "unchallenged": {
+      "gesture": "Elle tripote son badge.",
+      "text": "Dans une piscine, tout s'entend."
+     }
+    },
+    {
+     "id": "s_coralie_3",
+     "statement": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Dimanche soir, j'ai fait ma navette. J'ai vu personne de connu."
+     },
+     "pieces": [
+      "track:t_coralie",
+      "message:m_cora_navette",
+      "message:m_noe_mariniere",
+      "photo:p_8_navette",
+      "photoInfo:p_8_navette"
+     ],
+     "reaction": {
+      "gesture": "Elle hésite.",
+      "text": "Une marinière avec un chapeau à plumes est montée à la Citadelle. J'ai fait semblant de ne pas la voir. Elle est descendue rue de l'Église."
+     },
+     "otherwise": {
+      "gesture": "Elle acquiesce.",
+      "text": "Des homards, surtout. Beaucoup de homards."
+     },
+     "unchallenged": {
+      "gesture": "Elle bâille.",
+      "text": "Quarante allers-retours, au moins."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle recule sa chaise.",
+    "text": "Je préfère voir avec le syndicat. Et un avocat."
+   },
+   "closing": {
+    "gesture": "Elle se retourne.",
+    "text": "Le poste, je le veux plus. Pas comme ça."
+   },
+   "afterwards": {
+    "full": "Coralie a tout dit : les cris, la lettre à la direction, et cette marinière qu'elle a fait semblant de ne pas reconnaître.",
+    "partial": "Coralie a reconnu la dispute. Le lendemain, sa lettre avait disparu du dossier de Justine. Elle l'avait reprise.",
+    "silent": "Coralie n'a plus rien dit. Elle a pris le service de Justine à la piscine, sans qu'on le lui demande."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Annick Deswarte",
+    "text": "Justine est entrée à 10 heures, en marinière, avec des plumes dans les cheveux. J'ai crié si fort qu'une infirmière est venue."
+   },
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Carnaval : l'accident de 2026 élucidé aussi",
+    "text": "Un carrossier de 35 ans a reconnu les deux affaires. L'homme renversé dit qu'il « va enfin pouvoir râler contre quelqu'un »."
+   },
+   {
+    "kind": "message",
+    "from": "Maud",
+    "text": "j'ai mal partout. Ju me tient la main et regarde ailleurs à cause de la perfusion"
+   },
+   {
+    "kind": "message",
+    "from": "Yohan Pruvost",
+    "text": "Mon père marche avec une seule canne depuis ce matin. Il dit que ça n'a rien à voir."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Quai des Hollandais : un suspect muet",
+    "text": "Le demi-frère de la propriétaire du téléphone n'a pas répondu aux enquêteurs. Maud L. s'est réveillée mardi."
+   },
+   {
+    "kind": "message",
+    "from": "Annick Deswarte",
+    "text": "J'ai deux enfants, et je ne sais plus parler à l'un des deux. Il ne me regarde pas non plus."
+   },
+   {
+    "kind": "message",
+    "from": "Maud",
+    "text": "je peux parler, moi. j'ai attendu un an, je vais pas m'arrêter maintenant"
+   },
+   {
+    "kind": "message",
+    "from": "Justine",
+    "text": "J'ai rendu ma voiture. J'irai à la piscine à vélo."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Carnaval : la personne interrogée a été relâchée",
+    "text": "La victime du quai n'a toujours pas repris connaissance. L'hôpital vérifie son identité."
+   },
+   {
+    "kind": "message",
+    "from": "Annick Deswarte",
+    "text": "On l'a démaquillée ce matin. Je connais ce visage. Ce n'est pas celui de ma fille."
+   },
+   {
+    "kind": "message",
+    "from": "Justine",
+    "text": "C'est moi. Je vais bien. Qui a fait ça à Maud ?"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Commissariat de Dunkerque",
+    "text": "Le téléphone s'est éteint à 7 h 38. On le recharge. Les réponses sont encore dedans."
+   },
+   {
+    "kind": "message",
+    "from": "Noémie Baert",
+    "text": "Maud n'est toujours pas rentrée. J'ai donné à manger à son chat. Il m'a griffée, il sait que c'est pas elle."
+   },
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Qui est la femme du quai ?",
+    "text": "Une fourrure, un visage peint, un téléphone. Et une mère qui a un doute."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_008_ok",
+   "text": "C'est Lacaze. La petite est arrivée en marinière, pleine de plumes. J'ai jamais vu une mère courir si vite."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_008_ko",
+   "text": "C'est Lacaze. Je me suis endormi dans le couloir. J'ai rêvé qu'on s'était trompé de porte. Reprenez, s'il vous plaît."
+  }
+ }
+}

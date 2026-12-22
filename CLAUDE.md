@@ -135,6 +135,10 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
   rapport, une version par fin (`solved`, `solvedSilent`, `wrong`, `timeout`), et une phrase de Lacaze (8 s au plus). Un échec
   ne nomme jamais le responsable (validateur).
 
+- **Enquêtes #006–#008** : #006 a deux téléphones (`devices`, `PhoneSwitch`, `GameSession.takePhone`) ; un contact peut être
+  dans les deux, tout autre id reste unique. #007 a un proche qui ment (`relative.lie`). Solutions et chronologies :
+  docs/game_design/case_006.md à case_008.md.
+
 ## Architecture — règles
 
 1. **CaseEngine et StoryEngine n'importent jamais SwiftUI/UIKit/SceneKit.** Foundation uniquement.

@@ -7,7 +7,7 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - [x] 2. L'affaire du jour (60 défis)
 - [x] 3. Le téléphone vivant
 - [x] 4. Et après ? (épilogues, phrases de Lacaze)
-- [ ] 5. Enquêtes #006, #007, #008
+- [x] 5. Enquêtes #006, #007, #008 (écrites, illustrées, sonorisées ; interface pas encore passée sur un Mac)
 - [ ] Contrôle final, textes App Store, version 1.1.0, TestFlight
 
 ## Choix notés
@@ -28,3 +28,9 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - Et après ? : sur le rapport, 3 ou 4 messages ou coupures de presse selon la fin (résolu, résolu sans aveux, mauvaise
   personne, temps écoulé), et une phrase de Lacaze (8 s au plus). Après un échec, rien ne nomme le responsable (testé).
   Les 10 phrases ont été retranscrites par machine et correspondent au texte ; le ton reste à écouter.
+- Deux téléphones (#006) : le choix est sur l'écran d'accueil ; chacun a ses contacts, ses appels, ses notifications.
+- #006 : le mécanisme est une horloge reculée de 40 minutes. Les photos et les appels suivent l'horloge du téléphone, les
+  messages celle du réseau (l'app ne l'explique pas : le téléphone de Théo le dit lui-même, à 0 h 12).
+- #007 : personne n'a voulu tuer. Le proche (le mari) ment sur le deuxième stylo ; une question permet de le lui montrer.
+- #008 : à 7 h 36, le téléphone reçoit un message de Justine elle-même. Ni nécessaire, ni une pièce.
+- Voix des vocaux #006–#008 : trois voix déjà vérifiées pour l'usage commercial dans la 1.0, avec un autre jeu.

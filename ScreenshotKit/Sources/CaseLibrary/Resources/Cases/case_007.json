@@ -1,0 +1,2837 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "EMPOISONNEMENT",
+  "city": "Florac",
+  "place": "Rucher du Causse Méjean",
+  "subject": "Nadège Courtial",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 45,
+  "subjectContact": "me",
+  "lastContact": "2027-04-06 10:26"
+ },
+ "schemaVersion": 1,
+ "id": "case_007",
+ "number": 7,
+ "title": "LE DEUXIÈME STYLO",
+ "tagline": "Une piqûre. Un stylo qui aurait dû être là.",
+ "synopsis": [
+  "Mardi 6 avril, sur le causse Méjean, un randonneur trouve Nadège Courtial inanimée entre ses ruches, à 11h20. Nadège est apicultrice, et allergique aux piqûres.",
+  "Elle ne monte jamais sans son stylo d'adrénaline. Ce matin-là, la poche de sa sacoche était vide. Quelqu'un l'a pris.",
+  "Elle est dans le coma à Mende. Son mari Damien, infirmier, vous a donné le code de son téléphone. Il répondra à vos questions."
+ ],
+ "objective": "Découvrir qui a pris le stylo dans la sacoche de Nadège.",
+ "briefing": {
+  "seconds": 13,
+  "audio": "brief_007_lacaze",
+  "text": "C'est Lacaze. Elle élève des abeilles, et une piqûre peut la tuer. Vingt ans que ça dure. Elle disait que c'était comme vivre au bord de la mer sans savoir nager. Bon… Cherchez qui a vidé la poche."
+ },
+ "opening": {
+  "message": "m_zoe_cpe"
+ },
+ "relative": {
+  "name": "Damien Courtial",
+  "relation": "Mari de Nadège, infirmier",
+  "contact": "damien",
+  "afterSeconds": 45,
+  "intro": "Bonjour, Damien, le mari de Nadège. Je suis dans le couloir, à Mende. Demandez-moi ce que vous voulez. Moi aussi, j'ai des questions.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Quand je suis parti, sa sacoche était sur l'établi. Le stylo était encore dedans ?",
+    "accepts": [
+     "photoInfo:p_etabli",
+     "photo:p_etabli"
+    ],
+    "reaction": "Il était là. À 7h20, il était là… Je revois le bouchon bleu. Donc c'est après.",
+    "otherwise": "Elle m'a envoyé une photo de son café, ce matin. Il y avait la sacoche dessus, non ?"
+   },
+   {
+    "id": "rq2",
+    "text": "Elle ne serait pas montée sans raison une veille de contrôle. Qu'est-ce qu'elle allait voir là-haut ?",
+    "accepts": [
+     "message:m_joel_causse",
+     "calendar:c7_controle",
+     "note:n7_ruches",
+     "mail:mail_controle",
+     "mail:mail_balance"
+    ],
+    "reaction": "Les 12 à 18. Elle ne les avait pas vues de l'hiver. Elle me l'avait dit, et j'ai répondu « prends une écharpe ».",
+    "otherwise": "Non, ça je le savais. Pourquoi ces ruches-là, et pourquoi ce matin ?"
+   },
+   {
+    "id": "rq3",
+    "text": "De toute façon elle avait deux stylos. Le deuxième, je le lui ai rapporté en mars. Vous le voyez quelque part ?",
+    "accepts": [
+     "message:m_damien_promis",
+     "mail:mail_pharmacie",
+     "message:m_joel_unstylo"
+    ],
+    "reaction": "… D'accord. Je ne suis jamais allé le chercher. Il est à la pharmacie depuis février. Je vous ai raconté n'importe quoi parce que je n'arrivais pas à le dire tout haut.",
+    "otherwise": "Ça ne parle pas du stylo. Il doit bien être quelque part, je l'ai rapporté, je vous dis."
+   },
+   {
+    "id": "rq4",
+    "text": "Il y a une chose que je ne comprends pas. À quelle heure elle s'est rendu compte qu'il manquait ?",
+    "accepts": [
+     "draft:d_damien"
+    ],
+    "reaction": "10h26. Elle m'écrivait. Elle m'écrivait à moi, et ce n'est jamais parti.",
+    "otherwise": "Je voudrais son heure à elle. Le moment où elle a cherché dans la poche."
+   }
+  ],
+  "lie": {
+   "question": "rq3",
+   "proof": [
+    "message:m_damien_promis",
+    "mail:mail_pharmacie"
+   ]
+  },
+  "closing": "Merci. Zoé arrive avec la CPE. Je vais lui dire, pour le stylo. Tout. Elle a le droit de savoir."
+ },
+ "firstLead": "La sacoche a été photographiée deux fois ce matin-là. Regardez ce qui change.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-04-06 13:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c_damien",
+     "participants": [
+      "damien"
+     ],
+     "messages": [
+      {
+       "id": "m_damien_001",
+       "from": "me",
+       "at": "2027-02-15 19:12",
+       "text": "J'ai retrouvé mon stylo de rechange au fond du tiroir. Périmé depuis novembre 🙄"
+      },
+      {
+       "id": "m_damien_002",
+       "from": "damien",
+       "at": "2027-02-15 19:20",
+       "text": "Je passe à la pharmacie en fin de tournée cette semaine. T'as l'ordonnance ?"
+      },
+      {
+       "id": "m_damien_003",
+       "from": "me",
+       "at": "2027-02-15 19:21",
+       "text": "Sur le frigo. Sous l'aimant marmotte."
+      },
+      {
+       "id": "m_damien_004",
+       "from": "damien",
+       "at": "2027-02-27 08:02",
+       "text": "T'as pas oublié le contrôle technique ?"
+      },
+      {
+       "id": "m_damien_005",
+       "from": "me",
+       "at": "2027-02-27 08:15",
+       "text": "J'ai pas oublié. J'ai repoussé. C'est différent."
+      },
+      {
+       "id": "m_damien_006",
+       "from": "damien",
+       "at": "2027-03-11 18:40",
+       "text": "Zoé veut rester à l'internat ce week-end. Elle dit qu'elle révise."
+      },
+      {
+       "id": "m_damien_007",
+       "from": "me",
+       "at": "2027-03-11 18:44",
+       "text": "Elle révise un garçon qui s'appelle Milo."
+      },
+      {
+       "id": "m_damien_008",
+       "from": "damien",
+       "at": "2027-03-11 18:45",
+       "text": "Je monte à Mende."
+      },
+      {
+       "id": "m_damien_009",
+       "from": "me",
+       "at": "2027-03-11 18:45",
+       "text": "Tu montes nulle part."
+      },
+      {
+       "id": "m_damien_010",
+       "from": "damien",
+       "at": "2027-03-17 13:02",
+       "text": "Tu veux quoi ce soir"
+      },
+      {
+       "id": "m_damien_011",
+       "from": "me",
+       "at": "2027-03-17 13:05",
+       "text": "Que tu choisisses."
+      },
+      {
+       "id": "m_damien_012",
+       "from": "damien",
+       "at": "2027-03-17 13:06",
+       "text": "Omelette"
+      },
+      {
+       "id": "m_damien_013",
+       "from": "me",
+       "at": "2027-03-17 13:06",
+       "text": "Autre chose."
+      },
+      {
+       "id": "m_damien_014",
+       "from": "me",
+       "at": "2027-03-22 20:31",
+       "text": "Le stylo ?"
+      },
+      {
+       "id": "m_damien_promis",
+       "from": "damien",
+       "at": "2027-03-22 20:50",
+       "text": "Pas encore. Cette semaine, promis."
+      },
+      {
+       "id": "m_damien_un_mois",
+       "from": "me",
+       "at": "2027-03-22 20:52",
+       "text": "Ça fait un mois que c'est cette semaine."
+      },
+      {
+       "id": "m_damien_ventre",
+       "from": "damien",
+       "at": "2027-03-28 21:10",
+       "text": "Tu pourrais lever le pied. Sérieusement. À chaque fois que tu montes là-haut j'ai le ventre noué"
+      },
+      {
+       "id": "m_damien_018",
+       "from": "me",
+       "at": "2027-03-28 21:14",
+       "text": "Ce sont mes abeilles, Damien."
+      },
+      {
+       "id": "m_damien_019",
+       "from": "damien",
+       "at": "2027-03-28 21:15",
+       "text": "Et c'est ma femme."
+      },
+      {
+       "id": "m_damien_ruches",
+       "from": "damien",
+       "at": "2027-03-28 21:22",
+       "text": "Des fois je me dis que si y avait plus de ruches on dormirait mieux tous les deux"
+      },
+      {
+       "id": "m_damien_021",
+       "from": "me",
+       "at": "2027-03-28 21:30",
+       "text": "Viens te coucher au lieu d'écrire depuis le canapé."
+      },
+      {
+       "id": "m_damien_gateau",
+       "from": "damien",
+       "at": "2027-04-02 12:12",
+       "text": "Mme Rouquette m'a donné un gâteau. Elle dit que je suis maigre."
+      },
+      {
+       "id": "m_damien_023",
+       "from": "me",
+       "at": "2027-04-02 12:14",
+       "text": "Elle a besoin de lunettes."
+      },
+      {
+       "id": "m_damien_024",
+       "from": "me",
+       "at": "2027-04-05 19:02",
+       "text": "Tu rentres quand ?"
+      },
+      {
+       "id": "m_damien_fages",
+       "from": "damien",
+       "at": "2027-04-05 19:06",
+       "text": "20 h. Dernière piqûre chez les Fages."
+      },
+      {
+       "id": "m_damien_026",
+       "from": "damien",
+       "at": "2027-04-06 06:48",
+       "text": "Parti. T'as du café au chaud. Bisou à travers la porte"
+      },
+      {
+       "id": "m_damien_027",
+       "from": "me",
+       "at": "2027-04-06 07:21",
+       "text": "Trouvé. Merci mon cœur.",
+       "photo": "p_etabli"
+      },
+      {
+       "id": "m_damien_028",
+       "from": "me",
+       "at": "2027-04-06 07:58",
+       "text": "Je monte au Causse. Retour pour midi.",
+       "photo": "p_fourgon"
+      },
+      {
+       "id": "m_damien_029",
+       "from": "damien",
+       "at": "2027-04-06 08:20",
+       "text": "Prends ta sacoche !!"
+      },
+      {
+       "id": "m_damien_030",
+       "from": "me",
+       "at": "2027-04-06 08:22",
+       "text": "Elle est là, regarde la photo 😉"
+      },
+      {
+       "id": "m_damien_031",
+       "from": "damien",
+       "at": "2027-04-06 11:47",
+       "text": "On m'appelle. J'arrive. J'arrive mon amour",
+       "unread": true
+      }
+     ],
+     "draft": {
+      "id": "d_damien",
+      "text": "Damien je me suis fait piquer au cou. La poche est ouverte, le stylo y est plus. Je redescends au fourgon, j'ai la gorge qui",
+      "at": "2027-04-06 10:26"
+     }
+    },
+    {
+     "id": "c_joel",
+     "participants": [
+      "joel"
+     ],
+     "messages": [
+      {
+       "id": "m_joel_001",
+       "from": "joel",
+       "at": "2026-11-14 09:20",
+       "text": "Lot 26-11 en pots. 340. On est large pour la commande de l'épicerie de Montpellier"
+      },
+      {
+       "id": "m_joel_002",
+       "from": "me",
+       "at": "2026-11-14 09:31",
+       "text": "340 ?? Avec la saison qu'on a eue ?"
+      },
+      {
+       "id": "m_joel_gere",
+       "from": "joel",
+       "at": "2026-11-14 09:33",
+       "text": "J'ai bien géré 😎"
+      },
+      {
+       "id": "m_joel_004",
+       "from": "joel",
+       "at": "2027-01-04 17:02",
+       "text": "Les ruches du Causse j'y passe toutes les semaines, t'embête pas avec ça tout l'hiver"
+      },
+      {
+       "id": "m_joel_005",
+       "from": "me",
+       "at": "2027-01-04 17:10",
+       "text": "T'es un amour. Mon genou te remercie."
+      },
+      {
+       "id": "m_joel_006",
+       "from": "me",
+       "at": "2027-01-29 11:15",
+       "text": "Tout va bien là-haut ? La balance de la 12 ne bouge plus du tout."
+      },
+      {
+       "id": "m_joel_gelee",
+       "from": "joel",
+       "at": "2027-01-29 11:52",
+       "text": "La balance est gelée. Les filles vont bien"
+      },
+      {
+       "id": "m_joel_cloture",
+       "from": "joel",
+       "at": "2027-02-20 14:03",
+       "text": "J'ai réparé la clôture côté camping. Hubert a râlé pour le principe"
+      },
+      {
+       "id": "m_joel_009",
+       "from": "me",
+       "at": "2027-02-20 14:06",
+       "text": "Hubert respire pour râler."
+      },
+      {
+       "id": "m_joel_010",
+       "from": "joel",
+       "at": "2027-03-03 12:00",
+       "text": "On est en rade de couvercles dorés"
+      },
+      {
+       "id": "m_joel_011",
+       "from": "me",
+       "at": "2027-03-03 12:08",
+       "text": "J'en ai commandé 500. Livrés jeudi."
+      },
+      {
+       "id": "m_joel_012",
+       "from": "joel",
+       "at": "2027-03-03 12:09",
+       "text": "Reine des couvercles 👑"
+      },
+      {
+       "id": "m_joel_013",
+       "from": "me",
+       "at": "2027-03-15 10:40",
+       "text": "Le salon de l'agriculture demande une analyse pour le concours. J'envoie un pot du 26-11 au labo."
+      },
+      {
+       "id": "m_joel_014",
+       "from": "joel",
+       "at": "2027-03-15 10:58",
+       "text": "Pourquoi celui-là ? Prends le 26-08 il est plus beau"
+      },
+      {
+       "id": "m_joel_015",
+       "from": "me",
+       "at": "2027-03-15 11:03",
+       "text": "Trop tard, c'est parti 😄"
+      },
+      {
+       "id": "m_joel_controle",
+       "from": "joel",
+       "at": "2027-03-24 08:25",
+       "text": "Le contrôle sanitaire a appelé. Ils passent le 7, mercredi. Ils veulent voir toutes les ruches"
+      },
+      {
+       "id": "m_joel_017",
+       "from": "me",
+       "at": "2027-03-24 08:31",
+       "text": "Parfait, on n'a rien à cacher. Je ferai le tour avant."
+      },
+      {
+       "id": "m_joel_018",
+       "from": "joel",
+       "at": "2027-03-24 08:33",
+       "text": "Je le ferai moi"
+      },
+      {
+       "id": "m_joel_vivevoix",
+       "from": "me",
+       "at": "2027-04-02 17:44",
+       "text": "J'ai reçu quelque chose du labo. Faut qu'on en parle. De vive voix, pas ici."
+      },
+      {
+       "id": "m_joel_020",
+       "from": "joel",
+       "at": "2027-04-02 17:51",
+       "text": "Ok. Lundi ?"
+      },
+      {
+       "id": "m_joel_021",
+       "from": "me",
+       "at": "2027-04-02 17:52",
+       "text": "Mardi soir. J'ai besoin de réfléchir."
+      },
+      {
+       "id": "m_joel_unstylo",
+       "from": "me",
+       "at": "2027-04-05 18:10",
+       "text": "Dernière chose : il me reste un seul stylo, l'autre est périmé. Si jamais tu vois passer Damien à la pharmacie, applaudis."
+      },
+      {
+       "id": "m_joel_023",
+       "from": "joel",
+       "at": "2027-04-05 18:14",
+       "text": "😅 fais gaffe à celui-là alors"
+      },
+      {
+       "id": "m_joel_024",
+       "from": "me",
+       "at": "2027-04-05 18:16",
+       "text": "Il ne quitte pas ma sacoche. Sans lui je monte pas."
+      },
+      {
+       "id": "m_joel_lumiere",
+       "from": "joel",
+       "at": "2027-04-06 07:31",
+       "text": "T'as laissé la lumière du hangar, j'ai éteint en passant. À tout à l'heure 9 h"
+      },
+      {
+       "id": "m_joel_causse",
+       "from": "me",
+       "at": "2027-04-06 08:05",
+       "text": "Merci ! Je pars faire le Causse, je veux voir les 12 à 18 avant demain."
+      },
+      {
+       "id": "m_joel_laisse",
+       "from": "joel",
+       "at": "2027-04-06 08:40",
+       "text": "Laisse le Causse, j'irai demain. Repose-toi"
+      },
+      {
+       "id": "m_joel_028",
+       "from": "me",
+       "at": "2027-04-06 08:44",
+       "text": "Trop tard, je suis déjà dans la montée. À midi !"
+      },
+      {
+       "id": "m_joel_warning",
+       "from": "joel",
+       "at": "2027-04-06 10:07",
+       "text": "Monte pas. T'as pas ton stylo. Rappelle moi",
+       "deletedAt": "2027-04-06 12:30"
+      },
+      {
+       "id": "m_joel_effondre",
+       "from": "joel",
+       "at": "2027-04-06 12:41",
+       "text": "Je viens d'apprendre par Maëva. Je suis effondré. Tiens bon Nadège",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_maeva",
+     "participants": [
+      "maeva"
+     ],
+     "messages": [
+      {
+       "id": "m_maeva_001",
+       "from": "maeva",
+       "at": "2027-02-01 08:00",
+       "text": "bonjour c'est Maëva !! je commence le 1er mars c'est toujours bon ?"
+      },
+      {
+       "id": "m_maeva_002",
+       "from": "me",
+       "at": "2027-02-01 08:20",
+       "text": "C'est bon ! Prends des chaussures qui ne craignent rien."
+      },
+      {
+       "id": "m_maeva_003",
+       "from": "maeva",
+       "at": "2027-03-06 17:40",
+       "text": "j'ai été piquée 4 fois j'ai pas pleuré je précise"
+      },
+      {
+       "id": "m_maeva_004",
+       "from": "me",
+       "at": "2027-03-06 17:43",
+       "text": "Je suis très fière. Vinaigre."
+      },
+      {
+       "id": "m_maeva_005",
+       "from": "maeva",
+       "at": "2027-03-20 19:15",
+       "text": "Nadège désolée de redemander mais les heures sup de mars elles sont comptées ?"
+      },
+      {
+       "id": "m_maeva_006",
+       "from": "me",
+       "at": "2027-03-20 19:40",
+       "text": "Je regarde avec Joël, c'est lui qui fait les fiches."
+      },
+      {
+       "id": "m_maeva_60",
+       "from": "maeva",
+       "at": "2027-03-27 20:05",
+       "text": "j'ai refait le compte, 60 heures. SOIXANTE. Joël dit qu'il a rien noté"
+      },
+      {
+       "id": "m_maeva_008",
+       "from": "me",
+       "at": "2027-03-27 20:12",
+       "text": "Je règle ça avant la fin du mois."
+      },
+      {
+       "id": "m_maeva_009",
+       "from": "maeva",
+       "at": "2027-03-30 12:20",
+       "text": "y a une abeille dans le bureau elle me regarde"
+      },
+      {
+       "id": "m_maeva_010",
+       "from": "me",
+       "at": "2027-03-30 12:22",
+       "text": "Dis-lui bonjour et ouvre la fenêtre."
+      },
+      {
+       "id": "m_maeva_011",
+       "from": "maeva",
+       "at": "2027-03-30 12:24",
+       "text": "elle est restée. je l'ai appelée Christine"
+      },
+      {
+       "id": "m_maeva_menace",
+       "from": "maeva",
+       "at": "2027-04-01 18:33",
+       "text": "rien sur mon compte. je suis pas une bénévole. vous allez me le payer, d'une façon ou d'une autre"
+      },
+      {
+       "id": "m_maeva_013",
+       "from": "me",
+       "at": "2027-04-01 18:50",
+       "text": "Tu as raison d'être en colère. Vendredi au plus tard, je te le promets."
+      },
+      {
+       "id": "m_maeva_sacoche",
+       "from": "maeva",
+       "at": "2027-04-05 17:20",
+       "text": "j'ai rangé ta sacoche et la mienne dans le hangar, elles prenaient l'eau dehors"
+      },
+      {
+       "id": "m_maeva_015",
+       "from": "me",
+       "at": "2027-04-05 17:22",
+       "text": "Merci. Demain c'est toi qui fais Alès, le fourgon blanc est chargé."
+      },
+      {
+       "id": "m_maeva_ales",
+       "from": "maeva",
+       "at": "2027-04-06 07:41",
+       "text": "stand monté ! il fait 3 degrés je vends du miel à des pingouins",
+       "photo": "p_ales"
+      },
+      {
+       "id": "m_maeva_017",
+       "from": "me",
+       "at": "2027-04-06 07:44",
+       "text": "🐧 Mets ta doudoune."
+      },
+      {
+       "id": "m_maeva_018",
+       "from": "maeva",
+       "at": "2027-04-06 12:38",
+       "text": "c'est vrai pour Nadège ??? enfin pour toi. je sais plus à qui j'écris. réveille toi stp",
+       "unread": true
+      },
+      {
+       "id": "m_maeva_voice",
+       "from": "maeva",
+       "at": "2027-04-06 13:02",
+       "text": "Nadège, c'est Maëva. Je sais que t'écoutes pas, là. J'ai tout vendu. Il reste un pot. Je le garde pour toi, je le vends à personne. Voilà. Réveille-toi, s'il te plaît.",
+       "unread": true,
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_007_maeva",
+        "tone": "elle fait la forte, sa voix lâche"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_hubert",
+     "participants": [
+      "hubert"
+     ],
+     "messages": [
+      {
+       "id": "m_hubert_loi",
+       "from": "hubert",
+       "at": "2027-01-18 10:00",
+       "text": "Bonjour. Vos ruches sont à 40 m de mes emplacements. La loi dit 100."
+      },
+      {
+       "id": "m_hubert_002",
+       "from": "me",
+       "at": "2027-01-18 10:22",
+       "text": "Bonjour Hubert. La loi dit 20 dans le département. Bonne année quand même."
+      },
+      {
+       "id": "m_hubert_gamin",
+       "from": "hubert",
+       "at": "2027-03-02 09:12",
+       "text": "J'ai eu trois annulations l'été dernier à cause de vos bestioles. Un gamin gonflé comme un ballon."
+      },
+      {
+       "id": "m_hubert_004",
+       "from": "me",
+       "at": "2027-03-02 09:30",
+       "text": "Je sais. J'avais apporté du miel à la famille."
+      },
+      {
+       "id": "m_hubert_soigne",
+       "from": "hubert",
+       "at": "2027-03-02 09:31",
+       "text": "On soigne pas un gosse avec du miel"
+      },
+      {
+       "id": "m_hubert_menace",
+       "from": "hubert",
+       "at": "2027-04-03 19:26",
+       "text": "J'ouvre le 24. Si elles sont encore là, vos ruches, je vais m'en occuper moi-même. Dernier avertissement"
+      },
+      {
+       "id": "m_hubert_007",
+       "from": "me",
+       "at": "2027-04-03 19:40",
+       "text": "Passez boire un café, on en parle."
+      },
+      {
+       "id": "m_hubert_cafe",
+       "from": "hubert",
+       "at": "2027-04-03 19:48",
+       "text": "Je bois pas de café"
+      }
+     ]
+    },
+    {
+     "id": "c_zoe",
+     "participants": [
+      "zoe"
+     ],
+     "messages": [
+      {
+       "id": "m_zoe_001",
+       "from": "zoe",
+       "at": "2027-03-14 12:00",
+       "text": "maman t'as dit quoi à papa pour Milo"
+      },
+      {
+       "id": "m_zoe_002",
+       "from": "me",
+       "at": "2027-03-14 12:01",
+       "text": "Rien. Il a deviné. Il est infirmier, pas aveugle."
+      },
+      {
+       "id": "m_zoe_003",
+       "from": "zoe",
+       "at": "2027-03-30 21:12",
+       "text": "17 en SVT !!! sur la reproduction des abeilles 😭😭"
+      },
+      {
+       "id": "m_zoe_004",
+       "from": "me",
+       "at": "2027-03-30 21:14",
+       "text": "Le sang a parlé. Je suis fière mon poussin."
+      },
+      {
+       "id": "m_zoe_005",
+       "from": "zoe",
+       "at": "2027-04-05 20:55",
+       "text": "tu fais quoi demain"
+      },
+      {
+       "id": "m_zoe_006",
+       "from": "me",
+       "at": "2027-04-05 20:58",
+       "text": "Je monte voir les vieilles dames du Causse. Et toi ?"
+      },
+      {
+       "id": "m_zoe_007",
+       "from": "zoe",
+       "at": "2027-04-05 20:59",
+       "text": "contrôle d'espagnol. prie pour moi"
+      },
+      {
+       "id": "m_zoe_008",
+       "from": "zoe",
+       "at": "2027-04-06 12:15",
+       "text": "j'ai eu les questions que j'avais révisées !!!",
+       "unread": true
+      },
+      {
+       "id": "m_zoe_cpe",
+       "from": "zoe",
+       "at": "2027-04-06 12:58",
+       "text": "maman papa répond pas. pourquoi la CPE vient me chercher",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_car",
+     "participants": [
+      "sophie",
+      "hubert",
+      "nico"
+     ],
+     "messages": [
+      {
+       "id": "m_car_001",
+       "from": "sophie",
+       "at": "2027-03-23 07:05",
+       "text": "Bonjour, le car a 10 min de retard, travaux au pont."
+      },
+      {
+       "id": "m_car_002",
+       "from": "nico",
+       "at": "2027-03-23 07:06",
+       "text": "comme d'hab"
+      },
+      {
+       "id": "m_car_conduis",
+       "from": "hubert",
+       "at": "2027-04-05 18:00",
+       "text": "Demain je conduis, Jean-Paul est malade. Soyez à l'heure, j'attends personne."
+      },
+      {
+       "id": "m_car_004",
+       "from": "nico",
+       "at": "2027-04-05 18:04",
+       "text": "on tremble Hubert"
+      },
+      {
+       "id": "m_car_005",
+       "from": "me",
+       "at": "2027-04-05 18:06",
+       "text": "Zoé est à l'internat, mais bon courage à tous 😄"
+      },
+      {
+       "id": "m_car_hubert",
+       "from": "sophie",
+       "at": "2027-04-06 07:41",
+       "text": "Hubert au volant depuis 7h10, il a mis du Brassens, les petits chantent. Je répète : les petits chantent",
+       "photo": "p_car"
+      },
+      {
+       "id": "m_car_007",
+       "from": "nico",
+       "at": "2027-04-06 07:43",
+       "text": "il a une âme alors"
+      },
+      {
+       "id": "m_car_bonnet",
+       "from": "hubert",
+       "at": "2027-04-06 08:32",
+       "text": "Tous déposés. J'ai trouvé un bonnet bleu."
+      }
+     ],
+     "title": "Car scolaire Florac — Meyrueis"
+    },
+    {
+     "id": "c_syndicat",
+     "participants": [
+      "brigitte",
+      "yvan"
+     ],
+     "messages": [
+      {
+       "id": "m_syndicat_001",
+       "from": "brigitte",
+       "at": "2027-03-18 20:00",
+       "text": "Réunion le 16 avril, salle de Quézac. Ordre du jour : frelons, étiquettes, frelons."
+      },
+      {
+       "id": "m_syndicat_002",
+       "from": "yvan",
+       "at": "2027-03-18 20:04",
+       "text": "et le café"
+      },
+      {
+       "id": "m_syndicat_003",
+       "from": "yvan",
+       "at": "2027-04-01 09:15",
+       "text": "Qui a encore des pertes d'hiver ? Moi 4 sur 30"
+      },
+      {
+       "id": "m_syndicat_004",
+       "from": "brigitte",
+       "at": "2027-04-01 09:22",
+       "text": "2 sur 18"
+      },
+      {
+       "id": "m_syndicat_pertes",
+       "from": "me",
+       "at": "2027-04-01 09:40",
+       "text": "Rien de signalé chez nous, Joël est passé toutes les semaines."
+      },
+      {
+       "id": "m_syndicat_006",
+       "from": "yvan",
+       "at": "2027-04-01 09:41",
+       "text": "veinards"
+      }
+     ],
+     "title": "Syndicat des apiculteurs 48"
+    },
+    {
+     "id": "c_soeur",
+     "participants": [
+      "marielle"
+     ],
+     "messages": [
+      {
+       "id": "m_soeur_001",
+       "from": "marielle",
+       "at": "2027-03-09 21:00",
+       "text": "Tu viens pour les 70 ans de papa ? Le 22 mai"
+      },
+      {
+       "id": "m_soeur_002",
+       "from": "me",
+       "at": "2027-03-09 21:04",
+       "text": "Évidemment. Je fais les pains d'épices."
+      },
+      {
+       "id": "m_soeur_003",
+       "from": "marielle",
+       "at": "2027-03-09 21:05",
+       "text": "Alors je préviens son dentiste"
+      },
+      {
+       "id": "m_soeur_ami",
+       "from": "me",
+       "at": "2027-04-02 22:14",
+       "text": "Si tu découvrais qu'un ami de vingt ans fait un truc pas propre avec votre boîte, tu fais quoi ?"
+      },
+      {
+       "id": "m_soeur_005",
+       "from": "marielle",
+       "at": "2027-04-02 22:20",
+       "text": "Je lui parle avant de parler aux autres. Et je dors avant de lui parler."
+      },
+      {
+       "id": "m_soeur_006",
+       "from": "me",
+       "at": "2027-04-02 22:22",
+       "text": "C'est ce que je me disais."
+      },
+      {
+       "id": "m_soeur_007",
+       "from": "marielle",
+       "at": "2027-04-02 22:23",
+       "text": "C'est qui ?"
+      },
+      {
+       "id": "m_soeur_008",
+       "from": "me",
+       "at": "2027-04-02 22:30",
+       "text": "Je te dirai mercredi."
+      }
+     ]
+    },
+    {
+     "id": "c_epicerie",
+     "participants": [
+      "epicerie"
+     ],
+     "messages": [
+      {
+       "id": "m_epicerie_001",
+       "from": "epicerie",
+       "at": "2027-03-29 11:00",
+       "text": "Bonjour, on peut avoir 60 pots de plus pour le 15 ? Le 26-11 part très bien !"
+      },
+      {
+       "id": "m_epicerie_002",
+       "from": "me",
+       "at": "2027-03-29 11:20",
+       "text": "Bonjour, je vous confirme la semaine prochaine, je fais une vérification avant."
+      },
+      {
+       "id": "m_epicerie_003",
+       "from": "epicerie",
+       "at": "2027-04-06 10:52",
+       "text": "Bonjour Nadège, toujours en attente pour les 60 pots 🙂",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_roucas",
+     "participants": [
+      "roucas"
+     ],
+     "messages": [
+      {
+       "id": "m_roucas_001",
+       "from": "roucas",
+       "at": "2027-04-03 15:10",
+       "text": "Le fourgon est prêt, j'ai changé les plaquettes. 180."
+      },
+      {
+       "id": "m_roucas_002",
+       "from": "me",
+       "at": "2027-04-03 15:22",
+       "text": "Merci ! Je passe avec un chèque et un pot."
+      },
+      {
+       "id": "m_roucas_003",
+       "from": "roucas",
+       "at": "2027-04-03 15:23",
+       "text": "Surtout le pot"
+      }
+     ]
+    },
+    {
+     "id": "c_choeur",
+     "participants": [
+      "cathy",
+      "luc7",
+      "brigitte"
+     ],
+     "messages": [
+      {
+       "id": "m_choeur_001",
+       "from": "cathy",
+       "at": "2027-03-16 18:30",
+       "text": "Répétition jeudi. On reprend la polyphonie corse, avec moins d'accent s'il vous plaît."
+      },
+      {
+       "id": "m_choeur_002",
+       "from": "luc7",
+       "at": "2027-03-16 18:34",
+       "text": "l'accent c'est gratuit"
+      },
+      {
+       "id": "m_choeur_003",
+       "from": "me",
+       "at": "2027-03-16 18:40",
+       "text": "Je serai en retard, j'ai une reine à marquer."
+      },
+      {
+       "id": "m_choeur_004",
+       "from": "luc7",
+       "at": "2027-03-16 18:41",
+       "text": "phrase du mois"
+      },
+      {
+       "id": "m_choeur_005",
+       "from": "cathy",
+       "at": "2027-03-25 22:10",
+       "text": "Très beau « Terra ». Nadège, tu étais juste !"
+      },
+      {
+       "id": "m_choeur_006",
+       "from": "me",
+       "at": "2027-03-25 22:14",
+       "text": "Sur quelle note ?"
+      },
+      {
+       "id": "m_choeur_007",
+       "from": "cathy",
+       "at": "2027-03-25 22:15",
+       "text": "Les deux premières"
+      },
+      {
+       "id": "m_choeur_008",
+       "from": "luc7",
+       "at": "2027-04-03 09:20",
+       "text": "quelqu'un a une échelle de 4 m"
+      },
+      {
+       "id": "m_choeur_009",
+       "from": "me",
+       "at": "2027-04-03 09:24",
+       "text": "Oui, passe la prendre. Elle est contre le cerisier, avec un reste d'essaim."
+      },
+      {
+       "id": "m_choeur_010",
+       "from": "luc7",
+       "at": "2027-04-03 09:25",
+       "text": "je vais demander à quelqu'un d'autre"
+      }
+     ],
+     "title": "Chorale des Gorges 🎶"
+    },
+    {
+     "id": "c_montagne",
+     "participants": [
+      "luc7"
+     ],
+     "messages": [
+      {
+       "id": "m_montagne_001",
+       "from": "luc7",
+       "at": "2027-02-10 19:00",
+       "text": "raquettes à l'Aigoual samedi, tu en es ?"
+      },
+      {
+       "id": "m_montagne_002",
+       "from": "me",
+       "at": "2027-02-10 19:12",
+       "text": "Avec Damien et Zoé. J'apporte le thermos."
+      },
+      {
+       "id": "m_montagne_003",
+       "from": "luc7",
+       "at": "2027-02-13 18:44",
+       "text": "ta fille m'a mis dans la neige trois fois"
+      },
+      {
+       "id": "m_montagne_004",
+       "from": "me",
+       "at": "2027-02-13 18:50",
+       "text": "Quatre. Elle a compté."
+      },
+      {
+       "id": "m_montagne_005",
+       "from": "luc7",
+       "at": "2027-04-01 20:20",
+       "text": "tu veux deux chèvres"
+      },
+      {
+       "id": "m_montagne_006",
+       "from": "me",
+       "at": "2027-04-01 20:24",
+       "text": "Poisson d'avril ?"
+      },
+      {
+       "id": "m_montagne_007",
+       "from": "luc7",
+       "at": "2027-04-01 20:31",
+       "text": "non. deux chèvres."
+      },
+      {
+       "id": "m_montagne_008",
+       "from": "me",
+       "at": "2027-04-01 20:33",
+       "text": "Non merci Luc."
+      }
+     ]
+    },
+    {
+     "id": "c_voisine",
+     "participants": [
+      "paulette"
+     ],
+     "messages": [
+      {
+       "id": "m_voisine_001",
+       "from": "paulette",
+       "at": "2027-03-07 11:00",
+       "text": "Bonjour ma petite, tu aurais un pot pour ma gorge"
+      },
+      {
+       "id": "m_voisine_002",
+       "from": "me",
+       "at": "2027-03-07 11:06",
+       "text": "Je vous le pose sur la fenêtre."
+      },
+      {
+       "id": "m_voisine_003",
+       "from": "paulette",
+       "at": "2027-03-21 16:12",
+       "text": "J'ai fini le pot"
+      },
+      {
+       "id": "m_voisine_004",
+       "from": "me",
+       "at": "2027-03-21 16:15",
+       "text": "En deux semaines, Paulette ??"
+      },
+      {
+       "id": "m_voisine_005",
+       "from": "paulette",
+       "at": "2027-03-21 16:20",
+       "text": "J'avais très mal à la gorge"
+      },
+      {
+       "id": "m_voisine_006",
+       "from": "paulette",
+       "at": "2027-04-04 10:40",
+       "text": "Ton fromage est chez moi le facteur l'a pris pour un colis"
+      },
+      {
+       "id": "m_voisine_007",
+       "from": "me",
+       "at": "2027-04-04 10:44",
+       "text": "Il n'avait pas tort. J'arrive."
+      }
+     ]
+    },
+    {
+     "id": "c_internat",
+     "participants": [
+      "cpe"
+     ],
+     "messages": [
+      {
+       "id": "m_internat_001",
+       "from": "cpe",
+       "at": "2027-03-12 17:00",
+       "text": "Bonjour, Zoé a oublié son sac de sport au self. Pour la troisième fois."
+      },
+      {
+       "id": "m_internat_002",
+       "from": "me",
+       "at": "2027-03-12 17:08",
+       "text": "Bonjour. Gardez-le, il finira par la reconnaître."
+      },
+      {
+       "id": "m_internat_003",
+       "from": "cpe",
+       "at": "2027-04-02 16:30",
+       "text": "Rappel : départ du car vendredi 9 avril à 16 h 30."
+      },
+      {
+       "id": "m_internat_004",
+       "from": "me",
+       "at": "2027-04-02 16:35",
+       "text": "Merci, je viendrai la chercher moi-même."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k7_01",
+     "contact": "marielle",
+     "direction": "incoming",
+     "at": "2027-03-28 20:02",
+     "durationSeconds": 1260
+    },
+    {
+     "id": "k7_02",
+     "contact": "joel",
+     "direction": "outgoing",
+     "at": "2027-03-29 11:32",
+     "durationSeconds": 210
+    },
+    {
+     "id": "k7_03",
+     "contact": "zoe",
+     "direction": "outgoing",
+     "at": "2027-03-30 21:16",
+     "durationSeconds": 640
+    },
+    {
+     "id": "k7_04",
+     "contact": "hubert",
+     "direction": "incoming",
+     "at": "2027-04-01 12:10",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k7_05",
+     "contact": "marielle",
+     "direction": "missed",
+     "at": "2027-04-02 16:58",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k7_06",
+     "contact": "roucas",
+     "direction": "incoming",
+     "at": "2027-04-03 14:50",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k7_07",
+     "contact": "zoe",
+     "direction": "incoming",
+     "at": "2027-04-03 20:15",
+     "durationSeconds": 820
+    },
+    {
+     "id": "k7_08",
+     "contact": "damien",
+     "direction": "incoming",
+     "at": "2027-04-04 19:05",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k7_09",
+     "contact": "brigitte",
+     "direction": "incoming",
+     "at": "2027-04-05 09:30",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k7_10",
+     "contact": "epicerie",
+     "direction": "missed",
+     "at": "2027-04-05 13:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k7_11",
+     "contact": "damien",
+     "direction": "outgoing",
+     "at": "2027-04-05 18:55",
+     "durationSeconds": 30
+    },
+    {
+     "id": "k7_12",
+     "contact": "zoe",
+     "direction": "incoming",
+     "at": "2027-04-05 21:05",
+     "durationSeconds": 415
+    },
+    {
+     "id": "k7_13",
+     "contact": "joel",
+     "direction": "missed",
+     "at": "2027-04-06 08:01",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k7_14",
+     "contact": "roucas",
+     "direction": "missed",
+     "at": "2027-04-06 09:12",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_joel_1",
+     "contact": "joel",
+     "direction": "missed",
+     "at": "2027-04-06 10:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_joel_2",
+     "contact": "joel",
+     "direction": "missed",
+     "at": "2027-04-06 10:04",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_joel_3",
+     "contact": "joel",
+     "direction": "missed",
+     "at": "2027-04-06 10:06",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k7_18",
+     "contact": "damien",
+     "direction": "missed",
+     "at": "2027-04-06 11:49",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k7_19",
+     "contact": "damien",
+     "direction": "missed",
+     "at": "2027-04-06 11:50",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k7_20",
+     "contact": "zoe",
+     "direction": "missed",
+     "at": "2027-04-06 12:59",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_miellerie",
+     "name": "Miellerie des Quatre Vents",
+     "kind": "work",
+     "x": 0.42,
+     "y": 0.4,
+     "latitude": 44.3245,
+     "longitude": 3.5938
+    },
+    {
+     "id": "pl_causse",
+     "name": "Rucher du Causse Méjean",
+     "kind": "park",
+     "x": 0.2,
+     "y": 0.62,
+     "latitude": 44.2841,
+     "longitude": 3.4972
+    },
+    {
+     "id": "pl_vebron",
+     "name": "Vébron — tournée",
+     "kind": "district",
+     "x": 0.5,
+     "y": 0.75,
+     "latitude": 44.2494,
+     "longitude": 3.5633
+    },
+    {
+     "id": "pl_barre",
+     "name": "Barre-des-Cévennes — tournée",
+     "kind": "district",
+     "x": 0.78,
+     "y": 0.6,
+     "latitude": 44.2433,
+     "longitude": 3.6533
+    },
+    {
+     "id": "pl_hopital",
+     "name": "Hôpital de Mende",
+     "kind": "work",
+     "x": 0.6,
+     "y": 0.1,
+     "latitude": 44.518,
+     "longitude": 3.501
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_damien",
+     "contact": "damien",
+     "points": [
+      {
+       "id": "tp7d_1",
+       "at": "2027-04-06 06:45",
+       "place": "pl_miellerie",
+       "note": "Départ de la maison"
+      },
+      {
+       "id": "tp7d_2",
+       "at": "2027-04-06 07:05",
+       "place": "pl_vebron"
+      },
+      {
+       "id": "tp7d_3",
+       "at": "2027-04-06 07:58",
+       "place": "pl_vebron"
+      },
+      {
+       "id": "tp7d_4",
+       "at": "2027-04-06 08:35",
+       "place": "pl_barre"
+      },
+      {
+       "id": "tp7d_5",
+       "at": "2027-04-06 11:44",
+       "place": "pl_barre"
+      },
+      {
+       "id": "tp7d_6",
+       "at": "2027-04-06 12:40",
+       "place": "pl_hopital"
+      }
+     ]
+    },
+    {
+     "id": "t_nadege",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp7n_1",
+       "at": "2027-04-06 07:02",
+       "place": "pl_miellerie"
+      },
+      {
+       "id": "tp7n_2",
+       "at": "2027-04-06 08:00",
+       "place": "pl_miellerie"
+      },
+      {
+       "id": "tp7n_3",
+       "at": "2027-04-06 09:10",
+       "place": "pl_causse"
+      },
+      {
+       "id": "tp7n_4",
+       "at": "2027-04-06 10:41",
+       "place": "pl_causse",
+       "note": "Ne bouge plus"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_etabli",
+     "takenAt": "2027-04-06 07:20",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Un café, une sacoche, le hangar encore sombre.",
+     "details": "Sur l'établi : une tasse, une sacoche en toile à la poche avant ouverte. Un tube jaune à bouchon bleu en dépasse.",
+     "place": "Miellerie des Quatre Vents",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_fourgon",
+     "takenAt": "2027-04-06 07:55",
+     "source": "camera",
+     "scene": "car",
+     "caption": "Le fourgon chargé pour la montée.",
+     "details": "À l'arrière : un enfumoir, une combinaison pliée, la sacoche en toile. La poche avant est ouverte, plate.",
+     "place": "Miellerie des Quatre Vents",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_ales",
+     "takenAt": "2027-04-06 07:40",
+     "source": "received",
+     "scene": "street_day",
+     "caption": "Un étal de miel au petit matin, l'ombre d'une main avec un gobelet.",
+     "details": "Des pots alignés sous un parasol, une fontaine derrière. Le jour se lève à peine.",
+     "from": "maeva",
+     "receivedAt": "2027-04-06 07:41",
+     "place": "Marché d'Alès",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p_car",
+     "takenAt": "2027-04-06 07:40",
+     "source": "received",
+     "scene": "road_night",
+     "caption": "L'intérieur d'un car scolaire, vu du fond.",
+     "details": "Des bonnets au-dessus des sièges. Le conducteur est de dos, casquette beige. Dehors, un pont en travaux.",
+     "from": "sophie",
+     "receivedAt": "2027-04-06 07:41",
+     "place": "Route de Meyrueis",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_ruches",
+     "takenAt": "2026-10-04 16:20",
+     "source": "camera",
+     "scene": "mountain",
+     "caption": "Les ruches du Causse, avant l'hiver.",
+     "details": "Dix-huit ruches de couleur, sur deux rangs. Les numéros sont peints à la main.",
+     "place": "Rucher du Causse Méjean",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_essaim",
+     "takenAt": "2027-03-25 15:05",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Un essaim posé sur une branche de cerisier.",
+     "details": "Une échelle contre le tronc, un carton dessous.",
+     "place": "Florac",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_marmotte",
+     "takenAt": "2027-02-15 19:22",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "La porte du frigo.",
+     "details": "Un aimant marmotte, une ordonnance pliée, un dessin d'enfant jauni.",
+     "place": "Florac",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_zoe_piste",
+     "takenAt": "2027-02-13 11:40",
+     "source": "camera",
+     "scene": "snow",
+     "caption": "Deux paires de raquettes plantées dans la neige.",
+     "details": "Un thermos entre les deux.",
+     "place": "Mont Aigoual",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_meteo",
+     "takenAt": "2027-04-05 20:30",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : météo du Causse.",
+     "details": "Pas de vent mardi matin.",
+     "style": "screenshot",
+     "lines": [
+      "Causse Méjean",
+      "Mar  ☀  3° / 14°",
+      "Vent : 5 km/h",
+      "Mer  🌥  5° / 12°"
+     ],
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_garage",
+     "takenAt": "2027-04-03 16:02",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Facture du garage.",
+     "details": "Le fourgon était à l'atelier samedi.",
+     "style": "document",
+     "lines": [
+      "GARAGE ROUCAS — Florac",
+      "03/04/2027",
+      "Plaquettes avant",
+      "TOTAL   180,00 €"
+     ],
+     "place": "Florac",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_etiquette",
+     "takenAt": "2027-03-12 10:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : essai d'étiquette.",
+     "details": "Une idée de Zoé pour les pots.",
+     "style": "screenshot",
+     "lines": [
+      "MIEL DU CAUSSE",
+      "Quatre Vents",
+      "récolté sans se presser"
+     ],
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_espagnol",
+     "takenAt": "2027-04-05 21:03",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la liste de verbes de Zoé.",
+     "details": "Des verbes irréguliers.",
+     "style": "screenshot",
+     "lines": [
+      "tener → tuve",
+      "estar → estuve",
+      "poder → pude",
+      "¡Suerte!"
+     ],
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_courses",
+     "takenAt": "2027-04-04 10:15",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Ticket du marché.",
+     "details": "Des plants de tomates et du fromage.",
+     "style": "document",
+     "lines": [
+      "MARCHÉ DE FLORAC",
+      "4 plants tomates   10,00",
+      "Pélardon x3   7,50",
+      "TOTAL   17,50 €"
+     ],
+     "place": "Florac",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_concours",
+     "takenAt": "2027-03-15 10:35",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : règlement d'un concours.",
+     "details": "Une analyse est demandée pour chaque lot.",
+     "style": "screenshot",
+     "lines": [
+      "Concours des miels",
+      "Joindre une analyse",
+      "par lot présenté",
+      "Avant le 10 avril"
+     ],
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p_7_anniv",
+     "takenAt": "2027-03-09 21:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : train pour Toulouse.",
+     "details": "Pour un anniversaire en mai.",
+     "style": "screenshot",
+     "lines": [
+      "22 mai 2027",
+      "Mende → Toulouse",
+      "08:12   12:41",
+      "2 adultes, 1 jeune"
+     ],
+     "device": "Galaxy S21"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c7_controle",
+     "start": "2027-04-07 09:30",
+     "end": "2027-04-07 12:00",
+     "title": "Contrôle sanitaire",
+     "location": "Toutes les ruches",
+     "notes": "Faire le tour la veille. 12 à 18 comprises."
+    },
+    {
+     "id": "c7_joel",
+     "start": "2027-04-06 19:00",
+     "title": "Parler à Joël",
+     "location": "Miellerie",
+     "notes": "Lui d'abord. Les autres après."
+    },
+    {
+     "id": "c7_syndicat",
+     "start": "2027-04-16 20:00",
+     "title": "Réunion du syndicat",
+     "location": "Quézac"
+    },
+    {
+     "id": "c7_papa",
+     "start": "2027-05-22 12:00",
+     "title": "70 ans de papa"
+    },
+    {
+     "id": "c7_zoe",
+     "start": "2027-04-09 16:30",
+     "title": "Chercher Zoé à Mende"
+    },
+    {
+     "id": "c7_ales",
+     "start": "2027-04-06 06:00",
+     "end": "2027-04-06 13:00",
+     "title": "Marché d'Alès — Maëva",
+     "location": "Alès"
+    },
+    {
+     "id": "c7_paye",
+     "start": "2027-04-09 18:00",
+     "title": "Heures de Maëva !!!",
+     "notes": "60 h. Vérifier moi-même."
+    }
+   ],
+   "notes": [
+    {
+     "id": "n7_vive",
+     "title": "mardi soir",
+     "createdAt": "2027-04-02 23:05",
+     "modifiedAt": "2027-04-05 22:10",
+     "body": "Ne pas commencer par le labo.\nLui demander comment il va.\nLe sirop, l'hiver, la commande : je peux comprendre.\nCe que je ne comprends pas, c'est qu'il ne me l'ait pas dit.\n\nVingt ans."
+    },
+    {
+     "id": "n7_ruches",
+     "title": "Tour des ruches",
+     "createdAt": "2026-10-04 17:00",
+     "modifiedAt": "2027-04-05 21:20",
+     "body": "1 à 11 : vues en mars, belles\n12 à 18 : Joël s'en occupe, pas vues depuis octobre"
+    },
+    {
+     "id": "n7_pain",
+     "title": "Pains d'épices papa",
+     "createdAt": "2027-03-10 08:00",
+     "modifiedAt": "2027-03-10 08:05",
+     "body": "miel de châtaignier\nPAS de clous de girofle (Marielle)"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_labo",
+     "folder": "inbox",
+     "fromName": "Laboratoire Apilab",
+     "fromAddress": "resultats@apilab-analyses.fr",
+     "to": "nadege@quatre-vents-miel.fr",
+     "at": "2027-04-02 16:31",
+     "subject": "Résultat d'analyse — lot 26-11",
+     "body": "Madame Courtial,\n\nLe lot 26-11 n'est pas conforme : ajout probable de sirop de sucre, autour de 30 %.\nLe lot 26-08 est conforme.\n\nNous restons à votre disposition.",
+     "attachments": [
+      "analyse_26-11.pdf"
+     ]
+    },
+    {
+     "id": "mail_pharmacie",
+     "folder": "inbox",
+     "fromName": "Pharmacie du Pont — Florac",
+     "fromAddress": "contact@pharmacie-du-pont.fr",
+     "to": "nadege@quatre-vents-miel.fr",
+     "at": "2027-04-01 10:00",
+     "subject": "Votre stylo vous attend",
+     "body": "Bonjour,\n\nVotre stylo d'adrénaline est prêt depuis le 18 février. Il n'a pas été retiré.\nSans nouvelles, nous le remettrons en stock le 15 avril.\n\nCordialement",
+     "unread": true
+    },
+    {
+     "id": "mail_controle",
+     "folder": "inbox",
+     "fromName": "Services vétérinaires de la Lozère",
+     "fromAddress": "ddetspp@lozere.gouv.fr",
+     "to": "nadege@quatre-vents-miel.fr",
+     "at": "2027-03-24 08:02",
+     "subject": "Visite du 7 avril",
+     "body": "Bonjour,\n\nNotre visite aura lieu mercredi 7 avril à 9 h 30. L'ensemble des colonies déclarées sera examiné.\n\nCordialement"
+    },
+    {
+     "id": "mail_balance",
+     "folder": "inbox",
+     "fromName": "Ruche connectée",
+     "fromAddress": "alerte@ruche-connectee.fr",
+     "to": "nadege@quatre-vents-miel.fr",
+     "at": "2027-02-08 06:00",
+     "subject": "Ruche 12 : aucune activité",
+     "body": "Bonjour,\n\nLa température de la ruche 12 suit celle de l'extérieur depuis le 9 janvier. Cela peut indiquer une colonie morte.\n\nPensez à vérifier sur place."
+    },
+    {
+     "id": "mail_paie",
+     "folder": "inbox",
+     "fromName": "Joël Teissier",
+     "fromAddress": "joel@quatre-vents-miel.fr",
+     "to": "nadege@quatre-vents-miel.fr",
+     "at": "2027-03-31 18:00",
+     "subject": "Fiches de mars",
+     "body": "Nad,\n\nLes fiches de mars. J'ai pas compté d'heures en plus pour la petite, elle exagère.\n\nJ."
+    },
+    {
+     "id": "mail_out_labo",
+     "folder": "sent",
+     "fromName": "Nadège Courtial",
+     "fromAddress": "nadege@quatre-vents-miel.fr",
+     "to": "resultats@apilab-analyses.fr",
+     "at": "2027-04-02 17:10",
+     "subject": "Re: Résultat d'analyse — lot 26-11",
+     "body": "Bonjour,\n\nPouvez-vous refaire l'analyse ? Je dois être sûre avant d'en parler à quelqu'un.\n\nNadège Courtial"
+    }
+   ],
+   "browser": [
+    {
+     "id": "w7_01",
+     "at": "2027-03-15 10:20",
+     "kind": "visit",
+     "text": "Concours des miels",
+     "url": "concours-miels.fr/reglement",
+     "summary": "Une analyse de laboratoire est demandée pour chaque lot présenté."
+    },
+    {
+     "id": "w7_02",
+     "at": "2027-03-25 15:20",
+     "kind": "search",
+     "text": "récupérer essaim cerisier échelle"
+    },
+    {
+     "id": "w7_03",
+     "at": "2027-04-02 16:44",
+     "kind": "search",
+     "text": "sirop dans le miel que faire"
+    },
+    {
+     "id": "w7_04",
+     "at": "2027-04-02 16:52",
+     "kind": "visit",
+     "text": "Miel non conforme : vos obligations",
+     "url": "apiculture-droit.fr/lot-non-conforme",
+     "summary": "Le lot doit être retiré de la vente. Le responsable de l'ajout engage sa responsabilité, pas celle de ses associés s'il a agi seul."
+    },
+    {
+     "id": "w7_05",
+     "at": "2027-04-02 22:40",
+     "kind": "search",
+     "text": "associé ami comment dire"
+    },
+    {
+     "id": "w7_06",
+     "at": "2027-04-04 21:15",
+     "kind": "search",
+     "text": "heures supplémentaires saisonnier obligation employeur"
+    },
+    {
+     "id": "w7_07",
+     "at": "2027-04-05 20:31",
+     "kind": "visit",
+     "text": "Météo Causse Méjean",
+     "url": "meteo-lozere.fr/causse-mejean",
+     "summary": "Mardi : soleil, vent faible, quatorze degrés l'après-midi."
+    },
+    {
+     "id": "w7_08",
+     "at": "2027-04-05 21:30",
+     "kind": "search",
+     "text": "anniversaire 70 ans discours court"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv7_1",
+     "afterSeconds": 30,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marielle Combes",
+     "body": "Damien m'a appelée. Je prends la route. Tu m'attends, hein.",
+     "level": "normal",
+     "conversation": "c_soeur",
+     "message": {
+      "id": "m_lv7_1",
+      "from": "marielle",
+      "at": "2027-04-06 13:30",
+      "text": "Damien m'a appelée. Je prends la route. Tu m'attends, hein."
+     },
+     "opens": "message:m_lv7_1"
+    },
+    {
+     "id": "lv7_2",
+     "afterSeconds": 105,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Pharmacie du Pont",
+     "level": "normal",
+     "call": {
+      "id": "k_lv7_2",
+      "contact": "pharmacie",
+      "direction": "missed",
+      "at": "2027-04-06 13:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv7_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv7_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Maëva Rouvière",
+     "body": "",
+     "level": "normal",
+     "conversation": "c_maeva",
+     "from": "maeva",
+     "lastsSeconds": 9
+    },
+    {
+     "id": "lv7_4",
+     "afterSeconds": 270,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Hubert Pagès",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c_hubert",
+     "deletesMessage": "m_hubert_menace"
+    },
+    {
+     "id": "lv7_5",
+     "afterSeconds": 345,
+     "kind": "message",
+     "app": "messages",
+     "title": "Hubert Pagès",
+     "body": "J'ai effacé une bêtise. Je suis passé voir vos ruches, de loin. Elles tournent en rond.",
+     "level": "normal",
+     "conversation": "c_hubert",
+     "message": {
+      "id": "m_lv7_5",
+      "from": "hubert",
+      "at": "2027-04-06 13:35",
+      "text": "J'ai effacé une bêtise. Je suis passé voir vos ruches, de loin. Elles tournent en rond."
+     },
+     "opens": "message:m_lv7_5"
+    }
+   ],
+   "id": "dev_nadege",
+   "label": "Téléphone de Nadège",
+   "model": "Galaxy S21",
+   "wallpaper": "shore",
+   "batteryPercent": 64,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Nadège Courtial",
+     "phone": "+33 6 77 41 08 26",
+     "relation": "Moi",
+     "avatarHue": 0.12,
+     "email": "nadege@quatre-vents-miel.fr",
+     "birthday": "12/09/1981",
+     "isOwner": true
+    },
+    {
+     "id": "damien",
+     "name": "Damien Courtial",
+     "phone": "+33 6 18 90 35 72",
+     "relation": "Mon mari",
+     "avatarHue": 0.56,
+     "birthday": "03/02/1980"
+    },
+    {
+     "id": "joel",
+     "name": "Joël Teissier",
+     "phone": "+33 6 44 02 71 59",
+     "relation": "Associé — Miellerie des Quatre Vents",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "maeva",
+     "name": "Maëva Rouvière",
+     "phone": "+33 7 61 28 94 03",
+     "relation": "Saisonnière",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "hubert",
+     "name": "Hubert Pagès",
+     "phone": "+33 6 09 57 13 80",
+     "relation": "Camping du Tarnon",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "zoe",
+     "name": "Zoé",
+     "phone": "+33 7 82 15 66 40",
+     "relation": "Mon poussin",
+     "avatarHue": 0.83,
+     "birthday": "19/11/2012"
+    },
+    {
+     "id": "sophie",
+     "name": "Sophie Boissonnade",
+     "phone": "+33 6 31 74 20 95",
+     "relation": "Parents du car",
+     "avatarHue": 0.66
+    },
+    {
+     "id": "nico",
+     "name": "Nico Atger",
+     "phone": "+33 6 52 88 07 31",
+     "relation": "Parents du car",
+     "avatarHue": 0.44
+    },
+    {
+     "id": "brigitte",
+     "name": "Brigitte Salanson",
+     "phone": "+33 6 70 19 43 62",
+     "relation": "Syndicat apicole",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "yvan",
+     "name": "Yvan Meynadier",
+     "phone": "+33 6 85 36 90 14",
+     "relation": "Syndicat apicole",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "marielle",
+     "name": "Marielle Combes",
+     "phone": "+33 6 23 60 48 17",
+     "relation": "Ma sœur",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "epicerie",
+     "name": "Épicerie La Comédie — Montpellier",
+     "phone": "+33 4 67 58 21 09",
+     "relation": "Commandes",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "cathy",
+     "name": "Cathy Malaval",
+     "phone": "+33 6 39 14 72 58",
+     "relation": "Chorale",
+     "avatarHue": 0.87
+    },
+    {
+     "id": "luc7",
+     "name": "Luc Fabre",
+     "phone": "+33 6 60 83 25 49",
+     "relation": "Raquettes, chèvres",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "paulette",
+     "name": "Paulette Issartel",
+     "phone": "+33 4 66 45 07 21",
+     "relation": "Voisine",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "cpe",
+     "name": "Vie scolaire — internat de Mende",
+     "phone": "+33 4 66 65 18 90",
+     "relation": "Zoé",
+     "avatarHue": 0.48
+    },
+    {
+     "id": "roucas",
+     "name": "Garage Roucas",
+     "phone": "+33 4 66 45 02 78",
+     "relation": "Fourgon",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "pharmacie",
+     "name": "Pharmacie du Pont",
+     "phone": "+33 4 66 45 11 30",
+     "relation": "Florac",
+     "avatarHue": 0.38
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_damien",
+   "contact": "damien",
+   "role": "Mari de Nadège, infirmier libéral",
+   "age": 47,
+   "address": "Florac — route du Tarnon",
+   "statement": "« Je suis parti avant 7 heures, elle dormait encore. J'ai fait ma tournée. Elle avait deux stylos, je ne comprends pas. »",
+   "verdict": "Damien n'est jamais allé chercher le deuxième stylo, et il l'a caché à tout le monde, à vous aussi. Mais le premier était encore dans la sacoche quand il était déjà chez ses patients.",
+   "alibi": "Dès 7h05, sa position le place à Vébron. À 7h20, le stylo dépasse encore de la sacoche.",
+   "alibiEvidence": "e_track_damien",
+   "trap": "Il vous a raconté qu'il avait rapporté le deuxième stylo. C'était faux. Il avait honte, rien d'autre."
+  },
+  {
+   "id": "s_joel",
+   "contact": "joel",
+   "role": "Associé de Nadège à la miellerie",
+   "age": 50,
+   "address": "Florac — le Pont-du-Tarn",
+   "statement": "« Je suis arrivé à 9 heures, elle était déjà partie. C'est Maëva qui m'a prévenu, vers midi et demi. »",
+   "verdict": "Joël Teissier a pris le stylo à 7h31, pour qu'elle ne monte pas. Il lui restait un jour avant le contrôle, sept ruches mortes et un miel coupé au sirop. Il ne voulait pas la tuer. Il s'est tu."
+  },
+  {
+   "id": "s_maeva",
+   "contact": "maeva",
+   "role": "Saisonnière à la miellerie",
+   "age": 23,
+   "address": "Florac — place de l'Esplanade",
+   "statement": "« J'étais au marché d'Alès depuis 6 heures. J'ai rien vu, j'étais même pas là. »",
+   "verdict": "Maëva réclamait soixante heures de travail, et elle avait raison. Ce matin-là, elle vendait du miel à Alès.",
+   "alibi": "À 7h40, elle photographie son étal à Alès, à plus d'une heure de Florac.",
+   "alibiEvidence": "e_ales",
+   "trap": "« Vous allez me le payer », et la sacoche qu'elle avait rangée la veille. Elle l'avait seulement mise à l'abri de la pluie."
+  },
+  {
+   "id": "s_hubert",
+   "contact": "hubert",
+   "role": "Gérant du camping voisin",
+   "age": 62,
+   "address": "Florac — Camping du Tarnon",
+   "statement": "« Moi, mardi, je conduisais le car des gosses. Ces ruches, je m'en approche pas. »",
+   "verdict": "Hubert Pagès râle depuis dix ans contre les abeilles. Mais ce matin-là, il conduisait trente enfants à Meyrueis.",
+   "alibi": "À 7h41, une mère écrit qu'il conduit le car depuis 7h10, et envoie une photo.",
+   "alibiEvidence": "e_bus",
+   "trap": "« Vos ruches, je vais m'en occuper moi-même ». Il parlait d'une lettre à la mairie."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_warning",
+   "title": "Le message effacé",
+   "importance": "key",
+   "suspects": [
+    "s_joel"
+   ],
+   "refs": [
+    "message:m_joel_warning"
+   ],
+   "meaning": "À 10h07, Joël écrit qu'elle n'a pas son stylo. Nadège elle-même ne s'en est aperçue qu'à 10h26. Il a effacé ce message en apprenant la nouvelle."
+  },
+  {
+   "id": "e_lamp",
+   "title": "La lumière du hangar",
+   "importance": "key",
+   "suspects": [
+    "s_joel"
+   ],
+   "refs": [
+    "message:m_joel_lumiere"
+   ],
+   "meaning": "Joël dit être arrivé à 9 heures. À 7h31, il éteignait la lumière du hangar, là où la sacoche était posée."
+  },
+  {
+   "id": "e_pen",
+   "title": "Une poche ouverte, une poche plate",
+   "importance": "key",
+   "suspects": [
+    "s_joel",
+    "s_damien"
+   ],
+   "refs": [
+    "photoInfo:p_etabli",
+    "photoInfo:p_fourgon"
+   ],
+   "meaning": "À 7h20, le stylo dépasse de la sacoche. À 7h55, la poche est plate. Il a disparu en trente-cinq minutes, à la miellerie."
+  },
+  {
+   "id": "e_motive",
+   "title": "Le lot 26-11",
+   "importance": "key",
+   "suspects": [
+    "s_joel"
+   ],
+   "refs": [
+    "mail:mail_labo",
+    "message:m_joel_vivevoix"
+   ],
+   "meaning": "Le miel du lot 26-11 était coupé au sirop, et c'est Joël qui l'avait fait. Nadège voulait lui en parler, à lui d'abord."
+  },
+  {
+   "id": "e_hives",
+   "title": "Les ruches 12 à 18",
+   "importance": "supporting",
+   "suspects": [
+    "s_joel"
+   ],
+   "refs": [
+    "mail:mail_balance",
+    "note:n7_ruches",
+    "message:m_joel_gelee"
+   ],
+   "meaning": "Elles étaient mortes depuis janvier. Joël le savait, et le contrôle passait le lendemain.",
+   "anyOf": true
+  },
+  {
+   "id": "e_calls",
+   "title": "Trois appels en quatre minutes",
+   "importance": "supporting",
+   "suspects": [
+    "s_joel"
+   ],
+   "refs": [
+    "call:k_joel_1",
+    "call:k_joel_2",
+    "call:k_joel_3"
+   ],
+   "meaning": "À 10 h, Joël appelle trois fois de suite. Personne ne savait encore qu'il y avait une urgence.",
+   "anyOf": true
+  },
+  {
+   "id": "e_draft",
+   "title": "Elle s'en aperçoit à 10h26",
+   "importance": "supporting",
+   "suspects": [
+    "s_joel"
+   ],
+   "refs": [
+    "draft:d_damien"
+   ],
+   "meaning": "Nadège découvre la poche vide après la piqûre. Personne ne pouvait le savoir avant elle, sauf une personne."
+  },
+  {
+   "id": "e_track_damien",
+   "title": "La tournée de Damien",
+   "importance": "supporting",
+   "suspects": [
+    "s_damien"
+   ],
+   "refs": [
+    "track:t_damien"
+   ],
+   "meaning": "Damien est chez ses patients dès 7h05, à Vébron. À 7h20, le stylo était encore dans la sacoche."
+  },
+  {
+   "id": "e_ales",
+   "title": "Le marché d'Alès",
+   "importance": "supporting",
+   "suspects": [
+    "s_maeva"
+   ],
+   "refs": [
+    "photo:p_ales",
+    "message:m_maeva_ales"
+   ],
+   "meaning": "À 7h40, Maëva vend du miel à Alès, à plus d'une heure de route.",
+   "anyOf": true
+  },
+  {
+   "id": "e_bus",
+   "title": "Brassens dans le car",
+   "importance": "supporting",
+   "suspects": [
+    "s_hubert"
+   ],
+   "refs": [
+    "message:m_car_hubert",
+    "photo:p_car"
+   ],
+   "meaning": "Hubert conduit le car scolaire depuis 7h10. Trente enfants l'ont entendu chanter.",
+   "anyOf": true
+  },
+  {
+   "id": "f_damien",
+   "title": "Le deuxième stylo",
+   "importance": "falseLead",
+   "suspects": [
+    "s_damien"
+   ],
+   "refs": [
+    "message:m_damien_promis",
+    "mail:mail_pharmacie"
+   ],
+   "meaning": "Il n'était jamais allé le chercher. C'est une négligence, et sa honte. Ce n'est pas lui qui a pris le premier.",
+   "anyOf": true
+  },
+  {
+   "id": "f_maeva",
+   "title": "« Vous allez me le payer »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_maeva"
+   ],
+   "refs": [
+    "message:m_maeva_menace",
+    "message:m_maeva_sacoche"
+   ],
+   "meaning": "Elle parlait de soixante heures de travail. La sacoche, elle l'avait seulement mise à l'abri.",
+   "anyOf": true
+  },
+  {
+   "id": "f_hubert",
+   "title": "« Je vais m'en occuper »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_hubert"
+   ],
+   "refs": [
+    "message:m_hubert_menace"
+   ],
+   "meaning": "Il voulait déposer une plainte en mairie. Il l'a effacé en apprenant l'accident."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Le stylo a disparu mardi matin, avant le départ de Nadège. Analysez ses deux photos : 7h20 et 7h55.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Entre 7h20 et 7h55, qui était à la miellerie ? Comparez les déclarations avec les messages du matin.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Quelqu'un savait que la poche était vide avant Nadège elle-même. Il l'a écrit, puis effacé : regardez la Corbeille.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e_warning",
+  "e_lamp",
+  "e_pen",
+  "e_motive"
+ ],
+ "solution": {
+  "culprit": "s_joel",
+  "headline": "Joël Teissier a pris le stylo, pour qu'elle ne monte pas.",
+  "summary": "Il ne voulait pas la tuer. Il voulait un jour de plus. Il a écrit la vérité à 10h07, puis il l'a effacée.",
+  "reveal": [
+   {
+    "at": "2027-01-09 06:00",
+    "text": "La ruche 12 ne donne plus signe de vie. « La balance est gelée », répond Joël",
+    "evidence": "e_hives"
+   },
+   {
+    "at": "2027-04-02 16:31",
+    "text": "Le laboratoire : le lot 26-11 est coupé au sirop",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2027-04-06 07:20",
+    "text": "Le stylo dépasse encore de la sacoche",
+    "evidence": "e_pen"
+   },
+   {
+    "at": "2027-04-06 07:31",
+    "text": "Joël éteint la lumière du hangar, « en passant »",
+    "evidence": "e_lamp"
+   },
+   {
+    "at": "2027-04-06 07:55",
+    "text": "La sacoche est dans le fourgon. La poche est plate",
+    "evidence": "e_pen"
+   },
+   {
+    "at": "2027-04-06 10:02",
+    "text": "Trois appels en quatre minutes, sans réponse",
+    "evidence": "e_calls"
+   },
+   {
+    "at": "2027-04-06 10:07",
+    "text": "« Monte pas. T'as pas ton stylo »",
+    "evidence": "e_warning"
+   },
+   {
+    "at": "2027-04-06 10:26",
+    "text": "Nadège cherche le stylo. Elle écrit à Damien",
+    "evidence": "e_draft"
+   }
+  ],
+  "story": [
+   "L'hiver a tué sept ruches sur le causse. Joël l'a su en janvier et ne l'a pas dit. Il avait aussi une grosse commande à tenir : il a coupé le miel avec du sirop. Il pensait se rattraper au printemps.",
+   "Le 2 avril, le laboratoire écrit à Nadège. Elle comprend, mais elle ne le dénonce pas : elle veut lui parler, à lui d'abord, mardi soir. Le contrôle passe mercredi. Et mardi matin, elle décide d'aller voir les ruches du fond.",
+   "Joël sait qu'elle ne monte jamais sans son stylo. À 7h31, il passe au hangar, le prend, et éteint la lumière. Elle verra la poche vide, elle restera en bas. Elle ne regarde pas. Elle part.",
+   "Vers 10 heures, il n'a pas de nouvelles. Il appelle trois fois, puis il écrit la vérité. Trop tard, elle est entre les ruches, le téléphone dans le fourgon. À midi et demi, il apprend l'accident. Il aurait pu dire au médecin où était le stylo. Il a effacé son message.",
+   "Grâce à votre enquête, on sait qui savait. Nadège s'est réveillée le jeudi. Elle a demandé des nouvelles de Joël avant de demander des nouvelles du miel."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_joel",
+   "opening": {
+    "gesture": "Il a encore de la cire sous les ongles.",
+    "text": "Allez-y. Je vous réponds. Vingt ans que je bosse avec elle, vingt ans."
+   },
+   "statements": [
+    {
+     "id": "s_joel_1",
+     "statement": {
+      "gesture": "Il pose ses avant-bras sur la table.",
+      "text": "Je suis arrivé à 9 heures. Elle était déjà partie. Je l'ai pas vue de la matinée."
+     },
+     "pieces": [
+      "message:m_joel_lumiere",
+      "photoInfo:p_etabli",
+      "photo:p_etabli",
+      "photoInfo:p_fourgon",
+      "photo:p_fourgon"
+     ],
+     "reaction": {
+      "gesture": "Il lit, repose, relit.",
+      "text": "Ah oui. Je suis passé, vite fait. J'ai éteint et je suis reparti. C'est pas ce que j'appelle arriver."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "9 heures, comme tous les jours."
+     },
+     "unchallenged": {
+      "gesture": "Il se gratte la nuque.",
+      "text": "Le mardi c'est calme. J'ai mis des pots en carton."
+     }
+    },
+    {
+     "id": "s_joel_2",
+     "statement": {
+      "gesture": "Il baisse les yeux.",
+      "text": "L'accident, c'est Maëva qui me l'a appris, vers midi et demi. Je me doutais de rien."
+     },
+     "pieces": [
+      "message:m_joel_warning",
+      "call:k_joel_1",
+      "call:k_joel_2",
+      "call:k_joel_3",
+      "draft:d_damien",
+      "message:m_joel_laisse",
+      "message:m_joel_unstylo"
+     ],
+     "reaction": {
+      "gesture": "Sa main se met à trembler, il la cache.",
+      "text": "Je me suis inquiété. C'est interdit, de s'inquiéter ? Vous l'avez trouvé où, ce message ?"
+     },
+     "otherwise": {
+      "gesture": "Il reprend son souffle.",
+      "text": "Midi et demi. J'étais debout, je me suis assis par terre."
+     },
+     "unchallenged": {
+      "gesture": "Il secoue la tête.",
+      "text": "On croit toujours qu'on a le temps."
+     }
+    },
+    {
+     "id": "s_joel_3",
+     "statement": {
+      "gesture": "Il hausse les épaules.",
+      "text": "La miellerie, ça tourne. On n'avait aucun problème, elle et moi."
+     },
+     "pieces": [
+      "mail:mail_labo",
+      "message:m_joel_vivevoix",
+      "mail:mail_balance",
+      "message:m_joel_gelee",
+      "note:n7_ruches",
+      "note:n7_vive",
+      "calendar:c7_joel",
+      "mail:mail_out_labo",
+      "message:m_joel_gere",
+      "message:m_joel_controle",
+      "calendar:c7_controle",
+      "message:m_soeur_ami",
+      "message:m_syndicat_pertes",
+      "browser:w7_03",
+      "browser:w7_04"
+     ],
+     "reaction": {
+      "gesture": "Il reste longtemps sans parler.",
+      "text": "Sept ruches. Mortes. Et 340 pots à sortir. Vous auriez fait quoi, vous ? Elle allait me regarder comme… Je voulais juste un jour de plus."
+     },
+     "otherwise": {
+      "gesture": "Il se détend.",
+      "text": "Ça tourne, je vous dis. On allait même passer au concours."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses mains.",
+      "text": "On est partis de rien, tous les deux. Une ruche et un crédit."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il repousse sa chaise.",
+    "text": "Non. Là, je veux un avocat. Je dis plus rien."
+   },
+   "closing": {
+    "gesture": "Il parle tout bas.",
+    "text": "Elle monte jamais sans. Jamais. C'était ça, l'idée… Elle vérifie toujours."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Joël a tout raconté : le sirop, les ruches mortes, et le stylo posé sur une étagère, juste pour qu'elle ne monte pas ce jour-là.",
+    "partial": "Après le verdict, Joël a reconnu le sirop et les ruches. Sur le stylo, il répète seulement qu'elle vérifiait toujours.",
+    "silent": "Joël n'a rien dit. On a retrouvé le stylo sur une étagère du hangar, bien droit, à côté des étiquettes."
+   }
+  },
+  {
+   "suspect": "s_damien",
+   "opening": {
+    "gesture": "Il porte encore sa blouse.",
+    "text": "Posez vos questions. Ensuite je remonte la voir."
+   },
+   "statements": [
+    {
+     "id": "s_damien_1",
+     "statement": {
+      "gesture": "Il répond sans réfléchir.",
+      "text": "Elle avait toujours deux stylos. Toujours. J'y veillais."
+     },
+     "pieces": [
+      "message:m_damien_promis",
+      "mail:mail_pharmacie",
+      "message:m_damien_un_mois",
+      "message:m_joel_unstylo",
+      "photo:p_marmotte",
+      "photoInfo:p_marmotte"
+     ],
+     "reaction": {
+      "gesture": "Il ferme les yeux.",
+      "text": "Il est encore à la pharmacie. Depuis février. Je suis infirmier, et j'ai oublié le médicament de ma femme."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête, trop vite.",
+      "text": "Voilà. J'y veillais."
+     },
+     "unchallenged": {
+      "gesture": "Il tourne son alliance.",
+      "text": "C'est mon métier, faire attention."
+     }
+    },
+    {
+     "id": "s_damien_2",
+     "statement": {
+      "gesture": "Il se redresse.",
+      "text": "Les abeilles, c'est sa vie. Je l'ai toujours soutenue."
+     },
+     "pieces": [
+      "message:m_damien_ventre",
+      "message:m_damien_ruches"
+     ],
+     "reaction": {
+      "gesture": "Il soupire longuement.",
+      "text": "J'ai écrit ça, oui. J'ai peur chaque fois qu'elle monte. Vous n'avez jamais eu peur, vous, et dit une bêtise ?"
+     },
+     "otherwise": {
+      "gesture": "Il sourit un peu.",
+      "text": "Je mets même la combinaison, à la Sainte-Ambroise."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde la fenêtre, vers le Causse.",
+      "text": "Elle leur parle, vous savez."
+     }
+    },
+    {
+     "id": "s_damien_3",
+     "statement": {
+      "gesture": "Il compte sur ses doigts.",
+      "text": "J'ai fait ma tournée, comme tous les mardis. Rien de spécial."
+     },
+     "pieces": [
+      "track:t_damien",
+      "message:m_damien_gateau",
+      "message:m_damien_fages"
+     ],
+     "reaction": {
+      "gesture": "Il hésite.",
+      "text": "Rien de spécial, sauf que j'ai passé quarante minutes chez une dame à prendre le café. Je prends toujours le café. J'aurais pu rentrer plus tôt."
+     },
+     "otherwise": {
+      "gesture": "Il consulte sa montre.",
+      "text": "Onze patients. Comme toujours."
+     },
+     "unchallenged": {
+      "gesture": "Il frotte ses yeux.",
+      "text": "Le mardi, c'est Vébron et Barre."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève.",
+    "text": "Je préfère m'arrêter là. Appelez qui vous voulez."
+   },
+   "closing": {
+    "gesture": "Il s'arrête à la porte.",
+    "text": "Le deuxième stylo, je suis allé le chercher tout à l'heure. C'est idiot, hein ? Je l'ai dans la poche."
+   },
+   "afterwards": {
+    "full": "Damien a tout dit : le deuxième stylo jamais retiré, sa peur, et ce café chez une patiente. Il a demandé que sa fille l'apprenne par lui.",
+    "partial": "Damien a fini par parler du deuxième stylo. Il a dit : « Écrivez-le. Je veux que ce soit écrit. »",
+    "silent": "Damien s'est tu, puis il est remonté s'asseoir près du lit, sa blouse sur les genoux."
+   }
+  },
+  {
+   "suspect": "s_maeva",
+   "opening": {
+    "gesture": "Elle garde sa doudoune fermée jusqu'au menton.",
+    "text": "C'est la première fois que je viens dans une gendarmerie. Je dois dire quoi ?"
+   },
+   "statements": [
+    {
+     "id": "s_maeva_1",
+     "statement": {
+      "gesture": "Elle parle vite.",
+      "text": "Avec Nadège, y a jamais eu d'histoire d'argent. Elle est super."
+     },
+     "pieces": [
+      "message:m_maeva_60",
+      "message:m_maeva_menace",
+      "mail:mail_paie",
+      "calendar:c7_paye",
+      "browser:w7_06"
+     ],
+     "reaction": {
+      "gesture": "Ses joues rougissent.",
+      "text": "Soixante heures ! J'ai un loyer, moi. J'ai écrit ça énervée, dans le bus, et après j'ai eu honte toute la soirée."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "Super, vraiment."
+     },
+     "unchallenged": {
+      "gesture": "Elle tire sur sa fermeture.",
+      "text": "Elle m'appelle « ma grande »."
+     }
+    },
+    {
+     "id": "s_maeva_2",
+     "statement": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Sa sacoche ? Je sais même pas à quoi elle ressemble."
+     },
+     "pieces": [
+      "message:m_maeva_sacoche",
+      "photo:p_etabli",
+      "photoInfo:p_etabli",
+      "photo:p_fourgon",
+      "photoInfo:p_fourgon"
+     ],
+     "reaction": {
+      "gesture": "Elle ouvre de grands yeux.",
+      "text": "Ah. Celle en toile. Je l'ai mise à l'abri lundi, il pleuvait. J'ai pas regardé dedans, je vous jure."
+     },
+     "otherwise": {
+      "gesture": "Elle souffle.",
+      "text": "Elle a plein de sacs, Nadège."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde ses chaussures.",
+      "text": "Je touche pas aux affaires des autres."
+     }
+    },
+    {
+     "id": "s_maeva_3",
+     "statement": {
+      "gesture": "Elle se tient bien droite.",
+      "text": "Le marché, nickel. Tout vendu, tout noté dans le cahier."
+     },
+     "pieces": [
+      "photo:p_ales",
+      "photoInfo:p_ales",
+      "message:m_maeva_ales",
+      "message:m_maeva_voice",
+      "calendar:c7_ales"
+     ],
+     "reaction": {
+      "gesture": "Elle se tortille sur sa chaise.",
+      "text": "Bon… j'ai pris deux pots pour ma mère. Je les ai pas notés. Je me suis dit que ça faisait une heure sup."
+     },
+     "otherwise": {
+      "gesture": "Elle sourit, fière.",
+      "text": "Cent quarante pots. Record."
+     },
+     "unchallenged": {
+      "gesture": "Elle se frotte les mains.",
+      "text": "Il faisait trois degrés."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève d'un bond.",
+    "text": "Je veux appeler ma mère. Et un avocat, si ça se fait."
+   },
+   "closing": {
+    "gesture": "Elle renifle.",
+    "text": "Elle m'avait promis pour vendredi. Je m'en fiche, de vendredi. Qu'elle se réveille."
+   },
+   "afterwards": {
+    "full": "Maëva a tout dit : la colère, les soixante heures, et deux pots de miel pas notés. Elle a voulu les rembourser tout de suite, en pièces.",
+    "partial": "Maëva a reconnu sa colère. Les deux pots de miel, elle les a rapportés le lendemain, sans explication.",
+    "silent": "Maëva n'a plus rien dit. Sa mère est venue la chercher."
+   }
+  },
+  {
+   "suspect": "s_hubert",
+   "opening": {
+    "gesture": "Il refuse de s'asseoir, puis s'assoit.",
+    "text": "J'ai un camping à ouvrir. Faites court."
+   },
+   "statements": [
+    {
+     "id": "s_hubert_1",
+     "statement": {
+      "gesture": "Il croise les bras.",
+      "text": "J'ai rien contre elle. Entre voisins, on se parle poliment."
+     },
+     "pieces": [
+      "message:m_hubert_menace",
+      "message:m_hubert_loi",
+      "message:m_hubert_gamin",
+      "message:m_hubert_soigne"
+     ],
+     "reaction": {
+      "gesture": "Il grogne.",
+      "text": "Bon, poliment, c'est vite dit. « M'en occuper », ça voulait dire la mairie. J'allais écrire à la mairie !"
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Poliment. Voilà."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde sa montre.",
+      "text": "On se dit bonjour. C'est déjà bien."
+     }
+    },
+    {
+     "id": "s_hubert_2",
+     "statement": {
+      "gesture": "Il ne bouge pas.",
+      "text": "Mardi matin, je conduisais. Tout seul, tranquille, comme j'aime."
+     },
+     "pieces": [
+      "message:m_car_hubert",
+      "photo:p_car",
+      "photoInfo:p_car",
+      "message:m_car_conduis",
+      "message:m_car_bonnet"
+     ],
+     "reaction": {
+      "gesture": "Ses oreilles rougissent.",
+      "text": "Qui vous a dit, pour Brassens ? C'est les petits qui réclament. Vous allez pas l'écrire, ça ?"
+     },
+     "otherwise": {
+      "gesture": "Il opine.",
+      "text": "Tranquille. Personne m'embête, au volant."
+     },
+     "unchallenged": {
+      "gesture": "Il fixe le mur.",
+      "text": "La route de Meyrueis, faut la connaître."
+     }
+    },
+    {
+     "id": "s_hubert_3",
+     "statement": {
+      "gesture": "Il lève le menton.",
+      "text": "Le miel, moi, j'en mange pas. J'en veux pas chez moi."
+     },
+     "pieces": [
+      "message:m_hubert_cafe",
+      "message:m_lv7_5",
+      "photo:p_ruches",
+      "photoInfo:p_ruches",
+      "message:m_joel_cloture"
+     ],
+     "reaction": {
+      "gesture": "Il regarde ses chaussures.",
+      "text": "J'en vends à l'accueil. Le sien. Je le fais acheter par ma belle-sœur, pour pas qu'elle le sache. Les gens l'adorent."
+     },
+     "otherwise": {
+      "gesture": "Il renifle.",
+      "text": "Trop sucré."
+     },
+     "unchallenged": {
+      "gesture": "Il hausse une épaule.",
+      "text": "Chacun ses goûts."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il remet sa casquette.",
+    "text": "Bon. Mon avocat, et mon camping. Dans cet ordre."
+   },
+   "closing": {
+    "gesture": "Il s'arrête, gêné.",
+    "text": "Dites-lui que le petit bonnet bleu, je l'ai rendu. Non, dites-lui rien. Dites-lui de revenir."
+   },
+   "afterwards": {
+    "full": "Hubert a tout avoué : la mairie, Brassens, et les pots de miel vendus en douce à l'accueil du camping.",
+    "partial": "Hubert a reconnu ses menaces. Il a quand même demandé trois fois comment elle allait.",
+    "silent": "Hubert n'a rien voulu dire. Le lendemain, il réparait la clôture du rucher."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Damien",
+    "text": "Elle est réveillée. Première phrase : « Tu es allé à la pharmacie ? » Oui, mon amour. Oui."
+   },
+   {
+    "kind": "press",
+    "from": "Le Réveil lozérien",
+    "title": "Miel coupé : la miellerie retire 340 pots",
+    "text": "L'apicultrice du causse a prévenu elle-même tous ses points de vente, depuis son lit d'hôpital."
+   },
+   {
+    "kind": "message",
+    "from": "Maëva",
+    "text": "60 heures payées. PLUS deux. elle a dit que c'était pour les pots de ma mère. je suis morte de honte"
+   },
+   {
+    "kind": "message",
+    "from": "Zoé",
+    "text": "on a deux stylos à la maison. un dans la sacoche, un sur le frigo. papa vérifie tous les soirs"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Réveil lozérien",
+    "title": "Florac : l'associé mis en examen se tait",
+    "text": "Il n'a pas dit un mot aux enquêteurs. Nadège C. est sortie du coma jeudi."
+   },
+   {
+    "kind": "message",
+    "from": "Damien",
+    "text": "Elle veut comprendre. Je lui ai dit qu'il ne parlait pas. Elle a dit : « Il n'a jamais su. »"
+   },
+   {
+    "kind": "message",
+    "from": "Hubert Pagès",
+    "text": "J'ai arrosé vos plants de tomates. C'est tout. Répondez pas."
+   },
+   {
+    "kind": "message",
+    "from": "Nadège",
+    "text": "J'aurais posé la question autrement. Je lui aurais demandé comment il dormait."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Réveil lozérien",
+    "title": "Rucher du causse : retour à la case départ",
+    "text": "La personne entendue mardi a été mise hors de cause. Le stylo reste introuvable."
+   },
+   {
+    "kind": "message",
+    "from": "Damien",
+    "text": "Vous vous êtes trompé. Je ne vous en veux pas. Moi aussi, je me suis trompé, depuis février."
+   },
+   {
+    "kind": "message",
+    "from": "Zoé",
+    "text": "elle a bougé les doigts. trouvez qui a fait ça avant qu'elle demande"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Gendarmerie de Florac",
+    "text": "Le contrôle sanitaire a eu lieu ce matin. Sept ruches sur dix-huit étaient vides. Personne ne nous l'avait dit."
+   },
+   {
+    "kind": "message",
+    "from": "Marielle",
+    "text": "Je suis arrivée. Je lui lis les messages du syndicat. Frelons, étiquettes, frelons."
+   },
+   {
+    "kind": "press",
+    "from": "Le Réveil lozérien",
+    "title": "Qui a vidé la poche de l'apicultrice ?",
+    "text": "Le téléphone de Nadège C. n'a pas encore livré tout ce qu'il sait."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_007_ok",
+   "text": "C'est Lacaze. Elle m'a fait goûter son miel. Le vrai. J'en ai mis partout sur le procès-verbal. Merci."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_007_ko",
+   "text": "C'est Lacaze. Un stylo, ça s'envole pas. Quelqu'un sait où il est, et il nous le dit pas. On reprend ?"
+  }
+ }
+}

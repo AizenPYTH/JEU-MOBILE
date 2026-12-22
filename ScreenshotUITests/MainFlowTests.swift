@@ -583,7 +583,7 @@ final class MainFlowTests: XCTestCase {
     // MARK: - The last investigation solved: thanks, share, review
 
     func testThanksAfterTheLastInvestigation() {
-        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005"]
+        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008"]
         startCase()
         concludeFromCarnet()
         choose(element("accuse.suspect.s_emma"))
@@ -837,7 +837,7 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(element("map.pin.pl_quai9").exists, "Le trajet passe par le Quai 9 : il apparaît sur la carte")
     }
 
-    // MARK: - Cases #002–#005: the opening (lock screen) and each case's own phone
+    // MARK: - Cases #002–#008: the opening (lock screen) and each case's own phone
 
     /// A conversation that only exists in that case's phone, and the case's title.
     private let newCases: [(id: String, title: String, conversation: String)] = [
@@ -845,6 +845,9 @@ final class MainFlowTests: XCTestCase {
         ("case_003", "APRÈS LA FÊTE", "c_family"),
         ("case_004", "90 SECONDES", "c_team"),
         ("case_005", "ROUTE DE NUIT", "c_redac"),
+        ("case_006", "À L'HEURE PRÈS", "c_odile"),
+        ("case_007", "LE DEUXIÈME STYLO", "c_choeur"),
+        ("case_008", "SOUS LE MAQUILLAGE", "c_nageurs"),
     ]
 
     func testEveryNewCaseOpensItsOwnPhone() {
@@ -896,6 +899,32 @@ final class MainFlowTests: XCTestCase {
             wait(element("intro.resume"), 10, "reprise proposée pour \(item.id)")
             tap(element("intro.close"), "‹ Bureau", expecting: element("home.resume"))
         }
+    }
+
+    // MARK: - Two seized phones (1.1): the same call, two different times
+
+    func testTwoPhones() {
+        app.launch()
+        bureau(20, "Bureau")
+        openCaseFile("case_006")
+        tapWhenReady(element("intro.start"), "Ouvrir le téléphone")
+        wait(element("opening.view"), 8, "ouverture").tap()
+        wait(element("phone.switch.dev_theo"), 10, "les deux téléphones")
+        dismissUrgentBanner()
+        XCTAssertTrue(element("phone.switch.dev_blanche").isSelected, "Le téléphone de Blanche d'abord")
+        snap("90-deux-telephones-blanche")
+        openApp("phone")
+        wait(element("call.k_a_2231"), 8, "l'appel de 22 h 31")
+        snap("91-appel-blanche")
+        element("phone.home").tap()
+        element("phone.switch.dev_theo").tap()
+        XCTAssertTrue(element("phone.switch.dev_theo").isSelected, "Le téléphone de Théo en main")
+        sleep(1)
+        snap("92-deux-telephones-theo")
+        openApp("phone")
+        wait(element("call.k_b_2151"), 8, "le même appel, à 21 h 51")
+        XCTAssertFalse(element("call.k_a_2231").exists, "Les appels de Blanche restent dans son téléphone")
+        snap("93-appel-theo")
     }
 
     // MARK: - A locked app: the code keypad, every key reachable above the dossier bar

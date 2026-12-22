@@ -287,6 +287,162 @@
         "stability": 0.3,
         "similarity_boost": 0.8
       }
+    },
+    {
+      "id": "brief_006_lacaze",
+      "case": "case_006",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[sighs] C'est Lacaze. Deux téléphones, cette fois. Celui de la mère sent encore la fumée. [tired] Celui du fils, il me l'a tendu sans que je demande. Il avait les mains qui tremblaient. [softly] Prenez votre temps. Enfin… façon de parler.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_007_lacaze",
+      "case": "case_007",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[exhales] C'est Lacaze. Elle élève des abeilles, et une piqûre peut la tuer. Vingt ans que ça dure. [softly] Elle disait que c'était comme vivre au bord de la mer sans savoir nager. [tired] Bon… Cherchez qui a vidé la poche.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_008_lacaze",
+      "case": "case_008",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est Lacaze. J'ai interrogé onze témoins, ce matin. Deux homards, un curé, trois mariées à moustache. [exhales] Personne sait à qui il parlait. Moi non plus, d'ailleurs. [softly] Commencez par le téléphone, lui au moins il est pas déguisé.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_006_ok",
+      "case": "case_006",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. Elle a ouvert les yeux, et elle a demandé l'heure. [warmly] J'ai regardé ma montre deux fois avant de répondre.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_006_ko",
+      "case": "case_006",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est Lacaze. J'ai les deux téléphones devant moi, côte à côte. [exhales] Y a un truc qui colle pas. [softly] Venez voir.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_007_ok",
+      "case": "case_007",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. Elle m'a fait goûter son miel. Le vrai. [laughs softly] J'en ai mis partout sur le procès-verbal. [warmly] Merci.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_007_ko",
+      "case": "case_007",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est Lacaze. Un stylo, ça s'envole pas. [exhales] Quelqu'un sait où il est, et il nous le dit pas. [softly] On reprend ?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_008_ok",
+      "case": "case_008",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[relieved] C'est Lacaze. La petite est arrivée en marinière, pleine de plumes. [warmly] J'ai jamais vu une mère courir si vite.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_008_ko",
+      "case": "case_008",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "aJ8RRtqcgodjLrJKLb0K",
+      "text": "[tired] C'est Lacaze. Je me suis endormi dans le couloir. [exhales] J'ai rêvé qu'on s'était trompé de porte. [softly] Reprenez, s'il vous plaît.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_006_odile",
+      "case": "case_006",
+      "message": "m_odile_voice",
+      "character": "Odile (voisine de Blanche)",
+      "tone": "voisine âgée, encore essoufflée",
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "text": "[out of breath] Blanche, c'est Odile. [exhales] J'ai ramassé deux violons dans la neige, devant chez toi. Je les ai mis au sec, dans ma salle de bain. [softly] Voilà. Je savais pas quoi faire d'autre.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_007_maeva",
+      "case": "case_007",
+      "message": "m_maeva_voice",
+      "character": "Maëva (saisonnière)",
+      "tone": "elle fait la forte, sa voix lâche",
+      "voice_id": "7VoxpuBC4ZIcnW14yi9m",
+      "text": "[trying to sound strong] Nadège, c'est Maëva. Je sais que t'écoutes pas, là. J'ai tout vendu. Il reste un pot. [voice trembling] Je le garde pour toi, je le vends à personne. [exhales] Voilà. [softly] Réveille-toi, s'il te plaît.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_008_maud",
+      "case": "case_008",
+      "message": "m_maud_voice",
+      "character": "Maud (amie de Justine)",
+      "tone": "elle crie un peu, puis elle devient grave",
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "text": "[loudly] Ju, c'est moi, je suis à dix mètres de toi, mais y a trop de bruit. [serious] Tout à l'heure, tu m'écoutes jusqu'au bout, d'accord ? Même si tu me détestes après. [exhales] Voilà. [forced cheerful] Allez, je retourne danser.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

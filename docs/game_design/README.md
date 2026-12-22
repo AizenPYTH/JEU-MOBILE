@@ -12,6 +12,9 @@ chemin, textes que seule une image impossible pouvait montrer.
 | #003 APRÈS LA FÊTE | 4 → 3 | intermédiaire | e_stairs_photo, e_yellow, e_not_in_bed, e_paul_awake (4) | 89 s |
 | #004 90 SECONDES | 4 → 3 | intermédiaire | e_cue, e_key, e_swap_slot, e_insurance (4) | 79 s |
 | #005 ROUTE DE NUIT | 4,5 → 3,5–4 | intermédiaire + | e_two_juliens, e_signature, e_4x4, e_same_car (4) | 141 s |
+| #006 À L'HEURE PRÈS (1.1) | — → 3 | intermédiaire, deux téléphones | e_buvette, e_stage, e_two_calls, e_violin (4) | 85 s |
+| #007 LE DEUXIÈME STYLO (1.1) | — → 3,5 | intermédiaire + | e_warning, e_lamp, e_pen, e_motive (4) | 151 s |
+| #008 SOUS LE MAQUILLAGE (1.1) | — → 4 | la plus retorse | e_swap, e_tattoo_lie, e_call, e_motive (4) | 96 s |
 
 \* estimation de `CaseAnalysis.minimalPathSeconds` (coûts en temps + lecture), niveau Détective (8 min). Les tests
 exigent que l'essentiel soit visible en moins de la moitié du temps, et que #001 demande le moins de pièces.
@@ -30,5 +33,5 @@ Ce qui a changé partout :
   l'appareil et ce qu'on remarque. Un indice visuel est toujours écrit, de façon neutre.
 
 Le détail par affaire (audit, chemin minimal : essentiels / secondaires / ambiance / fausses pistes / inutiles, liste
-des changements, adaptations photo, risques) : `case_001.md` … `case_005.md`. Solutions, coupables et logique
+des changements, adaptations photo, risques) : `case_001.md` … `case_008.md`. Solutions, coupables et logique
 centrale : inchangés.

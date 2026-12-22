@@ -170,7 +170,7 @@ def main():
     settings = data["settings"]
     entries = [e for e in data["images"] if (not args.case or e["case"] == args.case) and (not args.only or e["id"] in args.only)]
     cases = HERE.parents[1] / "ScreenshotKit/Sources/CaseLibrary/Resources/Cases"
-    photos = {(c, p["id"]): p for c in {e["case"] for e in entries} - {"players"} for p in load(cases / f"{c}.json")["devices"][0]["photos"]}
+    photos = {(c, p["id"]): p for c in {e["case"] for e in entries} - {"players"} for d in load(cases / f"{c}.json")["devices"] for p in d["photos"]}
     for entry in entries:
         entry["source"] = photos.get((entry["case"], entry["id"]), {}).get("source", "camera")
     OUT.mkdir(exist_ok=True)

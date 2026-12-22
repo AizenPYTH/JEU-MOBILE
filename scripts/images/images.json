@@ -16,7 +16,10 @@
       "story_001": "This phone's owner is an office manager: simple centred shots, slightly too warm, taken standing, a bit too much ceiling or floor.",
       "alibi_001": "This phone's owner is a graphic designer: tight, graphic crops, often from above, casual.",
       "alibi_002": "This phone's owner does not care about photos: careless, soft, badly framed, noisy.",
-      "alibi_003": "This phone's owner is a contractor: practical photos taken on the go, one hand, wide lens distortion."
+      "alibi_003": "This phone's owner is a contractor: practical photos taken on the go, one hand, wide lens distortion.",
+      "case_006": "The two phones of this case are ordinary: casual, hurried family shots, slightly crooked.",
+      "case_007": "This phone's owner is a beekeeper in the Cévennes: practical, quick shots, natural light, a bit of dirt on the lens.",
+      "case_008": "This phone's owner is a lifeguard from Dunkirk: cheerful, spontaneous shots, grey northern light."
     }
   },
   "images": [
@@ -1001,6 +1004,391 @@
       "format": "id",
       "prompt": "A French man of 40, a plain-clothes police investigator, fair skin, square face, short brown hair going grey at the temples, brown eyes, thick straight eyebrows, slightly broad nose, three-day salt-and-pepper stubble, solid build, steady and approachable look, closed lips, face to the camera. Overcast daylight in the courtyard of an ordinary French administrative building, blurred grey facade behind, taken by a colleague at eye level. Dark parka over a white shirt. No badge, no weapon, no uniform.",
       "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_scene",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Seen from a front-row seat in a small French municipal hall: an amateur wind band playing on a low stage, everyone in black shirts, music stands, warm stage light. In the second row on the left, a young man with curly brown hair plays the clarinet, his face mostly hidden by the music stand and the instrument. Blurred head of a spectator at the bottom edge, phone zoomed in and grainy.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_violon",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An antique violin, whole and intact, golden-brown varnish, lying on a wooden violin maker's bench among clamps, scrapers and wood shavings, daylight from a window on a winter afternoon. No strings yet, the top freshly glued with two small clamps on the side.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_nancy",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A nearly empty French railway station platform at night in winter, light snow falling under the lamps, a regional train standing with all its lights off. In the foreground on a bench, a small suitcase and an open, empty violin case. No people.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_atelier",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Early morning in a small old violin maker's workshop in the Vosges, still dark outside: several violins without strings hanging from a wire, a lit cast-iron wood stove, a workbench with a lamp, a row of small varnish jars under the window.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_neige",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A small courtyard of an old stone house in a French village under thick fresh snow, morning light, a green metal letter box almost buried, a line of footprints leading to a wooden back door with a small window.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_buvette",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A failed selfie taken at arm's length at the bar of a village hall after a concert: only two hands raising plastic cups of mulled wine in the foreground, one in a black concert shirt sleeve, the other in a grey chunky cable-knit jumper sleeve, no face in the frame, one blurred shoulder. Behind, people standing in coats, trestle tables with white paper tablecloths. Slight motion blur, warm neon light.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_clarinette",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A black clarinet case resting on the seat of a regional bus in winter, the broken clasp held shut with a sticking plaster, a woollen scarf next to it, a misted window with grey light.",
+      "take": 1
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "p_patinoire",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An ice hockey rink during warm-up in a small arena, seen from high in the stands, players skating as tiny blurred figures, plain white boards without any advertising, two paper tickets held in front of the lens showing only their blank backs, cold white light.",
+      "take": 2
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "portrait_martin",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 34, lean, short straight light-brown hair, pale green eyes, clean-shaven with a small shaving nick, shy closed-mouth smile, looking just beside the camera. Outside a village bakery in autumn, grey daylight, taken by a friend from slightly below. Grey corduroy shirt under a navy work apron strap.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "portrait_theo",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 26, curly brown hair falling on the forehead, dark brown eyes, faint moustache, wide amused smile with a chipped tooth. On a train by the window, green fields blurred behind, side daylight, selfie slightly too close. Mustard yellow sweatshirt, headphones around the neck.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "portrait_didier",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 61, broad weathered face, white moustache, blue eyes, flat cap, a sceptical raised eyebrow. On the bank of a pond in spring, soft morning light, taken from across a folding table. Khaki fishing vest over a checked shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_006",
+      "number": "006",
+      "id": "portrait_hortense",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 47, long dark auburn hair in a low bun, high cheekbones, hazel eyes, very composed look, faint smile. In the corridor of an old Paris apartment building near a tall window, soft daylight, three-quarter view. Black turtleneck, small pearl earrings.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_etabli",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Before sunrise, inside a honey maker's shed lit by one lamp: a scratched wooden workbench with a bowl of steaming coffee, a beige canvas shoulder bag lying on its side; its front pocket is open and a yellow plastic tube with a blue cap, the size of a thick marker pen, sticks out of the pocket. Smoker, jars and frames blurred behind.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_fourgon",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The open back of an old white van in early morning light: a metal bee smoker, a folded white beekeeping suit, and the same beige canvas shoulder bag lying flat, its front pocket open, limp and clearly empty. Muddy boots at the edge, a stone farmhouse behind.",
+      "take": 1,
+      "ref": "p_etabli"
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_ales",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A honey stall at an outdoor market in a southern French town just after dawn: rows of unlabelled honey jars under a parasol, a stone fountain behind, a gloved hand holding a paper cup in the foreground, breath visible in the cold air, almost nobody yet.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_car",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Inside a school coach seen from the back seats at dawn, children's woollen hats just visible above the seat backs, no faces; far away at the front the driver seen from behind wearing a beige cap. Through the side window, a small stone bridge with roadworks barriers.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_ruches",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Eighteen painted wooden beehives in two rows on a dry limestone plateau in southern France, grey rocks and yellow grass, October afternoon light, low hills in the distance.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_essaim",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A swarm of bees hanging in a cluster from the branch of a blossoming cherry tree, a wooden ladder against the trunk, an open cardboard box on the grass below, spring light.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_marmotte",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Close view of a white fridge door in a lived-in French home: a small marmot-shaped magnet holding a folded sheet of paper, next to it an old yellowed child's drawing of a bee, a shopping list, slightly blurred.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "p_zoe_piste",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Two pairs of snowshoes planted upright in the snow on a wide windy mountain top, a steel thermos flask between them, pale winter sun, no people.",
+      "take": 1
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "portrait_damien",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 47, short salt-and-pepper hair, tired gentle brown eyes, round metal glasses, clean-shaven, slight smile on one side. On a village square in summer under plane trees, dappled light, taken by a teenager from below. Light blue polo shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "portrait_joel",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 50, tanned lined face, long greying brown hair tied back, short full beard, warm open laugh, blue eyes. In a meadow in spring, hazy afternoon light, taken by a friend at arm's length. Faded green overalls over a white t-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "portrait_maeva",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 23 of mixed heritage, light brown skin, curly black hair in a high bun, nose stud, big playful grin. On a riverside beach of pebbles in spring, bright light, selfie from slightly above. Loose orange crew-neck t-shirt, a braided cord necklace.",
+      "take": 2,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_007",
+      "number": "007",
+      "id": "portrait_hubert",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 62, thin face, grey crew cut, bushy grey eyebrows, thin lips pressed together, looking annoyed to be photographed. In front of a green hedge in overcast light, taken from too close. Beige sleeveless jacket, navy polo shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_masques",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Night, outside a ballroom at the Dunkirk carnival in France, flash photo: two tall women in costume arm in arm, posing, both faces fully covered with thick clownish blue, white and red face paint so they are unrecognisable. The one on the LEFT wears a navy-and-white striped sailor jersey and a hat full of colourful feathers. The one on the RIGHT wears a white wedding dress under a big brown fur coat and raises a hand to the camera: on the inside of that wrist, a small blue tattoo of a swallow is clearly visible.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_bande",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The Dunkirk carnival in a street of brick houses in winter late afternoon: a dense crowd with garish wigs, feather hats, fur coats and small umbrellas on long poles, all faces thickly painted in bright colours and unrecognisable, motion blur, taken from inside the crowd.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_poignet",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "At the edge of an indoor swimming pool, seen from a woman's own point of view: she holds a half-eaten baguette sandwich with both hands over her knees, sleeves pushed up, the inside of both wrists clearly visible, clean bare skin, no tattoo, no watch, no jewellery. Empty tiled stands and lane ropes behind, neon light.",
+      "take": 2
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_urgences",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A French hospital emergency waiting room at night seen by someone sitting: their swollen ankle resting on a plastic chair in front, striped ragged pirate trousers rolled up, one sock missing. On the wall, a plain round clock with hands showing exactly twenty-nine minutes to midnight (11:31), and a poster about hand washing with only drawings.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_fifre",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "On a ballroom stage at night, a brass and fife band in yellow oilskin raincoats playing; in the front row a bearded man in his late twenties with a red woollen hat plays a small wooden fife, his face half hidden by his hands. Heads of the crowd with feathers in the foreground, warm stage lights, grainy.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_fourrure",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A big old brown fur coat on a wooden hanger hooked on the door of a wardrobe in a small bedroom, warm bedside light; one of its buttons has been replaced by a bright red button.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_plage",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The wide flat beach and the sea wall of Malo-les-Bains near Dunkirk on a grey January morning, very low tide, the sea far away, a pair of rubber boots standing on the sand, dog paw prints.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "p_phare",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A small white hatchback car parked in front of a car body repair shop with a brick wall, February light: the front right headlight is brand new and very clear compared to the yellowed left one, and the front right wing is in matt grey primer, not yet painted. The number plate is out of frame.",
+      "take": 1
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "portrait_kevin",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 33, sandy blond hair pushed back, light stubble, grey-blue eyes, small scar in one eyebrow, half-smile a bit too confident. At a bar terrace on a windy day by the sea, taken by a friend from the side. Denim jacket over a black hoodie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "portrait_yohan",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 29, thick dark beard, warm brown eyes, broad nose, long eyelashes, serious but soft expression. In a small garden behind a brick house, evening light, taken by his father slightly crooked. Dark red knitted jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "portrait_quentin",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 35, short dark brown hair with a cowlick, square jaw, dimple when smiling, hazel eyes, friendly relaxed face. At a family lunch table indoors with a window behind, taken across the table, some glasses out of focus. White shirt with rolled-up sleeves.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "portrait_coralie",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 30, athletic, straight platinum-blonde hair in a ponytail, tanned skin, strong eyebrows, direct look, small smile. In front of a tiled wall in bright neutral daylight, taken by a colleague at eye level. Red zip-up sports jacket with no logo.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
     }
   ]
 }
