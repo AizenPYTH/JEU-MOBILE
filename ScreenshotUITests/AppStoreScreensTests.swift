@@ -59,6 +59,12 @@ final class AppStoreScreensTests: XCTestCase {
         openApp("messages")
         tap("conversation.\(conversation)")
         let bubble = element("message.\(message)")
+        if !bubble.waitForExistence(timeout: 5) {
+            // A message arriving at that very moment moves its conversation to the top of the list.
+            snap("retry-ouvrir-\(conversation)")
+            openApp("messages")
+            tap("conversation.\(conversation)")
+        }
         XCTAssertTrue(bubble.waitForExistence(timeout: 6), "Missing: \(message)")
         // The conversation settles first; a live notification can still take the press.
         sleep(1)
