@@ -412,7 +412,7 @@
           "latitude": 48.5601,
           "longitude": 7.7549,
           "revealedBy": [
-            "photo:p3_meinau"
+            "message:m3_b01"
           ]
         }
       ],
@@ -429,17 +429,6 @@
           "details": "Un dimanche matin d'automne, lumière douce."
         },
         {
-          "id": "p3_meinau",
-          "takenAt": "2026-10-31 20:45",
-          "source": "camera",
-          "place": "Strasbourg — stade de la Meinau",
-          "device": "iPhone 15",
-          "scene": "view",
-          "style": "night",
-          "caption": "Les tribunes éclairées du stade, vues d'en haut.",
-          "details": "Un soir de match, avec Baptiste."
-        },
-        {
           "id": "p3_tram",
           "takenAt": "2026-11-05 08:15",
           "source": "camera",
@@ -448,16 +437,6 @@
           "scene": "street_day",
           "caption": "Un tram arrêté à la station Homme de Fer.",
           "details": "Le matin, sous un ciel blanc."
-        },
-        {
-          "id": "p3_cathedrale",
-          "takenAt": "2026-11-08 16:50",
-          "source": "camera",
-          "place": "Strasbourg — place de la Cathédrale",
-          "device": "iPhone 15",
-          "scene": "sunset",
-          "caption": "La cathédrale au crépuscule, la flèche dans un ciel rose.",
-          "details": "Prise un dimanche en fin d'après-midi."
         },
         {
           "id": "p3_simulation",
@@ -472,16 +451,6 @@
             "Montant : 38 000 €",
             "Durée : 84 mois"
           ]
-        },
-        {
-          "id": "p3_echantillons",
-          "takenAt": "2026-11-13 15:00",
-          "source": "camera",
-          "place": "Strasbourg — Krutenau",
-          "device": "iPhone 15",
-          "scene": "office",
-          "caption": "Des échantillons de carrelage alignés sur une table.",
-          "details": "Six carreaux, du gris clair au vert d'eau."
         },
         {
           "id": "p3_chantier",
@@ -512,6 +481,22 @@
           "scene": "street_day",
           "caption": "La place Kléber sous la pluie, pavés luisants.",
           "details": "Métadonnées : 19/11/2026, 15:24, Strasbourg — place Kléber. Prise avec cet iPhone."
+        },
+        {
+          "id": "p3_scr_tram",
+          "takenAt": "2026-11-03 07:52",
+          "source": "screenshot",
+          "scene": "screenshot",
+          "caption": "Capture : info trafic du tram.",
+          "details": "Travaux sur une ligne le week-end.",
+          "lines": [
+            "Info trafic",
+            "Ligne C — travaux",
+            "Samedi 7 et dimanche 8",
+            "Bus de remplacement"
+          ],
+          "style": "screenshot",
+          "device": "iPhone 15"
         }
       ],
       "calendar": [
