@@ -1,0 +1,10 @@
+*{box-sizing:border-box}
+body{margin:0;background:#1b1510;color:#efe7da;font:17px/1.6 Georgia,"Times New Roman",serif}
+header,footer{max-width:680px;margin:0 auto;padding:24px 20px;font:14px/1.6 ui-monospace,Menlo,monospace}
+header a,footer a{color:#d8c6a8;margin-right:16px;display:inline-block}
+main{max-width:680px;margin:0 auto 24px;background:#f4eee2;color:#221d17;padding:36px clamp(20px,6vw,48px)}
+main a{color:#8f2f24}
+h1{font-size:32px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
+h2{font-size:21px;margin:32px 0 8px}
+.logo{width:112px;height:auto;border-radius:22px;display:block;margin:0 0 24px}
+.note{font:14px/1.6 ui-monospace,Menlo,monospace;color:#5b5145}
