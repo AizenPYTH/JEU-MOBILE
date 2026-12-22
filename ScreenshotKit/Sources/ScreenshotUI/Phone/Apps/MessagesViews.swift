@@ -235,7 +235,9 @@ struct ConversationView: View {
 
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: 2) {
+                // Not lazy: opened on its last message, a lazy stack aims with estimated heights and could
+                // show an empty page (small iPhone, large text). A page is 18 messages at most.
+                VStack(spacing: 2) {
                     if game.hasOlderMessages(in: conversationID) {
                         Button {
                             session.perform { $0.loadOlderMessages(in: conversationID) }
@@ -295,7 +297,7 @@ struct ConversationView: View {
                                       spotlight: isCoachTarget,
                                       session: session)
                             .id(visible.id)
-                            .onAppear { session.markSeen(ItemRef(.message, visible.id)) }
+                            .onScreen { session.markSeen(ItemRef(.message, visible.id)) }
                             .overlay(alignment: coachAlignment) {
                                 // A point on the message's top edge, the bubble standing on it (alignment
                                 // guides are lost through the `if`).
@@ -328,7 +330,7 @@ struct ConversationView: View {
                     }
                     if let draft = conversation?.draft {
                         DraftBubble(draft: draft)
-                            .onAppear { session.markSeen(ItemRef(.draft, draft.id)) }
+                            .onScreen { session.markSeen(ItemRef(.draft, draft.id)) }
                             .pinnable(ItemRef(.draft, draft.id), session: session, radius: Theme.Radius.bubble)
                             .id(draft.id)
                     }
@@ -426,6 +428,20 @@ struct ConversationView: View {
         let count = game.visibleMessages(in: conversation.id).count
         if let relation = other?.relation { return L10n.f("messages.meta", relation, count) }
         return L10n.f("messages.metaGroup", conversation.participants.count + 1, count)
+    }
+}
+
+private extension View {
+    /// Runs the action when the row is really on screen, not only laid out further up the page.
+    func onScreen(_ action: @escaping () -> Void) -> some View {
+        background {
+            GeometryReader { row in
+                let visible = row.bounds(of: .scrollView)?.intersects(CGRect(origin: .zero, size: row.size)) ?? true
+                Color.clear.onChange(of: visible, initial: true) { _, isVisible in
+                    if isVisible { action() }
+                }
+            }
+        }
     }
 }
 
