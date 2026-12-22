@@ -751,8 +751,9 @@ final class MainFlowTests: XCTestCase {
         snap("80-niveaux")
 
         // Enquêteur: 15 minutes on the clock.
+        scrollTo(investigator)
         tapWhenReady(investigator, "Enquêteur")
-        XCTAssertTrue(investigator.isSelected)
+        XCTAssertTrue(investigator.isSelected, "15 minutes choisies")
         snap("81-niveau-enqueteur")
         openPhone("Ouvrir le téléphone (Enquêteur)")
         XCTAssertTrue(secondsLeft() > 14 * 60, "Enquêteur démarre à 15:00 (\(secondsLeft()) s)")
