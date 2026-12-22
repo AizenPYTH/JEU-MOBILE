@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.request
 import time
 import urllib.error
 import urllib.request
@@ -143,6 +144,8 @@ def screenshots(app: str, locale: str, folder: str) -> None:
             asc.fail(f"{name} was not accepted.")
 
 
+SITE = "https://aizenpyth.github.io/jeu-mobile/"
+
 # The answers of docs/appstore/APP_STORE_METADATA.md (« Âge »).
 AGE = dict.fromkeys(["advertising", "ageAssurance", "datingAndRelationships", "gambling", "healthOrWellnessTopics", "lootBox",
                      "messagingAndChat", "parentalControls", "sharedLocation", "socialMedia", "socialMediaAgeRestricted",
@@ -163,6 +166,13 @@ def fill(app: str, locale: str, document: str) -> None:
     def cell(title: str) -> str:
         return re.search(r"^\| " + re.escape(title) + r"[^|]*\| `([^`]*)`", text, re.M).group(1)
 
+    # Apple opens these links during review: never write one that does not answer.
+    for path in ["", "confidentialite.html", "assistance.html", "en/index.html", "en/privacy.html", "en/support.html"]:
+        with urllib.request.urlopen(SITE + path, timeout=20) as page:
+            print(page.status, page.url)
+            if "CONCLUDE" not in page.read().decode("utf-8"):
+                asc.fail("Not our page: " + page.url)
+
     problems = []
 
     def patch(what: str, kind: str, id_: str, attributes: dict | None = None, relationships: dict | None = None) -> dict:
@@ -181,11 +191,13 @@ def fill(app: str, locale: str, document: str) -> None:
     patch("version and copyright", "appStoreVersions", version["id"], {"versionString": "1.0.0", "copyright": cell("Copyright")})
     page = next(l for l in call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"] if l["attributes"]["locale"] == locale)
     patch("description, keywords, promotional text", "appStoreVersionLocalizations", page["id"],
-          {"description": block("Description"), "keywords": block("Mots-clés"), "promotionalText": block("Texte promotionnel")})
+          {"description": block("Description"), "keywords": block("Mots-clés"), "promotionalText": block("Texte promotionnel"),
+           "supportUrl": SITE + "assistance.html", "marketingUrl": SITE})
     info = next(i for i in call("GET", f"v1/apps/{app}/appInfos")["data"] if i["attributes"].get("state") in EDITABLE)
     names = next(l for l in call("GET", f"v1/appInfos/{info['id']}/appInfoLocalizations")["data"] if l["attributes"]["locale"] == locale)
     patch("name", "appInfoLocalizations", names["id"], {"name": cell("Nom")})
     patch("subtitle", "appInfoLocalizations", names["id"], {"subtitle": cell("Sous-titre")})
+    patch("privacy link", "appInfoLocalizations", names["id"], {"privacyPolicyUrl": SITE + "confidentialite.html"})
     patch("categories", "appInfos", info["id"], relationships={
         name: {"data": {"type": "appCategories", "id": value}} for name, value in
         [("primaryCategory", "GAMES"), ("primarySubcategoryOne", "GAMES_PUZZLE"), ("primarySubcategoryTwo", "GAMES_ADVENTURE")]})
