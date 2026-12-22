@@ -751,23 +751,32 @@ struct SuspectSheet: View {
     /// The player's own ticks (never checked by the game).
     var marks: [SuspectMark] = []
 
+    private var nameText: some View {
+        Text(name)
+            .font(Trace.Fonts.notebookName)
+            .foregroundStyle(Trace.Colors.ink)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder private var ageText: some View {
+        if let age = suspect.age {
+            Text(L10n.f("suspect.ageShort", age))
+                .font(Trace.Fonts.fieldValue)
+                .foregroundStyle(Trace.Colors.ink2)
+                .lineLimit(1)
+        }
+    }
+
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             IDPhoto(contact: contact, width: 78, height: 98, stapled: true)
                 .padding(.top, 4)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(name)
-                        .font(Trace.Fonts.notebookName)
-                        .foregroundStyle(Trace.Colors.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let age = suspect.age {
-                        Text(L10n.f("suspect.ageShort", age))
-                            .font(Trace.Fonts.fieldValue)
-                            .foregroundStyle(Trace.Colors.ink2)
-                            .lineLimit(1)
-                    }
+                // The age goes under the name when both do not fit on one line: a name is never cut.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) { nameText; ageText }
+                    VStack(alignment: .leading, spacing: 2) { nameText; ageText }
                 }
                 Text(suspect.role)
                     .font(Trace.Fonts.callout)

@@ -8,6 +8,7 @@ contact detail. Nothing is ever submitted to Apple's review from here.
   asc_listing.py screenshots <app-id> <locale> <folder>   (does nothing when the listing already has some)
   asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
   asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
+  asc_listing.py build <app-id> <build-number> <minutes>   (waits for Apple's processing, then chooses it)
 """
 import hashlib
 import json
@@ -247,5 +248,25 @@ def manual(app: str) -> None:
     print("release:", done["data"]["attributes"]["releaseType"], done["data"]["attributes"].get("earliestReleaseDate"))
 
 
+def choose_build(app: str, number: str, minutes: str) -> None:
+    """Waits until Apple has processed the build, then attaches it to the editable version. Submits nothing."""
+    version = version_of(app)
+    limit = time.time() + 60 * int(minutes)
+    while True:
+        found = call("GET", f"v1/builds?filter[app]={app}&filter[version]={number}&include=preReleaseVersion").get("data", [])
+        state = found[0]["attributes"]["processingState"] if found else "not listed yet"
+        print("Build", number, state, flush=True)
+        if state == "VALID":
+            break
+        if state in ("FAILED", "INVALID") or time.time() > limit:
+            asc.fail(f"Build {number}: {state}")
+        time.sleep(30)
+    done = call("PATCH", f"v1/appStoreVersions/{version['id']}/relationships/build", {"data": {"type": "builds", "id": found[0]["id"]}})
+    if "error" in done:
+        asc.fail(done["error"])
+    chosen = call("GET", f"v1/appStoreVersions/{version['id']}/build")["data"]["attributes"]["version"]
+    print("Attached to version", version["attributes"]["versionString"] + ":", chosen)
+
+
 if __name__ == "__main__":
-    {"manual": manual, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"build": choose_build, "manual": manual, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
