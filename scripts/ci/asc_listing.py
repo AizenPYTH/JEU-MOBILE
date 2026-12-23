@@ -2,13 +2,15 @@
 """The App Store listing: reads what is filled in, chooses the build, and puts the screenshots of docs/appstore/screenshots.
 
 Same credentials as asc.py. The logs are public: only states and yes/no are printed, never a
-contact detail. Nothing is ever submitted to Apple's review from here.
+contact detail. Only « submit » sends a version to Apple's review, when the developer has asked for it.
 
   asc_listing.py status <app-id>
   asc_listing.py screenshots <app-id> <locale> <folder> [replace]   (without « replace », does nothing when the listing already has some)
   asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
   asc_listing.py version <app-id>   (the version being prepared takes this branch's number, before its first release)
   asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
+  asc_listing.py automatic <app-id>   (the approved version goes on sale by itself)
+  asc_listing.py submit <app-id> <build-number>   (this branch's version, with that build and no other, goes to review)
   asc_listing.py build <app-id> <build-number> <minutes>   (waits for Apple's processing, then chooses it)
 """
 import hashlib
@@ -44,7 +46,7 @@ def call(method: str, path: str, body: dict | None = None):
         return {"error": f"{error.code} {details}"}
 
 
-def version_of(app: str) -> dict:
+def version_of(app: str, reading: bool = False) -> dict:
     found = call("GET", f"v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10")
     if "error" in found:
         asc.fail(found["error"])
@@ -53,6 +55,8 @@ def version_of(app: str) -> dict:
         print(f"Version {a['versionString']}: {a.get('appStoreState')} / {a.get('appVersionState')}, release {a.get('releaseType')}, copyright {a.get('copyright')}")
     editable = [v for v in found["data"] if a_state(v) in EDITABLE]
     if not editable:
+        if reading and found["data"]:
+            return found["data"][0]
         asc.fail("No version of the app can be edited.")
     return editable[0]
 
@@ -68,7 +72,7 @@ def filled(attributes: dict, keys: list[str]) -> str:
 def status(app: str) -> None:
     info = call("GET", f"v1/apps/{app}")["data"]["attributes"]
     print("App:", info["name"], "| primary language", info["primaryLocale"], "| content rights", info.get("contentRightsDeclaration"))
-    version = version_of(app)
+    version = version_of(app, reading=True)
     vid = version["id"]
     for loc in call("GET", f"v1/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]:
         print(f"[{loc['attributes']['locale']}]", filled(loc["attributes"], ["description", "keywords", "promotionalText", "supportUrl", "marketingUrl", "whatsNew"]))
@@ -128,7 +132,10 @@ def status(app: str) -> None:
 
 
 def screenshots(app: str, locale: str, folder: str, mode: str = "") -> None:
-    version = version_of(app)
+    version = version_of(app, reading=True)
+    if a_state(version) not in EDITABLE:
+        print("The version is with Apple: screenshots left as they are.")
+        return
     locales = call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]
     match = [l for l in locales if l["attributes"]["locale"] == locale]
     if not match:
@@ -291,6 +298,49 @@ def manual(app: str) -> None:
     print("release:", done["data"]["attributes"]["releaseType"], done["data"]["attributes"].get("earliestReleaseDate"))
 
 
+def automatic(app: str) -> None:
+    """Once approved, the version goes on sale by itself."""
+    version = version_of(app)
+    done = call("PATCH", f"v1/appStoreVersions/{version['id']}", {"data": {"type": "appStoreVersions", "id": version["id"],
+                "attributes": {"releaseType": "AFTER_APPROVAL", "earliestReleaseDate": None}}})
+    if "error" in done:
+        asc.fail(done["error"])
+    print("release:", done["data"]["attributes"]["releaseType"])
+
+
+def submit(app: str, number: str) -> None:
+    """Sends this branch's version to Apple's review, only with the build named."""
+    version, mine = version_of(app), branch_version()
+    if version["attributes"]["versionString"] != mine:
+        asc.fail(f"The version being prepared is {version['attributes']['versionString']}, not {mine}: nothing submitted.")
+    chosen = (call("GET", f"v1/appStoreVersions/{version['id']}/build").get("data") or {}).get("attributes", {}).get("version")
+    if chosen != number:
+        asc.fail(f"The build on the page is {chosen}, not {number}: nothing submitted.")
+    before = call("GET", f"v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&limit=10")
+    if "error" in before:
+        asc.fail(before["error"])
+    # A draft left by an earlier try is taken up again: Apple allows only one.
+    drafts = [x for x in before["data"] if x["attributes"].get("state") == "READY_FOR_REVIEW"]
+    if drafts:
+        sid = drafts[0]["id"]
+    else:
+        made = call("POST", "v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                    "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+        if "error" in made:
+            asc.fail(made["error"])
+        sid = made["data"]["id"]
+    if not call("GET", f"v1/reviewSubmissions/{sid}/items").get("data"):
+        item = call("POST", "v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+                    "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
+                    "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
+        if "error" in item:
+            asc.fail("Not ready for review: " + item["error"])
+    sent = call("PATCH", f"v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
+    if "error" in sent:
+        asc.fail("Not submitted: " + sent["error"])
+    print("Submitted to review:", mine, number, sent["data"]["attributes"].get("state"), sent["data"]["attributes"].get("submittedDate"))
+
+
 def choose_build(app: str, number: str, minutes: str) -> None:
     """Waits until Apple has processed the build, then attaches it to the editable version. Submits nothing."""
     version = version_of(app)
@@ -312,4 +362,4 @@ def choose_build(app: str, number: str, minutes: str) -> None:
 
 
 if __name__ == "__main__":
-    {"build": choose_build, "version": set_version, "manual": manual, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
