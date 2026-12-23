@@ -7,7 +7,7 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - [x] 2. L'affaire du jour (60 défis)
 - [x] 3. Le téléphone vivant
 - [x] 4. Et après ? (épilogues, phrases de Lacaze)
-- [x] 5. Enquêtes #006, #007, #008 (écrites, illustrées, sonorisées ; interface pas encore passée sur un Mac)
+- [x] 5. Enquêtes #006, #007, #008 (écrites, illustrées, sonorisées, passées sur iPhone)
 - [ ] Contrôle final, textes App Store, version 1.1.0, TestFlight
 
 ## Choix notés
