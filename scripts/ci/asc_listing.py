@@ -5,7 +5,7 @@ Same credentials as asc.py. The logs are public: only states and yes/no are prin
 contact detail. Nothing is ever submitted to Apple's review from here.
 
   asc_listing.py status <app-id>
-  asc_listing.py screenshots <app-id> <locale> <folder>   (does nothing when the listing already has some)
+  asc_listing.py screenshots <app-id> <locale> <folder> [replace]   (without « replace », does nothing when the listing already has some)
   asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
   asc_listing.py version <app-id>   (the version being prepared takes this branch's number, before its first release)
   asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
@@ -120,7 +120,7 @@ def status(app: str) -> None:
         print("Build", a["version"], a["processingState"], "expired" if a["expired"] else "valid", a["uploadedDate"], "| encryption", a.get("usesNonExemptEncryption"))
 
 
-def screenshots(app: str, locale: str, folder: str) -> None:
+def screenshots(app: str, locale: str, folder: str, mode: str = "") -> None:
     version = version_of(app)
     locales = call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]
     match = [l for l in locales if l["attributes"]["locale"] == locale]
@@ -132,7 +132,10 @@ def screenshots(app: str, locale: str, folder: str) -> None:
     if sets:
         sid = sets[0]["id"]
         there = call("GET", f"v1/appScreenshotSets/{sid}/appScreenshots")["data"]
-        if there:
+        if there and mode == "replace":
+            for old in there:
+                print("taken off", old["attributes"]["fileName"], call("DELETE", f"v1/appScreenshots/{old['id']}").get("error", "ok"))
+        elif there:
             print("Already there, nothing changed: " + ", ".join(s["attributes"]["fileName"] for s in there))
             return
     else:
