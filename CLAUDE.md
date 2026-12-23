@@ -121,6 +121,9 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 
 ## La 1.1 (branche `release/1.1`, suivi dans docs/SUIVI_1_1.md)
 
+**Première version publiée (décision du porteur de projet, 23 décembre 2026)** : la 1.0.0 ne sort pas, `release/1.0` est
+arrêtée. La fiche App Store se met à jour depuis `release/1.1`. Pas de musique dans le jeu : voix, bruits et logo seulement.
+
 - **La Confrontation** (`confrontations`, `ConfrontationExchange.swift`, `ConfrontationView`) : entre « Qui est
   responsable ? » et la vérification, chrono arrêté. 3 déclarations, une pièce du Carnet ou « Laisser passer » ; deux
   erreurs = avocat. Même mise en scène pour tous, aucun jugement à l'écran, aucun effet sur la note. « Revenir au

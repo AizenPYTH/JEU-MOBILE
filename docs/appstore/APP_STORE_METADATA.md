@@ -1,4 +1,6 @@
-# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.0
+# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.1
+
+Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décembre 2026 ; la 1.0.0 ne sort pas).
 
 À copier tel quel. ✓ = vérifié dans le projet. ☐ = à faire par le porteur de projet dans App Store Connect.
 
@@ -10,7 +12,7 @@
 | Sous-titre (30 max) | `Fouillez. Croisez. Concluez.` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 1.0.0 ✓ |
+| Version | 1.1.0 ✓ |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
@@ -29,7 +31,7 @@ détective,mystère,téléphone,indices,suspect,alibi,polar,énigme,investigatio
 ## Texte promotionnel (170 max)
 
 ```
-Un téléphone, quelques minutes, un responsable à désigner. 5 enquêtes, 3 alibis à vérifier et un mode Histoire. Sans pub, sans achat intégré, sans compte.
+Fouillez un téléphone, affrontez votre suspect. 8 enquêtes, 3 alibis, un mode Histoire et un défi d'une minute chaque jour. Sans pub, sans achat intégré, sans compte.
 ```
 
 ## Description (4000 max)
@@ -47,7 +49,9 @@ LE JEU NE CONCLUT JAMAIS À VOTRE PLACE
 Versez au dossier ce qui vous semble important, reliez les pièces aux suspects, puis concluez. Si vous vous trompez, le rapport vous dit ce que vous aviez vu juste et ce que vous avez manqué. La solution n'est montrée que si vous la demandez.
 
 DANS LE JEU
-• 5 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
+• 8 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
+• LA CONFRONTATION : face à votre suspect, avec les pièces que vous avez trouvées
+• L'AFFAIRE DU JOUR : un défi d'une minute, le même pour tout le monde
 • 3 vérifications ALIBI : une personne, une déclaration, vraie ou fausse ?
 • Un mode HISTOIRE en 2 chapitres
 • Un proche de la victime qui vous écrit pendant l'enquête
@@ -70,13 +74,15 @@ Première version.
 ```
 CONCLUDE: ENQUÊTES is a single-player investigation game. The whole game takes place inside a FICTIONAL phone interface: the messages, contacts, photos, calls, mails and locations shown are written for the game. The app never reads the user's own messages, photos, contacts or location. The only permission it asks for, once, on the first launch, is notifications; it is optional and can be changed in the game's settings.
 
-No account, no sign-in, no in-app purchase, no ads, no third-party SDK, no server. All modes (Investigations, Alibi, Story) are open from the first launch.
+No account, no sign-in, no in-app purchase, no ads, no third-party SDK, no server. All modes (Investigations, daily puzzle, Alibi, Story) are open from the first launch.
 
-Notifications are local reminders scheduled on the device: one investigation left open, or the next case. One a day at most, two in all after the player leaves, then none. No push server, no token, no advertising.
+Notifications are local reminders scheduled on the device: an investigation left open, the next case, or the day's puzzle. One a day at most for a week after the player leaves, then none. No push server, no token, no advertising.
+
+After choosing a suspect, a short optional text exchange with that suspect ("La Confrontation") can be passed and has no effect on the score. The one-minute daily puzzle is chosen from the device's date, offline.
 
 How to test in two minutes: launch the app, answer the notification question as you like, tap "Ouvrir le dossier", then "Examiner le téléphone", tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
 
-Fictional images were generated with an AI tool for the game; no real person is depicted. The cases are in French; the interface also exists in English.
+Fictional images and voices were generated with AI tools for the game; no real person is depicted or imitated. The cases are in French; the interface also exists in English.
 ```
 
 ## Confidentialité (« App Privacy »)

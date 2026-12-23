@@ -7,6 +7,7 @@ contact detail. Nothing is ever submitted to Apple's review from here.
   asc_listing.py status <app-id>
   asc_listing.py screenshots <app-id> <locale> <folder>   (does nothing when the listing already has some)
   asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
+  asc_listing.py version <app-id>   (the version being prepared takes this branch's number, before its first release)
   asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
   asc_listing.py build <app-id> <build-number> <minutes>   (waits for Apple's processing, then chooses it)
 """
@@ -182,6 +183,29 @@ AGE |= dict.fromkeys(["alcoholTobaccoOrDrugUseOrReferences", "horrorOrFearThemes
                       "profanityOrCrudeHumor", "violenceRealistic"], "INFREQUENT_OR_MILD")
 
 
+def branch_version() -> str:
+    config = (Path(__file__).parents[2] / "Configs/Screenshot.xcconfig").read_text()
+    return re.search(r"^MARKETING_VERSION = (\S+)", config, re.M).group(1)
+
+
+def set_version(app: str) -> None:
+    """The version being prepared takes this branch's number; a build of another number has to leave it first."""
+    version, mine = version_of(app), branch_version()
+    if version["attributes"]["versionString"] == mine:
+        print("Already", mine)
+        return
+    path = f"v1/appStoreVersions/{version['id']}"
+    body = {"data": {"type": "appStoreVersions", "id": version["id"], "attributes": {"versionString": mine}}}
+    done = call("PATCH", path, body)
+    if "error" in done:
+        print("First try:", done["error"])
+        print("Build taken off:", call("PATCH", path + "/relationships/build", {"data": None}).get("error", "ok"))
+        done = call("PATCH", path, body)
+    if "error" in done:
+        asc.fail(done["error"])
+    print("Version being prepared:", done["data"]["attributes"]["versionString"])
+
+
 def fill(app: str, locale: str, document: str) -> None:
     text = open(document, encoding="utf-8").read()
 
@@ -214,7 +238,7 @@ def fill(app: str, locale: str, document: str) -> None:
 
     version = version_of(app)
     # Never write this branch's texts on the listing of another version (the 1.0 while it is being released).
-    mine = re.search(r"^MARKETING_VERSION = (\S+)", (Path(__file__).parents[2] / "Configs/Screenshot.xcconfig").read_text(), re.M).group(1)
+    mine = branch_version()
     if version["attributes"]["versionString"] != mine:
         asc.fail(f"The listing being edited is {version['attributes']['versionString']}, this branch is {mine}: nothing written.")
     patch("version and copyright", "appStoreVersions", version["id"], {"copyright": cell("Copyright")})
@@ -232,7 +256,11 @@ def fill(app: str, locale: str, document: str) -> None:
         [("primaryCategory", "GAMES"), ("primarySubcategoryOne", "GAMES_PUZZLE"), ("primarySubcategoryTwo", "GAMES_ADVENTURE")]})
     age = call("GET", f"v1/appInfos/{info['id']}/ageRatingDeclaration")["data"]
     patch("age answers", "ageRatingDeclarations", age["id"], {k: v for k, v in AGE.items() if k in age["attributes"]})
-    if not call("GET", f"v1/appStoreVersions/{version['id']}/appStoreReviewDetail").get("data"):
+    review = call("GET", f"v1/appStoreVersions/{version['id']}/appStoreReviewDetail").get("data")
+    if review:
+        # The notes only: the contact is the developer's own.
+        patch("review notes", "appStoreReviewDetails", review["id"], {"notes": block("Notes pour l'équipe")})
+    else:
         made = call("POST", "v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails",
                     "attributes": {"notes": block("Notes pour l'équipe"), "demoAccountRequired": False},
                     "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
@@ -274,4 +302,4 @@ def choose_build(app: str, number: str, minutes: str) -> None:
 
 
 if __name__ == "__main__":
-    {"build": choose_build, "manual": manual, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"build": choose_build, "version": set_version, "manual": manual, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
