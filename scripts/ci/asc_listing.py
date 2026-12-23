@@ -114,7 +114,7 @@ def status(app: str) -> None:
     print("Accessibility labels:", (lambda r: r.get("error") or [x["attributes"] for x in r["data"]])(call("GET", f"v1/apps/{app}/accessibilityDeclarations")))
     for v in call("GET", f"v1/apps/{app}/appStoreVersions?limit=1").get("data", []):
         print("Version details:", {k: v["attributes"].get(k) for k in ["downloadable", "earliestReleaseDate", "usesIdfa", "reviewType"]})
-    # What Apple made of the last uploads, with its reasons when one is refused.
+    # What Apple made of the last uploads (it can take over 20 min), with its reasons when one is refused.
     uploads = call("GET", f"v1/apps/{app}/buildUploads?limit=5&sort=-uploadedDate")
     for u in uploads.get("data", []):
         x = u["attributes"]

@@ -12,7 +12,9 @@ Où reprendre si le travail s'arrête : la première étape non cochée. Un comm
       Remplacé par le 41.1 (tous les modes ouverts, rappels, portraits), accepté par Apple le même jour.
 - [x] La 1.1.0 est la première version publiée, la 1.0.0 ne sort pas (décision du porteur de projet, 23 décembre 2026).
       Fiche App Store en 1.1.0 : textes, notes, cinq images, build 41.1, sortie manuelle. Rien n'est soumis.
-- [ ] Rejouer testChallengeLevelsAndReplay et testLargeText (série 51310560506). La série complète 51282938023 : 21 sur 22.
+- [x] Série complète 51282938023 : 21 sur 22 ; testChallengeLevelsAndReplay rejoué seul, vert (51310560506).
+- [ ] testLargeText a trouvé un défaut : le bandeau d'un appel couvrait les icônes 8 s et avalait les touchers. Corrigé dans le
+      build 42.1 (envoyé) ; à associer à la fiche quand la série 51320245664 est verte.
 - [ ] Par le porteur de projet : l'essai sur iPhone, l'écoute des voix, puis « Soumettre ».
 
 ## Choix notés

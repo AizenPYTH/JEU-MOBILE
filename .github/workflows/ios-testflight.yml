@@ -282,7 +282,7 @@ jobs:
           export ASC_KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
           # Waits (up to 20 min) until App Store Connect lists the build; fails if it never shows up
           # or if Apple marks it FAILED / INVALID.
-          python3 scripts/ci/asc.py wait-build "${{ steps.asc.outputs.app_id }}" "${{ steps.version.outputs.build_number }}" 20
+          python3 scripts/ci/asc.py wait-build "${{ steps.asc.outputs.app_id }}" "${{ steps.version.outputs.build_number }}" 45
           {
             echo "### Build ${{ steps.version.outputs.build_number }} received by App Store Connect"
             echo "Bundle \`${{ steps.signing.outputs.bundle_id }}\` · version ${{ steps.ipa.outputs.version }}."
