@@ -17,6 +17,9 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - AVEUX COMPLETS = 3 bonnes pièces ; PARTIELS = 1 ou 2 ; SILENCE = aucune, ou deux erreurs. Pour un innocent, l'aveu est
   celui de son petit secret.
 - « Revenir au dossier » n'est proposé que s'il reste du temps, à tous les suspects de la même façon.
+- 23 décembre 2026, demandé par le porteur de projet après son essai : tous les modes ouverts dès la première entrée (l'affaire
+  du jour a son onglet « Défi »), autorisation des notifications demandée une fois à l'arrivée au Bureau, rappels locaux à 18 h 30
+  (un par jour au plus, une semaine, puis silence), interrupteur dans Paramètres. Mêmes changements dans la 1.0, sans le défi.
 - « Maintenir l'accusation » contient un mot banni de l'interface : permis pour ce seul bouton, demandé par le porteur.
 - L'affaire du jour : chronologie au toucher (1, 2, 3…) plutôt qu'en glissant, plus simple sur petit iPhone et VoiceOver.
   Après un essai raté, on dit combien de pièces ou de chiffres sont à leur place, jamais lesquels.

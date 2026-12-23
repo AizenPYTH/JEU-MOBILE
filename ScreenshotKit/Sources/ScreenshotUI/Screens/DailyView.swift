@@ -38,16 +38,15 @@ private extension DailyPiece.Kind {
     }
 }
 
-// MARK: - The Bureau's card
+// MARK: - The Bureau's folder
 
-/// A sheet on the desk: « L'AFFAIRE DU JOUR », today's title, the days in a row. Quiet: no badge,
-/// no reminder.
-struct DailyCard: View {
+/// The folder of the « Défi » tab: « L'AFFAIRE DU JOUR », today's title, the days in a row, one button.
+struct DailyFolder: View {
     let today: DailyToday
-    let action: () -> Void
+    let onOpen: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(L10n.f("daily.kicker", today.number)).fieldLabel(Trace.Colors.red)
                 Text(today.challenge.title)
@@ -63,12 +62,20 @@ struct DailyCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
             .paper(Trace.Colors.paperCard)
-            .contentShape(Rectangle())
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("daily.card")
+            Text(L10n.t("daily.promise"))
+                .font(Trace.Fonts.body)
+                .foregroundStyle(Trace.Colors.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(L10n.t(today.play.isOver ? "daily.again" : "daily.open"), action: onOpen)
+                .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true))
+                .accessibilityIdentifier("daily.open")
         }
-        .buttonStyle(PressableStyle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("daily.card")
+        .frame(minHeight: 280, alignment: .top)
+        .folderBody()
+        .accessibilityElement(children: .contain)
     }
 
     private var line: String {

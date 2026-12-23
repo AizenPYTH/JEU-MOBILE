@@ -117,11 +117,13 @@ enum PlayerStore {
 
     static var assignedDate: Date? { UserDefaults.standard.object(forKey: assignedDateKey) as? Date }
 
-    /// Screen 12 is due (once): case #001 solved, or failed twice, or filed anyway.
-    static func assignmentDue(attempts: [Attempt], firstCaseID: String, filedAnyway: Bool) -> Bool {
+    /// Screen 12 is due (once): a first investigation solved, or failed twice, or filed anyway. Any of
+    /// them: the player starts where they like.
+    static func assignmentDue(attempts: [Attempt], caseIDs: Set<String>, filedAnyway: Bool) -> Bool {
         guard !isAssigned else { return false }
-        let first = attempts.filter { $0.caseID == firstCaseID }
-        return filedAnyway || first.contains { $0.solved } || first.filter { !$0.solved }.count >= 2
+        let played = attempts.filter { caseIDs.contains($0.caseID) }
+        return filedAnyway || played.contains { $0.solved }
+            || Dictionary(grouping: played, by: \.caseID).values.contains { $0.count >= 2 }
     }
 
     static func reset() {

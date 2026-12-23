@@ -3,7 +3,7 @@ import XCTest
 /// Plays CONCLUDE : ENQUÊTES on a simulator, like a player would, and keeps a screenshot of every
 /// step (published by CI on the `ci/ui-screenshots` branch).
 ///
-/// First launch (1.0): Lancement → one screen → ouverture → téléphone with its tips → « + Verser au
+/// First launch: Lancement → the Bureau, every mode open → dossier → ouverture → téléphone with its tips → « + Verser au
 /// dossier » → Carnet → conclure → vérification → rapport → Qui enquête ? → affectation → Bureau. Then, as a returning player: the apps, the search, pause and
 /// resume, the challenge levels, the map, the opening of cases #002–#005, time up and a wrong
 /// conclusion with « Reprendre l'enquête ».
@@ -344,31 +344,33 @@ final class MainFlowTests: XCTestCase {
         app.launch()
         snap("F00-studio")
 
-        // One screen: the context, the mission, one button. One tap to the phone of #001.
-        wait(element("first.view"), 20, "premier écran")
-        let start = wait(element("first.start"), 8, "[Ouvrir son téléphone]")
+        // The Bureau at once: the three modes, all of them open, and #001 on the desk.
+        wait(element("mode.investigations"), 20, "Bureau au premier lancement")
         XCTAssertFalse(element("who.continue").exists, "Le choix de l'enquêteur vient après la première affaire")
-        XCTAssertTrue(element("briefing.voice").exists, "Le vocal de Lacaze est sur la feuille")
-        tapWhenReady(element("briefing.read"), "Lire le texte")
-        XCTAssertTrue(element("briefing.text").waitForExistence(timeout: 3), "Le texte du vocal")
-        snap("F01a-vocal-lacaze")
-        tapWhenReady(element("briefing.read"), "Masquer le texte")
-        // The time can be chosen here, without an extra tap: 8 minutes unless the player asks for more.
-        XCTAssertTrue(element("time.detective").isSelected, "8 minutes par défaut")
-        scrollTo(element("time.investigator"))
-        tapWhenReady(element("time.investigator"), "15 minutes")
-        XCTAssertTrue(element("time.investigator").isSelected, "15 minutes au choix")
         sleep(1)
         snap("F01-premier-ecran")
-        tapWhenReady(element("time.detective"), "8 minutes")
-        // Nothing on this screen is required: from its button, the phone is there within seconds.
+        tap(element("mode.alibi"), "Alibi", expecting: element("alibi.title"))
+        sleep(1)
+        snap("F01b-alibi-ouvert")
+        tap(element("mode.daily"), "Défi", expecting: element("daily.open"))
+        sleep(1)
+        snap("F01e-defi-ouvert")
+        tap(element("mode.story"), "Histoire", expecting: element("story.open"))
+        sleep(1)
+        snap("F01c-histoire-ouverte")
+        tap(element("mode.investigations"), "Enquêtes", expecting: element("home.start"))
+        XCTAssertTrue(element("case.case_002").exists, "Les autres enquêtes sont ouvertes")
         let launched = Date()
-        start.tap()
+        tap(element("home.start"), "Ouvrir le dossier", expecting: element("intro.start"))
+        XCTAssertTrue(element("briefing.voice").waitForExistence(timeout: 4), "Le vocal de Lacaze est sur le dossier")
+        snap("F01d-dossier")
+        // Nothing in the file is required: from its button, the phone is there within seconds.
+        tapWhenReady(element("intro.start"), "Examiner le téléphone")
         wait(element("opening.view"), 5, "l'ouverture")
         usleep(900_000)
         snap("F02-ouverture")
         wait(element("phone.timer"), 10, "le téléphone de l'enquête")
-        XCTAssertTrue(Date().timeIntervalSince(launched) < 15, "Le téléphone en moins de 15 s après le bouton")
+        XCTAssertTrue(Date().timeIntervalSince(launched) < 30, "Du Bureau au téléphone en moins de 30 s")
         XCTAssertTrue(secondsLeft() >= 8 * 60 - 8, "Le chrono démarre quand le téléphone est en main (\(secondsLeft()) s)")
         let bubble1 = wait(element("coach.bubble.1"), 6, "bulle 1 EXPLORER")
         snap("F05-telephone-bulle-1")
@@ -799,22 +801,35 @@ final class MainFlowTests: XCTestCase {
 
     // MARK: - #001 left before its end: the investigator is chosen on the way to the Bureau, once
 
-    func testLeavingTheFirstCaseOffersTheInvestigators() {
-        app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show"]
+    /// A new player: iOS asks about reminders on the first entry; an investigation left open calls them
+    /// back, and touching the reminder opens its file.
+    func testRemindersOfANewPlayer() {
+        app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show", "-UITestReminders", "YES",
+                                               "-UITestReminderDelay", "6"]
         app.launch()
-        wait(element("first.view"), 20, "premier écran")
-        scrollTo(element("time.investigator"))
-        tapWhenReady(element("time.investigator"), "15 minutes")
-        tap(element("first.start"), "Ouvrir son téléphone", expecting: element("phone.timer"), timeout: 10)
-        XCTAssertTrue(secondsLeft() > 14 * 60, "15 minutes choisies dès le premier écran (\(secondsLeft()) s)")
+        wait(element("mode.investigations"), 20, "Bureau au premier lancement")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let question = springboard.alerts.firstMatch
+        XCTAssertTrue(question.waitForExistence(timeout: 8), "iOS demande l'autorisation dès la première entrée")
+        snap("F20-demande-de-rappels")
+        // « Refuser » then « Autoriser », in the simulator's language.
+        question.buttons.element(boundBy: question.buttons.count - 1).tap()
+        XCTAssertTrue(question.waitForNonExistence(timeout: 5), "La question se ferme")
+
+        openCaseFile()
+        openPhone()
         pauseInvestigation()
-        tap(wait(element("intro.close"), 10, "« ‹ Bureau »"), "‹ Bureau", expecting: element("who.continue"))
-        sleep(1)
-        snap("F20-qui-enquete-en-quittant")
-        tapWhenReady(element("who.vincent"), "Vincent")
-        tap(element("who.continue"), "Continuer", expecting: element("home.resume"), timeout: 10)
-        sleep(1)
-        snap("F21-bureau-avec-vincent")
+        tap(wait(element("intro.close"), 10, "« ‹ Bureau »"), "‹ Bureau", expecting: element("home.resume"))
+        snap("F21-bureau-dossier-ouvert")
+
+        XCUIDevice.shared.press(.home)
+        let reminder = springboard.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS 'est resté ouvert sur votre bureau'")).firstMatch
+        XCTAssertTrue(reminder.waitForExistence(timeout: 25), "Le rappel arrive")
+        snap("F22-rappel")
+        reminder.tap()
+        wait(element("intro.resume"), 15, "Le rappel ouvre le dossier resté ouvert")
+        snap("F23-dossier-depuis-le-rappel")
     }
 
     // MARK: - The map: a real, explorable map; places appear as the player learns about them
@@ -1106,10 +1121,9 @@ final class MainFlowTests: XCTestCase {
         app.launchArguments += ["-UITestSolved", "case_001", "-UITestDay", "0"]
         app.launch()
         bureau()
-        scrollTo(element("daily.card"))
+        openDailyTab()
         snap("70-bureau-affaire-du-jour")
-        element("daily.card").tap()
-        wait(element("daily.title"), 8, "affaire du jour")
+        tap(element("daily.open"), "Ouvrir l'affaire du jour", expecting: element("daily.title"))
         snap("71-mensonge")
         XCTAssertFalse(element("daily.submit").isEnabled, "Rien à valider avant de choisir")
         for piece in ["a", "b"] {
@@ -1127,7 +1141,7 @@ final class MainFlowTests: XCTestCase {
         snap("73-mensonge-explique")
         XCTAssertTrue(element("daily.share").exists, "Partage")
         element("daily.back").tap()
-        bureau(8, "retour au Bureau")
+        wait(element("daily.open"), 8, "retour au Bureau, onglet Défi")
 
         nextDay(1)
         for digit in "1946".map(String.init) {
@@ -1154,8 +1168,7 @@ final class MainFlowTests: XCTestCase {
         sleep(1)
         snap("76-chronologie-trouvee")
         element("daily.back").tap()
-        bureau(8, "retour au Bureau")
-        scrollTo(element("daily.card"))
+        wait(element("daily.card"), 8, "retour au Bureau, onglet Défi")
         XCTAssertTrue(element("daily.card").label.contains("3 jours de suite"), "Série : \(element("daily.card").label)")
         snap("77-serie")
     }
@@ -1167,10 +1180,14 @@ final class MainFlowTests: XCTestCase {
             if let i = app.launchArguments.firstIndex(of: key) { app.launchArguments[i + 1] = value }
         }
         app.launch()
-        bureau()
-        scrollTo(element("daily.card"))
-        element("daily.card").tap()
-        wait(element("daily.title"), 8, "affaire du jour \(day)")
+        openDailyTab()
+        tap(element("daily.open"), "affaire du jour \(day)", expecting: element("daily.title"))
+    }
+
+    private func openDailyTab() {
+        wait(element("mode.daily"), 20, "Bureau")
+        if !element("daily.open").exists { tap(element("mode.daily"), "Défi", expecting: element("daily.open")) }
+        scrollTo(element("daily.open"))
     }
 
     private func order(_ pieces: String) {

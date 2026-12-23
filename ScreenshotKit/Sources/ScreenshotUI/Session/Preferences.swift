@@ -14,6 +14,9 @@ enum Preferences {
     /// The cases whose briefing already played by itself (once per case; replayed on demand).
     static let briefingsKey = "conclude.briefingsPlayed"
 
+    /// Reminders wanted (Paramètres); iOS has its own say.
+    static let remindersKey = "conclude.reminders"
+
     /// The App Store review request was made (once per install).
     static let reviewAskedKey = "conclude.reviewAsked"
     /// The thank-you screen (every investigation solved) was shown.

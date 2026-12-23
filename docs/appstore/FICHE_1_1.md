@@ -48,7 +48,7 @@ DANS LE JEU
 ## Notes pour l'équipe de validation Apple : à ajouter
 
 ```
-New in 1.1: after choosing a suspect, a short optional text exchange with that suspect ("La Confrontation", no effect on the score, can be passed). A one-minute daily puzzle appears on the main screen once the first case is filed; it is chosen from the device's date, offline, with no account, no server and no notification. Voices are synthetic.
+New in 1.1: after choosing a suspect, a short optional text exchange with that suspect ("La Confrontation", no effect on the score, can be passed). A one-minute daily puzzle has its own tab on the main screen; it is chosen from the device's date, offline, with no account and no server. The local reminders may also mention the day's puzzle: one a day at most for a week, then none. Voices are synthetic.
 ```
 
 ## Âge

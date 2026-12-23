@@ -37,17 +37,14 @@ public struct RootView: View {
 
 /// The game's flow (UX V3 §4, §7).
 ///
-/// First launch (1.0): one screen (context + mission) → ouverture → Téléphone of #001, one tap. After
-/// the first report of #001: Qui enquête ? → Affectation (12) → Bureau. Later launches: the Bureau
-/// directly (its CaseCard offers « Reprendre » when an investigation is in progress). In a case:
+/// Every launch, the first one included: the Bureau, with every mode open (#001 on the desk for a new
+/// player, « Reprendre » when an investigation is in progress). After the first report: Qui enquête ? →
+/// Affectation (12) → Bureau. In a case:
 /// Dossier → ouverture → Téléphone ⇄ Carnet → Conclusion → Vérification + Rapport → Bureau.
 struct GameRoot: View {
     enum Stage {
-        /// First launch only: one sentence, the mission, the phone.
-        case firstCase(CaseFile)
-        /// Who investigates (once): after the first case, then the assignment; or on the first way to the
-        /// Bureau when #001 was left before its end (`solved` nil), then the Bureau.
-        case whoInvestigates(solved: Bool?)
+        /// Who investigates (once): after the first case, then the assignment.
+        case whoInvestigates(solved: Bool)
         /// 01 · the Bureau: the modes' segmented control (Enquêtes · Alibi · Histoire).
         case home
         /// « L'affaire du jour »: a one-minute challenge, from its card on the Bureau.
@@ -69,7 +66,7 @@ struct GameRoot: View {
         case playing(GameSession)
         /// Verification, then the closing report.
         case result(Play)
-        /// 12 · official assignment to the BEN (once, after #001).
+        /// 12 · official assignment to the BEN (once, after the first case).
         case assignment(solved: Bool)
         /// Every investigation solved (once): thanks, share, App Store review.
         case thanks
@@ -107,7 +104,7 @@ struct GameRoot: View {
     @State private var savedGame: SavedInvestigation?
     @State private var identity: PlayerIdentity = PlayerStore.identity
     @State private var assigned: Bool = PlayerStore.isAssigned
-    /// « Classer quand même » was chosen on a report of #001.
+    /// « Classer quand même » was chosen on a report before the assignment.
     @State private var filedAnyway = false
     /// Starting a case while another one is in progress: asked first.
     @State private var replaceAsk: PendingStart?
@@ -126,6 +123,7 @@ struct GameRoot: View {
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     private let cases: [CaseFile]
     private let rules: GameRules?
     private let loadError: String?
@@ -140,21 +138,12 @@ struct GameRoot: View {
         loadError = boot.loadError
         self.onRetry = onRetry
         let inProgress = boot.savedGame.map { saved in boot.cases.contains { $0.id == saved.snapshot.caseID } } ?? false
-        let firstID = (boot.cases.first { $0.number == 1 } ?? boot.cases.first)?.id
-        let first: Stage
-        if inProgress {
-            // The Bureau's CaseCard offers « Reprendre ».
-            first = Self.bureau
-        } else if !PlayerStore.isAssigned, let firstID,
-                  PlayerStore.assignmentDue(attempts: boot.attempts, firstCaseID: firstID, filedAnyway: false) {
-            // #001 was concluded but the game was left before its report was filed: screen 12 is owed.
-            let solved = boot.attempts.contains { $0.caseID == firstID && $0.solved }
+        let mainIDs = Set(boot.cases.filter(\.isMainInvestigation).map(\.id))
+        var first = Stage.home
+        if !inProgress, PlayerStore.assignmentDue(attempts: boot.attempts, caseIDs: mainIDs, filedAnyway: false) {
+            // A first case was concluded but the game was left before its report was filed: screen 12 is owed.
+            let solved = boot.attempts.contains { mainIDs.contains($0.caseID) && $0.solved }
             first = PlayerStore.hasChosen ? .assignment(solved: solved) : .whoInvestigates(solved: solved)
-        } else if !PlayerStore.isAssigned, boot.attempts.isEmpty, let firstCase = boot.cases.first(where: { $0.id == firstID }) {
-            // A brand-new player: straight to the phone of #001.
-            first = .firstCase(firstCase)
-        } else {
-            first = Self.bureau
         }
         _stage = State(initialValue: first)
     }
@@ -177,6 +166,21 @@ struct GameRoot: View {
             // The stamp belongs to the return to the Bureau (through the assignment, once).
             if key != "home" && key != "assignment" && key != "who" && key != "thanks" { justFiled = nil }
         }
+        .task(id: stageKey) {
+            // The Bureau is there first; then iOS asks, once in the life of the game.
+            guard stageKey == "home", UITestHooks.asksForReminders else { return }
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            await Reminders.askOnFirstEntry()
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            switch phase {
+            case .active: Reminders.clear()
+            case .background: writeReminders()
+            default: break
+            }
+        }
+        .onChange(of: ReminderInbox.shared.caseID, initial: true) { openReminder() }
         .sheet(item: $replaceAsk, onDismiss: {
             guard let pending = replaceConfirmed else { return }
             replaceConfirmed = nil
@@ -213,25 +217,18 @@ struct GameRoot: View {
             DamagedFileView(detail: loadError, onRetry: onRetry)
         } else {
             switch stage {
-            case .firstCase(let file):
-                FirstCaseView(caseFile: file,
-                              durations: durations(of: file),
-                              onStart: { start(file, challenge: $0) })
-                    .environment(\.caseNumber, file.number)
-                    .transition(.opacity)
             case .whoInvestigates(let solved):
                 WhoInvestigatesScreen(initial: identity,
                                       onContinue: { chosen in
                                           PlayerStore.identity = chosen
                                           identity = chosen
-                                          if let solved { stage = .assignment(solved: solved) } else { goHome() }
+                                          stage = .assignment(solved: solved)
                                       })
                     .transition(push)
             case .home:
                 BureauView(identity: identity,
                            mode: $deskMode,
-                           modesUnlocked: assigned,
-                           firstNumber: firstCase?.number ?? 1,
+                           assigned: assigned,
                            cases: mainCases,
                            progress: progress,
                            attempts: attempts,
@@ -242,7 +239,7 @@ struct GameRoot: View {
                            alibiInProgressID: resumable?.file.isAlibi == true ? resumable?.file.id : nil,
                            story: storySummary,
                            // Nothing new before the end of the first investigation.
-                           daily: attempts.isEmpty ? nil : daily,
+                           daily: daily,
                            onDaily: { if let daily { stage = .daily(daily) } },
                            onOpen: { stage = .intro($0) },
                            onResume: resumeSaved,
@@ -414,11 +411,8 @@ struct GameRoot: View {
         stage = .settings
     }
 
-    private var firstCase: CaseFile? { mainCases.first { $0.number == 1 } ?? mainCases.first }
-
     private var stageKey: String {
         switch stage {
-        case .firstCase: "firstCase"
         case .whoInvestigates: "who"
         case .home: "home"
         case .daily: "daily"
@@ -450,13 +444,60 @@ struct GameRoot: View {
         attempts = ProgressStore.attempts()
         savedGame = SavedInvestigationStore.load()
         refreshStory()
-        stage = Self.bureau
+        stage = .home
     }
 
-    /// The Bureau. A player who left #001 before its end has not met the investigators yet: they choose
-    /// one on the way, once.
-    private static var bureau: Stage {
-        PlayerStore.isAssigned || PlayerStore.hasChosen ? .home : .whoInvestigates(solved: nil)
+    // MARK: Reminders
+
+    /// A touched reminder opens the file it speaks of, from the Bureau only: never over an investigation.
+    private func openReminder() {
+        guard let caseID = ReminderInbox.shared.caseID else { return }
+        ReminderInbox.shared.caseID = nil
+        guard case .home = stage else { return }
+        if caseID == Reminders.dailyID {
+            refreshDaily()
+            deskMode = .daily
+            if let daily { stage = .daily(daily) }
+            return
+        }
+        guard let file = cases.first(where: { $0.id == caseID }) else { return }
+        stage = file.isAlibi ? .alibiIntro(file) : .intro(file)
+    }
+
+    /// The game is left: the phone will remind of the open investigation, or of the next case.
+    private func writeReminders() {
+        var current = resumableNow.map { (id: $0.caseID, left: $0.remaining) }
+        if let id = current?.id, !cases.contains(where: { $0.id == id }) { current = nil }
+        let next = mainCases.first { progress[$0.id] == nil } ?? mainCases.first { progress[$0.id]?.solved != true }
+        let plan = ReminderPlan.plan(left: .now, calendar: .current, paused: current?.id, waiting: next?.id,
+                                     daily: daily != nil)
+        Reminders.write(plan) { reminder in
+            switch reminder.subject {
+            case .paused(let id):
+                guard let title = title(of: id) else { return nil }
+                return (L10n.t("reminder.lacaze"), reminder.isSecond ? L10n.f("reminder.paused2", title)
+                    : L10n.f("reminder.paused", title, PhoneFormat.countdown(current?.left ?? 0)))
+            case .waiting(let id):
+                guard let title = title(of: id) else { return nil }
+                return (L10n.t(reminder.isSecond ? "reminder.lacaze" : "reminder.waitingTitle"),
+                        L10n.f(reminder.isSecond ? "reminder.waiting2" : "reminder.waiting", title))
+            case .daily:
+                guard let title = DailyStore.today(reminder.date)?.challenge.title else { return nil }
+                return (L10n.t("reminder.dailyTitle"), L10n.f("reminder.daily", title))
+            }
+        }
+    }
+
+    private func title(of caseID: String) -> String? {
+        cases.first { $0.id == caseID }?.title.capitalizedFirst
+    }
+
+    /// The investigation in the player's hands, or the one they paused.
+    private var resumableNow: (caseID: String, remaining: Double)? {
+        if case .playing(let session) = stage, session.slot == .main, session.phase == .investigating {
+            return (session.caseFile.id, session.game.remainingSeconds)
+        }
+        return SavedInvestigationStore.load().map { ($0.snapshot.caseID, $0.remainingSeconds) }
     }
 
     /// « Voir le rapport » on a solved CaseCard: the report of its last solved attempt.
@@ -667,7 +708,7 @@ struct GameRoot: View {
         stage = .result(Play(session: session, verdict: verdict, attemptID: attempt.id, relaxed: relaxed))
     }
 
-    /// [Classer le dossier] / « Classer quand même »: the assignment (once, after #001), then the
+    /// [Classer le dossier] / « Classer quand même »: the assignment (once, after the first case), then the
     /// Bureau — where a solved case's card receives the RÉSOLU stamp.
     private func fileAway(_ play: Play, anyway: Bool) {
         if play.session.slot == .story {
@@ -701,8 +742,7 @@ struct GameRoot: View {
             return
         }
         askForReviewIfDue(justSolved: play.verdict.isCorrect)
-        if let firstCase, play.session.caseFile.id == firstCase.id,
-           PlayerStore.assignmentDue(attempts: attempts, firstCaseID: firstCase.id, filedAnyway: filedAnyway) {
+        if PlayerStore.assignmentDue(attempts: attempts, caseIDs: Set(mainCases.map(\.id)), filedAnyway: filedAnyway) {
             let solved = play.verdict.isCorrect
             stage = PlayerStore.hasChosen ? .assignment(solved: solved) : .whoInvestigates(solved: solved)
         } else {
@@ -781,7 +821,8 @@ struct DamagedFileView: View {
 /// `-UITestDuration <seconds>` shortens every case,
 /// `-UITestSolved <ids>` starts with these cases already solved (comma-separated),
 /// `-UITestFirstLaunch skip|show`: `skip` = a returning, assigned player (Élise A, tutorial seen);
-/// `show` = a brand-new player (first screen, tutorial bubbles, who investigates after #001). The
+/// `show` = a brand-new player (tutorial bubbles, who investigates after the first case),
+/// `-UITestReminders YES` lets iOS ask about reminders on the first entry. The
 /// reset also clears the story's save and the Bureau's remembered mode, and makes the story's lines
 /// appear at once.
 @MainActor
@@ -793,6 +834,11 @@ enum UITestHooks {
         #else
         false
         #endif
+    }
+
+    /// iOS' question about reminders: not over the screens of the UI tests, unless they look for it.
+    static var asksForReminders: Bool {
+        !isTesting || UserDefaults.standard.bool(forKey: "UITestReminders")
     }
 
     static func applyAtLaunch() {
@@ -811,6 +857,7 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.deskModeKey)
             defaults.removeObject(forKey: Preferences.thanksShownKey)
             DailyStore.reset()
+            defaults.removeObject(forKey: Preferences.remindersKey)
             for id in (defaults.string(forKey: "UITestSolved") ?? "").split(separator: ",") {
                 ProgressStore.record(Attempt(caseID: String(id), date: .now, score: 80, solved: true, ranked: true,
                                              found: 5, total: 8, hintsUsed: 0))

@@ -152,7 +152,11 @@ final class AppStoreScreensTests: XCTestCase {
         app.launchArguments += ["-UITestSolved", "case_001", "-UITestDay", "1"]
         app.launch()
         see("mode.alibi", 25)
-        tap("daily.card")
+        tap("mode.daily")
+        see("daily.open")
+        sleep(1)
+        snap("N0-onglet-defi")
+        tap("daily.open")
         see("daily.title")
         snap("N1-affaire-du-jour")
         for digit in "1946" { tap("daily.key.\(digit)") }
@@ -161,6 +165,7 @@ final class AppStoreScreensTests: XCTestCase {
         see("daily.explanation")
         snap("N3-explication")
         tap("daily.back")
+        tap("mode.investigations")
 
         tap("case.case_006")
         see("intro.start")
