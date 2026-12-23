@@ -1,7 +1,7 @@
 # Suivi de la 1.1 (branche `release/1.1`)
 
 Où reprendre si le travail s'arrête : la première étape non cochée. Un commit par étape, tests et CaseLint verts.
-Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est reportée ici.
+`release/1.0` est arrêtée : tout se fait ici.
 
 - [x] 1. La Confrontation (5 enquêtes, 21 face-à-face)
 - [x] 2. L'affaire du jour (60 défis)
@@ -9,7 +9,11 @@ Rien de la 1.1 n'entre dans `release/1.0` ; chaque correction de la 1.0 est repo
 - [x] 4. Et après ? (épilogues, phrases de Lacaze)
 - [x] 5. Enquêtes #006, #007, #008 (écrites, illustrées, sonorisées, passées sur iPhone)
 - [x] Contrôle final, textes App Store, version 1.1.0, TestFlight : build 40.1, accepté par Apple le 23 décembre 2026.
-      Pas associé à la fiche, rien de soumis. Reste : l'essai et l'écoute des voix par le porteur de projet
+      Remplacé par le 41.1 (tous les modes ouverts, rappels, portraits), accepté par Apple le même jour.
+- [x] La 1.1.0 est la première version publiée, la 1.0.0 ne sort pas (décision du porteur de projet, 23 décembre 2026).
+      Fiche App Store en 1.1.0 : textes, notes, cinq images, build 41.1, sortie manuelle. Rien n'est soumis.
+- [ ] Rejouer testChallengeLevelsAndReplay et testLargeText (série 51310560506). La série complète 51282938023 : 21 sur 22.
+- [ ] Par le porteur de projet : l'essai sur iPhone, l'écoute des voix, puis « Soumettre ».
 
 ## Choix notés
 
