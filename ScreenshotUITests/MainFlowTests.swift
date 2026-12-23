@@ -1453,7 +1453,13 @@ final class MainFlowTests: XCTestCase {
         snap("V2-vocal-transcription")
 
         openApp("messages")
-        tap(element("conversation.c_ines"), "conversation Inès", expecting: element("message.m_c_ines_003"))
+        // Lucas has just written: Inès's row is now one lower, under the kraft edge on this iPhone.
+        let ines = wait(element("conversation.c_ines"), 10, "conversation Inès")
+        for _ in 0..<4 where ines.frame.midY > element("phone.carnet").frame.minY - 30 {
+            app.swipeUp(velocity: .slow)
+            sleep(1)
+        }
+        tap(ines, "conversation Inès", expecting: element("message.m_c_ines_003"))
         file(element("message.m_c_ines_003"), "V3-verser")
         wait(element("phone.relative"), 60, "le proche écrit")
         dismissUrgentBanner()

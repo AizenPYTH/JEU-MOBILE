@@ -99,10 +99,12 @@ final class AppStoreScreensTests: XCTestCase {
         tap("phone.home")
         let icon = element("app.\(id)")
         tap("app.\(id)")
-        // A notification that slides under the finger opens its own conversation, as on any phone: back, once.
+        // A notification that slides under the finger opens its own conversation, as on any phone: back.
+        // In #001 two of them come 25 s apart, the time of one try on a slow Mac: three tries.
         // Still on the home screen, the touch was lost: that is a defect of the game, and it fails.
-        if !element("app.title").waitForExistence(timeout: 6) && !icon.exists {
-            snap("retry-notification-\(id)")
+        for attempt in 1...3 {
+            if element("app.title").waitForExistence(timeout: 6) || icon.exists { break }
+            snap("retry-notification-\(id)-\(attempt)")
             tap("phone.home")
             tap("app.\(id)")
         }

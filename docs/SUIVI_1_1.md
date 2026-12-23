@@ -16,6 +16,11 @@ Où reprendre si le travail s'arrête : la première étape non cochée. Un comm
 - [x] testLargeText a trouvé un défaut : le bandeau d'un appel couvrait les icônes 8 s et avalait les touchers. Corrigé dans le
       build 42.1, associé à la fiche. testLargeText et testQuitAndResume verts (51336639539), les 21 autres aussi (51320245664).
 - [x] 1.1.0 (42.1) envoyée à la validation d'Apple le 23 décembre 2026, à la demande du porteur de projet.
+      Retirée le même jour : la politique de confidentialité n'était pas accessible dans l'app (règle 5.1.1 d'Apple).
+- [x] Paramètres : « Assistance et contact » et « Politique de confidentialité ». Build 43.3.
+- [x] 1.1.0 (43.3) envoyée à la validation d'Apple le 23 décembre 2026 à 23 h 55 UTC, sortie automatique dès l'accord.
+      Tests (51434889681) : 21 sur 22, grand iPhone 4 sur 4, petit iPhone 3 sur 4. Les deux échecs viennent des tests, vus sur
+      leurs enregistrements (rangée plus bas non défilée ; deux notifications sous le doigt), corrigés ensuite.
 - [ ] Par le porteur de projet : l'essai sur iPhone et l'écoute des voix.
 
 ## Choix notés
