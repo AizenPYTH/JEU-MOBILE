@@ -96,6 +96,8 @@ struct CallRow: View {
             }
         }
         .padding(.horizontal, Theme.Spacing.s4)
+        // A label on two lines keeps some air above and below.
+        .padding(.vertical, Theme.Spacing.s2)
         .frame(minHeight: Theme.Size.callRow)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
