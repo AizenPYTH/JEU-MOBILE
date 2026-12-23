@@ -236,3 +236,13 @@ jobs:
           git add -A && git commit -q -m "Captures for ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "ci/11-captures-${{ matrix.name }}"
           exit $status
+      # The video and the state of the screen, to see what happened instead of guessing.
+      - name: Keep the failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-${{ matrix.name }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/shots
+            ${{ runner.temp }}/tour.log
+          retention-days: 3

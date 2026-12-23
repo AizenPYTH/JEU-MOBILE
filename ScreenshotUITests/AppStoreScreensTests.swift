@@ -148,11 +148,15 @@ final class AppStoreScreensTests: XCTestCase {
         snap("6b-suspects")
     }
 
-    func testAppStoreScreens() { tour() }
+    func testAppStoreScreens() {
+        // The store's pictures (big iPhone) show the real 08:00; elsewhere a slow Mac must not run out of time.
+        if UIScreen.main.bounds.height < 700 { app.launchArguments += ["-UITestDuration", "1800"] }
+        tour()
+    }
 
     /// Same tour with the largest usual text size: nothing out of reach.
     func testLargeText() {
-        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM"]
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM", "-UITestDuration", "1800"]
         tour()
     }
 
@@ -215,6 +219,11 @@ final class AppStoreScreensTests: XCTestCase {
         see("confront.view", 10)
         snap("N7-confrontation")
         tap("confront.continue")
+        // One touch in seven runs was lost here on a slow Mac: a second one, and a picture that says so.
+        if !element("confront.lay").waitForExistence(timeout: 8) {
+            snap("retry-continuer")
+            tap("confront.continue")
+        }
         see("confront.lay")
         snap("N8-declaration")
         tap("confront.lay")
