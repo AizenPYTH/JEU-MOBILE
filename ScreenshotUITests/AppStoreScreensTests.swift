@@ -97,7 +97,15 @@ final class AppStoreScreensTests: XCTestCase {
 
     private func openApp(_ id: String) {
         tap("phone.home")
+        let icon = element("app.\(id)")
         tap("app.\(id)")
+        // A notification that slides under the finger opens its own conversation, as on any phone: back, once.
+        // Still on the home screen, the touch was lost: that is a defect of the game, and it fails.
+        if !element("app.title").waitForExistence(timeout: 6) && !icon.exists {
+            snap("retry-notification-\(id)")
+            tap("phone.home")
+            tap("app.\(id)")
+        }
         XCTAssertTrue(element("app.title").waitForExistence(timeout: 6), "Missing: \(id)")
     }
 
