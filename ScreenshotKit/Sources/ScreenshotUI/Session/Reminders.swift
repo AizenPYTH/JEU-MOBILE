@@ -1,0 +1,134 @@
+#if os(iOS)
+import CaseEngine
+import Foundation
+import Observation
+import UIKit
+@preconcurrency import UserNotifications
+
+/// The reminders on this phone: iOS asks once, on the first entry in the game; they are written when
+/// the game is left and erased when it is opened. Local only: no server, no token, nothing sent.
+enum Reminders {
+    private static let prefix = "conclude.reminder."
+    fileprivate static let caseKey = "case"
+
+    /// The player's own switch (Paramètres), on by default.
+    private static var wanted: Bool {
+        get { UserDefaults.standard.object(forKey: Preferences.remindersKey) as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: Preferences.remindersKey) }
+    }
+
+    private static func status() async -> UNAuthorizationStatus {
+        await withCheckedContinuation { (done: CheckedContinuation<UNAuthorizationStatus, Never>) in
+            UNUserNotificationCenter.current().getNotificationSettings { @Sendable settings in
+                done.resume(returning: settings.authorizationStatus)
+            }
+        }
+    }
+
+    /// iOS' own question; never shown twice by the system.
+    private static func request() async -> Bool {
+        await withCheckedContinuation { (done: CheckedContinuation<Bool, Never>) in
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { @Sendable granted, _ in
+                done.resume(returning: granted)
+            }
+        }
+    }
+
+    static func askOnFirstEntry() async {
+        guard wanted, await status() == .notDetermined else { return }
+        _ = await request()
+    }
+
+    /// Reminders really arrive: wanted here and allowed by iOS.
+    static func areOn() async -> Bool {
+        guard wanted else { return false }
+        let status = await status()
+        return status == .authorized || status == .provisional
+    }
+
+    /// The switch of the settings; returns its new position. Refused in iOS: only iOS can change that,
+    /// its page opens.
+    static func set(_ on: Bool) async -> Bool {
+        wanted = on
+        guard on else {
+            clear()
+            return false
+        }
+        switch await status() {
+        case .notDetermined:
+            return await request()
+        case .denied:
+            await openSystemSettings()
+            return false
+        default:
+            return true
+        }
+    }
+
+    @MainActor
+    private static func openSystemSettings() {
+        guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else { return }
+        UIApplication.shared.open(url)
+    }
+
+    static func clear() {
+        let center = UNUserNotificationCenter.current()
+        center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
+    }
+
+    /// The game was left: what to say, and when. `texts` gives the title and the line of a reminder.
+    static func write(_ plan: [Reminder], texts: (Reminder) -> (title: String, body: String)?) {
+        clear()
+        guard wanted else { return }
+        for reminder in plan {
+            guard let text = texts(reminder) else { continue }
+            let content = UNMutableNotificationContent()
+            content.title = text.title
+            content.body = text.body
+            content.sound = .default
+            content.userInfo = [caseKey: reminder.caseID]
+            let when = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
+            var trigger: UNNotificationTrigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
+            #if DEBUG
+            // UI tests: « -UITestReminderDelay <seconds> » does not wait for tomorrow evening.
+            let delay = UserDefaults.standard.integer(forKey: "UITestReminderDelay")
+            if delay > 0 { trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(delay * reminder.day), repeats: false) }
+            #endif
+            UNUserNotificationCenter.current().add(
+                UNNotificationRequest(identifier: prefix + "\(reminder.day)", content: content, trigger: trigger))
+        }
+    }
+}
+
+private extension Reminder {
+    var caseID: String {
+        switch subject {
+        case .paused(let id), .waiting(let id): id
+        }
+    }
+}
+
+/// A reminder was touched: the case it speaks of, until the game opens it.
+@MainActor @Observable
+final class ReminderInbox {
+    static let shared = ReminderInbox()
+    var caseID: String?
+}
+
+/// Set before the end of the launch, or iOS drops the touch that started the game.
+public final class ReminderDelegate: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    private static let shared = ReminderDelegate()
+
+    public static func install() {
+        UNUserNotificationCenter.current().delegate = shared
+    }
+
+    public func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                       withCompletionHandler completionHandler: @escaping () -> Void) {
+        let caseID = response.notification.request.content.userInfo[Reminders.caseKey] as? String
+        Task { @MainActor in ReminderInbox.shared.caseID = caseID }
+        completionHandler()
+    }
+}
+#endif

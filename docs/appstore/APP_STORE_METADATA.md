@@ -68,11 +68,13 @@ Première version.
 ## Notes pour l'équipe de validation Apple (anglais)
 
 ```
-CONCLUDE: ENQUÊTES is a single-player investigation game. The whole game takes place inside a FICTIONAL phone interface: the messages, contacts, photos, calls, mails and locations shown are written for the game. The app never reads the user's own messages, photos, contacts or location, and requests no permission.
+CONCLUDE: ENQUÊTES is a single-player investigation game. The whole game takes place inside a FICTIONAL phone interface: the messages, contacts, photos, calls, mails and locations shown are written for the game. The app never reads the user's own messages, photos, contacts or location. The only permission it asks for, once, on the first launch, is notifications; it is optional and can be changed in the game's settings.
 
-No account, no sign-in, no in-app purchase, no ads, no third-party SDK, no server. All content is available from the start or by simply playing (the Alibi and Story tabs appear once the first case has been filed).
+No account, no sign-in, no in-app purchase, no ads, no third-party SDK, no server. All modes (Investigations, Alibi, Story) are open from the first launch.
 
-How to test in two minutes: launch the app, tap the main button, tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
+Notifications are local reminders scheduled on the device: one investigation left open, or the next case. One a day at most, two in all after the player leaves, then none. No push server, no token, no advertising.
+
+How to test in two minutes: launch the app, answer the notification question as you like, tap "Ouvrir le dossier", then "Examiner le téléphone", tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
 
 Fictional images were generated with an AI tool for the game; no real person is depicted. The cases are in French; the interface also exists in English.
 ```
@@ -81,7 +83,7 @@ Fictional images were generated with an AI tool for the game; no real person is 
 
 - **Données collectées : aucune** (« Data Not Collected ») ✓ — ni compte, ni pub, ni achat, ni outil de mesure, ni SDK tiers.
 - Suivi : non ✓. Manifeste `Screenshot/PrivacyInfo.xcprivacy` : `UserDefaults`, raison CA92.1 ✓.
-- Autorisations demandées : aucune ✓. Chiffrement : `ITSAppUsesNonExemptEncryption = NO` ✓.
+- Autorisation demandée : les notifications seulement, au premier lancement, facultative ✓ (rappels locaux, sans serveur). Chiffrement : `ITSAppUsesNonExemptEncryption = NO` ✓.
 
 ## Âge (questionnaire Apple)
 

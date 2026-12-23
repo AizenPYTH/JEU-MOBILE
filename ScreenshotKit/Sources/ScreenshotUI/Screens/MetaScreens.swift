@@ -226,6 +226,9 @@ struct GameSettingsView: View {
     @AppStorage(Preferences.vibrationsKey) private var vibrations = true
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
     @AppStorage(Preferences.relaxedTimeKey) private var relaxedTime = false
+    /// Reminders really arrive (wanted here and allowed by iOS).
+    @State private var remindersOn = false
+    @Environment(\.scenePhase) private var scenePhase
     @State private var tipsReset = false
     @State private var showingAbout = false
 
@@ -239,6 +242,10 @@ struct GameSettingsView: View {
                     group(L10n.t("settings.soundGroup")) {
                         toggle(L10n.t("settings.soundEffects"), $sounds, id: "settings.sounds")
                         toggle(L10n.t("settings.vibrations"), $vibrations, id: "settings.vibrations")
+                    }
+                    group(L10n.t("settings.remindersGroup")) {
+                        toggle(L10n.t("settings.reminders"), Binding(get: { remindersOn }, set: { switchReminders($0) }),
+                               detail: L10n.t("settings.remindersDetail"), id: "settings.reminders")
                     }
                     group(L10n.t("settings.accessibilityGroup")) {
                         toggle(L10n.t("settings.reduceMotion"), $reduceMotion, id: "settings.reduceMotion")
@@ -270,9 +277,16 @@ struct GameSettingsView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .background(DeskBackdrop())
+        // Read again on the way back from iOS' own settings.
+        .task(id: scenePhase) { remindersOn = await Reminders.areOn() }
         .sheet(isPresented: $showingAbout) {
             AboutSheet(onClose: { showingAbout = false })
         }
+    }
+
+    private func switchReminders(_ on: Bool) {
+        remindersOn = on
+        Task { remindersOn = await Reminders.set(on) }
     }
 
     /// « Réinitialiser les conseils »: every help bubble (tip) shows again, once.

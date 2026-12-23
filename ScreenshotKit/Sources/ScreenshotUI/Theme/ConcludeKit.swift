@@ -83,6 +83,8 @@ struct ActionButtonBody<Label: View>: View {
             .minimumScaleFactor(0.8)
             .foregroundStyle(textColor)
             .padding(.horizontal, 16)
+            // Two lines of large text keep some air.
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: height)
             .background(shape.fill(fillColor))
             .overlay(shape.strokeBorder(strokeColor, lineWidth: kind == .outline ? 1.5 : 0))
@@ -373,7 +375,10 @@ struct PortraitOrInitials: View {
         ZStack {
             Trace.Colors.benBlue
             if let image {
-                Image(uiImage: image).resizable().scaledToFill()
+                let size = Self.filled(image.size, in: CGSize(width: width, height: height))
+                Image(uiImage: image).resizable()
+                    .frame(width: size.width, height: size.height)
+                    .offset(y: Self.offset(filled: size.height, in: height))
             } else {
                 Text(initials)
                     .font(.custom(Trace.FontName.sansSemibold, fixedSize: min(width, height) * 0.34))
@@ -382,6 +387,24 @@ struct PortraitOrInitials: View {
         }
         .frame(width: width, height: height)
         .clipped()
+    }
+
+    /// Where the middle of a face is in a portrait, and where it goes in the frame (both from the top).
+    private static let face: CGFloat = 0.42
+    private static let faceInFrame: CGFloat = 0.45
+
+    private static func filled(_ image: CGSize, in frame: CGSize) -> CGSize {
+        guard image.width > 0, image.height > 0 else { return frame }
+        let scale = max(frame.width / image.width, frame.height / image.height)
+        return CGSize(width: image.width * scale, height: image.height * scale)
+    }
+
+    /// A frame wider than the portrait (large text) keeps the eyes: the cut follows the face, not the
+    /// middle of the picture. No effect when the whole height shows.
+    private static func offset(filled: CGFloat, in height: CGFloat) -> CGFloat {
+        let excess = max(filled - height, 0)
+        let top = min(max(filled * face - height * faceInFrame, 0), excess)
+        return excess / 2 - top
     }
 }
 

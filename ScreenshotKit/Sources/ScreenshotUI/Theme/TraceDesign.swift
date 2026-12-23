@@ -199,6 +199,8 @@ enum Trace {
         static let row: CGFloat = 50
         static let segment: CGFloat = 40
         static let folderTab: CGFloat = 40
+        /// Added to a folder tab that has a caption.
+        static let tabCaption: CGFloat = 14
         static let tabBar: CGFloat = 82
         /// The kraft investigation rim.
         static let investigationBar: CGFloat = 96

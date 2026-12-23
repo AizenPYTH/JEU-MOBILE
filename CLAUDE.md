@@ -113,7 +113,8 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 - Ne jamais écrire « gratuit pour toujours », ni annoncer de contenu payant ou à venir.
 - Dernière enquête encore ouverte résolue → écran de remerciement, une fois (`ThanksView`, règle `GameCompletion`) :
   avis App Store et partage. Demande d'avis d'Apple après la 2ᵉ enquête résolue, jamais après un échec.
-- **1.0 gelée (22 décembre 2026)** : plus aucune nouveauté, seulement des corrections. Les idées vont dans `docs/IDEES_1_1.md`.
+- **1.0 gelée (22 décembre 2026)** : plus aucune nouveauté, seulement des corrections. Deux ajouts demandés par le porteur de projet le 23 décembre :
+  modes ouverts dès l'entrée, rappels. Les idées vont dans `docs/IDEES_1_1.md`.
 - Enquêtes #006–#008 et ALIBI #004–#005 : reportées à une mise à jour (sur une branche à part le jour venu).
 - `site/` = site statique (accueil, confidentialité, assistance ; fr + en), publié depuis la branche `gh-pages`
   (`git subtree push --prefix site origin gh-pages`).
@@ -156,10 +157,15 @@ scripts/                  test.sh, setup-linux-swift.sh, audio/ (sons), story/ (
 - Le téléphone : `Theme.*` (Theme.swift) — clair, police système, couleurs d'app standard, rebord kraft autour. On y
   entre par la notification d'ouverture (une fois par affaire, puis directement). La barre d'enquête (« ‹ Dossier » · chrono ·
   Carnet) reste visible en bas pendant toute l'enquête.
-- Premier lancement (décision du porteur de projet, remplace les handoffs) : le joueur est dans le téléphone de #001 en
-  moins de 30 secondes et 3 touchers, avec une phrase de contexte et la mission. Le choix de l'enquêteur (Élise Morel /
-  Vincent Delmas), la carrière et le reste viennent après la première affaire (ou au premier passage au Bureau si #001 est
-  quittée avant la fin). Conseils au fil de #001, une fois chacun
+- Premier lancement (décision du porteur de projet, 23 décembre 2026, remplace les handoffs et la règle d'avant) : on entre
+  directement au Bureau, **tous les modes visibles et ouverts** (Enquêtes, Alibi, Histoire, avec une petite ligne sous chaque
+  onglet), #001 sur le bureau ; le téléphone de #001 est à 2 touchers. Rien n'est verrouillé par #001. Le choix de
+  l'enquêteur (Élise Morel / Vincent Delmas) puis l'affectation viennent après le premier rapport, quelle que soit l'enquête.
+- Rappels (`ReminderPlan`, `Session/Reminders.swift`) : iOS demande l'autorisation une fois, à la première entrée au Bureau.
+  Notifications **locales** seulement (aucun serveur), à 18 h 30, un par jour au plus : enquête laissée ouverte (jours 1 et 4)
+  ou prochaine affaire (jours 2 et 7), puis plus rien. Réécrits quand on quitte le jeu, effacés quand on l'ouvre. Jamais un
+  indice, jamais le nom d'un suspect. Un toucher ouvre le dossier. Interrupteur dans Paramètres.
+- Conseils au fil de #001, une fois chacun
   (réinitialisables dans Paramètres). Lancements suivants : Bureau (Enquêtes | Alibi | Histoire).
 - Temps au choix : visible avant chaque enquête (premier écran et ALIBI : 2 durées, `TimeChoice` ; dossier : les niveaux,
   dépliés tant que l'affaire n'a pas été jouée). Toujours le temps normal (Détective) par défaut. « Temps détendu » (×1,5)
@@ -236,6 +242,7 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
   d'interface `ScreenshotUITests` (parcours complet) sur simulateur, à chaque push touchant l'app.
   Captures de chaque étape publiées sur la branche `ci/ui-screenshots` (+ `results.txt`).
   Options de lancement Debug pour les tests : `-UITestReset YES`, `-UITestDuration <s>`,
+  `-UITestReminders YES` + `-UITestReminderDelay <s>` (rappels),
   `-UITestFirstLaunch skip|show` (skip = joueur déjà affecté, tutoriel vu ; show = tout premier lancement).
 - `tests-linux.yml` : `swift test` + `CaseLint` (image Docker `swift:6.0-noble`), à chaque push.
 - `ios-testflight.yml` : macOS, manuel ou PR vers `main`. Tests, archive signée, export, envoi

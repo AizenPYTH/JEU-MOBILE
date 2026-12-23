@@ -4249,23 +4249,6 @@
         }
       }
     },
-    "desk.backToInvestigations": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back to investigations"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revenir aux enquêtes"
-          }
-        }
-      }
-    },
     "desk.duration": {
       "extractionState": "manual",
       "localizations": {
@@ -4347,6 +4330,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Histoire"
+          }
+        }
+      }
+    },
+    "desk.newPlayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A phone to search, someone responsible to find. Time is short."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un téléphone à fouiller, un responsable à trouver. Le temps est compté."
           }
         }
       }
@@ -5289,40 +5289,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voir dans le Carnet"
-          }
-        }
-      }
-    },
-    "first.mission": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your mission"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre mission"
-          }
-        }
-      }
-    },
-    "first.start": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the phone"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir son téléphone"
           }
         }
       }
@@ -6776,6 +6742,57 @@
         }
       }
     },
+    "mode.caption.alibi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld to check"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld à vérifier"
+          }
+        }
+      }
+    },
+    "mode.caption.investigations": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld cases"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld affaires"
+          }
+        }
+      }
+    },
+    "mode.caption.story": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your career"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre carrière"
+          }
+        }
+      }
+    },
     "mode.investigations.inProgress": {
       "extractionState": "manual",
       "localizations": {
@@ -6874,40 +6891,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "EXPLORER · VERSER · CONCLURE"
-          }
-        }
-      }
-    },
-    "mode.locked": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Available after case #001"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disponible après le dossier #001"
-          }
-        }
-      }
-    },
-    "mode.lockedMessage": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Available after #%@."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disponible après #%@."
           }
         }
       }
@@ -9393,6 +9376,108 @@
         }
       }
     },
+    "reminder.lacaze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commander Lacaze"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commandant Lacaze"
+          }
+        }
+      }
+    },
+    "reminder.paused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” is still open on your desk. %2$@ left on the clock."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %1$@ » est resté ouvert sur votre bureau. Il reste %2$@ au chrono."
+          }
+        }
+      }
+    },
+    "reminder.paused2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone is still here. “%@” is waiting for your conclusion."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléphone est toujours là. « %@ » attend votre conclusion."
+          }
+        }
+      }
+    },
+    "reminder.waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”: one phone, someone responsible to find."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » : un téléphone, un responsable à trouver."
+          }
+        }
+      }
+    },
+    "reminder.waiting2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody took over “%@”. I am keeping it for you a little longer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personne n'a repris « %@ ». Je vous le garde encore un peu."
+          }
+        }
+      }
+    },
+    "reminder.waitingTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A case is waiting for you"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dossier vous attend"
+          }
+        }
+      }
+    },
     "report.culpritFound": {
       "extractionState": "manual",
       "localizations": {
@@ -10630,6 +10715,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chrono ×1,5, sans pénalité. Mention sur le rapport."
+          }
+        }
+      }
+    },
+    "settings.reminders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get reminders"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recevoir des rappels"
+          }
+        }
+      }
+    },
+    "settings.remindersDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A case left open, another one waiting. One a day at most."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dossier resté ouvert, une affaire qui attend. Un par jour au plus."
+          }
+        }
+      }
+    },
+    "settings.remindersGroup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels"
           }
         }
       }

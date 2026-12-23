@@ -21,6 +21,7 @@ extension Trace.Fonts {
     static let deskTab = Font.custom(Trace.FontName.sans, size: 15, relativeTo: .subheadline)
     static let deskTabActive = Font.custom(Trace.FontName.sansSemibold, size: 15, relativeTo: .subheadline)
     /// A smaller folder tab (the Archives' filters): Plex Sans 13, 600 when active.
+    static let deskTabCaption = Font.custom(Trace.FontName.sans, size: 11, relativeTo: .caption2)
     static let deskTabSmall = Font.custom(Trace.FontName.sans, size: 13, relativeTo: .footnote)
     static let deskTabSmallActive = Font.custom(Trace.FontName.sansSemibold, size: 13, relativeTo: .footnote)
     /// The label of a metadata line on a slip: Plex Mono 10/700 caps.
@@ -263,15 +264,15 @@ enum CaseCardState: Equatable {
 /// Classeur tabs (V4 §3 FolderTabs): 40 pt tabs, corners 8 8 0 0. Active: the folder's paper
 /// (kraft by default, with its fibres), ink/600 text, 40 pt tall, continuous with the folder laid
 /// right under it. Inactive: `tabInactive`, ivory2 text, 36 pt, so 4 pt lower. Each tab has a
-/// 44 pt target; a locked tab shows a lock and can still be chosen (to read its condition). The
+/// 44 pt target, and may say in a small line what is behind it (not at accessibility sizes). The
 /// active tab rises in 250 ms (a 200 ms fade with reduced motion).
 struct FolderTabs<Value: Hashable>: View {
     struct Tab {
         let value: Value
         let label: String
         let identifier: String
-        var locked = false
-        var hint: String? = nil
+        /// One small line under the label.
+        var caption: String? = nil
     }
 
     let tabs: [Tab]
@@ -280,6 +281,7 @@ struct FolderTabs<Value: Hashable>: View {
     /// Smaller labels (13 pt), for four tabs or more.
     var small = false
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
 
@@ -295,6 +297,8 @@ struct FolderTabs<Value: Hashable>: View {
         let active = tab.value == selection
         let shape = UnevenRoundedRectangle(topLeadingRadius: Trace.Radius.folderTab, bottomLeadingRadius: 0,
                                            bottomTrailingRadius: 0, topTrailingRadius: Trace.Radius.folderTab)
+        let caption = typeSize.isAccessibilitySize ? nil : tab.caption
+        let height = Trace.Height.folderTab + (caption == nil ? 0 : Trace.Height.tabCaption)
         return Button {
             guard !active else { return }
             withAnimation(systemReduceMotion || appReduceMotion ? .easeOut(duration: 0.2) : Trace.Motion.tab) {
@@ -302,20 +306,22 @@ struct FolderTabs<Value: Hashable>: View {
             }
             Haptics.selection()
         } label: {
-            HStack(spacing: 5) {
-                if tab.locked {
-                    Image(systemName: "lock")
-                        .font(.system(size: 11, weight: .semibold))
-                        .accessibilityHidden(true)
-                }
+            VStack(spacing: 1) {
                 Text(tab.label)
                     .font(font(active: active))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
+                if let caption {
+                    Text(caption)
+                        .font(Trace.Fonts.deskTabCaption)
+                        .opacity(0.8)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
             }
             .foregroundStyle(active ? Trace.Colors.ink : Trace.Colors.ivory2)
             .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: active ? Trace.Height.folderTab : Trace.Height.folderTab - 4)
+            .frame(maxWidth: .infinity, minHeight: active ? height : height - 4)
             .background {
                 shape
                     .fill(active ? activeColor : Trace.Colors.tabInactive)
@@ -330,7 +336,7 @@ struct FolderTabs<Value: Hashable>: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(active ? .isSelected : [])
-        .accessibilityHint(tab.hint.map { Text($0) } ?? Text(verbatim: ""))
+        .accessibilityLabel(Text(verbatim: [tab.label, tab.caption].compactMap { $0 }.joined(separator: ", ")))
         .accessibilityIdentifier(tab.identifier)
     }
 
@@ -346,15 +352,13 @@ struct FolderTabs<Value: Hashable>: View {
 /// investigator's avatar (→ profile); « Bonjour, {rang} {Nom} » and « Un dossier vous attend sur le
 /// bureau. »; the folder tabs, and under the active one its folder — ENQUÊTES: the CaseFolder (the
 /// case just classified, the case in progress, or the next one) and the other cases as folder
-/// stubs; ALIBI: the checks' folder; HISTOIRE: the story's folder. Alibi and Histoire stay locked
-/// until the player is assigned to the BEN, as before. One main button per folder.
+/// stubs; ALIBI: the checks' folder; HISTOIRE: the story's folder. Every mode is open from
+/// the first launch. One main button per folder.
 struct BureauView: View {
     let identity: PlayerIdentity
     @Binding var mode: DeskMode
-    /// Alibi and Histoire are open (the player was assigned after the first #001 report).
-    let modesUnlocked: Bool
-    /// Shown in the locked modes' condition (« Disponible après #001 »).
-    let firstNumber: Int
+    /// The player was assigned to the BEN after a first report: greeted by rank and name.
+    let assigned: Bool
     let cases: [CaseFile]
     let progress: [String: CaseProgress]
     /// Finished attempts (the data of a played case's folder).
@@ -414,7 +418,7 @@ struct BureauView: View {
         .background(DeskBackdrop())
         .animation(still ? .easeOut(duration: 0.2) : Trace.Motion.tab, value: mode)
         .task(id: mode) {
-            if mode == .story, modesUnlocked { onStoryVisible() }
+            if mode == .story { onStoryVisible() }
         }
         .onAppear {
             withAnimation(.easeOut(duration: 0.2)) { appeared = true }
@@ -449,7 +453,7 @@ struct BureauView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("home.title")
-                Text(allClosed ? L10n.t("desk.allClosed") : L10n.t("desk.waiting"))
+                Text(deskLine)
                     .font(Trace.Fonts.body)
                     .foregroundStyle(Trace.Colors.ivory2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -457,12 +461,18 @@ struct BureauView: View {
         }
     }
 
+    /// A new player reads the game in one line; the others, what waits for them.
+    private var deskLine: String {
+        if allClosed { return L10n.t("desk.allClosed") }
+        return L10n.t(!assigned && attempts.isEmpty && resumable == nil ? "desk.newPlayer" : "desk.waiting")
+    }
+
     private static let avatar: CGFloat = 36
 
     /// « Bonjour, Inspectrice Morel » once assigned (the rank and the last name), « Bonjour » before
     /// (nobody chose an investigator yet).
     private var greeting: String {
-        guard modesUnlocked else { return L10n.t("desk.helloNew") }
+        guard assigned else { return L10n.t("desk.helloNew") }
         let solved = cases.filter { progress[$0.id]?.solved == true }.count
         // « Senior » and « Expérimentée » do not stand before a name: the greeting stops at Inspectrice.
         let rank = min(Rank.forSolved(solved), .inspecteur).title(feminine: identity.id.isFeminine).capitalizedFirst
@@ -471,9 +481,15 @@ struct BureauView: View {
 
     private var modeTabs: [FolderTabs<DeskMode>.Tab] {
         DeskMode.allCases.map { item in
-            let locked = !modesUnlocked && item != .investigations
-            return FolderTabs<DeskMode>.Tab(value: item, label: item.title, identifier: item.identifier,
-                                            locked: locked, hint: locked ? L10n.t("mode.locked") : nil)
+            FolderTabs<DeskMode>.Tab(value: item, label: item.title, identifier: item.identifier, caption: caption(of: item))
+        }
+    }
+
+    private func caption(of mode: DeskMode) -> String {
+        switch mode {
+        case .investigations: L10n.f("mode.caption.investigations", cases.count)
+        case .alibi: L10n.f("mode.caption.alibi", alibiCases.count)
+        case .story: L10n.t("mode.caption.story")
         }
     }
 
@@ -485,18 +501,10 @@ struct BureauView: View {
         case .investigations:
             investigationsFolder
         case .alibi:
-            if modesUnlocked {
-                AlibiFolder(cases: alibiCases, progress: progress, inProgressID: alibiInProgressID,
-                            onOpen: onAlibi, onResume: onResume)
-            } else {
-                LockedFolder(mode: .alibi, firstNumber: firstNumber) { mode = .investigations }
-            }
+            AlibiFolder(cases: alibiCases, progress: progress, inProgressID: alibiInProgressID,
+                        onOpen: onAlibi, onResume: onResume)
         case .story:
-            if modesUnlocked {
-                StoryFolder(summary: story, onOpen: onStory)
-            } else {
-                LockedFolder(mode: .story, firstNumber: firstNumber) { mode = .investigations }
-            }
+            StoryFolder(summary: story, onOpen: onStory)
         }
     }
 
@@ -1177,55 +1185,6 @@ private struct StoryFolder: View {
 }
 
 // MARK: - A locked mode
-
-/// A locked tab's folder (UX V3 §6-13 « Mode verrouillé »): the mode, its promise, its condition on
-/// a slip with a lock, and a way back to the investigations.
-private struct LockedFolder: View {
-    let mode: DeskMode
-    let firstNumber: Int
-    let onBack: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(mode.title)
-                .font(Trace.Fonts.caseTitle)
-                .foregroundStyle(Trace.Colors.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text(L10n.t(mode == .alibi ? "modecard.alibi.subtitle" : "modecard.story.subtitle"))
-                .font(Trace.Fonts.deskPlace)
-                .foregroundStyle(mode == .alibi ? Trace.Colors.ink2 : Trace.Colors.inkMid)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 4)
-            Text(L10n.t(mode == .alibi ? "alibi.pitch" : "mode.story.promise"))
-                .font(Trace.Fonts.body)
-                .foregroundStyle(Trace.Colors.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 14)
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: "lock")
-                    .font(.system(size: 13, weight: .semibold))
-                    .accessibilityHidden(true)
-                Text(L10n.f("mode.lockedMessage", shownNumber(firstNumber)))
-                    .font(Trace.Fonts.callout)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .foregroundStyle(Trace.Colors.ink)
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .paper(Trace.Colors.paperCard)
-            .padding(.top, 20)
-            .accessibilityElement(children: .combine)
-            Spacer(minLength: 24)
-            Button(L10n.t("desk.backToInvestigations"), action: onBack)
-                .buttonStyle(CTAButtonStyle(kind: .outline, onPaper: true))
-                .accessibilityIdentifier("desk.backToInvestigations")
-        }
-        .frame(minHeight: 320, alignment: .top)
-        .folderBody(mode.folderColor)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("desk.modes")
-    }
-}
 
 // MARK: - Archives
 
