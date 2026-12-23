@@ -234,6 +234,7 @@ struct GameSettingsView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var tipsReset = false
     @State private var showingAbout = false
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -267,6 +268,8 @@ struct GameSettingsView: View {
                                 .overlay(alignment: .bottom) { PaperworkRule() }
                                 .transition(.opacity)
                         }
+                        link(L10n.t("settings.support"), SitePage.support, id: "settings.support")
+                        link(L10n.t("settings.privacy"), SitePage.privacy, id: "settings.privacy")
                         row(L10n.t("settings.about"), id: "settings.about") { showingAbout = true }
                     }
                 }
@@ -335,7 +338,18 @@ struct GameSettingsView: View {
         .accessibilityIdentifier(id)
     }
 
-    private func row(_ title: String, id: String, divider: Bool = true, action: @escaping @MainActor () -> Void) -> some View {
+    /// A page of the game's website, in Safari.
+    @ViewBuilder
+    private func link(_ title: String, _ page: URL?, id: String) -> some View {
+        if let page {
+            row(title, id: id, symbol: "arrow.up.right") { openURL(page) }
+                .accessibilityRemoveTraits(.isButton)
+                .accessibilityAddTraits(.isLink)
+                .accessibilityHint(Text(L10n.t("settings.opensSite")))
+        }
+    }
+
+    private func row(_ title: String, id: String, divider: Bool = true, symbol: String = "chevron.right", action: @escaping @MainActor () -> Void) -> some View {
         Button(action: action) {
             HStack {
                 Text(title)
@@ -343,7 +357,7 @@ struct GameSettingsView: View {
                     .foregroundStyle(Trace.Colors.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: symbol)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Trace.Colors.ink2)
                     .accessibilityHidden(true)

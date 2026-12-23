@@ -7,6 +7,14 @@ enum StorePage {
     static let review = URL(string: "https://apps.apple.com/app/id6815301974?action=write-review")
 }
 
+/// The game's website: Apple wants the privacy policy and a way to reach us inside the game too.
+enum SitePage {
+    private static let root = "https://aizenpyth.github.io/JEU-MOBILE/"
+    private static var english: Bool { Bundle.module.preferredLocalizations.first?.hasPrefix("en") == true }
+    static var privacy: URL? { URL(string: root + (english ? "en/privacy.html" : "confidentialite.html")) }
+    static var support: URL? { URL(string: root + (english ? "en/support.html" : "assistance.html")) }
+}
+
 /// Every investigation is solved: a short word of thanks, sharing the game and the App Store review.
 struct ThanksView: View {
     let solvedCases: Int

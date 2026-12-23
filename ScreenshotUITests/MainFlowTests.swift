@@ -1022,6 +1022,20 @@ final class MainFlowTests: XCTestCase {
         replay.tap()
         sleep(1)
         snap("S1-parametres-modifies")
+        // Support and privacy policy: their page really opens in Safari, then back to the game.
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        for page in ["support", "privacy"] {
+            let link = element("settings.\(page)")
+            scrollTo(link)
+            link.tap()
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "Safari ne s'ouvre pas : \(page)")
+            let text = page == "privacy" ? "ne collecte aucune donnée" : "akaitogamescontact"
+            XCTAssertTrue(safari.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 30)
+                          || safari.links.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.exists, "Page absente : \(page)")
+            snap("S2-\(page)")
+            app.activate()
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "Retour au jeu")
+        }
         tap(element("settings.back"), "retour", expecting: element("tab.bureau"))
         tap(element("tab.bureau"), "Bureau", expecting: element("mode.investigations"))
         bureau()

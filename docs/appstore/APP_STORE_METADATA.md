@@ -82,6 +82,8 @@ After choosing a suspect, a short optional text exchange with that suspect ("La 
 
 How to test in two minutes: launch the app, answer the notification question as you like, tap "Ouvrir le dossier", then "Examiner le téléphone", tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
 
+The privacy policy and the support page open from the game: "Enquêteur" tab, "Paramètres", at the bottom.
+
 Fictional images and voices were generated with AI tools for the game; no real person is depicted or imitated. The cases are in French; the interface also exists in English.
 ```
 
