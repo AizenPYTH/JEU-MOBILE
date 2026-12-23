@@ -31,6 +31,10 @@ jobs:
           python3 scripts/ci/asc.py normalize-key "$RUNNER_TEMP/raw.txt" "$RUNNER_TEMP/key.p8"
           rm -f "$RUNNER_TEMP/raw.txt"
           echo "ASC_KEY_FILE=$RUNNER_TEMP/key.p8" >> "$GITHUB_ENV"
+      # « [withdraw] »: takes the version back from Apple's review.
+      - name: Take back from review
+        if: contains(github.event.head_commit.message, '[withdraw]')
+        run: python3 scripts/ci/asc_listing.py withdraw 6815301974
       - name: Screenshots
         id: shots
         continue-on-error: true

@@ -11,6 +11,7 @@ contact detail. Only « submit » sends a version to Apple's review, when the de
   asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
   asc_listing.py automatic <app-id>   (the approved version goes on sale by itself)
   asc_listing.py submit <app-id> <build-number>   (this branch's version, with that build and no other, goes to review)
+  asc_listing.py withdraw <app-id>   (takes the version back from Apple's review, before its answer)
   asc_listing.py build <app-id> <build-number> <minutes>   (waits for Apple's processing, then chooses it)
 """
 import hashlib
@@ -341,6 +342,27 @@ def submit(app: str, number: str) -> None:
     print("Submitted to review:", mine, number, sent["data"]["attributes"].get("state"), sent["data"]["attributes"].get("submittedDate"))
 
 
+def withdraw(app: str) -> None:
+    """Takes back what is waiting for Apple's review, and waits until the page can be edited again."""
+    sent = call("GET", f"v1/reviewSubmissions?filter[app]={app}&filter[platform]=IOS&limit=10")
+    if "error" in sent:
+        asc.fail(sent["error"])
+    waiting = [x for x in sent["data"] if x["attributes"].get("state") in ("WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES")]
+    if not waiting:
+        asc.fail(f"Nothing to take back: {[x['attributes'].get('state') for x in sent['data']]}")
+    for x in waiting:
+        done = call("PATCH", f"v1/reviewSubmissions/{x['id']}", {"data": {"type": "reviewSubmissions", "id": x["id"], "attributes": {"canceled": True}}})
+        if "error" in done:
+            asc.fail("Not taken back: " + done["error"])
+    for _ in range(30):
+        states = [a_state(v) for v in call("GET", f"v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10").get("data", [])]
+        if any(s in EDITABLE for s in states):
+            print("Taken back:", states)
+            return
+        time.sleep(4)
+    asc.fail(f"Asked, but the version is still {states}.")
+
+
 def choose_build(app: str, number: str, minutes: str) -> None:
     """Waits until Apple has processed the build, then attaches it to the editable version. Submits nothing."""
     version = version_of(app)
@@ -362,4 +384,4 @@ def choose_build(app: str, number: str, minutes: str) -> None:
 
 
 if __name__ == "__main__":
-    {"build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "withdraw": withdraw, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
