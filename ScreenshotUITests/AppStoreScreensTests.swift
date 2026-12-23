@@ -29,13 +29,16 @@ final class AppStoreScreensTests: XCTestCase {
     private func tap(_ id: String) {
         let target = element(id)
         clearBanner()
+        // A notification can land on the element just now: it leaves by itself, scrolling would not help.
+        for _ in 0..<10 where element("phone.banner").exists && !(target.exists && target.isHittable) { sleep(1) }
         // Lists are lazy: a row further down does not exist until it is scrolled to.
         if !target.waitForExistence(timeout: 6) || !target.isHittable {
             for _ in 0..<10 where !(target.exists && target.isHittable) { app.swipeUp(velocity: .slow) }
         }
         XCTAssertTrue(target.exists, "Missing: \(id)")
         XCTAssertTrue(target.isHittable, "Hors écran : \(id)")
-        target.tap()
+        // By its centre: XCUITest's own tap fails if a notification slides in at that very moment.
+        target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     }
 
     /// A live notification would cover the capture.

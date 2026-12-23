@@ -41,6 +41,14 @@ final class MainFlowTests: XCTestCase {
     /// Waits until the element can be tapped and the screen transition has settled, then taps.
     private func tapWhenReady(_ element: XCUIElement, _ what: String) {
         wait(element, 10, what)
+        // Asking whether an element that is still sliding in can be touched is an error: its frame settles first.
+        var frame = CGRect.null
+        for _ in 0..<12 {
+            let now = element.frame
+            if !now.isEmpty && now == frame { break }
+            frame = now
+            usleep(250_000)
+        }
         let hittable = expectation(for: NSPredicate(format: "hittable == true"), evaluatedWith: element)
         let ready = XCTWaiter().wait(for: [hittable], timeout: 5) == .completed
         usleep(700_000) // screen transitions last up to 0.7 s

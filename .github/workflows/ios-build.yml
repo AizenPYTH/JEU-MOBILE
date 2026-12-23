@@ -86,15 +86,21 @@ jobs:
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set +e
-          ONLY=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[only \(test[A-Za-z0-9]*\)\].*/\1/p' | head -1)
+          ONLY=$(printf '%s' "$MESSAGE" | grep -oE '\[only test[A-Za-z0-9]*\]' | sed 's/\[only //; s/\]//' || true)
           SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests"
-          [ -n "$ONLY" ] && SCOPE="-only-testing:ScreenshotUITests/MainFlowTests/$ONLY"
+          if [ -n "$ONLY" ]; then
+            SCOPE=""
+            for T in $ONLY; do
+              C=MainFlowTests; grep -q "func $T(" ScreenshotUITests/AppStoreScreensTests.swift && C=AppStoreScreensTests
+              SCOPE="$SCOPE -only-testing:ScreenshotUITests/$C/$T"
+            done
+          fi
           echo "Scope: $SCOPE"
           xcodebuild test \
             -project Screenshot.xcodeproj -scheme Screenshot -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath "$RUNNER_TEMP/UITests.xcresult" \
-            "$SCOPE" \
+            $SCOPE \
             -skipPackagePluginValidation > "$RUNNER_TEMP/uitests.log" 2>&1
           status=$?
           set -e
