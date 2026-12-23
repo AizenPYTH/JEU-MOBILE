@@ -82,7 +82,7 @@ struct DailyFolder: View {
         let state = today.play.isOver ? L10n.t(today.play.solved ? "daily.card.solved" : "daily.card.explained")
             : today.challenge.format.title.capitalizedFirst + " · " + L10n.t("daily.card.minute")
         guard today.streak > 1 else { return state }
-        return state + " · " + L10n.f("daily.streak", today.streak)
+        return state + (today.play.isOver ? " " : " · ") + L10n.f("daily.streak", today.streak)
     }
 }
 

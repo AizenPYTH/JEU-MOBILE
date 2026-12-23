@@ -1531,7 +1531,8 @@ final class MainFlowTests: XCTestCase {
         openApp("messages")
         tap(element("conversation.c_emma"), "conversation Emma", expecting: first("message."))
         let messages = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", "message."))
-        let last = messages.element(boundBy: max(0, messages.count - 1))
+        // By its name: its rank changes as the lazy list drops the rows that leave the screen.
+        let last = element(messages.element(boundBy: max(0, messages.count - 1)).identifier)
         sleep(1)
         snap("S2-conversation-ouverte")
         XCTAssertTrue(last.isHittable, "Le dernier message est visible à l'ouverture")
