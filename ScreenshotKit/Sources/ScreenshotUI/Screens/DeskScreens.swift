@@ -263,7 +263,7 @@ enum CaseCardState: Equatable {
 
 /// Classeur tabs (V4 §3 FolderTabs): 40 pt tabs, corners 8 8 0 0. Active: the folder's paper
 /// (kraft by default, with its fibres), ink/600 text, 40 pt tall, continuous with the folder laid
-/// right under it. Inactive: `tabInactive`, ivory2 text, 36 pt, so 4 pt lower. Each tab has a
+/// right under it. Inactive: `tabInactive`, ivory text (every mode is meant to be seen), 36 pt, so 4 pt lower. Each tab has a
 /// 44 pt target, and may say in a small line what is behind it (not at accessibility sizes). The
 /// active tab rises in 250 ms (a 200 ms fade with reduced motion).
 struct FolderTabs<Value: Hashable>: View {
@@ -319,7 +319,7 @@ struct FolderTabs<Value: Hashable>: View {
                         .minimumScaleFactor(0.7)
                 }
             }
-            .foregroundStyle(active ? Trace.Colors.ink : Trace.Colors.ivory2)
+            .foregroundStyle(active ? Trace.Colors.ink : Trace.Colors.ivory)
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: active ? height : height - 4)
             .background {
@@ -1183,8 +1183,6 @@ private struct StoryFolder: View {
             .accessibilityValue(Text(verbatim: "\(Int((summary.progress * 100).rounded())) %"))
     }
 }
-
-// MARK: - A locked mode
 
 // MARK: - Archives
 
