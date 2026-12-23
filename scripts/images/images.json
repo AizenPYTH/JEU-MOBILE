@@ -152,6 +152,20 @@
       "take": 2
     },
     {
+      "case": "case_001",
+      "number": "001",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 26, slim, messy medium-length dark brown hair, light stubble, hazel eyes, a small mole on the left cheek, a shy half-smile looking straight at the camera. On a stone jetty in Marseille on a bright morning, pale rocks and sea out of focus behind, taken by a friend. Washed-out olive green overshirt over a white t-shirt, the strap of a film camera around his neck.",
+      "face": [
+        145,
+        120,
+        720
+      ],
+      "take": 1
+    },
+    {
       "case": "case_002",
       "number": "002",
       "id": "p_booth_0248",
@@ -279,6 +293,20 @@
         150,
         700
       ]
+    },
+    {
+      "case": "case_002",
+      "number": "002",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 29, auburn hair tied in a loose low bun with strands falling, freckles, grey-green eyes, small hoop earrings, calm amused look at the camera. Beside a closed bar shutter in a narrow Lyon street in daylight, taken by her sister. Black canvas work jacket, headphones around her neck.",
+      "face": [
+        240,
+        120,
+        720
+      ],
+      "take": 1
     },
     {
       "case": "case_003",
@@ -410,6 +438,20 @@
         120,
         760
       ]
+    },
+    {
+      "case": "case_003",
+      "number": "003",
+      "id": "portrait_paul",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 33, broad shoulders, short light brown hair, round face, clean-shaven, blue eyes, a frank protective smile. In a family garden at lunch in summer, dappled shade under a pine, taken by his sister across the table. Plain light blue polo shirt.",
+      "face": [
+        120,
+        130,
+        720
+      ],
+      "take": 1
     },
     {
       "case": "case_004",
@@ -695,6 +737,20 @@
         50,
         880
       ]
+    },
+    {
+      "case": "case_005",
+      "number": "005",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 34, straight dark hair cut at the shoulders and tucked behind the ears, thin face, brown eyes, slightly tired determined look, no make-up. On a mountain road lay-by on a grey cold day, conifers and mist behind, taken by a colleague. Dark blue fleece and a thick wool scarf.",
+      "face": [
+        150,
+        160,
+        720
+      ],
+      "take": 1
     },
     {
       "case": "story_001",
@@ -1134,6 +1190,20 @@
       ]
     },
     {
+      "case": "case_006",
+      "number": "006",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 58, a violin maker, grey-blonde hair pinned up with a pencil, fine wrinkles, pale blue eyes, reading glasses pushed up on her forehead, a dry amused look. In her violin workshop by a north window, unvarnished violins hanging out of focus behind, taken by her son. Dark linen apron over a checked shirt.",
+      "face": [
+        180,
+        190,
+        740
+      ],
+      "take": 1
+    },
+    {
       "case": "case_007",
       "number": "007",
       "id": "p_etabli",
@@ -1263,6 +1333,20 @@
       ]
     },
     {
+      "case": "case_007",
+      "number": "007",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 45, a beekeeper, sun-tanned freckled face, curly chestnut hair in a ponytail with a few grey strands, brown eyes, wide open laugh. On a dry limestone plateau in early spring, wind, short grass and low stone walls behind, taken by her husband. Off-white canvas jacket, no veil.",
+      "face": [
+        240,
+        140,
+        720
+      ],
+      "take": 1
+    },
+    {
       "case": "case_008",
       "number": "008",
       "id": "p_masques",
@@ -1389,6 +1473,20 @@
         60,
         800
       ]
+    },
+    {
+      "case": "case_008",
+      "number": "008",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 31, a swimming instructor, blonde hair cut short and still damp, square jaw, grey eyes, reddish cheeks from the cold, a cheeky grin. On the wide empty beach of Dunkirk in winter, grey sea behind, taken by a friend, head and shoulders only, hands out of frame. Navy and white striped top under an open yellow parka.",
+      "face": [
+        105,
+        140,
+        720
+      ],
+      "take": 1
     }
   ]
 }
