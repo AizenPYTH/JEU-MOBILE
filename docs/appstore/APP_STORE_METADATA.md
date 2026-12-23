@@ -12,7 +12,7 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 | Sous-titre (30 max) | `Fouillez. Croisez. Concluez.` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 1.1.0 ✓ |
+| Version | 1.1.0 ✓ (build 41.1) |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |

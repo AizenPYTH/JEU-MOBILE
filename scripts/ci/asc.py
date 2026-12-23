@@ -140,7 +140,7 @@ def wait_build(app_id: str, build_number: str, minutes: str) -> None:
             print(f"Build {build_number} not listed by App Store Connect yet…")
         if time.time() > deadline:
             fail(f"Build {build_number} never appeared in App Store Connect after {minutes} min: "
-                 "Apple did not accept the upload.")
+                 "either Apple is slow (see \"Upload … PROCESSING\" in the App Store – Listing run) or it refused the upload.")
         time.sleep(30)
 
 
