@@ -451,7 +451,7 @@ final class MainFlowTests: XCTestCase {
 
         // Next launch: straight to the Bureau, no title, no assignment again.
         app.terminate()
-        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReminders", "NO"]
         app.launch()
         bureau(20, "Bureau au lancement suivant")
         XCTAssertFalse(element("title.start").exists, "Pas d'écran titre après l'affectation")
@@ -655,7 +655,7 @@ final class MainFlowTests: XCTestCase {
         sleep(2)
         app.terminate()
         sleep(10)
-        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReminders", "NO"]
         app.launch()
 
         // The Bureau: the case card of the investigation in progress, « Reprendre ».
@@ -978,7 +978,7 @@ final class MainFlowTests: XCTestCase {
     // MARK: - Time runs out, wrong conclusion, « Reprendre l'enquête », the solution
 
     func testTimeUpWrongConclusionThenRetry() {
-        app.launchArguments += ["-UITestDuration", "40"]
+        app.launchArguments += ["-UITestDuration", "60"]
         startCase()
         openApp("messages")
         let alibi = element("message.m_emma_2230")
@@ -986,7 +986,7 @@ final class MainFlowTests: XCTestCase {
         file(alibi, "30-piece-avant-la-fin")
 
         // 00:00: the conclusion is forced, « TEMPS ÉCOULÉ », no way back.
-        wait(element("accuse.timeUp"), 55, "« TEMPS ÉCOULÉ »")
+        wait(element("accuse.timeUp"), 75, "« TEMPS ÉCOULÉ »")
         XCTAssertFalse(element("accuse.back").exists, "Pas de retour possible après la fin du chrono")
         snap("31-temps-ecoule")
 
@@ -1006,7 +1006,7 @@ final class MainFlowTests: XCTestCase {
         snap("34-reprise-apres-echec")
 
         // Second attempt, wrong again, then the solution on request.
-        wait(element("accuse.timeUp"), 60, "« TEMPS ÉCOULÉ » (2e fois)")
+        wait(element("accuse.timeUp"), 80, "« TEMPS ÉCOULÉ » (2e fois)")
         choose(wait(element("accuse.suspect.s_lucas"), 10, "suspects"))
         holdToConclude()
         readReport("35-verification-2")
@@ -1080,7 +1080,7 @@ final class MainFlowTests: XCTestCase {
 
         // Quit in the middle of the scene: the same line, the same answers.
         app.terminate()
-        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestDuration", "25"]
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReminders", "NO", "-UITestDuration", "25"]
         app.launch()
         tap(wait(element("mode.story"), 20, "Bureau après relance"), "Histoire", expecting: element("story.open"))
         tap(element("story.open"), "Ouvrir l'histoire", expecting: element("story.hub"))

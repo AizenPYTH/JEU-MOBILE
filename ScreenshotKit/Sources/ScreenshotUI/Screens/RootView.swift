@@ -796,7 +796,7 @@ enum UITestHooks {
     /// The app was started by the UI tests (no system alert over the screens).
     static var isTesting: Bool {
         #if DEBUG
-        UserDefaults.standard.object(forKey: "UITestReset") != nil
+        ["UITestReset", "UITestReminders"].contains { UserDefaults.standard.object(forKey: $0) != nil }
         #else
         false
         #endif
