@@ -11,11 +11,12 @@ Où reprendre si le travail s'arrête : la première étape non cochée. Un comm
 - [x] Contrôle final, textes App Store, version 1.1.0, TestFlight : build 40.1, accepté par Apple le 23 décembre 2026.
       Remplacé par le 41.1 (tous les modes ouverts, rappels, portraits), accepté par Apple le même jour.
 - [x] La 1.1.0 est la première version publiée, la 1.0.0 ne sort pas (décision du porteur de projet, 23 décembre 2026).
-      Fiche App Store en 1.1.0 : textes, notes, cinq images, build 41.1, sortie manuelle. Rien n'est soumis.
+      Fiche App Store en 1.1.0 : textes, notes, cinq images, build 42.1, sortie automatique dès l'accord d'Apple.
 - [x] Série complète 51282938023 : 21 sur 22 ; testChallengeLevelsAndReplay rejoué seul, vert (51310560506).
 - [x] testLargeText a trouvé un défaut : le bandeau d'un appel couvrait les icônes 8 s et avalait les touchers. Corrigé dans le
       build 42.1, associé à la fiche. testLargeText et testQuitAndResume verts (51336639539), les 21 autres aussi (51320245664).
-- [ ] Par le porteur de projet : l'essai sur iPhone, l'écoute des voix, puis « Soumettre ».
+- [x] 1.1.0 (42.1) envoyée à la validation d'Apple le 23 décembre 2026, à la demande du porteur de projet.
+- [ ] Par le porteur de projet : l'essai sur iPhone et l'écoute des voix.
 
 ## Choix notés
 
