@@ -730,18 +730,22 @@ final class MainFlowTests: XCTestCase {
         snap("71-pause-confirmation")
         cancel.tap()
         wait(alibi, 5, "retour dans la conversation après « Continuer »")
+        let playing = Date()
         let before = secondsLeft()
 
         // Pause for real: back on the case file, which offers to resume; time away does not count.
         pauseInvestigation()
+        // On a slow Mac the way to the pause alone can take 15 s: that is play, measured here.
+        let played = Int(Date().timeIntervalSince(playing).rounded(.up))
         let introResume = wait(element("intro.resume"), 10, "« Reprendre l'enquête » sur le dossier")
-        sleep(5)
+        sleep(15)
         snap("73-dossier-reprendre")
         tap(introResume, "Reprendre (dossier)", expecting: element("phone.timer"))
-        // Read at once: the time away (5 s here, plus the navigation, 15 s or more) must not count;
-        // what counts is only the few seconds of play around the pause (XCUITest queries are slow).
+        // Read at once: the time away (15 s here, plus the navigation) must not count; what counts is
+        // only the play before the pause and the few seconds it takes to read the timer again.
         let after = secondsLeft()
-        XCTAssertTrue(after <= before && before - after <= 10, "Chrono incohérent : \(before) s avant, \(after) s après")
+        XCTAssertTrue(after <= before && before - after <= played + 8,
+                      "Chrono incohérent : \(before) s avant, \(after) s après, \(played) s jouées")
         wait(element("message.m_emma_2230"), 5, "même écran après reprise")
         assertPieces(1)
         snap("74-repris")
