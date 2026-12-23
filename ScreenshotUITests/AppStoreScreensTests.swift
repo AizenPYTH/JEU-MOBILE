@@ -29,8 +29,12 @@ final class AppStoreScreensTests: XCTestCase {
     private func tap(_ id: String) {
         let target = element(id)
         clearBanner()
-        // A notification can land on the element just now: it leaves by itself, scrolling would not help.
-        for _ in 0..<10 where element("phone.banner").exists && !(target.exists && target.isHittable) { sleep(1) }
+        // A notification leaves by itself. An incoming call too, but it must never stop a touch: not waited for.
+        for _ in 0..<10 where element("phone.banner").exists { sleep(1) }
+        if element("phone.signal").exists && target.exists && !target.isHittable {
+            target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            return
+        }
         // Lists are lazy: a row further down does not exist until it is scrolled to.
         if !target.waitForExistence(timeout: 6) || !target.isHittable {
             for _ in 0..<10 where !(target.exists && target.isHittable) { app.swipeUp(velocity: .slow) }

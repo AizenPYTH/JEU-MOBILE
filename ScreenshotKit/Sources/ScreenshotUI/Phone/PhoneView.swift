@@ -405,6 +405,8 @@ struct SignalBanner: View {
         .onTapGesture {
             if let conversation = signal.conversation { session.launch(.messages, then: .conversation(conversation)) }
         }
+        // A call opens nothing: the icons it covers for 8 s (the whole first row in large text) stay within reach.
+        .allowsHitTesting(!calling)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(calling ? [] : .isButton)
         .accessibilityIdentifier("phone.signal")
