@@ -1517,11 +1517,13 @@ final class MainFlowTests: XCTestCase {
         let last = messages.element(boundBy: max(0, messages.count - 1))
         sleep(1)
         snap("S2-conversation-ouverte")
+        XCTAssertTrue(last.isHittable, "Le dernier message est visible à l'ouverture")
         let before = last.frame.minY
         last.swipeDown(velocity: .slow)
         sleep(1)
         snap("S2-apres-glissement")
-        XCTAssertTrue(!last.exists || abs(last.frame.minY - before) > 40, "Glisser en partant d'un message ne fait pas défiler la conversation")
+        // Scrolled off the screen, a row of a lazy list may keep its old frame: it can no longer be touched.
+        XCTAssertTrue(!last.exists || !last.isHittable || abs(last.frame.minY - before) > 40, "Glisser en partant d'un message ne fait pas défiler la conversation")
         XCTAssertFalse(element("filing.confirm").exists, "Un glissement a ouvert « Verser au dossier » (message)")
         snap("S2-messages-defilent")
         openApp("phone")
