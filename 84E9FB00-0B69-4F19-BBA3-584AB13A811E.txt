@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.aizenpyth.screenshot'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"case.case_001" IN identifiers'
+      ↪︎Find: First Match

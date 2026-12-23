@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.aizenpyth.screenshot'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"phone.timer" IN identifiers'
+      ↪︎Find: First Match

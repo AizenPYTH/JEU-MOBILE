@@ -1,0 +1,114 @@
+Application, 0x11504b480, pid: 86715, label: 'Conclude' <App element pid: 86715>
+  Window (Main), 0x11504bc00, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 86715, elementOrHash.elementID: 4335110144.4>
+    Other, 0x11504a080, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 86715, elementOrHash.elementID: 4438474752.5>
+      Other, 0x11504b340, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 86715, elementOrHash.elementID: 4437784320.6>
+        Other, 0x11504b980, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 86715, elementOrHash.elementID: 4335109120.7>
+          Other, 0x115049680, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 86715, elementOrHash.elementID: 4336662080.8>
+            Other, 0x115049cc0, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 86715, elementOrHash.elementID: 4336682304.17>
+            ScrollView, 0x115049900, {{0.0, 0.0}, {390.0, 753.0}} <AX element pid: 86715, elementOrHash.elementID: 4334707712.18>
+              Other, 0x11504b840, {{0.0, 47.0}, {390.0, 1043.3}} <AX element pid: 86715, elementOrHash.elementID: 4712061952.22>
+                Other, 0x11504af80, {{16.0, 67.2}, {199.7, 19.7}}, label: 'CONCLUDE : ENQUÊTES' <AX element pid: 86715, elementOrHash.elementID: 4336684992.30>
+                  StaticText, 0x115049e00, {{16.0, 67.2}, {115.7, 19.7}}, label: 'CONCLUDE : ' <AX element pid: 86715, elementOrHash.elementID: 4336683648.48>
+                  StaticText, 0x11504b5c0, {{131.7, 67.2}, {84.0, 19.7}}, label: 'ENQUÊTES' <AX element pid: 86715, elementOrHash.elementID: 4336684096.49>
+                Button, 0x11504a800, {{330.0, 55.0}, {44.0, 44.0}}, identifier: 'home.profile', label: 'Enquêteur, Élise Morel' <AX element pid: 86715, elementOrHash.elementID: 4336685888.31>
+                StaticText, 0x11504ae40, {{16.0, 115.0}, {334.7, 28.0}}, identifier: 'home.title', label: 'Bonjour, Enquêtrice Morel' <AX element pid: 86715, elementOrHash.elementID: 4336686336.32>
+                StaticText, 0x11504bd40, {{16.0, 149.0}, {266.3, 21.0}}, label: 'Un dossier vous attend sur le bureau.' <AX element pid: 86715, elementOrHash.elementID: 4336686784.33>
+                Button, 0x11504a1c0, {{16.0, 194.0}, {86.7, 54.0}}, identifier: 'mode.investigations', label: 'Enquêtes, 8 affaires', Selected <AX element pid: 86715, elementOrHash.elementID: 4336688576.34>
+                  Image, 0x11504a580, {{16.0, 194.0}, {86.7, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336687232.50>
+                  StaticText, 0x11504bac0, {{30.8, 204.8}, {57.0, 17.0}}, label: 'Enquêtes' <AX element pid: 86715, elementOrHash.elementID: 4336687680.51>
+                  StaticText, 0x115049b80, {{36.1, 222.8}, {46.3, 14.3}}, label: '8 affaires' <AX element pid: 86715, elementOrHash.elementID: 4336688128.52>
+                Button, 0x115049f40, {{106.7, 198.0}, {86.3, 50.0}}, identifier: 'mode.daily', label: 'Défi, 1 min par jour' <AX element pid: 86715, elementOrHash.elementID: 4336690368.35>
+                  StaticText, 0x115049540, {{138.1, 206.8}, {23.3, 17.0}}, label: 'Défi' <AX element pid: 86715, elementOrHash.elementID: 4336689024.53>
+                  StaticText, 0x115049400, {{115.4, 224.8}, {68.7, 14.3}}, label: '1 min par jour' <AX element pid: 86715, elementOrHash.elementID: 4336689472.54>
+                Button, 0x11504b700, {{197.0, 198.0}, {86.7, 50.0}}, identifier: 'mode.alibi', label: 'Alibi, 3 à vérifier' <AX element pid: 86715, elementOrHash.elementID: 4336692160.36>
+                  StaticText, 0x1150492c0, {{227.2, 206.8}, {26.0, 17.0}}, label: 'Alibi' <AX element pid: 86715, elementOrHash.elementID: 4336690816.55>
+                  StaticText, 0x11504be80, {{214.1, 224.8}, {52.3, 14.3}}, label: '3 à vérifier' <AX element pid: 86715, elementOrHash.elementID: 4336691264.56>
+                Button, 0x1150a0000, {{287.7, 198.0}, {86.3, 50.0}}, identifier: 'mode.story', label: 'Histoire, Votre carrière' <AX element pid: 86715, elementOrHash.elementID: 4336693952.37>
+                  StaticText, 0x1150a0140, {{307.9, 206.8}, {45.7, 17.0}}, label: 'Histoire' <AX element pid: 86715, elementOrHash.elementID: 4336692608.57>
+                  StaticText, 0x1150a0280, {{297.1, 224.8}, {67.3, 14.3}}, label: 'Votre carrière' <AX element pid: 86715, elementOrHash.elementID: 4336693504.58>
+                Other, 0x1150a03c0, {{16.0, 248.0}, {358.0, 420.0}}, identifier: 'home.card' <AX element pid: 86715, elementOrHash.elementID: 4336722688.38>
+                  Image, 0x1150a0500, {{16.0, 248.0}, {358.0, 420.0}} <AX element pid: 86715, elementOrHash.elementID: 4336694400.59>
+                  StaticText, 0x1150a0640, {{36.0, 272.0}, {108.3, 17.0}}, label: 'DOSSIER #001' <AX element pid: 86715, elementOrHash.elementID: 4336694848.60>
+                  Other, 0x1150a0780, {{221.1, 261.2}, {133.8, 38.0}}, identifier: 'home.state', label: 'Tampon : CONFIDENTIEL' <AX element pid: 86715, elementOrHash.elementID: 4336695744.61>
+                    Image, 0x1150a08c0, {{221.1, 261.2}, {133.8, 38.0}} <AX element pid: 86715, elementOrHash.elementID: 4336695296.77>
+                  StaticText, 0x1150a0a00, {{36.0, 314.0}, {271.7, 32.0}}, label: 'Le dernier message' <AX element pid: 86715, elementOrHash.elementID: 4336696640.62>
+                  StaticText, 0x1150a0b40, {{36.0, 350.0}, {150.3, 19.7}}, label: 'Marseille · Disparition' <AX element pid: 86715, elementOrHash.elementID: 4336662976.63>
+                  Image, 0x1150a0c80, {{35.6, 396.3}, {114.8, 164.6}}, label: 'Personne disparue, Alex Moreau' <AX element pid: 86715, elementOrHash.elementID: 4336715072.64>
+                    Image, 0x1150a0dc0, {{40.6, 402.4}, {104.6, 130.5}} <AX element pid: 86715, elementOrHash.elementID: 4438010368.78>
+                    StaticText, 0x1150a0f00, {{55.6, 532.5}, {75.4, 23.4}}, label: 'Alex Moreau' <AX element pid: 86715, elementOrHash.elementID: 4336713728.79>
+                    Other, 0x1150a1040, {{79.6, 396.3}, {26.0, 4.1}} <AX element pid: 86715, elementOrHash.elementID: 4336714176.80>
+                  Image, 0x1150a1180, {{166.0, 393.7}, {188.0, 151.0}} <AX element pid: 86715, elementOrHash.elementID: 4336715520.65>
+                  Other, 0x1150a12c0, {{180.0, 407.7}, {82.7, 33.0}}, label: 'Difficulté, Difficulté 1 sur 5' <AX element pid: 86715, elementOrHash.elementID: 4336718656.66>
+                    StaticText, 0x1150a1400, {{180.0, 407.7}, {70.0, 13.0}}, label: 'Difficulté' <AX element pid: 86715, elementOrHash.elementID: 4336716416.81>
+                    Other, 0x1150a1540, {{180.0, 423.7}, {82.7, 17.0}}, label: 'Difficulté 1 sur 5' <AX element pid: 86715, elementOrHash.elementID: 4336717760.82>
+                      StaticText, 0x1150a1680, {{239.0, 423.7}, {23.7, 17.0}}, label: '1/5' <AX element pid: 86715, elementOrHash.elementID: 4336716864.122>
+                  StaticText, 0x1150a17c0, {{180.0, 452.7}, {39.0, 33.0}}, label: 'Durée, 08:00' <AX element pid: 86715, elementOrHash.elementID: 4336720448.67>
+                    StaticText, 0x1150a1900, {{180.0, 452.7}, {35.0, 13.0}}, label: 'Durée' <AX element pid: 86715, elementOrHash.elementID: 4336719104.83>
+                    StaticText, 0x1150a1a40, {{180.0, 468.7}, {39.0, 17.0}}, label: '08:00' <AX element pid: 86715, elementOrHash.elementID: 4336719552.84>
+                  StaticText, 0x1150a1b80, {{180.0, 497.7}, {42.0, 33.0}}, identifier: 'home.resumeMeta', label: 'Pièces, 0/12' <AX element pid: 86715, elementOrHash.elementID: 4336721792.68>
+                    StaticText, 0x1150a1cc0, {{180.0, 497.7}, {42.0, 13.0}}, label: 'Pièces' <AX element pid: 86715, elementOrHash.elementID: 4336720896.85>
+                    StaticText, 0x1150a1e00, {{180.0, 513.7}, {31.3, 17.0}}, identifier: 'home.resumeMeta', label: '0/12' <AX element pid: 86715, elementOrHash.elementID: 4336721344.86>
+                  Button, 0x1150a1f40, {{36.0, 592.0}, {318.0, 56.0}}, identifier: 'home.start', label: 'Ouvrir le dossier' <AX element pid: 86715, elementOrHash.elementID: 4336722240.69>
+                StaticText, 0x1150a2080, {{16.0, 692.0}, {115.7, 14.3}}, label: 'Autres affaires' <AX element pid: 86715, elementOrHash.elementID: 4336723136.39>
+                Button, 0x1150a21c0, {{16.0, 716.3}, {358.0, 54.0}}, identifier: 'case.case_002', label: 'DOSSIER #002, Premier métro, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336726720.40>
+                  Button, 0x1150a2300, {{16.0, 716.3}, {358.0, 54.0}}, label: '#002, Premier métro, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336726272.70>
+                    Image, 0x1150a2440, {{16.0, 716.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336724032.87>
+                    StaticText, 0x1150a2580, {{32.0, 731.8}, {31.3, 17.0}}, label: '#002' <AX element pid: 86715, elementOrHash.elementID: 4336724480.88>
+                    StaticText, 0x1150a26c0, {{75.3, 730.5}, {100.7, 19.7}}, label: 'Premier métro' <AX element pid: 86715, elementOrHash.elementID: 4336724928.89>
+                    StaticText, 0x1150a2800, {{285.0, 731.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336725376.90>
+                    Image, 0x1150a2940, {{351.0, 735.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336725824.91>
+                Button, 0x1150a2a80, {{16.0, 764.3}, {358.0, 54.0}}, identifier: 'case.case_003', label: 'DOSSIER #003, Après la fête, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336746944.41>
+                  Button, 0x1150a2bc0, {{16.0, 764.3}, {358.0, 54.0}}, label: '#003, Après la fête, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336746496.71>
+                    Image, 0x1150a2d00, {{16.0, 764.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336727168.92>
+                    StaticText, 0x1150a2e40, {{32.0, 779.8}, {31.3, 17.0}}, label: '#003' <AX element pid: 86715, elementOrHash.elementID: 4336728064.93>
+                    StaticText, 0x1150a2f80, {{75.3, 778.5}, {88.3, 19.7}}, label: 'Après la fête' <AX element pid: 86715, elementOrHash.elementID: 4336728512.94>
+                    StaticText, 0x1150a30c0, {{285.0, 779.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336728960.95>
+                    Image, 0x1150a3200, {{351.0, 783.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336729408.96>
+                Button, 0x1150a3340, {{16.0, 812.3}, {358.0, 54.0}}, identifier: 'case.case_004', label: 'DOSSIER #004, 90 secondes, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336750528.42>
+                  Button, 0x1150a3480, {{16.0, 812.3}, {358.0, 54.0}}, label: '#004, 90 secondes, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336749632.72>
+                    Image, 0x1150a35c0, {{16.0, 812.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336747392.97>
+                    StaticText, 0x1150a3700, {{32.0, 827.8}, {31.3, 17.0}}, label: '#004' <AX element pid: 86715, elementOrHash.elementID: 4336747840.98>
+                    StaticText, 0x1150a3840, {{75.3, 826.5}, {87.3, 19.7}}, label: '90 secondes' <AX element pid: 86715, elementOrHash.elementID: 4336748288.99>
+                    StaticText, 0x1150a3980, {{285.0, 827.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336748736.100>
+                    Image, 0x1150a3ac0, {{351.0, 831.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336749184.101>
+                Button, 0x1150a3c00, {{16.0, 860.3}, {358.0, 54.0}}, identifier: 'case.case_005', label: 'DOSSIER #005, Route de nuit, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336754112.43>
+                  Button, 0x1150a3d40, {{16.0, 860.3}, {358.0, 54.0}}, label: '#005, Route de nuit, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336753664.73>
+                    Image, 0x1150a3e80, {{16.0, 860.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336750976.102>
+                    StaticText, 0x115070000, {{32.0, 875.8}, {31.3, 17.0}}, label: '#005' <AX element pid: 86715, elementOrHash.elementID: 4336751424.103>
+                    StaticText, 0x115070140, {{75.3, 874.5}, {93.0, 19.7}}, label: 'Route de nuit' <AX element pid: 86715, elementOrHash.elementID: 4336752320.104>
+                    StaticText, 0x115070280, {{285.0, 875.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336752768.105>
+                    Image, 0x1150703c0, {{351.0, 879.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336753216.106>
+                Button, 0x115070500, {{16.0, 908.3}, {358.0, 54.0}}, identifier: 'case.case_006', label: 'DOSSIER #006, À l'heure près, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336757696.44>
+                  Button, 0x115070640, {{16.0, 908.3}, {358.0, 54.0}}, label: '#006, À l'heure près, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336757248.74>
+                    Image, 0x115070780, {{16.0, 908.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336754560.107>
+                    StaticText, 0x1150708c0, {{32.0, 923.8}, {31.3, 17.0}}, label: '#006' <AX element pid: 86715, elementOrHash.elementID: 4336755456.108>
+                    StaticText, 0x115070a00, {{75.3, 922.5}, {96.7, 19.7}}, label: 'À l'heure près' <AX element pid: 86715, elementOrHash.elementID: 4336755904.109>
+                    StaticText, 0x115070b40, {{285.0, 923.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336756352.110>
+                    Image, 0x115070c80, {{351.0, 927.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336756800.111>
+                Button, 0x115070dc0, {{16.0, 956.3}, {358.0, 54.0}}, identifier: 'case.case_007', label: 'DOSSIER #007, Le deuxième stylo, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336760832.45>
+                  Button, 0x115070f00, {{16.0, 956.3}, {358.0, 54.0}}, label: '#007, Le deuxième stylo, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336760384.75>
+                    Image, 0x115071040, {{16.0, 956.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336758144.112>
+                    StaticText, 0x115071180, {{32.0, 971.8}, {31.3, 17.0}}, label: '#007' <AX element pid: 86715, elementOrHash.elementID: 4336758592.113>
+                    StaticText, 0x1150712c0, {{75.3, 970.5}, {125.7, 19.7}}, label: 'Le deuxième stylo' <AX element pid: 86715, elementOrHash.elementID: 4336759040.114>
+                    StaticText, 0x115071400, {{285.0, 971.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336759488.115>
+                    Image, 0x115071540, {{351.0, 975.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336759936.116>
+                Button, 0x115071680, {{16.0, 1004.3}, {358.0, 54.0}}, identifier: 'case.case_008', label: 'DOSSIER #008, Sous le maquillage, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336797440.46>
+                  Button, 0x1150717c0, {{16.0, 1004.3}, {358.0, 54.0}}, label: '#008, Sous le maquillage, Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336796992.76>
+                    Image, 0x115071900, {{16.0, 1004.3}, {358.0, 54.0}} <AX element pid: 86715, elementOrHash.elementID: 4336761280.117>
+                    StaticText, 0x115071a40, {{32.0, 1019.8}, {31.3, 17.0}}, label: '#008' <AX element pid: 86715, elementOrHash.elementID: 4336761728.118>
+                    StaticText, 0x115071b80, {{75.3, 1018.5}, {131.0, 19.7}}, label: 'Sous le maquillage' <AX element pid: 86715, elementOrHash.elementID: 4336762176.119>
+                    StaticText, 0x115071cc0, {{285.0, 1019.8}, {51.7, 17.0}}, label: 'Nouvelle' <AX element pid: 86715, elementOrHash.elementID: 4336795648.120>
+                    Image, 0x115071e00, {{351.0, 1023.0}, {6.3, 10.7}}, identifier: 'chevron.right', label: 'Suivant' <AX element pid: 86715, elementOrHash.elementID: 4336796544.121>
+              Other, 0x115071f40, {{357.0, 47.3}, {30.0, 705.7}}, label: 'Barre de défilement verticale, 2 pages', value: 0 % <AX element pid: 86715, elementOrHash.elementID: 4712064512.23>
+                Other, 0x115072080, {{384.0, 50.3}, {3.0, 483.3}} <AX element pid: 86715, elementOrHash.elementID: 4336804160.47>
+              Other, 0x1150721c0, {{357.0, 47.3}, {30.0, 705.7}}, label: 'Barre de défilement verticale, 2 pages', value: 0 % <AX element pid: 86715, elementOrHash.elementID: 4712064512.23>
+                Other, 0x115072300, {{384.0, 50.3}, {3.0, 483.3}} <AX element pid: 86715, elementOrHash.elementID: 4336804160.47>
+            Button, 0x115072440, {{0.0, 761.0}, {130.0, 49.0}}, identifier: 'tab.bureau', label: 'Bureau', Selected <AX element pid: 86715, elementOrHash.elementID: 4336800128.19>
+              Image, 0x115072580, {{55.7, 767.0}, {18.7, 18.7}}, identifier: 'square.grid.2x2.fill', label: 'Grille 2x2' <AX element pid: 86715, elementOrHash.elementID: 4336798784.24>
+              StaticText, 0x1150726c0, {{46.8, 791.3}, {36.3, 14.3}}, label: 'Bureau' <AX element pid: 86715, elementOrHash.elementID: 4336799232.25>
+            Button, 0x115072800, {{130.0, 761.0}, {130.0, 49.0}}, identifier: 'menu.cases', label: 'Archives' <AX element pid: 86715, elementOrHash.elementID: 4336801920.20>
+              Image, 0x115072940, {{185.3, 767.3}, {19.7, 18.0}}, identifier: 'archivebox', label: 'Archiver' <AX element pid: 86715, elementOrHash.elementID: 4336801024.26>
+              StaticText, 0x115072a80, {{173.2, 790.7}, {43.7, 14.3}}, label: 'Archives' <AX element pid: 86715, elementOrHash.elementID: 4336801472.27>
+            Button, 0x115072bc0, {{260.0, 761.0}, {130.0, 49.0}}, identifier: 'tab.investigator', label: 'Enquêteur' <AX element pid: 86715, elementOrHash.elementID: 4336803712.21>
+              Image, 0x115072d00, {{315.0, 766.3}, {20.0, 20.0}}, identifier: 'person.crop.circle', label: 'Compte' <AX element pid: 86715, elementOrHash.elementID: 4336802816.28>
+              StaticText, 0x115072e40, {{298.7, 791.7}, {52.7, 14.3}}, label: 'Enquêteur' <AX element pid: 86715, elementOrHash.elementID: 4336803264.29>
