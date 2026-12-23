@@ -80,7 +80,8 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
 
-      # « [only testName] » in the commit message plays that test alone (the whole series otherwise).
+      # « [only testName] » in the commit message, once or more, plays those tests alone (the whole series otherwise).
+      # The very first launch can time out on a slow Mac: name another test that comes before.
       - name: UI tests on the simulator (main path)
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
