@@ -1,0 +1,25 @@
+objc[16853]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106690310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106718398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testAlibiModeFirstCheck]' passed (93.661 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testChallengeLevelsAndReplay]' passed (181.211 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:37: error: -[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone] : XCTAssertTrue failed - Missing: carte de case_002
+Test Case '-[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone]' failed (178.439 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:359: error: -[ScreenshotUITests.MainFlowTests testFirstLaunchToTheBureau] : XCTAssertTrue failed - Du Bureau au téléphone en moins de 30 s
+Test Case '-[ScreenshotUITests.MainFlowTests testFirstLaunchToTheBureau]' failed (138.716 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testGlobalSearchAcrossApps]' passed (67.887 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testInteractiveMap]' passed (59.684 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testLockedNotesCode]' passed (43.661 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly]' passed (246.472 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPicturesOfTheFirstCase]' passed (118.183 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testQuitAndResume]' passed (100.847 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer]' passed (58.565 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testResumeAfterQuittingTheApp]' passed (120.219 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testScrollStartsOnItems]' passed (70.289 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testSettingsRelaxedTime]' passed (66.132 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryFirstChapter]' passed (235.908 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testThanksAfterTheLastInvestigation]' passed (61.775 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTimeUpWrongConclusionThenRetry]' passed (191.312 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testVoiceMessageAndRelative]' passed (100.926 seconds).
+	 Executed 18 tests, with 2 failures (0 unexpected) in 2133.887 (2133.912) seconds
+	 Executed 18 tests, with 2 failures (0 unexpected) in 2133.887 (2133.914) seconds
+	 Executed 18 tests, with 2 failures (0 unexpected) in 2133.887 (2133.915) seconds
+commit 2c397e690e9eca2429a88af3f7aa1e41df5b7475

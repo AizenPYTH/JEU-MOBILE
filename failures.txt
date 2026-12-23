@@ -1,0 +1,93 @@
+    t =    55.72s     Wait for com.aizenpyth.screenshot to idle
+    t =    55.73s     Find the "app.messages" Any
+    t =    55.97s     Check for interrupting elements affecting "app.messages" Button
+    t =    57.26s     Synthesize event
+    t =    57.96s     Wait for com.aizenpyth.screenshot to idle
+    t =    58.21s Waiting 8.0s for "conversation.c_anais" Any to exist
+    t =    59.24s     Checking `Expect predicate `existsNoRetry == 1` for object "conversation.c_anais" Any`
+    t =    59.24s         Checking existence of `"conversation.c_anais" Any`
+    t =    66.29s Added attachment named 'B03-case_002-messages'
+    t =    66.29s Checking existence of `"banner.open" Button`
+    t =    66.95s Tap "phone.home" Any
+    t =    66.95s     Wait for com.aizenpyth.screenshot to idle
+    t =    66.96s     Find the "phone.home" Any
+    t =    68.20s     Check for interrupting elements affecting "phone.home" Button
+    t =    68.88s     Synthesize event
+    t =    69.62s     Wait for com.aizenpyth.screenshot to idle
+    t =    70.36s Waiting 5.0s for "app.location" Any to exist
+    t =    71.43s     Checking `Expect predicate `existsNoRetry == 1` for object "app.location" Any`
+    t =    71.44s         Checking existence of `"app.location" Any`
+    t =    75.65s         Capturing element debug description
+    t =    75.65s     Checking existence of `"app.location" Any`
+    t =    88.49s Tap "app.location" Any
+    t =    88.49s     Wait for com.aizenpyth.screenshot to idle
+    t =    88.50s     Find the "app.location" Any
+    t =    91.46s     Check for interrupting elements affecting "app.location" Button
+    t =    92.43s     Synthesize event
+    t =    92.45s         Scroll element to visible
+    t =    92.49s         Find the "app.location" Button
+    t =    94.38s         Computed hit point {-1, -1} after scrolling to visible
+    t =    95.09s     Wait for com.aizenpyth.screenshot to idle
+    t =    95.09s Waiting 10.0s for "location.map" Any to exist
+    t =    96.17s     Checking `Expect predicate `existsNoRetry == 1` for object "location.map" Any`
+    t =    96.17s         Checking existence of `"location.map" Any`
+    t =    98.98s         Capturing element debug description
+    t =    99.18s     Checking `Expect predicate `existsNoRetry == 1` for object "location.map" Any`
+    t =    99.18s         Checking existence of `"location.map" Any`
+    t =   103.78s         Capturing element debug description
+    t =   104.10s     Checking `Expect predicate `existsNoRetry == 1` for object "location.map" Any`
+    t =   104.10s         Checking existence of `"location.map" Any`
+    t =   105.40s         Capturing element debug description
+    t =   105.40s     Checking existence of `"location.map" Any`
+    t =   136.43s     Checking existence of `"location.map" Any` (retry 1)
+    t =   167.45s     Checking existence of `"location.map" Any` (retry 2)
+    t =   176.58s Collecting debug information to assist test failure triage
+    t =   176.58s     Requesting snapshot of accessibility hierarchy for app with pid 29537
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:37: error: -[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone] : XCTAssertTrue failed - Missing: carte de case_002
+--
+    t =    79.56s     Checking existence of `"home.start" Any`
+    t =    85.78s Checking existence of `"case.case_002" Any`
+    t =    85.97s Waiting 10.0s for "home.start" Any to exist
+    t =    87.03s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    87.03s         Checking existence of `"home.start" Any`
+    t =    96.23s         Capturing element debug description
+    t =    96.23s     Checking existence of `"home.start" Any`
+    t =   111.60s Checking `Expect predicate `hittable == 1` for object "home.start" Any`
+    t =   111.60s     Find the "home.start" Any
+    t =   114.94s Tap "home.start" Button
+    t =   114.94s     Wait for com.aizenpyth.screenshot to idle
+    t =   114.94s     Find the "home.start" Button
+    t =   119.19s     Check for interrupting elements affecting "home.start" Button
+    t =   119.96s     Synthesize event
+    t =   120.52s     Wait for com.aizenpyth.screenshot to idle
+    t =   120.62s Waiting 4.0s for "intro.start" Any to exist
+    t =   121.64s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.start" Any`
+    t =   121.64s         Checking existence of `"intro.start" Any`
+    t =   124.89s         Capturing element debug description
+    t =   124.89s     Checking existence of `"intro.start" Any`
+    t =   127.40s Waiting 6.0s for "intro.start" Any to exist
+    t =   128.46s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.start" Any`
+    t =   128.46s         Checking existence of `"intro.start" Any`
+    t =   128.97s Waiting 4.0s for "briefing.voice" Any to exist
+    t =   130.01s     Checking `Expect predicate `existsNoRetry == 1` for object "briefing.voice" Any`
+    t =   130.02s         Checking existence of `"briefing.voice" Any`
+    t =   130.80s Added attachment named 'F01d-dossier'
+    t =   130.80s Waiting 10.0s for "intro.start" Any to exist
+    t =   131.84s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.start" Any`
+    t =   131.84s         Checking existence of `"intro.start" Any`
+    t =   133.03s Checking `Expect predicate `hittable == 1` for object "intro.start" Any`
+    t =   133.03s     Find the "intro.start" Any
+    t =   134.05s Tap "intro.start" Button
+    t =   134.05s     Wait for com.aizenpyth.screenshot to idle
+    t =   134.07s     Find the "intro.start" Button
+    t =   134.25s     Check for interrupting elements affecting "intro.start" Button
+    t =   134.51s     Synthesize event
+    t =   134.82s     Wait for com.aizenpyth.screenshot to idle
+    t =   134.82s Waiting 5.0s for "opening.view" Any to exist
+    t =   135.89s     Checking `Expect predicate `existsNoRetry == 1` for object "opening.view" Any`
+    t =   135.89s         Checking existence of `"opening.view" Any`
+    t =   136.95s Added attachment named 'F02-ouverture'
+    t =   136.96s Waiting 10.0s for "phone.timer" Any to exist
+    t =   138.00s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =   138.00s         Checking existence of `"phone.timer" Any`
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:359: error: -[ScreenshotUITests.MainFlowTests testFirstLaunchToTheBureau] : XCTAssertTrue failed - Du Bureau au téléphone en moins de 30 s
