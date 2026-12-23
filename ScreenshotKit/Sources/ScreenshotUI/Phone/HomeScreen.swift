@@ -82,6 +82,7 @@ struct HomeScreen: View {
             .padding(.bottom, PhoneLayout.barClearance)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .modifier(ScrollsWhenLarge(active: dynamicTypeSize.isAccessibilitySize))
         .coordinateSpace(.named(homeSpace))
         .overlay {
             if exploring && messagesIcon != .zero {
@@ -263,6 +264,25 @@ struct AppTile: View {
 
 /// The tip's ring around a 62 pt icon (its radius is 15).
 private let phoneTileRingRadius: CGFloat = 15
+
+/// Large text on a small iPhone: the home screen scrolls when it is taller than the phone.
+private struct ScrollsWhenLarge: ViewModifier {
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        if active {
+            GeometryReader { geo in
+                ScrollView {
+                    content.frame(minHeight: geo.size.height)
+                }
+                .scrollIndicators(.hidden)
+                .scrollBounceBehavior(.basedOnSize)
+            }
+        } else {
+            content
+        }
+    }
+}
 
 private struct SeizedPhone: Identifiable, Equatable {
     let id: String

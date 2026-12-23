@@ -40,7 +40,7 @@ struct ConfrontationView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(alignment: .leading, spacing: Trace.Spacing.l) {
-                            portrait(suspect, height: geo.size.height * (typeSize.isAccessibilitySize ? 0.28 : 0.5))
+                            portrait(suspect, height: geo.size.height * (typeSize.isAccessibilitySize ? 0.36 : 0.5))
                             exchange(game, script: script, suspect: suspect)
                                 .padding(.horizontal, Trace.Spacing.xl)
                                 .padding(.bottom, Trace.Spacing.xl)

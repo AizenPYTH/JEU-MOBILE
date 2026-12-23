@@ -172,6 +172,10 @@ final class AppStoreScreensTests: XCTestCase {
         sleep(1)
         XCTAssertTrue(element("phone.switch.dev_theo").isSelected, "Le téléphone de Théo en main")
         snap("N5-telephone-de-theo")
+        // Large text on the small iPhone: the search stays reachable at the bottom of the home screen.
+        app.swipeUp()
+        snap("N5b-accueil-en-bas")
+        app.swipeDown()
         openApp("phone")
         clearBanner()
         element("call.k_b_2151").press(forDuration: 1)
