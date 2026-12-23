@@ -123,7 +123,6 @@ struct GameRoot: View {
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.requestReview) private var requestReview
-    @Environment(\.scenePhase) private var scenePhase
     private let cases: [CaseFile]
     private let rules: GameRules?
     private let loadError: String?
