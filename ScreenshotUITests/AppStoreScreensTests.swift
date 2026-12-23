@@ -197,7 +197,11 @@ final class AppStoreScreensTests: XCTestCase {
         tap("phone.carnet")
         tap("notebook.accuse")
         if element("notebook.concludeAnyway").waitForExistence(timeout: 2) { element("notebook.concludeAnyway").tap() }
-        tap("accuse.suspect.s_didier")
+        // On the small iPhone the bar covers the centre of this card: touched where it shows, as a player does.
+        let didier = element("accuse.suspect.s_didier")
+        for _ in 0..<10 where !(didier.exists && didier.isHittable) { app.swipeUp(velocity: .slow) }
+        didier.tap()
+        XCTAssertTrue(didier.isSelected, "Le suspect n'est pas sélectionné")
         snap("N6-qui-est-responsable")
         element("accuse.hold").press(forDuration: 2.2)
         see("confront.view", 10)
