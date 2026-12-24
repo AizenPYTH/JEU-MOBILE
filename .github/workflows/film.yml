@@ -1,6 +1,7 @@
 # Films the real game on a simulator for the promotional videos. Only on the `videos/film` branch,
 # never merged. The recordings go to a draft release (seen by the owner only, not in the git history).
 name: Film
+# One film per push: the scenes named in the commit message, on three Macs.
 on:
   push:
     branches: [videos/film]
