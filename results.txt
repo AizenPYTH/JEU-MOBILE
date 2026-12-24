@@ -1,0 +1,4 @@
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens]' passed (318.554 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testLargeText]' passed (352.119 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testNewScreens]' passed (271.767 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testNewScreensLargeText]' passed (265.212 seconds).
