@@ -21,6 +21,7 @@ Où reprendre si le travail s'arrête : la première étape non cochée. Un comm
 - [x] 1.1.0 (43.3) envoyée à la validation d'Apple le 23 décembre 2026 à 23 h 55 UTC, sortie automatique dès l'accord.
       Tests (51434889681) : 21 sur 22, grand iPhone 4 sur 4, petit iPhone 3 sur 4. Les deux échecs viennent des tests, vus sur
       leurs enregistrements (rangée plus bas non défilée ; deux notifications sous le doigt), corrigés ensuite.
+      Tests corrigés, rejoués (51468089535) : tout est vert, grand iPhone 4 sur 4 et petit iPhone 4 sur 4.
 - [ ] Par le porteur de projet : l'essai sur iPhone et l'écoute des voix.
 
 ## Choix notés
