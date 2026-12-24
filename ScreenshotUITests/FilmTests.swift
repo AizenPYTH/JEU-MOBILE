@@ -95,6 +95,15 @@ final class FilmTests: XCTestCase {
         log("dragged")
     }
 
+    /// An urgent notification stays over the phone until it is closed: a touch beside it closes it.
+    private func closeUrgent() {
+        for _ in 0..<3 where element("banner.open").exists {
+            log("urgent")
+            point(200, 610).tap()
+            sleep(2)
+        }
+    }
+
     private func openCase(_ id: String) {
         touch("mode.investigations")
         sleep(1)
@@ -204,16 +213,21 @@ final class FilmTests: XCTestCase {
         openMessages("c_bastien")
         let night = "message.m_bastien_0216"
         see(night)
+        _ = element("banner.open").waitForExistence(timeout: 12)
+        closeUrgent()
         for _ in 0..<4 where element(night).frame.midY < 330 { drag(200, from: 380, to: 520, speed: 120) }
-        sleep(2)
-        frames("message.")
+        sleep(1)
+        closeUrgent()
         touch(night, dx: 0.4, dy: 0.5, press: 0.9)
         if !element("filing.confirm").waitForExistence(timeout: 3), element("phone.bar").exists {
             log("filed? \(element("phone.bar").label)")
+            // The other way: a touch on the message, then on « Verser au dossier ».
+            if element("evidence.badge").waitForExistence(timeout: 2) { touch("evidence.badge") }
         }
         sleep(1)
         if element("filing.confirm").exists { touch("filing.confirm") }
         sleep(4)
+        closeUrgent()
         touch("phone.carnet")
         sleep(1)
         touch("notebook.accuse")
@@ -235,6 +249,7 @@ final class FilmTests: XCTestCase {
         touch("confront.lay")
         sleep(3)
         frames("confront.")
+        frames("evidence.")
         touch("confront.piece.message:m_bastien_0216")
         see("confront.slip")
         frames("confront.")
