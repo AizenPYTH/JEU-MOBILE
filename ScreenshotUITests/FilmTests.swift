@@ -256,4 +256,139 @@ final class FilmTests: XCTestCase {
         sleep(5)
         log("end")
     }
+
+    // MARK: - Second series
+
+    /// The challenge of a day, read from top to bottom, nothing answered.
+    private func lie(_ name: String, _ day: Int) {
+        start(name, ["-UITestDay", "\(day)"])
+        touch("mode.daily")
+        sleep(1)
+        touch("daily.open")
+        guard see("daily.title") else { return }
+        sleep(3)
+        frames("daily.")
+        let submit = element("daily.submit")
+        for _ in 0..<5 where !(submit.exists && submit.frame.maxY < app.frame.height - 40) {
+            drag(330, from: 640, to: 480, speed: 120)
+            sleep(2)
+            frames("daily.")
+        }
+        sleep(1)
+        log("end")
+    }
+
+    func testNeige() { lie("neige", 5) }
+    func testHeure() { lie("heure", 6) }
+    func testMiroir() { lie("miroir", 61) }
+    func testGlacons() { lie("glacons", 47) }
+    func testCarnet() { lie("carnet", 32) }
+    func testRome() { lie("rome", 46) }
+    func testEtage() { lie("etage", 4) }
+    func testMontreal() { lie("montreal", 19) }
+    func testGateau() { lie("gateau", 8) }
+    func testViolon() { lie("violon", 33) }
+    func testDentiste() { lie("dentiste", 38) }
+    func testMaison() { lie("maison", 52) }
+
+    /// A conversation, from its end up to one message, then slowly down again.
+    private func talk(_ name: String, _ id: String, _ conversation: String, last: String, first: String) {
+        start(name)
+        openCase(id)
+        openMessages(conversation)
+        see("message.\(last)")
+        _ = element("banner.open").waitForExistence(timeout: 8)
+        closeUrgent()
+        frames("message.")
+        for _ in 0..<14 where !(element("message.\(first)").exists && element("message.\(first)").frame.minY > 190) {
+            closeUrgent()
+            drag(200, from: 330, to: 590, speed: 220)
+            sleep(2)
+            frames("message.")
+        }
+        log("top")
+        for _ in 0..<14 where !(element("message.\(last)").exists && element("message.\(last)").frame.maxY < 740) {
+            closeUrgent()
+            drag(200, from: 620, to: 400, speed: 110)
+            sleep(1)
+            frames("message.")
+        }
+        sleep(3)
+        log("end")
+    }
+
+    func testTheo() { talk("theo", "case_006", "c_theo", last: "m_theo_020", first: "m_theo_009") }
+    func testRaphael() { talk("raphael", "case_002", "c_raphael", last: "m_raphael_013", first: "m_raphael_000") }
+    func testKevin() { talk("kevin", "case_008", "c_kevin", last: "m_kevin_urgences", first: "m_kev_echarpe") }
+    func testAnais() { talk("anais", "case_002", "c_anais", last: "m_anais_052", first: "m_anais_0212") }
+    func testRolande() { talk("rolande", "case_008", "c_rolande", last: "m_rolande_005", first: "m_rolande_001") }
+    func testVictor() { talk("victor", "case_004", "c_team", last: "m_team_042", first: "m_team_victor_joke") }
+
+    /// A voice message, played in the game.
+    private func voice(_ name: String, _ id: String, _ conversation: String, _ message: String) {
+        start(name)
+        openCase(id)
+        openMessages(conversation)
+        _ = element("banner.open").waitForExistence(timeout: 8)
+        closeUrgent()
+        see("voice.\(message)")
+        frames("message.")
+        touch("voice.\(message)")
+        sleep(17)
+        frames("message.")
+        frames("voice.")
+        log("end")
+    }
+
+    func testMaman() { voice("maman", "case_001", "c_maman", "m_c_maman_voice") }
+    func testPapa() { voice("papa", "case_002", "c_papa", "m_papa_voice") }
+    func testMaeva() { voice("maeva", "case_007", "c_maeva", "m_maeva_voice") }
+
+    /// A suspect says something, the piece that contradicts it falls.
+    private func crack(_ name: String, _ id: String, _ conversation: String, _ message: String, _ suspect: String) {
+        start(name)
+        openCase(id)
+        openMessages(conversation)
+        _ = element("banner.open").waitForExistence(timeout: 12)
+        closeUrgent()
+        let piece = "message.\(message)"
+        for _ in 0..<12 where !(element(piece).exists && element(piece).frame.midY > 330) { drag(200, from: 380, to: 560, speed: 160) }
+        sleep(1)
+        closeUrgent()
+        frames("message.")
+        touch(piece, dx: 0.4, dy: 0.5, press: 0.9)
+        sleep(1)
+        if element("filing.confirm").exists { touch("filing.confirm") }
+        sleep(4)
+        closeUrgent()
+        touch("phone.carnet")
+        sleep(1)
+        touch("notebook.accuse")
+        if element("notebook.concludeAnyway").waitForExistence(timeout: 3) { touch("notebook.concludeAnyway") }
+        see("accuse.title")
+        let him = element("accuse.suspect.\(suspect)")
+        for _ in 0..<8 where !(him.exists && him.isHittable) { drag(200, from: 600, to: 420, speed: 260) }
+        touch("accuse.suspect.\(suspect)")
+        sleep(1)
+        touch("accuse.hold", press: 2.4)
+        guard see("confront.view", 15) else { return }
+        frames("confront.")
+        sleep(6)
+        touch("confront.continue")
+        if !element("confront.lay").waitForExistence(timeout: 5) { touch("confront.continue") }
+        see("confront.lay")
+        sleep(6)
+        frames("confront.")
+        touch("confront.lay")
+        sleep(3)
+        frames("confront.")
+        touch("confront.piece.message:\(message)")
+        see("confront.slip")
+        frames("confront.")
+        sleep(5)
+        log("end")
+    }
+
+    func testCraquerKarim() { crack("craquerkarim", "case_001", "c_karim", "m_karim_0910", "s_karim") }
+    func testCraquerRaphael() { crack("craquerraphael", "case_002", "c_raphael", "m_raphael_008", "s_raphael") }
 }

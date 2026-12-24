@@ -14,6 +14,10 @@ jobs:
   film:
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - name: Film
@@ -51,7 +55,9 @@ jobs:
           PY
           SCENES=$(printf '%s' "$MESSAGE" | grep -oE '\[scene [A-Za-z]+(:slow)?\]' | sed 's/\[scene //; s/\]//' || true)
           [ -n "$SCENES" ] || SCENES="Sarah Mensonge Craquer Karim Mensonge:slow Craquer:slow"
+          K=0
           for S in $SCENES; do
+            K=$((K+1)); [ $((K % 3)) = "${{ matrix.part }}" ] || continue
             T=${S%%:*}; N=$(echo "$S" | tr 'A-Z:' 'a-z-')
             rm -f /tmp/film/*.events
             SLOW=0; [ "$S" != "$T" ] && SLOW=1
@@ -73,5 +79,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/film" && ls -la
-          gh release create "film-${{ github.run_id }}-${{ github.run_attempt }}" --repo "${{ github.repository }}" --draft \
-            --title "Film ${{ github.run_id }}" --notes "Working recordings, to delete." ./*
+          gh release create "film-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.part }}" --repo "${{ github.repository }}" --draft \
+            --title "Film ${{ github.run_id }} ${{ matrix.part }}" --notes "Working recordings, to delete." ./*
