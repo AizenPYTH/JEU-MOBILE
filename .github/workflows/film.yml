@@ -1,0 +1,77 @@
+# Films the real game on a simulator for the promotional videos. Only on the `videos/film` branch,
+# never merged. The recordings go to a draft release (seen by the owner only, not in the git history).
+name: Film
+on:
+  push:
+    branches: [videos/film]
+    paths: [".github/workflows/film.yml", "ScreenshotUITests/FilmTests.swift"]
+permissions:
+  contents: write
+concurrency:
+  group: film
+  cancel-in-progress: true
+jobs:
+  film:
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Film
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc|release_candidate' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          sysctl -n hw.ncpu machdep.cpu.brand_string
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = sorted((r for r in devices if "iOS" in r), key=lambda r: [int(x) for x in r.split("iOS-")[-1].split("-")])
+          for runtime in reversed(ios):
+              for d in devices[runtime]:
+                  if d["name"] in ("iPhone 17", "iPhone 16"):
+                      print(d["udid"]); sys.exit()
+          ')
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+          mkdir -p /tmp/film; OUT="$RUNNER_TEMP/film"; mkdir -p "$OUT"
+          COMMON=(-project Screenshot.xcodeproj -scheme Screenshot -configuration Debug -destination "id=$UDID" -skipPackagePluginValidation)
+          xcodebuild build-for-testing "${COMMON[@]}" > "$OUT/build.log" 2>&1 || { grep error: "$OUT/build.log" | sort -u | head -40; exit 1; }
+          cat > "$RUNNER_TEMP/record.py" <<'PY'
+          import signal, subprocess, sys, time
+          udid, out, clock = sys.argv[1:]
+          p = subprocess.Popen(["xcrun", "simctl", "io", udid, "recordVideo", "--codec", "h264", "--force", out],
+                               stderr=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True)
+          signal.signal(signal.SIGTERM, lambda *a: p.send_signal(signal.SIGINT))
+          for line in p.stderr:
+              with open(clock, "a") as f: f.write(f"{time.time():.3f} {line.strip()}\n")
+          p.wait()
+          PY
+          SCENES=$(printf '%s' "$MESSAGE" | grep -oE '\[scene [A-Za-z]+(:slow)?\]' | sed 's/\[scene //; s/\]//' || true)
+          [ -n "$SCENES" ] || SCENES="Sarah Mensonge Craquer Karim Mensonge:slow Craquer:slow"
+          for S in $SCENES; do
+            T=${S%%:*}; N=$(echo "$S" | tr 'A-Z:' 'a-z-')
+            rm -f /tmp/film/*.events
+            SLOW=0; [ "$S" != "$T" ] && SLOW=1
+            xcrun simctl spawn "$UDID" notifyutil -s com.apple.UIKit.SimulatorSlowMotionAnimationState $SLOW || true
+            xcrun simctl spawn "$UDID" notifyutil -p com.apple.UIKit.SimulatorSlowMotionAnimationState || true
+            python3 -u "$RUNNER_TEMP/record.py" "$UDID" "$OUT/$N.mp4" "$OUT/$N.clock" &
+            REC=$!
+            sleep 3
+            xcodebuild test-without-building "${COMMON[@]}" "-only-testing:ScreenshotUITests/FilmTests/test$T" > "$OUT/$N.log" 2>&1 || true
+            sleep 1; kill -TERM $REC; wait $REC || true
+            cat /tmp/film/*.events > "$OUT/$N.events" 2>/dev/null || true
+            grep -E "Test Case .*(passed|failed)|error:" "$OUT/$N.log" | head -20 || true
+            ls -la "$OUT/$N.mp4" || true
+          done
+          rm -f "$OUT/build.log"
+      - name: Keep the recordings in a draft release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/film" && ls -la
+          gh release create "film-${{ github.run_id }}-${{ github.run_attempt }}" --repo "${{ github.repository }}" --draft \
+            --title "Film ${{ github.run_id }}" --notes "Working recordings, to delete." ./*
