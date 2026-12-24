@@ -222,7 +222,7 @@ final class FilmTests: XCTestCase {
         if !element("filing.confirm").waitForExistence(timeout: 3), element("phone.bar").exists {
             log("filed? \(element("phone.bar").label)")
             // The other way: a touch on the message, then on « Verser au dossier ».
-            if element("evidence.badge").waitForExistence(timeout: 2) { touch("evidence.badge") }
+            if element("evidence.file").waitForExistence(timeout: 2) { touch("evidence.file") }
         }
         sleep(1)
         if element("filing.confirm").exists { touch("filing.confirm") }
