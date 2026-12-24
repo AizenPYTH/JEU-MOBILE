@@ -137,7 +137,9 @@ final class FilmTests: XCTestCase {
 
     private func frames(_ prefix: String) {
         for e in app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix)).allElementsBoundByIndex {
-            log("frame \(e.identifier) \(frame(e))")
+            // A bubble that has just left the screen gives nothing, and the scene goes on.
+            guard let here = try? e.snapshot() else { continue }
+            log(String(format: "frame %@ %.1f %.1f %.1f %.1f", here.identifier, here.frame.minX, here.frame.minY, here.frame.width, here.frame.height))
         }
     }
 
@@ -224,9 +226,9 @@ final class FilmTests: XCTestCase {
             // The other way: a touch on the message, then on « Verser au dossier ».
             if element("evidence.file").waitForExistence(timeout: 2) { touch("evidence.file") }
         }
-        sleep(1)
-        if element("filing.confirm").exists { touch("filing.confirm") }
-        sleep(4)
+        // The sheet stamps the piece and closes by itself.
+        sleep(8)
+        if element("filing.confirm").exists { point(300, 445).tap(); sleep(2) }
         closeUrgent()
         touch("phone.carnet")
         sleep(1)
@@ -357,9 +359,9 @@ final class FilmTests: XCTestCase {
         closeUrgent()
         frames("message.")
         touch(piece, dx: 0.4, dy: 0.5, press: 0.9)
-        sleep(1)
-        if element("filing.confirm").exists { touch("filing.confirm") }
-        sleep(4)
+        // The sheet stamps the piece and closes by itself.
+        sleep(8)
+        if element("filing.confirm").exists { point(300, 445).tap(); sleep(2) }
         closeUrgent()
         touch("phone.carnet")
         sleep(1)

@@ -8,8 +8,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: film
-  cancel-in-progress: true
+  group: film-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   film:
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
