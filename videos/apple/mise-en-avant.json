@@ -1,0 +1,27 @@
+{
+ "name": "CONCLUDE : ENQUÊTES, a French phone investigation game",
+ "type": "APP_LAUNCH",
+ "publishStartDate": "2026-12-25T00:00:00Z",
+ "deviceFamilies": [
+  "IPHONE"
+ ],
+ "locales": [
+  "fr-FR"
+ ],
+ "hasInAppEvents": false,
+ "preOrderEnabled": false,
+ "launchInSelectMarketsFirst": false,
+ "supplementalMaterialsUris": [
+  "https://aizenpyth.github.io/JEU-MOBILE/presse.html"
+ ],
+ "territories": [
+  "FRA",
+  "BEL",
+  "CHE",
+  "LUX",
+  "MCO",
+  "CAN"
+ ],
+ "description": "CONCLUDE : ENQUÊTES is a French investigation game played inside someone else's phone. The player is handed the phone of a person linked to a case and has a few minutes to read messages, calls, photos, voice messages and notes, find who is lying, then confront the suspect with the evidence collected.\n\nReading, searching and analysing all cost time, so each clue is a choice. The game never concludes for the player: after a wrong answer, the report says what was right and what was missed, and the solution is shown only on request.\n\nThis is its first release: 8 cases, 3 short alibi checks, a story mode in 2 chapters and a one-minute case each day, the same for everyone. A relaxed timer is available for those who prefer to play without pressure.\n\nIt is written in French, native in Swift and SwiftUI, made for iPhone. It is entirely free: no ads, no in-app purchases, no account, no data collected.",
+ "notes": "Released on 25 December 2026. Independent developer. Stories and characters are fictional; the portraits and the voices were created with AI tools. The game has no account: the first case can be played as soon as the app opens. Contact: akaitogamescontact@gmail.com"
+}
