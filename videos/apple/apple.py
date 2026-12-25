@@ -11,18 +11,21 @@ APP, HERE = "6815301974", Path(__file__).parent
 def nominate():
     want = json.loads((HERE / "mise-en-avant.json").read_text())
     assert len(want["name"]) <= 60 and len(want["description"]) <= 1000 and len(want.get("notes", "")) <= 500
-    known = call("GET", "v1/nominations?filter[state]=DRAFT,SUBMITTED,ARCHIVED&limit=200")
-    if "error" in known: asc.fail(known["error"])
-    same = [n for n in known["data"] if n["attributes"]["name"] == want["name"]]
+    known = []
+    for state in ("DRAFT", "SUBMITTED", "ARCHIVED"):   # one state per question
+        found = call("GET", f"v1/nominations?filter[state]={state}&limit=200")
+        if "error" in found: asc.fail(f"reading {state}: {found['error']}")
+        known += found["data"]
+    same = [n for n in known if n["attributes"]["name"] == want["name"]]
     if any(n["attributes"]["state"] != "DRAFT" for n in same): return print("Already sent:", [n["attributes"]["state"] for n in same])
     if not same:
         lands = want.pop("territories")
         made = call("POST", "v1/nominations", {"data": {"type": "nominations", "attributes": {**want, "submitted": False}, "relationships": {
             "relatedApps": {"data": [{"type": "apps", "id": APP}]}, "supportedTerritories": {"data": [{"type": "territories", "id": x} for x in lands]}}}})
-        if "error" in made: asc.fail(made["error"])
+        if "error" in made: asc.fail("creating: " + made["error"])
         same = [made["data"]]; print("Draft kept")
     sent = call("PATCH", f"v1/nominations/{same[0]['id']}", {"data": {"type": "nominations", "id": same[0]["id"], "attributes": {"submitted": True}}})
-    if "error" in sent: asc.fail(sent["error"])
+    if "error" in sent: asc.fail("sending: " + sent["error"])
     a = sent["data"]["attributes"]; print("Nomination:", a["name"], a["type"], a["state"], a.get("submittedDate"))
 
 def reviews():
