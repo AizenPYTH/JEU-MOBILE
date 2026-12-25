@@ -1,4 +1,4 @@
-"""After the release: failures, figures, comments, answers. `etat` | `commentaires` | `repondre <id> <texte>`"""
+"""After the release: failures, figures, comments, answers. `etat` | `commentaires` | `avis` | `repondre <id> <texte>`"""
 import sys,json,os,buf
 O=buf.ORG
 def posts(status):
@@ -21,3 +21,8 @@ if c=='repondre':
     assert len(sys.argv[3])<=150
     r=buf.gql('mutation($i:ReplyToEngagementInput!){replyToEngagement(input:$i){__typename ...on ReplyToEngagementSuccess{engagement{id}} ...on MutationError{message}}}',{'i':{'engagementId':sys.argv[2],'engagementType':'comment','text':sys.argv[3]}})['replyToEngagement']; print(r)
     if r['__typename']=='ReplyToEngagementSuccess': done[sys.argv[2]]=sys.argv[3]; json.dump(done,open(R,'w'),ensure_ascii=False,indent=1)
+if c=='avis':   # public feed of the App Store, one per country
+    import urllib.request
+    for k in('fr','be','ch','ca','lu'):
+        E=json.load(urllib.request.urlopen(f'https://itunes.apple.com/{k}/rss/customerreviews/id=6815301974/sortBy=mostRecent/json',timeout=30))['feed'].get('entry',[]); E=E if isinstance(E,list) else [E]; print(k,len(E),'avis')
+        for e in E: print('  ',e['im:rating']['label'],'étoiles |',e['title']['label'],'|',e['content']['label'][:300])
