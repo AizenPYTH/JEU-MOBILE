@@ -7,7 +7,7 @@ CH={c['service']:c['id'] for c in buf.gql('query($i:ChannelsInput!){channels(inp
 def online():
     d=json.load(urllib.request.urlopen('https://itunes.apple.com/lookup?bundleId=com.aizenpyth.screenshot&country=fr',timeout=30)); return d['results'][0]['trackViewUrl'].split('?')[0] if d['resultCount'] else None
 def words(v,s,link):
-    t=v['texte']+'\n\n'+(f"Le jeu : {link}\n" if s=='youtube' and link else '')+"CONCLUDE : ENQUÊTES, gratuit sur l'App Store.\nHistoire fictive, tirée du jeu.\n\n"+v['tags']; return t+(' #shorts' if s=='youtube' else '')
+    t=v['texte']+'\n\n'+"CONCLUDE : ENQUÊTES, gratuit, uniquement sur iPhone.\nTapez « conclude enquêtes » dans l'App Store.\nHistoire fictive, tirée du jeu.\n\n"+' '.join(v['tags'].split()[:4]+['#iphone']); return t+(' #shorts' if s=='youtube' else '')
 def inp(v,s,due=None,draft=False,link=None):
     m={'tiktok':{'tiktok':{'isAiGenerated':True,'isBrandedContent':False,'isBrandOrganic':True}},'instagram':{'instagram':{'type':'reel','shouldShareToFeed':True,'isAiGenerated':True}},'youtube':{'youtube':{'title':v['titre'],'categoryId':'20','privacy':'public','madeForKids':False,'notifySubscribers':True,'isAiGenerated':True}}}[s]
     vid={'id':asset(v)}; 
@@ -21,11 +21,12 @@ def ideas():
     """The finished videos, kept in Buffer as private ideas: title = id, media = the file."""
     e=buf.gql('query($i:IdeasInput!){ideas(first:100,input:$i){edges{node{id content{title media{assetId}}}}}}',{'i':{'organizationId':buf.ORG}})['ideas']['edges']
     return {x['node']['content']['title']:x['node']['content']['media'][0]['assetId'] for x in e if x['node']['content']['media']}
-def asset(v): return ideas()[v['id']]
+def name(v): return v['id']+v.get('v','')   # an idea can't be replaced: a new version gets a new title, « 01_heure v2 »
+def asset(v): return ideas()[name(v)]
 def keep(v):
-    if v['id'] in ideas(): print(v['id'],'déjà gardée'); return
+    if name(v) in ideas(): print(name(v),'déjà gardée'); return
     a=buf.upload(v['fichier']); assert a['status']=='ready',a
-    r=buf.gql('mutation($i:CreateIdeaInput!){createIdea(input:$i){__typename ...on Idea{id} ...on MutationError{message}}}',{'i':{'organizationId':buf.ORG,'content':{'title':v['id'],'text':f"{v['titre']}\n\n{v['texte']}\n\n{v['tags']}",'aiAssisted':True,'media':[{'id':a['id'],'type':'video'}]}}})['createIdea']; print(v['id'],a['video']['durationMs'],r)
+    r=buf.gql('mutation($i:CreateIdeaInput!){createIdea(input:$i){__typename ...on Idea{id} ...on MutationError{message}}}',{'i':{'organizationId':buf.ORG,'content':{'title':name(v),'text':f"{v['titre']}\n\n{v['texte']}\n\n{v['tags']}",'aiAssisted':True,'media':[{'id':a['id'],'type':'video'}]}}})['createIdea']; print(v['id'],a['video']['durationMs'],r)
 def done():
     """What is already waiting or published, read from Buffer itself: {video/network: due}."""
     o={}
@@ -58,7 +59,7 @@ def queue(per=10):
         if 0<sum(f"{v['id']}/{s}" in O for s in CH)<len(CH): print('INCOMPLET',v['id'],[s for s in CH if f"{v['id']}/{s}" not in O])
     todo=[v for v in PLAN if not any(f"{v['id']}/{s}" in O for s in CH)][:max(0,per-wait)]
     for v in todo:
-        if v['id'] not in ideas(): raise SystemExit(v['id']+" n'est pas dans Buffer")
+        if name(v) not in ideas(): raise SystemExit(name(v)+" n'est pas dans Buffer")
     for v,due in zip(todo,slots(max(now,last+D.timedelta(minutes=1)),len(todo))):
         for s in('tiktok','instagram','youtube'):
             r=create(inp(v,s,due,link=link)); print(v['id'],s,due.strftime('%d/%m %H:%M') if r['__typename']=='PostActionSuccess' else f'ÉCHEC {r}')

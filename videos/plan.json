@@ -5,7 +5,8 @@
   "texte": "2 h 30 du matin, elle appelle Mamie. Elle a regardé l'heure. Et pourtant, c'est impossible. Vous aviez trouvé avant la fin ?",
   "tags": "#enquete #enigme #mystere #jeumobile #detective",
   "image": 2.9,
-  "fichier": "out_01_heure.mp4"
+  "fichier": "out_01_heure.mp4",
+  "v": " v2"
  },
  {
   "id": "02_theo",
@@ -13,7 +14,8 @@
   "texte": "« Qu'il brûle, ton atelier. » Deux jours plus tard, il brûlait. C'est lui, ou c'est trop facile ?",
   "tags": "#enquete #mystere #histoire #sms #jeumobile",
   "image": 3.2,
-  "fichier": "out_02_theo.mp4"
+  "fichier": "out_02_theo.mp4",
+  "v": " v2"
  },
  {
   "id": "03_neige",
@@ -21,7 +23,8 @@
   "texte": "Il n'a pas touché à sa voiture de la nuit, il le jure. A, B, C, D ou E ? Votre réponse en commentaire.",
   "tags": "#enquete #enigme #detective #mystere #jeumobile",
   "image": 2.2,
-  "fichier": "out_03_neige.mp4"
+  "fichier": "out_03_neige.mp4",
+  "v": " v2"
  },
  {
   "id": "04_bastien",
@@ -29,7 +32,8 @@
   "texte": "Il dormait, il n'a rien entendu. Et ce message envoyé à 2 h 16, alors ? Vous lui poseriez quelle question ?",
   "tags": "#enquete #interrogatoire #mystere #jeumobile",
   "image": 3.4,
-  "fichier": "out_04_bastien.mp4"
+  "fichier": "out_04_bastien.mp4",
+  "v": " v2"
  },
  {
   "id": "05_miroir",
@@ -37,7 +41,8 @@
   "texte": "Un selfie, une horloge, neuf heures pile. Où est le mensonge ? Dites-nous si vous l'avez vu avant la fin.",
   "tags": "#enigme #enquete #illusion #detective #jeumobile",
   "image": 2.6,
-  "fichier": "out_05_miroir.mp4"
+  "fichier": "out_05_miroir.mp4",
+  "v": " v2"
  },
  {
   "id": "06_raphael",
@@ -45,7 +50,8 @@
   "texte": "« Je te raccompagne ? » Elle dit non. Il redemande. Gentil, ou inquiétant ? Vous en pensez quoi ?",
   "tags": "#sms #mystere #enquete #histoire #jeumobile",
   "image": 4.6,
-  "fichier": "out_06_raphael.mp4"
+  "fichier": "out_06_raphael.mp4",
+  "v": " v2"
  },
  {
   "id": "07_glacons",
@@ -53,7 +59,8 @@
   "texte": "Elle a la seule clé. Personne n'est entré. Alors qu'est-ce qui cloche dans ce verre ?",
   "tags": "#enigme #enquete #mystere #detective #jeumobile",
   "image": 3.1,
-  "fichier": "out_07_glacons.mp4"
+  "fichier": "out_07_glacons.mp4",
+  "v": " v2"
  },
  {
   "id": "08_maman",
@@ -61,7 +68,8 @@
   "texte": "Treize secondes de sa mère. Il ne les a jamais écoutées. Vous auriez rappelé, vous ?",
   "tags": "#messagevocal #mystere #enquete #histoire #jeumobile",
   "image": 2.6,
-  "fichier": "out_08_maman.mp4"
+  "fichier": "out_08_maman.mp4",
+  "v": " v2"
  },
  {
   "id": "09_carnet",
@@ -69,7 +77,8 @@
   "texte": "Rempli en 1994, à vingt ans, dit-il. Une seule chose le trahit. A, B, C, D ou E ? Votre réponse en commentaire.",
   "tags": "#enigme #enquete #annees90 #detective #jeumobile",
   "image": 2.3,
-  "fichier": "out_09_carnet.mp4"
+  "fichier": "out_09_carnet.mp4",
+  "v": " v2"
  },
  {
   "id": "10_kevin",
@@ -77,7 +86,8 @@
   "texte": "« C'est qui le blond sur ta photo ? » Vous auriez répondu quoi, à sa place ?",
   "tags": "#ex #sms #mystere #enquete #jeumobile",
   "image": 3.2,
-  "fichier": "out_10_kevin.mp4"
+  "fichier": "out_10_kevin.mp4",
+  "v": " v2"
  },
  {
   "id": "11_rome",
@@ -85,7 +95,8 @@
   "texte": "Seul à Rome, toutes les photos prises à la main. Une seule dit le contraire. Laquelle ? Votre réponse en commentaire.",
   "tags": "#rome #enigme #enquete #detective #jeumobile",
   "image": 3.3,
-  "fichier": "out_11_rome.mp4"
+  "fichier": "out_11_rome.mp4",
+  "v": " v2"
  },
  {
   "id": "12_karim",
@@ -93,7 +104,8 @@
   "texte": "Tout était réglé, dit-il. Et puis il y a ce message. Vous le croyez, vous ?",
   "tags": "#enquete #interrogatoire #mystere #jeumobile",
   "image": 5.5,
-  "fichier": "out_12_karim.mp4"
+  "fichier": "out_12_karim.mp4",
+  "v": " v2"
  },
  {
   "id": "13_julie",
@@ -101,7 +113,8 @@
   "texte": "Elle ne connaît même pas le code de son ordinateur. Vraiment ? A, B, C, D ou E ? Votre réponse en commentaire.",
   "tags": "#enigme #enquete #colocation #detective #jeumobile",
   "image": 2.6,
-  "fichier": "out_13_julie.mp4"
+  "fichier": "out_13_julie.mp4",
+  "v": " v2"
  },
  {
   "id": "14_sarah",
@@ -109,7 +122,8 @@
   "texte": "Le dernier message d'Alex n'est jamais parti. À votre avis, quel était le mot suivant ?",
   "tags": "#sms #mystere #enquete #histoire #jeumobile",
   "image": 4.3,
-  "fichier": "out_14_sarah.mp4"
+  "fichier": "out_14_sarah.mp4",
+  "v": " v2"
  },
  {
   "id": "15_etage",
@@ -117,6 +131,7 @@
   "texte": "L'avis de passage dit que vous étiez absent. Vous étiez là. Comment le prouver ? La réponse est à la fin.",
   "tags": "#livraison #colis #enigme #enquete #jeumobile",
   "image": 3.0,
-  "fichier": "out_15_etage.mp4"
+  "fichier": "out_15_etage.mp4",
+  "v": " v2"
  }
 ]
