@@ -8,3 +8,6 @@ h1{font-size:32px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
 h2{font-size:21px;margin:32px 0 8px}
 .logo{width:112px;height:auto;border-radius:22px;display:block;margin:0 0 24px}
 .note{font:14px/1.6 ui-monospace,Menlo,monospace;color:#5b5145}
+main a.get{display:inline-block;background:#221d17;color:#f4eee2;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:8px}
+.shots{display:flex;gap:12px;overflow-x:auto;margin:24px 0;scroll-snap-type:x proximity}
+.shots img{width:200px;height:auto;flex:none;border-radius:8px;scroll-snap-align:start}
