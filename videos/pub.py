@@ -5,9 +5,10 @@ import buf
 P=ZoneInfo('Europe/Paris'); PLAN=json.load(open('plan.json'))
 CH={c['service']:c['id'] for c in buf.gql('query($i:ChannelsInput!){channels(input:$i){id service type isDisconnected name}}',{'i':{'organizationId':buf.ORG}})['channels'] if not c['isDisconnected']}
 def online():
-    d=json.load(urllib.request.urlopen('https://itunes.apple.com/lookup?bundleId=com.aizenpyth.screenshot&country=fr',timeout=30)); return d['results'][0]['trackViewUrl'].split('?')[0] if d['resultCount'] else None
+    d=json.load(urllib.request.urlopen('https://itunes.apple.com/lookup?id=6815301974&country=fr',timeout=30)); return d['results'][0]['trackViewUrl'].split('?')[0] if d['resultCount'] else None
 def words(v,s,link):
-    t=v['texte']+'\n\n'+"CONCLUDE : ENQUÊTES, gratuit, uniquement sur iPhone.\nTapez « conclude enquêtes » dans l'App Store.\nHistoire fictive, tirée du jeu.\n\n"+' '.join(v['tags'].split()[:4]+['#iphone']); return t+(' #shorts' if s=='youtube' else '')
+    own=[x for x in v['tags'].split() if x not in('#jeumobile','#enquete')][:2]
+    return v['texte']+"\n\n🔎 JEU DISPO sur l'App Store : CONCLUDE : ENQUÊTES\nGratuit, uniquement sur iPhone. Tapez « conclude » dans l'App Store.\nHistoire fictive, tirée du jeu.\n\n"+' '.join(['#jeumobile','#jeuiphone','#enquete']+own)+(' #shorts' if s=='youtube' else '')
 def inp(v,s,due=None,draft=False,link=None):
     m={'tiktok':{'tiktok':{'isAiGenerated':True,'isBrandedContent':False,'isBrandOrganic':True}},'instagram':{'instagram':{'type':'reel','shouldShareToFeed':True,'isAiGenerated':True}},'youtube':{'youtube':{'title':v['titre'],'categoryId':'20','privacy':'public','madeForKids':False,'notifySubscribers':True,'isAiGenerated':True}}}[s]
     vid={'id':asset(v)}; 
@@ -42,26 +43,28 @@ def done():
     return o
 def create(i):
     return buf.gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ...on PostActionSuccess{post{id status dueAt channelService text}} ...on MutationError{message}}}',{'i':i})['createPost']
-def slots(first,n):
-    """8 h and 19 h in Paris."""
+HOURS={'tiktok':(8,19),'instagram':(8,19),'youtube':(19,)}   # YouTube takes one post a day through Buffer
+def slots(first,n,hours=(8,19)):
+    """Paris time."""
     d=first.astimezone(P).date(); o=[]
     while len(o)<n:
-        for h,m in((8,0),(19,0)):
-            t=D.datetime(d.year,d.month,d.day,h,m,tzinfo=P)
+        for h in hours:
+            t=D.datetime(d.year,d.month,d.day,h,0,tzinfo=P)
             if t>first+D.timedelta(minutes=10) and len(o)<n: o.append(t)
         d+=D.timedelta(days=1)
     return o
 def queue(per=10):
+    """Each network follows the plan in order, on its own calendar."""
     link=online()
     if not link: raise SystemExit("L'app n'est pas sur l'App Store : rien n'est programmé.")
-    now=D.datetime.now(P); O=done(); last=max([d for _,d in O.values()] or [now]); wait=max(sum(st=='scheduled' for k,(st,_) in O.items() if k.endswith(s)) for s in CH)
-    for v in PLAN:   # a network missed last time
-        if 0<sum(f"{v['id']}/{s}" in O for s in CH)<len(CH): print('INCOMPLET',v['id'],[s for s in CH if f"{v['id']}/{s}" not in O])
-    todo=[v for v in PLAN if not any(f"{v['id']}/{s}" in O for s in CH)][:max(0,per-wait)]
-    for v in todo:
-        if name(v) not in ideas(): raise SystemExit(name(v)+" n'est pas dans Buffer")
-    for v,due in zip(todo,slots(max(now,last+D.timedelta(minutes=1)),len(todo))):
-        for s in('tiktok','instagram','youtube'):
+    now=D.datetime.now(P); O=done()
+    for s in HOURS:
+        mine={k.split('/')[0]:x for k,x in O.items() if k.endswith('/'+s)}; last=max([d for _,d in mine.values()] or [now])
+        if len(HOURS[s])==1 and last.date()>=now.date(): last=last.replace(hour=23,minute=0)   # one a day
+        todo=[v for v in PLAN if v['id'] not in mine][:max(0,per-sum(st=='scheduled' for st,_ in mine.values()))]
+        miss=[v for v in todo if name(v) not in ideas()]
+        if miss: raise SystemExit(f"{[name(v) for v in miss]} n'est pas dans Buffer")
+        for v,due in zip(todo,slots(max(now,last+D.timedelta(minutes=1)),len(todo),HOURS[s])):
             r=create(inp(v,s,due,link=link)); print(v['id'],s,due.strftime('%d/%m %H:%M') if r['__typename']=='PostActionSuccess' else f'ÉCHEC {r}')
 if __name__=='__main__':
     c=sys.argv[1]

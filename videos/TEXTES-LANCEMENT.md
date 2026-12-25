@@ -1,6 +1,4 @@
-# Textes prêts à copier, à partir du jour de la sortie
-
-Remplacez LIEN par le lien App Store que je vous donnerai ce jour-là.
+# Textes prêts à copier, le jeu est en ligne
 
 ## Bio TikTok, Instagram et YouTube
 Qui ment ? Fouillez son téléphone. 🔎
@@ -19,7 +17,7 @@ Je viens de sortir CONCLUDE : ENQUÊTES sur iPhone. Le jeu vous confie le télé
 
 Il y a 8 enquêtes, un mode Histoire et un défi d'une minute chaque jour. Il est gratuit, sans publicité, sans achat intégré et sans compte. Les portraits et les voix sont créés par intelligence artificielle.
 
-Le jeu : LIEN
+Le jeu : https://apps.apple.com/fr/app/id6815301974
 Images et informations : https://aizenpyth.github.io/JEU-MOBILE/presse.html
 
 Je réponds volontiers à vos questions.
@@ -34,7 +32,7 @@ Bonjour, je suis le créateur du jeu. On vous donne un téléphone, avec ses mes
 
 Je cherche surtout des avis francs : est-ce trop facile, trop dur, et à quel moment avez-vous trouvé ?
 
-LIEN
+https://apps.apple.com/fr/app/id6815301974
 
 ## Message à envoyer à vos proches
-J'ai sorti mon jeu d'enquête sur iPhone, il est gratuit : LIEN. Si vous y jouez, dites-moi franchement ce que vous en pensez. Et si vous avez envie de laisser un avis sur l'App Store, ça aide beaucoup.
+J'ai sorti mon jeu d'enquête sur iPhone, il est gratuit : https://apps.apple.com/fr/app/id6815301974. Si vous y jouez, dites-moi franchement ce que vous en pensez. Et si vous avez envie de laisser un avis sur l'App Store, ça aide beaucoup.
