@@ -24,5 +24,8 @@ if c=='repondre':
 if c=='avis':   # public feed of the App Store, one per country
     import urllib.request
     for k in('fr','be','ch','ca','lu'):
-        E=json.load(urllib.request.urlopen(f'https://itunes.apple.com/{k}/rss/customerreviews/id=6815301974/sortBy=mostRecent/json',timeout=30))['feed'].get('entry',[]); E=E if isinstance(E,list) else [E]; print(k,len(E),'avis')
+        import time; time.sleep(2)
+        try: F=json.load(urllib.request.urlopen(f'https://itunes.apple.com/{k}/rss/customerreviews/id=6815301974/sortBy=mostRecent/json',timeout=30))['feed']
+        except Exception as x: print(k,'non lu',x); continue   # Apple refuses now and then: read again at the next round
+        E=F.get('entry',[]); E=E if isinstance(E,list) else [E]; print(k,len(E),'avis')
         for e in E: print('  ',e['im:rating']['label'],'étoiles |',e['title']['label'],'|',e['content']['label'][:300])
