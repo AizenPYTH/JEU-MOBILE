@@ -683,7 +683,7 @@ public final class StoryDirector {
             ResolvedChoice(id: $0.id, text: resolveText($0.text), silent: $0.silent == true, chosenBefore: $0.id == before)
         }
         return ResolvedLine(nodeID: node.id, speaker: node.speaker, speakerName: name, speakerRole: role, text: resolveText(node.text),
-                            emotion: node.emotion ?? "neutral", animation: node.animation, choices: choices, voice: node.voice)
+                            emotion: node.emotion ?? "neutral", animation: node.animation, choices: choices, voice: node.voice.map(resolveText))
     }
 
     public func resolveText(_ text: String) -> String {

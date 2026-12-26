@@ -1475,6 +1475,14 @@ struct DossierFacts {
     }
 }
 
+extension DossierFacts {
+    /// « Port d'Arenc, Marseille » (the city once).
+    var placeAndCity: String {
+        if place.isEmpty { return city }
+        return city.isEmpty || place.localizedCaseInsensitiveContains(city) ? place : place + ", " + city
+    }
+}
+
 /// The status of a case file on the desk.
 enum DossierStatus {
     case new, open, solved, unsolved

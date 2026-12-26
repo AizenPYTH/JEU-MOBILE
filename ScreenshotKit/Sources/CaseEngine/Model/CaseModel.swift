@@ -154,6 +154,9 @@ public struct DossierInfo: Codable, Sendable, Hashable {
     public var lastContactLabel: String? = nil
     /// Difficulty shown on the folder, 1…5 (how hard the reasoning is, not the time).
     public var rating: Int? = nil
+    /// Where it happened, on the real map (both or neither): the red pin of the phone's map.
+    public var latitude: Double? = nil
+    public var longitude: Double? = nil
 }
 
 // MARK: - Device (one seized phone)
@@ -301,6 +304,8 @@ public struct Place: Codable, Sendable, Identifiable, Hashable {
     /// The place only appears on the map once one of these items has been seen (or a route through
     /// it opened). nil = shown from the start (home, work, the usual places).
     public var revealedBy: [ItemRef]? = nil
+    /// What the place is, in a few plain words: « Le bar où Alex était avec ses amis ». Never a clue.
+    public var about: String? = nil
 }
 
 /// Position history of one person, as the owner's phone can see it

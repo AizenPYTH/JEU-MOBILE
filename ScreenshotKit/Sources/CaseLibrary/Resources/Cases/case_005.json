@@ -8,7 +8,9 @@
   "subjectLabel": "PERSONNE DISPARUE",
   "subjectAge": 34,
   "subjectContact": "me",
-  "lastContact": "2026-11-27 23:10"
+  "lastContact": "2026-11-27 23:10",
+  "latitude": 45.1135,
+  "longitude": 5.557
  },
  "schemaVersion": 1,
  "id": "case_005",
@@ -1505,7 +1507,8 @@
      "x": 0.196,
      "y": 0.828,
      "latitude": 45.071,
-     "longitude": 5.553
+     "longitude": 5.553,
+     "about": "Où Solène habite"
     },
     {
      "id": "pl_col",
@@ -1518,7 +1521,8 @@
      "revealedBy": [
       "message:m_new_2140",
       "calendar:c_rdv_col"
-     ]
+     ],
+     "about": "Où sa voiture a été retrouvée"
     },
     {
      "id": "pl_d106",
@@ -1527,7 +1531,8 @@
      "x": 0.263,
      "y": 0.639,
      "latitude": 45.105,
-     "longitude": 5.571
+     "longitude": 5.571,
+     "about": "La route qui monte au col"
     },
     {
      "id": "pl_carriere",
@@ -1536,7 +1541,8 @@
      "x": 0.389,
      "y": 0.722,
      "latitude": 45.09,
-     "longitude": 5.605
+     "longitude": 5.605,
+     "about": "La carrière sur laquelle Solène enquête"
     },
     {
      "id": "pl_mairie",
@@ -1549,7 +1555,8 @@
      "revealedBy": [
       "photoInfo:p_mairie_4x4",
       "mail:mail_arnaud_2024"
-     ]
+     ],
+     "about": "La mairie qui a autorisé l'agrandissement"
     },
     {
      "id": "pl_echo",
@@ -1558,7 +1565,8 @@
      "x": 0.83,
      "y": 0.178,
      "latitude": 45.188,
-     "longitude": 5.724
+     "longitude": 5.724,
+     "about": "Le journal de Solène"
     },
     {
      "id": "pl_romain",
@@ -1567,7 +1575,8 @@
      "x": 0.885,
      "y": 0.147,
      "latitude": 45.1935,
-     "longitude": 5.739
+     "longitude": 5.739,
+     "about": "Chez le père de ses enfants"
     },
     {
      "id": "pl_chu",
@@ -1579,7 +1588,8 @@
      "longitude": 5.747,
      "revealedBy": [
       "message:m_julien_1802"
-     ]
+     ],
+     "about": "L'hôpital, à près d'une heure du col"
     },
     {
      "id": "pl_imprimerie",
@@ -1591,7 +1601,8 @@
      "longitude": 5.713,
      "revealedBy": [
       "photoInfo:p_bat_2301"
-     ]
+     ],
+     "about": "Où le journal est imprimé"
     },
     {
      "id": "pl_telealpes",
@@ -1603,7 +1614,8 @@
      "longitude": 5.715,
      "revealedBy": [
       "browser:w_debat"
-     ]
+     ],
+     "about": "La chaîne de télévision locale"
     },
     {
      "id": "pl_ecole",
@@ -1612,7 +1624,8 @@
      "x": 0.33,
      "y": 0.511,
      "latitude": 45.128,
-     "longitude": 5.589
+     "longitude": 5.589,
+     "about": "L'école des enfants"
     },
     {
      "id": "pl_autrans",
@@ -1621,7 +1634,8 @@
      "x": 0.163,
      "y": 0.25,
      "latitude": 45.175,
-     "longitude": 5.544
+     "longitude": 5.544,
+     "about": "Des pistes de ski, sur le plateau"
     },
     {
      "id": "pl_boisbarbu",
@@ -1630,7 +1644,8 @@
      "x": 0.1,
      "y": 0.867,
      "latitude": 45.064,
-     "longitude": 5.527
+     "longitude": 5.527,
+     "about": "D'autres pistes de ski, près de chez elle"
     }
    ],
    "tracks": [

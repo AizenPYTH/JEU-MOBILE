@@ -259,7 +259,7 @@ struct GameRoot: View {
                 })
                 .transition(push)
             case .story:
-                StoryRootView(story: story, caseInfo: storyCaseInfo, onExit: {
+                StoryRootView(story: story, caseInfo: storyCaseInfo, report: solvedReport, onExit: {
                     deskMode = .story
                     goHome()
                 })
@@ -275,7 +275,10 @@ struct GameRoot: View {
                             archiveOpen: false,
                             onStart: { beginStory(file, challenge: $0) },
                             onResume: {},
-                            onClose: { stage = .story },
+                            onClose: {
+                                story.leftBriefing()
+                                stage = .story
+                            },
                             backTitle: L10n.t("desk.mode.story"),
                             offered: [.investigator, .detective])
                     .environment(\.caseNumber, file.number)
@@ -632,6 +635,14 @@ struct GameRoot: View {
         stage = .opening(session)
     }
 
+    /// The report of a case already solved (in ENQUÊTES, or here but not filed before the game was
+    /// left): the story can take it as it is.
+    private func solvedReport(_ caseID: String) -> Attempt? {
+        if let unfiled = StoryPreferences.unfiled, unfiled.caseID == caseID { return unfiled }
+        guard mainCases.contains(where: { $0.id == caseID }) else { return nil }
+        return attempts.last { $0.caseID == caseID && $0.solved }
+    }
+
     /// « N° 001 » for an ENQUÊTES case played in a chapter, « N° C02-A » for a case of the story.
     private func storyCaseInfo(_ caseID: String) -> (title: String, label: String, chapter: Int)? {
         guard let file = cases.first(where: { $0.id == caseID }) else { return nil }
@@ -685,7 +696,13 @@ struct GameRoot: View {
     private func finished(_ verdict: Verdict) {
         guard case .playing(let session) = stage else { return }
         if session.slot == .story, !session.caseFile.isMainInvestigation, !session.caseFile.isAlibi {
-            // A case of the story only: its result belongs to the story's save.
+            // A case of the story only: its result belongs to the story's save (once its report is filed).
+            if verdict.isCorrect {
+                StoryPreferences.unfiled = Attempt(caseID: session.caseFile.id, date: .now, score: verdict.score, solved: true,
+                                                   ranked: true, found: verdict.foundCount, total: verdict.totalCount,
+                                                   hintsUsed: verdict.hintsUsed, challenge: session.game.challenge,
+                                                   timeUsed: session.caseFile.durationSeconds - verdict.remainingSeconds)
+            }
             stage = .result(Play(session: session, verdict: verdict, attemptID: UUID()))
             return
         }

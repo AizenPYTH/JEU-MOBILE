@@ -770,6 +770,34 @@ final class MainFlowTests: XCTestCase {
         scrollTo(level)
     }
 
+    /// « Où c'était, déjà ? »: the place and time stay above the rim; a tap opens the whole reminder
+    /// without leaving the phone, and the clock waits meanwhile.
+    func testPlaceReminder() {
+        startCase()
+        wait(element("phone.recall"), 5, "le lieu de l'affaire, toujours là")
+        openApp("messages")
+        XCTAssertTrue(element("phone.recall").isHittable, "Le rappel reste visible dans une application")
+        snap("75-rappel-dans-une-application")
+        let before = secondsLeft()
+        tap(element("phone.recall"), "Rappel", expecting: element("notebook.dossierClose"))
+        sleep(6)
+        snap("76-rappel-ouvert")
+        XCTAssertTrue(element("brief.recall").exists, "Qui, où, quand")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Marseille'")).count > 0, "La ville est écrite")
+        app.swipeUp()
+        sleep(1)
+        snap("77-rappel-lieux")
+        element("notebook.dossierClose").tap()
+        XCTAssertTrue(element("notebook.dossierClose").waitForNonExistence(timeout: 4), "Le rappel se ferme")
+        let after = secondsLeft()
+        XCTAssertTrue(before - after <= 7, "Le chrono attend pendant le rappel : \(before) s avant, \(after) s après")
+        wait(element("conversation.c_emma"), 5, "même écran après le rappel")
+        element("phone.home").tap()
+        openApp("location")
+        wait(element("map.pin.scene"), 8, "le lieu de l'affaire en rouge sur la carte")
+        snap("78-carte-lieu-rouge")
+    }
+
     func testChallengeLevelsAndReplay() {
         app.launch()
         bureau(20, "Bureau")
@@ -1399,6 +1427,46 @@ final class MainFlowTests: XCTestCase {
         tap(element("story.office"), "Mon bureau", expecting: element("story.office.back"), timeout: 8)
         sleep(2)
         snap("H23-bureau-depuis-hub")
+    }
+
+    /// The path of the 1.1.1: #001 already solved in ENQUÊTES, then its chapter. The briefing's back
+    /// link returns to the case folder (it left a black screen), and the report already filed counts:
+    /// the story goes on without playing the case again.
+    func testStoryWithACaseAlreadySolved() {
+        app.launchArguments += ["-UITestSolved", "case_001"]
+        app.launch()
+        tap(wait(element("mode.story"), 20, "Bureau (segment Histoire)"), "Histoire", expecting: element("story.open"))
+        tap(element("story.open"), "Ouvrir l'histoire", expecting: element("creator.firstName"))
+        tapWhenReady(element("creator.template.vincent"), "modèle Vincent Delmas")
+        tap(element("creator.next"), "Suivant (identité)", expecting: element("creator.confirm"))
+        let confirm = element("creator.confirm")
+        confirm.press(forDuration: 1.8)
+        if !element("story.scene").waitForExistence(timeout: 6), confirm.exists { confirm.press(forDuration: 2.2) }
+        wait(element("story.scene"), 15, "scène 01-01")
+        snap("S1-silence-avec-indication")
+        let answer = element("story.choice.c01_dutiful")
+        playScene(until: answer, "question de Lacaze")
+        sleep(1)
+        snap("S2-choix")
+        tapWhenReady(answer, "Je ferai le travail.")
+        let useReport = element("story.caseFolder.useReport")
+        playScene(until: useReport, "le dossier déjà résolu")
+        sleep(1)
+        snap("S3-dossier-deja-resolu")
+
+        // The case again, then back from its briefing: the folder, never a black screen.
+        tap(element("story.caseFolder.open"), "Rejouer l'enquête", expecting: element("intro.start"))
+        tap(element("intro.close"), "‹ Histoire", expecting: useReport)
+        sleep(1)
+        snap("S4-retour-du-briefing")
+
+        // Back to the hub and to the folder again.
+        tap(element("story.caseFolder.back"), "‹", expecting: element("story.continue"))
+        tap(element("story.continue"), "Continuer", expecting: useReport)
+        tap(useReport, "Continuer l'histoire", expecting: element("story.scene"), timeout: 15)
+        playScene(until: element("story.choice.c01_thanks"), "la carte BEN")
+        sleep(1)
+        snap("S5-la-carte")
     }
 
     // MARK: - Pictures

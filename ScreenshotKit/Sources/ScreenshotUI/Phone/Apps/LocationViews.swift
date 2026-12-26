@@ -16,20 +16,26 @@ struct LocationView: View {
         VStack(spacing: 0) {
             Group {
                 if hasRealMap {
-                    CaseMap(markers: CaseMap.markers(for: known), me: me(in: game))
+                    CaseMap(markers: CaseMap.markers(for: known, scene: session.caseFile.dossier), me: me(in: game))
                 } else {
                     CityMap(places: known, tracks: [], highlight: nil)
                 }
             }
             .overlay(alignment: .topLeading) {
-                Label(L10n.f("n.places", known.count), systemImage: "mappin")
-                    .font(Theme.Fonts.caption)
-                    .foregroundStyle(Theme.Colors.textPrimary)
-                    .padding(.horizontal, Theme.Spacing.s3)
-                    .frame(height: 28)
-                    .background(Capsule().fill(Theme.Colors.mapLabelHalo))
-                    .padding(Theme.Spacing.s4)
-                    .allowsHitTesting(false)
+                VStack(alignment: .leading, spacing: Theme.Spacing.s2) {
+                    Label(L10n.f("n.places", known.count), systemImage: "mappin")
+                        .modifier(MapTag())
+                    if hasRealMap, let scene = session.caseFile.dossier, scene.latitude != nil {
+                        Label {
+                            Text(L10n.f("map.scene", scene.place))
+                        } icon: {
+                            Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Trace.Colors.red)
+                        }
+                        .modifier(MapTag())
+                    }
+                }
+                .padding(Theme.Spacing.s4)
+                .allowsHitTesting(false)
             }
             .frame(maxHeight: .infinity)
 
@@ -80,6 +86,20 @@ struct LocationView: View {
         guard let track = game.device.tracks.first(where: { $0.contact == ownerContactID }),
               let last = track.points.max(by: { $0.at < $1.at }) else { return nil }
         return CaseMap.coordinate(of: last.place, in: game.device.places)
+    }
+}
+
+/// A small label over the map.
+private struct MapTag: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(Theme.Fonts.caption)
+            .foregroundStyle(Theme.Colors.textPrimary)
+            .lineLimit(2)
+            .padding(.horizontal, Theme.Spacing.s3)
+            .padding(.vertical, Theme.Spacing.s1)
+            .frame(minHeight: 28)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.Colors.mapLabelHalo))
     }
 }
 
@@ -142,7 +162,7 @@ struct TrackView: View {
             VStack(spacing: 0) {
                 Group {
                     if places.contains(where: { $0.latitude != nil }) {
-                        CaseMap(markers: CaseMap.markers(for: stops, route: points),
+                        CaseMap(markers: CaseMap.markers(for: stops, route: points, scene: session.caseFile.dossier),
                                 route: points.compactMap { CaseMap.coordinate(of: $0.place, in: places) })
                     } else {
                         CityMap(places: places, tracks: [track], highlight: nil)
@@ -161,6 +181,7 @@ struct TrackView: View {
                         VStack(alignment: .leading, spacing: 0) {
                             ForEach(Array(points.enumerated()), id: \.element.id) { offset, point in
                                 TrackStopRow(number: offset + 1, point: point, placeName: game.index.place(point.place)?.name ?? point.place,
+                                             about: game.index.place(point.place)?.about,
                                              last: offset == points.count - 1)
                             }
                         }
@@ -190,6 +211,8 @@ struct TrackStopRow: View {
     let number: Int
     let point: TrackPoint
     let placeName: String
+    /// What the place is: « Le bar où Alex était avec ses amis ».
+    var about: String? = nil
     let last: Bool
 
     var body: some View {
@@ -210,6 +233,9 @@ struct TrackStopRow: View {
                     .monospacedDigit()
                     .foregroundStyle(Theme.Colors.textPrimary)
                 Text(placeName).font(Theme.Fonts.callout).foregroundStyle(Theme.Colors.textPrimary)
+                if let about {
+                    Text(about).font(Theme.Fonts.caption).foregroundStyle(Theme.Colors.textSecondary)
+                }
                 if let note = point.note {
                     Text(note).font(Theme.Fonts.caption).foregroundStyle(Theme.Colors.textSecondary)
                 }
