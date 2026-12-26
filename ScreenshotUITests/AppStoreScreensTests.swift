@@ -6,6 +6,7 @@ import XCTest
 @MainActor
 final class AppStoreScreensTests: XCTestCase {
     private var app: XCUIApplication!
+    private var prefix = ""
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -21,7 +22,7 @@ final class AppStoreScreensTests: XCTestCase {
     private func snap(_ name: String) {
         sleep(1)
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = name
+        attachment.name = prefix + name
         attachment.lifetime = .keepAlways
         add(attachment)
     }
@@ -152,6 +153,14 @@ final class AppStoreScreensTests: XCTestCase {
 
     func testAppStoreScreens() {
         // The store's pictures (big iPhone) show the real 08:00; elsewhere a slow Mac must not run out of time.
+        if UIScreen.main.bounds.height < 700 { app.launchArguments += ["-UITestDuration", "1800"] }
+        tour()
+    }
+
+    /// The same pictures for the English page. Every step is found by its identifier, not by its words.
+    func testAppStoreScreensEnglish() {
+        prefix = "EN-"
+        app.launchArguments = app.launchArguments.map { ["(fr)": "(en)", "fr_FR": "en_US"][$0] ?? $0 }
         if UIScreen.main.bounds.height < 700 { app.launchArguments += ["-UITestDuration", "1800"] }
         tour()
     }

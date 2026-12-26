@@ -83,3 +83,7 @@ The stories take place in France. The people, conversations and situations are f
 ## Notes for App Review
 
 Celles de la 1.1, en remplaçant la dernière phrase par : `The game is available in French and in English; it follows the device's language.`
+
+## Le jour de la sortie de la 1.2
+
+- ☐ Site (`site/en/index.html`) : remplacer « The cases are written in French; the interface also exists in English. » par « In French and in English. »
