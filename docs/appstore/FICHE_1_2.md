@@ -12,7 +12,7 @@ La fiche française ne change pas : `APP_STORE_METADATA.md`. ☐ = à faire dans
 ```
 On vous a écoutés.
 
-• LE LIEU TOUJOURS SOUS LES YEUX : qui, où et quand, en haut du téléphone. Touchez la ligne pour revoir l'affaire et tous ses lieux, chrono en pause.
+• LE LIEU TOUJOURS SOUS LES YEUX : le lieu de l'affaire reste affiché pendant que vous fouillez. Touchez-le pour revoir qui, où et quand, chrono en pause.
 • UNE CARTE PLUS CLAIRE : le lieu de l'affaire en rouge, et chaque endroit dit ce qu'il est.
 • LE MODE HISTOIRE PARLE : Lacaze, Inès, Aubrac et Colette ont maintenant une voix.
 • Corrigé : un écran noir en revenant en arrière dans l'Histoire. Une enquête déjà résolue n'est plus à refaire pour avancer.
@@ -24,7 +24,7 @@ On vous a écoutés.
 ```
 The whole game is now in English: every case, every message, the Story mode, the case of the day, and the voices.
 
-• THE PLACE, ALWAYS IN SIGHT: who, where and when, at the top of the phone. Tap the line to review the case and all its places while the clock is paused.
+• THE PLACE, ALWAYS IN SIGHT: where the case happened stays on screen while you search. Tap it to review who, where and when, with the clock paused.
 • A CLEARER MAP: the scene in red, and every place says what it is.
 • THE STORY MODE SPEAKS: Lacaze, Inès, Aubrac and Colette now have a voice.
 • Fixed: a black screen when going back in the Story mode.
@@ -39,19 +39,19 @@ The whole game is now in English: every case, every message, the Story mode, the
 | Support URL | `https://aizenpyth.github.io/JEU-MOBILE/en/support.html` |
 | Privacy URL | `https://aizenpyth.github.io/JEU-MOBILE/en/privacy.html` |
 
-Keywords (100):
+## Keywords (100)
 
 ```
 mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,thriller,case,noir,messages,whodunit
 ```
 
-Promotional text (170):
+## Promotional text (170)
 
 ```
 Search a phone, face your suspect. 8 cases, 3 alibis, a Story mode and a one-minute case every day. No ads, no in-app purchases, no account.
 ```
 
-Description:
+## Description
 
 ```
 You are handed the phone of someone linked to a case. You have a few minutes to search it, cross-check what you find and name the person responsible.

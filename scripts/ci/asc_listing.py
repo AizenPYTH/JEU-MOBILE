@@ -7,6 +7,8 @@ contact detail. Only « submit » sends a version to Apple's review, when the de
   asc_listing.py status <app-id>
   asc_listing.py screenshots <app-id> <locale> <folder> [replace]   (without « replace », does nothing when the listing already has some)
   asc_listing.py fill <app-id> <locale> <APP_STORE_METADATA.md>   (name, texts, categories, age answers)
+  asc_listing.py create <app-id>   (opens this branch's version on the listing, when the last one is on sale)
+  asc_listing.py page <app-id> <locale> <document>   (adds or updates the page of another language)
   asc_listing.py version <app-id>   (the version being prepared takes this branch's number, before its first release)
   asc_listing.py manual <app-id>   (the approved version waits for the developer's release)
   asc_listing.py automatic <app-id>   (the approved version goes on sale by itself)
@@ -224,14 +226,73 @@ def set_version(app: str) -> None:
     print("Version being prepared:", done["data"]["attributes"]["versionString"])
 
 
+def create(app: str) -> None:
+    """Opens this branch's version on the listing: Apple copies the pages of the one on sale."""
+    mine = branch_version()
+    found = call("GET", f"v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10")
+    if "error" in found:
+        asc.fail(found["error"])
+    states = {v["attributes"]["versionString"]: a_state(v) for v in found["data"]}
+    print("Versions:", states)
+    if mine in states:
+        print("Already there:", mine)
+        return
+    made = call("POST", "v1/appStoreVersions", {"data": {"type": "appStoreVersions",
+                "attributes": {"platform": "IOS", "versionString": mine, "releaseType": "AFTER_APPROVAL"},
+                "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
+    if "error" in made:
+        asc.fail(made["error"])
+    print("Version opened:", mine, a_state(made["data"]))
+
+
+def block_of(text: str, title: str) -> str:
+    return re.search(r"^## " + re.escape(title) + r".*?```\n(.*?)\n```", text, re.S | re.M).group(1)
+
+
+def cell_of(text: str, title: str) -> str:
+    return re.search(r"^\| " + re.escape(title) + r"[^|]*\| `([^`]*)`", text, re.M).group(1)
+
+
+def upsert(what: str, kind: str, parent: tuple[str, str, str], locale: str, attributes: dict) -> None:
+    """Writes one language of a listing part, made first when it does not exist yet."""
+    name, parent_kind, parent_id = parent
+    there = call("GET", f"v1/{parent_kind}/{parent_id}/{kind}?limit=50")
+    if "error" in there:
+        asc.fail(f"{what}: {there['error']}")
+    match = [x for x in there["data"] if x["attributes"]["locale"] == locale]
+    if match:
+        answer = call("PATCH", f"v1/{kind}/{match[0]['id']}", {"data": {"type": kind, "id": match[0]["id"], "attributes": attributes}})
+    else:
+        answer = call("POST", f"v1/{kind}", {"data": {"type": kind, "attributes": {"locale": locale} | attributes,
+                      "relationships": {name: {"data": {"type": parent_kind, "id": parent_id}}}}})
+    print(f"[{locale}] {what}:", answer.get("error", "ok"))
+    if "error" in answer:
+        asc.fail(f"Refused by Apple: {what}")
+
+
+def page(app: str, locale: str, document: str) -> None:
+    """The page of another language (the English one), from docs/appstore/FICHE_1_2.md."""
+    text = open(document, encoding="utf-8").read()
+    version, mine = version_of(app), branch_version()
+    if version["attributes"]["versionString"] != mine:
+        asc.fail(f"The listing being edited is {version['attributes']['versionString']}, this branch is {mine}: nothing written.")
+    info = next(i for i in call("GET", f"v1/apps/{app}/appInfos")["data"] if i["attributes"].get("state") in EDITABLE)
+    upsert("name, subtitle, privacy link", "appInfoLocalizations", ("appInfo", "appInfos", info["id"]), locale,
+           {"name": cell_of(text, "Name"), "subtitle": cell_of(text, "Subtitle"), "privacyPolicyUrl": cell_of(text, "Privacy URL")})
+    upsert("texts", "appStoreVersionLocalizations", ("appStoreVersion", "appStoreVersions", version["id"]), locale,
+           {"description": block_of(text, "Description"), "keywords": block_of(text, "Keywords"),
+            "promotionalText": block_of(text, "Promotional text"), "whatsNew": block_of(text, "What's New"),
+            "supportUrl": cell_of(text, "Support URL"), "marketingUrl": SITE + "en/index.html"})
+
+
 def fill(app: str, locale: str, document: str) -> None:
     text = open(document, encoding="utf-8").read()
 
     def block(title: str) -> str:
-        return re.search(r"^## " + re.escape(title) + r".*?```\n(.*?)\n```", text, re.S | re.M).group(1)
+        return block_of(text, title)
 
     def cell(title: str) -> str:
-        return re.search(r"^\| " + re.escape(title) + r"[^|]*\| `([^`]*)`", text, re.M).group(1)
+        return cell_of(text, title)
 
     # Apple opens these links during review: never write one that does not answer.
     for path in ["", "confidentialite.html", "assistance.html", "en/index.html", "en/privacy.html", "en/support.html"]:
@@ -263,6 +324,7 @@ def fill(app: str, locale: str, document: str) -> None:
     page = next(l for l in call("GET", f"v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"] if l["attributes"]["locale"] == locale)
     patch("description, keywords, promotional text", "appStoreVersionLocalizations", page["id"],
           {"description": block("Description"), "keywords": block("Mots-clés"), "promotionalText": block("Texte promotionnel"),
+           "whatsNew": block("Nouveautés"),
            "supportUrl": SITE + "assistance.html", "marketingUrl": SITE})
     info = next(i for i in call("GET", f"v1/apps/{app}/appInfos")["data"] if i["attributes"].get("state") in EDITABLE)
     names = next(l for l in call("GET", f"v1/appInfos/{info['id']}/appInfoLocalizations")["data"] if l["attributes"]["locale"] == locale)
@@ -384,4 +446,4 @@ def choose_build(app: str, number: str, minutes: str) -> None:
 
 
 if __name__ == "__main__":
-    {"build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "withdraw": withdraw, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"create": create, "page": page, "build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "withdraw": withdraw, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])

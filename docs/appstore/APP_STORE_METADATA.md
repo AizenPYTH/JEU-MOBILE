@@ -1,4 +1,4 @@
-# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.1
+# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.2
 
 Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décembre 2026 ; la 1.0.0 ne sort pas).
 
@@ -12,7 +12,7 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 | Sous-titre (30 max) | `Fouillez. Croisez. Concluez.` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 1.1.0 ✓ (build 43.3) |
+| Version | 1.2.0 |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
@@ -60,13 +60,19 @@ DANS LE JEU
 SANS PUB, SANS ACHAT INTÉGRÉ, SANS COMPTE
 Tout le contenu est accessible. Le jeu fonctionne hors connexion (seul le fond de carte vient d'Apple Plans) et ne collecte aucune donnée.
 
-Les affaires sont écrites en français. Les personnes, les conversations et les situations sont fictives. Les images ont été créées pour le jeu avec une IA : aucune ne montre une vraie personne.
+Le jeu existe en français et en anglais. Les personnes, les conversations et les situations sont fictives. Les images et les voix ont été créées pour le jeu avec une IA : aucune ne montre ni n'imite une vraie personne.
 ```
 
 ## Nouveautés de la version
 
 ```
-Première version.
+On vous a écoutés.
+
+• LE LIEU TOUJOURS SOUS LES YEUX : le lieu de l'affaire reste affiché pendant que vous fouillez. Touchez-le pour revoir qui, où et quand, chrono en pause.
+• UNE CARTE PLUS CLAIRE : le lieu de l'affaire en rouge, et chaque endroit dit ce qu'il est.
+• LE MODE HISTOIRE PARLE : Lacaze, Inès, Aubrac et Colette ont maintenant une voix.
+• Corrigé : un écran noir en revenant en arrière dans l'Histoire. Une enquête déjà résolue n'est plus à refaire pour avancer.
+• LE JEU EXISTE AUSSI EN ANGLAIS, textes et voix.
 ```
 
 ## Notes pour l'équipe de validation Apple (anglais)
@@ -84,7 +90,7 @@ How to test in two minutes: launch the app, answer the notification question as 
 
 The privacy policy and the support page open from the game: "Enquêteur" tab, "Paramètres", at the bottom.
 
-Fictional images and voices were generated with AI tools for the game; no real person is depicted or imitated. The cases are in French; the interface also exists in English.
+Fictional images and voices were generated with AI tools for the game; no real person is depicted or imitated. The game is available in French and in English; it follows the device's language.
 ```
 
 ## Confidentialité (« App Privacy »)
@@ -114,5 +120,5 @@ Faites par la CI (message de commit contenant `[captures]`) sur la branche `ci/c
 ## Droits
 
 - Images : créées pour le jeu avec une IA ; aucune photo de tiers.
-- Vocal de « Maman » (#001) : voix de synthèse. Les autres vocaux n'ont que leur transcription.
+- Vocaux et voix du mode Histoire, en français et en anglais : voix de synthèse.
 - Polices Newsreader, IBM Plex Sans, IBM Plex Mono, Caveat : licence OFL ✓.

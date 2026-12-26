@@ -5,7 +5,7 @@ name: App Store – Listing
 on:
   workflow_dispatch:
   push:
-    branches: [release/1.1]
+    branches: [release/1.2]
     paths:
       - "docs/appstore/**"
       - "scripts/ci/asc_listing.py"
@@ -35,6 +35,10 @@ jobs:
       - name: Take back from review
         if: contains(github.event.head_commit.message, '[withdraw]')
         run: python3 scripts/ci/asc_listing.py withdraw 6815301974
+      # « [create version] »: opens this branch's version once the last one is on sale.
+      - name: Open the version
+        if: contains(github.event.head_commit.message, '[create version]')
+        run: python3 scripts/ci/asc_listing.py create 6815301974
       - name: Screenshots
         id: shots
         continue-on-error: true
@@ -52,6 +56,13 @@ jobs:
         if: contains(github.event.head_commit.message, '[fill listing]')
         continue-on-error: true
         run: python3 scripts/ci/asc_listing.py fill 6815301974 fr-FR docs/appstore/APP_STORE_METADATA.md
+      - name: English page
+        id: english
+        if: contains(github.event.head_commit.message, '[fill listing]')
+        continue-on-error: true
+        run: |
+          python3 scripts/ci/asc_listing.py page 6815301974 en-US docs/appstore/FICHE_1_2.md
+          python3 scripts/ci/asc_listing.py screenshots 6815301974 en-US docs/appstore/screenshots/en-US replace
       # « [choose build 37.1] » in the commit message.
       - name: Choose the build
         if: contains(github.event.head_commit.message, '[choose build ')
@@ -77,7 +88,7 @@ jobs:
       - name: What the page holds
         run: python3 scripts/ci/asc_listing.py status 6815301974
       - name: Result
-        if: steps.shots.outcome == 'failure' || steps.texts.outcome == 'failure'
+        if: steps.shots.outcome == 'failure' || steps.texts.outcome == 'failure' || steps.english.outcome == 'failure'
         run: exit 1
       - name: Remove the key
         if: always()
