@@ -1,0 +1,3441 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "SUSPICIOUS FALL",
+  "city": "Cap Ferret",
+  "place": "Villa Les Oyats",
+  "subject": "Paul Castaing",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 33,
+  "subjectContact": "paul",
+  "lastContact": "2026-08-23 02:09"
+ },
+ "schemaVersion": 1,
+ "id": "case_003",
+ "number": 3,
+ "title": "AFTER THE PARTY",
+ "tagline": "Everyone was asleep. No one tells the same story.",
+ "synopsis": [
+  "On Saturday, August 22, Jeanne Castaing celebrates her 30th birthday in a villa rented in Cap Ferret, with her family and friends.",
+  "On Sunday at 7:10, her brother Paul, 33, is found unconscious at the bottom of the stone stairs that lead from the garden to the beach. He is in a coma. They all say they were asleep.",
+  "Jeanne hands you her phone: her whole evening is in there, hour by hour."
+ ],
+ "objective": "Paul didn't fall alone. Establish who joined him on the beach stairs, between 2:10 and 2:20.",
+ "briefing": {
+  "seconds": 13,
+  "audio": "brief_003_lacaze",
+  "text": "It's Lacaze. I just got off the phone with the hospital. He still hasn't woken up. I hate Sundays like this. His sister gave us her phone without asking a single question. Go easy on her."
+ },
+ "opening": {
+  "message": "m_paul_0201"
+ },
+ "relative": {
+  "name": "Martine Castaing",
+  "relation": "Paul and Jeanne's mother",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "This is Paul and Jeanne's mom. We're stuck in Porto until tonight. Nobody is explaining anything to us. Can you help me understand?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "They tell me everyone was asleep. Was Paul asleep too?",
+    "accepts": [
+     "call:k_paul_0209",
+     "message:m_paul_0203",
+     "message:m_paul_0201",
+     "message:m_paul_0158"
+    ],
+    "reaction": "He wanted to talk to his sister, in the middle of the night… My poor boy.",
+    "otherwise": "That doesn't tell me if he was asleep. Didn't he try to reach Jeanne?"
+   },
+   {
+    "id": "rq2",
+    "text": "Was he alone, on those stairs?",
+    "accepts": [
+     "message:m_louise_019",
+     "photo:p_louise_0214",
+     "photoInfo:p_louise_0214"
+    ],
+    "reaction": "So there was someone. And nobody called for help before 7:00?",
+    "otherwise": "No, I mean the beach stairs. Didn't anyone see anything, outside?"
+   },
+   {
+    "id": "rq3",
+    "text": "Diane swears to me she slept next to him.",
+    "accepts": [
+     "message:m_louise_018",
+     "photo:p_louise_0206",
+     "photoInfo:p_louise_0206"
+    ],
+    "reaction": "On the couch… Why didn't she tell me?",
+    "otherwise": "I still don't know where she slept. Louise stayed outside late, maybe she saw something."
+   },
+   {
+    "id": "rq4",
+    "text": "What about Grégoire? He's the one who found him. Where was he, during the night?",
+    "accepts": [
+     "track:t_gregoire",
+     "message:m_mamie_0207"
+    ],
+    "reaction": "He was driving Odette home, that's true. I feel bad for doubting him.",
+    "otherwise": "That doesn't tell me where he was. He was supposed to drive Odette home to Arcachon."
+   }
+  ],
+  "closing": "We're boarding tonight. Tell me the truth when you know it. Even if it hurts."
+ },
+ "firstLead": "They all say they were asleep. Who was still texting, around 2:00 in the morning?",
+ "difficulty": 2,
+ "durationSeconds": 480,
+ "phoneStartTime": "2026-08-23 11:40",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_jeanne",
+   "label": "Jeanne's phone",
+   "model": "iPhone 15",
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Jeanne Castaing",
+     "phone": "+33 6 12 48 90 37",
+     "relation": "Me",
+     "email": "jeanne@castaing-interieurs.fr",
+     "birthday": "22/08/1996",
+     "avatarHue": 0.07,
+     "isOwner": true
+    },
+    {
+     "id": "maxime",
+     "name": "Maxime Rivière",
+     "phone": "+33 6 74 31 08 52",
+     "relation": "Partner",
+     "email": "maxime.riviere@mailo.fr",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "paul",
+     "name": "Paul Castaing",
+     "phone": "+33 6 20 57 13 84",
+     "relation": "Brother",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "diane",
+     "name": "Diane Lesage",
+     "phone": "+33 6 88 12 46 09",
+     "relation": "Sister-in-law",
+     "avatarHue": 0.86
+    },
+    {
+     "id": "louise",
+     "name": "Louise Ferrer",
+     "phone": "+33 6 45 09 71 26",
+     "relation": "Best friend",
+     "email": "louise@ferrer-photo.fr",
+     "avatarHue": 0.33
+    },
+    {
+     "id": "gregoire",
+     "name": "Grégoire Salles",
+     "phone": "+33 6 31 66 25 70",
+     "relation": "Paul's business partner (surf school)",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "mamie",
+     "name": "Grandma Odette",
+     "phone": "+33 5 56 83 14 22",
+     "relation": "Grandmother",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 07 44 19 63",
+     "relation": "Mother",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "papa",
+     "name": "Dad",
+     "phone": "+33 6 07 44 20 81",
+     "relation": "Father",
+     "avatarHue": 0.64
+    },
+    {
+     "id": "nour",
+     "name": "Nour Benali",
+     "phone": "+33 7 62 18 90 45",
+     "relation": "Friend",
+     "avatarHue": 0.42
+    },
+    {
+     "id": "basile",
+     "name": "Basile Morin",
+     "phone": "+33 6 53 27 84 16",
+     "relation": "Friend (Nour's boyfriend)",
+     "avatarHue": 0.24
+    },
+    {
+     "id": "chloe",
+     "name": "Chloé Darrigade",
+     "phone": "+33 6 29 70 35 48",
+     "relation": "Castaing Intérieurs — associate",
+     "email": "chloe@castaing-interieurs.fr",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "laborde",
+     "name": "Mrs. Laborde",
+     "phone": "+33 6 84 52 07 31",
+     "relation": "Caudéran project",
+     "avatarHue": 0.48
+    },
+    {
+     "id": "seb",
+     "name": "Seb Tiles",
+     "phone": "+33 6 16 93 42 58",
+     "relation": "Tiler",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "dubroca",
+     "name": "Mr. Dubroca — Villa Les Oyats",
+     "phone": "+33 6 72 05 61 39",
+     "relation": "Villa owner",
+     "avatarHue": 0.56
+    },
+    {
+     "id": "colis",
+     "name": "ColiPoint",
+     "phone": "36 12",
+     "avatarHue": 0.2
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_maxime",
+     "participants": [
+      "maxime"
+     ],
+     "messages": [
+      {
+       "id": "m_maxime_000",
+       "from": "maxime",
+       "at": "2026-07-09 18:40",
+       "text": "leaving tomorrow at 17:00. back sunday night."
+      },
+      {
+       "id": "m_maxime_001",
+       "from": "me",
+       "at": "2026-07-09 18:42",
+       "text": "the seminar REALLY has to be on a weekend?? 🙄"
+      },
+      {
+       "id": "m_maxime_002",
+       "from": "maxime",
+       "at": "2026-07-09 18:51",
+       "text": "yes. the paris team picked the date."
+      },
+      {
+       "id": "m_maxime_003",
+       "from": "me",
+       "at": "2026-07-09 18:52",
+       "text": "ok ok... bring me back a basque cake then 😘"
+      },
+      {
+       "id": "m_maxime_004",
+       "from": "maxime",
+       "at": "2026-07-10 21:14",
+       "text": "got here fine."
+      },
+      {
+       "id": "m_maxime_005",
+       "from": "me",
+       "at": "2026-07-10 21:20",
+       "text": "I miss you already 🥺🥺"
+      },
+      {
+       "id": "m_maxime_006",
+       "from": "maxime",
+       "at": "2026-07-11 23:48",
+       "text": "long day. going to sleep. kisses"
+      },
+      {
+       "id": "m_maxime_007",
+       "from": "me",
+       "at": "2026-07-12 11:20",
+       "text": "did you see Diane's photo in the group?? she's in Biarritz too 😂 did you run into each other?"
+      },
+      {
+       "id": "m_maxime_008",
+       "from": "maxime",
+       "at": "2026-07-12 13:05",
+       "text": "no. biarritz is big."
+      },
+      {
+       "id": "m_maxime_009",
+       "from": "maxime",
+       "at": "2026-07-12 22:31",
+       "text": "home. you asleep?"
+      },
+      {
+       "id": "m_maxime_010",
+       "from": "maxime",
+       "at": "2026-07-15 08:20",
+       "text": "can you pick up my suit at the dry cleaner's. ticket's in the hallway."
+      },
+      {
+       "id": "m_maxime_011",
+       "from": "me",
+       "at": "2026-07-15 08:34",
+       "text": "yes sir 🫡"
+      },
+      {
+       "id": "m_maxime_012",
+       "from": "me",
+       "at": "2026-07-20 18:02",
+       "text": "yoga tonight, eat without me!! 🧘‍♀️"
+      },
+      {
+       "id": "m_maxime_013",
+       "from": "maxime",
+       "at": "2026-07-20 18:10",
+       "text": "ok"
+      },
+      {
+       "id": "m_maxime_014",
+       "from": "maxime",
+       "at": "2026-07-28 17:45",
+       "text": "dinner with the team tonight. home late."
+      },
+      {
+       "id": "m_maxime_015",
+       "from": "me",
+       "at": "2026-07-28 17:47",
+       "text": "ok! grab some bread on your way back if you're still alive 🥖"
+      },
+      {
+       "id": "m_maxime_016",
+       "from": "maxime",
+       "at": "2026-08-06 12:30",
+       "text": "rental car booked for friday the 21st. 18:30 at the station."
+      },
+      {
+       "id": "m_maxime_017",
+       "from": "me",
+       "at": "2026-08-06 12:31",
+       "text": "amazing thank you my love ❤️❤️"
+      },
+      {
+       "id": "m_maxime_018",
+       "from": "me",
+       "at": "2026-08-13 21:05",
+       "text": "Diane told me things aren't great between her and Paul right now 😕 don't you think Paul's been weird?"
+      },
+      {
+       "id": "m_maxime_019",
+       "from": "maxime",
+       "at": "2026-08-13 21:40",
+       "text": "no. tired that's all."
+      },
+      {
+       "id": "m_maxime_020",
+       "from": "maxime",
+       "at": "2026-08-18 19:22",
+       "text": "what do you want for your 30th. for real."
+      },
+      {
+       "id": "m_maxime_021",
+       "from": "me",
+       "at": "2026-08-18 19:25",
+       "text": "NOTHING!!! just all of you there 🥹"
+      },
+      {
+       "id": "m_maxime_022",
+       "from": "maxime",
+       "at": "2026-08-18 19:26",
+       "text": "ok"
+      },
+      {
+       "id": "m_maxime_023",
+       "from": "me",
+       "at": "2026-08-21 18:48",
+       "text": "where are you?? we're leaving at 19:00 at the latest or it'll be traffic jams 😩"
+      },
+      {
+       "id": "m_maxime_024",
+       "from": "maxime",
+       "at": "2026-08-21 18:55",
+       "text": "coming out. 10 min."
+      },
+      {
+       "id": "m_maxime_025",
+       "from": "maxime",
+       "at": "2026-08-22 15:58",
+       "text": "going to pick up Grandma."
+      },
+      {
+       "id": "m_maxime_026",
+       "from": "me",
+       "at": "2026-08-22 15:59",
+       "text": "get the ice cream at the corner store on your way back pls 🙏🍦"
+      },
+      {
+       "id": "m_maxime_027",
+       "from": "maxime",
+       "at": "2026-08-22 16:00",
+       "text": "ok"
+      },
+      {
+       "id": "m_maxime_028",
+       "from": "me",
+       "at": "2026-08-22 23:08",
+       "text": "CAKE in 5 min come!!! 🎂"
+      },
+      {
+       "id": "m_maxime_029",
+       "from": "maxime",
+       "at": "2026-08-22 23:09",
+       "text": "coming"
+      },
+      {
+       "id": "m_maxime_030",
+       "from": "me",
+       "at": "2026-08-23 01:45",
+       "text": "I'm going up 😴 you coming?"
+      },
+      {
+       "id": "m_maxime_031",
+       "from": "maxime",
+       "at": "2026-08-23 01:46",
+       "text": "coming"
+      },
+      {
+       "id": "m_max_0221",
+       "from": "me",
+       "at": "2026-08-23 02:21",
+       "text": "where are you?"
+      },
+      {
+       "id": "m_max_0223",
+       "from": "maxime",
+       "at": "2026-08-23 02:23",
+       "text": "downstairs, having a glass of water, coming"
+      },
+      {
+       "id": "m_maxime_034",
+       "from": "maxime",
+       "at": "2026-08-23 10:58",
+       "text": "the police want to talk to everyone one by one. i'm on the terrace."
+      },
+      {
+       "id": "m_maxime_035",
+       "from": "me",
+       "at": "2026-08-23 11:02",
+       "text": "ok coming"
+      }
+     ]
+    },
+    {
+     "id": "c_paul",
+     "participants": [
+      "paul"
+     ],
+     "messages": [
+      {
+       "id": "m_paul_000",
+       "from": "paul",
+       "at": "2026-07-08 20:12",
+       "text": "Tell Mom I'll call her this weekend. Crazy week at the school."
+      },
+      {
+       "id": "m_paul_001",
+       "from": "me",
+       "at": "2026-07-08 20:30",
+       "text": "tell her yourself 😤 she asks me every day"
+      },
+      {
+       "id": "m_paul_002",
+       "from": "paul",
+       "at": "2026-07-08 20:31",
+       "text": "I know."
+      },
+      {
+       "id": "m_paul_parts",
+       "from": "paul",
+       "at": "2026-07-21 20:58",
+       "text": "Grégoire wants to buy me out. He put a number on the table last night. He's been pressuring me for weeks."
+      },
+      {
+       "id": "m_paul_004",
+       "from": "me",
+       "at": "2026-07-21 21:02",
+       "text": "what?? but it's YOUR school!!"
+      },
+      {
+       "id": "m_paul_005",
+       "from": "paul",
+       "at": "2026-07-21 21:05",
+       "text": "It's our school. He says I'm not there enough anymore. I'll call you."
+      },
+      {
+       "id": "m_paul_006",
+       "from": "paul",
+       "at": "2026-07-24 18:15",
+       "text": "Tomorrow 10:00 at the hut. One-piece swimsuit, sunscreen, and you listen to Grégoire."
+      },
+      {
+       "id": "m_paul_007",
+       "from": "me",
+       "at": "2026-07-24 18:20",
+       "text": "yes coach 🏄‍♀️"
+      },
+      {
+       "id": "m_paul_008",
+       "from": "me",
+       "at": "2026-07-25 19:40",
+       "text": "I hurt EVERYWHERE 😭😭 thanks it was awesome"
+      },
+      {
+       "id": "m_paul_009",
+       "from": "paul",
+       "at": "2026-07-25 19:52",
+       "text": "Come back whenever you want."
+      },
+      {
+       "id": "m_paul_debt",
+       "from": "paul",
+       "at": "2026-08-03 21:17",
+       "text": "Louise still owes me 3000, she's avoiding me. Can you talk to her about it?"
+      },
+      {
+       "id": "m_paul_011",
+       "from": "me",
+       "at": "2026-08-03 21:30",
+       "text": "oh Paul... she's struggling with the studio right now 😕"
+      },
+      {
+       "id": "m_paul_012",
+       "from": "paul",
+       "at": "2026-08-03 21:31",
+       "text": "I'm struggling too. It's been eight months."
+      },
+      {
+       "id": "m_paul_013",
+       "from": "me",
+       "at": "2026-08-03 21:33",
+       "text": "ok I'll talk to her"
+      },
+      {
+       "id": "m_paul_014",
+       "from": "me",
+       "at": "2026-08-10 18:40",
+       "text": "Mom asked me to talk to you... they want to sell the house in Pyla 😢 call her pls"
+      },
+      {
+       "id": "m_paul_015",
+       "from": "paul",
+       "at": "2026-08-10 19:15",
+       "text": "She called me. We'll talk about it in Cap Ferret."
+      },
+      {
+       "id": "m_paul_016",
+       "from": "paul",
+       "at": "2026-08-17 12:04",
+       "text": "We'll be there Saturday around 14:00. I'm bringing the boards, Grégoire too."
+      },
+      {
+       "id": "m_paul_017",
+       "from": "me",
+       "at": "2026-08-17 12:10",
+       "text": "yesss 🌊🌊"
+      },
+      {
+       "id": "m_paul_018",
+       "from": "paul",
+       "at": "2026-08-17 12:11",
+       "text": "Diane's asking if we need sheets."
+      },
+      {
+       "id": "m_paul_019",
+       "from": "me",
+       "at": "2026-08-17 12:12",
+       "text": "no everything's provided!!"
+      },
+      {
+       "id": "m_paul_020",
+       "from": "paul",
+       "at": "2026-08-22 20:14",
+       "text": "There's some rosé left in the cooler in the garage."
+      },
+      {
+       "id": "m_paul_0158",
+       "from": "paul",
+       "at": "2026-08-23 01:58",
+       "text": "you awake?",
+       "unread": true
+      },
+      {
+       "id": "m_paul_0201",
+       "from": "paul",
+       "at": "2026-08-23 02:01",
+       "text": "Jeanne. I need to talk to you. It's serious.",
+       "unread": true
+      },
+      {
+       "id": "m_paul_0203",
+       "from": "paul",
+       "at": "2026-08-23 02:03",
+       "text": "forget it. i'll deal with it myself.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_diane",
+     "participants": [
+      "diane"
+     ],
+     "messages": [
+      {
+       "id": "m_diane_000",
+       "from": "diane",
+       "at": "2026-07-03 13:10",
+       "text": "Hey! Can you give me your colorist's name again? 💇‍♀️"
+      },
+      {
+       "id": "m_diane_001",
+       "from": "me",
+       "at": "2026-07-03 13:25",
+       "text": "Léa, at Atelier Mèche, rue Notre-Dame!! tell her I sent you"
+      },
+      {
+       "id": "m_diane_002",
+       "from": "diane",
+       "at": "2026-07-03 13:26",
+       "text": "thanks gorgeous 😘"
+      },
+      {
+       "id": "m_diane_003",
+       "from": "diane",
+       "at": "2026-07-30 10:02",
+       "text": "for your birthday Louise and I are handling the cake, you're not allowed to ask 🤫"
+      },
+      {
+       "id": "m_diane_004",
+       "from": "me",
+       "at": "2026-07-30 10:05",
+       "text": "😍😍😍"
+      },
+      {
+       "id": "m_diane_005",
+       "from": "diane",
+       "at": "2026-08-11 22:48",
+       "text": "Paul's impossible right now. he doesn't sleep, he doesn't talk. sorry to say this to you of all people"
+      },
+      {
+       "id": "m_diane_006",
+       "from": "me",
+       "at": "2026-08-11 22:55",
+       "text": "oh no 😔 is it the school? Grégoire?"
+      },
+      {
+       "id": "m_diane_007",
+       "from": "diane",
+       "at": "2026-08-11 23:10",
+       "text": "dunno. maybe."
+      },
+      {
+       "id": "m_diane_008",
+       "from": "diane",
+       "at": "2026-08-20 20:31",
+       "text": "blue dress or green dress for saturday? 😅 vote"
+      },
+      {
+       "id": "m_diane_009",
+       "from": "me",
+       "at": "2026-08-20 20:33",
+       "text": "THE BLUE ONE!!"
+      },
+      {
+       "id": "m_diane_010",
+       "from": "diane",
+       "at": "2026-08-20 20:34",
+       "text": "ok blue 💙"
+      },
+      {
+       "id": "m_diane_011",
+       "from": "diane",
+       "at": "2026-08-22 12:50",
+       "text": "leaving Lacanau, there around 14:00 🚗"
+      },
+      {
+       "id": "m_diane_012",
+       "from": "diane",
+       "at": "2026-08-23 08:02",
+       "text": "we're going to the hospital with Grégoire behind the helicopter. I'll call you as soon as I know anything"
+      }
+     ]
+    },
+    {
+     "id": "c_louise",
+     "participants": [
+      "louise"
+     ],
+     "messages": [
+      {
+       "id": "m_louise_000",
+       "from": "louise",
+       "at": "2026-07-06 19:02",
+       "text": "Jeannette!!! the studio FINALLY has electricity ⚡️"
+      },
+      {
+       "id": "m_louise_001",
+       "from": "me",
+       "at": "2026-07-06 19:10",
+       "text": "FINALLY 🎉🎉 champagne"
+      },
+      {
+       "id": "m_louise_002",
+       "from": "louise",
+       "at": "2026-07-14 12:40",
+       "text": "wedding shoot saturday in Saint-Émilion, 36° expected, I'm gonna melt"
+      },
+      {
+       "id": "m_louise_003",
+       "from": "me",
+       "at": "2026-07-14 12:45",
+       "text": "drink water and wear a hat!!"
+      },
+      {
+       "id": "m_louise_004",
+       "from": "louise",
+       "at": "2026-07-27 09:15",
+       "text": "can I borrow your car thursday? mine's still in the shop 😩"
+      },
+      {
+       "id": "m_louise_005",
+       "from": "me",
+       "at": "2026-07-27 09:20",
+       "text": "yes no worries, the keys are at the concierge's"
+      },
+      {
+       "id": "m_louise_006",
+       "from": "me",
+       "at": "2026-08-04 18:52",
+       "text": "Louise... Paul brought up the 3000 again 😕 where are you with that?"
+      },
+      {
+       "id": "m_louise_007",
+       "from": "louise",
+       "at": "2026-08-04 18:58",
+       "text": "I know I know. I sent him 300 in june. I can't do more right now."
+      },
+      {
+       "id": "m_louise_008",
+       "from": "louise",
+       "at": "2026-08-04 18:59",
+       "text": "he looks at me like I stole it from him"
+      },
+      {
+       "id": "m_louise_009",
+       "from": "me",
+       "at": "2026-08-04 19:02",
+       "text": "I'm stuck between you two, it's awful 😣 calling you"
+      },
+      {
+       "id": "m_louise_010",
+       "from": "louise",
+       "at": "2026-08-15 16:20",
+       "text": "I found your present 🤫🤫"
+      },
+      {
+       "id": "m_louise_011",
+       "from": "me",
+       "at": "2026-08-15 16:21",
+       "text": "nooo tell me!!"
+      },
+      {
+       "id": "m_louise_012",
+       "from": "louise",
+       "at": "2026-08-15 16:21",
+       "text": "never"
+      },
+      {
+       "id": "m_louise_013",
+       "from": "louise",
+       "at": "2026-08-21 17:30",
+       "text": "I'm bringing the tripod: clear sky saturday and the moon sets around 1:00. perfect for the stars 🌌"
+      },
+      {
+       "id": "m_louise_014",
+       "from": "louise",
+       "at": "2026-08-22 23:02",
+       "text": "he did the 3000 thing again in front of everybody. going out for some air 2 min"
+      },
+      {
+       "id": "m_louise_015",
+       "from": "me",
+       "at": "2026-08-22 23:03",
+       "text": "I'm so sorry 😣 come back we're doing the cake in 5 min"
+      },
+      {
+       "id": "m_lou_0144",
+       "from": "me",
+       "at": "2026-08-23 01:44",
+       "text": "going to bed I'm dead 🥲 thanks for everything my loulou"
+      },
+      {
+       "id": "m_louise_017",
+       "from": "louise",
+       "at": "2026-08-23 01:45",
+       "text": "sleep well, thirty-something 🖤 I'm staying out on the terrace a bit, the sky is insane"
+      },
+      {
+       "id": "m_louise_018",
+       "from": "louise",
+       "at": "2026-08-23 02:34",
+       "text": "your 30th birthday sky ✨ (Diane's been asleep on the living room couch since 2:00, I can see her through the glass door, she hasn't moved 😴)",
+       "photo": "p_louise_0206"
+      },
+      {
+       "id": "m_louise_019",
+       "from": "louise",
+       "at": "2026-08-23 02:34",
+       "photo": "p_louise_0214",
+       "text": "this one's ruined: the lamp on the stairs came on right in the middle of the exposure 🙄 someone in yellow going down, and there was already someone at the bottom. night swimmers I guess"
+      },
+      {
+       "id": "m_louise_020",
+       "from": "louise",
+       "at": "2026-08-23 02:35",
+       "text": "I'll make you a print of it. good night ❤️",
+       "photo": "p_louise_0227"
+      },
+      {
+       "id": "m_louise_021",
+       "from": "louise",
+       "at": "2026-08-23 10:52",
+       "text": "i'm in the garden if you want to walk a bit. i'm not moving."
+      }
+     ]
+    },
+    {
+     "id": "c_gregoire",
+     "participants": [
+      "gregoire"
+     ],
+     "messages": [
+      {
+       "id": "m_gregoire_000",
+       "from": "gregoire",
+       "at": "2026-07-24 12:30",
+       "text": "Hi Jeanne! Did Paul tell you? class tomorrow at 10:00, I put you with the beginners 😉"
+      },
+      {
+       "id": "m_gregoire_001",
+       "from": "me",
+       "at": "2026-07-24 12:41",
+       "text": "awesome thanks Greg!!"
+      },
+      {
+       "id": "m_gregoire_002",
+       "from": "gregoire",
+       "at": "2026-08-12 09:48",
+       "text": "Can I bring my board + a paddleboard on saturday? is there room in the garage?"
+      },
+      {
+       "id": "m_gregoire_003",
+       "from": "me",
+       "at": "2026-08-12 10:02",
+       "text": "yes yes anything you want!!"
+      },
+      {
+       "id": "m_gregoire_004",
+       "from": "gregoire",
+       "at": "2026-08-23 00:52",
+       "text": "I'm driving your grandma home to Arcachon, I haven't been drinking. I'll share my location if you want to follow 👍"
+      },
+      {
+       "id": "m_gregoire_005",
+       "from": "me",
+       "at": "2026-08-23 00:54",
+       "text": "you're an angel 🙏🙏 thanks Greg"
+      },
+      {
+       "id": "m_gregoire_006",
+       "from": "gregoire",
+       "at": "2026-08-23 01:06",
+       "text": "here we go. she's already got the radio on full blast 😂"
+      },
+      {
+       "id": "m_greg_0711",
+       "from": "gregoire",
+       "at": "2026-08-23 07:11",
+       "text": "JEANNE COME DOWN QUICK. IT'S PAUL"
+      },
+      {
+       "id": "m_gregoire_008",
+       "from": "gregoire",
+       "at": "2026-08-23 10:14",
+       "text": "we're at the hospital with Diane. they took him straight to intensive care. I'll tell you as soon as I know"
+      }
+     ]
+    },
+    {
+     "id": "c_mamie",
+     "participants": [
+      "mamie"
+     ],
+     "messages": [
+      {
+       "id": "m_mamie_000",
+       "from": "mamie",
+       "at": "2026-07-16 10:12",
+       "text": "My darling... Are you still coming to lunch on Sunday?... Grandma"
+      },
+      {
+       "id": "m_mamie_001",
+       "from": "me",
+       "at": "2026-07-16 10:30",
+       "text": "yes Grandma!! 12:30 ❤️"
+      },
+      {
+       "id": "m_mamie_002",
+       "from": "mamie",
+       "at": "2026-08-02 16:40",
+       "text": "I found some photos of you two when you were little... Paul with his red bucket... I'm keeping them for you... Grandma"
+      },
+      {
+       "id": "m_mamie_003",
+       "from": "mamie",
+       "at": "2026-08-16 11:30",
+       "text": "Who is picking me up on Saturday?... I will be ready at 17:00... Grandma"
+      },
+      {
+       "id": "m_mamie_004",
+       "from": "me",
+       "at": "2026-08-16 11:34",
+       "text": "it's Maxime, Grandma! 17:00 sharp 😘"
+      },
+      {
+       "id": "m_mamie_0207",
+       "from": "mamie",
+       "at": "2026-08-23 02:07",
+       "text": "Home safe my darling... Grégoire is a sweetheart. Good night. Grandma"
+      },
+      {
+       "id": "m_mamie_0209",
+       "from": "mamie",
+       "at": "2026-08-23 02:09",
+       "text": "You must be asleep... Big hugs... Grandma"
+      },
+      {
+       "id": "m_mamie_007",
+       "from": "mamie",
+       "at": "2026-08-23 09:05",
+       "text": "Your mother called me... I don't understand anything... Call me back my darling... Grandma"
+      },
+      {
+       "id": "m_mamie_voice",
+       "from": "mamie",
+       "at": "2026-08-23 10:05",
+       "text": "Jeanne, it's Grandma. I pressed the little microphone, I hope that's right. Your mother is looking for a flight. You stay close to your brother. And eat something, my darling. Even just a little.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_003_mamie",
+        "tone": "âgée, lente, tendre"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_family",
+     "participants": [
+      "paul",
+      "diane",
+      "maxime",
+      "mamie"
+     ],
+     "messages": [
+      {
+       "id": "m_fam_biarritz",
+       "from": "diane",
+       "at": "2026-07-12 11:02",
+       "text": "girls' weekend in Biarritz 🌊",
+       "photo": "p_diane_biarritz"
+      },
+      {
+       "id": "m_family_001",
+       "from": "mamie",
+       "at": "2026-07-12 11:10",
+       "text": "How beautiful... Enjoy yourselves... Grandma"
+      },
+      {
+       "id": "m_family_002",
+       "from": "paul",
+       "at": "2026-07-12 11:25",
+       "text": "Enjoy."
+      },
+      {
+       "id": "m_family_003",
+       "from": "mamie",
+       "at": "2026-07-19 18:20",
+       "text": "Thank you for the lunch my darlings... Grandma"
+      },
+      {
+       "id": "m_family_004",
+       "from": "paul",
+       "at": "2026-07-25 12:10",
+       "text": "Jeanne stood on the board for four seconds. Family record."
+      },
+      {
+       "id": "m_family_005",
+       "from": "me",
+       "at": "2026-07-25 12:14",
+       "text": "3.8 seconds it's not the same 😤😂"
+      },
+      {
+       "id": "m_family_006",
+       "from": "diane",
+       "at": "2026-07-25 12:20",
+       "text": "champion 🏆"
+      },
+      {
+       "id": "m_family_007",
+       "from": "me",
+       "at": "2026-08-05 20:05",
+       "text": "Reminder: August 22 in Cap Ferret!!! Grandma we're coming to pick you up 😘"
+      },
+      {
+       "id": "m_family_008",
+       "from": "mamie",
+       "at": "2026-08-05 20:40",
+       "text": "I am writing it on my calendar... Grandma"
+      },
+      {
+       "id": "m_family_009",
+       "from": "maxime",
+       "at": "2026-08-05 20:44",
+       "text": "ok"
+      },
+      {
+       "id": "m_family_010",
+       "from": "diane",
+       "at": "2026-08-20 19:15",
+       "text": "what should we bring? 🍾"
+      },
+      {
+       "id": "m_family_011",
+       "from": "me",
+       "at": "2026-08-20 19:18",
+       "text": "nothing just yourselves!!"
+      },
+      {
+       "id": "m_family_012",
+       "from": "diane",
+       "at": "2026-08-20 19:19",
+       "text": "we're bringing champagne then 😂"
+      },
+      {
+       "id": "m_fam_0149",
+       "from": "diane",
+       "at": "2026-08-23 01:49",
+       "text": "you coming down? he's asleep. beach stairs 🖤",
+       "deletedAt": "2026-08-23 01:50"
+      },
+      {
+       "id": "m_family_mamie_0850",
+       "from": "mamie",
+       "at": "2026-08-23 08:50",
+       "text": "Diane my darling... I saw a message from you go by last night in Grégoire's car, and then it disappeared... I didn't have time to read it... Grandma"
+      },
+      {
+       "id": "m_family_014",
+       "from": "mamie",
+       "at": "2026-08-23 09:31",
+       "text": "Your mother just called me... What happened... Didn't anyone hear anything?... Grandma"
+      },
+      {
+       "id": "m_fam_diane_0940",
+       "from": "diane",
+       "at": "2026-08-23 09:40",
+       "text": "I slept next to him all night, I don't understand"
+      },
+      {
+       "id": "m_family_016",
+       "from": "maxime",
+       "at": "2026-08-23 09:44",
+       "text": "we don't know yet. the police are here."
+      },
+      {
+       "id": "m_family_017",
+       "from": "mamie",
+       "at": "2026-08-23 09:50",
+       "text": "I am praying for him... Grandma"
+      }
+     ],
+     "title": "The Castaings ☀️"
+    },
+    {
+     "id": "c_party",
+     "participants": [
+      "paul",
+      "diane",
+      "maxime",
+      "louise",
+      "gregoire",
+      "nour",
+      "basile"
+     ],
+     "messages": [
+      {
+       "id": "m_party_000",
+       "from": "louise",
+       "at": "2026-08-01 11:02",
+       "text": "group created for our Jeannette's 30th 🎂 (she's in it, she knows, it's not a surprise 😂)"
+      },
+      {
+       "id": "m_party_001",
+       "from": "me",
+       "at": "2026-08-01 11:05",
+       "text": "can't wait!!!! villa booked in Cap Ferret on saturday the 22nd, sleepover for anyone who wants 🏡"
+      },
+      {
+       "id": "m_party_002",
+       "from": "nour",
+       "at": "2026-08-01 11:20",
+       "text": "we're coming but not sleeping over, Basile works on sunday"
+      },
+      {
+       "id": "m_party_003",
+       "from": "basile",
+       "at": "2026-08-01 11:24",
+       "text": "sunday 7:00, yep 😩"
+      },
+      {
+       "id": "m_party_004",
+       "from": "gregoire",
+       "at": "2026-08-08 18:40",
+       "text": "I'm bringing the boards, who wants to surf sunday morning?"
+      },
+      {
+       "id": "m_party_005",
+       "from": "paul",
+       "at": "2026-08-08 18:52",
+       "text": "Me."
+      },
+      {
+       "id": "m_party_006",
+       "from": "louise",
+       "at": "2026-08-08 19:01",
+       "text": "I'll watch 😂"
+      },
+      {
+       "id": "m_party_007",
+       "from": "me",
+       "at": "2026-08-14 21:10",
+       "text": "collaborative playlist! add your songs 🎶"
+      },
+      {
+       "id": "m_party_008",
+       "from": "nour",
+       "at": "2026-08-14 21:18",
+       "text": "I added 14 Céline Dion songs sorry"
+      },
+      {
+       "id": "m_party_009",
+       "from": "basile",
+       "at": "2026-08-14 21:19",
+       "text": "she's not lying"
+      },
+      {
+       "id": "m_party_010",
+       "from": "me",
+       "at": "2026-08-19 20:02",
+       "text": "Address: Villa Les Oyats, allée des Oyats, Cap Ferret. Gate code 2208 (no it's not a joke) 😂"
+      },
+      {
+       "id": "m_party_011",
+       "from": "louise",
+       "at": "2026-08-19 20:10",
+       "text": "who's in charge of the ice?"
+      },
+      {
+       "id": "m_party_012",
+       "from": "maxime",
+       "at": "2026-08-19 20:31",
+       "text": "me."
+      },
+      {
+       "id": "m_party_013",
+       "from": "nour",
+       "at": "2026-08-22 13:40",
+       "text": "leaving Bordeaux, there around 15:00 ☀️"
+      },
+      {
+       "id": "m_party_014",
+       "from": "me",
+       "at": "2026-08-22 23:20",
+       "text": "30 candles I'm so old 😭"
+      },
+      {
+       "id": "m_party_015",
+       "from": "basile",
+       "at": "2026-08-22 23:22",
+       "text": "happy birthday grandma"
+      },
+      {
+       "id": "m_party_016",
+       "from": "nour",
+       "at": "2026-08-23 00:31",
+       "text": "we're off! thanks for this incredible evening 🥹 good night everybody"
+      },
+      {
+       "id": "m_party_017",
+       "from": "basile",
+       "at": "2026-08-23 00:32",
+       "text": "thanks Jeanne, big hugs, see you very soon"
+      },
+      {
+       "id": "m_party_018",
+       "from": "me",
+       "at": "2026-08-23 00:33",
+       "text": "thanks for coming 🥹❤️ get home safe!!"
+      },
+      {
+       "id": "m_party_yellow",
+       "from": "basile",
+       "at": "2026-08-23 00:36",
+       "text": "special mention for the mustard sweatshirt, the only yellow in a sea of white shirts, you could see it from Arcachon 😂"
+      },
+      {
+       "id": "m_party_019",
+       "from": "nour",
+       "at": "2026-08-23 01:48",
+       "text": "home safe 😴"
+      },
+      {
+       "id": "m_party_0318",
+       "from": "gregoire",
+       "at": "2026-08-23 03:18",
+       "text": "back, sorry if the gate squeaked 🙏"
+      },
+      {
+       "id": "m_party_021",
+       "from": "nour",
+       "at": "2026-08-23 08:20",
+       "text": "Jeanne?? Louise told me about Paul. Tell me if you need anything at all, we can come back"
+      },
+      {
+       "id": "m_party_022",
+       "from": "basile",
+       "at": "2026-08-23 08:24",
+       "text": "we're thinking of you"
+      }
+     ],
+     "title": "Jeannette's 30th 🎂"
+    },
+    {
+     "id": "c_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m_maman_000",
+       "from": "maman",
+       "at": "2026-07-07 18:30",
+       "text": "Did you get hold of your brother? He never answers"
+      },
+      {
+       "id": "m_maman_001",
+       "from": "me",
+       "at": "2026-07-07 18:44",
+       "text": "he's swamped with the school 🙄"
+      },
+      {
+       "id": "m_maman_002",
+       "from": "maman",
+       "at": "2026-07-29 12:10",
+       "text": "We take off for Porto on the 14th! We'll behave 😄"
+      },
+      {
+       "id": "m_maman_003",
+       "from": "me",
+       "at": "2026-07-29 12:30",
+       "text": "have fun!!!"
+      },
+      {
+       "id": "m_maman_004",
+       "from": "maman",
+       "at": "2026-08-09 11:15",
+       "text": "Sweetheart can you talk to Paul about the house in Pyla? Dad doesn't dare"
+      },
+      {
+       "id": "m_maman_005",
+       "from": "me",
+       "at": "2026-08-09 11:40",
+       "text": "ok I'll talk to him 😕"
+      },
+      {
+       "id": "m_maman_006",
+       "from": "maman",
+       "at": "2026-08-14 19:22",
+       "text": "Arrived safely in Porto! 32°"
+      },
+      {
+       "id": "m_maman_007",
+       "from": "maman",
+       "at": "2026-08-22 09:02",
+       "text": "HAPPY BIRTHDAY sweetheart!!! 30 years... We're sad not to be there. We'll call you tonight ❤️"
+      },
+      {
+       "id": "m_maman_008",
+       "from": "maman",
+       "at": "2026-08-22 09:05",
+       "text": "Found these in the attic before we left",
+       "photo": "p_old_2003"
+      },
+      {
+       "id": "m_maman_010",
+       "from": "me",
+       "at": "2026-08-22 09:30",
+       "text": "thanks mom ❤️❤️ I miss you, Paul with his sun hat 😂"
+      },
+      {
+       "id": "m_maman_011",
+       "from": "me",
+       "at": "2026-08-23 07:36",
+       "text": "Mom call me as soon as you see this"
+      },
+      {
+       "id": "m_maman_012",
+       "from": "maman",
+       "at": "2026-08-23 08:40",
+       "text": "We're looking for a flight. Dad's on the phone with the airline."
+      }
+     ]
+    },
+    {
+     "id": "c_papa",
+     "participants": [
+      "papa"
+     ],
+     "messages": [
+      {
+       "id": "m_papa_000",
+       "from": "papa",
+       "at": "2026-08-15 13:02",
+       "text": "Porto. Your mother has already bought three tablecloths."
+      },
+      {
+       "id": "m_papa_001",
+       "from": "me",
+       "at": "2026-08-15 13:10",
+       "text": "😂😂 classic"
+      },
+      {
+       "id": "m_papa_002",
+       "from": "papa",
+       "at": "2026-08-22 08:30",
+       "text": "Happy birthday my big girl. 30 years. I am proud of you. Dad"
+      },
+      {
+       "id": "m_papa_003",
+       "from": "me",
+       "at": "2026-08-22 09:31",
+       "text": "thanks dad ❤️"
+      },
+      {
+       "id": "m_papa_004",
+       "from": "papa",
+       "at": "2026-08-23 08:05",
+       "text": "Sweetheart we are coming home as fast as we can. Keep us posted on everything. Dad"
+      }
+     ]
+    },
+    {
+     "id": "c_nour",
+     "participants": [
+      "nour"
+     ],
+     "messages": [
+      {
+       "id": "m_nour_000",
+       "from": "nour",
+       "at": "2026-07-22 21:10",
+       "text": "have you started the show I told you about?"
+      },
+      {
+       "id": "m_nour_001",
+       "from": "me",
+       "at": "2026-07-22 22:40",
+       "text": "yes!! episode 3 😱"
+      },
+      {
+       "id": "m_nour_002",
+       "from": "nour",
+       "at": "2026-07-22 22:41",
+       "text": "WAIT till episode 5"
+      },
+      {
+       "id": "m_nour_003",
+       "from": "nour",
+       "at": "2026-08-18 12:15",
+       "text": "what are we getting you, you're not allowed to say nothing"
+      },
+      {
+       "id": "m_nour_004",
+       "from": "me",
+       "at": "2026-08-18 12:20",
+       "text": "nothing!!!"
+      },
+      {
+       "id": "m_nour_005",
+       "from": "nour",
+       "at": "2026-08-18 12:21",
+       "text": "ok so something"
+      }
+     ]
+    },
+    {
+     "id": "c_chloe",
+     "participants": [
+      "chloe"
+     ],
+     "messages": [
+      {
+       "id": "m_chloe_000",
+       "from": "chloe",
+       "at": "2026-07-13 09:12",
+       "text": "Mrs. Laborde wants to change the bathroom tiles again 🙃"
+      },
+      {
+       "id": "m_chloe_001",
+       "from": "me",
+       "at": "2026-07-13 09:20",
+       "text": "again?? 3rd time"
+      },
+      {
+       "id": "m_chloe_002",
+       "from": "chloe",
+       "at": "2026-07-13 09:21",
+       "text": "she can't decide between the white zellige and the sage green"
+      },
+      {
+       "id": "m_chloe_003",
+       "from": "me",
+       "at": "2026-07-13 09:25",
+       "text": "ask Seb to drop off both samples for her"
+      },
+      {
+       "id": "m_chloe_004",
+       "from": "chloe",
+       "at": "2026-07-16 11:22",
+       "text": "Seb dropped off the samples"
+      },
+      {
+       "id": "m_chloe_005",
+       "from": "chloe",
+       "at": "2026-07-30 16:40",
+       "text": "I'm on vacation from August 3 to 16, can you handle Laborde? 🙏"
+      },
+      {
+       "id": "m_chloe_006",
+       "from": "me",
+       "at": "2026-07-30 16:45",
+       "text": "no worries"
+      },
+      {
+       "id": "m_chloe_007",
+       "from": "chloe",
+       "at": "2026-08-17 09:05",
+       "text": "I'm back! tanned and not motivated at all 🥵"
+      },
+      {
+       "id": "m_chloe_008",
+       "from": "chloe",
+       "at": "2026-08-21 17:10",
+       "text": "Have a great birthday weekend!!! really switch off pls 😘"
+      },
+      {
+       "id": "m_chloe_009",
+       "from": "me",
+       "at": "2026-08-21 17:12",
+       "text": "promise 🥂"
+      },
+      {
+       "id": "m_chloe_010",
+       "from": "chloe",
+       "at": "2026-08-23 11:20",
+       "text": "Jeanne, Louise told me. I'm moving everything on monday, don't worry about a thing. Big hugs"
+      }
+     ]
+    },
+    {
+     "id": "c_laborde",
+     "participants": [
+      "laborde"
+     ],
+     "messages": [
+      {
+       "id": "m_laborde_000",
+       "from": "laborde",
+       "at": "2026-07-20 09:48",
+       "text": "Hello Jeanne, in the end the sage green seems brighter to me. What do you think?"
+      },
+      {
+       "id": "m_laborde_001",
+       "from": "me",
+       "at": "2026-07-20 10:10",
+       "text": "Hello Mrs. Laborde, I think so too 🙂 I'll place the order tomorrow"
+      },
+      {
+       "id": "m_laborde_002",
+       "from": "laborde",
+       "at": "2026-08-12 17:30",
+       "text": "The tiles are in, it's beautiful. Thank you"
+      },
+      {
+       "id": "m_laborde_003",
+       "from": "me",
+       "at": "2026-08-12 17:42",
+       "text": "So glad!! I'll come and see tomorrow afternoon"
+      }
+     ]
+    },
+    {
+     "id": "c_seb",
+     "participants": [
+      "seb"
+     ],
+     "messages": [
+      {
+       "id": "m_seb_000",
+       "from": "seb",
+       "at": "2026-07-16 10:58",
+       "text": "Samples dropped off at Mrs. Laborde's. The green is darker in real life."
+      },
+      {
+       "id": "m_seb_001",
+       "from": "seb",
+       "at": "2026-08-06 17:20",
+       "text": "Laborde job done tuesday if the package gets here"
+      },
+      {
+       "id": "m_seb_002",
+       "from": "me",
+       "at": "2026-08-06 17:31",
+       "text": "great thanks Seb"
+      }
+     ]
+    },
+    {
+     "id": "c_dubroca",
+     "participants": [
+      "dubroca"
+     ],
+     "messages": [
+      {
+       "id": "m_dubroca_000",
+       "from": "dubroca",
+       "at": "2026-08-19 10:40",
+       "text": "Hello Ms. Castaing, the keys will be in the lockbox (4417). Watch out for the beach stairs in the morning, they get slippery with the dew."
+      },
+      {
+       "id": "m_dubroca_001",
+       "from": "me",
+       "at": "2026-08-19 10:52",
+       "text": "Thank you so much, see you Friday!"
+      },
+      {
+       "id": "m_dubroca_002",
+       "from": "me",
+       "at": "2026-08-21 20:58",
+       "text": "We're here, the villa is beautiful!!"
+      },
+      {
+       "id": "m_dubroca_003",
+       "from": "dubroca",
+       "at": "2026-08-21 21:15",
+       "text": "Perfect. Enjoy your stay. Checkout inspection Sunday 17:00."
+      },
+      {
+       "id": "m_dubroca_004",
+       "from": "me",
+       "at": "2026-08-23 10:30",
+       "text": "Mr. Dubroca, there was an accident last night, my brother fell on the beach stairs. The police are here. I'll call you back."
+      },
+      {
+       "id": "m_dubroca_005",
+       "from": "dubroca",
+       "at": "2026-08-23 10:41",
+       "text": "My God. I'm so sorry. Take all the time you need, forget about the inspection."
+      }
+     ]
+    },
+    {
+     "id": "c_colis",
+     "participants": [
+      "colis"
+     ],
+     "messages": [
+      {
+       "id": "m_colis_000",
+       "from": "colis",
+       "at": "2026-08-18 08:10",
+       "text": "ColiPoint: your parcel no. CP77120 will be delivered on Monday 24/08 to your home (Bordeaux)."
+      },
+      {
+       "id": "m_colis_001",
+       "from": "colis",
+       "at": "2026-08-21 14:02",
+       "text": "ColiPoint: sender Nour B. Message: \"don't open it before you're 30.\""
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k_c01",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-07-07 19:02",
+     "durationSeconds": 620
+    },
+    {
+     "id": "k_c02",
+     "contact": "maxime",
+     "direction": "outgoing",
+     "at": "2026-07-11 20:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_c03",
+     "contact": "chloe",
+     "direction": "incoming",
+     "at": "2026-07-13 09:40",
+     "durationSeconds": 184
+    },
+    {
+     "id": "k_c04",
+     "contact": "laborde",
+     "direction": "incoming",
+     "at": "2026-07-20 10:05",
+     "durationSeconds": 262
+    },
+    {
+     "id": "k_c05",
+     "contact": "paul",
+     "direction": "outgoing",
+     "at": "2026-07-21 21:08",
+     "durationSeconds": 842
+    },
+    {
+     "id": "k_c06",
+     "contact": "louise",
+     "direction": "outgoing",
+     "at": "2026-08-04 19:05",
+     "durationSeconds": 1320
+    },
+    {
+     "id": "k_c07",
+     "contact": "mamie",
+     "direction": "outgoing",
+     "at": "2026-08-16 11:40",
+     "durationSeconds": 412
+    },
+    {
+     "id": "k_c08",
+     "contact": "dubroca",
+     "direction": "outgoing",
+     "at": "2026-08-19 10:15",
+     "durationSeconds": 150
+    },
+    {
+     "id": "k_c09",
+     "contact": "maxime",
+     "direction": "missed",
+     "at": "2026-08-21 18:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_c10",
+     "contact": "nour",
+     "direction": "incoming",
+     "at": "2026-08-22 15:02",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k_c11",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-08-22 19:40",
+     "durationSeconds": 548
+    },
+    {
+     "id": "k_mamie_0208",
+     "contact": "mamie",
+     "direction": "missed",
+     "at": "2026-08-23 02:08",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_paul_0209",
+     "contact": "paul",
+     "direction": "missed",
+     "at": "2026-08-23 02:09",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_greg_0711",
+     "contact": "gregoire",
+     "direction": "missed",
+     "at": "2026-08-23 07:11",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_greg_0712",
+     "contact": "gregoire",
+     "direction": "incoming",
+     "at": "2026-08-23 07:12",
+     "durationSeconds": 220
+    },
+    {
+     "id": "k_c12",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2026-08-23 07:34",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_c13",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-08-23 07:52",
+     "durationSeconds": 611
+    },
+    {
+     "id": "k_c14",
+     "contact": "papa",
+     "direction": "incoming",
+     "at": "2026-08-23 08:10",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k_c15",
+     "contact": "nour",
+     "direction": "missed",
+     "at": "2026-08-23 08:18",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_c16",
+     "contact": "mamie",
+     "direction": "outgoing",
+     "at": "2026-08-23 09:55",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k_c17",
+     "contact": "diane",
+     "direction": "incoming",
+     "at": "2026-08-23 10:20",
+     "durationSeconds": 142
+    },
+    {
+     "id": "k_c18",
+     "contact": "dubroca",
+     "direction": "outgoing",
+     "at": "2026-08-23 10:28",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_c19",
+     "contact": "gregoire",
+     "direction": "incoming",
+     "at": "2026-08-23 11:15",
+     "durationSeconds": 95
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_villa",
+     "name": "Villa Les Oyats — Cap Ferret",
+     "kind": "home",
+     "x": 0.3,
+     "y": 0.46,
+     "latitude": 44.6365,
+     "longitude": -1.247
+    },
+    {
+     "id": "pl_stairs",
+     "name": "Beach stairs (bottom of the garden)",
+     "kind": "street",
+     "x": 0.33,
+     "y": 0.49,
+     "latitude": 44.6362,
+     "longitude": -1.2455,
+     "revealedBy": [
+      "photoInfo:p_louise_0214",
+      "message:m_louise_019",
+      "message:m_fam_0149"
+     ]
+    },
+    {
+     "id": "pl_pointe",
+     "name": "Plage de la Pointe",
+     "kind": "park",
+     "x": 0.27,
+     "y": 0.53,
+     "latitude": 44.628,
+     "longitude": -1.25
+    },
+    {
+     "id": "pl_phare",
+     "name": "Cap Ferret lighthouse",
+     "kind": "park",
+     "x": 0.26,
+     "y": 0.42,
+     "latitude": 44.6428,
+     "longitude": -1.2491
+    },
+    {
+     "id": "pl_mamie",
+     "name": "Arcachon — Grandma's place",
+     "kind": "home",
+     "x": 0.47,
+     "y": 0.44,
+     "latitude": 44.659,
+     "longitude": -1.169,
+     "revealedBy": [
+      "message:m_mamie_0207"
+     ]
+    },
+    {
+     "id": "pl_lege",
+     "name": "Lège-Cap-Ferret",
+     "kind": "district",
+     "x": 0.44,
+     "y": 0.3,
+     "latitude": 44.735,
+     "longitude": -1.195
+    },
+    {
+     "id": "pl_teste",
+     "name": "La Teste-de-Buch",
+     "kind": "district",
+     "x": 0.52,
+     "y": 0.5,
+     "latitude": 44.631,
+     "longitude": -1.145
+    },
+    {
+     "id": "pl_chartrons",
+     "name": "Apartment — Chartrons, Bordeaux",
+     "kind": "home",
+     "x": 0.9,
+     "y": 0.22,
+     "latitude": 44.8545,
+     "longitude": -0.5705
+    },
+    {
+     "id": "pl_agence",
+     "name": "Castaing Intérieurs — Bordeaux",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.28,
+     "latitude": 44.841,
+     "longitude": -0.5745
+    },
+    {
+     "id": "pl_chu",
+     "name": "Bordeaux University Hospital — Pellegrin",
+     "kind": "district",
+     "x": 0.84,
+     "y": 0.31,
+     "latitude": 44.829,
+     "longitude": -0.607,
+     "revealedBy": [
+      "call:k_greg_0712"
+     ]
+    },
+    {
+     "id": "pl_surf",
+     "name": "Les Baïnes surf school — Lacanau",
+     "kind": "shop",
+     "x": 0.36,
+     "y": 0.06,
+     "latitude": 45.001,
+     "longitude": -1.201
+    },
+    {
+     "id": "pl_biarritz",
+     "name": "Biarritz — Côte des Basques",
+     "kind": "street",
+     "x": 0.08,
+     "y": 0.95,
+     "latitude": 43.479,
+     "longitude": -1.566,
+     "revealedBy": [
+      "calendar:c_biarritz",
+      "photoInfo:p_diane_biarritz"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_me_1",
+       "at": "2026-08-21 17:58",
+       "place": "pl_agence"
+      },
+      {
+       "id": "tp_me_2",
+       "at": "2026-08-21 18:40",
+       "place": "pl_chartrons"
+      },
+      {
+       "id": "tp_me_3",
+       "at": "2026-08-21 20:52",
+       "place": "pl_villa",
+       "note": "Arrives"
+      },
+      {
+       "id": "tp_me_4",
+       "at": "2026-08-22 10:44",
+       "place": "pl_phare"
+      },
+      {
+       "id": "tp_me_5",
+       "at": "2026-08-22 11:52",
+       "place": "pl_villa"
+      },
+      {
+       "id": "tp_me_6",
+       "at": "2026-08-22 16:30",
+       "place": "pl_pointe"
+      },
+      {
+       "id": "tp_me_7",
+       "at": "2026-08-22 18:55",
+       "place": "pl_villa"
+      },
+      {
+       "id": "tp_me_8",
+       "at": "2026-08-23 07:14",
+       "place": "pl_villa"
+      }
+     ]
+    },
+    {
+     "id": "t_gregoire",
+     "contact": "gregoire",
+     "points": [
+      {
+       "id": "tp_gr_1",
+       "at": "2026-08-23 01:05",
+       "place": "pl_villa",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_gr_2",
+       "at": "2026-08-23 01:38",
+       "place": "pl_lege"
+      },
+      {
+       "id": "tp_gr_3",
+       "at": "2026-08-23 02:04",
+       "place": "pl_mamie",
+       "note": "17 min stop"
+      },
+      {
+       "id": "tp_gr_4",
+       "at": "2026-08-23 02:31",
+       "place": "pl_teste"
+      },
+      {
+       "id": "tp_gr_5",
+       "at": "2026-08-23 03:14",
+       "place": "pl_villa",
+       "note": "Arrives"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_group_2340",
+     "takenAt": "2026-08-22 23:40",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "The mustard sweatshirt I gave Maxime for Christmas. He finally wore it 🙄",
+     "details": "Over the back of a living room chair, near the glass door. Mustard yellow, hood, front pocket: Maxime has been wearing it since the wind picked up on the terrace.",
+     "place": "Villa Les Oyats",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_louise_0206",
+     "takenAt": "2026-08-23 02:06",
+     "source": "received",
+     "scene": "sky",
+     "caption": "The Milky Way above the villa's roof, long exposure.",
+     "details": "20-second exposure, camera on a tripod, taken from the terrace. At the bottom of the frame, the living room's glass door, where a small lamp is still on near the couch.",
+     "style": "night",
+     "place": "Villa Les Oyats — terrace",
+     "from": "louise",
+     "receivedAt": "2026-08-23 02:34",
+     "device": "iPhone 14 Pro"
+    },
+    {
+     "id": "p_louise_0214",
+     "takenAt": "2026-08-23 02:14",
+     "source": "received",
+     "scene": "garden_stairs",
+     "caption": "The bottom of the garden and the beach stairs, long exposure: the lamp came on.",
+     "details": "25-second exposure, 02:14, from the terrace. The motion-sensor lamp on the beach stairs is on. In the 02:06 and 02:27 exposures, it is off.",
+     "style": "night",
+     "place": "Villa Les Oyats — terrace",
+     "from": "louise",
+     "receivedAt": "2026-08-23 02:34",
+     "device": "iPhone 14 Pro"
+    },
+    {
+     "id": "p_louise_0227",
+     "takenAt": "2026-08-23 02:27",
+     "source": "received",
+     "scene": "terrace",
+     "caption": "The villa's roof under the stars, same framing as at 02:06.",
+     "details": "Timestamp 02:27. The framing is identical to the one at 02:06: the camera never left its tripod, on the terrace. The living room lamp is still on behind the glass door.",
+     "style": "night",
+     "place": "Villa Les Oyats — terrace",
+     "from": "louise",
+     "receivedAt": "2026-08-23 02:35",
+     "device": "iPhone 14 Pro"
+    },
+    {
+     "id": "p_diane_biarritz",
+     "takenAt": "2026-07-12 10:48",
+     "source": "received",
+     "scene": "terrace",
+     "caption": "\"Girls' weekend\": coffee on a terrace facing the ocean.",
+     "details": "Two cups on a café table at Côte des Basques, and a pair of men's tortoiseshell sunglasses. The ocean behind.",
+     "place": "Biarritz — Côte des Basques",
+     "from": "diane",
+     "receivedAt": "2026-07-12 11:02",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_max_sunglasses",
+     "takenAt": "2026-08-01 16:20",
+     "source": "camera",
+     "scene": "terrace",
+     "caption": "Maxime left his sunglasses on the balcony table again.",
+     "details": "His tortoiseshell sunglasses, the ones he wears all summer long, next to a cup.",
+     "place": "Chartrons, Bordeaux",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_old_2003",
+     "takenAt": "2003-07-20 15:30",
+     "source": "received",
+     "scene": "beach",
+     "caption": "The Dune du Pilat, summer 2003: Paul's red bucket.",
+     "details": "A red bucket and a spade stuck in the sand, the huge dune behind. On the back of the print, Mom's handwriting: \"Paul 10, Jeanne 6, she cried all afternoon.\"",
+     "style": "old",
+     "place": "Pyla-sur-Mer",
+     "from": "maman",
+     "receivedAt": "2026-08-22 09:05",
+     "device": "Scan"
+    },
+    {
+     "id": "p_resa",
+     "takenAt": "2026-07-02 21:14",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: villa booking.",
+     "details": "Confirmation shown on screen.",
+     "style": "screenshot",
+     "lines": [
+      "Bassin Locations",
+      "Booking confirmed ✓",
+      "Villa Les Oyats — Cap Ferret",
+      "Fri 21 to Sun 23 August 2026",
+      "5 bedrooms · sleeps 10",
+      "Beach access by private stairs",
+      "Total: €1,480.00"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_meteo",
+     "takenAt": "2026-08-20 18:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: weekend marine forecast.",
+     "details": "Sunny Saturday, light wind.",
+     "style": "screenshot",
+     "lines": [
+      "Marine forecast — Arcachon Bay",
+      "Fri 21  ☀  27°  wind NW 10 km/h",
+      "Sat 22  ☀  29°  wind W 8 km/h",
+      "Sat → Sun night: clear sky, 18°",
+      "Sun 23  ⛅  26°  swell 1.2 m"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_marees",
+     "takenAt": "2026-08-21 21:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: tide times.",
+     "details": "Saturday, August 22, Cap Ferret.",
+     "style": "screenshot",
+     "lines": [
+      "Tides — Cap Ferret",
+      "Saturday, August 22",
+      "HIGH  06:58   3.9 m",
+      "LOW   13:10   1.1 m",
+      "HIGH  19:23   4.0 m",
+      "Sunday, August 23",
+      "LOW   01:36   1.0 m",
+      "HIGH  07:44   3.8 m"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_ticket",
+     "takenAt": "2026-08-22 10:15",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Receipt from the corner store.",
+     "details": "Ice, lemons, candles.",
+     "style": "document",
+     "lines": [
+      "SUPÉRETTE DE LA POINTE",
+      "22/08/2026  10:14",
+      "ICE 5 KG  x2          7.80",
+      "LEMONS                3.20",
+      "CHARCOAL 3 KG         8.90",
+      "NUMBER CANDLES 3+0    4.40",
+      "SPARKLING WATER x6    5.70",
+      "BREAD                 8.60",
+      "TOTAL               €38.60"
+     ],
+     "place": "Cap Ferret",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_stairs_day",
+     "takenAt": "2026-08-22 16:05",
+     "source": "camera",
+     "scene": "garden_stairs",
+     "caption": "The stone stairs leading from the garden down to the beach.",
+     "details": "About forty steps, a wooden handrail on the right side only. A lamp halfway down. The bottom steps are greenish, damp.",
+     "place": "Villa Les Oyats",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_scr_playlist",
+     "takenAt": "2026-08-18 22:04",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Saturday's playlist.",
+     "details": "The list of songs picked by Nour.",
+     "lines": [
+      "Playlist — Jeanne's 30th",
+      "created by Nour",
+      "86 songs · 5 h 41",
+      "Last added: yesterday"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_scr_location",
+     "takenAt": "2026-08-12 19:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: equipment list for the terrace.",
+     "details": "String lights and extension cords.",
+     "lines": [
+      "To rent",
+      "String lights 20 m  ×2",
+      "Outdoor extension cord  ×2",
+      "Cooler 40 L  ×1",
+      "Pickup: Thursday, August 20"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_scr_colis",
+     "takenAt": "2026-08-11 12:47",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: parcel tracking.",
+     "details": "A parcel for the office.",
+     "lines": [
+      "Parcel tracking",
+      "Linen samples — 3 colors",
+      "Out for delivery",
+      "Expected: Wednesday, August 12"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_ticket_parking",
+     "takenAt": "2026-08-14 17:32",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Parking ticket, downtown Bordeaux.",
+     "details": "Two hours of parking.",
+     "lines": [
+      "PARKING CENTRE",
+      "14/08/2026",
+      "In     15:26",
+      "Out    17:31",
+      "TOTAL    €5.40"
+     ],
+     "style": "document",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_scr_trajet",
+     "takenAt": "2026-08-21 13:35",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: route Bordeaux → Cap Ferret.",
+     "details": "Slow traffic at the start of the peninsula.",
+     "lines": [
+      "Route",
+      "Chartrons → Cap Ferret",
+      "1 h 24 · 71 km",
+      "Slow traffic after Lège"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 15"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_biarritz",
+     "start": "2026-07-10 18:00",
+     "end": "2026-07-12 20:00",
+     "title": "Maxime — Biarritz seminar",
+     "location": "Biarritz",
+     "notes": "Back Sunday night. Pick up his suit at the dry cleaner's on Wednesday."
+    },
+    {
+     "id": "ev_laborde1",
+     "start": "2026-07-16 09:00",
+     "end": "2026-07-16 10:00",
+     "title": "Laborde project — choosing tiles",
+     "location": "Caudéran"
+    },
+    {
+     "id": "ev_mamie",
+     "start": "2026-07-19 12:30",
+     "title": "Lunch at Grandma's",
+     "location": "Arcachon"
+    },
+    {
+     "id": "ev_dentiste",
+     "start": "2026-07-21 17:30",
+     "title": "Dentist — Dr. Pujol",
+     "location": "Cours de l'Intendance"
+    },
+    {
+     "id": "ev_surf",
+     "start": "2026-07-25 10:00",
+     "end": "2026-07-25 12:00",
+     "title": "Surf lesson (Paul & Greg) 🏄‍♀️",
+     "location": "Les Baïnes surf school — Lacanau"
+    },
+    {
+     "id": "ev_laborde2",
+     "start": "2026-08-13 15:00",
+     "title": "Laborde project handover",
+     "location": "Caudéran"
+    },
+    {
+     "id": "ev_villa",
+     "start": "2026-08-21 19:00",
+     "end": "2026-08-23 17:00",
+     "title": "Villa Les Oyats 🏡",
+     "location": "Cap Ferret",
+     "notes": "Lockbox: 4417. Checkout inspection Sunday 17:00."
+    },
+    {
+     "id": "ev_30",
+     "start": "2026-08-22 00:00",
+     "title": "🎂 My 30th!!",
+     "allDay": true
+    },
+    {
+     "id": "c_brunch",
+     "start": "2026-08-23 12:30",
+     "end": "2026-08-23 14:30",
+     "title": "30th birthday brunch",
+     "location": "Villa Les Oyats",
+     "notes": "Croissants ordered from the harbor bakery (pickup 11:30)."
+    },
+    {
+     "id": "ev_etat",
+     "start": "2026-08-23 17:00",
+     "title": "Checkout inspection — Mr. Dubroca",
+     "location": "Villa Les Oyats"
+    },
+    {
+     "id": "ev_sang",
+     "start": "2026-08-27 08:00",
+     "title": "Blood test (fasting)",
+     "location": "Chartrons lab"
+    },
+    {
+     "id": "ev_parents",
+     "start": "2026-08-30 16:40",
+     "title": "Parents back — flight Porto → Bordeaux",
+     "location": "Mérignac airport"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_discours",
+     "title": "30th speech (short!!)",
+     "createdAt": "2026-08-17 23:50",
+     "modifiedAt": "2026-08-22 18:40",
+     "body": "Thank you for being here.\nGrandma: you're the most beautiful of us all, by far.\nPaul: thank you for teaching me to swim, to fall off a board and to lose at Uno without crying.\nLouise: 15 years of friendship, 0 fights (almost).\nMaxime: 4 years, 1 apartment, 1 monstera. I love you.\n→ DO NOT CRY."
+    },
+    {
+     "id": "n_invites",
+     "title": "Guests & bedrooms",
+     "createdAt": "2026-08-05 21:10",
+     "modifiedAt": "2026-08-20 22:15",
+     "body": "Upstairs bedroom (bay view): Maxime & me\nBlue bedroom: Paul & Diane\nGarden bedroom: Louise\nStudy (sofa bed): Grégoire\nGrandma: going home at night (Greg or Maxime drives her)\nNour & Basile: leaving around midnight\nLiving room couch: free"
+    },
+    {
+     "id": "n_courses",
+     "title": "Saturday shopping",
+     "createdAt": "2026-08-19 21:30",
+     "modifiedAt": "2026-08-22 10:05",
+     "body": "- ice x2\n- lemons\n- charcoal\n- candles 3 and 0\n- bread\n- rosé x6, champagne x4 (Diane's bringing some)\n- sparkling water\n- paper napkins\n- trash bags\n- sunscreen!!"
+    },
+    {
+     "id": "n_cadeau_paul",
+     "title": "Gift ideas for Paul (34 in October)",
+     "createdAt": "2026-07-28 22:40",
+     "modifiedAt": "2026-08-10 22:05",
+     "body": "- new wetsuit? (he's had the same one since 2019)\n- dive watch\n- weekend in Hossegor with Diane?? → given the mood, not sure"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_resa",
+     "folder": "inbox",
+     "fromName": "Bassin Locations",
+     "fromAddress": "reservation@bassin-locations.fr",
+     "to": "jeanne@castaing-interieurs.fr",
+     "at": "2026-07-02 21:10",
+     "subject": "Booking confirmation — Villa Les Oyats",
+     "body": "Dear Ms. Castaing,\n\nWe are pleased to confirm your booking of Villa Les Oyats (Cap Ferret) from Friday, August 21 (arrival from 18:00) to Sunday, August 23 (departure 17:00).\n\n5 bedrooms, sleeps 10, garden with direct access to the beach by private stairs.\n\nTotal amount: €1,480.00. Deposit: €1,000.\n\nThe Bassin Locations team",
+     "attachments": [
+      "Contrat_Villa_Les_Oyats.pdf"
+     ]
+    },
+    {
+     "id": "mail_infos",
+     "folder": "inbox",
+     "fromName": "Bassin Locations",
+     "fromAddress": "reservation@bassin-locations.fr",
+     "to": "jeanne@castaing-interieurs.fr",
+     "at": "2026-08-20 09:12",
+     "subject": "Your arrival on Friday — practical information",
+     "body": "Hello,\n\nThe keys are waiting for you in the lockbox to the right of the gate. Wi-Fi: OYATS-GUEST.\n\nThe private stairs down to the beach are lit by a motion-sensor lamp. The steps can be slippery in the morning (dew): be careful with children.\n\nPlease avoid making noise in the garden after midnight, the neighbors are close by.\n\nEnjoy your stay!"
+    },
+    {
+     "id": "mail_zellige",
+     "folder": "sent",
+     "fromName": "Jeanne Castaing",
+     "fromAddress": "jeanne@castaing-interieurs.fr",
+     "to": "commandes@terres-et-emaux.fr",
+     "at": "2026-07-21 09:30",
+     "subject": "Sage green zellige order — Laborde project",
+     "body": "Hello,\n\nFurther to our conversation, I confirm the order of 14 m² of sage green zellige (ref. ZV-12), to be delivered to the project address in Caudéran.\n\nKind regards,\nJeanne Castaing\nCastaing Intérieurs"
+    },
+    {
+     "id": "mail_surf",
+     "folder": "inbox",
+     "fromName": "Les Baïnes surf school",
+     "fromAddress": "contact@lesbaines-surf.fr",
+     "to": "jeanne@castaing-interieurs.fr",
+     "at": "2026-08-10 10:00",
+     "subject": "End of season: last slots in August 🌊",
+     "body": "Paul and Grégoire thank you for this summer! Last group lessons until August 30. Book soon, only a few spots left."
+    },
+    {
+     "id": "mail_parents",
+     "folder": "inbox",
+     "fromName": "Mom",
+     "fromAddress": "c.castaing@mailo.fr",
+     "to": "jeanne@castaing-interieurs.fr",
+     "at": "2026-08-15 18:05",
+     "subject": "Fwd: your return tickets",
+     "body": "So you have our times sweetheart. We land at 16:40 on Sunday the 30th and take the train to Arcachon to see Grandma. Kisses\n\n---------- Forwarded message ----------\nYour trip: Porto → Bordeaux, Sun August 30, arrival 16:40. Train Bordeaux → Arcachon 18:12.",
+     "attachments": [
+      "Billets_30-08.pdf"
+     ]
+    },
+    {
+     "id": "mail_colis",
+     "folder": "inbox",
+     "fromName": "ColiPoint",
+     "fromAddress": "noreply@colipoint.fr",
+     "to": "jeanne@castaing-interieurs.fr",
+     "at": "2026-08-18 08:11",
+     "subject": "A parcel is coming on Monday, August 24",
+     "body": "Your parcel CP77120 will be delivered on Monday, August 24 to your home. Sender: Nour B."
+    },
+    {
+     "id": "mail_chloe",
+     "folder": "inbox",
+     "fromName": "Chloé Darrigade",
+     "fromAddress": "chloe@castaing-interieurs.fr",
+     "to": "jeanne@castaing-interieurs.fr",
+     "at": "2026-08-21 16:55",
+     "subject": "September schedule",
+     "body": "I've attached the September schedule. Three new projects, including one in Pessac. We'll talk on Monday, enjoy your weekend!\n\nChloé",
+     "attachments": [
+      "Planning_septembre.xlsx"
+     ]
+    }
+   ],
+   "browser": [
+    {
+     "id": "w01",
+     "at": "2026-07-02 20:40",
+     "kind": "search",
+     "text": "villa rental cap ferret 10 people beach access"
+    },
+    {
+     "id": "w02",
+     "at": "2026-07-02 20:52",
+     "kind": "visit",
+     "text": "Villa Les Oyats — Bassin Locations",
+     "url": "bassin-locations.fr/villa-les-oyats",
+     "summary": "5-bedroom villa on the bay side, large sloping garden, private stone stairs down to the beach, south-facing terrace."
+    },
+    {
+     "id": "w03",
+     "at": "2026-07-13 14:30",
+     "kind": "search",
+     "text": "sage green zellige price per m2"
+    },
+    {
+     "id": "w04",
+     "at": "2026-07-21 21:40",
+     "kind": "search",
+     "text": "business partner wants to buy my shares can i refuse"
+    },
+    {
+     "id": "w05",
+     "at": "2026-07-24 22:15",
+     "kind": "search",
+     "text": "surfing beginner what size wetsuit"
+    },
+    {
+     "id": "w06",
+     "at": "2026-08-09 22:10",
+     "kind": "search",
+     "text": "how to tell your brother that your parents are selling the family house"
+    },
+    {
+     "id": "w07",
+     "at": "2026-08-17 23:40",
+     "kind": "search",
+     "text": "speech for my own 30th funny short"
+    },
+    {
+     "id": "w08",
+     "at": "2026-08-20 18:05",
+     "kind": "search",
+     "text": "tides cap ferret august 22"
+    },
+    {
+     "id": "w09",
+     "at": "2026-08-21 21:30",
+     "kind": "search",
+     "text": "stone stairs slippery dew"
+    },
+    {
+     "id": "w10",
+     "at": "2026-08-21 21:32",
+     "kind": "visit",
+     "text": "Why are outdoor steps slippery in the morning?",
+     "url": "maison-jardin.fr/escaliers-exterieurs-glissants",
+     "summary": "Dew and moss make stone very slippery from night until mid-morning. Install a handrail on both sides."
+    },
+    {
+     "id": "w11",
+     "at": "2026-08-22 10:20",
+     "kind": "search",
+     "text": "cap ferret lighthouse opening hours"
+    },
+    {
+     "id": "w12",
+     "at": "2026-08-22 10:21",
+     "kind": "visit",
+     "text": "Cap Ferret lighthouse — opening hours and prices",
+     "url": "phare-capferret.fr/infos",
+     "summary": "Open every day from 10:00 to 19:30 in July and August. 258 steps, view over the bay and the ocean."
+    },
+    {
+     "id": "w13",
+     "at": "2026-08-23 08:34",
+     "kind": "search",
+     "text": "flight porto bordeaux today"
+    },
+    {
+     "id": "w14",
+     "at": "2026-08-23 09:12",
+     "kind": "search",
+     "text": "head injury coma chances of waking up"
+    },
+    {
+     "id": "w15",
+     "at": "2026-08-23 10:05",
+     "kind": "visit",
+     "text": "Bordeaux University Hospital — Intensive care: information for families",
+     "url": "chu-bordeaux.fr/reanimation/familles",
+     "summary": "Visits are allowed from 13:00 to 20:00, two people at a time. A doctor meets with families every day."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv01",
+     "afterSeconds": 20,
+     "kind": "message",
+     "app": "messages",
+     "title": "Mom",
+     "body": "Jeanne we're arriving tonight, we found a flight. Any news from the hospital??",
+     "conversation": "c_maman",
+     "message": {
+      "id": "m_lv01",
+      "from": "maman",
+      "at": "2026-08-23 11:40",
+      "text": "Jeanne we're arriving tonight, we found a flight. Any news from the hospital??"
+     },
+     "opens": "message:m_lv01",
+     "level": "normal"
+    },
+    {
+     "id": "lv02",
+     "afterSeconds": 70,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Maxime Rivière",
+     "call": {
+      "id": "k_lv02",
+      "contact": "maxime",
+      "direction": "missed",
+      "at": "2026-08-23 11:41",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv02",
+     "level": "important",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv03",
+     "afterSeconds": 130,
+     "kind": "message",
+     "app": "messages",
+     "title": "The Castaings ☀️ — Diane",
+     "body": "did someone take my charger?",
+     "conversation": "c_family",
+     "message": {
+      "id": "m_lv03",
+      "from": "diane",
+      "at": "2026-08-23 11:42",
+      "text": "did someone take my charger?"
+     },
+     "opens": "message:m_lv03",
+     "level": "normal"
+    },
+    {
+     "id": "lv04",
+     "afterSeconds": 190,
+     "kind": "message",
+     "app": "messages",
+     "title": "Louise Ferrer",
+     "body": "Jeanne, I'm sending you all my photos from last night, the police want them too",
+     "conversation": "c_louise",
+     "message": {
+      "id": "m_lv04",
+      "from": "louise",
+      "at": "2026-08-23 11:43",
+      "text": "Jeanne, I'm sending you all my photos from last night, the police want them too"
+     },
+     "opens": "message:m_lv04",
+     "level": "important"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 218,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Louise Ferrer",
+     "body": "",
+     "conversation": "c_louise",
+     "from": "louise",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv05",
+     "afterSeconds": 250,
+     "kind": "message",
+     "app": "messages",
+     "title": "Maxime Rivière",
+     "body": "where are you? the police want to talk to me again. i don't get why",
+     "conversation": "c_maxime",
+     "message": {
+      "id": "m_lv05",
+      "from": "maxime",
+      "at": "2026-08-23 11:44",
+      "text": "where are you? the police want to talk to me again. i don't get why"
+     },
+     "opens": "message:m_lv05",
+     "level": "important"
+    },
+    {
+     "id": "lv06",
+     "afterSeconds": 300,
+     "kind": "reminder",
+     "app": "calendar",
+     "title": "12:30",
+     "body": "30th birthday brunch · Villa Les Oyats",
+     "opens": "calendar:c_brunch",
+     "level": "normal"
+    },
+    {
+     "id": "lv07",
+     "afterSeconds": 360,
+     "kind": "message",
+     "app": "messages",
+     "title": "Grégoire Salles",
+     "body": "the doctor says he was lucky",
+     "conversation": "c_gregoire",
+     "message": {
+      "id": "m_lv07",
+      "from": "gregoire",
+      "at": "2026-08-23 11:46",
+      "text": "the doctor says he was lucky"
+     },
+     "opens": "message:m_lv07",
+     "level": "normal"
+    },
+    {
+     "id": "lv08",
+     "afterSeconds": 420,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "The Castaings ☀️",
+     "body": "Diane deleted a message",
+     "conversation": "c_family",
+     "deletesMessage": "m_fam_diane_0940",
+     "opens": "message:m_fam_diane_0940",
+     "level": "important"
+    }
+   ],
+   "wallpaper": "shore",
+   "batteryPercent": 41
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_maxime",
+   "contact": "maxime",
+   "role": "Jeanne's partner",
+   "age": 34,
+   "address": "Chartrons, Bordeaux",
+   "statement": "\"I joined Jeanne around 1:45 and I didn't get up again all night.\"",
+   "verdict": "Maxime Rivière lied. At 02:21, he wasn't in bed: he was coming back up from the garden. He had gone down to meet Diane on the beach stairs, and found Paul there. The yellow figure Louise saw under the lamp at 02:14 is his mustard sweatshirt."
+  },
+  {
+   "id": "s_diane",
+   "contact": "diane",
+   "role": "Paul's wife",
+   "age": 31,
+   "address": "Lacanau",
+   "statement": "\"I slept with Paul in our bedroom. I didn't hear him get up.\"",
+   "alibi": "Louise, on the terrace facing the glass door, sees her asleep on the living room couch from 2:00 to 2:34. And on the stairs, at 02:14, Louise sees something yellow go by, not a blue dress.",
+   "alibiEvidence": "e_diane_alibi",
+   "trap": "She lied about her night and she's the one who set the meeting on the stairs. But after her argument with Paul, she went down to sleep on the couch and never went to the meeting.",
+   "verdict": "Diane lied, out of shame: after an argument with Paul, she slept on the living room couch. Her deleted message did set a meeting on the stairs… with Maxime. She didn't go: Louise could see her sleeping."
+  },
+  {
+   "id": "s_louise",
+   "contact": "louise",
+   "role": "Jeanne's best friend — owes Paul €3,000",
+   "age": 30,
+   "address": "Saint-Michel, Bordeaux",
+   "statement": "\"I was on the terrace photographing the stars from 2:00 to 2:30, with my earphones in. I didn't hear anything. During one exposure, the lamp on the stairs came on: I thought it was night swimmers.\"",
+   "alibi": "Her series of photos is continuous, from the terrace, from 02:06 to 02:27, with the tripod in the same place. At 02:14, she was behind her camera: she even saw, without understanding, someone in yellow going down the stairs.",
+   "alibiEvidence": "e_louise_alibi",
+   "trap": "A €3,000 debt, a tense exchange in front of everyone at dinner, and she was outside when it happened.",
+   "verdict": "Louise had a real dispute with Paul, but she never left the terrace: her photos prove it, hour by hour. Without knowing it, she saw the person who was going to join Paul pass under the lamp."
+  },
+  {
+   "id": "s_gregoire",
+   "contact": "gregoire",
+   "role": "Paul's partner at the surf school",
+   "age": 36,
+   "address": "Lacanau",
+   "statement": "\"I drove Grandma home to Arcachon around 1:00, got back around 3:15 and went to bed. I found Paul at 7:10.\"",
+   "alibi": "His shared location puts him in Arcachon at 02:04, in La Teste at 02:31, and back at the villa only at 03:14. Grandma confirms she got home at 02:07.",
+   "alibiEvidence": "e_gregoire_alibi",
+   "trap": "He wanted to buy out Paul, who refused, and he's the one who \"found\" him in the early morning.",
+   "verdict": "Grégoire had a business conflict with Paul, but at the time of the fall he was an hour's drive away, at Grandma's, in Arcachon. He found Paul at 7:10 on his way to swim, and raised the alarm."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_not_in_bed",
+   "title": "\"Having a glass of water\"",
+   "importance": "key",
+   "suspects": [
+    "s_maxime"
+   ],
+   "refs": [
+    "message:m_max_0221",
+    "message:m_max_0223"
+   ],
+   "meaning": "At 02:21, Maxime isn't in bed, contrary to what he says. Two minutes later, he answers that he's \"downstairs\": nine minutes after someone passed under the lamp on the stairs."
+  },
+  {
+   "id": "e_stairs_photo",
+   "title": "Someone in yellow under the lamp",
+   "importance": "key",
+   "suspects": [
+    "s_maxime"
+   ],
+   "anyOf": true,
+   "refs": [
+    "message:m_louise_019",
+    "photoInfo:p_louise_0214"
+   ],
+   "meaning": "At 02:14, the motion-sensor lamp on the stairs comes on right in the middle of Louise's exposure: someone in yellow is going down the steps, and someone is already waiting at the bottom. Paul, in a white shirt, was waiting."
+  },
+  {
+   "id": "e_yellow",
+   "title": "The mustard sweatshirt",
+   "importance": "key",
+   "suspects": [
+    "s_maxime"
+   ],
+   "refs": [
+    "photo:p_group_2340"
+   ],
+   "meaning": "The mustard yellow sweatshirt from the party is Maxime's: Jeanne gave it to him. All the guests notice it, \"the only yellow in a sea of white shirts.\""
+  },
+  {
+   "id": "e_rdv_deleted",
+   "title": "The deleted message",
+   "importance": "key",
+   "suspects": [
+    "s_maxime",
+    "s_diane"
+   ],
+   "refs": [
+    "message:m_fam_0149"
+   ],
+   "meaning": "Diane sets a meeting with someone on the beach stairs, \"he's asleep\": Paul. A message deleted within a minute, which Grandma saw go by. It wasn't meant for Grandma or for Jeanne: in that group, that leaves only Maxime."
+  },
+  {
+   "id": "e_paul_awake",
+   "title": "Paul wasn't asleep",
+   "importance": "key",
+   "suspects": [
+    "s_maxime"
+   ],
+   "anyOf": true,
+   "refs": [
+    "call:k_paul_0209",
+    "message:m_paul_0203"
+   ],
+   "meaning": "Paul had read the 01:49 message. He writes to his sister, then calls her at 02:09: he wanted to \"deal with it myself.\""
+  },
+  {
+   "id": "e_affair",
+   "title": "The same weekend in Biarritz",
+   "importance": "supporting",
+   "suspects": [
+    "s_maxime",
+    "s_diane"
+   ],
+   "refs": [
+    "calendar:c_biarritz",
+    "photoInfo:p_diane_biarritz"
+   ],
+   "meaning": "Maxime's \"seminar\" and Diane's \"girls' weekend\" fall on the same weekend, in the same place. On Diane's table: men's tortoiseshell sunglasses, the same as the ones Maxime leaves on the balcony."
+  },
+  {
+   "id": "e_diane_alibi",
+   "title": "Diane on the couch",
+   "importance": "supporting",
+   "suspects": [
+    "s_diane"
+   ],
+   "anyOf": true,
+   "refs": [
+    "message:m_louise_018",
+    "photoInfo:p_louise_0206"
+   ],
+   "meaning": "From 2:00 to 2:34, Louise has the living room's glass door right in front of her: Diane is asleep on the couch, the lamp on. She didn't go to her own meeting."
+  },
+  {
+   "id": "e_louise_alibi",
+   "title": "Louise's series",
+   "importance": "supporting",
+   "suspects": [
+    "s_louise"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_louise_0227",
+    "photo:p_louise_0206"
+   ],
+   "meaning": "02:06, 02:14, 02:27: same tripod, on the terrace, and the same framing at 02:06 and 02:27. At 02:14, Louise was behind her camera, forty meters from the stairs."
+  },
+  {
+   "id": "e_gregoire_alibi",
+   "title": "The road from Arcachon",
+   "importance": "supporting",
+   "suspects": [
+    "s_gregoire"
+   ],
+   "anyOf": true,
+   "refs": [
+    "track:t_gregoire",
+    "message:m_mamie_0207"
+   ],
+   "meaning": "Grégoire drops Grandma off in Arcachon at 02:04 and only gets back to the villa at 03:14."
+  },
+  {
+   "id": "f_diane_lie",
+   "title": "\"Next to him all night\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_diane"
+   ],
+   "refs": [
+    "message:m_fam_diane_0940"
+   ],
+   "meaning": "Diane is lying: she slept on the couch after an argument. She's hiding the argument and her affair, not the fall."
+  },
+  {
+   "id": "f_louise_debt",
+   "title": "Louise's €3,000",
+   "importance": "falseLead",
+   "suspects": [
+    "s_louise"
+   ],
+   "refs": [
+    "message:m_paul_debt"
+   ],
+   "meaning": "A real debt and real tension, but Louise never left the terrace."
+  },
+  {
+   "id": "f_gregoire_found",
+   "title": "The one who found him",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gregoire"
+   ],
+   "anyOf": true,
+   "refs": [
+    "call:k_greg_0712",
+    "message:m_paul_parts"
+   ],
+   "meaning": "Grégoire wanted to buy out Paul and he's the one who found him. But that night, he was on the road from Arcachon."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "It all happens in the night of the 22nd to the 23rd, between 01:45 and 02:35. Start with the conversations of those who weren't asleep at that hour.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare what each person says with the times of their own messages. And what Louise saw from the terrace with how each person was dressed that night.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "At 02:14, someone in yellow goes down the stairs under the lamp. Find out who that garment belongs to, then reread what that person wrote to Jeanne at 02:23.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 180
+  }
+ ],
+ "minimalPath": [
+  "e_stairs_photo",
+  "e_yellow",
+  "e_not_in_bed",
+  "e_paul_awake"
+ ],
+ "solution": {
+  "culprit": "s_maxime",
+  "headline": "Maxime Rivière pushed Paul down the beach stairs.",
+  "summary": "He said he never got up. He was on the stairs, in a yellow sweatshirt, right where Diane had asked him to meet her.",
+  "reveal": [
+   {
+    "at": "2026-07-11 12:00",
+    "text": "A \"seminar\" in Biarritz for him, a \"girls' weekend\" in Biarritz for her",
+    "evidence": "e_affair"
+   },
+   {
+    "at": "2026-08-22 23:40",
+    "text": "Maxime's mustard sweatshirt, the only yellow at the party",
+    "evidence": "e_yellow"
+   },
+   {
+    "at": "2026-08-23 01:49",
+    "text": "Diane posts in the wrong conversation: \"you coming down? he's asleep. beach stairs\" — deleted at 01:50, but Grandma saw it go by",
+    "evidence": "e_rdv_deleted"
+   },
+   {
+    "at": "2026-08-23 02:03",
+    "text": "Paul, awake, writes to his sister \"i'll deal with it myself,\" then calls her at 02:09",
+    "evidence": "e_paul_awake"
+   },
+   {
+    "at": "2026-08-23 02:04",
+    "text": "Grégoire drops Grandma off in Arcachon, an hour's drive away",
+    "evidence": "e_gregoire_alibi"
+   },
+   {
+    "at": "2026-08-23 02:06",
+    "text": "Diane is asleep on the living room couch, right in front of Louise",
+    "evidence": "e_diane_alibi"
+   },
+   {
+    "at": "2026-08-23 02:14",
+    "text": "The lamp on the stairs comes on: someone in yellow is going down to join Paul",
+    "evidence": "e_stairs_photo"
+   },
+   {
+    "at": "2026-08-23 02:23",
+    "text": "Jeanne wakes up alone. Maxime: \"downstairs, having a glass of water\"",
+    "evidence": "e_not_in_bed"
+   },
+   {
+    "at": "2026-08-23 02:27",
+    "text": "Louise hasn't left the terrace",
+    "evidence": "e_louise_alibi"
+   }
+  ],
+  "story": [
+   "Since spring, Maxime and Diane have been seeing each other in secret. On the weekend of July 11, he is \"at a seminar\" in Biarritz, she is on a \"girls' weekend\" in Biarritz. In the photo she posts in the family group: Maxime's tortoiseshell sunglasses, on the café table.",
+   "On Saturday, August 22, Jeanne celebrates her thirtieth birthday in Cap Ferret. At 01:05, Grégoire drives Grandma home to Arcachon. At 01:45, Jeanne goes up to bed; Maxime follows. At 01:49, Diane, who thinks she is writing to Maxime, posts in the family group: \"you coming down? he's asleep. beach stairs.\" She deletes it a minute later. Too late: Paul has read it, and Grandma, in Grégoire's car, has seen it go by.",
+   "Paul and Diane argue; she goes down to sleep on the living room couch. Paul writes to his sister — \"I need to talk to you. It's serious.\" — then \"i'll deal with it myself.\" He calls her one last time at 02:09, with no answer, and goes down to wait on the beach stairs.",
+   "Maxime, who has seen the message, slips out of bed, pulls on his mustard sweatshirt and goes down to meet Diane. It's Paul who is waiting for him. They fight on the steps. Maxime pushes him away; Paul falls. On the terrace, earphones in, Louise is photographing the sky: at 02:14, the motion-sensor lamp comes on in the middle of an exposure and she sees someone in yellow go by. She thinks it's night swimmers.",
+   "Maxime comes back up through the garden. At 02:21, Jeanne wakes up alone and texts him. \"Downstairs, having a glass of water.\" He gets back into bed at 02:26. In the morning, Grégoire, on his way to swim, finds Paul at the bottom of the stairs.",
+   "Taken to the hospital in Bordeaux, Paul wakes up three days later and confirms it. Maxime confesses: he went down to meet Diane, Paul was waiting for him, they fought, he pushed him away. He didn't call anyone."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_maxime",
+   "opening": {
+    "gesture": "He sits down without taking off his glasses.",
+    "text": "I've already seen the police. Twice. Jeanne needs me right now."
+   },
+   "statements": [
+    {
+     "id": "s_maxime_1",
+     "statement": {
+      "gesture": "He keeps it short.",
+      "text": "I went up at a quarter to two. I didn't get up again."
+     },
+     "pieces": [
+      "message:m_max_0221",
+      "message:m_max_0223"
+     ],
+     "reaction": {
+      "gesture": "He takes off his glasses.",
+      "text": "I was thirsty. A glass of water. You're going to put me on trial for a glass of water? I'd forgotten, that's all."
+     },
+     "otherwise": {
+      "gesture": "He leans back in his chair.",
+      "text": "Nothing to do with it. I was asleep."
+     },
+     "unchallenged": {
+      "gesture": "He crosses his legs.",
+      "text": "Ask Jeanne."
+     }
+    },
+    {
+     "id": "s_maxime_2",
+     "statement": {
+      "gesture": "He looks at the window.",
+      "text": "I didn't see anything, didn't hear anything. Nobody went down that way."
+     },
+     "pieces": [
+      "photo:p_louise_0214",
+      "photoInfo:p_louise_0214",
+      "message:m_louise_019",
+      "photo:p_group_2340"
+     ],
+     "reaction": {
+      "gesture": "He tugs at his sleeve.",
+      "text": "Yellow's in fashion. And her photo is blurry. You can see… you can see someone. You can't say who!"
+     },
+     "otherwise": {
+      "gesture": "He gives a little laugh.",
+      "text": "You see, there's nothing to see."
+     },
+     "unchallenged": {
+      "gesture": "He rubs his palms together.",
+      "text": "It was windy. That's all you could hear."
+     }
+    },
+    {
+     "id": "s_maxime_3",
+     "statement": {
+      "gesture": "He sighs.",
+      "text": "I liked Paul. I don't have a problem with anyone in this family."
+     },
+     "pieces": [
+      "message:m_fam_0149",
+      "calendar:c_biarritz",
+      "photo:p_diane_biarritz",
+      "photoInfo:p_diane_biarritz",
+      "photo:p_max_sunglasses",
+      "message:m_paul_0203",
+      "call:k_paul_0209"
+     ],
+     "reaction": {
+      "gesture": "He leans forward, his voice low.",
+      "text": "What happens between adults is none of your business. And Jeanne doesn't have to find out like this. Not today."
+     },
+     "otherwise": {
+      "gesture": "He puts his glasses back on.",
+      "text": "There. Nothing. We played ping-pong together."
+     },
+     "unchallenged": {
+      "gesture": "He shrugs with one shoulder.",
+      "text": "He was tired, that's all."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He pushes the table away.",
+    "text": "Stop. You have nothing and you're trying your luck. Lawyer."
+   },
+   "closing": {
+    "gesture": "He looks at his hands, for a long time.",
+    "text": "When he wakes up… He's going to wake up, right? What are the doctors saying?"
+   },
+   "afterwards": {
+    "full": "After the verdict, Maxime told everything: Diane, the stairs, Paul waiting for him, the shove. And that he didn't call anyone.",
+    "partial": "After the verdict, Maxime admitted he'd gone down. He swears Paul \"was standing\" when he went back up.",
+    "silent": "Maxime didn't say a word. Three days later, Paul woke up and did it for him."
+   }
+  },
+  {
+   "suspect": "s_diane",
+   "opening": {
+    "gesture": "She has an emergency blanket around her shoulders.",
+    "text": "I've just come from the hospital. They won't let me in. Be quick."
+   },
+   "statements": [
+    {
+     "id": "s_diane_1",
+     "statement": {
+      "gesture": "She speaks mechanically.",
+      "text": "I slept next to him. All night. I didn't hear him get up."
+     },
+     "pieces": [
+      "message:m_louise_018",
+      "photo:p_louise_0206",
+      "photoInfo:p_louise_0206",
+      "message:m_fam_diane_0940"
+     ],
+     "reaction": {
+      "gesture": "She closes her eyes.",
+      "text": "I was downstairs, on the couch. We had a fight, he took the bed, I took the blanket. The last thing I said to him was \"shut up.\""
+     },
+     "otherwise": {
+      "gesture": "She pulls the blanket tighter.",
+      "text": "I'm telling you I was asleep. Next to him."
+     },
+     "unchallenged": {
+      "gesture": "She stares at the floor.",
+      "text": "That's all I know."
+     }
+    },
+    {
+     "id": "s_diane_2",
+     "statement": {
+      "gesture": "She answers too quietly.",
+      "text": "Paul and I were fine. Like any couple."
+     },
+     "pieces": [
+      "message:m_diane_005",
+      "message:m_diane_007",
+      "message:m_maxime_018",
+      "photo:p_diane_biarritz",
+      "photoInfo:p_diane_biarritz"
+     ],
+     "reaction": {
+      "gesture": "She suddenly gets angry.",
+      "text": "No, we weren't fine! He didn't talk anymore, he didn't sleep anymore. I was alone in that house. What do you want me to say?"
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "Yes. Normal messages. You see."
+     },
+     "unchallenged": {
+      "gesture": "She touches her wedding ring.",
+      "text": "Eight years in October."
+     }
+    },
+    {
+     "id": "s_diane_3",
+     "statement": {
+      "gesture": "She turns her head away.",
+      "text": "I didn't ask anyone to meet me. Why would I have done that?"
+     },
+     "pieces": [
+      "message:m_fam_0149"
+     ],
+     "reaction": {
+      "gesture": "She puts her hand to her mouth.",
+      "text": "I deleted it right away. One minute. One minute, and everybody had read it… I didn't go. I swear to you I didn't go."
+     },
+     "otherwise": {
+      "gesture": "She pulls herself together.",
+      "text": "Then don't ask me that."
+     },
+     "unchallenged": {
+      "gesture": "She waits, motionless.",
+      "text": "I was tired. We were all tired."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She takes off the blanket.",
+    "text": "I can't do this anymore. Call someone, a lawyer, I don't know."
+   },
+   "closing": {
+    "gesture": "She folds the blanket in four.",
+    "text": "If he wakes up, I'll tell him everything myself. Leave me that, at least."
+   },
+   "afterwards": {
+    "full": "Diane admitted everything: the argument, the couch, the deleted message. She never went to her own meeting.",
+    "partial": "Diane admitted part of her night. She was too ashamed to tell the rest.",
+    "silent": "Diane went silent. She went back to sit outside the intensive care unit."
+   }
+  },
+  {
+   "suspect": "s_louise",
+   "opening": {
+    "gesture": "She has kept her camera around her neck.",
+    "text": "I gave you all my photos. All of them. Even the bad ones."
+   },
+   "statements": [
+    {
+     "id": "s_louise_1",
+     "statement": {
+      "gesture": "She shakes her curls.",
+      "text": "Paul and I adored each other. The money stuff was just joking around."
+     },
+     "pieces": [
+      "message:m_paul_debt",
+      "message:m_louise_006",
+      "message:m_louise_007",
+      "message:m_louise_008",
+      "message:m_louise_014"
+     ],
+     "reaction": {
+      "gesture": "She lets go of her camera.",
+      "text": "It wasn't joking around. Three thousand euros, I don't have it. Yesterday, in front of the cake, I thought: \"He can go to hell.\" And this morning, the helicopter…"
+     },
+     "otherwise": {
+      "gesture": "She breathes.",
+      "text": "There. That's exactly what I'm saying."
+     },
+     "unchallenged": {
+      "gesture": "She laughs nervously.",
+      "text": "He used to call me \"my favorite debtor.\""
+     }
+    },
+    {
+     "id": "s_louise_2",
+     "statement": {
+      "gesture": "She points to her tripod.",
+      "text": "I was on the terrace with my earphones in. I didn't see a thing."
+     },
+     "pieces": [
+      "message:m_louise_019",
+      "photo:p_louise_0214",
+      "photoInfo:p_louise_0214",
+      "message:m_louise_018"
+     ],
+     "reaction": {
+      "gesture": "She turns pale.",
+      "text": "I saw someone. I wrote \"night swimmers\" and I complained about my photo. I was forty meters away. Forty meters, and I complained."
+     },
+     "otherwise": {
+      "gesture": "She shrugs.",
+      "text": "That one's about nothing. Stars."
+     },
+     "unchallenged": {
+      "gesture": "She turns a ring on her lens.",
+      "text": "With a twenty-five-second exposure, you look at the sky, not the garden."
+     }
+    },
+    {
+     "id": "s_louise_3",
+     "statement": {
+      "gesture": "She stands up straight.",
+      "text": "The studio's doing well. I was going to pay him back in the fall."
+     },
+     "pieces": [
+      "message:m_louise_004",
+      "message:m_louise_007",
+      "message:m_louise_006",
+      "message:m_paul_debt"
+     ],
+     "reaction": {
+      "gesture": "She makes an irritated gesture.",
+      "text": "The studio's closing, OK? I gave the keys back on Friday. Jeanne doesn't know. I wasn't going to tell her that on her thirtieth birthday!"
+     },
+     "otherwise": {
+      "gesture": "She finds her smile again.",
+      "text": "You see. Business comes and goes."
+     },
+     "unchallenged": {
+      "gesture": "She counts on her fingers.",
+      "text": "Three weddings in September."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She puts the camera away in her bag.",
+    "text": "You're scaring me now. I want a lawyer, and I want to be with Jeanne."
+   },
+   "closing": {
+    "gesture": "She looks at her camera's screen.",
+    "text": "I'd promised her a print of her thirtieth birthday sky. I don't know if I'll manage it."
+   },
+   "afterwards": {
+    "full": "Louise confessed everything: her studio had closed the day before, and she had wished Paul harm an hour before his fall.",
+    "partial": "Louise admitted she was truly angry with Paul. She didn't mention her studio.",
+    "silent": "Louise said nothing more. She left her memory card on the table."
+   }
+  },
+  {
+   "suspect": "s_gregoire",
+   "opening": {
+    "gesture": "He has sand on his shoes.",
+    "text": "I'm the one who found him. I see it again every five minutes. Go ahead."
+   },
+   "statements": [
+    {
+     "id": "s_gregoire_1",
+     "statement": {
+      "gesture": "He speaks slowly.",
+      "text": "Paul and I had the school fifty-fifty. We agreed on everything."
+     },
+     "pieces": [
+      "message:m_paul_parts",
+      "browser:w04",
+      "message:m_diane_006"
+     ],
+     "reaction": {
+      "gesture": "He clenches his fists, opens them again.",
+      "text": "We didn't agree on anything anymore. I wanted to buy him out, he didn't want to. I hounded him for weeks."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "That's it. One school, two managers, zero problems."
+     },
+     "unchallenged": {
+      "gesture": "He raises his eyebrows.",
+      "text": "Ten years as partners. We know each other by heart."
+     }
+    },
+    {
+     "id": "s_gregoire_2",
+     "statement": {
+      "gesture": "He counts the hours.",
+      "text": "I drove their grandmother home, I came back, I slept. It took me the normal time."
+     },
+     "pieces": [
+      "track:t_gregoire",
+      "message:m_party_0318",
+      "message:m_mamie_0207"
+     ],
+     "reaction": {
+      "gesture": "He blushes.",
+      "text": "I hung around. I parked in La Teste and I thought, engine off. I had an offer to open on my own, somewhere else. I was going to drop him."
+     },
+     "otherwise": {
+      "gesture": "He relaxes.",
+      "text": "There. The Arcachon road, at night, it's long."
+     },
+     "unchallenged": {
+      "gesture": "He scratches his beard.",
+      "text": "She sang the whole way. The whole way."
+     }
+    },
+    {
+     "id": "s_gregoire_3",
+     "statement": {
+      "gesture": "He swallows.",
+      "text": "When I found him, I called for help right away. Right away."
+     },
+     "pieces": [
+      "call:k_greg_0711",
+      "call:k_greg_0712",
+      "message:m_greg_0711"
+     ],
+     "reaction": {
+      "gesture": "His voice cracks.",
+      "text": "I called Jeanne first. Jeanne! Before the paramedics. I panicked. How much time did I lose? A minute? Two? Tell me."
+     },
+     "otherwise": {
+      "gesture": "He breathes in.",
+      "text": "Yes. In order. The way they teach you."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his feet.",
+      "text": "I'm a trained lifeguard, you know. It's my job."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He pushes back his chair.",
+    "text": "I found him, and I'm the one you accuse. A lawyer. Right now."
+   },
+   "closing": {
+    "gesture": "He wipes the sand off the table.",
+    "text": "If he wakes up, I'll sign anything he wants. I'll keep the school with him. Will you tell him?"
+   },
+   "afterwards": {
+    "full": "Grégoire told everything: he was about to leave Paul to open his own school, and he lost two minutes panicking.",
+    "partial": "Grégoire admitted some of the tension. He didn't mention the offer he'd received.",
+    "silent": "Grégoire clenched his teeth. He asked for news of Paul before leaving."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Martine, Paul's mother",
+    "text": "He squeezed my hand. The doctor says it's a reflex. I know my son."
+   },
+   {
+    "kind": "press",
+    "from": "Bay Journal",
+    "title": "Cap Ferret: the man on the stairs is out of his coma",
+    "text": "Paul C., 33, was able to speak to investigators. Someone close to the family has been charged."
+   },
+   {
+    "kind": "message",
+    "from": "Grandma Odette",
+    "text": "It's Grandma. I learned how to take a screenshot. Just in case."
+   },
+   {
+    "kind": "message",
+    "from": "Jeanne",
+    "text": "I gave back the keys to the villa. I left his yellow sweatshirt on the chair."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Bay Journal",
+    "title": "Cap Ferret: a family friend charged, and saying nothing",
+    "text": "Paul C., 33, is out of his coma. All he remembers is a light coming on."
+   },
+   {
+    "kind": "message",
+    "from": "Jeanne",
+    "text": "He told me \"I swear to you.\" And then nothing. Not even sorry."
+   },
+   {
+    "kind": "message",
+    "from": "Paul",
+    "text": "I can still see the light, and a color. The rest is for him to say."
+   },
+   {
+    "kind": "message",
+    "from": "Martine, Paul's mother",
+    "text": "There'll be six of us at Christmas. I've already taken away a chair."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Bay Journal",
+    "title": "Villa des Oyats: back to square one",
+    "text": "The person questioned on Sunday evening has been released. The police have taken new photos of the stairs."
+   },
+   {
+    "kind": "message",
+    "from": "Martine, Paul's mother",
+    "text": "It wasn't the right person. At the table, nobody looks at anybody anymore."
+   },
+   {
+    "kind": "message",
+    "from": "Grandma Odette",
+    "text": "It's Grandma. Nobody ever asks me anything. I wasn't asleep, not me, in that car."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Gendarmerie",
+    "text": "Ms. Castaing's phone was returned to her at noon. The investigation is ongoing."
+   },
+   {
+    "kind": "message",
+    "from": "Jeanne",
+    "text": "They gave me my phone back. The whole evening is in there. I don't dare open it."
+   },
+   {
+    "kind": "message",
+    "from": "Martine, Paul's mother",
+    "text": "He's still asleep. I tell him about the party. I stop at one in the morning, after that I don't know."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 6,
+   "audio": "end_003_ok",
+   "text": "It's Lacaze. The hospital just called. He asked for a coffee. A coffee, can you believe it?"
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_003_ko",
+   "text": "Lacaze. I reread the file all evening. I'm missing a piece of that night. Will you find it for me?"
+  }
+ }
+}

@@ -1,0 +1,2405 @@
+{
+ "schemaVersion": 1,
+ "id": "story_001",
+ "number": 201,
+ "mode": "story",
+ "title": "THE VARIN FILE",
+ "tagline": "Her code opened the office at 22:31. She says she wasn't there.",
+ "synopsis": [
+  "On Thursday, October 8, Atelier Varin, a small architecture firm on rue de la Folie-Méricourt, wraps up its entry for the Montreuil media library competition. Submission planned for Friday before noon. On Friday at 9:00, the competing firm Laurier & Fils submits an almost identical project.",
+  "The plans existed only on the firm's server. The alarm log shows that the code belonging to Maëlle Rocher, the office manager, disarmed the alarm on Thursday at 22:31. Maëlle claims she wasn't there. She handed her phone over to the BEN, with her consent; the lab extracted it.",
+  "You have a few minutes to find out who entered the office on Thursday night."
+ ],
+ "objective": "Find out who opened Atelier Varin with Maëlle's code, Thursday at 22:31, and leaked the competition plans.",
+ "opening": {
+  "message": "m_so_015"
+ },
+ "relative": {
+  "name": "Juliette Rocher",
+  "relation": "Maëlle's sister",
+  "contact": "juliette",
+  "afterSeconds": 45,
+  "intro": "Hello, Juliette, Maëlle's sister. She's devastated. I know she had nothing to do with it, but I imagine that's not enough. Can I help you?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Thursday night, she was at my place. Do you have something that shows it?",
+    "accepts": [
+     "photo:p_vincennes_2230",
+     "photoInfo:p_vincennes_2230",
+     "message:m_fa_015",
+     "message:m_fa_016",
+     "message:m_ju_005",
+     "message:m_ju_006",
+     "message:m_ju_011"
+    ],
+    "reaction": "There. I was there, I can sign it if you like.",
+    "otherwise": "No, I mean my birthday, Thursday night. She took photos."
+   },
+   {
+    "id": "rq2",
+    "text": "But then, who else had her code?",
+    "accepts": [
+     "message:m_th_2152",
+     "message:m_th_2201"
+    ],
+    "reaction": "She gave it out in a text… My sister trusts everyone.",
+    "otherwise": "That doesn't tell me who she gave it to. She kept looking at her phone during dinner."
+   },
+   {
+    "id": "rq3",
+    "text": "Sonia has been ice-cold with her since this morning. And where was she?",
+    "accepts": [
+     "mail:mail_eticket",
+     "message:m_at_035"
+    ],
+    "reaction": "On the train. Okay. I'm going to stop imagining things.",
+    "otherwise": "That doesn't tell me where Sonia was Thursday night. She was coming back from Lyon, I think."
+   },
+   {
+    "id": "rq4",
+    "text": "And the young guy, Adrien? Maëlle finds him strange lately.",
+    "accepts": [
+     "photo:p_adrien_cigale",
+     "photoInfo:p_adrien_cigale",
+     "message:m_ad_laurier",
+     "message:m_in_laurier",
+     "calendar:cal_adrien_absent"
+    ],
+    "reaction": "All right. Everyone has their secrets. Whether that explains Thursday night, I don't know.",
+    "otherwise": "He's not the one I meant. Adrien, the architect."
+   }
+  ],
+  "closing": "Thank you. She's so afraid of losing her job. Tell her I'll come by tonight."
+ },
+ "firstLead": "The alarm was disarmed on Thursday at 22:31 with Maëlle's code. Where was her phone at that moment?",
+ "difficulty": 1,
+ "durationSeconds": 420,
+ "challengeDurations": {
+  "investigator": 780,
+  "detective": 420,
+  "expert": 270
+ },
+ "dossier": {
+  "category": "DATA LEAK",
+  "city": "Paris",
+  "place": "Atelier Varin — Paris 11e",
+  "subject": "Maëlle Rocher",
+  "subjectLabel": "PHONE OWNER",
+  "subjectAge": 34,
+  "subjectContact": "me",
+  "lastContact": "2026-10-08 22:31",
+  "lastContactLabel": "CODE USED",
+  "rating": 1
+ },
+ "phoneStartTime": "2026-10-09 15:00",
+ "devices": [
+  {
+   "id": "dev_maelle",
+   "label": "Maëlle's phone",
+   "model": "iPhone 13",
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Maëlle Rocher",
+     "phone": "+33 6 42 18 73 05",
+     "relation": "Me",
+     "email": "m.rocher@atelier-varin.fr",
+     "birthday": "14/03/1992",
+     "avatarHue": 0.58,
+     "isOwner": true
+    },
+    {
+     "id": "thomas",
+     "name": "Thomas Bellec",
+     "phone": "+33 6 71 30 48 92",
+     "relation": "IT — Atelier",
+     "email": "t.bellec@bellec-informatique.fr",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "adrien",
+     "name": "Adrien Kessler",
+     "phone": "+33 7 68 22 41 90",
+     "relation": "Atelier Varin",
+     "email": "a.kessler@atelier-varin.fr",
+     "birthday": "02/11/1998",
+     "avatarHue": 0.33
+    },
+    {
+     "id": "sonia",
+     "name": "Sonia Varin",
+     "phone": "+33 6 09 55 12 67",
+     "relation": "Atelier Varin — cofounder",
+     "email": "s.varin@atelier-varin.fr",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "ines",
+     "name": "Inès Perrot",
+     "phone": "+33 6 58 03 27 14",
+     "relation": "Atelier Varin",
+     "email": "i.perrot@atelier-varin.fr",
+     "avatarHue": 0.46
+    },
+    {
+     "id": "karim",
+     "name": "Karim Belkacem",
+     "phone": "+33 6 25 81 64 39",
+     "relation": "Atelier Varin",
+     "email": "k.belkacem@atelier-varin.fr",
+     "birthday": "02/10/1987",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "juliette",
+     "name": "Juliette Rocher",
+     "phone": "+33 6 33 90 17 58",
+     "relation": "Sister",
+     "birthday": "08/10/1990",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 80 41 22 76",
+     "relation": "Mother",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "papa",
+     "name": "Dad",
+     "phone": "+33 6 14 67 39 02",
+     "relation": "Father",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "samuel",
+     "name": "Samuel ❤️",
+     "phone": "+33 6 47 29 85 10",
+     "relation": "Boyfriend",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "lea",
+     "name": "Léa Marchand",
+     "phone": "+33 6 91 38 06 44",
+     "relation": "Friend",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "voltaire",
+     "name": "Voltaire Repro",
+     "phone": "+33 1 43 57 20 18",
+     "relation": "Print shop — bd Voltaire",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "veilleur",
+     "name": "Veilleur Télésurveillance",
+     "phone": "+33 1 70 38 44 00",
+     "relation": "Office alarm",
+     "email": "journal@veilleur-telesurveillance.fr",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "ben",
+     "name": "BEN — front desk",
+     "phone": "+33 1 53 71 40 00",
+     "relation": "Bureau des Enquêtes Numériques",
+     "avatarHue": 0.0
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_thomas",
+     "participants": [
+      "thomas"
+     ],
+     "messages": [
+      {
+       "id": "m_th_001",
+       "from": "me",
+       "at": "2026-09-16 10:12",
+       "text": "Hi Thomas, the printer upstairs is refusing A3 again. Can you stop by?"
+      },
+      {
+       "id": "m_th_002",
+       "from": "thomas",
+       "at": "2026-09-16 10:40",
+       "text": "Thursday morning. Restart it in the meantime."
+      },
+      {
+       "id": "m_th_003",
+       "from": "me",
+       "at": "2026-09-23 15:05",
+       "text": "Karim needs VPN access to work from home."
+      },
+      {
+       "id": "m_th_004",
+       "from": "thomas",
+       "at": "2026-09-23 15:30",
+       "text": "I'll set it up tonight. Login details by email."
+      },
+      {
+       "id": "m_th_005",
+       "from": "me",
+       "at": "2026-09-30 11:20",
+       "text": "Don't you work for Laurier & Fils too? Sonia's asking."
+      },
+      {
+       "id": "m_th_006",
+       "from": "thomas",
+       "at": "2026-09-30 11:48",
+       "text": "Not since last year. Long story."
+      },
+      {
+       "id": "m_th_007",
+       "from": "me",
+       "at": "2026-10-05 09:40",
+       "photo": "p_nas_orange"
+      },
+      {
+       "id": "m_th_008",
+       "from": "me",
+       "at": "2026-10-05 09:40",
+       "text": "The server has been blinking orange since this morning."
+      },
+      {
+       "id": "m_th_009",
+       "from": "thomas",
+       "at": "2026-10-05 09:55",
+       "text": "A drive is wearing out. I'll replace it Saturday during maintenance, nothing serious."
+      },
+      {
+       "id": "m_th_010",
+       "from": "me",
+       "at": "2026-10-05 09:56",
+       "text": "OK, I'll let everyone know about Saturday."
+      },
+      {
+       "id": "m_th_2152",
+       "from": "thomas",
+       "at": "2026-10-08 21:52",
+       "text": "Server maintenance tonight, can you give me the alarm code again? Mine doesn't work anymore."
+      },
+      {
+       "id": "m_th_2158",
+       "from": "me",
+       "at": "2026-10-08 21:58",
+       "text": "Tonight? You said Saturday."
+      },
+      {
+       "id": "m_th_2159",
+       "from": "thomas",
+       "at": "2026-10-08 21:59",
+       "text": "The drive won't last until then. 1 hr max."
+      },
+      {
+       "id": "m_th_2201",
+       "from": "me",
+       "at": "2026-10-08 22:01",
+       "text": "4719 then OK. Rearm it when you leave. And get your code changed tomorrow, I'm not allowed to give mine out."
+      },
+      {
+       "id": "m_th_2203",
+       "from": "thomas",
+       "at": "2026-10-08 22:03",
+       "text": "Thanks, you're the best 👍"
+      },
+      {
+       "id": "m_th_2305",
+       "from": "thomas",
+       "at": "2026-10-08 23:05",
+       "text": "Sent. We're even.",
+       "deletedAt": "2026-10-08 23:06"
+      },
+      {
+       "id": "m_th_011",
+       "from": "thomas",
+       "at": "2026-10-09 12:34",
+       "text": "Sonia called me about the server. I'm coming Monday to do a full audit."
+      }
+     ]
+    },
+    {
+     "id": "c_atelier",
+     "title": "Atelier Varin",
+     "participants": [
+      "sonia",
+      "adrien",
+      "ines",
+      "karim"
+     ],
+     "messages": [
+      {
+       "id": "m_at_001",
+       "from": "sonia",
+       "at": "2026-09-21 09:05",
+       "text": "Hello everyone. Montreuil week is coming up: internal deadline Thursday the 8th at noon, submission Friday the 9th before 12:00. No time off until then, thank you 🙏"
+      },
+      {
+       "id": "m_at_002",
+       "from": "karim",
+       "at": "2026-09-21 09:12",
+       "text": "Got it."
+      },
+      {
+       "id": "m_at_003",
+       "from": "ines",
+       "at": "2026-09-21 09:20",
+       "text": "ok for me"
+      },
+      {
+       "id": "m_at_004",
+       "from": "adrien",
+       "at": "2026-09-21 09:41",
+       "text": "👍"
+      },
+      {
+       "id": "m_at_005",
+       "from": "me",
+       "at": "2026-09-22 13:10",
+       "text": "Who took the key to the bike room? It's not on the board anymore."
+      },
+      {
+       "id": "m_at_006",
+       "from": "karim",
+       "at": "2026-09-22 13:14",
+       "text": "Me, sorry. I'll put it back tonight."
+      },
+      {
+       "id": "m_at_007",
+       "from": "ines",
+       "at": "2026-09-24 18:02",
+       "text": "The large-format printer is jamming again. Should I send the A0s to the print shop?"
+      },
+      {
+       "id": "m_at_008",
+       "from": "me",
+       "at": "2026-09-24 18:10",
+       "text": "Yes, on the Varin account, I'll let Voltaire Repro know."
+      },
+      {
+       "id": "m_at_009",
+       "from": "sonia",
+       "at": "2026-09-25 17:45",
+       "text": "Drinks next Friday at 18:00 for Karim's 39th birthday. Maëlle's handling the cake (thank you!)."
+      },
+      {
+       "id": "m_at_010",
+       "from": "ines",
+       "at": "2026-09-25 17:47",
+       "text": "🎉"
+      },
+      {
+       "id": "m_at_011",
+       "from": "adrien",
+       "at": "2026-09-25 17:50",
+       "text": "Karim how old are you again, 50?"
+      },
+      {
+       "id": "m_at_012",
+       "from": "karim",
+       "at": "2026-09-25 17:52",
+       "text": "39. No cake for you."
+      },
+      {
+       "id": "m_at_013",
+       "from": "me",
+       "at": "2026-09-29 10:20",
+       "text": "Reminder: September expense reports before Thursday, otherwise it'll be November."
+      },
+      {
+       "id": "m_at_014",
+       "from": "adrien",
+       "at": "2026-09-29 10:31",
+       "text": "I'll do it tonight promise"
+      },
+      {
+       "id": "m_at_015",
+       "from": "karim",
+       "at": "2026-10-01 08:55",
+       "text": "Line 9 is down, I'll be there around 9:30."
+      },
+      {
+       "id": "m_at_016",
+       "from": "sonia",
+       "at": "2026-10-01 19:12",
+       "text": "Good day. The facades are finally right. Thank you Inès."
+      },
+      {
+       "id": "m_at_017",
+       "from": "ines",
+       "at": "2026-10-01 19:20",
+       "text": "🙂"
+      },
+      {
+       "id": "m_at_018",
+       "from": "karim",
+       "at": "2026-10-02 18:40",
+       "text": "Thanks for the drinks and for the notebook 🙏 You're good people."
+      },
+      {
+       "id": "m_at_019",
+       "from": "me",
+       "at": "2026-10-05 09:02",
+       "text": "Thomas is coming Saturday morning for server maintenance (9:00–12:00). Save everything on the server Friday before you leave."
+      },
+      {
+       "id": "m_at_020",
+       "from": "karim",
+       "at": "2026-10-05 09:15",
+       "text": "Saturday works out well, nobody will be there."
+      },
+      {
+       "id": "m_at_021",
+       "from": "adrien",
+       "at": "2026-10-06 12:30",
+       "text": "I'm out this afternoon, personal appt, I'll make it up tonight."
+      },
+      {
+       "id": "m_at_022",
+       "from": "sonia",
+       "at": "2026-10-06 12:34",
+       "text": "Not this week, Adrien…"
+      },
+      {
+       "id": "m_at_023",
+       "from": "adrien",
+       "at": "2026-10-06 12:36",
+       "text": "I know. Sorry. I'll stay until 22:00."
+      },
+      {
+       "id": "m_at_024",
+       "from": "karim",
+       "at": "2026-10-07 21:40",
+       "text": "Sections done. Saving and heading out."
+      },
+      {
+       "id": "m_at_025",
+       "from": "sonia",
+       "at": "2026-10-08 12:05",
+       "text": "Internal deadline met. Well done everyone. It's all on the server, folder MONTREUIL_FINAL. Nobody touches it until tomorrow."
+      },
+      {
+       "id": "m_at_026",
+       "from": "ines",
+       "at": "2026-10-08 12:08",
+       "text": "Finally 😮‍💨"
+      },
+      {
+       "id": "m_at_027",
+       "from": "adrien",
+       "at": "2026-10-08 12:10",
+       "text": "We did it!!!"
+      },
+      {
+       "id": "m_at_028",
+       "from": "me",
+       "at": "2026-10-08 12:30",
+       "text": "I'm picking up the backup paper file at Voltaire Repro at 16:00. Sonia, you sign the letter of commitment tomorrow at 9:00?"
+      },
+      {
+       "id": "m_at_029",
+       "from": "sonia",
+       "at": "2026-10-08 12:41",
+       "text": "Yes. I leave for Lyon at 14:00 for the Confluence jury, back late tonight. Tomorrow 8:45 at the office."
+      },
+      {
+       "id": "m_at_030",
+       "from": "me",
+       "at": "2026-10-08 19:50",
+       "text": "I'm closing up. Alarm's on. Good night everyone!"
+      },
+      {
+       "id": "m_at_031",
+       "from": "ines",
+       "at": "2026-10-08 19:52",
+       "text": "Good night!"
+      },
+      {
+       "id": "m_at_032",
+       "from": "adrien",
+       "at": "2026-10-08 22:34",
+       "photo": "p_adrien_cigale"
+      },
+      {
+       "id": "m_at_033",
+       "from": "adrien",
+       "at": "2026-10-08 22:34",
+       "text": "Night off. Montreuil's done, I'm allowed 🎸"
+      },
+      {
+       "id": "m_at_034",
+       "from": "karim",
+       "at": "2026-10-08 22:36",
+       "text": "Enjoy!"
+      },
+      {
+       "id": "m_at_035",
+       "from": "sonia",
+       "at": "2026-10-08 22:41",
+       "text": "On the TGV, the wifi isn't working. Arriving 23:02. See you tomorrow 8:45."
+      },
+      {
+       "id": "m_at_036",
+       "from": "sonia",
+       "at": "2026-10-09 10:12",
+       "photo": "p_depot_capture"
+      },
+      {
+       "id": "m_at_037",
+       "from": "sonia",
+       "at": "2026-10-09 10:13",
+       "text": "Laurier & Fils submitted this morning at 9:00. Look at their boards. It's our project."
+      },
+      {
+       "id": "m_at_038",
+       "from": "karim",
+       "at": "2026-10-09 10:15",
+       "text": "Is this a joke?"
+      },
+      {
+       "id": "m_at_039",
+       "from": "ines",
+       "at": "2026-10-09 10:15",
+       "text": "That's our site plan. Even the patio."
+      },
+      {
+       "id": "m_at_040",
+       "from": "adrien",
+       "at": "2026-10-09 10:17",
+       "text": "How is that possible??"
+      },
+      {
+       "id": "m_at_041",
+       "from": "sonia",
+       "at": "2026-10-09 10:20",
+       "text": "Nobody talks to anyone outside. Nobody touches the server. Maëlle, ask Veilleur for the alarm log."
+      },
+      {
+       "id": "m_at_042",
+       "from": "karim",
+       "at": "2026-10-09 10:24",
+       "text": "The file was only on the office server. Not on our computers."
+      },
+      {
+       "id": "m_at_043",
+       "from": "sonia",
+       "at": "2026-10-09 11:52",
+       "text": "The police have been notified. The BEN is coming. Stay reachable."
+      },
+      {
+       "id": "m_at_044",
+       "from": "adrien",
+       "at": "2026-10-09 12:02",
+       "text": "OK."
+      }
+     ]
+    },
+    {
+     "id": "c_famille",
+     "title": "Rocher family 🏡",
+     "participants": [
+      "maman",
+      "papa",
+      "juliette"
+     ],
+     "messages": [
+      {
+       "id": "m_fa_001",
+       "from": "maman",
+       "at": "2026-09-20 11:30",
+       "photo": "p_dahlias"
+      },
+      {
+       "id": "m_fa_002",
+       "from": "maman",
+       "at": "2026-09-20 11:30",
+       "text": "The dahlias survived the summer!"
+      },
+      {
+       "id": "m_fa_003",
+       "from": "juliette",
+       "at": "2026-09-20 11:42",
+       "text": "Gorgeous"
+      },
+      {
+       "id": "m_fa_004",
+       "from": "me",
+       "at": "2026-09-20 11:45",
+       "text": "Will you bring us some for the 8th?"
+      },
+      {
+       "id": "m_fa_005",
+       "from": "papa",
+       "at": "2026-09-27 19:05",
+       "text": "Who's coming to Orléans on Sunday, October 18? I'm booking for lunch."
+      },
+      {
+       "id": "m_fa_006",
+       "from": "juliette",
+       "at": "2026-09-27 19:20",
+       "text": "The two of us"
+      },
+      {
+       "id": "m_fa_007",
+       "from": "me",
+       "at": "2026-09-27 19:22",
+       "text": "Me + Samuel"
+      },
+      {
+       "id": "m_fa_008",
+       "from": "maman",
+       "at": "2026-10-02 08:10",
+       "text": "Juliette, what do you want for your 36th? Your sister won't tell me anything."
+      },
+      {
+       "id": "m_fa_009",
+       "from": "juliette",
+       "at": "2026-10-02 08:40",
+       "text": "Nothing at all, just come Thursday."
+      },
+      {
+       "id": "m_fa_010",
+       "from": "me",
+       "at": "2026-10-02 08:41",
+       "text": "She's lying, she wants a bike."
+      },
+      {
+       "id": "m_fa_011",
+       "from": "juliette",
+       "at": "2026-10-02 08:41",
+       "text": "Maëlle!!!"
+      },
+      {
+       "id": "m_fa_012",
+       "from": "juliette",
+       "at": "2026-10-08 18:30",
+       "text": "Tonight 20:00! Door code 27B45, 3rd floor left."
+      },
+      {
+       "id": "m_fa_013",
+       "from": "maman",
+       "at": "2026-10-08 18:35",
+       "text": "We're leaving Orléans at 18:00, we'll be there around 20:30."
+      },
+      {
+       "id": "m_fa_014",
+       "from": "me",
+       "at": "2026-10-08 20:05",
+       "text": "I'm on the RER, on my way"
+      },
+      {
+       "id": "m_fa_015",
+       "from": "me",
+       "at": "2026-10-08 22:32",
+       "photo": "p_vincennes_2230"
+      },
+      {
+       "id": "m_fa_016",
+       "from": "me",
+       "at": "2026-10-08 22:32",
+       "text": "36 years old, my big girl ❤️"
+      },
+      {
+       "id": "m_fa_017",
+       "from": "maman",
+       "at": "2026-10-08 22:33",
+       "text": "That cake is beautiful!"
+      },
+      {
+       "id": "m_fa_018",
+       "from": "papa",
+       "at": "2026-10-08 22:35",
+       "text": "Bravo to the baker"
+      },
+      {
+       "id": "m_fa_019",
+       "from": "juliette",
+       "at": "2026-10-08 22:37",
+       "text": "Maëlle's the one who ordered it 🙃"
+      },
+      {
+       "id": "m_fa_020",
+       "from": "maman",
+       "at": "2026-10-09 08:02",
+       "text": "Home safe in Orléans. Thank you girls for tonight."
+      },
+      {
+       "id": "m_fa_021",
+       "from": "juliette",
+       "at": "2026-10-09 08:30",
+       "text": "Thanks for coming ❤️"
+      }
+     ]
+    },
+    {
+     "id": "c_sonia",
+     "participants": [
+      "sonia"
+     ],
+     "messages": [
+      {
+       "id": "m_so_001",
+       "from": "sonia",
+       "at": "2026-09-18 17:30",
+       "text": "Can you follow up with Bagnolet city hall about the June invoice? Three months late."
+      },
+      {
+       "id": "m_so_002",
+       "from": "me",
+       "at": "2026-09-18 17:45",
+       "text": "Done this morning, they promise end of September."
+      },
+      {
+       "id": "m_so_banque",
+       "from": "sonia",
+       "at": "2026-09-28 19:10",
+       "text": "The bank is refusing the line of credit. If we don't get Montreuil, I don't know how we pay January's salaries."
+      },
+      {
+       "id": "m_so_004",
+       "from": "me",
+       "at": "2026-09-28 19:25",
+       "text": "We're going to get it. The project is beautiful."
+      },
+      {
+       "id": "m_so_005",
+       "from": "sonia",
+       "at": "2026-09-28 19:30",
+       "text": "Don't mention it to the others, please."
+      },
+      {
+       "id": "m_so_006",
+       "from": "sonia",
+       "at": "2026-10-06 18:50",
+       "text": "Where did Adrien go this afternoon? In the middle of deadline week."
+      },
+      {
+       "id": "m_so_007",
+       "from": "me",
+       "at": "2026-10-06 19:02",
+       "text": "Personal appointment, he told me."
+      },
+      {
+       "id": "m_so_008",
+       "from": "sonia",
+       "at": "2026-10-08 13:55",
+       "text": "I'm off to Lyon. If the server acts up, call Thomas."
+      },
+      {
+       "id": "m_so_009",
+       "from": "me",
+       "at": "2026-10-08 14:00",
+       "text": "Have a good jury!"
+      },
+      {
+       "id": "m_so_010",
+       "from": "sonia",
+       "at": "2026-10-09 08:31",
+       "text": "I forwarded you my ticket for the expense report."
+      },
+      {
+       "id": "m_so_011",
+       "from": "sonia",
+       "at": "2026-10-09 11:10",
+       "text": "Veilleur copied me on the log. Your code disarmed the alarm last night at 22:31. Where were you?"
+      },
+      {
+       "id": "m_so_012",
+       "from": "me",
+       "at": "2026-10-09 11:14",
+       "text": "In Vincennes, at my sister's. I didn't leave all evening, I swear."
+      },
+      {
+       "id": "m_so_013",
+       "from": "sonia",
+       "at": "2026-10-09 11:16",
+       "text": "Then someone has your code."
+      },
+      {
+       "id": "m_so_014",
+       "from": "me",
+       "at": "2026-10-09 11:30",
+       "text": "I don't know what to tell you."
+      },
+      {
+       "id": "m_so_015",
+       "from": "sonia",
+       "at": "2026-10-09 12:05",
+       "text": "The BEN is asking for your phone. Give it to them, it's simplest for everyone."
+      },
+      {
+       "id": "m_so_016",
+       "from": "me",
+       "at": "2026-10-09 12:06",
+       "text": "All right."
+      }
+     ]
+    },
+    {
+     "id": "c_juliette",
+     "participants": [
+      "juliette"
+     ],
+     "messages": [
+      {
+       "id": "m_ju_001",
+       "from": "juliette",
+       "at": "2026-09-22 18:00",
+       "text": "Thursday the 8th: dinner at my place, nothing fancy. Will you help me with the table?"
+      },
+      {
+       "id": "m_ju_002",
+       "from": "me",
+       "at": "2026-09-22 18:05",
+       "text": "I'll come around 20:00, I'm finishing the competition first"
+      },
+      {
+       "id": "m_ju_003",
+       "from": "me",
+       "at": "2026-10-05 19:10",
+       "text": "Raspberry cake ordered on rue de Fontenay. Can you pick it up Thursday at 18:00?"
+      },
+      {
+       "id": "m_ju_004",
+       "from": "juliette",
+       "at": "2026-10-05 19:14",
+       "text": "Aye aye captain"
+      },
+      {
+       "id": "m_ju_005",
+       "from": "me",
+       "at": "2026-10-08 20:20",
+       "text": "Downstairs!"
+      },
+      {
+       "id": "m_ju_006",
+       "from": "me",
+       "at": "2026-10-08 23:31",
+       "text": "Thanks for tonight, I'm running to the RER"
+      },
+      {
+       "id": "m_ju_007",
+       "from": "juliette",
+       "at": "2026-10-08 23:35",
+       "text": "Thanks for coming ❤️ Let me know when you're home"
+      },
+      {
+       "id": "m_ju_008",
+       "from": "me",
+       "at": "2026-10-08 23:55",
+       "text": "Home 😘"
+      },
+      {
+       "id": "m_ju_009",
+       "from": "juliette",
+       "at": "2026-10-09 11:50",
+       "text": "Mom says you're having trouble at work?"
+      },
+      {
+       "id": "m_ju_010",
+       "from": "me",
+       "at": "2026-10-09 11:58",
+       "text": "Yes, I'll explain. The police may call you to find out where I was last night."
+      },
+      {
+       "id": "m_ju_011",
+       "from": "juliette",
+       "at": "2026-10-09 12:01",
+       "text": "At my place, from 20:20 to 23:30. I'll tell them."
+      }
+     ]
+    },
+    {
+     "id": "c_samuel",
+     "participants": [
+      "samuel"
+     ],
+     "messages": [
+      {
+       "id": "m_sa_001",
+       "from": "samuel",
+       "at": "2026-09-19 12:10",
+       "text": "Movie tonight? Le Louxor, the 21:00 show"
+      },
+      {
+       "id": "m_sa_002",
+       "from": "me",
+       "at": "2026-09-19 12:30",
+       "text": "Yes!!"
+      },
+      {
+       "id": "m_sa_003",
+       "from": "me",
+       "at": "2026-09-24 18:40",
+       "text": "Can you get some bread?"
+      },
+      {
+       "id": "m_sa_004",
+       "from": "samuel",
+       "at": "2026-09-24 18:41",
+       "text": "Already done"
+      },
+      {
+       "id": "m_sa_005",
+       "from": "samuel",
+       "at": "2026-09-29 07:55",
+       "text": "Boiler's down again. I'm calling the building manager."
+      },
+      {
+       "id": "m_sa_006",
+       "from": "me",
+       "at": "2026-09-29 08:10",
+       "text": "Thanks 🙏"
+      },
+      {
+       "id": "m_sa_007",
+       "from": "samuel",
+       "at": "2026-10-03 10:20",
+       "text": "Walk around lac Daumesnil?"
+      },
+      {
+       "id": "m_sa_008",
+       "from": "me",
+       "at": "2026-10-03 10:22",
+       "text": "Let's go, 11:00?"
+      },
+      {
+       "id": "m_sa_009",
+       "from": "me",
+       "at": "2026-10-06 19:30",
+       "text": "Deadline week, I'll be home late every night 😩"
+      },
+      {
+       "id": "m_sa_010",
+       "from": "samuel",
+       "at": "2026-10-06 19:31",
+       "text": "Hang in there. I'm making pasta."
+      },
+      {
+       "id": "m_sa_011",
+       "from": "samuel",
+       "at": "2026-10-08 19:55",
+       "text": "Have a good night at Juju's, kiss her for me"
+      },
+      {
+       "id": "m_sa_012",
+       "from": "me",
+       "at": "2026-10-08 19:58",
+       "text": "Thanks! You're sure you don't want to come?"
+      },
+      {
+       "id": "m_sa_013",
+       "from": "samuel",
+       "at": "2026-10-08 20:01",
+       "text": "Game with the guys, I told you 😇"
+      },
+      {
+       "id": "m_sa_014",
+       "from": "samuel",
+       "at": "2026-10-08 23:20",
+       "text": "I'm going to bed, leave the hallway light on"
+      },
+      {
+       "id": "m_sa_015",
+       "from": "me",
+       "at": "2026-10-08 23:33",
+       "text": "I'm getting on the RER, 20 min"
+      },
+      {
+       "id": "m_sa_016",
+       "from": "samuel",
+       "at": "2026-10-09 11:35",
+       "text": "You ok? You sounded strange on the phone."
+      },
+      {
+       "id": "m_sa_017",
+       "from": "me",
+       "at": "2026-10-09 11:40",
+       "text": "A problem at work. I'll tell you tonight."
+      },
+      {
+       "id": "m_sa_018",
+       "from": "samuel",
+       "at": "2026-10-09 13:10",
+       "text": "Do you want me to come?"
+      },
+      {
+       "id": "m_sa_019",
+       "from": "me",
+       "at": "2026-10-09 13:12",
+       "text": "No, it'll be fine. They're asking for my phone, you won't be able to reach me this afternoon."
+      },
+      {
+       "id": "m_sa_voice",
+       "from": "samuel",
+       "at": "2026-10-09 14:05",
+       "text": "Maëlle, it's me. I know, you don't have your phone, it's silly to call you. I just wanted to tell you that I believe you. That's it. I'm coming home early tonight.",
+       "unread": true,
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_201_samuel",
+        "tone": "tendre, un peu gêné"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_adrien",
+     "participants": [
+      "adrien"
+     ],
+     "messages": [
+      {
+       "id": "m_ad_001",
+       "from": "adrien",
+       "at": "2026-09-25 09:10",
+       "text": "Do you know if my Navigo refund went through?"
+      },
+      {
+       "id": "m_ad_002",
+       "from": "me",
+       "at": "2026-09-25 09:30",
+       "text": "On October's paycheck."
+      },
+      {
+       "id": "m_ad_003",
+       "from": "adrien",
+       "at": "2026-10-06 11:50",
+       "text": "Maëlle, can I take this afternoon off? 14:00-18:00. I'll make it up tonight."
+      },
+      {
+       "id": "m_ad_004",
+       "from": "me",
+       "at": "2026-10-06 11:52",
+       "text": "Will you tell Sonia?"
+      },
+      {
+       "id": "m_ad_005",
+       "from": "adrien",
+       "at": "2026-10-06 11:53",
+       "text": "I'm telling her it's personal."
+      },
+      {
+       "id": "m_ad_laurier",
+       "from": "adrien",
+       "at": "2026-10-07 20:15",
+       "text": "Can you keep this to yourself? Yesterday I was at Laurier & Fils. Interview. They're looking for someone for January. Sonia can't know."
+      },
+      {
+       "id": "m_ad_007",
+       "from": "me",
+       "at": "2026-10-07 20:31",
+       "text": "I won't say anything. But not this week…"
+      },
+      {
+       "id": "m_ad_008",
+       "from": "adrien",
+       "at": "2026-10-07 20:33",
+       "text": "I know. They called me, I couldn't say no."
+      },
+      {
+       "id": "m_ad_009",
+       "from": "adrien",
+       "at": "2026-10-08 18:45",
+       "text": "Coming to La Cigale tonight? There's one ticket left."
+      },
+      {
+       "id": "m_ad_010",
+       "from": "me",
+       "at": "2026-10-08 18:50",
+       "text": "My sister's birthday. Have fun!"
+      },
+      {
+       "id": "m_ad_011",
+       "from": "adrien",
+       "at": "2026-10-09 10:31",
+       "text": "Maëlle, I swear I didn't give Laurier anything. I don't even have access to the final file."
+      },
+      {
+       "id": "m_ad_012",
+       "from": "me",
+       "at": "2026-10-09 10:40",
+       "text": "Nobody said anything to you."
+      },
+      {
+       "id": "m_ad_013",
+       "from": "adrien",
+       "at": "2026-10-09 10:41",
+       "text": "Not yet."
+      }
+     ]
+    },
+    {
+     "id": "c_lea",
+     "participants": [
+      "lea"
+     ],
+     "messages": [
+      {
+       "id": "m_le_001",
+       "from": "lea",
+       "at": "2026-09-17 20:10",
+       "text": "Yoga Tuesday 19:30?"
+      },
+      {
+       "id": "m_le_002",
+       "from": "me",
+       "at": "2026-09-17 20:15",
+       "text": "Yes"
+      },
+      {
+       "id": "m_le_003",
+       "from": "lea",
+       "at": "2026-09-26 21:00",
+       "photo": "p_lea_chat"
+      },
+      {
+       "id": "m_le_004",
+       "from": "lea",
+       "at": "2026-09-26 21:00",
+       "text": "Pistou found your spot"
+      },
+      {
+       "id": "m_le_005",
+       "from": "me",
+       "at": "2026-09-26 21:04",
+       "text": "It's his place now 😂"
+      },
+      {
+       "id": "m_le_006",
+       "from": "lea",
+       "at": "2026-10-04 14:00",
+       "text": "Coming to the rue de Ménilmontant flea market next Saturday?"
+      },
+      {
+       "id": "m_le_007",
+       "from": "me",
+       "at": "2026-10-04 14:12",
+       "text": "If I survive the deadline, yes"
+      },
+      {
+       "id": "m_le_008",
+       "from": "lea",
+       "at": "2026-10-08 22:50",
+       "text": "So, that deadline?"
+      },
+      {
+       "id": "m_le_009",
+       "from": "me",
+       "at": "2026-10-08 23:10",
+       "text": "Deadline done!! I'm at Juliette's, I'll call you tomorrow"
+      },
+      {
+       "id": "m_le_010",
+       "from": "lea",
+       "at": "2026-10-09 12:15",
+       "text": "Still good for yoga Tuesday?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_ines",
+     "participants": [
+      "ines"
+     ],
+     "messages": [
+      {
+       "id": "m_in_001",
+       "from": "ines",
+       "at": "2026-09-30 13:00",
+       "text": "Do you have any Band-Aids? I cut myself with the box cutter 🙄"
+      },
+      {
+       "id": "m_in_002",
+       "from": "me",
+       "at": "2026-09-30 13:02",
+       "text": "Top drawer, next to the coffee machine."
+      },
+      {
+       "id": "m_in_003",
+       "from": "ines",
+       "at": "2026-10-02 17:40",
+       "text": "Shall we go down? The cake is here."
+      },
+      {
+       "id": "m_in_004",
+       "from": "me",
+       "at": "2026-10-02 17:41",
+       "text": "Coming with the candles."
+      },
+      {
+       "id": "m_in_laurier",
+       "from": "ines",
+       "at": "2026-10-09 10:45",
+       "text": "Did you know Adrien was at Laurier's on Tuesday? A friend saw him walk out of there. Just saying…"
+      },
+      {
+       "id": "m_in_006",
+       "from": "me",
+       "at": "2026-10-09 10:52",
+       "text": "Don't start that, Inès."
+      },
+      {
+       "id": "m_in_007",
+       "from": "ines",
+       "at": "2026-10-09 10:53",
+       "text": "I'm just saying what I know."
+      }
+     ]
+    },
+    {
+     "id": "c_karim",
+     "participants": [
+      "karim"
+     ],
+     "messages": [
+      {
+       "id": "m_ka_001",
+       "from": "karim",
+       "at": "2026-09-23 17:00",
+       "text": "Can you order me a roll of A1 tracing paper?"
+      },
+      {
+       "id": "m_ka_002",
+       "from": "me",
+       "at": "2026-09-23 17:05",
+       "text": "Ordered, delivery Monday."
+      },
+      {
+       "id": "m_ka_003",
+       "from": "karim",
+       "at": "2026-10-05 16:00",
+       "text": "The VPN works, thanks!"
+      },
+      {
+       "id": "m_ka_004",
+       "from": "me",
+       "at": "2026-10-05 16:02",
+       "text": "Thank Thomas 😉"
+      },
+      {
+       "id": "m_ka_005",
+       "from": "karim",
+       "at": "2026-10-09 10:28",
+       "text": "You ok? Sonia looks like she's hunting for someone to blame."
+      },
+      {
+       "id": "m_ka_006",
+       "from": "me",
+       "at": "2026-10-09 10:35",
+       "text": "I'm ok. I don't understand any of it."
+      }
+     ]
+    },
+    {
+     "id": "c_voltaire",
+     "participants": [
+      "voltaire"
+     ],
+     "messages": [
+      {
+       "id": "m_vo_001",
+       "from": "voltaire",
+       "at": "2026-10-02 11:50",
+       "text": "VOLTAIRE REPRO: your A0 prints are ready. Pickup until 19:00."
+      },
+      {
+       "id": "m_vo_002",
+       "from": "voltaire",
+       "at": "2026-10-08 15:40",
+       "text": "VOLTAIRE REPRO: backup file ATELIER VARIN ready (3 bound copies). Pickup until 19:00."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k01",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-09-20 11:00",
+     "durationSeconds": 910
+    },
+    {
+     "id": "k02",
+     "contact": "juliette",
+     "direction": "outgoing",
+     "at": "2026-09-22 18:10",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k03",
+     "contact": "samuel",
+     "direction": "outgoing",
+     "at": "2026-09-29 12:30",
+     "durationSeconds": 120
+    },
+    {
+     "id": "k04",
+     "contact": "thomas",
+     "direction": "outgoing",
+     "at": "2026-10-05 09:42",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k05",
+     "contact": "voltaire",
+     "direction": "incoming",
+     "at": "2026-10-07 11:15",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k06",
+     "contact": "sonia",
+     "direction": "incoming",
+     "at": "2026-10-08 13:50",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k07",
+     "contact": "samuel",
+     "direction": "incoming",
+     "at": "2026-10-08 17:30",
+     "durationSeconds": 64
+    },
+    {
+     "id": "k08",
+     "contact": "juliette",
+     "direction": "missed",
+     "at": "2026-10-08 20:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k09",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2026-10-08 20:12",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k10",
+     "contact": "lea",
+     "direction": "missed",
+     "at": "2026-10-08 22:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11",
+     "contact": "samuel",
+     "direction": "outgoing",
+     "at": "2026-10-08 23:34",
+     "durationSeconds": 70
+    },
+    {
+     "id": "k12",
+     "contact": "sonia",
+     "direction": "incoming",
+     "at": "2026-10-09 10:08",
+     "durationSeconds": 310
+    },
+    {
+     "id": "k13",
+     "contact": "veilleur",
+     "direction": "outgoing",
+     "at": "2026-10-09 10:25",
+     "durationSeconds": 415
+    },
+    {
+     "id": "k14",
+     "contact": "samuel",
+     "direction": "incoming",
+     "at": "2026-10-09 11:33",
+     "durationSeconds": 205
+    },
+    {
+     "id": "k15",
+     "contact": "juliette",
+     "direction": "incoming",
+     "at": "2026-10-09 11:52",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k16",
+     "contact": "thomas",
+     "direction": "incoming",
+     "at": "2026-10-09 12:30",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k17",
+     "contact": "adrien",
+     "direction": "missed",
+     "at": "2026-10-09 12:50",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18",
+     "contact": "ben",
+     "direction": "incoming",
+     "at": "2026-10-09 13:40",
+     "durationSeconds": 150
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_atelier",
+     "name": "Atelier Varin — rue de la Folie-Méricourt",
+     "kind": "work",
+     "x": 0.338,
+     "y": 0.415,
+     "latitude": 48.8651,
+     "longitude": 2.3706
+    },
+    {
+     "id": "pl_home",
+     "name": "Home — rue des Pyrénées",
+     "kind": "home",
+     "x": 0.571,
+     "y": 0.407,
+     "latitude": 48.8656,
+     "longitude": 2.3985
+    },
+    {
+     "id": "pl_juliette",
+     "name": "Juliette's place — rue du Midi, Vincennes",
+     "kind": "home",
+     "x": 0.907,
+     "y": 0.715,
+     "latitude": 48.8471,
+     "longitude": 2.4389
+    },
+    {
+     "id": "pl_rer_vincennes",
+     "name": "RER Vincennes",
+     "kind": "station",
+     "x": 0.859,
+     "y": 0.71,
+     "latitude": 48.8474,
+     "longitude": 2.4331
+    },
+    {
+     "id": "pl_cigale",
+     "name": "La Cigale — boulevard de Rochechouart",
+     "kind": "bar",
+     "x": 0.087,
+     "y": 0.13,
+     "latitude": 48.8822,
+     "longitude": 2.3404,
+     "revealedBy": [
+      "photoInfo:p_adrien_cigale",
+      "message:m_ad_009"
+     ]
+    },
+    {
+     "id": "pl_gare_lyon",
+     "name": "Paris Gare de Lyon — TGV arrivals",
+     "kind": "station",
+     "x": 0.362,
+     "y": 0.753,
+     "latitude": 48.8448,
+     "longitude": 2.3735,
+     "revealedBy": [
+      "mail:mail_eticket"
+     ]
+    },
+    {
+     "id": "pl_laurier",
+     "name": "Laurier & Fils — rue du Faubourg-Saint-Denis",
+     "kind": "work",
+     "x": 0.203,
+     "y": 0.295,
+     "latitude": 48.8723,
+     "longitude": 2.3544,
+     "revealedBy": [
+      "browser:b09"
+     ]
+    },
+    {
+     "id": "pl_voltaire",
+     "name": "Voltaire Repro — boulevard Voltaire",
+     "kind": "shop",
+     "x": 0.407,
+     "y": 0.49,
+     "latitude": 48.8606,
+     "longitude": 2.3789
+    },
+    {
+     "id": "pl_montreuil",
+     "name": "Future media library site — Montreuil",
+     "kind": "district",
+     "x": 0.881,
+     "y": 0.532,
+     "latitude": 48.8581,
+     "longitude": 2.4357
+    },
+    {
+     "id": "pl_daumesnil",
+     "name": "Lac Daumesnil — bois de Vincennes",
+     "kind": "park",
+     "x": 0.705,
+     "y": 0.938,
+     "latitude": 48.8337,
+     "longitude": 2.4146
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_01",
+       "at": "2026-10-03 11:05",
+       "place": "pl_daumesnil"
+      },
+      {
+       "id": "tp_02",
+       "at": "2026-10-07 08:45",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp_03",
+       "at": "2026-10-07 21:10",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_04",
+       "at": "2026-10-08 08:40",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp_05",
+       "at": "2026-10-08 16:05",
+       "place": "pl_voltaire"
+      },
+      {
+       "id": "tp_06",
+       "at": "2026-10-08 16:30",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp_07",
+       "at": "2026-10-08 19:53",
+       "place": "pl_atelier",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_08",
+       "at": "2026-10-08 20:18",
+       "place": "pl_rer_vincennes"
+      },
+      {
+       "id": "tp_09",
+       "at": "2026-10-08 20:22",
+       "place": "pl_juliette"
+      },
+      {
+       "id": "tp_10",
+       "at": "2026-10-08 22:30",
+       "place": "pl_juliette"
+      },
+      {
+       "id": "tp_11",
+       "at": "2026-10-08 23:34",
+       "place": "pl_rer_vincennes"
+      },
+      {
+       "id": "tp_12",
+       "at": "2026-10-08 23:54",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_13",
+       "at": "2026-10-09 08:41",
+       "place": "pl_atelier"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_canal",
+     "takenAt": "2026-09-13 10:15",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "Canal Saint-Martin, Sunday morning.",
+     "details": "An iron footbridge, green water, the first yellow leaves.",
+     "place": "Canal Saint-Martin — Paris 10e",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_maquette",
+     "takenAt": "2026-09-15 18:30",
+     "source": "camera",
+     "scene": "office",
+     "caption": "The media library model, before the color goes on.",
+     "details": "Gray cardboard, a patio in the center, foam trees.",
+     "place": "Atelier Varin — Paris 11e",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_dahlias",
+     "takenAt": "2026-09-20 11:25",
+     "source": "received",
+     "scene": "plant",
+     "caption": "The dahlias in Mom's garden.",
+     "details": "Red and orange dahlias against a stone wall.",
+     "from": "maman",
+     "receivedAt": "2026-09-20 11:30",
+     "place": "Orléans",
+     "device": "Galaxy A52"
+    },
+    {
+     "id": "p_planning",
+     "takenAt": "2026-09-22 09:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the Montreuil deadline schedule.",
+     "details": "A shared table, the dates in red.",
+     "style": "screenshot",
+     "lines": [
+      "MONTREUIL — MEDIA LIBRARY",
+      "Mon 05: sections",
+      "Wed 07: facades + statement",
+      "Thu 08: internal deadline 12:00",
+      "Fri 09: submission before 12:00"
+     ]
+    },
+    {
+     "id": "p_lea_chat",
+     "takenAt": "2026-09-26 20:55",
+     "source": "received",
+     "scene": "cat",
+     "caption": "Pistou, Léa's cat, on the couch.",
+     "details": "A tabby cat sprawled on his back, on a gray blanket.",
+     "from": "lea",
+     "receivedAt": "2026-09-26 21:00",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_ticket",
+     "takenAt": "2026-10-02 12:30",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Voltaire Repro receipt.",
+     "details": "A slightly crumpled thermal receipt.",
+     "place": "Paris 11e",
+     "device": "iPhone 13",
+     "style": "document",
+     "lines": [
+      "VOLTAIRE REPRO",
+      "A0 color prints x 12",
+      "Binding x 3",
+      "TOTAL €186.40",
+      "ATELIER VARIN account"
+     ]
+    },
+    {
+     "id": "p_nas_orange",
+     "takenAt": "2026-10-05 09:38",
+     "source": "camera",
+     "scene": "office",
+     "caption": "The server in the utility room, orange light.",
+     "details": "A black rack, blue cables, an orange light on one of the drives.",
+     "place": "Atelier Varin — Paris 11e",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_vincennes_2230",
+     "takenAt": "2026-10-08 22:30",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Juliette's cake, 36 candles.",
+     "details": "Metadata: Thursday, October 8, 2026, 22:30:12 — Vincennes, rue du Midi — iPhone 13. A raspberry cake, the candles lit, a messy table.",
+     "place": "Vincennes — rue du Midi",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_adrien_cigale",
+     "takenAt": "2026-10-08 22:31",
+     "source": "received",
+     "scene": "concert",
+     "caption": "The stage at La Cigale, seen from the balcony.",
+     "details": "Metadata: Thursday, October 8, 2026, 22:31 — La Cigale, boulevard de Rochechouart, Paris 18e — Pixel 8. Red spotlights, the full house seen from behind.",
+     "from": "adrien",
+     "receivedAt": "2026-10-08 22:34",
+     "place": "La Cigale — Paris 18e",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p_chateau",
+     "takenAt": "2026-10-08 23:33",
+     "source": "camera",
+     "scene": "street_night",
+     "caption": "The keep of the château de Vincennes, on the way to the RER.",
+     "details": "The keep lit up, the empty avenue, a red light.",
+     "place": "Vincennes",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_depot_capture",
+     "takenAt": "2026-10-09 10:10",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot sent by Sonia: the submission notice.",
+     "details": "A page from the public procurement platform.",
+     "from": "sonia",
+     "receivedAt": "2026-10-09 10:12",
+     "device": "iPhone 14",
+     "style": "screenshot",
+     "lines": [
+      "PUBLIC PROCUREMENT PLATFORM",
+      "Montreuil media library — single lot",
+      "Bid submitted: LAURIER & FILS ARCHITECTES",
+      "Submission date: 10/09/2026 09:00:41"
+     ]
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal_yoga",
+     "start": "2026-09-22 19:30",
+     "end": "2026-09-22 20:45",
+     "title": "Yoga with Léa",
+     "location": "Rue des Pyrénées studio"
+    },
+    {
+     "id": "cal_dentiste",
+     "start": "2026-09-24 08:30",
+     "end": "2026-09-24 09:00",
+     "title": "Dentist",
+     "location": "Dr. Lemaire — avenue Gambetta"
+    },
+    {
+     "id": "cal_pot_karim",
+     "start": "2026-10-02 18:00",
+     "end": "2026-10-02 19:30",
+     "title": "Drinks — Karim's 39th",
+     "location": "Office"
+    },
+    {
+     "id": "cal_adrien_absent",
+     "start": "2026-10-06 14:00",
+     "end": "2026-10-06 18:00",
+     "title": "Adrien — out (personal appt)",
+     "notes": "Told me at 11:50. Making it up tonight."
+    },
+    {
+     "id": "cal_rendu_interne",
+     "start": "2026-10-08 12:00",
+     "end": "2026-10-08 13:00",
+     "title": "Montreuil internal deadline",
+     "location": "Office — big table"
+    },
+    {
+     "id": "cal_sonia_lyon",
+     "start": "2026-10-08 14:00",
+     "end": "2026-10-08 23:02",
+     "title": "Sonia in Lyon — Confluence jury",
+     "notes": "Return TGV 21:04 → 23:02."
+    },
+    {
+     "id": "cal_voltaire",
+     "start": "2026-10-08 16:00",
+     "end": "2026-10-08 16:20",
+     "title": "Pick up backup file",
+     "location": "Voltaire Repro — bd Voltaire"
+    },
+    {
+     "id": "cal_anniv_juliette",
+     "start": "2026-10-08 20:00",
+     "end": "2026-10-08 23:30",
+     "title": "Juliette's birthday 🎂",
+     "location": "12 rue du Midi, Vincennes",
+     "notes": "Code 27B45, 3rd floor left. Cake: Juliette picks it up at 18:00."
+    },
+    {
+     "id": "cal_depot",
+     "start": "2026-10-09 09:00",
+     "end": "2026-10-09 12:00",
+     "title": "COMPETITION SUBMISSION — Montreuil media library",
+     "notes": "Sonia signs the letter of commitment at 9:00. Submission on the platform before 12:00."
+    },
+    {
+     "id": "cal_maintenance",
+     "start": "2026-10-10 09:00",
+     "end": "2026-10-10 12:00",
+     "title": "Server maintenance — Thomas",
+     "location": "Office (closed)",
+     "notes": "Replacing the orange drive."
+    },
+    {
+     "id": "cal_videgrenier",
+     "start": "2026-10-10 10:00",
+     "end": "2026-10-10 13:00",
+     "title": "Ménilmontant flea market with Léa"
+    },
+    {
+     "id": "cal_orleans",
+     "start": "2026-10-18 12:00",
+     "end": "2026-10-18 17:00",
+     "title": "Lunch in Orléans",
+     "location": "Mom and Dad's place"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_atelier",
+     "title": "Office — good to know",
+     "createdAt": "2026-03-10 09:20",
+     "modifiedAt": "2026-09-30 10:05",
+     "body": "Alarm codes: personal, never to be shared (Sonia's rule, March 2026). Lost or forgotten: call Veilleur, changed within 48 hrs.\nBike room key: board in the entrance.\nServer: Thomas Bellec — maintenance on the 2nd Saturday of the month.\nPaper pickup: Tuesday.\nWater cooler: bottles at the caretaker's."
+    },
+    {
+     "id": "n_montreuil",
+     "title": "Montreuil — documents in the entry",
+     "createdAt": "2026-09-21 10:00",
+     "modifiedAt": "2026-10-08 12:35",
+     "body": "✓ Application letter\n✓ Letter of commitment (Sonia signs Friday 9:00)\n✓ Architectural statement\n✓ A0 boards x 4\n✓ Estimate\n✓ Backup paper file (Voltaire, Thursday 16:00)\n→ Submission on platform before 12:00"
+    },
+    {
+     "id": "n_juliette",
+     "title": "Juliette's 36th",
+     "createdAt": "2026-09-15 21:30",
+     "modifiedAt": "2026-10-05 19:12",
+     "body": "Bike → too expensive, chip in with Mom and Dad for Christmas?\nLeather notebook + pen\nFlowers\nRaspberry cake rue de Fontenay (ordered, Juliette's picking it up)"
+    },
+    {
+     "id": "n_liste",
+     "title": "List",
+     "createdAt": "2026-10-04 10:00",
+     "modifiedAt": "2026-10-07 21:15",
+     "body": "Detergent\nAA batteries\nBirthday candles\nHallway bulb\nWrapping paper"
+    },
+    {
+     "id": "n_conges",
+     "title": "2026 time off",
+     "createdAt": "2026-01-12 09:00",
+     "modifiedAt": "2026-09-02 09:30",
+     "body": "August: 3 weeks (done)\nFall break: 2 days after the competition?\nChristmas: 24 → January 2, Orléans"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_mutuelle",
+     "folder": "inbox",
+     "fromName": "Mutuelle des Indépendants",
+     "fromAddress": "info@mutuelle-independants.fr",
+     "to": "m.rocher@atelier-varin.fr",
+     "at": "2026-09-15 08:05",
+     "subject": "Your 2026-2027 health insurance certificate",
+     "body": "Hello,\n\nYour new certificate is available in your member area.\n\nHave a good day.",
+     "attachments": [
+      "Attestation_2026.pdf"
+     ]
+    },
+    {
+     "id": "mail_voltaire_devis",
+     "folder": "inbox",
+     "fromName": "Voltaire Repro",
+     "fromAddress": "devis@voltaire-repro.fr",
+     "to": "m.rocher@atelier-varin.fr",
+     "at": "2026-09-24 18:20",
+     "subject": "Quote 26-0912 — A0 color prints",
+     "body": "Hello Ms. Rocher,\n\nAttached is our quote for 12 A0 color prints and 3 bindings. Turnaround: 48 hrs.\n\nThe Voltaire Repro team",
+     "attachments": [
+      "Devis_26-0912.pdf"
+     ]
+    },
+    {
+     "id": "mail_banque",
+     "folder": "inbox",
+     "fromName": "Crédit du Faubourg — Oberkampf branch",
+     "fromAddress": "agence.oberkampf@credit-faubourg.fr",
+     "to": "compta@atelier-varin.fr",
+     "at": "2026-09-28 16:40",
+     "subject": "Your request for a line of credit",
+     "body": "Dear Sir or Madam,\n\nAfter reviewing your file, we are unable to approve your request for a €40,000 line of credit.\n\nWe remain available to discuss it at an upcoming appointment.\n\nYour advisor"
+    },
+    {
+     "id": "mail_maison_archi",
+     "folder": "inbox",
+     "fromName": "Maison de l'architecture",
+     "fromAddress": "lettre@maison-architecture-idf.fr",
+     "to": "m.rocher@atelier-varin.fr",
+     "at": "2026-10-01 07:30",
+     "subject": "October: talks and tours",
+     "body": "Tour of the halle Pajol construction site on October 14, talk on neighborhood media libraries on the 21st. Registration open.",
+     "unread": true
+    },
+    {
+     "id": "mail_colis",
+     "folder": "inbox",
+     "fromName": "Parcel service",
+     "fromAddress": "suivi@colis-express.fr",
+     "to": "m.rocher@atelier-varin.fr",
+     "at": "2026-10-03 12:10",
+     "subject": "Your parcel has been delivered",
+     "body": "Your parcel (roll of A1 tracing paper) was left with the caretaker, 38 rue de la Folie-Méricourt."
+    },
+    {
+     "id": "mail_sent_serveur",
+     "folder": "sent",
+     "fromName": "Maëlle Rocher",
+     "fromAddress": "m.rocher@atelier-varin.fr",
+     "to": "t.bellec@bellec-informatique.fr",
+     "at": "2026-10-05 09:45",
+     "subject": "Server — orange light",
+     "body": "Hi Thomas,\n\nAs I said by text, the server has been blinking orange since this morning. Photo attached.\n\nMaëlle",
+     "attachments": [
+      "IMG_2051.jpg"
+     ]
+    },
+    {
+     "id": "mail_thomas_maintenance",
+     "folder": "inbox",
+     "fromName": "Thomas Bellec",
+     "fromAddress": "t.bellec@bellec-informatique.fr",
+     "to": "equipe@atelier-varin.fr",
+     "at": "2026-10-05 17:20",
+     "subject": "Server maintenance — Saturday, October 10, 9:00–12:00",
+     "body": "Hello everyone,\n\nI will replace the server's faulty drive on Saturday, October 10, from 9:00 to 12:00. The server will be down during the work.\n\nPlease save your files Friday evening and leave nothing running.\n\nHave a good week,\n\n--\nThomas Bellec\nFreelance IT technician — networks, servers, backups\n+33 6 71 30 48 92\nReferences: former IT contractor, closed case BEN-2019-114 — witness"
+    },
+    {
+     "id": "mail_rappel_depot",
+     "folder": "inbox",
+     "fromName": "Public procurement platform",
+     "fromAddress": "ne-pas-repondre@marches-publics-idf.fr",
+     "to": "m.rocher@atelier-varin.fr",
+     "at": "2026-10-07 09:00",
+     "subject": "Reminder — Montreuil media library: bids due before 10/09/2026 at 12:00",
+     "body": "Tender no. 2026-MTR-041 — Architectural services for the construction of a neighborhood media library, Montreuil.\n\nDeadline for bids: Friday, October 9, 2026, 12:00. No bid will be accepted after that time."
+    },
+    {
+     "id": "mail_eticket",
+     "folder": "inbox",
+     "fromName": "Sonia Varin",
+     "fromAddress": "s.varin@atelier-varin.fr",
+     "to": "m.rocher@atelier-varin.fr",
+     "at": "2026-10-09 08:31",
+     "subject": "FW: Your e-ticket — Lyon Part-Dieu → Paris Gare de Lyon — Thursday, October 8",
+     "body": "For the expense report (Confluence jury). Thanks! S.\n\n----- Forwarded message -----\nFrom: TGV e-ticket service\n\nOne way — Thursday, October 8, 2026\nTGV 6694 — departs Lyon Part-Dieu 21:04 — arrives Paris Gare de Lyon 23:02\nCar 14 — seat 82 — second class\nPassenger: Sonia VARIN\n\nTicket checked on board on 10/08/2026 at 21:37.",
+     "attachments": [
+      "e-billet_VARIN_0810.pdf"
+     ]
+    },
+    {
+     "id": "mail_alarm_log",
+     "folder": "inbox",
+     "fromName": "Veilleur Télésurveillance",
+     "fromAddress": "journal@veilleur-telesurveillance.fr",
+     "to": "m.rocher@atelier-varin.fr ; cc : s.varin@atelier-varin.fr",
+     "at": "2026-10-09 10:48",
+     "subject": "Alarm log — Thursday, October 8",
+     "body": "Hello,\n\nFollowing your call this morning, here is the log for the ATELIER VARIN site — 38 rue de la Folie-Méricourt, 75011 Paris, for Thursday, October 8, 2026.\n\n08:41  Disarmed — code 03 (ROCHER Maëlle)\n12:58  Front door — opened (system disarmed)\n19:52  Fully armed — code 03 (ROCHER Maëlle)\n22:31  Disarmed — code 03 (ROCHER Maëlle)\n22:33  Utility room — motion detector (system disarmed)\n23:12  Fully armed — code 03 (ROCHER Maëlle)\n\nNo other activity until Friday, October 9, 08:44 (disarmed — code 01, VARIN Sonia).\n\nActive codes on site:\n01 VARIN Sonia — 03 ROCHER Maëlle — 04 BELKACEM Karim — 07 BELLEC Thomas (technician), last valid use: Tuesday, October 6, 18:40.\n\nKind regards,\nVeilleur Télésurveillance — alarm monitoring center",
+     "attachments": [
+      "Journal_ATELIER-VARIN_2026-10-08.pdf"
+     ]
+    }
+   ],
+   "browser": [
+    {
+     "id": "b01",
+     "at": "2026-09-15 21:20",
+     "kind": "search",
+     "text": "gift idea sister 36"
+    },
+    {
+     "id": "b02",
+     "at": "2026-09-15 21:22",
+     "kind": "visit",
+     "text": "30 gift ideas for your sister",
+     "url": "cadeaux-malins.fr/soeur",
+     "summary": "Notebooks, jewelry, a pottery class, a weekend away… and the same old advice: ask her best friend."
+    },
+    {
+     "id": "b03",
+     "at": "2026-09-22 12:40",
+     "kind": "search",
+     "text": "bakery vincennes rue de fontenay"
+    },
+    {
+     "id": "b04",
+     "at": "2026-09-28 19:40",
+     "kind": "search",
+     "text": "line of credit refused what to do small business"
+    },
+    {
+     "id": "b05",
+     "at": "2026-10-03 10:25",
+     "kind": "search",
+     "text": "lac daumesnil boat rental october"
+    },
+    {
+     "id": "b06",
+     "at": "2026-10-06 22:10",
+     "kind": "search",
+     "text": "RER A schedule Vincennes Nation night"
+    },
+    {
+     "id": "b07",
+     "at": "2026-10-08 18:47",
+     "kind": "visit",
+     "text": "La Cigale — October program",
+     "url": "lacigale.fr/agenda",
+     "summary": "Thursday, October 8: concert, doors open 19:30, show 20:30. Sold out."
+    },
+    {
+     "id": "b08",
+     "at": "2026-10-09 10:30",
+     "kind": "search",
+     "text": "laurier & fils architectes"
+    },
+    {
+     "id": "b09",
+     "at": "2026-10-09 10:31",
+     "kind": "visit",
+     "text": "Laurier & Fils — associate architects",
+     "url": "laurier-fils-architectes.fr",
+     "summary": "Architecture firm founded in 1994 by Olivier Laurier. 22 rue du Faubourg-Saint-Denis, Paris 10e. Public buildings, housing, renovations."
+    },
+    {
+     "id": "b10",
+     "at": "2026-10-09 11:20",
+     "kind": "search",
+     "text": "who can use my alarm code"
+    },
+    {
+     "id": "b11",
+     "at": "2026-10-09 11:22",
+     "kind": "visit",
+     "text": "Alarm code: what your monitoring contract says",
+     "url": "securite-pratique.fr/code-alarme",
+     "summary": "The code is personal. The log records each code used, not the person typing it: a shared code is the responsibility of its owner."
+    },
+    {
+     "id": "b12",
+     "at": "2026-10-09 12:20",
+     "kind": "search",
+     "text": "bureau des enquêtes numériques paris"
+    },
+    {
+     "id": "b13",
+     "at": "2026-10-09 12:21",
+     "kind": "visit",
+     "text": "BEN — Bureau des Enquêtes Numériques",
+     "url": "ben.interieur.gouv.fr",
+     "summary": "Investigation service specializing in digital evidence. Voluntary handover of a phone: extraction is done in the lab, in the presence of an analyst. The device is returned after the investigation."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv01",
+     "level": "important",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Thomas Bellec",
+     "body": "Maëlle, I heard about Laurier. If the BEN wants the server logs, I can pull them tonight.",
+     "conversation": "c_thomas",
+     "message": {
+      "id": "m_live_thomas",
+      "from": "thomas",
+      "at": "2026-10-09 15:01",
+      "text": "Maëlle, I heard about Laurier. If the BEN wants the server logs, I can pull them tonight."
+     },
+     "opens": "message:m_live_thomas"
+    },
+    {
+     "id": "lv02",
+     "level": "normal",
+     "afterSeconds": 110,
+     "kind": "message",
+     "app": "messages",
+     "title": "Atelier Varin",
+     "body": "Sonia: Nobody talks about Montreuil outside. Not even among yourselves.",
+     "conversation": "c_atelier",
+     "message": {
+      "id": "m_live_sonia",
+      "from": "sonia",
+      "at": "2026-10-09 15:02",
+      "text": "Nobody talks about Montreuil outside. Not even among yourselves."
+     },
+     "opens": "message:m_live_sonia"
+    },
+    {
+     "id": "lv03",
+     "level": "normal",
+     "afterSeconds": 175,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Juliette Rocher",
+     "call": {
+      "id": "k_live_juliette",
+      "contact": "juliette",
+      "direction": "missed",
+      "at": "2026-10-09 15:03",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_live_juliette"
+    },
+    {
+     "id": "lv04",
+     "level": "urgent",
+     "afterSeconds": 235,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Thomas Bellec",
+     "body": "Thomas Bellec deleted a message.",
+     "conversation": "c_thomas",
+     "deletesMessage": "m_th_2203",
+     "opens": "message:m_th_2203"
+    }
+   ],
+   "wallpaper": "dusk",
+   "batteryPercent": 41
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_thomas",
+   "contact": "thomas",
+   "role": "The firm's freelance IT technician",
+   "age": 41,
+   "address": "Paris 12e — rue de Charenton",
+   "statement": "\"I haven't set foot in the office since Tuesday. Thursday night, I was home. My maintenance is scheduled for Saturday, everyone knows that.\"",
+   "verdict": "Thomas Bellec asked for Maëlle's code at 21:52, claiming his own no longer worked: the alarm log shows it was still working on Tuesday. At 22:31, he opened the office with that code and copied the Montreuil file from the server. At 23:05, he writes \"Sent. We're even.\" to the wrong person and deletes it a minute later. At 23:12, he rearms the alarm, still with Maëlle's code."
+  },
+  {
+   "id": "s_adrien",
+   "contact": "adrien",
+   "role": "Junior architect at the firm",
+   "age": 27,
+   "address": "Paris 19e — rue de Crimée",
+   "statement": "\"Thursday night, I was at a concert at La Cigale. I don't have an alarm code, and I don't have access to the final file.\"",
+   "alibi": "At 22:31, Adrien's phone photographs the stage at La Cigale, boulevard de Rochechouart: the photo he sends to the group at 22:34 is dated and located. At that same minute, the office alarm is disarmed, three kilometers away.",
+   "alibiEvidence": "e_adrien_alibi",
+   "trap": "He had an interview at Laurier & Fils on Tuesday, in the middle of deadline week, and he asked Maëlle to hide it. He was looking for a job, not a buyer.",
+   "verdict": "Adrien hid what he did on Tuesday afternoon: he was interviewing at Laurier & Fils. But on Thursday at 22:31, he was at La Cigale — his photo, taken in the hall at that very minute, places him there. He has neither an alarm code nor access to the final file."
+  },
+  {
+   "id": "s_sonia",
+   "contact": "sonia",
+   "role": "Cofounder of Atelier Varin",
+   "age": 52,
+   "address": "Paris 11e — rue Saint-Maur",
+   "statement": "\"I was in Lyon for a jury. I came back on the 21:04 TGV, arriving at 23:02 at Gare de Lyon. This competition was supposed to save the firm: why would I have given it away?\"",
+   "alibi": "Her ticket, forwarded to Maëlle for the expense report, was checked on board TGV 6694 at 21:37. The train left Lyon at 21:04 and only reaches Gare de Lyon at 23:02: at 22:31, Sonia was between Lyon and Paris.",
+   "alibiEvidence": "e_sonia_alibi",
+   "trap": "The firm is short of money, the bank refuses it a line of credit and she hides it from the team: you could think she had sold the project. Yet without this competition, it's her firm that closes.",
+   "verdict": "Sonia was hiding the firm's troubles, but she had everything to lose from this leak. On Thursday at 22:31, she was on TGV 6694, ticket checked at 21:37, far from rue de la Folie-Méricourt."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_code_request",
+   "title": "\"Can you give me the alarm code again?\"",
+   "importance": "key",
+   "suspects": [
+    "s_thomas"
+   ],
+   "refs": [
+    "message:m_th_2152"
+   ],
+   "meaning": "On Thursday at 21:52, Thomas asks for Maëlle's alarm code for \"maintenance tonight\". She gives it to him at 22:01. Nobody else, in the whole phone, knows that code that night."
+  },
+  {
+   "id": "e_alarm_2231",
+   "title": "22:31: Maëlle's code, without Maëlle",
+   "importance": "key",
+   "suspects": [
+    "s_thomas"
+   ],
+   "refs": [
+    "mail:mail_alarm_log",
+    "photoInfo:p_vincennes_2230"
+   ],
+   "meaning": "Veilleur's log shows Maëlle's code 03 at 22:31 (disarmed), 22:33 (the server room) and 23:12 (rearmed). At 22:30, Maëlle photographs her sister's cake in Vincennes. She isn't the one who typed the code: it's the person she gave it to. And Thomas's code, which \"didn't work anymore\", was still working on Tuesday."
+  },
+  {
+   "id": "e_deleted_sent",
+   "title": "\"Sent. We're even.\"",
+   "importance": "key",
+   "suspects": [
+    "s_thomas"
+   ],
+   "refs": [
+    "message:m_th_2305"
+   ],
+   "meaning": "At 23:05, while the office is open, Thomas writes \"Sent. We're even.\" to Maëlle — a message meant for someone else — and deletes it at 23:06. It was in the Trash. Seven minutes after the message, the alarm is rearmed."
+  },
+  {
+   "id": "e_maintenance_saturday",
+   "title": "The maintenance scheduled for Saturday",
+   "importance": "supporting",
+   "suspects": [
+    "s_thomas"
+   ],
+   "anyOf": true,
+   "refs": [
+    "mail:mail_thomas_maintenance",
+    "calendar:cal_maintenance",
+    "message:m_th_009"
+   ],
+   "meaning": "Thomas himself had set the job for Saturday the 10th, from 9:00 to 12:00, with the office closed. Thursday's \"maintenance tonight\" wasn't scheduled anywhere."
+  },
+  {
+   "id": "e_adrien_alibi",
+   "title": "The La Cigale photo",
+   "importance": "supporting",
+   "suspects": [
+    "s_adrien"
+   ],
+   "refs": [
+    "photoInfo:p_adrien_cigale"
+   ],
+   "meaning": "The photo Adrien sent at 22:34 was taken at 22:31, at La Cigale (Paris 18e), with his own phone. At that minute, the office alarm is disarmed in the 11e."
+  },
+  {
+   "id": "e_sonia_alibi",
+   "title": "Sonia's ticket",
+   "importance": "supporting",
+   "suspects": [
+    "s_sonia"
+   ],
+   "anyOf": true,
+   "refs": [
+    "mail:mail_eticket",
+    "message:m_at_035"
+   ],
+   "meaning": "TGV 6694, Lyon Part-Dieu 21:04 → Paris Gare de Lyon 23:02, ticket checked on board at 21:37. At 22:31, Sonia was on the train."
+  },
+  {
+   "id": "f_adrien_interview",
+   "title": "The interview at Laurier & Fils",
+   "importance": "falseLead",
+   "suspects": [
+    "s_adrien"
+   ],
+   "anyOf": true,
+   "refs": [
+    "message:m_ad_laurier",
+    "message:m_in_laurier",
+    "calendar:cal_adrien_absent"
+   ],
+   "meaning": "Adrien did have an interview with the competitor on Tuesday, and he hid it. He was looking for a job for January. He doesn't have an alarm code, and Thursday night he was at La Cigale."
+  },
+  {
+   "id": "f_sonia_money",
+   "title": "The bank says no",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sonia"
+   ],
+   "anyOf": true,
+   "refs": [
+    "message:m_so_banque",
+    "mail:mail_banque"
+   ],
+   "meaning": "The firm is out of money and Sonia is hiding it. But that's precisely why she needed to win Montreuil: the leak ruins her."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start with the alarm log sent on Friday morning, in Mail: at what time, and with which code, was the office opened Thursday night? Then find out where Maëlle was at that time.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Put the time in the log next to a photo taken Thursday night, then reread the messages from 21:00 to 23:00: did someone need that code? Think about what was deleted, too.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "A message at 21:52 asks for the code, and a message deleted at 23:06 is waiting in the Trash. Recover it and compare it with the time the alarm was rearmed.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 200
+  }
+ ],
+ "minimalPath": [
+  "e_code_request",
+  "e_alarm_2231",
+  "e_deleted_sent"
+ ],
+ "solution": {
+  "culprit": "s_thomas",
+  "headline": "Thomas Bellec entered the office with Maëlle's code.",
+  "summary": "He asked her for her code at 21:52. At 22:31, that code opened the office while Maëlle was in Vincennes. At 23:05, he was writing \"Sent.\"",
+  "reveal": [
+   {
+    "at": "2026-10-05 17:20",
+    "text": "Thomas himself schedules the server maintenance for Saturday the 10th, from 9:00 to 12:00",
+    "evidence": "e_maintenance_saturday"
+   },
+   {
+    "at": "2026-10-06 14:00",
+    "text": "Adrien has an interview at Laurier & Fils and hides it",
+    "evidence": "f_adrien_interview"
+   },
+   {
+    "at": "2026-10-08 19:52",
+    "text": "Maëlle closes the office and arms the alarm with her code",
+    "evidence": "e_alarm_2231"
+   },
+   {
+    "at": "2026-10-08 21:04",
+    "text": "Sonia leaves Lyon Part-Dieu by TGV; ticket checked at 21:37",
+    "evidence": "e_sonia_alibi"
+   },
+   {
+    "at": "2026-10-08 21:52",
+    "text": "\"Server maintenance tonight, can you give me the alarm code again? Mine doesn't work anymore.\"",
+    "evidence": "e_code_request"
+   },
+   {
+    "at": "2026-10-08 22:01",
+    "text": "From Vincennes, Maëlle gives her code: \"Rearm it when you leave.\"",
+    "evidence": "e_code_request"
+   },
+   {
+    "at": "2026-10-08 22:30",
+    "text": "Maëlle photographs her sister's cake, rue du Midi, in Vincennes",
+    "evidence": "e_alarm_2231"
+   },
+   {
+    "at": "2026-10-08 22:31",
+    "text": "The office alarm is disarmed with Maëlle's code 03; Adrien photographs the stage at La Cigale",
+    "evidence": "e_adrien_alibi"
+   },
+   {
+    "at": "2026-10-08 22:33",
+    "text": "The detector in the utility room, where the server is, goes off",
+    "evidence": "e_alarm_2231"
+   },
+   {
+    "at": "2026-10-08 23:05",
+    "text": "\"Sent. We're even.\" — sent to Maëlle by mistake, deleted at 23:06",
+    "evidence": "e_deleted_sent"
+   },
+   {
+    "at": "2026-10-08 23:12",
+    "text": "The alarm is rearmed, still with Maëlle's code",
+    "evidence": "e_alarm_2231"
+   },
+   {
+    "at": "2026-10-09 09:00",
+    "text": "Laurier & Fils submits a project almost identical to Atelier Varin's"
+   }
+  ],
+  "story": [
+   "Since 2025, Thomas Bellec has owed 12,000 euros to Olivier Laurier, who had lent him enough to save his small company back when he still worked for Laurier & Fils. In September, Laurier offers to erase the debt. In exchange: Atelier Varin's file for the Montreuil media library, which exists only on the firm's server.",
+   "Thomas has his own alarm code, but Veilleur's log records every code. He set the maintenance for Saturday himself. On Thursday night, he knows that the internal deadline has been met and that Sonia is in Lyon. At 21:52, he writes to Maëlle that his code \"doesn't work anymore\". Sitting at her sister's table, Maëlle gives him hers at 22:01, asking him to rearm the alarm when he leaves.",
+   "At 22:31, the office alarm is disarmed with Maëlle's code. One minute earlier, Maëlle was photographing Juliette's cake in Vincennes, six kilometers away. At 22:33, the detector in the utility room lights up: Thomas is copying the MONTREUIL_FINAL folder.",
+   "At 23:05, he writes \"Sent. We're even.\" — to Maëlle, instead of Olivier Laurier. He deletes it a minute later, but the message stays in the phone's Trash. At 23:12, he rearms the alarm, with Maëlle's code once again.",
+   "On Friday at 9:00, Laurier & Fils submits an almost identical project. When Sonia asks her where she was, Maëlle doesn't mention Thomas's text: giving out her code is against the firm's rules, and she is afraid. She hands her phone over to the BEN, with her consent. The messages say the rest."
+  ]
+ }
+}

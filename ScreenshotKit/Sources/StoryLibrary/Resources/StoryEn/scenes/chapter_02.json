@@ -1,0 +1,1833 @@
+{
+ "scenes": [
+  {
+   "id": "S02-01",
+   "title": "Open space",
+   "location": "ENV_BEN_OPENSPACE",
+   "place": "BEN · OPEN SPACE · 08:15",
+   "participants": [
+    "player",
+    "ines",
+    "aubrac"
+   ],
+   "beats": [
+    {
+     "kind": "place",
+     "actor": "ines",
+     "anchor": "ines_desk"
+    },
+    {
+     "kind": "place",
+     "actor": "aubrac",
+     "anchor": "aubrac_desk"
+    },
+    {
+     "kind": "place",
+     "actor": "player",
+     "anchor": "entry"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_os_wide",
+      "subject": "player"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "sound",
+     "sound": "door_glass"
+    },
+    {
+     "kind": "move",
+     "actor": "player",
+     "anchor": "aisle"
+    },
+    {
+     "kind": "sound",
+     "sound": "steps_lino"
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "sound",
+     "sound": "phone_distant"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2.5
+    },
+    {
+     "kind": "animate",
+     "actor": "ines",
+     "animation": "typing"
+    },
+    {
+     "kind": "sound",
+     "sound": "keyboard"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_ines",
+      "subject": "ines"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 3.5
+    },
+    {
+     "kind": "move",
+     "actor": "player",
+     "anchor": "ines_side"
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_hello"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "face",
+     "actor": "ines",
+     "target": "player"
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_extracted"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_aubrac_desk",
+      "subject": "aubrac"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "a_new"
+    },
+    {
+     "kind": "face",
+     "actor": "aubrac",
+     "target": "player"
+    },
+    {
+     "kind": "animate",
+     "actor": "aubrac",
+     "animation": "cross_arms"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_aubrac_turn",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "a_marseille"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_ines",
+      "subject": "ines"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_varin"
+    },
+    {
+     "kind": "sound",
+     "sound": "paper_slide"
+    },
+    {
+     "kind": "animate",
+     "actor": "ines",
+     "animation": "put_down"
+    },
+    {
+     "kind": "show",
+     "target": "alarm_log"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_os_log",
+      "prop": "alarm_log",
+      "move": "pushIn"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_alarm"
+    },
+    {
+     "kind": "face",
+     "actor": "player",
+     "target": "aubrac"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "overShoulder",
+      "camera": "cam_os_ots_aubrac",
+      "subject": "player",
+      "other": "aubrac"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "a_question"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_ines",
+      "subject": "ines"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_lacaze"
+    },
+    {
+     "kind": "animate",
+     "actor": "ines",
+     "animation": "typing"
+    },
+    {
+     "kind": "move",
+     "actor": "player",
+     "anchor": "aisle"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_os_wide",
+      "subject": "player"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 3
+    },
+    {
+     "kind": "exit",
+     "actor": "player",
+     "anchor": "entry"
+    },
+    {
+     "kind": "sound",
+     "sound": "door_glass"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "transition",
+     "style": "fade",
+     "seconds": 1.3
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "i_hello",
+     "speaker": "ines",
+     "text": "You're {player.lastName}. Two seconds.",
+     "emotion": "neutral",
+     "animation": "typing"
+    },
+    {
+     "id": "i_extracted",
+     "speaker": "ines",
+     "text": "Maëlle Rocher's phone. Extracted Saturday, full copy.",
+     "emotion": "neutral",
+     "next": "i_rule"
+    },
+    {
+     "id": "i_rule",
+     "speaker": "ines",
+     "text": "Nobody touches a seized phone before I do. Not even Lacaze.",
+     "emotion": "amused",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_os_ines_cu",
+      "subject": "ines"
+     }
+    },
+    {
+     "id": "a_new",
+     "speaker": "aubrac",
+     "text": "So you're Lacaze's new recruit.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "a_marseille",
+     "speaker": "aubrac",
+     "text": "One case in Marseille, and they're already giving you this one.",
+     "emotion": "tired"
+    },
+    {
+     "id": "i_varin",
+     "speaker": "ines",
+     "text": "Atelier Varin. Architects, rue de la Folie-Méricourt, in the 11th.",
+     "emotion": "neutral",
+     "next": "i_contest"
+    },
+    {
+     "id": "i_contest",
+     "speaker": "ines",
+     "text": "A public competition: the Montreuil media library. Their file was due out Friday before noon.",
+     "emotion": "neutral",
+     "next": "a_laurier"
+    },
+    {
+     "id": "a_laurier",
+     "speaker": "aubrac",
+     "text": "Friday at nine o'clock, a competitor submits almost the same project. Laurier & Fils.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_aubrac_turn",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "id": "i_alarm",
+     "speaker": "ines",
+     "text": "The alarm log. Thursday, 22:31: the code belongs to Maëlle Rocher, the office manager.",
+     "emotion": "neutral",
+     "next": "i_denies"
+    },
+    {
+     "id": "i_denies",
+     "speaker": "ines",
+     "text": "She says she wasn't there. She gave us her phone herself.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_ines",
+      "subject": "ines"
+     }
+    },
+    {
+     "id": "a_question",
+     "speaker": "aubrac",
+     "text": "A few minutes on her phone, and you'll tell us who opened that door?",
+     "emotion": "tense",
+     "choices": [
+      {
+       "id": "c02_promise",
+       "text": "Yes. With the evidence.",
+       "kind": "relational",
+       "remember": "You promised Aubrac a name before you had even opened the phone.",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_os_ots_aubrac",
+        "subject": "player",
+        "other": "aubrac"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_promised"
+        },
+        {
+         "kind": "respect",
+         "npc": "aubrac",
+         "amount": 1
+        }
+       ],
+       "next": "p_promise"
+      },
+      {
+       "id": "c02_phone",
+       "text": "I'll tell you what the phone says.",
+       "kind": "relational",
+       "remember": "You told Aubrac the phone would speak for you.",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_os_ots_aubrac",
+        "subject": "player",
+        "other": "aubrac"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_phone_speaks"
+        },
+        {
+         "kind": "trust",
+         "npc": "ines",
+         "amount": 1
+        }
+       ],
+       "next": "p_phone"
+      },
+      {
+       "id": "c02_quiet",
+       "text": "Say nothing",
+       "kind": "narrative",
+       "silent": true,
+       "pause": 2,
+       "remember": "You let Aubrac doubt, without answering him.",
+       "shot": {
+        "kind": "closeUp",
+        "camera": "cam_os_aubrac_cu",
+        "subject": "aubrac"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_silent_aubrac"
+        }
+       ],
+       "next": "a_quiet"
+      }
+     ]
+    },
+    {
+     "id": "p_promise",
+     "speaker": "player",
+     "text": "Yes. With the evidence.",
+     "next": "a_note"
+    },
+    {
+     "id": "a_note",
+     "speaker": "aubrac",
+     "text": "Then I'm noting the time.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_os_aubrac_cu",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "id": "p_phone",
+     "speaker": "player",
+     "text": "I'll tell you what the phone says.",
+     "next": "i_good"
+    },
+    {
+     "id": "i_good",
+     "speaker": "ines",
+     "text": "Good answer.",
+     "emotion": "amused",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_os_ines_cu",
+      "subject": "ines"
+     },
+     "next": "a_shrug"
+    },
+    {
+     "id": "a_shrug",
+     "speaker": "aubrac",
+     "text": "A phone says whatever you want to read in it.",
+     "emotion": "neutral",
+     "animation": "shrug",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_os_aubrac_turn",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "id": "a_quiet",
+     "speaker": "aubrac",
+     "text": "At least you're not promising anything.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "i_lacaze",
+     "speaker": "ines",
+     "text": "I've put it back under seal. Lacaze is waiting for you, office 312.",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "S02-02",
+   "title": "File C02-A",
+   "location": "ENV_BEN_OFFICE_LACAZE",
+   "place": "BEN · OFFICE 312 · 08:40",
+   "participants": [
+    "player",
+    "lacaze"
+   ],
+   "beats": [
+    {
+     "kind": "ambience",
+     "sound": "ben_office_dawn"
+    },
+    {
+     "kind": "place",
+     "actor": "lacaze",
+     "anchor": "lac_window"
+    },
+    {
+     "kind": "place",
+     "actor": "player",
+     "anchor": "door_in"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_lac_door",
+      "subject": "lacaze"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "sound",
+     "sound": "door_glass"
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_enter"
+    },
+    {
+     "kind": "move",
+     "actor": "player",
+     "anchor": "visitor"
+    },
+    {
+     "kind": "wait",
+     "seconds": 1.5
+    },
+    {
+     "kind": "move",
+     "actor": "lacaze",
+     "anchor": "lac_desk"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_lac_wide",
+      "subject": "lacaze"
+     }
+    },
+    {
+     "kind": "sound",
+     "sound": "chair"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_lac_ms",
+      "subject": "lacaze"
+     }
+    },
+    {
+     "kind": "animate",
+     "actor": "lacaze",
+     "animation": "read"
+    },
+    {
+     "kind": "sound",
+     "sound": "page"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_heard_promise"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_lac_cu",
+      "subject": "lacaze"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_plans"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_lac_ms",
+      "subject": "lacaze"
+     }
+    },
+    {
+     "kind": "sound",
+     "sound": "drawer"
+    },
+    {
+     "kind": "animate",
+     "actor": "lacaze",
+     "animation": "take"
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_c01_defiant"
+    },
+    {
+     "kind": "wait",
+     "seconds": 1
+    },
+    {
+     "kind": "show",
+     "target": "case_folder_c02"
+    },
+    {
+     "kind": "animate",
+     "actor": "lacaze",
+     "animation": "put_down"
+    },
+    {
+     "kind": "sound",
+     "sound": "paper_slide"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_lac_desk_top",
+      "prop": "case_folder_c02"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_varin"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "overShoulder",
+      "camera": "cam_lac_os",
+      "subject": "player",
+      "other": "lacaze"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_maelle"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_lac_player_cu",
+      "subject": "player"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "sound",
+     "sound": "plastic_bag"
+    },
+    {
+     "kind": "animate",
+     "actor": "lacaze",
+     "animation": "handover"
+    },
+    {
+     "kind": "show",
+     "target": "evidence_bag"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_lac_desk_top",
+      "prop": "evidence_bag",
+      "move": "pushIn"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "l_seal"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "l_enter",
+     "speaker": "lacaze",
+     "text": "Come in. Sit down.",
+     "emotion": "tired"
+    },
+    {
+     "id": "l_heard_promise",
+     "speaker": "lacaze",
+     "text": "Aubrac told me you promised him a name.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c02_promised"
+     },
+     "next": "l_heard_phone"
+    },
+    {
+     "id": "l_heard_phone",
+     "speaker": "lacaze",
+     "text": "Inès says you listen. She doesn't say that about anyone.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c02_phone_speaks"
+     },
+     "next": "l_heard_quiet"
+    },
+    {
+     "id": "l_heard_quiet",
+     "speaker": "lacaze",
+     "text": "Aubrac says you don't answer. Around here, that's not a flaw.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c02_silent_aubrac"
+     }
+    },
+    {
+     "id": "l_plans",
+     "speaker": "lacaze",
+     "text": "Architect's plans. No death, no blood.",
+     "emotion": "tired",
+     "next": "l_money"
+    },
+    {
+     "id": "l_money",
+     "speaker": "lacaze",
+     "text": "But a public competition, and months of work gone in one night.",
+     "emotion": "neutral",
+     "next": "l_questions"
+    },
+    {
+     "id": "l_questions",
+     "speaker": "lacaze",
+     "text": "Any questions?",
+     "emotion": "neutral",
+     "choices": [
+      {
+       "id": "c02_why",
+       "text": "Why the BEN, for some plans?",
+       "kind": "cosmetic",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_lac_os",
+        "subject": "player",
+        "other": "lacaze"
+       },
+       "next": "p_why"
+      },
+      {
+       "id": "c02_none",
+       "text": "None.",
+       "kind": "cosmetic",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_lac_os",
+        "subject": "player",
+        "other": "lacaze"
+       },
+       "next": "p_none"
+      },
+      {
+       "id": "c02_q_silent",
+       "text": "Say nothing",
+       "kind": "cosmetic",
+       "silent": true,
+       "pause": 2,
+       "shot": {
+        "kind": "closeUp",
+        "camera": "cam_lac_cu",
+        "subject": "lacaze"
+       }
+      }
+     ]
+    },
+    {
+     "id": "p_why",
+     "speaker": "player",
+     "text": "Why the BEN, for some plans?",
+     "next": "l_why"
+    },
+    {
+     "id": "l_why",
+     "speaker": "lacaze",
+     "text": "Because the only evidence is in a phone.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_lac_cu",
+      "subject": "lacaze"
+     },
+     "next": "l_why_2"
+    },
+    {
+     "id": "l_why_2",
+     "speaker": "lacaze",
+     "text": "And phones, around here, we know how to read them.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "p_none",
+     "speaker": "player",
+     "text": "None.",
+     "next": "l_fine"
+    },
+    {
+     "id": "l_fine",
+     "speaker": "lacaze",
+     "text": "Good.",
+     "emotion": "neutral",
+     "animation": "nod",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_lac_cu",
+      "subject": "lacaze"
+     }
+    },
+    {
+     "id": "l_c01_defiant",
+     "speaker": "lacaze",
+     "text": "You asked me if I would have chosen you. I still don't know.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c01_defiant"
+     },
+     "next": "l_c01_dutiful"
+    },
+    {
+     "id": "l_c01_dutiful",
+     "speaker": "lacaze",
+     "text": "You promised me you'd do the work. Here's some.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c01_dutiful"
+     },
+     "next": "l_c01_silent"
+    },
+    {
+     "id": "l_c01_silent",
+     "speaker": "lacaze",
+     "text": "You still don't talk much. Save that for the witnesses.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c01_silent"
+     }
+    },
+    {
+     "id": "l_varin",
+     "speaker": "lacaze",
+     "text": "Complaint from Sonia Varin, the cofounder. Filed Friday at noon.",
+     "emotion": "neutral",
+     "next": "l_three"
+    },
+    {
+     "id": "l_three",
+     "speaker": "lacaze",
+     "text": "Three names in the file. And an alarm code that didn't belong to any of them.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "l_maelle",
+     "speaker": "lacaze",
+     "text": "Maëlle Rocher handed us her phone on Friday, at fifteen hundred. Of her own free will.",
+     "emotion": "neutral",
+     "next": "l_not_yet"
+    },
+    {
+     "id": "l_not_yet",
+     "speaker": "lacaze",
+     "text": "Nobody is accusing her. For now.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "l_seal",
+     "speaker": "lacaze",
+     "text": "You'll sign the evidence register on your way out.",
+     "emotion": "neutral",
+     "next": "l_phone"
+    },
+    {
+     "id": "l_phone",
+     "speaker": "lacaze",
+     "text": "Maëlle Rocher's phone. It's yours.",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "S02-03",
+   "title": "Interview room",
+   "location": "ENV_BEN_INTERROGATION",
+   "place": "BEN · INTERVIEW ROOM · 19:40",
+   "participants": [
+    "player",
+    "aubrac",
+    "ines"
+   ],
+   "beats": [
+    {
+     "kind": "place",
+     "actor": "aubrac",
+     "anchor": "suspect"
+    },
+    {
+     "kind": "place",
+     "actor": "ines",
+     "anchor": "mirror_side"
+    },
+    {
+     "kind": "place",
+     "actor": "player",
+     "anchor": "door_in"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_int_wide",
+      "subject": "aubrac"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "animate",
+     "actor": "aubrac",
+     "animation": "read"
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "animate",
+     "actor": "ines",
+     "animation": "gesture"
+    },
+    {
+     "kind": "hide",
+     "target": "red_light"
+    },
+    {
+     "kind": "sound",
+     "sound": "door_close"
+    },
+    {
+     "kind": "move",
+     "actor": "player",
+     "anchor": "investigator"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "sound",
+     "sound": "chair"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "overShoulder",
+      "camera": "cam_int_os_suspect",
+      "subject": "player",
+      "other": "aubrac"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "a_solved"
+    },
+    {
+     "kind": "animate",
+     "actor": "aubrac",
+     "animation": "put_down"
+    },
+    {
+     "kind": "show",
+     "target": "pv_bellec"
+    },
+    {
+     "kind": "sound",
+     "sound": "paper_slide"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_int_table",
+      "prop": "pv_bellec"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_ines",
+      "subject": "ines"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_quits"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_ines",
+      "subject": "ines"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "i_maelle"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "overShoulder",
+      "camera": "cam_int_os_suspect",
+      "subject": "player",
+      "other": "aubrac"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "a_write"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_mirror",
+      "subject": "player"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 2
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_ms",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "a_sleep"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_int_wide",
+      "subject": "aubrac"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "animate",
+     "actor": "player",
+     "animation": "stand"
+    },
+    {
+     "kind": "exit",
+     "actor": "player",
+     "anchor": "door_in"
+    },
+    {
+     "kind": "sound",
+     "sound": "door_close"
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "transition",
+     "style": "fade",
+     "seconds": 1.3
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "a_solved",
+     "speaker": "aubrac",
+     "text": "Bellec talked. Your report held up.",
+     "emotion": "neutral",
+     "condition": {
+      "lastCaseSolved": true
+     },
+     "next": "a_unsolved"
+    },
+    {
+     "id": "a_unsolved",
+     "speaker": "aubrac",
+     "text": "Your report named someone else. Inès went back through the trash after you.",
+     "emotion": "tired",
+     "condition": {
+      "lastCaseSolved": false
+     },
+     "next": "a_unsolved_2"
+    },
+    {
+     "id": "a_unsolved_2",
+     "speaker": "aubrac",
+     "text": "Bellec came in at fifteen hundred. He talked.",
+     "emotion": "neutral",
+     "condition": {
+      "lastCaseSolved": false
+     },
+     "next": "a_promise_ok"
+    },
+    {
+     "id": "a_promise_ok",
+     "speaker": "aubrac",
+     "text": "I had noted the time. Your name got here on time.",
+     "emotion": "neutral",
+     "condition": {
+      "flag": "c02_promised",
+      "lastCaseSolved": true
+     },
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_int_cu",
+      "subject": "aubrac"
+     },
+     "next": "a_promise_ko"
+    },
+    {
+     "id": "a_promise_ko",
+     "speaker": "aubrac",
+     "text": "I had noted the time. It wasn't the right name.",
+     "emotion": "tired",
+     "condition": {
+      "flag": "c02_promised",
+      "lastCaseSolved": false
+     },
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_int_cu",
+      "subject": "aubrac"
+     },
+     "next": "a_debt"
+    },
+    {
+     "id": "a_debt",
+     "speaker": "aubrac",
+     "text": "Twelve thousand euros. He'd owed them to Olivier Laurier since last year.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_ms",
+      "subject": "aubrac"
+     },
+     "next": "a_deal"
+    },
+    {
+     "id": "a_deal",
+     "speaker": "aubrac",
+     "text": "Laurier offered to erase the debt. In exchange for the Montreuil file.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "i_quits",
+     "speaker": "ines",
+     "text": "\"We're even.\" That was for Laurier. He sent it to Maëlle.",
+     "emotion": "neutral",
+     "next": "a_deleted"
+    },
+    {
+     "id": "a_deleted",
+     "speaker": "aubrac",
+     "text": "A minute later, he was deleting it. He thought that was enough.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_ms",
+      "subject": "aubrac"
+     },
+     "next": "i_always"
+    },
+    {
+     "id": "i_always",
+     "speaker": "ines",
+     "text": "They all think so.",
+     "emotion": "amused",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_int_ines_cu",
+      "subject": "ines"
+     }
+    },
+    {
+     "id": "i_maelle",
+     "speaker": "ines",
+     "text": "Maëlle Rocher confirmed it. She gave him her code, then she kept quiet.",
+     "emotion": "tired",
+     "next": "i_afraid"
+    },
+    {
+     "id": "i_afraid",
+     "speaker": "ines",
+     "text": "Giving out your code is forbidden at the firm. She was afraid for her job.",
+     "emotion": "tired"
+    },
+    {
+     "id": "a_write",
+     "speaker": "aubrac",
+     "text": "She gave her code to a man who was lying. Do we put that in the summary?",
+     "emotion": "tense",
+     "choices": [
+      {
+       "id": "c02_write",
+       "text": "Yes. She gave her code.",
+       "kind": "relational",
+       "remember": "You had it put in writing that Maëlle Rocher had given out her code.",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_int_os_suspect",
+        "subject": "player",
+        "other": "aubrac"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_maelle_written"
+        },
+        {
+         "kind": "respect",
+         "npc": "aubrac",
+         "amount": 1
+        }
+       ],
+       "next": "p_write"
+      },
+      {
+       "id": "c02_spare",
+       "text": "She got played. That's what we write.",
+       "kind": "relational",
+       "remember": "You wrote that Maëlle Rocher had been played.",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_int_os_suspect",
+        "subject": "player",
+        "other": "aubrac"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_maelle_spared"
+        },
+        {
+         "kind": "trust",
+         "npc": "ines",
+         "amount": 1
+        }
+       ],
+       "next": "p_spare"
+      },
+      {
+       "id": "c02_maelle_silent",
+       "text": "Say nothing",
+       "kind": "narrative",
+       "silent": true,
+       "pause": 2,
+       "remember": "You said nothing when Aubrac brought up Maëlle Rocher.",
+       "shot": {
+        "kind": "closeUp",
+        "camera": "cam_int_cu",
+        "subject": "aubrac"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_maelle_silent"
+        }
+       ],
+       "next": "a_facts"
+      }
+     ]
+    },
+    {
+     "id": "p_write",
+     "speaker": "player",
+     "text": "Yes. She gave her code.",
+     "next": "a_procedure"
+    },
+    {
+     "id": "a_procedure",
+     "speaker": "aubrac",
+     "text": "That's procedure. The prosecutor will sort it out.",
+     "emotion": "neutral",
+     "animation": "nod",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_int_cu",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "id": "p_spare",
+     "speaker": "player",
+     "text": "She got played. That's what we write.",
+     "next": "i_thanks"
+    },
+    {
+     "id": "i_thanks",
+     "speaker": "ines",
+     "text": "Thank you.",
+     "emotion": "warm",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_int_ines_cu",
+      "subject": "ines"
+     },
+     "next": "a_both"
+    },
+    {
+     "id": "a_both",
+     "speaker": "aubrac",
+     "text": "We'll write both. The prosecutor will choose.",
+     "emotion": "tired",
+     "animation": "shrug",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_int_ms",
+      "subject": "aubrac"
+     }
+    },
+    {
+     "id": "a_facts",
+     "speaker": "aubrac",
+     "text": "Then I'll write the facts. Nothing else.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "a_sleep",
+     "speaker": "aubrac",
+     "text": "Go home and sleep, {player.lastName}. Lacaze will read all this tomorrow.",
+     "emotion": "tired"
+    }
+   ]
+  },
+  {
+   "id": "S02-04",
+   "title": "Archives",
+   "location": "ENV_BEN_ARCHIVES",
+   "place": "BEN · ARCHIVES · 20:10",
+   "participants": [
+    "player",
+    "colette"
+   ],
+   "beats": [
+    {
+     "kind": "place",
+     "actor": "colette",
+     "anchor": "colette_desk"
+    },
+    {
+     "kind": "place",
+     "actor": "player",
+     "anchor": "entry"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_arc_table",
+      "subject": "colette"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "animate",
+     "actor": "colette",
+     "animation": "read"
+    },
+    {
+     "kind": "sound",
+     "sound": "neon_buzz"
+    },
+    {
+     "kind": "sound",
+     "sound": "steps_lino"
+    },
+    {
+     "kind": "move",
+     "actor": "player",
+     "anchor": "table_other"
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "face",
+     "actor": "colette",
+     "target": "player"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_arc_colette",
+      "subject": "colette"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_closing"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "overShoulder",
+      "camera": "cam_arc_os_desk",
+      "subject": "player",
+      "other": "colette"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_show"
+    },
+    {
+     "kind": "animate",
+     "actor": "player",
+     "animation": "put_down"
+    },
+    {
+     "kind": "sound",
+     "sound": "paper_slide"
+    },
+    {
+     "kind": "show",
+     "target": "mail_print"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_arc_desk_top",
+      "prop": "mail_print",
+      "move": "pushIn"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 3
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_arc_colette",
+      "subject": "colette"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "animate",
+     "actor": "colette",
+     "animation": "read"
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_reads"
+    },
+    {
+     "kind": "wait",
+     "seconds": 2.5
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_114"
+    },
+    {
+     "kind": "animate",
+     "actor": "colette",
+     "animation": "stand"
+    },
+    {
+     "kind": "move",
+     "actor": "colette",
+     "anchor": "aisle"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "wide",
+      "camera": "cam_arc_aisle",
+      "subject": "colette"
+     }
+    },
+    {
+     "kind": "sound",
+     "sound": "steps_lino"
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "wait",
+     "seconds": 2.5
+    },
+    {
+     "kind": "animate",
+     "actor": "colette",
+     "animation": "take"
+    },
+    {
+     "kind": "sound",
+     "sound": "paper_slide"
+    },
+    {
+     "kind": "wait",
+     "seconds": 1.5
+    },
+    {
+     "kind": "move",
+     "actor": "colette",
+     "anchor": "table"
+    },
+    {
+     "kind": "sound",
+     "sound": "steps_lino"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_arc_player",
+      "subject": "player"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 4
+    },
+    {
+     "kind": "show",
+     "target": "box_114"
+    },
+    {
+     "kind": "animate",
+     "actor": "colette",
+     "animation": "put_down"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_arc_box",
+      "prop": "box_114"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "wait",
+     "seconds": 2.5
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "overShoulder",
+      "camera": "cam_arc_os_table",
+      "subject": "player",
+      "other": "colette"
+     }
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_request"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "medium",
+      "camera": "cam_arc_player",
+      "subject": "player"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 2.5
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_arc_colette_cu",
+      "subject": "colette"
+     },
+     "keyframe": true
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_nobody"
+    },
+    {
+     "kind": "animate",
+     "actor": "colette",
+     "animation": "take"
+    },
+    {
+     "kind": "dialogue",
+     "node": "c_light"
+    },
+    {
+     "kind": "camera",
+     "shot": {
+      "kind": "focusObject",
+      "camera": "cam_arc_box",
+      "prop": "box_114",
+      "move": "pushIn"
+     }
+    },
+    {
+     "kind": "wait",
+     "seconds": 3,
+     "silence": true
+    },
+    {
+     "kind": "effect",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "c02_box_114"
+      }
+     ]
+    },
+    {
+     "kind": "transition",
+     "style": "fade",
+     "seconds": 1.3
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c_closing",
+     "speaker": "colette",
+     "text": "I was just closing.",
+     "emotion": "tired",
+     "next": "c_moreau"
+    },
+    {
+     "id": "c_moreau",
+     "speaker": "colette",
+     "text": "The Moreau file, that was you. I put it away last week.",
+     "emotion": "warm"
+    },
+    {
+     "id": "c_show",
+     "speaker": "colette",
+     "text": "Show me.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "c_reads",
+     "speaker": "colette",
+     "text": "\"Closed case BEN-2019-114 — witness.\"",
+     "emotion": "neutral"
+    },
+    {
+     "id": "c_114",
+     "speaker": "colette",
+     "text": "One hundred fourteen.",
+     "emotion": "neutral",
+     "next": "c_where"
+    },
+    {
+     "id": "c_where",
+     "speaker": "colette",
+     "text": "Aisle F. I took it out again tonight.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "c_request",
+     "speaker": "colette",
+     "text": "A single sheet. Bellec swore he hadn't seen a thing. They believed him.",
+     "emotion": "neutral",
+     "choices": [
+      {
+       "id": "c02_ask_lacaze",
+       "text": "The Varin file should be added to it.",
+       "kind": "narrative",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_arc_os_table",
+        "subject": "player",
+        "other": "colette"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_archive_lacaze"
+        },
+        {
+         "kind": "trust",
+         "npc": "colette",
+         "amount": 1
+        }
+       ],
+       "next": "p_ask"
+      },
+      {
+       "id": "c02_only_exists",
+       "text": "I wanted to know if it existed.",
+       "kind": "narrative",
+       "shot": {
+        "kind": "overShoulder",
+        "camera": "cam_arc_os_table",
+        "subject": "player",
+        "other": "colette"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_archive_quiet"
+        }
+       ],
+       "next": "p_exists"
+      },
+      {
+       "id": "c02_archive_silent",
+       "text": "Say nothing",
+       "kind": "narrative",
+       "silent": true,
+       "pause": 2,
+       "shot": {
+        "kind": "closeUp",
+        "camera": "cam_arc_colette_cu",
+        "subject": "colette"
+       },
+       "effects": [
+        {
+         "kind": "flag",
+         "flag": "c02_archive_silent"
+        }
+       ],
+       "next": "c_aside"
+      }
+     ]
+    },
+    {
+     "id": "p_ask",
+     "speaker": "player",
+     "text": "The Varin file should be added to it.",
+     "next": "c_tomorrow"
+    },
+    {
+     "id": "c_tomorrow",
+     "speaker": "colette",
+     "text": "Lacaze signed earlier. He knew you'd come down.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_arc_colette_cu",
+      "subject": "colette"
+     }
+    },
+    {
+     "id": "p_exists",
+     "speaker": "player",
+     "text": "I wanted to know if it existed.",
+     "next": "c_exists"
+    },
+    {
+     "id": "c_exists",
+     "speaker": "colette",
+     "text": "It exists. And tonight, it comes in handy.",
+     "emotion": "neutral",
+     "shot": {
+      "kind": "closeUp",
+      "camera": "cam_arc_colette_cu",
+      "subject": "colette"
+     }
+    },
+    {
+     "id": "c_aside",
+     "speaker": "colette",
+     "text": "Yes. No comment needed.",
+     "emotion": "warm"
+    },
+    {
+     "id": "c_nobody",
+     "speaker": "colette",
+     "text": "Nobody had asked for it in seven years. You're the first.",
+     "emotion": "neutral"
+    },
+    {
+     "id": "c_light",
+     "speaker": "colette",
+     "text": "It was a light one. With your report, it isn't anymore.",
+     "emotion": "neutral",
+     "next": "c_end"
+    },
+    {
+     "id": "c_end",
+     "speaker": "colette",
+     "text": "This time, it's closed. Good night, {player.lastName}.",
+     "emotion": "warm"
+    }
+   ]
+  }
+ ]
+}

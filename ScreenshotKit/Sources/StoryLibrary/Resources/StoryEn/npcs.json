@@ -1,0 +1,114 @@
+{
+ "npcs": [
+  {
+   "id": "lacaze",
+   "firstName": "Bernard",
+   "lastName": "Lacaze",
+   "title": "Cdr.",
+   "role": "Commander",
+   "height": 1.88,
+   "build": 0.9,
+   "extras": [
+    "halfmoon_glasses",
+    "tie"
+   ],
+   "appearance": {
+    "presentation": "presentation_m",
+    "skinTone": "skin_02",
+    "face": "face_02",
+    "hairStyle": "hair_npc_receding",
+    "hairColor": "haircolor_06",
+    "beard": "beard_none",
+    "eyeColor": "eyes_05",
+    "outfit": "outfit_npc_lacaze"
+   },
+   "bio": "58. Runs the BEN. Thirty years in criminal investigation; says little, never raises his voice."
+  },
+  {
+   "id": "ines",
+   "firstName": "Inès",
+   "lastName": "Carvalho",
+   "title": "Analyst",
+   "role": "Digital analyst",
+   "height": 1.6,
+   "build": 0.92,
+   "extras": [
+    "lanyard",
+    "headset"
+   ],
+   "appearance": {
+    "presentation": "presentation_f",
+    "skinTone": "skin_03",
+    "face": "face_06",
+    "hairStyle": "hair_f01",
+    "hairColor": "haircolor_01",
+    "beard": "beard_none",
+    "eyeColor": "eyes_02",
+    "outfit": "outfit_npc_ines"
+   },
+   "bio": "31. Analyst at the extraction lab: nobody touches a seized phone before she does."
+  },
+  {
+   "id": "aubrac",
+   "firstName": "Marc",
+   "lastName": "Aubrac",
+   "title": "Sr. Insp.",
+   "role": "Senior inspector",
+   "height": 1.74,
+   "build": 1.15,
+   "appearance": {
+    "presentation": "presentation_m",
+    "skinTone": "skin_02",
+    "face": "face_04",
+    "hairStyle": "hair_m02",
+    "hairColor": "haircolor_06",
+    "beard": "beard_01",
+    "eyeColor": "eyes_01",
+    "outfit": "outfit_npc_aubrac"
+   },
+   "bio": "49. Senior inspector, skeptical on principle. A friendly rival."
+  },
+  {
+   "id": "colette",
+   "firstName": "Colette",
+   "lastName": "Vidal",
+   "title": "Archivist",
+   "role": "Archivist",
+   "height": 1.57,
+   "build": 0.85,
+   "extras": [
+    "glasses_chain"
+   ],
+   "appearance": {
+    "presentation": "presentation_f",
+    "skinTone": "skin_01",
+    "face": "face_01",
+    "hairStyle": "hair_npc_bob",
+    "hairColor": "haircolor_06",
+    "beard": "beard_none",
+    "eyeColor": "eyes_05",
+    "outfit": "outfit_npc_colette"
+   },
+   "bio": "63. The BEN's archivist since it was founded. Remembers every box."
+  },
+  {
+   "id": "agent_a",
+   "firstName": "Julien",
+   "lastName": "Roche",
+   "title": "Officer",
+   "role": "Officer",
+   "height": 1.78,
+   "appearance": {
+    "presentation": "presentation_m",
+    "skinTone": "skin_04",
+    "face": "face_03",
+    "hairStyle": "hair_m01",
+    "hairColor": "haircolor_02",
+    "beard": "beard_none",
+    "eyeColor": "eyes_01",
+    "outfit": "outfit_npc_agent"
+   },
+   "bio": "An officer from the open space."
+  }
+ ]
+}

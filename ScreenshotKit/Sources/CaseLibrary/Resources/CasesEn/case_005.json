@@ -1,0 +1,3496 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "DISAPPEARANCE",
+  "city": "Vercors",
+  "place": "Col de la Croix-Perrin",
+  "subject": "Solène Marchetti",
+  "subjectLabel": "MISSING PERSON",
+  "subjectAge": 34,
+  "subjectContact": "me",
+  "lastContact": "2026-11-27 23:10"
+ },
+ "schemaVersion": 1,
+ "id": "case_005",
+ "number": 5,
+ "title": "NIGHT ROAD",
+ "tagline": "Engine running, door open. Nobody.",
+ "synopsis": [
+  "Friday, November 27, 23:48. On the road to the Croix-Perrin pass, in the Vercors mountains, a snowplow driver finds a car stopped on the roadside: hazard lights on, engine running, door open.",
+  "The driver, Solène Marchetti, 34, a journalist at L'Écho des Alpes, has disappeared. Her phone was on the passenger seat. For months, she had been investigating the expansion of a quarry.",
+  "Five people had a reason to cross her path that night. Fog has settled over the plateau. Time is running out."
+ ],
+ "objective": "Identify the person who asked Solène to meet at the pass.",
+ "briefing": {
+  "seconds": 13,
+  "audio": "brief_005_lacaze",
+  "text": "It's Lacaze. It's freezing up there, and they're still searching, with flashlights. Thirty years I've been doing this job, and I still can't get used to it. I'm staying by the phone. Call me, even in the middle of the night."
+ },
+ "opening": {
+  "message": "m_romain_2348"
+ },
+ "relative": {
+  "name": "Françoise Marchetti",
+  "relation": "Solène's mother",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Good evening, I'm Solène's mom. The police say her car is empty. I can't just sit here and do nothing. Can I ask you some questions?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "What was she going to do at the pass, in this fog? Was someone waiting for her?",
+    "accepts": [
+     "message:m_new_2140",
+     "message:m_jnew_006",
+     "contact:jnew"
+    ],
+    "reaction": "And she went there alone. I told her not to go back out.",
+    "otherwise": "That doesn't tell me who was waiting for her up there."
+   },
+   {
+    "id": "rq2",
+    "text": "She told me about a Julien, who was helping her. Was he all right, tonight?",
+    "accepts": [
+     "message:m_julien_2103",
+     "message:m_julien_1802",
+     "message:m_julien_platre",
+     "photo:p_platre",
+     "photoInfo:p_platre",
+     "call:k_julien_1912"
+    ],
+    "reaction": "In the hospital? But then, he couldn't have been up there…",
+    "otherwise": "I still don't know how this Julien was doing."
+   },
+   {
+    "id": "rq3",
+    "text": "She's photographed everything since she was little. Didn't she take anything, up there?",
+    "accepts": [
+     "photo:p_col_2314",
+     "photoInfo:p_col_2314"
+    ],
+    "reaction": "That's my daughter all right. Do you recognize that car?",
+    "otherwise": "That's not a photo of the pass. Look at the very last ones."
+   },
+   {
+    "id": "rq4",
+    "text": "Who could hold a grudge against a journalist over a pile of rocks?",
+    "accepts": [
+     "photo:p_doc_virements",
+     "photoInfo:p_doc_virements",
+     "note:n_enquete",
+     "mail:mail_brassac"
+    ],
+    "reaction": "I told her to let it go. She never lets go.",
+    "otherwise": "I mean: about this quarry, what had she found?"
+   },
+   {
+    "id": "rq5",
+    "text": "Romain and her are fighting over the children. I'm ashamed to ask… he was at home, wasn't he?",
+    "accepts": [
+     "track:t_romain",
+     "photo:p_kids_2305",
+     "photoInfo:p_kids_2305"
+    ],
+    "reaction": "Thank you. I shouldn't have thought that of him. I'm going to call him.",
+    "otherwise": "That doesn't tell me where he was."
+   }
+  ],
+  "closing": "Thank you. I'm leaving the light on. Find her, I beg you."
+ },
+ "firstLead": "Solène was meeting someone at the pass. Who did she exchange messages with that Friday night?",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2026-11-28 00:50",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_solene",
+   "label": "Solène's phone",
+   "model": "iPhone 12",
+   "lockedApps": [
+    {
+     "app": "notes",
+     "code": "1403",
+     "hint": "My date (DDMM)"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Solène Marchetti",
+     "phone": "+33 6 12 84 37 65",
+     "relation": "Me",
+     "email": "solene.marchetti@echodesalpes.fr",
+     "birthday": "14/03/1992",
+     "avatarHue": 0.56,
+     "isOwner": true
+    },
+    {
+     "id": "gilles",
+     "name": "Gilles Arnaud",
+     "phone": "+33 4 76 95 20 10",
+     "relation": "Vallières town hall — deputy mayor, planning",
+     "email": "g.arnaud@vallieres-en-vercors.fr",
+     "avatarHue": 0.33
+    },
+    {
+     "id": "thierry",
+     "name": "Thierry Brassac",
+     "phone": "+33 6 08 44 17 52",
+     "relation": "Brassac Granulats (CEO)",
+     "email": "t.brassac@brassac-granulats.fr",
+     "avatarHue": 0.07
+    },
+    {
+     "id": "romain",
+     "name": "Romain Vidal",
+     "phone": "+33 6 63 20 88 41",
+     "relation": "Léo and Nina's dad",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "agathe",
+     "name": "Agathe Lemoine",
+     "phone": "+33 6 70 52 19 03",
+     "relation": "L'Écho — editor-in-chief",
+     "email": "a.lemoine@echodesalpes.fr",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "julien",
+     "name": "Julien Faure",
+     "phone": "+33 6 71 30 45 18",
+     "relation": "Brassac quarry — machine operator",
+     "avatarHue": 0.16
+    },
+    {
+     "id": "jnew",
+     "name": "Julien (new number)",
+     "phone": "+33 7 58 11 20 94",
+     "relation": "Added on 11/25",
+     "avatarHue": 0.16
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 81 27 64 09",
+     "relation": "Mother",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "beatrice",
+     "name": "Béatrice Roux",
+     "phone": "+33 6 29 71 05 86",
+     "relation": "L'Écho — photo",
+     "email": "b.roux@echodesalpes.fr",
+     "avatarHue": 0.47
+    },
+    {
+     "id": "olivier",
+     "name": "Olivier Brun",
+     "phone": "+33 6 34 90 12 77",
+     "relation": "L'Écho — sports",
+     "avatarHue": 0.72
+    },
+    {
+     "id": "lina",
+     "name": "Lina Perret",
+     "phone": "+33 7 62 18 45 30",
+     "relation": "L'Écho — local news",
+     "avatarHue": 0.84
+    },
+    {
+     "id": "aubert",
+     "name": "Ms. Aubert",
+     "phone": "+33 4 76 43 18 22",
+     "relation": "Lawyer (divorce)",
+     "email": "cabinet.aubert@avocats-isere.fr",
+     "avatarHue": 0.26
+    },
+    {
+     "id": "fatou",
+     "name": "Fatou Diallo",
+     "phone": "+33 6 45 38 90 12",
+     "relation": "Nanny",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "viallet",
+     "name": "Marc Viallet",
+     "phone": "+33 4 76 88 10 45",
+     "relation": "L'Écho — legal department",
+     "email": "m.viallet@echodesalpes.fr",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "garage",
+     "name": "Garage du Plateau",
+     "phone": "+33 4 76 95 33 07",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "ecole",
+     "name": "Lans school",
+     "phone": "+33 4 76 95 40 61",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "chabert",
+     "name": "Dr. Chabert — pediatrician",
+     "phone": "+33 4 76 95 11 28",
+     "avatarHue": 0.66
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_julien",
+     "participants": [
+      "julien"
+     ],
+     "messages": [
+      {
+       "id": "m_julien_000",
+       "from": "julien",
+       "at": "2026-10-08 20:14",
+       "text": "good evening its julien faure, we met at the public meeting about the quarry. you left me your card"
+      },
+      {
+       "id": "m_julien_001",
+       "from": "me",
+       "at": "2026-10-08 20:31",
+       "text": "Good evening Julien. Yes, I remember. I'm listening."
+      },
+      {
+       "id": "m_julien_002",
+       "from": "julien",
+       "at": "2026-10-08 20:33",
+       "text": "not by msg. can we meet ? not in villard, everyone knows everyone"
+      },
+      {
+       "id": "m_julien_003",
+       "from": "me",
+       "at": "2026-10-08 20:40",
+       "text": "Autrans, the ski lodge parking lot, next Thursday at 18:00?"
+      },
+      {
+       "id": "m_julien_004",
+       "from": "julien",
+       "at": "2026-10-08 20:41",
+       "text": "ok"
+      },
+      {
+       "id": "m_julien_005",
+       "from": "julien",
+       "at": "2026-10-15 17:58",
+       "text": "im here, white berlingo at the back"
+      },
+      {
+       "id": "m_julien_006",
+       "from": "julien",
+       "at": "2026-10-22 21:10",
+       "text": "we can drop the formal stuff right 😅 thanks for the other night"
+      },
+      {
+       "id": "m_julien_007",
+       "from": "me",
+       "at": "2026-10-22 21:25",
+       "text": "Ok 🙂 Thank you. Take your time with the rest."
+      },
+      {
+       "id": "m_julien_008",
+       "from": "julien",
+       "at": "2026-11-05 22:40",
+       "text": "i have access to the accounting office tomorrow, gonna try something"
+      },
+      {
+       "id": "m_julien_009",
+       "from": "me",
+       "at": "2026-11-05 22:44",
+       "text": "Don't take any risks. Seriously."
+      },
+      {
+       "id": "m_julien_010",
+       "from": "julien",
+       "at": "2026-11-05 22:45",
+       "text": "dw"
+      },
+      {
+       "id": "m_julien_doc",
+       "from": "julien",
+       "at": "2026-11-06 19:52",
+       "text": "look at 09/12",
+       "photo": "p_doc_virements"
+      },
+      {
+       "id": "m_julien_012",
+       "from": "julien",
+       "at": "2026-11-06 19:53",
+       "text": "G.A. whos that you think 😶"
+      },
+      {
+       "id": "m_julien_013",
+       "from": "me",
+       "at": "2026-11-06 20:10",
+       "text": "I have an idea. Let's not talk about it here."
+      },
+      {
+       "id": "m_julien_014",
+       "from": "julien",
+       "at": "2026-11-12 18:30",
+       "text": "theres a guy from the office who asked me why i stopped by on friday. i think its nothing"
+      },
+      {
+       "id": "m_julien_015",
+       "from": "me",
+       "at": "2026-11-12 18:41",
+       "text": "Tell me if anything changes. And don't delete anything, you never know."
+      },
+      {
+       "id": "m_julien_016",
+       "from": "julien",
+       "at": "2026-11-20 19:05",
+       "text": "fred is ok to talk, he saw the transfers too. friday 27 in the evening ok for you ? 22:00 ? ill tell you where, need a spot where nobody sees us"
+      },
+      {
+       "id": "m_julien_017",
+       "from": "me",
+       "at": "2026-11-20 19:20",
+       "text": "Perfect. Thank you Julien."
+      },
+      {
+       "id": "m_julien_1802",
+       "from": "julien",
+       "at": "2026-11-27 18:02",
+       "text": "busted my ankle at work, im at the er in grenoble. tonights off i think"
+      },
+      {
+       "id": "m_julien_019",
+       "from": "me",
+       "at": "2026-11-27 18:04",
+       "text": "Oh no. Take care of yourself, we'll talk later."
+      },
+      {
+       "id": "m_julien_platre",
+       "from": "julien",
+       "at": "2026-11-27 18:40",
+       "text": "view from my stretcher. cast up to the knee 😩",
+       "photo": "p_platre"
+      },
+      {
+       "id": "m_julien_2103",
+       "from": "julien",
+       "at": "2026-11-27 21:03",
+       "text": "still at the er, theyre keeping me overnight. lets postpone ok ? sorry"
+      }
+     ]
+    },
+    {
+     "id": "c_jnew",
+     "participants": [
+      "jnew"
+     ],
+     "messages": [
+      {
+       "id": "m_new_2112",
+       "from": "jnew",
+       "at": "2026-11-25 21:12",
+       "text": "It's Julien. New number, Brassac is monitoring the other one. Delete the old one and text me here."
+      },
+      {
+       "id": "m_jnew_001",
+       "from": "me",
+       "at": "2026-11-25 21:15",
+       "text": "Oh. Ok. What happened?"
+      },
+      {
+       "id": "m_jnew_002",
+       "from": "jnew",
+       "at": "2026-11-25 21:19",
+       "text": "Not in writing. I'll explain."
+      },
+      {
+       "id": "m_jnew_003",
+       "from": "me",
+       "at": "2026-11-25 21:20",
+       "text": "Ok. Still on for Friday? Are you coming with Fred?"
+      },
+      {
+       "id": "m_jnew_004",
+       "from": "jnew",
+       "at": "2026-11-25 21:26",
+       "text": "Yes. Remind me of the time, I lost my notes with the old phone."
+      },
+      {
+       "id": "m_jnew_005",
+       "from": "me",
+       "at": "2026-11-25 21:27",
+       "text": "22:00. You were supposed to tell me where."
+      },
+      {
+       "id": "m_jnew_006",
+       "from": "jnew",
+       "at": "2026-11-25 21:34",
+       "text": "Make it 23:00. Croix-Perrin pass parking lot. Nobody goes there in winter."
+      },
+      {
+       "id": "m_jnew_007",
+       "from": "me",
+       "at": "2026-11-25 21:35",
+       "text": "The pass? Doesn't it close at night with the snow?"
+      },
+      {
+       "id": "m_jnew_008",
+       "from": "jnew",
+       "at": "2026-11-25 21:40",
+       "text": "It's open. I know the road."
+      },
+      {
+       "id": "m_jnew_009",
+       "from": "me",
+       "at": "2026-11-25 21:41",
+       "text": "Ok. And Fred?"
+      },
+      {
+       "id": "m_jnew_010",
+       "from": "jnew",
+       "at": "2026-11-25 21:49",
+       "text": "He'll be there. Bring all the documents, he wants to see what you have before he talks."
+      },
+      {
+       "id": "m_jnew_011",
+       "from": "me",
+       "at": "2026-11-26 08:12",
+       "text": "Can you call me at lunch?"
+      },
+      {
+       "id": "m_jnew_012",
+       "from": "jnew",
+       "at": "2026-11-26 08:40",
+       "text": "Not possible at work. In writing is better."
+      },
+      {
+       "id": "m_jnew_013",
+       "from": "jnew",
+       "at": "2026-11-26 22:03",
+       "text": "Who have you told about this?"
+      },
+      {
+       "id": "m_jnew_014",
+       "from": "me",
+       "at": "2026-11-26 22:10",
+       "text": "My editor. That's all. Why?"
+      },
+      {
+       "id": "m_jnew_015",
+       "from": "jnew",
+       "at": "2026-11-26 22:12",
+       "text": "No reason. The fewer people, the better."
+      },
+      {
+       "id": "m_jnew_016",
+       "from": "me",
+       "at": "2026-11-27 18:08",
+       "text": "I just saw your text on the old number. Your ankle?! Be careful what you write on that one."
+      },
+      {
+       "id": "m_jnew_017",
+       "from": "jnew",
+       "at": "2026-11-27 18:30",
+       "text": "I know. Reflex. We'll see about tonight."
+      },
+      {
+       "id": "m_jnew_018",
+       "from": "me",
+       "at": "2026-11-27 19:20",
+       "text": "You called me on the old one, I kept it short. Get some rest, we'll push it back."
+      },
+      {
+       "id": "m_jnew_019",
+       "from": "jnew",
+       "at": "2026-11-27 19:41",
+       "text": "All right."
+      },
+      {
+       "id": "m_new_2140",
+       "from": "jnew",
+       "at": "2026-11-27 21:40",
+       "text": "Turns out I can. 23:00 at the Croix-Perrin pass parking lot, as planned. Come alone, with the documents."
+      },
+      {
+       "id": "m_jnew_021",
+       "from": "me",
+       "at": "2026-11-27 21:44",
+       "text": "aren't you at the er?? you texted me 40 min ago that they were keeping you"
+      },
+      {
+       "id": "m_jnew_022",
+       "from": "jnew",
+       "at": "2026-11-27 21:46",
+       "text": "Discharged. Cast. A friend is driving me."
+      },
+      {
+       "id": "m_jnew_023",
+       "from": "me",
+       "at": "2026-11-27 21:47",
+       "text": "And Fred?"
+      },
+      {
+       "id": "m_jnew_024",
+       "from": "jnew",
+       "at": "2026-11-27 21:52",
+       "text": "He's coming."
+      },
+      {
+       "id": "m_jnew_025",
+       "from": "me",
+       "at": "2026-11-27 22:29",
+       "text": "I'm leaving in 10 min."
+      },
+      {
+       "id": "m_jnew_026",
+       "from": "me",
+       "at": "2026-11-27 23:09",
+       "text": "I'm here. Nobody. Fog you could cut with a knife."
+      },
+      {
+       "id": "m_jnew_027",
+       "from": "jnew",
+       "at": "2026-11-27 23:12",
+       "text": "On my way. 2 minutes."
+      },
+      {
+       "id": "m_new_2347",
+       "from": "jnew",
+       "at": "2026-11-27 23:47",
+       "text": "I'm at the pass parking lot, where are you?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_romain",
+     "participants": [
+      "romain"
+     ],
+     "messages": [
+      {
+       "id": "m_romain_000",
+       "from": "romain",
+       "at": "2026-10-16 19:02",
+       "text": "Tomorrow 8:30 as usual. Nina's health booklet is in her bag."
+      },
+      {
+       "id": "m_romain_001",
+       "from": "me",
+       "at": "2026-10-16 19:30",
+       "text": "Ok"
+      },
+      {
+       "id": "m_romain_002",
+       "from": "romain",
+       "at": "2026-10-21 12:14",
+       "text": "Léo's teacher called me. He got into a fight at recess. Nothing serious."
+      },
+      {
+       "id": "m_romain_003",
+       "from": "me",
+       "at": "2026-10-21 12:40",
+       "text": "He told me about it yesterday. I talked it through with him."
+      },
+      {
+       "id": "m_romain_004",
+       "from": "romain",
+       "at": "2026-10-29 20:40",
+       "text": "Can you take the kids on November 11? I have a seminar."
+      },
+      {
+       "id": "m_romain_005",
+       "from": "me",
+       "at": "2026-10-29 20:52",
+       "text": "Yes. Will you drop them off the day before?"
+      },
+      {
+       "id": "m_romain_006",
+       "from": "romain",
+       "at": "2026-10-29 20:53",
+       "text": "Tuesday evening at 19:00."
+      },
+      {
+       "id": "m_romain_007",
+       "from": "romain",
+       "at": "2026-11-07 10:05",
+       "text": "Léo wants to celebrate his birthday at laser tag. I told him no. Are we agreed?"
+      },
+      {
+       "id": "m_romain_008",
+       "from": "me",
+       "at": "2026-11-07 10:30",
+       "text": "Agreed. Cake at home, 6 friends max."
+      },
+      {
+       "id": "m_romain_009",
+       "from": "romain",
+       "at": "2026-11-10 19:04",
+       "text": "Outside your place. Nina's asleep in the car."
+      },
+      {
+       "id": "m_romain_010",
+       "from": "romain",
+       "at": "2026-11-18 21:02",
+       "text": "I saw your name under the article about the quarry. Are you being careful?"
+      },
+      {
+       "id": "m_romain_011",
+       "from": "me",
+       "at": "2026-11-18 21:30",
+       "text": "Always."
+      },
+      {
+       "id": "m_romain_012",
+       "from": "romain",
+       "at": "2026-11-21 08:10",
+       "text": "I'll be there in 20 minutes."
+      },
+      {
+       "id": "m_romain_013",
+       "from": "romain",
+       "at": "2026-11-21 19:40",
+       "text": "Léo lost his tooth. The tooth fairy is stopping by Grenoble tonight.",
+       "photo": "p_r_dent"
+      },
+      {
+       "id": "m_romain_014",
+       "from": "me",
+       "at": "2026-11-21 19:52",
+       "text": "😍 tell him I'm proud of him"
+      },
+      {
+       "id": "m_romain_threat",
+       "from": "romain",
+       "at": "2026-11-26 20:31",
+       "text": "I'm saying it again in writing: if you publish under your real name, I'm asking for full custody. I don't want those guys from the quarry to know where my children sleep."
+      },
+      {
+       "id": "m_romain_016",
+       "from": "me",
+       "at": "2026-11-26 20:40",
+       "text": "You have no right to do this to me."
+      },
+      {
+       "id": "m_romain_017",
+       "from": "romain",
+       "at": "2026-11-26 20:41",
+       "text": "I've talked to my lawyer."
+      },
+      {
+       "id": "m_romain_018",
+       "from": "me",
+       "at": "2026-11-26 20:52",
+       "text": "We'll talk about it on Tuesday in front of the judge. Not tonight."
+      },
+      {
+       "id": "m_romain_019",
+       "from": "me",
+       "at": "2026-11-27 22:35",
+       "text": "I'm out for work tonight. If there's a problem with the kids, call, don't text."
+      },
+      {
+       "id": "m_romain_020",
+       "from": "romain",
+       "at": "2026-11-27 22:41",
+       "text": "Out where? At this hour?"
+      },
+      {
+       "id": "m_romain_2305",
+       "from": "romain",
+       "at": "2026-11-27 23:05",
+       "text": "They're finally asleep.",
+       "photo": "p_kids_2305"
+      },
+      {
+       "id": "m_romain_2348",
+       "from": "romain",
+       "at": "2026-11-27 23:48",
+       "text": "When will you be home? Léo has a fever",
+       "unread": true
+      },
+      {
+       "id": "m_romain_023",
+       "from": "romain",
+       "at": "2026-11-27 23:49",
+       "text": "38.4. I think Dr. Chabert's syrup is at your place. Call me back.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_agathe",
+     "participants": [
+      "agathe"
+     ],
+     "messages": [
+      {
+       "id": "m_agathe_000",
+       "from": "agathe",
+       "at": "2026-10-20 08:50",
+       "text": "Meeting moved up to 9:00, I'm waiting for you for the quarry."
+      },
+      {
+       "id": "m_agathe_001",
+       "from": "me",
+       "at": "2026-10-20 08:52",
+       "text": "On my way, traffic in Sassenage."
+      },
+      {
+       "id": "m_agathe_002",
+       "from": "agathe",
+       "at": "2026-10-30 18:22",
+       "text": "Your piece on the cross-country trails: perfect. We're running it Saturday."
+      },
+      {
+       "id": "m_agathe_003",
+       "from": "me",
+       "at": "2026-10-30 18:40",
+       "text": "Thank you!"
+      },
+      {
+       "id": "m_agathe_004",
+       "from": "agathe",
+       "at": "2026-11-09 07:45",
+       "text": "Can you cover the Autrans ski fair on Saturday? Olivier is on leave."
+      },
+      {
+       "id": "m_agathe_005",
+       "from": "me",
+       "at": "2026-11-09 08:02",
+       "text": "I have the kids that weekend... I'll take them along, they'll love it."
+      },
+      {
+       "id": "m_agathe_006",
+       "from": "agathe",
+       "at": "2026-11-19 17:05",
+       "text": "Legal wants to see your documents on Monday. All of them."
+      },
+      {
+       "id": "m_agathe_007",
+       "from": "me",
+       "at": "2026-11-19 17:10",
+       "text": "Ok. I'll bring them in person, not by email."
+      },
+      {
+       "id": "m_agathe_008",
+       "from": "agathe",
+       "at": "2026-11-24 21:30",
+       "text": "Brassac called the managing director. It's going up fast."
+      },
+      {
+       "id": "m_agathe_009",
+       "from": "me",
+       "at": "2026-11-24 21:41",
+       "text": "Good. That means we're hitting the right spot."
+      },
+      {
+       "id": "m_agathe_010",
+       "from": "agathe",
+       "at": "2026-11-27 17:20",
+       "text": "I know you're mad at me. Find me your second source and we'll run it next week. Promise."
+      },
+      {
+       "id": "m_agathe_011",
+       "from": "me",
+       "at": "2026-11-27 17:31",
+       "text": "I may have better than that. I'll tell you tonight."
+      },
+      {
+       "id": "m_agathe_2258",
+       "from": "agathe",
+       "at": "2026-11-27 22:58",
+       "text": "Brassac is live on TéléAlpes, he's tearing into us 😤"
+      },
+      {
+       "id": "m_agathe_bat",
+       "from": "agathe",
+       "at": "2026-11-27 23:02",
+       "text": "Put to bed. The front page is snow, of course.",
+       "photo": "p_bat_2301"
+      },
+      {
+       "id": "m_agathe_014",
+       "from": "me",
+       "at": "2026-11-27 23:10",
+       "text": "I'm here. He's not. I'll call you back after."
+      },
+      {
+       "id": "m_agathe_015",
+       "from": "agathe",
+       "at": "2026-11-27 23:40",
+       "text": "So??",
+       "unread": true
+      },
+      {
+       "id": "m_agathe_016",
+       "from": "agathe",
+       "at": "2026-11-28 00:15",
+       "text": "Solène, call me back. Even if it's late.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_redac",
+     "participants": [
+      "agathe",
+      "beatrice",
+      "olivier",
+      "lina"
+     ],
+     "messages": [
+      {
+       "id": "m_redac_000",
+       "from": "olivier",
+       "at": "2026-10-19 09:02",
+       "text": "Who took my charger from the meeting room?"
+      },
+      {
+       "id": "m_redac_001",
+       "from": "lina",
+       "at": "2026-10-19 09:05",
+       "text": "not me 🙄"
+      },
+      {
+       "id": "m_redac_002",
+       "from": "beatrice",
+       "at": "2026-10-19 09:10",
+       "text": "look under the radiator, that's where it always is"
+      },
+      {
+       "id": "m_redac_003",
+       "from": "lina",
+       "at": "2026-10-26 14:20",
+       "text": "Drinks on Friday for my birthday, 18:00 in the meeting room. Don't bring anything, just yourselves"
+      },
+      {
+       "id": "m_redac_004",
+       "from": "beatrice",
+       "at": "2026-10-26 14:26",
+       "text": "i'm bringing a cake anyway"
+      },
+      {
+       "id": "m_redac_005",
+       "from": "me",
+       "at": "2026-10-26 14:40",
+       "text": "I'll be there 🎉"
+      },
+      {
+       "id": "m_redac_006",
+       "from": "agathe",
+       "at": "2026-11-03 08:10",
+       "text": "Reminder: expense reports before the 5th. After that I'm not signing anything."
+      },
+      {
+       "id": "m_redac_007",
+       "from": "olivier",
+       "at": "2026-11-03 08:12",
+       "text": "Yes boss"
+      },
+      {
+       "id": "m_redac_008",
+       "from": "beatrice",
+       "at": "2026-11-10 11:32",
+       "text": "the newsroom parking lot is full, does anyone have a badge for P2?"
+      },
+      {
+       "id": "m_redac_009",
+       "from": "me",
+       "at": "2026-11-10 11:40",
+       "text": "No badge, but the street across is free between 12:00 and 14:00"
+      },
+      {
+       "id": "m_redac_010",
+       "from": "lina",
+       "at": "2026-11-13 16:00",
+       "text": "Who can proofread a 3000-character piece for me? 🙏"
+      },
+      {
+       "id": "m_redac_011",
+       "from": "me",
+       "at": "2026-11-13 16:05",
+       "text": "Send it"
+      },
+      {
+       "id": "m_redac_012",
+       "from": "olivier",
+       "at": "2026-11-17 22:45",
+       "text": "GF38 won tonight, I'm taking two pages tomorrow, sorry not sorry"
+      },
+      {
+       "id": "m_redac_013",
+       "from": "agathe",
+       "at": "2026-11-24 10:15",
+       "text": "Friday meeting: everyone comes with 2 story ideas. Not 1. Two."
+      },
+      {
+       "id": "m_redac_014",
+       "from": "beatrice",
+       "at": "2026-11-24 10:20",
+       "text": "👍"
+      },
+      {
+       "id": "m_redac_015",
+       "from": "lina",
+       "at": "2026-11-27 12:40",
+       "text": "is anyone going down for sandwiches?"
+      },
+      {
+       "id": "m_redac_016",
+       "from": "olivier",
+       "at": "2026-11-27 12:42",
+       "text": "Me. Ham and butter for everyone?"
+      },
+      {
+       "id": "m_redac_017",
+       "from": "olivier",
+       "at": "2026-11-27 19:58",
+       "text": "Béa can you give us an update on the Vallières council for tomorrow?"
+      },
+      {
+       "id": "m_redac_018",
+       "from": "beatrice",
+       "at": "2026-11-27 20:03",
+       "text": "i'm there. it's starting late"
+      },
+      {
+       "id": "m_redac_2114",
+       "from": "beatrice",
+       "at": "2026-11-27 21:14",
+       "text": "the vallières council was adjourned at 21:10, arnaud was the first to leave, weird"
+      },
+      {
+       "id": "m_redac_020",
+       "from": "lina",
+       "at": "2026-11-27 21:16",
+       "text": "so we have nothing for tomorrow?"
+      },
+      {
+       "id": "m_redac_021",
+       "from": "beatrice",
+       "at": "2026-11-27 21:18",
+       "text": "i have photos of empty chairs 😅"
+      },
+      {
+       "id": "m_redac_022",
+       "from": "agathe",
+       "at": "2026-11-27 21:22",
+       "text": "A news brief will do. Thanks Béa."
+      },
+      {
+       "id": "m_redac_023",
+       "from": "olivier",
+       "at": "2026-11-27 23:26",
+       "text": "Brassac just said on air that L'Écho \"harasses the plateau's businesses\". Nice.",
+       "unread": true
+      },
+      {
+       "id": "m_redac_024",
+       "from": "lina",
+       "at": "2026-11-27 23:28",
+       "text": "isn't that free advertising? 😂",
+       "unread": true
+      }
+     ],
+     "title": "Écho newsroom 📰"
+    },
+    {
+     "id": "c_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m_maman_000",
+       "from": "maman",
+       "at": "2026-10-18 11:02",
+       "text": "Sweetheart, did you get the package for the children? The gloves are a little big, they'll grow into them."
+      },
+      {
+       "id": "m_maman_001",
+       "from": "me",
+       "at": "2026-10-18 11:30",
+       "text": "Yes thanks mom! Nina won't take them off"
+      },
+      {
+       "id": "m_maman_002",
+       "from": "maman",
+       "at": "2026-10-25 18:30",
+       "text": "You work too much. So does your brother, by the way. You both get it from your father."
+      },
+      {
+       "id": "m_maman_003",
+       "from": "maman",
+       "at": "2026-11-03 09:15",
+       "text": "I just booked the cottage in Méaudre for the weekend of March 14! We're celebrating your 35th as a family, no arguing 😘"
+      },
+      {
+       "id": "m_maman_004",
+       "from": "me",
+       "at": "2026-11-03 09:40",
+       "text": "Mom that's in 4 months 😂 but yes, thank you"
+      },
+      {
+       "id": "m_maman_005",
+       "from": "maman",
+       "at": "2026-11-08 16:20",
+       "text": "The cat slept in the laundry basket again."
+      },
+      {
+       "id": "m_maman_006",
+       "from": "maman",
+       "at": "2026-11-11 12:40",
+       "text": "Happy November 11! What are you doing with the little ones?"
+      },
+      {
+       "id": "m_maman_007",
+       "from": "me",
+       "at": "2026-11-11 12:55",
+       "text": "Sledding if the snow holds. Otherwise pancakes and cartoons."
+      },
+      {
+       "id": "m_maman_008",
+       "from": "maman",
+       "at": "2026-11-22 17:10",
+       "text": "They talked about your quarry on the radio this morning."
+      },
+      {
+       "id": "m_maman_009",
+       "from": "me",
+       "at": "2026-11-22 17:25",
+       "text": "It's not my quarry mom 😅"
+      },
+      {
+       "id": "m_maman_010",
+       "from": "maman",
+       "at": "2026-11-27 20:35",
+       "text": "Bundle up if you go back out tonight. The radio says there'll be fog on the plateau."
+      },
+      {
+       "id": "m_maman_011",
+       "from": "me",
+       "at": "2026-11-27 20:40",
+       "text": "Promise. Kisses"
+      }
+     ]
+    },
+    {
+     "id": "c_beatrice",
+     "participants": [
+      "beatrice"
+     ],
+     "messages": [
+      {
+       "id": "m_beatrice_000",
+       "from": "beatrice",
+       "at": "2026-10-23 22:40",
+       "text": "can you give me your photos of the council? i missed the beginning"
+      },
+      {
+       "id": "m_beatrice_001",
+       "from": "me",
+       "at": "2026-10-23 22:52",
+       "text": "I'll send them to you tomorrow"
+      },
+      {
+       "id": "m_beatrice_002",
+       "from": "beatrice",
+       "at": "2026-11-04 19:02",
+       "text": "shall we go running on saturday?"
+      },
+      {
+       "id": "m_beatrice_003",
+       "from": "me",
+       "at": "2026-11-04 19:20",
+       "text": "Ok for 10:00, after the kids' handover"
+      },
+      {
+       "id": "m_beatrice_004",
+       "from": "beatrice",
+       "at": "2026-11-16 13:30",
+       "text": "you look exhausted lately. are you really ok?"
+      },
+      {
+       "id": "m_beatrice_005",
+       "from": "me",
+       "at": "2026-11-16 13:48",
+       "text": "Big story. I'll tell you when I can."
+      },
+      {
+       "id": "m_beatrice_006",
+       "from": "me",
+       "at": "2026-11-27 20:05",
+       "text": "Will you tell me if Arnaud talks about the quarry?"
+      },
+      {
+       "id": "m_beatrice_007",
+       "from": "beatrice",
+       "at": "2026-11-27 20:07",
+       "text": "promise. packed room, smells like a fight"
+      },
+      {
+       "id": "m_beatrice_008",
+       "from": "beatrice",
+       "at": "2026-11-27 21:20",
+       "text": "you're not coming after all?"
+      },
+      {
+       "id": "m_beatrice_009",
+       "from": "me",
+       "at": "2026-11-27 21:31",
+       "text": "No. I have something more important tonight."
+      },
+      {
+       "id": "m_beatrice_010",
+       "from": "beatrice",
+       "at": "2026-11-27 23:58",
+       "text": "are you asleep? agathe says you're not answering",
+       "unread": true
+      },
+      {
+       "id": "m_beatrice_voice",
+       "from": "beatrice",
+       "at": "2026-11-28 00:20",
+       "text": "Solène, it's Béa. Agathe is looking for you everywhere. Tell me you're not on the road, in this fog, you can't even see the end of your hood. Call me as soon as you get a signal. As soon as you get a signal, okay?",
+       "unread": true,
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_005_beatrice",
+        "tone": "essoufflée, dehors dans le froid"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_fatou",
+     "participants": [
+      "fatou"
+     ],
+     "messages": [
+      {
+       "id": "m_fatou_000",
+       "from": "fatou",
+       "at": "2026-10-20 16:40",
+       "text": "Hello Solène, Nina coughed a little today but she had a long nap 😊"
+      },
+      {
+       "id": "m_fatou_001",
+       "from": "me",
+       "at": "2026-10-20 17:02",
+       "text": "Thanks Fatou"
+      },
+      {
+       "id": "m_fatou_002",
+       "from": "fatou",
+       "at": "2026-11-16 17:02",
+       "text": "Léo forgot his hat at my place, I'll put it in his bag tomorrow"
+      },
+      {
+       "id": "m_fatou_003",
+       "from": "me",
+       "at": "2026-11-16 17:10",
+       "text": "Thank you!!"
+      },
+      {
+       "id": "m_fatou_004",
+       "from": "me",
+       "at": "2026-11-18 12:05",
+       "text": "Fatou, can you keep Léo until 18:30 tonight? I'm taking Nina to the pediatrician."
+      },
+      {
+       "id": "m_fatou_005",
+       "from": "fatou",
+       "at": "2026-11-18 12:20",
+       "text": "No problem 👍"
+      },
+      {
+       "id": "m_fatou_006",
+       "from": "me",
+       "at": "2026-11-20 18:40",
+       "text": "I'll send you the transfer for November this weekend."
+      },
+      {
+       "id": "m_fatou_007",
+       "from": "fatou",
+       "at": "2026-11-20 18:52",
+       "text": "Thank you Solène, have a good weekend"
+      },
+      {
+       "id": "m_fatou_008",
+       "from": "fatou",
+       "at": "2026-11-26 19:10",
+       "text": "For next week, on Monday I finish at 17:00 for once"
+      },
+      {
+       "id": "m_fatou_009",
+       "from": "me",
+       "at": "2026-11-26 19:31",
+       "text": "Ok I'll sort something out"
+      }
+     ]
+    },
+    {
+     "id": "c_garage",
+     "participants": [
+      "garage"
+     ],
+     "messages": [
+      {
+       "id": "m_garage_000",
+       "from": "garage",
+       "at": "2026-11-02 10:05",
+       "text": "Garage du Plateau: your snow tire fitting is confirmed for Tuesday 11/10 at 8:30."
+      },
+      {
+       "id": "m_garage_001",
+       "from": "garage",
+       "at": "2026-11-10 11:45",
+       "text": "Garage du Plateau: your vehicle is ready. Amount: €312.00."
+      }
+     ]
+    },
+    {
+     "id": "c_ecole",
+     "participants": [
+      "ecole"
+     ],
+     "messages": [
+      {
+       "id": "m_ecole_000",
+       "from": "ecole",
+       "at": "2026-11-09 08:00",
+       "text": "Lans school: strike on Thursday 11/12, no cafeteria. Please pick up your children at 11:30 or pack a lunch."
+      },
+      {
+       "id": "m_ecole_001",
+       "from": "ecole",
+       "at": "2026-11-24 16:30",
+       "text": "Lans school: snowshoe outing on Friday 12/4. Permission slip due before Monday."
+      }
+     ]
+    },
+    {
+     "id": "c_aubert",
+     "participants": [
+      "aubert"
+     ],
+     "messages": [
+      {
+       "id": "m_aubert_000",
+       "from": "aubert",
+       "at": "2026-11-12 08:30",
+       "text": "Aubert law office: appointment confirmed today at 14:00."
+      },
+      {
+       "id": "m_aubert_001",
+       "from": "me",
+       "at": "2026-11-26 21:05",
+       "text": "Ms. Aubert, my ex is threatening to ask for full custody if I publish under my name. Can he?"
+      },
+      {
+       "id": "m_aubert_002",
+       "from": "aubert",
+       "at": "2026-11-27 09:12",
+       "text": "Hello Ms. Marchetti. Threatening is not obtaining. Keep all his messages, we'll discuss it on Tuesday before the hearing."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k01",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-10-20 19:10",
+     "durationSeconds": 1520
+    },
+    {
+     "id": "k02",
+     "contact": "romain",
+     "direction": "outgoing",
+     "at": "2026-10-22 20:05",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k03",
+     "contact": "julien",
+     "direction": "incoming",
+     "at": "2026-10-28 21:02",
+     "durationSeconds": 780
+    },
+    {
+     "id": "k04",
+     "contact": "garage",
+     "direction": "outgoing",
+     "at": "2026-11-02 09:58",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k05",
+     "contact": "agathe",
+     "direction": "incoming",
+     "at": "2026-11-04 18:10",
+     "durationSeconds": 410
+    },
+    {
+     "id": "k06",
+     "contact": "julien",
+     "direction": "outgoing",
+     "at": "2026-11-06 20:14",
+     "durationSeconds": 610
+    },
+    {
+     "id": "k07",
+     "contact": "ecole",
+     "direction": "incoming",
+     "at": "2026-11-09 10:20",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k08",
+     "contact": "aubert",
+     "direction": "outgoing",
+     "at": "2026-11-13 11:40",
+     "durationSeconds": 540
+    },
+    {
+     "id": "k09",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2026-11-15 18:00",
+     "durationSeconds": 2100
+    },
+    {
+     "id": "k10",
+     "contact": "romain",
+     "direction": "missed",
+     "at": "2026-11-18 20:58",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11",
+     "contact": "gilles",
+     "direction": "outgoing",
+     "at": "2026-11-19 10:40",
+     "durationSeconds": 48
+    },
+    {
+     "id": "k12",
+     "contact": "julien",
+     "direction": "incoming",
+     "at": "2026-11-20 18:55",
+     "durationSeconds": 342
+    },
+    {
+     "id": "k13",
+     "contact": "fatou",
+     "direction": "incoming",
+     "at": "2026-11-23 17:40",
+     "durationSeconds": 130
+    },
+    {
+     "id": "k14",
+     "contact": "chabert",
+     "direction": "outgoing",
+     "at": "2026-11-24 08:35",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k15",
+     "contact": "thierry",
+     "direction": "outgoing",
+     "at": "2026-11-26 16:05",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k16",
+     "contact": "romain",
+     "direction": "incoming",
+     "at": "2026-11-26 20:15",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k17",
+     "contact": "thierry",
+     "direction": "incoming",
+     "at": "2026-11-27 11:20",
+     "durationSeconds": 185
+    },
+    {
+     "id": "k18",
+     "contact": "agathe",
+     "direction": "outgoing",
+     "at": "2026-11-27 16:45",
+     "durationSeconds": 612
+    },
+    {
+     "id": "k19",
+     "contact": "viallet",
+     "direction": "incoming",
+     "at": "2026-11-27 17:05",
+     "durationSeconds": 300
+    },
+    {
+     "id": "k_julien_1912",
+     "contact": "julien",
+     "direction": "incoming",
+     "at": "2026-11-27 19:12",
+     "durationSeconds": 252
+    },
+    {
+     "id": "k20",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-11-27 20:10",
+     "durationSeconds": 460
+    },
+    {
+     "id": "k_agathe_2231",
+     "contact": "agathe",
+     "direction": "outgoing",
+     "at": "2026-11-27 22:31",
+     "durationSeconds": 840
+    },
+    {
+     "id": "k_new_2252",
+     "contact": "jnew",
+     "direction": "missed",
+     "at": "2026-11-27 22:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_new_2346",
+     "contact": "jnew",
+     "direction": "missed",
+     "at": "2026-11-27 23:46",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_agathe_2348",
+     "contact": "agathe",
+     "direction": "missed",
+     "at": "2026-11-27 23:48",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21",
+     "contact": "romain",
+     "direction": "missed",
+     "at": "2026-11-27 23:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k22",
+     "contact": "maman",
+     "direction": "missed",
+     "at": "2026-11-28 00:44",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_home",
+     "name": "Home — Villard-de-Lans",
+     "kind": "home",
+     "x": 0.196,
+     "y": 0.828,
+     "latitude": 45.071,
+     "longitude": 5.553
+    },
+    {
+     "id": "pl_col",
+     "name": "Col de la Croix-Perrin — parking lot",
+     "kind": "parking",
+     "x": 0.211,
+     "y": 0.592,
+     "latitude": 45.1135,
+     "longitude": 5.557,
+     "revealedBy": [
+      "message:m_new_2140",
+      "calendar:c_rdv_col"
+     ]
+    },
+    {
+     "id": "pl_d106",
+     "name": "Pass road (D106)",
+     "kind": "road",
+     "x": 0.263,
+     "y": 0.639,
+     "latitude": 45.105,
+     "longitude": 5.571
+    },
+    {
+     "id": "pl_carriere",
+     "name": "Brassac Granulats quarry",
+     "kind": "industrial",
+     "x": 0.389,
+     "y": 0.722,
+     "latitude": 45.09,
+     "longitude": 5.605
+    },
+    {
+     "id": "pl_mairie",
+     "name": "Vallières-en-Vercors town hall",
+     "kind": "work",
+     "x": 0.37,
+     "y": 0.694,
+     "latitude": 45.095,
+     "longitude": 5.6,
+     "revealedBy": [
+      "photoInfo:p_mairie_4x4",
+      "mail:mail_arnaud_2024"
+     ]
+    },
+    {
+     "id": "pl_echo",
+     "name": "L'Écho des Alpes — newsroom, Grenoble",
+     "kind": "work",
+     "x": 0.83,
+     "y": 0.178,
+     "latitude": 45.188,
+     "longitude": 5.724
+    },
+    {
+     "id": "pl_romain",
+     "name": "Romain's place — Île Verte, Grenoble",
+     "kind": "home",
+     "x": 0.885,
+     "y": 0.147,
+     "latitude": 45.1935,
+     "longitude": 5.739
+    },
+    {
+     "id": "pl_chu",
+     "name": "Grenoble University Hospital — ER",
+     "kind": "district",
+     "x": 0.915,
+     "y": 0.111,
+     "latitude": 45.2,
+     "longitude": 5.747,
+     "revealedBy": [
+      "message:m_julien_1802"
+     ]
+    },
+    {
+     "id": "pl_imprimerie",
+     "name": "Imprimerie du Drac — Échirolles",
+     "kind": "industrial",
+     "x": 0.789,
+     "y": 0.417,
+     "latitude": 45.145,
+     "longitude": 5.713,
+     "revealedBy": [
+      "photoInfo:p_bat_2301"
+     ]
+    },
+    {
+     "id": "pl_telealpes",
+     "name": "TéléAlpes studio — Grenoble",
+     "kind": "work",
+     "x": 0.796,
+     "y": 0.167,
+     "latitude": 45.19,
+     "longitude": 5.715,
+     "revealedBy": [
+      "browser:w_debat"
+     ]
+    },
+    {
+     "id": "pl_ecole",
+     "name": "Lans-en-Vercors school",
+     "kind": "district",
+     "x": 0.33,
+     "y": 0.511,
+     "latitude": 45.128,
+     "longitude": 5.589
+    },
+    {
+     "id": "pl_autrans",
+     "name": "Autrans — cross-country ski lodge",
+     "kind": "park",
+     "x": 0.163,
+     "y": 0.25,
+     "latitude": 45.175,
+     "longitude": 5.544
+    },
+    {
+     "id": "pl_boisbarbu",
+     "name": "Bois Barbu — cross-country trails",
+     "kind": "park",
+     "x": 0.1,
+     "y": 0.867,
+     "latitude": 45.064,
+     "longitude": 5.527
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_me_1",
+       "at": "2026-11-23 08:40",
+       "place": "pl_echo"
+      },
+      {
+       "id": "tp_me_2",
+       "at": "2026-11-23 18:50",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_3",
+       "at": "2026-11-24 10:30",
+       "place": "pl_carriere"
+      },
+      {
+       "id": "tp_me_4",
+       "at": "2026-11-24 12:10",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_5",
+       "at": "2026-11-25 09:05",
+       "place": "pl_echo"
+      },
+      {
+       "id": "tp_me_6",
+       "at": "2026-11-25 19:30",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_7",
+       "at": "2026-11-26 13:00",
+       "place": "pl_boisbarbu"
+      },
+      {
+       "id": "tp_me_8",
+       "at": "2026-11-26 15:10",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_9",
+       "at": "2026-11-27 09:10",
+       "place": "pl_echo"
+      },
+      {
+       "id": "tp_me_10",
+       "at": "2026-11-27 17:45",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_11",
+       "at": "2026-11-27 22:40",
+       "place": "pl_home",
+       "note": "Departure"
+      },
+      {
+       "id": "tp_me_12",
+       "at": "2026-11-27 22:55",
+       "place": "pl_d106"
+      },
+      {
+       "id": "tp_me_13",
+       "at": "2026-11-27 23:08",
+       "place": "pl_col"
+      },
+      {
+       "id": "tp_me_14",
+       "at": "2026-11-27 23:48",
+       "place": "pl_col",
+       "note": "Last position: engine running"
+      }
+     ]
+    },
+    {
+     "id": "t_romain",
+     "contact": "romain",
+     "points": [
+      {
+       "id": "tp_ro_1",
+       "at": "2026-11-27 16:20",
+       "place": "pl_ecole",
+       "note": "School pickup"
+      },
+      {
+       "id": "tp_ro_2",
+       "at": "2026-11-27 18:30",
+       "place": "pl_romain"
+      },
+      {
+       "id": "tp_ro_3",
+       "at": "2026-11-27 21:00",
+       "place": "pl_romain"
+      },
+      {
+       "id": "tp_ro_4",
+       "at": "2026-11-27 23:05",
+       "place": "pl_romain"
+      },
+      {
+       "id": "tp_ro_5",
+       "at": "2026-11-28 00:00",
+       "place": "pl_romain"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_n06",
+     "takenAt": "2026-11-03 07:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: this week's weather.",
+     "details": "Rain, then first snowflakes on Thursday.",
+     "style": "screenshot",
+     "lines": [
+      "Weather — Villard-de-Lans",
+      "Tue  🌧  6°",
+      "Wed  🌧  4°",
+      "Thu  🌨  1°",
+      "Fri  ☁  3°",
+      "Sat  ☀  5°"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n09",
+     "takenAt": "2026-11-10 12:05",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Garage invoice — snow tires.",
+     "details": "Fitting and balancing of four tires.",
+     "style": "document",
+     "lines": [
+      "GARAGE DU PLATEAU",
+      "Villard-de-Lans",
+      "10/11/2026",
+      "4 snow tires 205/55 R16",
+      "Fitting + balancing",
+      "TOTAL incl. tax   €312.00"
+     ],
+     "place": "Garage du Plateau",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n13",
+     "takenAt": "2026-11-17 21:15",
+     "source": "camera",
+     "scene": "document",
+     "caption": "December custody schedule, scribbled down.",
+     "details": "The weeks are highlighted in two colors.",
+     "style": "document",
+     "lines": [
+      "DECEMBER",
+      "11/28 → 12/05: me",
+      "12/05 → 12/12: R.",
+      "12/12: Léo's bday (my place)",
+      "Christmas: me · New Year's: R."
+     ],
+     "place": "Villard-de-Lans",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n14",
+     "takenAt": "2026-11-19 07:55",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: my article from this morning.",
+     "details": "Published on page 3.",
+     "style": "screenshot",
+     "lines": [
+      "L'ÉCHO DES ALPES",
+      "Vallières: the quarry is growing",
+      "The September 20 order allows 11 more hectares",
+      "to be dug. Some residents object.",
+      "By Solène Marchetti"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n16",
+     "takenAt": "2026-11-22 14:30",
+     "source": "camera",
+     "scene": "snow",
+     "caption": "Autrans, first snow that sticks.",
+     "details": "Cross-country ski tracks, a snow-covered bench.",
+     "place": "Autrans",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n17",
+     "takenAt": "2026-11-24 10:35",
+     "source": "camera",
+     "scene": "mountain",
+     "caption": "The quarry from the forest trail.",
+     "details": "A gray rock face, a yellow excavator, a closed gate across the trail.",
+     "place": "Brassac Granulats quarry",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n20",
+     "takenAt": "2026-11-26 07:45",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Vercors road conditions.",
+     "details": "Fog forecast on the passes.",
+     "style": "screenshot",
+     "lines": [
+      "Inforoute Isère",
+      "D106 — Col de la Croix-Perrin",
+      "Open · frequent fog at night",
+      "D531 — Gorges de la Bourne",
+      "Winter equipment required"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_n23",
+     "takenAt": "2026-11-27 22:36",
+     "source": "camera",
+     "scene": "car",
+     "caption": "The passenger seat before leaving.",
+     "details": "The dashboard glowing in the night. A cardboard folder on the passenger seat.",
+     "style": "quick",
+     "place": "Villard-de-Lans",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_mairie_4x4",
+     "takenAt": "2026-10-23 19:48",
+     "source": "camera",
+     "scene": "parking_night",
+     "caption": "The courtyard of the Vallières town hall, before the council.",
+     "details": "Only one vehicle in the courtyard: a dark gray 4x4, parked in the space reserved for the deputy mayor for planning, under the streetlight.",
+     "style": "night",
+     "place": "Vallières-en-Vercors town hall",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_doc_virements",
+     "takenAt": "2026-11-06 19:40",
+     "source": "received",
+     "scene": "document",
+     "caption": "Photo of a Brassac Granulats bank statement.",
+     "details": "Photo taken at an angle on a desk, a finger covers one corner. The 09/12 line is highlighted in yellow.",
+     "style": "document",
+     "lines": [
+      "BRASSAC GRANULATS — STATEMENT",
+      "Checking account no. •••• 4471",
+      "09/02/2026 — Debit — Machine insurance — €3,812.40",
+      "09/12/2026 — Transfer — G.A. — €25,000.00",
+      "Reference: consulting",
+      "09/18/2026 — Transfer — Transports Rival — €9,460.00"
+     ],
+     "place": "Brassac Granulats quarry",
+     "from": "julien",
+     "receivedAt": "2026-11-06 19:52",
+     "device": "Galaxy A52"
+    },
+    {
+     "id": "p_platre",
+     "takenAt": "2026-11-27 18:38",
+     "source": "received",
+     "scene": "bed",
+     "caption": "The ER hallway, seen from a stretcher.",
+     "details": "Neon lights, stretchers lined up along the wall. Metadata: 18:38, Grenoble University Hospital — ER.",
+     "place": "Grenoble University Hospital",
+     "from": "julien",
+     "receivedAt": "2026-11-27 18:40",
+     "device": "Galaxy A52"
+    },
+    {
+     "id": "p_kids_2305",
+     "takenAt": "2026-11-27 23:04",
+     "source": "received",
+     "scene": "bed",
+     "caption": "The children's room, night light on.",
+     "details": "Bunk beds in the half-light, a moon-shaped night light. Metadata: 23:04, Grenoble — Île Verte.",
+     "style": "night",
+     "place": "Grenoble — Île Verte",
+     "from": "romain",
+     "receivedAt": "2026-11-27 23:05",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_bat_2301",
+     "takenAt": "2026-11-27 23:01",
+     "source": "received",
+     "scene": "document",
+     "caption": "The proof of Saturday's front page.",
+     "details": "A proof lying on a light table, blurry presses in the background. Metadata: 23:01, Échirolles — Imprimerie du Drac.",
+     "style": "document",
+     "lines": [
+      "L'ÉCHO DES ALPES",
+      "SATURDAY, NOVEMBER 28, 2026",
+      "SNOW: THE VERCORS BRACES",
+      "FOR AN EARLY WINTER",
+      "PROOF 23:00 — OK A.L."
+     ],
+     "place": "Imprimerie du Drac — Échirolles",
+     "from": "agathe",
+     "receivedAt": "2026-11-27 23:02",
+     "device": "Pixel 7"
+    },
+    {
+     "id": "p_col_2314",
+     "takenAt": "2026-11-27 23:14",
+     "source": "camera",
+     "scene": "road_night",
+     "caption": "A 4x4 parks in the pass parking lot.",
+     "details": "Snapshot taken at 23:14. A dark gray 4x4, headlights on, parked a few meters away. The plate is unreadable in the fog.",
+     "style": "night",
+     "place": "Col de la Croix-Perrin",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_r_dent",
+     "takenAt": "2026-11-21 19:38",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "Léo's tooth in a matchbox.",
+     "details": "A small baby tooth in an open matchbox.",
+     "place": "Grenoble — Île Verte",
+     "from": "romain",
+     "receivedAt": "2026-11-21 19:40",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_scr_ecole",
+     "takenAt": "2026-11-05 18:25",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: note from school.",
+     "details": "The little ones' school trip.",
+     "lines": [
+      "School — message to families",
+      "Museum trip on Thursday the 12th",
+      "Please pack a lunch",
+      "Back at 16:15"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_colis5",
+     "takenAt": "2026-11-09 12:31",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: package tracking.",
+     "details": "Children's boots.",
+     "lines": [
+      "Your package is at the pickup point",
+      "Children's boots, size 29",
+      "Pick up before November 20"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_ticket_courses",
+     "takenAt": "2026-11-14 10:22",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Saturday's receipt.",
+     "details": "The week's groceries.",
+     "lines": [
+      "MARCHÉ DU VERCORS",
+      "14/11/2026  10:20",
+      "MILK x6         5.94",
+      "PASTA           2.80",
+      "APPLES          3.45",
+      "AAA BATTERIES   4.90",
+      "TOTAL          €17.09"
+     ],
+     "style": "document",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_dentiste",
+     "takenAt": "2026-11-16 09:05",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: appointment reminder.",
+     "details": "Léo's dentist.",
+     "lines": [
+      "Appointment reminder",
+      "Dentist — Léo",
+      "Wednesday, December 2, 14:15",
+      "Reply YES to confirm"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_ski",
+     "takenAt": "2026-11-18 21:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: ski club prices.",
+     "details": "Sign-ups open for children.",
+     "lines": [
+      "Autrans Ski Club",
+      "2026-2027 sign-ups",
+      "Ages 6 – 9: €95",
+      "First session: January 9"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_scr_radio",
+     "takenAt": "2026-11-25 07:58",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a radio show to catch up on.",
+     "details": "Twenty minutes about mountain refuges.",
+     "lines": [
+      "Listen again",
+      "The refuges are closing, what next?",
+      "22 min · aired on November 24"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 12"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_ev01",
+     "start": "2026-10-23 20:00",
+     "end": "2026-10-23 22:30",
+     "title": "Vallières town council",
+     "location": "Vallières-en-Vercors town hall",
+     "notes": "Cover it. Quarry order not on the agenda?"
+    },
+    {
+     "id": "c_ev02",
+     "start": "2026-11-14 10:00",
+     "title": "Autrans ski fair (+ kids)",
+     "location": "Autrans"
+    },
+    {
+     "id": "c_ev03",
+     "start": "2026-11-12 14:00",
+     "end": "2026-11-12 15:00",
+     "title": "Ms. Aubert",
+     "location": "Grenoble"
+    },
+    {
+     "id": "c_ev04",
+     "start": "2026-11-18 17:30",
+     "title": "Nina's pediatrician — Dr. Chabert",
+     "location": "Villard-de-Lans"
+    },
+    {
+     "id": "c_ev05",
+     "start": "2026-11-21 08:30",
+     "title": "Custody handover → R.",
+     "location": "Villard"
+    },
+    {
+     "id": "c_ev06",
+     "start": "2026-11-26 13:00",
+     "end": "2026-11-26 15:00",
+     "title": "Cross-country skiing",
+     "location": "Bois Barbu"
+    },
+    {
+     "id": "c_ev07",
+     "start": "2026-11-27 09:30",
+     "end": "2026-11-27 11:00",
+     "title": "Editorial meeting — quarry",
+     "location": "L'Écho",
+     "notes": "2 story ideas. Pitch the quarry for Monday."
+    },
+    {
+     "id": "c_conseil",
+     "start": "2026-11-27 20:00",
+     "end": "2026-11-27 23:00",
+     "title": "Vallières town council",
+     "location": "Vallières-en-Vercors town hall",
+     "notes": "Béa's going. Me? Arnaud is chairing."
+    },
+    {
+     "id": "c_rdv_col",
+     "start": "2026-11-27 23:00",
+     "end": "2026-11-27 23:45",
+     "title": "J. — Croix-Perrin pass 23:00",
+     "location": "Col de la Croix-Perrin parking lot",
+     "notes": "Created on Nov. 27 at 21:50"
+    },
+    {
+     "id": "c_marche",
+     "start": "2026-11-28 09:00",
+     "title": "Villard market with Léo and Nina",
+     "location": "Villard-de-Lans",
+     "notes": "R. drops them off at 8:30."
+    },
+    {
+     "id": "c_ev11",
+     "start": "2026-12-01 10:00",
+     "title": "Family court hearing — Ms. Aubert",
+     "location": "Grenoble courthouse"
+    },
+    {
+     "id": "c_ev12",
+     "start": "2026-12-04 08:30",
+     "title": "Snowshoe outing (school)",
+     "location": "Lans-en-Vercors",
+     "notes": "Permission slip signed ✔"
+    },
+    {
+     "id": "c_ev13",
+     "start": "2026-12-12 00:00",
+     "title": "🎂 Léo's birthday",
+     "allDay": true
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_enquete",
+     "title": "Quarry",
+     "createdAt": "2026-11-06 21:30",
+     "modifiedAt": "2026-11-27 16:40",
+     "body": "Quarry — what I have:\n- Brassac statements (via J.)\n- 09/12 transfer: €25,000 to \"G.A.\", reference \"consulting\"\n- G.A. = Gilles Arnaud?? deputy mayor for planning, signed the 09/20 order\n- 8 days between the transfer and the signature\n\nI need a 2nd source. Fred?\nArnaud isn't answering emails or calls.\n\nUSB drive: always on me. Paper copy in the folder."
+    },
+    {
+     "id": "n_courses",
+     "title": "Groceries",
+     "createdAt": "2026-11-21 18:00",
+     "modifiedAt": "2026-11-26 18:40",
+     "body": "- milk\n- applesauce Nina\n- night light batteries\n- trash bags\n- syrup (ask Dr. Chabert)\n- Léo's bday candles"
+    },
+    {
+     "id": "n_wifi",
+     "title": "Newsroom Wi-Fi",
+     "createdAt": "2025-01-06 09:12",
+     "modifiedAt": "2025-01-06 09:12",
+     "body": "Network: ECHO-REDAC\nPassword: rotative1946"
+    },
+    {
+     "id": "n_sujets",
+     "title": "Story ideas",
+     "createdAt": "2026-09-02 22:10",
+     "modifiedAt": "2026-11-24 22:05",
+     "body": "- Seasonal workers who can't find housing anymore\n- The Sunday bus line shutting down\n- Ski patrollers, a night with them\n- Artificial snow: who pays?"
+    },
+    {
+     "id": "n_garde",
+     "title": "Custody",
+     "createdAt": "2026-09-05 20:00",
+     "modifiedAt": "2026-11-17 21:20",
+     "body": "Every other week. Handover on Saturdays at 8:30.\nChristmas break: 1st week me.\nStop accepting last-minute changes by text."
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_arnaud_2024",
+     "folder": "inbox",
+     "fromName": "Gilles Arnaud",
+     "fromAddress": "g.arnaud@vallieres-en-vercors.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2024-03-08 10:14",
+     "subject": "Press invitation — opening of the Pré-Long park-and-ride",
+     "body": "Dear Ms. Marchetti,\n\nThe town of Vallières-en-Vercors is pleased to invite you to the opening of the Pré-Long park-and-ride, on Saturday, March 16, 2024 at 11:00, in the presence of the town council.\n\nDrinks will follow.\n\nKind regards,\n\nGilles Arnaud\nDeputy mayor for planning, Vallières-en-Vercors\nCell (direct line): +33 7 58 11 20 94"
+    },
+    {
+     "id": "mail_demande_arnaud",
+     "folder": "sent",
+     "fromName": "Solène Marchetti",
+     "fromAddress": "solene.marchetti@echodesalpes.fr",
+     "to": "g.arnaud@vallieres-en-vercors.fr",
+     "at": "2026-11-19 10:02",
+     "subject": "Interview request — September 20 order",
+     "body": "Dear Mr. Arnaud,\n\nI am preparing an article on the expansion of the Brassac Granulats quarry authorized by the September 20 order. I have documents on which I would like to get your response.\n\nI can be reached at 06 12 84 37 65.\n\nSolène Marchetti\nL'Écho des Alpes"
+    },
+    {
+     "id": "mail_droit_reponse",
+     "folder": "sent",
+     "fromName": "Solène Marchetti",
+     "fromAddress": "solene.marchetti@echodesalpes.fr",
+     "to": "t.brassac@brassac-granulats.fr",
+     "at": "2026-11-26 15:30",
+     "subject": "Upcoming article — your response",
+     "body": "Dear Mr. Brassac,\n\nL'Écho des Alpes is about to publish an article on transfers made by your company in September 2026. I would like to give you the opportunity to respond before publication.\n\nSolène Marchetti"
+    },
+    {
+     "id": "mail_brassac",
+     "folder": "inbox",
+     "fromName": "Thierry Brassac",
+     "fromAddress": "t.brassac@brassac-granulats.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-27 14:10",
+     "subject": "Re: Upcoming article — your response",
+     "body": "Ms. Marchetti,\n\nI have nothing to say in response to accusations based on stolen documents. My lawyers have been informed.\n\nIf this article comes out, you will regret it, you and your newspaper.\n\nT. Brassac\nPresident, Brassac Granulats"
+    },
+    {
+     "id": "mail_juridique",
+     "folder": "inbox",
+     "fromName": "Marc Viallet",
+     "fromAddress": "m.viallet@echodesalpes.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-27 15:50",
+     "subject": "Quarry — legal opinion",
+     "body": "Solène,\n\nI've read it over. The statement alone isn't enough: nothing says who \"G.A.\" is, and your source, a Brassac employee, can be identified by cross-checking.\n\nWithout a second source or a response from the person concerned, I can't approve it.\n\nMarc"
+    },
+    {
+     "id": "mail_agathe_stop",
+     "folder": "inbox",
+     "fromName": "Agathe Lemoine",
+     "fromAddress": "a.lemoine@echodesalpes.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-27 16:30",
+     "subject": "Monday",
+     "body": "We're not publishing on Monday. Legal is blocking it until we have a second source.\n\nI know what this costs you. Don't do anything stupid this weekend.\n\nA."
+    },
+    {
+     "id": "mail_aubert",
+     "folder": "inbox",
+     "fromName": "Aubert law office",
+     "fromAddress": "cabinet.aubert@avocats-isere.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-13 11:20",
+     "subject": "December 1 hearing",
+     "body": "Dear Ms. Marchetti,\n\nThe hearing before the family court judge is set for Tuesday, December 1 at 10:00. Please bring me proof of your working hours.\n\nC. Aubert, attorney",
+     "attachments": [
+      "Convocation_JAF_01-12.pdf"
+     ]
+    },
+    {
+     "id": "mail_ecole",
+     "folder": "inbox",
+     "fromName": "Lans-en-Vercors school",
+     "fromAddress": "ecole.lans@ac-grenoble.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-16 18:05",
+     "subject": "December 4 snowshoe outing",
+     "body": "Dear parents, the second graders' snowshoe outing will take place on Friday, December 4. Please pack warm clothes and a water bottle.",
+     "attachments": [
+      "Autorisation_sortie.pdf"
+     ]
+    },
+    {
+     "id": "mail_energie",
+     "folder": "inbox",
+     "fromName": "Alpénergie",
+     "fromAddress": "facture@alpenergie.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-10 06:30",
+     "subject": "Your November bill",
+     "body": "Your bill of €118.40 is available.",
+     "attachments": [
+      "Facture_novembre.pdf"
+     ]
+    },
+    {
+     "id": "mail_ski",
+     "folder": "inbox",
+     "fromName": "Nordic Vercors",
+     "fromAddress": "news@nordicvercors.fr",
+     "to": "solene.marchetti@echodesalpes.fr",
+     "at": "2026-11-20 12:00",
+     "subject": "The Nordic trails are open ❄️",
+     "body": "The first trails at Bois Barbu and Autrans open this weekend if the snow holds. Season passes on sale online."
+    }
+   ],
+   "browser": [
+    {
+     "id": "w01",
+     "at": "2026-10-12 22:14",
+     "kind": "search",
+     "text": "quarry expansion order vallières"
+    },
+    {
+     "id": "w02",
+     "at": "2026-10-12 22:16",
+     "kind": "visit",
+     "text": "Vallières-en-Vercors — Register of official acts",
+     "url": "vallieres-en-vercors.fr/actes/2026-114",
+     "summary": "Order no. 2026-114 of September 20, 2026 authorizing the expansion of the Brassac Granulats quarry over 11 hectares. Signed: G. Arnaud, deputy mayor for planning."
+    },
+    {
+     "id": "w03",
+     "at": "2026-10-30 23:05",
+     "kind": "search",
+     "text": "protecting your sources journalist"
+    },
+    {
+     "id": "w04",
+     "at": "2026-10-30 23:07",
+     "kind": "visit",
+     "text": "Confidentiality of journalists' sources: what the law says",
+     "url": "cnpj-info.fr/secret-des-sources",
+     "summary": "The law protects the confidentiality of sources. Advice: do not store sensitive conversations on a work phone, favor meeting in person."
+    },
+    {
+     "id": "w05",
+     "at": "2026-11-01 20:40",
+     "kind": "search",
+     "text": "snow tires mandatory isère date"
+    },
+    {
+     "id": "w06",
+     "at": "2026-11-03 21:30",
+     "kind": "search",
+     "text": "brassac granulats revenue"
+    },
+    {
+     "id": "w07",
+     "at": "2026-11-18 22:20",
+     "kind": "search",
+     "text": "gilles arnaud vallières"
+    },
+    {
+     "id": "w08",
+     "at": "2026-11-18 22:21",
+     "kind": "visit",
+     "text": "Vallières-en-Vercors — The town council",
+     "url": "vallieres-en-vercors.fr/conseil",
+     "summary": "Gilles Arnaud, 54, deputy mayor for planning since 2020. A former ski instructor, he also chairs the Vallières ski club."
+    },
+    {
+     "id": "w09",
+     "at": "2026-11-22 21:10",
+     "kind": "search",
+     "text": "gift idea boy 8 years old lego"
+    },
+    {
+     "id": "w10",
+     "at": "2026-11-25 21:37",
+     "kind": "search",
+     "text": "col croix perrin winter closure"
+    },
+    {
+     "id": "w11",
+     "at": "2026-11-25 21:38",
+     "kind": "visit",
+     "text": "Vercors roads: winter closures",
+     "url": "inforoute-isere.fr/vercors",
+     "summary": "The Col de la Croix-Perrin (D106) stays open in winter and is plowed at night. Frequent fog in November."
+    },
+    {
+     "id": "w12",
+     "at": "2026-11-26 07:40",
+     "kind": "search",
+     "text": "vercors weather friday evening"
+    },
+    {
+     "id": "w13",
+     "at": "2026-11-26 22:40",
+     "kind": "search",
+     "text": "full custody conditions family court judge"
+    },
+    {
+     "id": "w14",
+     "at": "2026-11-27 18:15",
+     "kind": "search",
+     "text": "broken ankle cast how long"
+    },
+    {
+     "id": "w15",
+     "at": "2026-11-27 18:17",
+     "kind": "visit",
+     "text": "Broken ankle: emergency care",
+     "url": "sante-pratique.fr/fracture-cheville",
+     "summary": "A displaced fracture often requires surgery: the patient is then kept fasting overnight and operated on the next day."
+    },
+    {
+     "id": "w_debat",
+     "at": "2026-11-27 19:50",
+     "kind": "visit",
+     "text": "TéléAlpes — Tonight",
+     "url": "telealpes.fr/programme",
+     "summary": "Live debate 22:45–23:30: the future of the Vercors quarries, with Thierry Brassac (Brassac Granulats)."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv01",
+     "afterSeconds": 25,
+     "kind": "message",
+     "app": "messages",
+     "title": "Mom",
+     "body": "Solène?? the police called me. Call me back",
+     "conversation": "c_maman",
+     "message": {
+      "id": "m_live_maman",
+      "from": "maman",
+      "at": "2026-11-28 00:50",
+      "text": "Solène?? the police called me. Call me back"
+     },
+     "opens": "message:m_live_maman",
+     "level": "urgent"
+    },
+    {
+     "id": "lv02",
+     "afterSeconds": 80,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Agathe Lemoine",
+     "call": {
+      "id": "k_lv02",
+      "contact": "agathe",
+      "direction": "missed",
+      "at": "2026-11-28 00:51",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv02",
+     "level": "normal",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv03",
+     "afterSeconds": 140,
+     "kind": "message",
+     "app": "messages",
+     "title": "Julien (new number)",
+     "body": "I waited 1 hour at the pass, you never came. What the hell is this?",
+     "conversation": "c_jnew",
+     "message": {
+      "id": "m_live_new",
+      "from": "jnew",
+      "at": "2026-11-28 00:52",
+      "text": "I waited 1 hour at the pass, you never came. What the hell is this?"
+     },
+     "opens": "message:m_live_new",
+     "level": "important"
+    },
+    {
+     "id": "lv04",
+     "afterSeconds": 200,
+     "kind": "message",
+     "app": "messages",
+     "title": "Romain Vidal",
+     "body": "The police are at my place. I'm keeping the kids. Answer me.",
+     "conversation": "c_romain",
+     "message": {
+      "id": "m_live_romain",
+      "from": "romain",
+      "at": "2026-11-28 00:53",
+      "text": "The police are at my place. I'm keeping the kids. Answer me."
+     },
+     "opens": "message:m_live_romain",
+     "level": "important"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 225,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Romain Vidal",
+     "body": "",
+     "conversation": "c_romain",
+     "from": "romain",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv05",
+     "afterSeconds": 260,
+     "kind": "message",
+     "app": "messages",
+     "title": "Julien Faure",
+     "body": "solene the police are calling me, whats going on ?? im still at the hospital",
+     "conversation": "c_julien",
+     "message": {
+      "id": "m_live_julien",
+      "from": "julien",
+      "at": "2026-11-28 00:54",
+      "text": "solene the police are calling me, whats going on ?? im still at the hospital"
+     },
+     "opens": "message:m_live_julien",
+     "level": "important"
+    },
+    {
+     "id": "lv_del",
+     "afterSeconds": 298,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Romain Vidal",
+     "body": "Romain deleted a message",
+     "conversation": "c_romain",
+     "deletesMessage": "m_romain_020",
+     "opens": "message:m_romain_020",
+     "level": "important"
+    },
+    {
+     "id": "lv06",
+     "afterSeconds": 320,
+     "kind": "message",
+     "app": "messages",
+     "title": "Écho newsroom 📰 — Béatrice",
+     "body": "agathe just called me. does anyone have news from solène?",
+     "conversation": "c_redac",
+     "message": {
+      "id": "m_live_beatrice",
+      "from": "beatrice",
+      "at": "2026-11-28 00:55",
+      "text": "agathe just called me. does anyone have news from solène?"
+     },
+     "opens": "message:m_live_beatrice",
+     "level": "normal"
+    },
+    {
+     "id": "lv07",
+     "afterSeconds": 380,
+     "kind": "reminder",
+     "app": "calendar",
+     "title": "Today 09:00",
+     "body": "Villard market with Léo and Nina",
+     "opens": "calendar:c_marche",
+     "level": "normal"
+    },
+    {
+     "id": "lv08",
+     "afterSeconds": 440,
+     "kind": "message",
+     "app": "messages",
+     "title": "Agathe Lemoine",
+     "body": "I'm driving up to the Villard police station. Solène, if you're reading this: we kept everything. Everything.",
+     "conversation": "c_agathe",
+     "message": {
+      "id": "m_live_agathe",
+      "from": "agathe",
+      "at": "2026-11-28 00:57",
+      "text": "I'm driving up to the Villard police station. Solène, if you're reading this: we kept everything. Everything."
+     },
+     "opens": "message:m_live_agathe",
+     "level": "normal"
+    }
+   ],
+   "wallpaper": "storm",
+   "batteryPercent": 18
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_gilles",
+   "contact": "gilles",
+   "role": "Deputy mayor for planning of Vallières-en-Vercors",
+   "age": 54,
+   "address": "Vallières-en-Vercors",
+   "statement": "\"I chaired the town council until 23:00, then I went home. I only know this journalist from a distance.\"",
+   "verdict": "Gilles Arnaud signed the quarry expansion eight days after a €25,000 transfer to \"G.A.\". With an old prepaid line — his former direct number — he posed as Julien, lured Solène to the pass and adjourned the council at 21:10 to be there on time. His 4x4, already photographed in the town hall courtyard, is in the 23:14 photo."
+  },
+  {
+   "id": "s_thierry",
+   "contact": "thierry",
+   "role": "Head of Brassac Granulats",
+   "age": 61,
+   "address": "Saint-Nizier-du-Moucherotte",
+   "alibi": "From 22:45 to 23:30, Thierry Brassac was live on the TéléAlpes set, in Grenoble, almost an hour from the pass.",
+   "alibiEvidence": "e_thierry_alibi",
+   "trap": "A threatening email that very day (\"you will regret it\") and €25,000 out of his accounts: the motive was obvious, but not the opportunity.",
+   "statement": "\"That night, I was on the TéléAlpes set, live.\"",
+   "verdict": "Thierry Brassac threatened Solène and will have to answer for his transfers. But while she was waiting at the pass, he was talking live on TéléAlpes, in Grenoble, from 22:45 to 23:30."
+  },
+  {
+   "id": "s_romain",
+   "contact": "romain",
+   "role": "Solène's ex-husband",
+   "age": 37,
+   "address": "Île Verte, Grenoble",
+   "alibi": "Romain's shared location places him in Grenoble all evening, and at 23:05 he sends a photo of the children's room, asleep, taken at 23:04 at his place.",
+   "alibiEvidence": "e_romain_alibi",
+   "trap": "Threats about custody, the day before, and he knew Solène was going out that night: an ideal suspect.",
+   "statement": "\"I was at home in Grenoble with the children all evening.\"",
+   "verdict": "Romain wanted to put pressure on Solène through the children's custody. But he never left Grenoble: at 23:04 he was photographing the room where Léo and Nina were asleep, a forty-minute drive from the pass."
+  },
+  {
+   "id": "s_agathe",
+   "contact": "agathe",
+   "role": "Editor-in-chief of L'Écho des Alpes",
+   "age": 49,
+   "address": "Grenoble",
+   "alibi": "At 23:01, Agathe was photographing the front page proof at the Échirolles printing plant, 45 minutes from the pass.",
+   "alibiEvidence": "e_agathe_alibi",
+   "trap": "She had blocked the article that very afternoon, and she was the only one Solène had told where she was going.",
+   "statement": "\"I was closing the edition at the printing plant until past midnight.\"",
+   "verdict": "Agathe blocked the article and knew Solène was going up to the pass, but she was closing the edition in Échirolles: her proof was photographed at 23:01. She's the one who raised the alarm."
+  },
+  {
+   "id": "s_julien",
+   "contact": "julien",
+   "role": "Machine operator at the quarry — Solène's source",
+   "age": 29,
+   "address": "Lans-en-Vercors",
+   "alibi": "Julien broke his ankle at work in the late afternoon. His photo from the ER (18:38, Grenoble University Hospital), his 19:12 call and his 21:03 message place him at the ER, kept overnight.",
+   "alibiEvidence": "e_julien_alibi",
+   "trap": "\"Julien\" is the one who set the meeting and \"Julien\" writes at 23:47 that he's waiting at the pass. But it isn't his number.",
+   "statement": "\"I broke my ankle at work on Friday, I was at the ER in Grenoble until 1 in the morning.\"",
+   "verdict": "Julien never changed his number. While his \"new number\" was arranging to meet Solène, he was in a cast at the hospital ER, texting her to postpone."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_two_juliens",
+   "title": "Two Juliens the same night",
+   "importance": "key",
+   "suspects": [
+    "s_gilles",
+    "s_julien"
+   ],
+   "refs": [
+    "message:m_new_2140",
+    "message:m_julien_2103"
+   ],
+   "meaning": "At 21:03, the real Julien writes from his usual number that they're keeping him at the ER. At 21:40, the \"new number\" writes \"Turns out I can\". They are not the same person."
+  },
+  {
+   "id": "e_signature",
+   "title": "The number in the signature",
+   "importance": "key",
+   "suspects": [
+    "s_gilles"
+   ],
+   "refs": [
+    "contact:jnew",
+    "mail:mail_arnaud_2024"
+   ],
+   "meaning": "The \"new\" Julien's +33 7 58 11 20 94 is Gilles Arnaud's direct line in his 2024 press invitation."
+  },
+  {
+   "id": "e_4x4",
+   "title": "The 4x4 at the pass",
+   "importance": "key",
+   "suspects": [
+    "s_gilles"
+   ],
+   "refs": [
+    "photoInfo:p_col_2314"
+   ],
+   "meaning": "The vehicle at the meeting, photographed at 23:14: a dark gray 4x4. Not Julien's white Berlingo."
+  },
+  {
+   "id": "e_motive",
+   "title": "€25,000 to \"G.A.\"",
+   "importance": "key",
+   "suspects": [
+    "s_gilles",
+    "s_thierry"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_doc_virements",
+    "note:n_enquete"
+   ],
+   "meaning": "Brassac paid €25,000 to \"G.A.\" on September 12; Gilles Arnaud signed the expansion on the 20th. The article would have exposed him."
+  },
+  {
+   "id": "e_same_car",
+   "title": "The same 4x4 at the town hall",
+   "importance": "supporting",
+   "suspects": [
+    "s_gilles"
+   ],
+   "refs": [
+    "photoInfo:p_mairie_4x4"
+   ],
+   "meaning": "On October 23, the same dark gray 4x4 was parked in the town hall courtyard, in the space reserved for the deputy mayor for planning."
+  },
+  {
+   "id": "e_council_early",
+   "title": "The council adjourned at 21:10",
+   "importance": "supporting",
+   "suspects": [
+    "s_gilles"
+   ],
+   "refs": [
+    "message:m_redac_2114"
+   ],
+   "meaning": "Arnaud says he chaired until 23:00. The council was adjourned at 21:10 and he was the first to leave."
+  },
+  {
+   "id": "e_julien_alibi",
+   "title": "At the ER",
+   "importance": "supporting",
+   "suspects": [
+    "s_julien"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_platre",
+    "call:k_julien_1912"
+   ],
+   "meaning": "Photo taken at the hospital ER at 18:38, 19:12 call from his usual number, 21:03 message: Julien is in a cast, kept overnight."
+  },
+  {
+   "id": "e_thierry_alibi",
+   "title": "Live on television",
+   "importance": "supporting",
+   "suspects": [
+    "s_thierry"
+   ],
+   "anyOf": true,
+   "refs": [
+    "browser:w_debat",
+    "message:m_agathe_2258"
+   ],
+   "meaning": "Thierry Brassac was debating live on TéléAlpes from 22:45 to 23:30, in Grenoble."
+  },
+  {
+   "id": "e_romain_alibi",
+   "title": "The children's room",
+   "importance": "supporting",
+   "suspects": [
+    "s_romain"
+   ],
+   "anyOf": true,
+   "refs": [
+    "track:t_romain",
+    "photoInfo:p_kids_2305"
+   ],
+   "meaning": "Romain was at home, in Île Verte, from 18:30 to midnight: shared location and a photo of the children's room taken at 23:04."
+  },
+  {
+   "id": "e_agathe_alibi",
+   "title": "The 23:01 proof",
+   "importance": "supporting",
+   "suspects": [
+    "s_agathe"
+   ],
+   "refs": [
+    "photoInfo:p_bat_2301"
+   ],
+   "meaning": "At 23:01, Agathe was at the Échirolles printing plant, 45 minutes from the pass."
+  },
+  {
+   "id": "f_julien_rdv",
+   "title": "\"I'm at the pass parking lot\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_julien"
+   ],
+   "refs": [
+    "message:m_new_2347"
+   ],
+   "meaning": "\"Julien\" says he's waiting at the pass — but it's the fake number, covering its tracks after the fact."
+  },
+  {
+   "id": "f_brassac_threat",
+   "title": "\"You will regret it\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_thierry"
+   ],
+   "refs": [
+    "mail:mail_brassac"
+   ],
+   "meaning": "A threat about lawyers and reputation, sent that same day. Yet Brassac was on television during the meeting."
+  },
+  {
+   "id": "f_romain_custody",
+   "title": "The custody threat",
+   "importance": "falseLead",
+   "suspects": [
+    "s_romain"
+   ],
+   "refs": [
+    "message:m_romain_threat"
+   ],
+   "meaning": "Pressure from a worried father, not a trap: Romain never left Grenoble."
+  },
+  {
+   "id": "f_agathe_knew",
+   "title": "She knew",
+   "importance": "falseLead",
+   "suspects": [
+    "s_agathe"
+   ],
+   "anyOf": true,
+   "refs": [
+    "call:k_agathe_2231",
+    "mail:mail_agathe_stop"
+   ],
+   "meaning": "Agathe blocked the article and knew Solène was going up to the pass. She's also the one who raised the alarm."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "It all starts in Messages: reread the two \"Julien\" conversations side by side, especially what's written on Friday night.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare two things: the times (where is Julien at 21:03, what does the other number say at 21:40?) and the phone numbers. A number can turn up again in the signature of an old email.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "The car photographed at the pass at 23:14 isn't Julien's. Look further back in the camera roll for an evening when Solène had already photographed that 4x4, and ask yourself who left their meeting early on Friday.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 180
+  }
+ ],
+ "minimalPath": [
+  "e_two_juliens",
+  "e_signature",
+  "e_4x4",
+  "e_same_car"
+ ],
+ "solution": {
+  "culprit": "s_gilles",
+  "headline": "Gilles Arnaud posed as Julien to lure Solène to the pass.",
+  "summary": "Her source's \"new number\" was an old line belonging to the deputy mayor for planning. He wanted the documents that incriminated him.",
+  "reveal": [
+   {
+    "at": "2024-03-08 10:14",
+    "text": "Gilles Arnaud signs a press invitation: \"Cell (direct line): +33 7 58 11 20 94\"",
+    "evidence": "e_signature"
+   },
+   {
+    "at": "2026-10-23 19:48",
+    "text": "Solène photographs the 4x4 parked in the deputy mayor's space, in the town hall courtyard",
+    "evidence": "e_same_car"
+   },
+   {
+    "at": "2026-11-06 19:52",
+    "text": "Julien sends the statement: €25,000 paid to \"G.A.\" on September 12",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2026-11-25 21:12",
+    "text": "\"It's Julien. New number\" — from +33 7 58 11 20 94",
+    "evidence": "e_signature"
+   },
+   {
+    "at": "2026-11-27 21:03",
+    "text": "The real Julien, at the ER: \"theyre keeping me overnight\"",
+    "evidence": "e_julien_alibi"
+   },
+   {
+    "at": "2026-11-27 21:10",
+    "text": "Arnaud adjourns the town council and is the first to leave",
+    "evidence": "e_council_early"
+   },
+   {
+    "at": "2026-11-27 21:40",
+    "text": "The fake Julien: \"Turns out I can. 23:00 at the Croix-Perrin pass parking lot\"",
+    "evidence": "e_two_juliens"
+   },
+   {
+    "at": "2026-11-27 23:14",
+    "text": "Solène photographs the 4x4 parking at the pass: the same one as in the town hall courtyard",
+    "evidence": "e_4x4"
+   },
+   {
+    "at": "2026-11-27 23:47",
+    "text": "\"I'm at the pass parking lot, where are you?\" — Arnaud covers himself",
+    "evidence": "f_julien_rdv"
+   }
+  ],
+  "story": [
+   "Since October, Julien Faure, a machine operator at Brassac Granulats, has been feeding Solène information. On November 6, he sends her a photo of a statement: €25,000 paid on September 12 to \"G.A.\", eight days before Gilles Arnaud signed the order expanding the quarry.",
+   "On November 19, Solène asks Arnaud for an interview: he realizes she has documents. Brassac, who has suspected Julien ever since he was seen in the accounting office, tells him about it. On November 25, Arnaud digs out an old prepaid line — the \"direct number\" he gave to journalists in 2024 — and writes to Solène posing as Julien.",
+   "The fake Julien knows neither the agreed time nor the real one's habits. He moves the meeting to the Croix-Perrin pass and promises a second witness, exactly what the newsroom requires. On Friday, the real Julien breaks his ankle and stays at the hospital ER. At 21:10, Arnaud adjourns the town council and is the first to leave the town hall; at 21:40, he writes: \"Turns out I can.\"",
+   "Solène tells Agathe, leaves at 22:40 and reaches the pass at 23:08. At 23:14, with a journalist's reflex, she photographs the 4x4 coming out of the fog. Arnaud demands the USB drive. She refuses and runs into the forest on foot; her phone stays on the passenger seat. He searches the car, takes the folder of documents and, at 23:47, writes \"I'm at the pass parking lot, where are you?\" to make it look like Julien was waiting for her.",
+   "Brassac was live on TéléAlpes, Romain was watching over the children in Grenoble, Agathe was closing the edition in Échirolles, Julien was in a cast at the hospital. Each of them had a reason to resent Solène, or knew where she was going. None of them was at the pass.",
+   "Thanks to your investigation, the police search in the right place: Solène is found at 6:40 in a hunters' cabin, with hypothermia, but alive. The USB drive was in her pocket. Gilles Arnaud is arrested during the morning; an investigation is opened into Brassac Granulats' transfers."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_gilles",
+   "opening": {
+    "gesture": "He shakes everyone's hand.",
+    "text": "Gilles Arnaud, deputy mayor for planning. What a terrible story. How can I be of help?"
+   },
+   "statements": [
+    {
+     "id": "s_gilles_1",
+     "statement": {
+      "gesture": "He talks as if at a public meeting.",
+      "text": "I chaired the council until eleven p.m., then I went home. Twenty witnesses."
+     },
+     "pieces": [
+      "message:m_redac_2114",
+      "message:m_live_beatrice"
+     ],
+     "reaction": {
+      "gesture": "He loosens his tie.",
+      "text": "Ten past nine, eleven… There was a recess. I had a file to finish. I don't keep my eye on the clock."
+     },
+     "otherwise": {
+      "gesture": "He spreads his hands.",
+      "text": "There, you see. The minutes speak for themselves."
+     },
+     "unchallenged": {
+      "gesture": "He smiles.",
+      "text": "It was a full agenda."
+     }
+    },
+    {
+     "id": "s_gilles_2",
+     "statement": {
+      "gesture": "He shakes his head.",
+      "text": "This journalist, I only know her from a distance. We have never exchanged a word."
+     },
+     "pieces": [
+      "call:k11",
+      "mail:mail_demande_arnaud",
+      "mail:mail_arnaud_2024",
+      "contact:jnew",
+      "message:m_new_2140"
+     ],
+     "reaction": {
+      "gesture": "He takes out a handkerchief.",
+      "text": "She may have called the town hall. And that number… an old line, I don't even know where the SIM is anymore. Someone must have taken it!"
+     },
+     "otherwise": {
+      "gesture": "He puts his pen away.",
+      "text": "That confirms what I was telling you."
+     },
+     "unchallenged": {
+      "gesture": "He leans in, pleasant.",
+      "text": "I have a great deal of respect for the local press."
+     }
+    },
+    {
+     "id": "s_gilles_3",
+     "statement": {
+      "gesture": "He takes on a serious tone.",
+      "text": "The quarry expansion was signed by the book. There was nothing to find."
+     },
+     "pieces": [
+      "photo:p_doc_virements",
+      "photoInfo:p_doc_virements",
+      "note:n_enquete",
+      "message:m_julien_012",
+      "photo:p_mairie_4x4",
+      "photoInfo:p_mairie_4x4",
+      "photo:p_col_2314",
+      "photoInfo:p_col_2314"
+     ],
+     "reaction": {
+      "gesture": "He isn't smiling anymore.",
+      "text": "Initials! Do you know how many people have my initials? Elected officials have been dragged through the mud for less. I warn you, I know the prefect."
+     },
+     "otherwise": {
+      "gesture": "He nods, reassured.",
+      "text": "These files are technical. It's easy to get lost."
+     },
+     "unchallenged": {
+      "gesture": "He pushes up his glasses.",
+      "text": "Sixty jobs at stake. Sixty."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He buttons his jacket.",
+    "text": "I believe this conversation is no longer cordial. My lawyer will write to you."
+   },
+   "closing": {
+    "gesture": "He looks at the snow through the window.",
+    "text": "Thirty years I've worked for this town. People can't imagine what you have to accept to keep it going."
+   },
+   "afterwards": {
+    "full": "After the verdict, Arnaud admitted everything: the money, the old line, the fake Julien, and Solène running off alone into the forest.",
+    "partial": "After the verdict, Arnaud admitted the €25,000. About the pass, he only says: \"I wanted to talk.\"",
+    "silent": "Arnaud demanded his lawyer and the prefect. His old SIM card was in the glove box."
+   }
+  },
+  {
+   "suspect": "s_thierry",
+   "opening": {
+    "gesture": "He places two phones in front of him.",
+    "text": "I have a plane at eight. Ask your questions."
+   },
+   "statements": [
+    {
+     "id": "s_thierry_1",
+     "statement": {
+      "gesture": "He raises his eyebrows.",
+      "text": "Me, threaten a journalist? I have a legal department for that."
+     },
+     "pieces": [
+      "mail:mail_brassac",
+      "call:k17",
+      "message:m_agathe_008"
+     ],
+     "reaction": {
+      "gesture": "He turns a phone face down.",
+      "text": "I was angry. I dictated that email while walking. You write \"you will regret it\", and ten hours later, she disappears. How does that make me look?"
+     },
+     "otherwise": {
+      "gesture": "He checks the other phone.",
+      "text": "Good. So, nothing."
+     },
+     "unchallenged": {
+      "gesture": "He half smiles.",
+      "text": "I like being contradicted, ask my teams."
+     }
+    },
+    {
+     "id": "s_thierry_2",
+     "statement": {
+      "gesture": "He raises his hand.",
+      "text": "Every payment my company makes is accounted for. Every one."
+     },
+     "pieces": [
+      "photo:p_doc_virements",
+      "photoInfo:p_doc_virements",
+      "note:n_enquete",
+      "message:m_julien_012"
+     ],
+     "reaction": {
+      "gesture": "He silences both his phones.",
+      "text": "\"Consulting\". That's what I had them write. Everybody does it around here! You think you open a quarry with flowers?"
+     },
+     "otherwise": {
+      "gesture": "He puts a paper away.",
+      "text": "My accountant will be delighted to hear it."
+     },
+     "unchallenged": {
+      "gesture": "He rocks back and forth a little.",
+      "text": "Two audits a year. Spotless."
+     }
+    },
+    {
+     "id": "s_thierry_3",
+     "statement": {
+      "gesture": "He leans back in his chair.",
+      "text": "My employees are free to talk to whoever they want. I don't monitor anyone."
+     },
+     "pieces": [
+      "message:m_julien_014",
+      "message:m_julien_008",
+      "message:m_julien_doc",
+      "message:m_agathe_008"
+     ],
+     "reaction": {
+      "gesture": "He gets annoyed.",
+      "text": "I was told a machine operator was hanging around accounting. I asked for his name, and I repeated it. To someone I shouldn't have."
+     },
+     "otherwise": {
+      "gesture": "He agrees.",
+      "text": "One big family, this company."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the time.",
+      "text": "Eighty people. I know every first name."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He picks his two phones back up.",
+    "text": "We're done. I have three lawyers, they'll answer you."
+   },
+   "closing": {
+    "gesture": "He turns a screen on, then off.",
+    "text": "On television, last night, they asked me if I sleep well. I said yes. Cut that out in the edit."
+   },
+   "afterwards": {
+    "full": "Brassac admitted everything: the disguised payments, and Julien's name dropped over the phone to the wrong person.",
+    "partial": "Brassac admitted to his anger. On the payments, he referred everyone to his lawyers.",
+    "silent": "Brassac didn't give an inch. He missed his plane all the same."
+   }
+  },
+  {
+   "suspect": "s_romain",
+   "opening": {
+    "gesture": "He has a child's backpack on his lap.",
+    "text": "My kids are at the neighbor's. Léo has a fever. Keep it short."
+   },
+   "statements": [
+    {
+     "id": "s_romain_1",
+     "statement": {
+      "gesture": "He speaks quietly.",
+      "text": "With Solène, things were fine. We're separated, we respect each other."
+     },
+     "pieces": [
+      "message:m_romain_threat",
+      "message:m_romain_017",
+      "message:m_romain_016",
+      "calendar:c_ev11",
+      "mail:mail_aubert",
+      "note:n_garde"
+     ],
+     "reaction": {
+      "gesture": "He fiddles with the bag's zipper.",
+      "text": "I threatened her with the kids. The day before. I even wrote it, \"in writing\". It's the ugliest sentence of my life."
+     },
+     "otherwise": {
+      "gesture": "He looks up.",
+      "text": "There. Stuff about health booklets."
+     },
+     "unchallenged": {
+      "gesture": "He straightens the bag.",
+      "text": "We do this cleanly. For them."
+     }
+    },
+    {
+     "id": "s_romain_2",
+     "statement": {
+      "gesture": "He answers in one breath.",
+      "text": "I was at home with the little ones. I didn't even know she was going out."
+     },
+     "pieces": [
+      "message:m_romain_019",
+      "message:m_romain_020",
+      "message:m_romain_2348",
+      "call:k21",
+      "track:t_romain"
+     ],
+     "reaction": {
+      "gesture": "He lets out a short laugh.",
+      "text": "Yes, I knew. I watched her location all evening, until it stopped. I thought she was seeing someone. I was jealous."
+     },
+     "otherwise": {
+      "gesture": "He exhales.",
+      "text": "You see. At home, in bed by midnight."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his watch.",
+      "text": "Two stories, a glass of water, lights out."
+     }
+    },
+    {
+     "id": "s_romain_3",
+     "statement": {
+      "gesture": "He gets worked up.",
+      "text": "Her investigation, I couldn't have cared less. It's her job, not mine."
+     },
+     "pieces": [
+      "message:m_romain_010",
+      "message:m_romain_threat",
+      "mail:mail_brassac"
+     ],
+     "reaction": {
+      "gesture": "He lets go of the bag.",
+      "text": "A guy was waiting for me outside the school, on Tuesday. He said: \"You have beautiful children.\" I didn't tell Solène. I didn't tell anyone."
+     },
+     "otherwise": {
+      "gesture": "He shrugs.",
+      "text": "I read the sports page, myself."
+     },
+     "unchallenged": {
+      "gesture": "He picks up a pencil that fell out of the bag.",
+      "text": "She writes, I fix elevators. To each their own."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, the bag in his hand.",
+    "text": "No. I have two children waiting for their mother. Get me a lawyer."
+   },
+   "closing": {
+    "gesture": "He closes the bag.",
+    "text": "Nina asked me why Mommy isn't answering. I said there was no signal. It's true, actually. Up there, there isn't any."
+   },
+   "afterwards": {
+    "full": "Romain said it all: the jealousy, the location he watched all evening, and the man who came to talk to him outside the school.",
+    "partial": "Romain admitted some of his wrongs. He's afraid of something, and won't say what.",
+    "silent": "Romain closed up. He left with his son's bag on his shoulder."
+   }
+  },
+  {
+   "suspect": "s_agathe",
+   "opening": {
+    "gesture": "She has ink on her fingers.",
+    "text": "I'm the one who raised the alarm. I haven't slept. So, where is she?"
+   },
+   "statements": [
+    {
+     "id": "s_agathe_1",
+     "statement": {
+      "gesture": "She taps her finger on the table.",
+      "text": "I supported her investigation from start to finish. Without reservation."
+     },
+     "pieces": [
+      "mail:mail_agathe_stop",
+      "message:m_agathe_010",
+      "message:m_agathe_006",
+      "mail:mail_juridique"
+     ],
+     "reaction": {
+      "gesture": "She looks at her stained fingers.",
+      "text": "I blocked it. By email, at four thirty, on a Friday. I didn't even have the courage to do it in her office."
+     },
+     "otherwise": {
+      "gesture": "She straightens up.",
+      "text": "You see. A newsroom's normal work."
+     },
+     "unchallenged": {
+      "gesture": "She nods.",
+      "text": "She's the best writer in the house."
+     }
+    },
+    {
+     "id": "s_agathe_2",
+     "statement": {
+      "gesture": "She looks away.",
+      "text": "I didn't know where she was going. She didn't tell me anything specific."
+     },
+     "pieces": [
+      "call:k_agathe_2231",
+      "message:m_agathe_014",
+      "message:m_agathe_015",
+      "message:m_agathe_011"
+     ],
+     "reaction": {
+      "gesture": "She talks faster.",
+      "text": "Fourteen minutes on the phone. She told me everything: the pass, the time, the source. I answered: \"Call me back when you're there.\" I'm her boss!"
+     },
+     "otherwise": {
+      "gesture": "She catches her breath.",
+      "text": "Nothing that says where she was. Nothing."
+     },
+     "unchallenged": {
+      "gesture": "She rubs at a stain.",
+      "text": "She's always done things her own way."
+     }
+    },
+    {
+     "id": "s_agathe_3",
+     "statement": {
+      "gesture": "She lifts her chin.",
+      "text": "Nobody put any pressure on us. L'Écho is a free newspaper."
+     },
+     "pieces": [
+      "message:m_agathe_008",
+      "mail:mail_juridique",
+      "mail:mail_agathe_stop",
+      "message:m_agathe_2258"
+     ],
+     "reaction": {
+      "gesture": "She laughs, without joy.",
+      "text": "Brassac buys a page of ads a week. The managing director reminded me of the figure. I obeyed, and I called it \"legal\"."
+     },
+     "otherwise": {
+      "gesture": "She sets the sheet down perfectly straight.",
+      "text": "Freedom of the press comes down to this: proof."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the ceiling.",
+      "text": "Eighty years this newspaper has existed."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She closes her notebook.",
+    "text": "I know this kind of interview, I've published some. I want a lawyer."
+   },
+   "closing": {
+    "gesture": "She wipes her hands, without success.",
+    "text": "On this morning's front page, there's snow. A beautiful photo of snow. I chose that at eleven o'clock at night."
+   },
+   "afterwards": {
+    "full": "Agathe admitted everything: the article buried under pressure from an advertiser, and Solène left alone at the end of the line.",
+    "partial": "Agathe admitted an error of judgment. She didn't say who had called the newspaper.",
+    "silent": "Agathe stopped answering. She published the investigation the following week."
+   }
+  },
+  {
+   "suspect": "s_julien",
+   "opening": {
+    "gesture": "He arrives in a wheelchair, his leg stretched out.",
+    "text": "They gave me some pills, I'm kinda foggy. Where is she, where's Solène?"
+   },
+   "statements": [
+    {
+     "id": "s_julien_1",
+     "statement": {
+      "gesture": "He searches for words.",
+      "text": "Me, the journalist, I barely know her. We met once."
+     },
+     "pieces": [
+      "message:m_julien_doc",
+      "photo:p_doc_virements",
+      "photoInfo:p_doc_virements",
+      "message:m_julien_005",
+      "message:m_julien_006",
+      "call:k03",
+      "call:k06",
+      "message:m_julien_008"
+     ],
+     "reaction": {
+      "gesture": "He glances at the door.",
+      "text": "I'm the source. There, I said it. If Brassac finds out, I'll never work in this valley again. I photographed the statement with my thumb on it."
+     },
+     "otherwise": {
+      "gesture": "He breathes.",
+      "text": "Yeah. Just a public meeting."
+     },
+     "unchallenged": {
+      "gesture": "He scratches his cast.",
+      "text": "She left me her card."
+     }
+    },
+    {
+     "id": "s_julien_2",
+     "statement": {
+      "gesture": "He points to his leg.",
+      "text": "I told everyone I couldn't come. Everyone knew."
+     },
+     "pieces": [
+      "message:m_julien_2103",
+      "message:m_julien_1802",
+      "message:m_new_2140",
+      "message:m_new_2347",
+      "contact:jnew",
+      "message:m_live_new"
+     ],
+     "reaction": {
+      "gesture": "He reads, and turns white.",
+      "text": "That's not my number. That's not me! And I didn't even tell Fred. Maybe he was waiting too, up there. I didn't do anything, I slept."
+     },
+     "otherwise": {
+      "gesture": "He relaxes.",
+      "text": "That's what I'm saying. I was at the ER."
+     },
+     "unchallenged": {
+      "gesture": "He yawns.",
+      "text": "By nine o'clock, I was already gone, with their pills."
+     }
+    },
+    {
+     "id": "s_julien_3",
+     "statement": {
+      "gesture": "He taps the cast.",
+      "text": "My ankle, it's a dumb accident. I slipped, there's nothing to look for."
+     },
+     "pieces": [
+      "message:m_julien_014",
+      "message:m_julien_1802",
+      "photo:p_platre",
+      "photoInfo:p_platre",
+      "message:m_julien_platre",
+      "call:k_julien_1912"
+     ],
+     "reaction": {
+      "gesture": "He gets worked up.",
+      "text": "They switched my machine that very morning. An old one, with a busted step. I've been thinking about it since yesterday. I'm not saying it was on purpose. I'm saying I'm thinking about it."
+     },
+     "otherwise": {
+      "gesture": "He settles back in the wheelchair.",
+      "text": "There. Accidents happen."
+     },
+     "unchallenged": {
+      "gesture": "He winces.",
+      "text": "Six weeks. With the Christmas holidays right in the middle."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He rolls his wheelchair back.",
+    "text": "I'm in no shape for this. I want a lawyer. Or my wife. Both."
+   },
+   "closing": {
+    "gesture": "He looks at his switched-off phone.",
+    "text": "She told me: \"Don't take any risks.\" She's the one who told me that. Me."
+   },
+   "afterwards": {
+    "full": "Julien said it all: he's the source, and he wonders if his fall was really an accident.",
+    "partial": "Julien admitted he was talking to Solène. He didn't say what he was afraid of.",
+    "silent": "Julien fell asleep in his wheelchair. When he woke up, he asked if she'd been found."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Françoise, Solène's mother",
+    "text": "She's cold, she's hungry, she's in a bad mood. That's my daughter all right."
+   },
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "Vallières quarry: our documents",
+    "text": "By Solène Marchetti. A deputy mayor is in police custody. Today we publish the transfers."
+   },
+   {
+    "kind": "message",
+    "from": "Agathe, from the newsroom",
+    "text": "Second print run at noon. I should have said yes to her sooner. I told her so, by the way."
+   },
+   {
+    "kind": "message",
+    "from": "Julien Faure",
+    "text": "its julien. the real one. still havent changed my number"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "The deputy mayor stays silent, the transfers speak",
+    "text": "By Solène Marchetti. Twenty-five thousand euros, one signature, eight days apart. We publish everything."
+   },
+   {
+    "kind": "message",
+    "from": "Solène",
+    "text": "He won't say anything. It doesn't matter. I kept the USB drive in my pocket."
+   },
+   {
+    "kind": "message",
+    "from": "Françoise, Solène's mother",
+    "text": "She's already asking for her computer. She can't even stand up."
+   },
+   {
+    "kind": "message",
+    "from": "Julien Faure",
+    "text": "its julien. the real one. thanks for checking the number"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "Solène, we're looking for you",
+    "text": "The person questioned last night was released. The whole newsroom went up to the pass with flashlights."
+   },
+   {
+    "kind": "message",
+    "from": "Françoise, Solène's mother",
+    "text": "The police came back down at four. I left my lamp in the window."
+   },
+   {
+    "kind": "message",
+    "from": "Lina, from the newsroom",
+    "text": "I reread her last messages. Some of them don't sound like the others. It's silly, right?"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Villard police",
+    "text": "Phone placed under seal at 0:58. The search resumes at daybreak."
+   },
+   {
+    "kind": "message",
+    "from": "Béatrice, from the newsroom",
+    "text": "nobody wants to go home. we put her mug on her desk, with coffee in it"
+   },
+   {
+    "kind": "press",
+    "from": "L'Écho des Alpes",
+    "title": "Fog on the plateau",
+    "text": "A car, hazard lights, an open door. Who knew our journalist was going up to the pass?"
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 6,
+   "audio": "end_005_ok",
+   "text": "It's Lacaze. They brought her back down. Her hands are frozen, and she already wants to write. Go get some sleep."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_005_ko",
+   "text": "It's me. The snow's starting again up there. I'm not moving from here. Pick up that phone again, we still have the night."
+  }
+ }
+}

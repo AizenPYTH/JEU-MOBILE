@@ -1,0 +1,3715 @@
+{
+ "dossier": {
+  "rating": 2,
+  "category": "DISAPPEARANCE — HIGH RISK",
+  "city": "Lyon",
+  "place": "Confluence — Le Silo",
+  "subject": "Clémence Aubry",
+  "subjectLabel": "MISSING PERSON",
+  "subjectAge": 29,
+  "subjectContact": "me",
+  "lastContact": "2026-10-17 02:17"
+ },
+ "schemaVersion": 1,
+ "id": "case_002",
+ "number": 2,
+ "title": "FIRST METRO",
+ "tagline": "Her phone took the first metro. She didn't.",
+ "synopsis": [
+  "On Friday, October 16, Clémence Aubry, 29, sound engineer at Le Silo, a club in the Confluence district, finishes her shift around 2:00. She never made it home.",
+  "At 5:12, a metro worker finds her phone on a bench at Terreaux-Sud station, platform 2, eight minutes after the first metro went through. Yet during the night, at 3:07, her sister had received a reassuring message.",
+  "You have a few minutes to retrace the phone's night and work out who was holding it."
+ ],
+ "objective": "Find out who had Clémence's phone between 2:30 and 5:00.",
+ "briefing": {
+  "seconds": 12,
+  "audio": "brief_002_lacaze",
+  "text": "It's Lacaze. Her phone is sitting right in front of me, it rang all morning. I ended up turning it face down on the table. You take it. I can't listen to it anymore."
+ },
+ "opening": {
+  "message": "m_anais_052"
+ },
+ "relative": {
+  "name": "Anaïs Aubry",
+  "relation": "Clémence's sister",
+  "contact": "anais",
+  "afterSeconds": 45,
+  "intro": "it's anaïs clem's sister. they told me you have her phone??? can i ask you some questions pls",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "at 3:07 she texted me that she was sleeping at yanis's. where was her phone at that moment???",
+    "accepts": [
+     "track:t_me",
+     "photo:p_pocket_0309",
+     "photoInfo:p_pocket_0309"
+    ],
+    "reaction": "but yanis lives in villeurbanne... i don't understand anything anymore",
+    "otherwise": "that doesn't tell me where the phone was at 3:07. isn't there some kind of location history??"
+   },
+   {
+    "id": "rq2",
+    "text": "yanis hasn't answered since last night. where was HE???",
+    "accepts": [
+     "photo:p_booth_0248",
+     "photoInfo:p_booth_0248",
+     "mail:mail_running_order"
+    ],
+    "reaction": "ok... he was playing. i yelled at his voicemail for nothing",
+    "otherwise": "that doesn't tell me where he was"
+   },
+   {
+    "id": "rq3",
+    "text": "she tried to call me at 2:46 and it cut off. who did she talk to right before??",
+    "accepts": [
+     "call:k_mathilde_0219"
+    ],
+    "reaction": "almost 2 minutes on the phone at that hour? nobody told me about that...",
+    "otherwise": "i don't think that's the last person. look at her calls after 2:15"
+   },
+   {
+    "id": "rq4",
+    "text": "did she have problems at work? she kept telling me dont worry",
+    "accepts": [
+     "mail:mail_inspection_ack",
+     "message:m_mathilde_2240"
+    ],
+    "reaction": "and she never told me. that's so like her",
+    "otherwise": "hmm no i mean a real problem. in her emails maybe?"
+   }
+  ],
+  "closing": "thank you. i'm glued to my phone. tell me if you find her, whatever time it is"
+ },
+ "firstLead": "At 3:07, Anaïs, Clémence's sister, receives a reassuring message. Start there.",
+ "difficulty": 1,
+ "durationSeconds": 480,
+ "phoneStartTime": "2026-10-17 07:40",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_clemence",
+   "label": "Clémence's phone",
+   "model": "iPhone 14",
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Clémence Aubry",
+     "phone": "+33 6 48 27 15 93",
+     "relation": "Me",
+     "email": "clem.aubry@mailo.fr",
+     "birthday": "03/02/1997",
+     "avatarHue": 0.55,
+     "isOwner": true
+    },
+    {
+     "id": "anais",
+     "name": "Anaïs Aubry",
+     "phone": "+33 6 31 84 50 27",
+     "relation": "Sister",
+     "email": "anais.aubry@mailo.fr",
+     "birthday": "19/06/2000",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "papa",
+     "name": "Dad",
+     "phone": "+33 6 07 62 11 48",
+     "relation": "Father",
+     "avatarHue": 0.07
+    },
+    {
+     "id": "bastien",
+     "name": "Bastien Kermarrec",
+     "phone": "+33 6 72 39 08 64",
+     "relation": "Roommate",
+     "avatarHue": 0.33
+    },
+    {
+     "id": "yanis",
+     "name": "Yanis Ferhat",
+     "phone": "+33 7 58 14 92 30",
+     "relation": "Silo — resident DJ",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "mathilde",
+     "name": "Mathilde Roche",
+     "phone": "+33 6 20 45 77 81",
+     "relation": "Silo — manager",
+     "email": "m.roche@lesilo-lyon.fr",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "raphael",
+     "name": "Raphaël Sané",
+     "phone": "+33 6 89 03 26 12",
+     "relation": "Silo — security",
+     "avatarHue": 0.03
+    },
+    {
+     "id": "kader",
+     "name": "Kader Benslimane",
+     "phone": "+33 6 44 71 58 09",
+     "relation": "Silo — bar",
+     "avatarHue": 0.47
+    },
+    {
+     "id": "lou",
+     "name": "Lou Perrin",
+     "phone": "+33 6 15 98 36 70",
+     "relation": "Sunday runs",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "nico",
+     "name": "Nico Lambert",
+     "phone": "+33 7 66 20 81 45",
+     "relation": "Silo — lighting",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "sofia",
+     "name": "Sofia Benali",
+     "phone": "+33 6 93 57 04 18",
+     "relation": "Silo — bar",
+     "avatarHue": 0.86
+    },
+    {
+     "id": "helene",
+     "name": "Hélène Castel",
+     "phone": "+33 4 78 83 21 60",
+     "relation": "La Friche Nord — technical director",
+     "email": "h.castel@lafrichenord.fr",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "besson",
+     "name": "Mr. Besson (landlord)",
+     "phone": "+33 6 11 29 84 37",
+     "relation": "Landlord",
+     "avatarHue": 0.27
+    },
+    {
+     "id": "dentiste",
+     "name": "Cabinet des Chartreux",
+     "phone": "04 78 28 90 12",
+     "relation": "Dentist",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "malik",
+     "name": "Malik (Anaïs)",
+     "phone": "+33 6 52 80 13 66",
+     "relation": "Anaïs's boyfriend",
+     "avatarHue": 0.68
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_anais",
+     "participants": [
+      "anais"
+     ],
+     "messages": [
+      {
+       "id": "m_anais_000",
+       "from": "anais",
+       "at": "2026-09-05 12:14",
+       "text": "did you see the family group??? dad posted a photo of himself in swim trunks 😭"
+      },
+      {
+       "id": "m_anais_001",
+       "from": "me",
+       "at": "2026-09-05 12:40",
+       "text": "lol i saw"
+      },
+      {
+       "id": "m_anais_002",
+       "from": "me",
+       "at": "2026-09-05 12:40",
+       "text": "hes proud of his tan"
+      },
+      {
+       "id": "m_anais_003",
+       "from": "anais",
+       "at": "2026-09-08 18:55",
+       "text": "could you look after pistache the weekend of october 10??? i'm going to annecy with malik"
+      },
+      {
+       "id": "m_anais_004",
+       "from": "me",
+       "at": "2026-09-08 19:20",
+       "text": "yes dont worry"
+      },
+      {
+       "id": "m_anais_005",
+       "from": "anais",
+       "at": "2026-09-08 19:21",
+       "text": "you're the best"
+      },
+      {
+       "id": "m_anais_006",
+       "from": "anais",
+       "at": "2026-09-12 13:02",
+       "text": "dad's birthday on october 24, what are we getting him???"
+      },
+      {
+       "id": "m_anais_007",
+       "from": "me",
+       "at": "2026-09-12 14:30",
+       "text": "dunno a turntable? he plays his LPs on the 1992 stereo"
+      },
+      {
+       "id": "m_anais_008",
+       "from": "anais",
+       "at": "2026-09-12 14:31",
+       "text": "isn't that too expensive??"
+      },
+      {
+       "id": "m_anais_009",
+       "from": "me",
+       "at": "2026-09-12 14:35",
+       "text": "we split it"
+      },
+      {
+       "id": "m_anais_010",
+       "from": "anais",
+       "at": "2026-09-12 14:35",
+       "text": "ok let's go"
+      },
+      {
+       "id": "m_anais_011",
+       "from": "anais",
+       "at": "2026-09-17 21:48",
+       "text": "any news from yanis?"
+      },
+      {
+       "id": "m_anais_012",
+       "from": "me",
+       "at": "2026-09-17 22:30",
+       "text": "he still hasnt given my headphones back"
+      },
+      {
+       "id": "m_anais_013",
+       "from": "anais",
+       "at": "2026-09-17 22:31",
+       "text": "keep your distance pls"
+      },
+      {
+       "id": "m_anais_014",
+       "from": "me",
+       "at": "2026-09-17 22:33",
+       "text": "dont worry"
+      },
+      {
+       "id": "m_anais_015",
+       "from": "anais",
+       "at": "2026-09-23 07:12",
+       "text": "look who's sleeping on my clean scrubs",
+       "photo": "p_pistache"
+      },
+      {
+       "id": "m_anais_016",
+       "from": "me",
+       "at": "2026-09-23 09:40",
+       "text": "the boss"
+      },
+      {
+       "id": "m_anais_017",
+       "from": "me",
+       "at": "2026-10-01 13:30",
+       "text": "i got la friche nord"
+      },
+      {
+       "id": "m_anais_018",
+       "from": "anais",
+       "at": "2026-10-01 13:31",
+       "text": "WHAAAT??? the head of production job?????"
+      },
+      {
+       "id": "m_anais_019",
+       "from": "me",
+       "at": "2026-10-01 13:31",
+       "text": "yeah starting in december"
+      },
+      {
+       "id": "m_anais_020",
+       "from": "anais",
+       "at": "2026-10-01 13:32",
+       "text": "i'm so proud of you ❤️ dad's gonna cry"
+      },
+      {
+       "id": "m_anais_021",
+       "from": "me",
+       "at": "2026-10-01 13:34",
+       "text": "dont say anything i want to tell him myself"
+      },
+      {
+       "id": "m_anais_022",
+       "from": "anais",
+       "at": "2026-10-02 17:05",
+       "text": "did you tell yanis?"
+      },
+      {
+       "id": "m_anais_023",
+       "from": "me",
+       "at": "2026-10-02 17:30",
+       "text": "tonight"
+      },
+      {
+       "id": "m_anais_024",
+       "from": "anais",
+       "at": "2026-10-02 17:30",
+       "text": "good luck"
+      },
+      {
+       "id": "m_anais_025",
+       "from": "anais",
+       "at": "2026-10-08 17:02",
+       "text": "oops i kinda talked to dad… he's gonna text you 🙈"
+      },
+      {
+       "id": "m_anais_026",
+       "from": "me",
+       "at": "2026-10-08 17:40",
+       "text": "youre impossible"
+      },
+      {
+       "id": "m_anais_027",
+       "from": "anais",
+       "at": "2026-10-09 20:10",
+       "text": "can i drop pistache off tomorrow at 10:00??"
+      },
+      {
+       "id": "m_anais_028",
+       "from": "me",
+       "at": "2026-10-09 20:31",
+       "text": "11:00 is better i finish late"
+      },
+      {
+       "id": "m_anais_029",
+       "from": "anais",
+       "at": "2026-10-09 20:32",
+       "text": "ok 11:00, his litter's in the blue bag and he eats twice a day NOT MORE"
+      },
+      {
+       "id": "m_anais_030",
+       "from": "me",
+       "at": "2026-10-10 12:35",
+       "text": "pistache made a patch"
+      },
+      {
+       "id": "m_anais_031",
+       "from": "anais",
+       "at": "2026-10-10 12:50",
+       "text": "LOL he's more talented than me"
+      },
+      {
+       "id": "m_anais_032",
+       "from": "anais",
+       "at": "2026-10-11 17:15",
+       "text": "i'll pick him up around 19:00, ok?"
+      },
+      {
+       "id": "m_anais_033",
+       "from": "me",
+       "at": "2026-10-11 17:20",
+       "text": "ok"
+      },
+      {
+       "id": "m_anais_034",
+       "from": "anais",
+       "at": "2026-10-12 10:02",
+       "text": "the turntable's ordered!!! 180 each is that ok???"
+      },
+      {
+       "id": "m_anais_035",
+       "from": "me",
+       "at": "2026-10-12 11:15",
+       "text": "ok ill send you that tonight"
+      },
+      {
+       "id": "m_anais_036",
+       "from": "anais",
+       "at": "2026-10-14 13:40",
+       "text": "did you see the story about the girl who got attacked on the saône riverbank on saturday?? be careful walking home at night pls"
+      },
+      {
+       "id": "m_anais_037",
+       "from": "me",
+       "at": "2026-10-14 15:02",
+       "text": "im careful dont worry"
+      },
+      {
+       "id": "m_anais_038",
+       "from": "anais",
+       "at": "2026-10-16 23:34",
+       "text": "i work tomorrow at 7:00 but text me when you're home pls???"
+      },
+      {
+       "id": "m_anais_039",
+       "from": "me",
+       "at": "2026-10-16 23:50",
+       "text": "yes mom"
+      },
+      {
+       "id": "m_anais_040",
+       "from": "anais",
+       "at": "2026-10-16 23:50",
+       "text": "😒"
+      },
+      {
+       "id": "m_anais_0212",
+       "from": "me",
+       "at": "2026-10-17 02:12",
+       "text": "im out, walking home, ill text you when i get there"
+      },
+      {
+       "id": "m_anais_042",
+       "from": "anais",
+       "at": "2026-10-17 02:13",
+       "text": "ok. don't take the riverbank pls"
+      },
+      {
+       "id": "m_anais_043",
+       "from": "anais",
+       "at": "2026-10-17 02:47",
+       "text": "did you call? it cut off right away"
+      },
+      {
+       "id": "m_anais_044",
+       "from": "anais",
+       "at": "2026-10-17 02:48",
+       "text": "clem?"
+      },
+      {
+       "id": "m_anais_0307",
+       "from": "me",
+       "at": "2026-10-17 03:07",
+       "text": "Don't worry, I'm sleeping at Yanis's. We talked things over. I'll call you tomorrow."
+      },
+      {
+       "id": "m_anais_0310",
+       "from": "anais",
+       "at": "2026-10-17 03:10",
+       "text": "oh ok… you two are back together?? good night"
+      },
+      {
+       "id": "m_anais_047",
+       "from": "anais",
+       "at": "2026-10-17 05:10",
+       "text": "why is your location at terreaux??? aren't you at yanis's?",
+       "unread": true
+      },
+      {
+       "id": "m_anais_0512",
+       "from": "anais",
+       "at": "2026-10-17 05:12",
+       "text": "clem?? answer pls",
+       "unread": true
+      },
+      {
+       "id": "m_anais_049",
+       "from": "anais",
+       "at": "2026-10-17 05:40",
+       "text": "i'm calling yanis he's not picking up",
+       "unread": true
+      },
+      {
+       "id": "m_anais_050",
+       "from": "anais",
+       "at": "2026-10-17 06:05",
+       "text": "i'm going to the silo",
+       "unread": true
+      },
+      {
+       "id": "m_anais_voice",
+       "from": "anais",
+       "at": "2026-10-17 06:20",
+       "text": "Clem, I'm in the car, I'm almost at Le Silo. You'd better yell at me for getting worried over nothing. Pick up. Just once, pick up.",
+       "unread": true,
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_002_anais",
+        "tone": "en voiture, elle se retient de paniquer"
+       }
+      },
+      {
+       "id": "m_anais_051",
+       "from": "anais",
+       "at": "2026-10-17 06:48",
+       "text": "it's closed. there's nobody here. i'm calling the police",
+       "unread": true
+      },
+      {
+       "id": "m_anais_052",
+       "from": "anais",
+       "at": "2026-10-17 07:21",
+       "text": "the police say they found your phone in the metro. clem i'm begging you",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_mathilde",
+     "participants": [
+      "mathilde"
+     ],
+     "messages": [
+      {
+       "id": "m_mathilde_000",
+       "from": "mathilde",
+       "at": "2026-09-07 10:12",
+       "text": "Hello Clémence, I'm sending you the September schedule tonight. Could you confirm you're available on Saturday the 19th?"
+      },
+      {
+       "id": "m_mathilde_001",
+       "from": "me",
+       "at": "2026-09-07 11:40",
+       "text": "yes ok for the 19th"
+      },
+      {
+       "id": "m_mathilde_002",
+       "from": "mathilde",
+       "at": "2026-09-07 11:42",
+       "text": "Perfect, thank you."
+      },
+      {
+       "id": "m_mathilde_003",
+       "from": "me",
+       "at": "2026-09-14 16:20",
+       "text": "mathilde my august overtime still isnt on my payslip, 14 hours in all"
+      },
+      {
+       "id": "m_mathilde_004",
+       "from": "mathilde",
+       "at": "2026-09-14 17:05",
+       "text": "I'm checking with the accountants. It will be sorted out in September, I promise."
+      },
+      {
+       "id": "m_mathilde_005",
+       "from": "me",
+       "at": "2026-09-14 17:10",
+       "text": "ok thanks"
+      },
+      {
+       "id": "m_mathilde_006",
+       "from": "mathilde",
+       "at": "2026-09-22 11:30",
+       "text": "Could you forward me the technician's invoice for the mixing desk? The accountants are asking for it."
+      },
+      {
+       "id": "m_mathilde_007",
+       "from": "me",
+       "at": "2026-09-22 12:02",
+       "text": "ill forward it tonight"
+      },
+      {
+       "id": "m_mathilde_008",
+       "from": "mathilde",
+       "at": "2026-09-26 03:58",
+       "text": "Thank you for tonight, the sound was perfect. The collective was delighted."
+      },
+      {
+       "id": "m_mathilde_009",
+       "from": "me",
+       "at": "2026-09-26 11:20",
+       "text": "so cool thanks"
+      },
+      {
+       "id": "m_mathilde_010",
+       "from": "mathilde",
+       "at": "2026-09-28 09:45",
+       "text": "Thank you for coming last night. You left your gray scarf, I'll bring it to you on Friday."
+      },
+      {
+       "id": "m_mathilde_011",
+       "from": "me",
+       "at": "2026-09-28 10:30",
+       "text": "oh great thanks"
+      },
+      {
+       "id": "m_mathilde_012",
+       "from": "me",
+       "at": "2026-10-01 10:05",
+       "text": "the overtime still isnt on there"
+      },
+      {
+       "id": "m_mathilde_013",
+       "from": "mathilde",
+       "at": "2026-10-01 10:40",
+       "text": "I know. This is a difficult time for Le Silo, I'm asking you for a little patience. Don't worry, nothing will be forgotten."
+      },
+      {
+       "id": "m_mathilde_014",
+       "from": "me",
+       "at": "2026-10-01 10:42",
+       "text": "its been 2 months mathilde"
+      },
+      {
+       "id": "m_mathilde_015",
+       "from": "mathilde",
+       "at": "2026-10-01 10:50",
+       "text": "I know."
+      },
+      {
+       "id": "m_mathilde_016",
+       "from": "mathilde",
+       "at": "2026-10-05 18:20",
+       "text": "I received your letter. I'm disappointed, I won't hide it. But I understand. Let's talk about it on Friday, calmly."
+      },
+      {
+       "id": "m_mathilde_017",
+       "from": "me",
+       "at": "2026-10-05 18:45",
+       "text": "thanks. its nothing against you"
+      },
+      {
+       "id": "m_mathilde_018",
+       "from": "mathilde",
+       "at": "2026-10-09 13:10",
+       "text": "Could you be here at 20:30 tonight? Sound check with the live act at 21:00."
+      },
+      {
+       "id": "m_mathilde_019",
+       "from": "me",
+       "at": "2026-10-09 13:30",
+       "text": "ok"
+      },
+      {
+       "id": "m_mathilde_020",
+       "from": "mathilde",
+       "at": "2026-10-14 11:05",
+       "text": "For Friday: Basses Fréquences night, three DJs, doors at 23:00. The full schedule is coming by email tomorrow."
+      },
+      {
+       "id": "m_mathilde_021",
+       "from": "me",
+       "at": "2026-10-14 11:20",
+       "text": "sounds good"
+      },
+      {
+       "id": "m_mathilde_2240",
+       "from": "mathilde",
+       "at": "2026-10-16 22:40",
+       "text": "We need to talk tonight, after your shift. Not at the club."
+      },
+      {
+       "id": "m_mathilde_2252",
+       "from": "me",
+       "at": "2026-10-16 22:52",
+       "text": "ok"
+      }
+     ]
+    },
+    {
+     "id": "c_yanis",
+     "participants": [
+      "yanis"
+     ],
+     "messages": [
+      {
+       "id": "m_yanis_000",
+       "from": "me",
+       "at": "2026-09-06 14:02",
+       "text": "can you give me my headphones back pls i need them saturday"
+      },
+      {
+       "id": "m_yanis_001",
+       "from": "yanis",
+       "at": "2026-09-06 16:48",
+       "text": "yeah i'll bring them to the silo friday"
+      },
+      {
+       "id": "m_yanis_002",
+       "from": "yanis",
+       "at": "2026-09-11 20:12",
+       "text": "headphones are in your room backstage"
+      },
+      {
+       "id": "m_yanis_003",
+       "from": "me",
+       "at": "2026-09-11 20:30",
+       "text": "thanks"
+      },
+      {
+       "id": "m_yanis_004",
+       "from": "yanis",
+       "at": "2026-09-20 13:05",
+       "text": "you still got my 3 white labels from detroit?"
+      },
+      {
+       "id": "m_yanis_005",
+       "from": "me",
+       "at": "2026-09-20 15:40",
+       "text": "yes ill give them back"
+      },
+      {
+       "id": "m_yanis_006",
+       "from": "yanis",
+       "at": "2026-09-20 15:41",
+       "text": "no rush"
+      },
+      {
+       "id": "m_yanis_007",
+       "from": "yanis",
+       "at": "2026-09-29 23:02",
+       "text": "word is you're leaving"
+      },
+      {
+       "id": "m_yanis_008",
+       "from": "me",
+       "at": "2026-09-29 23:30",
+       "text": "lets not do this over text"
+      },
+      {
+       "id": "m_yanis_009",
+       "from": "me",
+       "at": "2026-10-02 18:40",
+       "text": "can i talk to you before the shift tonight?"
+      },
+      {
+       "id": "m_yanis_010",
+       "from": "yanis",
+       "at": "2026-10-02 18:52",
+       "text": "ok 20:00 at the bar"
+      },
+      {
+       "id": "m_yanis_011",
+       "from": "yanis",
+       "at": "2026-10-02 23:58",
+       "text": "you could've told me before summer. la friche nord, seriously?"
+      },
+      {
+       "id": "m_yanis_012",
+       "from": "me",
+       "at": "2026-10-03 00:10",
+       "text": "i found out 2 days ago yanis"
+      },
+      {
+       "id": "m_yanis_013",
+       "from": "yanis",
+       "at": "2026-10-03 00:11",
+       "text": "3 years we've been working together"
+      },
+      {
+       "id": "m_yanis_014",
+       "from": "me",
+       "at": "2026-10-03 00:15",
+       "text": "i know"
+      },
+      {
+       "id": "m_yanis_015",
+       "from": "yanis",
+       "at": "2026-10-03 13:20",
+       "text": "sorry about yesterday. it just feels weird"
+      },
+      {
+       "id": "m_yanis_016",
+       "from": "me",
+       "at": "2026-10-03 13:45",
+       "text": "i understand"
+      },
+      {
+       "id": "m_yanis_017",
+       "from": "yanis",
+       "at": "2026-10-08 17:22",
+       "text": "so you said yes to them?"
+      },
+      {
+       "id": "m_yanis_018",
+       "from": "me",
+       "at": "2026-10-08 17:35",
+       "text": "i signed earlier today"
+      },
+      {
+       "id": "m_yanis_019",
+       "from": "yanis",
+       "at": "2026-10-08 17:36",
+       "text": "ok"
+      },
+      {
+       "id": "m_yanis_020",
+       "from": "yanis",
+       "at": "2026-10-12 19:10",
+       "text": "i'll give you your jack cables back friday"
+      },
+      {
+       "id": "m_yanis_021",
+       "from": "me",
+       "at": "2026-10-12 19:30",
+       "text": "ok"
+      },
+      {
+       "id": "m_yanis_022",
+       "from": "yanis",
+       "at": "2026-10-16 23:47",
+       "text": "mathilde tell you? she's giving me the closing set till 3:30"
+      },
+      {
+       "id": "m_yanis_023",
+       "from": "me",
+       "at": "2026-10-16 23:49",
+       "text": "good for you"
+      },
+      {
+       "id": "m_yanis_024",
+       "from": "yanis",
+       "at": "2026-10-17 01:40",
+       "text": "kader says you asked nico to come with you to la friche"
+      },
+      {
+       "id": "m_yanis_025",
+       "from": "me",
+       "at": "2026-10-17 01:44",
+       "text": "im not poaching yanis, theyre looking for a lighting tech thats all"
+      },
+      {
+       "id": "m_yanis_026",
+       "from": "yanis",
+       "at": "2026-10-17 01:47",
+       "text": "and they're not looking for a dj?"
+      },
+      {
+       "id": "m_yanis_027",
+       "from": "me",
+       "at": "2026-10-17 01:49",
+       "text": "ask them"
+      },
+      {
+       "id": "m_yanis_0152",
+       "from": "yanis",
+       "at": "2026-10-17 01:52",
+       "text": "you're gonna regret it, seriously"
+      },
+      {
+       "id": "m_yanis_029",
+       "from": "me",
+       "at": "2026-10-17 01:53",
+       "text": "regret what"
+      },
+      {
+       "id": "m_yanis_030",
+       "from": "yanis",
+       "at": "2026-10-17 01:55",
+       "text": "leaving. the silo is your home. la friche is a grant factory"
+      },
+      {
+       "id": "m_yanis_031",
+       "from": "me",
+       "at": "2026-10-17 01:57",
+       "text": "lets talk tomorrow im working"
+      },
+      {
+       "id": "m_yanis_032",
+       "from": "yanis",
+       "at": "2026-10-17 03:48",
+       "text": "you get home ok?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_bastien",
+     "participants": [
+      "bastien"
+     ],
+     "messages": [
+      {
+       "id": "m_bastien_000",
+       "from": "bastien",
+       "at": "2026-09-07 19:02",
+       "text": "we're out of TP and dish soap"
+      },
+      {
+       "id": "m_bastien_001",
+       "from": "me",
+       "at": "2026-09-07 19:30",
+       "text": "ill stop at the corner store on my way home"
+      },
+      {
+       "id": "m_bastien_002",
+       "from": "bastien",
+       "at": "2026-09-09 18:15",
+       "text": "landlord's coming tomorrow morning for the boiler, you around?"
+      },
+      {
+       "id": "m_bastien_003",
+       "from": "me",
+       "at": "2026-09-09 18:40",
+       "text": "yes until noon"
+      },
+      {
+       "id": "m_bastien_004",
+       "from": "bastien",
+       "at": "2026-09-15 12:20",
+       "text": "package for you at the concierge's"
+      },
+      {
+       "id": "m_bastien_005",
+       "from": "me",
+       "at": "2026-09-15 12:45",
+       "text": "my modules 🙏"
+      },
+      {
+       "id": "m_bastien_006",
+       "from": "bastien",
+       "at": "2026-09-21 20:10",
+       "text": "cleaning schedule: you bathroom, me sink + trash. deal?"
+      },
+      {
+       "id": "m_bastien_007",
+       "from": "me",
+       "at": "2026-09-21 20:30",
+       "text": "deal"
+      },
+      {
+       "id": "m_bastien_008",
+       "from": "bastien",
+       "at": "2026-09-30 18:04",
+       "text": "rent: 1080 / 2 = 540 each, I'll pay the landlord on monday"
+      },
+      {
+       "id": "m_bastien_009",
+       "from": "me",
+       "at": "2026-09-30 18:30",
+       "text": "ill send you the transfer tonight"
+      },
+      {
+       "id": "m_bastien_010",
+       "from": "bastien",
+       "at": "2026-10-04 11:02",
+       "text": "how far did you run this morning?"
+      },
+      {
+       "id": "m_bastien_011",
+       "from": "me",
+       "at": "2026-10-04 11:10",
+       "text": "12km"
+      },
+      {
+       "id": "m_bastien_012",
+       "from": "bastien",
+       "at": "2026-10-04 11:10",
+       "text": "psychopath"
+      },
+      {
+       "id": "m_bastien_013",
+       "from": "bastien",
+       "at": "2026-10-10 15:48",
+       "text": "your sister's cat threw up on my rug"
+      },
+      {
+       "id": "m_bastien_014",
+       "from": "me",
+       "at": "2026-10-10 16:02",
+       "text": "lmao sorry ill clean it up when i get home"
+      },
+      {
+       "id": "m_bastien_015",
+       "from": "bastien",
+       "at": "2026-10-13 21:30",
+       "text": "movie thursday night? the korean one's on at the croix-rousse cinema"
+      },
+      {
+       "id": "m_bastien_016",
+       "from": "me",
+       "at": "2026-10-13 21:44",
+       "text": "im not working thursday lets go"
+      },
+      {
+       "id": "m_bastien_017",
+       "from": "bastien",
+       "at": "2026-10-16 23:50",
+       "text": "back from the bar, I left the hallway light on for you"
+      },
+      {
+       "id": "m_bastien_018",
+       "from": "me",
+       "at": "2026-10-16 23:52",
+       "text": "thanks"
+      },
+      {
+       "id": "m_bastien_0216",
+       "from": "bastien",
+       "at": "2026-10-17 02:16",
+       "text": "sorry I had 3 beers I can't drive, get a bike or a taxi"
+      },
+      {
+       "id": "m_bastien_020",
+       "from": "me",
+       "at": "2026-10-17 02:17",
+       "text": "forget it"
+      },
+      {
+       "id": "m_bastien_021",
+       "from": "bastien",
+       "at": "2026-10-17 07:32",
+       "text": "you didn't come home? your bed's still made",
+       "unread": true
+      },
+      {
+       "id": "m_bastien_022",
+       "from": "bastien",
+       "at": "2026-10-17 07:36",
+       "text": "clem??",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_raphael",
+     "participants": [
+      "raphael"
+     ],
+     "messages": [
+      {
+       "id": "m_raphael_000",
+       "from": "raphael",
+       "at": "2026-09-12 01:58",
+       "text": "Want me to walk you home tonight? The riverbank's not great at night."
+      },
+      {
+       "id": "m_raphael_001",
+       "from": "me",
+       "at": "2026-09-12 02:03",
+       "text": "no thanks im fine"
+      },
+      {
+       "id": "m_raphael_002",
+       "from": "raphael",
+       "at": "2026-09-19 02:05",
+       "text": "I can drop you off, I've got the scooter."
+      },
+      {
+       "id": "m_raphael_003",
+       "from": "me",
+       "at": "2026-09-19 02:09",
+       "text": "thats nice but no"
+      },
+      {
+       "id": "m_raphael_004",
+       "from": "raphael",
+       "at": "2026-09-26 03:12",
+       "text": "You home?"
+      },
+      {
+       "id": "m_raphael_005",
+       "from": "me",
+       "at": "2026-09-26 11:22",
+       "text": "yes sorry i was asleep"
+      },
+      {
+       "id": "m_raphael_006",
+       "from": "raphael",
+       "at": "2026-10-03 18:40",
+       "text": "You know you can count on me, right."
+      },
+      {
+       "id": "m_raphael_007",
+       "from": "me",
+       "at": "2026-10-03 19:05",
+       "text": "yes raphael thanks"
+      },
+      {
+       "id": "m_raphael_008",
+       "from": "raphael",
+       "at": "2026-10-10 01:55",
+       "text": "Want me to walk you home? 5 min."
+      },
+      {
+       "id": "m_raphael_009",
+       "from": "me",
+       "at": "2026-10-10 01:58",
+       "text": "raphael please"
+      },
+      {
+       "id": "m_raphael_010",
+       "from": "raphael",
+       "at": "2026-10-10 01:58",
+       "text": "Ok ok."
+      },
+      {
+       "id": "m_raphael_011",
+       "from": "raphael",
+       "at": "2026-10-17 02:08",
+       "text": "What time are you leaving? I'll walk you to the riverbank."
+      },
+      {
+       "id": "m_raphael_012",
+       "from": "me",
+       "at": "2026-10-17 02:09",
+       "text": "just to the door then"
+      },
+      {
+       "id": "m_raphael_013",
+       "from": "raphael",
+       "at": "2026-10-17 04:10",
+       "text": "You home?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_staff",
+     "participants": [
+      "mathilde",
+      "kader",
+      "raphael",
+      "yanis",
+      "nico",
+      "sofia"
+     ],
+     "messages": [
+      {
+       "id": "m_staff_000",
+       "from": "mathilde",
+       "at": "2026-09-05 17:02",
+       "text": "Hello everyone. Doors at 23:00 tonight. Please be on time."
+      },
+      {
+       "id": "m_staff_001",
+       "from": "kader",
+       "at": "2026-09-05 17:10",
+       "text": "👍"
+      },
+      {
+       "id": "m_staff_002",
+       "from": "nico",
+       "at": "2026-09-11 19:30",
+       "text": "has anyone seen the key to the lighting room?"
+      },
+      {
+       "id": "m_staff_003",
+       "from": "sofia",
+       "at": "2026-09-11 19:34",
+       "text": "cash register drawer"
+      },
+      {
+       "id": "m_staff_004",
+       "from": "nico",
+       "at": "2026-09-11 19:35",
+       "text": "you're a queen"
+      },
+      {
+       "id": "m_staff_005",
+       "from": "kader",
+       "at": "2026-09-12 04:12",
+       "text": "register closed. season record 🍾"
+      },
+      {
+       "id": "m_staff_006",
+       "from": "me",
+       "at": "2026-09-19 23:10",
+       "text": "uh the kegs in front of the courtyard fire exit is that normal?",
+       "photo": "p_issue_1"
+      },
+      {
+       "id": "m_staff_007",
+       "from": "mathilde",
+       "at": "2026-09-19 23:14",
+       "text": "It's temporary, the delivery came early. Kader, could you move them tomorrow?"
+      },
+      {
+       "id": "m_staff_008",
+       "from": "kader",
+       "at": "2026-09-19 23:15",
+       "text": "ok boss"
+      },
+      {
+       "id": "m_staff_009",
+       "from": "raphael",
+       "at": "2026-09-24 17:30",
+       "text": "Reminder: no backpacks backstage on Saturdays. Prefecture rules."
+      },
+      {
+       "id": "m_staff_010",
+       "from": "yanis",
+       "at": "2026-09-26 18:02",
+       "text": "b2b with the collective tonight, bring earplugs 😈"
+      },
+      {
+       "id": "m_staff_011",
+       "from": "sofia",
+       "at": "2026-09-26 18:05",
+       "text": "we'll survive"
+      },
+      {
+       "id": "m_staff_012",
+       "from": "mathilde",
+       "at": "2026-09-27 13:10",
+       "text": "Drinks at my place tonight from 18:30 to kick off the season: 14 quai Arloing, 3rd floor (Vaise), door code 4127B. Come as you are."
+      },
+      {
+       "id": "m_staff_013",
+       "from": "sofia",
+       "at": "2026-09-27 13:15",
+       "text": "yesss"
+      },
+      {
+       "id": "m_staff_014",
+       "from": "nico",
+       "at": "2026-09-27 13:40",
+       "text": "can't make it, the little one has a fever 😭 have fun"
+      },
+      {
+       "id": "m_staff_015",
+       "from": "kader",
+       "at": "2026-09-27 19:44",
+       "text": "the boss went all out 🍷",
+       "photo": "p_apero_keys"
+      },
+      {
+       "id": "m_staff_016",
+       "from": "nico",
+       "at": "2026-09-27 19:50",
+       "text": "you guys are the worst"
+      },
+      {
+       "id": "m_staff_017",
+       "from": "raphael",
+       "at": "2026-10-04 03:40",
+       "text": "Closing done, nothing to report."
+      },
+      {
+       "id": "m_staff_018",
+       "from": "kader",
+       "at": "2026-10-04 03:52",
+       "text": "counter tonight: 1040 people in 😬"
+      },
+      {
+       "id": "m_staff_019",
+       "from": "mathilde",
+       "at": "2026-10-04 10:12",
+       "text": "Please do not share attendance figures in this group."
+      },
+      {
+       "id": "m_staff_020",
+       "from": "mathilde",
+       "at": "2026-10-07 09:30",
+       "text": "Keg delivery moved to Thursday. Please keep the courtyard clear."
+      },
+      {
+       "id": "m_staff_021",
+       "from": "me",
+       "at": "2026-10-10 22:30",
+       "text": "kegs still in front of the fire exit"
+      },
+      {
+       "id": "m_staff_022",
+       "from": "mathilde",
+       "at": "2026-10-10 22:41",
+       "text": "I'll take care of it."
+      },
+      {
+       "id": "m_staff_023",
+       "from": "nico",
+       "at": "2026-10-13 12:02",
+       "text": "can I swap my friday the 23rd with someone?"
+      },
+      {
+       "id": "m_staff_024",
+       "from": "sofia",
+       "at": "2026-10-13 12:30",
+       "text": "I'm happy to"
+      },
+      {
+       "id": "m_staff_025",
+       "from": "mathilde",
+       "at": "2026-10-15 18:32",
+       "text": "Friday's schedule is in your emails. Basses Fréquences night, big crowd expected."
+      },
+      {
+       "id": "m_staff_026",
+       "from": "sofia",
+       "at": "2026-10-16 20:05",
+       "text": "can someone bring lemons? we're out"
+      },
+      {
+       "id": "m_staff_027",
+       "from": "kader",
+       "at": "2026-10-16 20:07",
+       "text": "I'll stop by the grocer's"
+      },
+      {
+       "id": "m_staff_028",
+       "from": "yanis",
+       "at": "2026-10-16 22:15",
+       "text": "the booth monitor sounds weird"
+      },
+      {
+       "id": "m_staff_029",
+       "from": "me",
+       "at": "2026-10-16 22:16",
+       "text": "checking"
+      },
+      {
+       "id": "m_staff_030",
+       "from": "me",
+       "at": "2026-10-16 22:22",
+       "text": "it was the left monitor, its fixed"
+      },
+      {
+       "id": "m_staff_031",
+       "from": "mathilde",
+       "at": "2026-10-17 01:31",
+       "text": "I'm off. Kader, will you close the register? Have a good rest of the night, everyone."
+      },
+      {
+       "id": "m_staff_032",
+       "from": "kader",
+       "at": "2026-10-17 01:32",
+       "text": "yes don't worry"
+      },
+      {
+       "id": "m_staff_0213",
+       "from": "raphael",
+       "at": "2026-10-17 02:13",
+       "text": "clem's gone I left her at the corner of the riverbank"
+      },
+      {
+       "id": "m_staff_034",
+       "from": "nico",
+       "at": "2026-10-17 02:14",
+       "text": "bye clem 👋"
+      },
+      {
+       "id": "m_staff_035",
+       "from": "kader",
+       "at": "2026-10-17 02:49",
+       "text": "yanis is on fire tonight 🔥",
+       "photo": "p_booth_0248"
+      },
+      {
+       "id": "m_staff_036",
+       "from": "sofia",
+       "at": "2026-10-17 02:50",
+       "text": "the dance floor's packed"
+      },
+      {
+       "id": "m_staff_037",
+       "from": "raphael",
+       "at": "2026-10-17 03:05",
+       "text": "Still a long line.",
+       "photo": "p_door_0304"
+      },
+      {
+       "id": "m_staff_038",
+       "from": "yanis",
+       "at": "2026-10-17 03:36",
+       "text": "thanks team, insane closing"
+      },
+      {
+       "id": "m_staff_039",
+       "from": "kader",
+       "at": "2026-10-17 04:02",
+       "text": "register closed, I'm going home. good night"
+      },
+      {
+       "id": "m_staff_040",
+       "from": "raphael",
+       "at": "2026-10-17 04:05",
+       "text": "Door closed."
+      }
+     ],
+     "title": "Silo Staff 🔊"
+    },
+    {
+     "id": "c_lou",
+     "participants": [
+      "lou"
+     ],
+     "messages": [
+      {
+       "id": "m_lou_000",
+       "from": "lou",
+       "at": "2026-09-12 20:15",
+       "text": "tomorrow 9:00 at the guill bridge?"
+      },
+      {
+       "id": "m_lou_001",
+       "from": "me",
+       "at": "2026-09-12 20:40",
+       "text": "yes but 9:30 i finish at 2:00"
+      },
+      {
+       "id": "m_lou_002",
+       "from": "lou",
+       "at": "2026-09-13 11:30",
+       "text": "10km in 52 min I'm dead 💀"
+      },
+      {
+       "id": "m_lou_003",
+       "from": "me",
+       "at": "2026-09-13 11:45",
+       "text": "you gave it everything"
+      },
+      {
+       "id": "m_lou_004",
+       "from": "lou",
+       "at": "2026-09-18 22:10",
+       "text": "have you started the danish show?"
+      },
+      {
+       "id": "m_lou_005",
+       "from": "me",
+       "at": "2026-09-18 22:40",
+       "text": "episode 3 im hooked"
+      },
+      {
+       "id": "m_lou_006",
+       "from": "lou",
+       "at": "2026-09-19 16:00",
+       "text": "no run tomorrow my knee hurts 😩"
+      },
+      {
+       "id": "m_lou_007",
+       "from": "me",
+       "at": "2026-09-19 16:20",
+       "text": "get some rest"
+      },
+      {
+       "id": "m_lou_008",
+       "from": "lou",
+       "at": "2026-10-03 15:12",
+       "text": "tomorrow 9:30?"
+      },
+      {
+       "id": "m_lou_009",
+       "from": "me",
+       "at": "2026-10-03 15:30",
+       "text": "yes"
+      },
+      {
+       "id": "m_lou_010",
+       "from": "lou",
+       "at": "2026-10-04 10:52",
+       "text": "send me your time"
+      },
+      {
+       "id": "m_lou_011",
+       "from": "me",
+       "at": "2026-10-04 10:55",
+       "photo": "p_run_screen"
+      },
+      {
+       "id": "m_lou_012",
+       "from": "lou",
+       "at": "2026-10-04 10:56",
+       "text": "you're a machine"
+      },
+      {
+       "id": "m_lou_013",
+       "from": "lou",
+       "at": "2026-10-10 18:00",
+       "text": "same time tomorrow?"
+      },
+      {
+       "id": "m_lou_014",
+       "from": "me",
+       "at": "2026-10-10 18:30",
+       "text": "yes"
+      },
+      {
+       "id": "m_lou_015",
+       "from": "lou",
+       "at": "2026-10-11 12:04",
+       "text": "so beautiful on the riverbank this morning"
+      },
+      {
+       "id": "m_lou_016",
+       "from": "me",
+       "at": "2026-10-11 12:10",
+       "text": "right"
+      },
+      {
+       "id": "m_lou_017",
+       "from": "lou",
+       "at": "2026-10-15 09:20",
+       "text": "can't do this sunday, my niece's birthday"
+      },
+      {
+       "id": "m_lou_018",
+       "from": "me",
+       "at": "2026-10-15 09:45",
+       "text": "ok lets do wednesday night"
+      },
+      {
+       "id": "m_lou_019",
+       "from": "lou",
+       "at": "2026-10-16 19:40",
+       "text": "good luck with your basses fréquences night! I already got tickets for la friche in december haha"
+      },
+      {
+       "id": "m_lou_020",
+       "from": "me",
+       "at": "2026-10-16 19:52",
+       "text": "lol come see me"
+      },
+      {
+       "id": "m_lou_021",
+       "from": "lou",
+       "at": "2026-10-17 07:12",
+       "text": "clem your sister called me. where are you?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_papa",
+     "participants": [
+      "papa"
+     ],
+     "messages": [
+      {
+       "id": "m_papa_000",
+       "from": "papa",
+       "at": "2026-09-13 10:05",
+       "text": "Hello my big girl. Did you get the package from your grandmother? Kisses. Dad"
+      },
+      {
+       "id": "m_papa_001",
+       "from": "me",
+       "at": "2026-09-13 12:30",
+       "text": "yes thanks dad"
+      },
+      {
+       "id": "m_papa_002",
+       "from": "papa",
+       "at": "2026-09-27 11:20",
+       "text": "Are you coming to lunch on Sunday, October 25? Your sister is coming. Dad"
+      },
+      {
+       "id": "m_papa_003",
+       "from": "me",
+       "at": "2026-09-27 12:02",
+       "text": "yes"
+      },
+      {
+       "id": "m_papa_004",
+       "from": "papa",
+       "at": "2026-10-08 17:48",
+       "text": "Anaïs told me you had good news?? Dad"
+      },
+      {
+       "id": "m_papa_005",
+       "from": "me",
+       "at": "2026-10-08 17:55",
+       "text": "she cant keep her mouth shut lol ill call you tonight"
+      },
+      {
+       "id": "m_papa_006",
+       "from": "papa",
+       "at": "2026-10-08 20:40",
+       "text": "I am very proud of you. Dad"
+      },
+      {
+       "id": "m_papa_007",
+       "from": "papa",
+       "at": "2026-10-17 07:10",
+       "text": "Clémence, your sister called me. Call me back. Dad",
+       "unread": true
+      },
+      {
+       "id": "m_papa_voice",
+       "from": "papa",
+       "at": "2026-10-17 07:18",
+       "text": "Clémence, it's dad. Well… I never know if this thing is recording. I'm keeping the phone in my hand, so you call me whenever you want, my big girl. There. That was dad.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_002_papa",
+        "tone": "maladroit avec le téléphone, digne"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_kader",
+     "participants": [
+      "kader"
+     ],
+     "messages": [
+      {
+       "id": "m_kader_000",
+       "from": "kader",
+       "at": "2026-09-12 18:40",
+       "text": "can you leave me the keys to the sound booth tonight? gotta grab the extension cord"
+      },
+      {
+       "id": "m_kader_001",
+       "from": "me",
+       "at": "2026-09-12 18:55",
+       "text": "in my room backstage"
+      },
+      {
+       "id": "m_kader_002",
+       "from": "kader",
+       "at": "2026-10-01 22:10",
+       "text": "is it true about la friche??"
+      },
+      {
+       "id": "m_kader_003",
+       "from": "me",
+       "at": "2026-10-01 22:30",
+       "text": "yes but keep it to yourself"
+      },
+      {
+       "id": "m_kader_004",
+       "from": "kader",
+       "at": "2026-10-01 22:31",
+       "text": "my lips are sealed"
+      },
+      {
+       "id": "m_kader_005",
+       "from": "kader",
+       "at": "2026-10-16 21:45",
+       "text": "want something to drink before we open?"
+      },
+      {
+       "id": "m_kader_006",
+       "from": "me",
+       "at": "2026-10-16 21:47",
+       "text": "a lemonade pls"
+      },
+      {
+       "id": "m_kader_007",
+       "from": "kader",
+       "at": "2026-10-17 06:55",
+       "text": "your sister called me. you left at 2:00 right? answer",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_nico",
+     "participants": [
+      "nico"
+     ],
+     "messages": [
+      {
+       "id": "m_nico_000",
+       "from": "nico",
+       "at": "2026-09-25 15:10",
+       "text": "can you show me your patch for the lighting console? the dmx is acting up"
+      },
+      {
+       "id": "m_nico_001",
+       "from": "me",
+       "at": "2026-09-25 15:40",
+       "text": "ill show you tomorrow before we open"
+      },
+      {
+       "id": "m_nico_002",
+       "from": "nico",
+       "at": "2026-10-12 14:20",
+       "text": "is la friche really looking for a lighting tech?"
+      },
+      {
+       "id": "m_nico_003",
+       "from": "me",
+       "at": "2026-10-12 14:50",
+       "text": "yes send your cv to helene castel"
+      },
+      {
+       "id": "m_nico_004",
+       "from": "nico",
+       "at": "2026-10-12 14:51",
+       "text": "thanks clem you're a sweetheart"
+      }
+     ]
+    },
+    {
+     "id": "c_helene",
+     "participants": [
+      "helene"
+     ],
+     "messages": [
+      {
+       "id": "m_helene_000",
+       "from": "helene",
+       "at": "2026-10-01 12:35",
+       "text": "Hello Clémence, I've emailed you the offer. Can't wait to work with you!"
+      },
+      {
+       "id": "m_helene_001",
+       "from": "me",
+       "at": "2026-10-01 12:50",
+       "text": "thank you so much ill read it tonight"
+      },
+      {
+       "id": "m_helene_002",
+       "from": "helene",
+       "at": "2026-10-08 16:10",
+       "text": "Contract signed, welcome! We're getting your badge ready for December 1."
+      },
+      {
+       "id": "m_helene_003",
+       "from": "me",
+       "at": "2026-10-08 16:30",
+       "text": "thank you!!"
+      }
+     ]
+    },
+    {
+     "id": "c_besson",
+     "participants": [
+      "besson"
+     ],
+     "messages": [
+      {
+       "id": "m_besson_000",
+       "from": "besson",
+       "at": "2026-09-09 09:02",
+       "text": "Hello, I will come by tomorrow, Thursday, at 10:00 for the boiler maintenance. Regards, R. Besson"
+      },
+      {
+       "id": "m_besson_001",
+       "from": "me",
+       "at": "2026-09-09 10:15",
+       "text": "hello, noted, ill be there"
+      },
+      {
+       "id": "m_besson_002",
+       "from": "besson",
+       "at": "2026-09-10 11:20",
+       "text": "Boiler OK. Have a good day."
+      }
+     ]
+    },
+    {
+     "id": "c_dentiste",
+     "participants": [
+      "dentiste"
+     ],
+     "messages": [
+      {
+       "id": "m_dentiste_000",
+       "from": "dentiste",
+       "at": "2026-09-21 10:00",
+       "text": "Cabinet des Chartreux: reminder of your appointment on Tuesday 22/09 at 09:30. Please let us know if you cannot attend."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k01",
+     "contact": "papa",
+     "direction": "incoming",
+     "at": "2026-09-06 11:00",
+     "durationSeconds": 640
+    },
+    {
+     "id": "k02",
+     "contact": "anais",
+     "direction": "outgoing",
+     "at": "2026-09-08 19:12",
+     "durationSeconds": 1420
+    },
+    {
+     "id": "k03",
+     "contact": "dentiste",
+     "direction": "incoming",
+     "at": "2026-09-15 10:05",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k04",
+     "contact": "yanis",
+     "direction": "missed",
+     "at": "2026-09-20 12:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k05",
+     "contact": "lou",
+     "direction": "outgoing",
+     "at": "2026-09-13 09:05",
+     "durationSeconds": 31
+    },
+    {
+     "id": "k06",
+     "contact": "helene",
+     "direction": "incoming",
+     "at": "2026-10-01 11:40",
+     "durationSeconds": 540
+    },
+    {
+     "id": "k07",
+     "contact": "anais",
+     "direction": "outgoing",
+     "at": "2026-10-01 13:40",
+     "durationSeconds": 890
+    },
+    {
+     "id": "k08",
+     "contact": "mathilde",
+     "direction": "incoming",
+     "at": "2026-10-01 14:10",
+     "durationSeconds": 312
+    },
+    {
+     "id": "k09",
+     "contact": "yanis",
+     "direction": "missed",
+     "at": "2026-10-03 12:40",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k10",
+     "contact": "papa",
+     "direction": "outgoing",
+     "at": "2026-10-08 20:05",
+     "durationSeconds": 1510
+    },
+    {
+     "id": "k11",
+     "contact": "bastien",
+     "direction": "incoming",
+     "at": "2026-10-10 16:20",
+     "durationSeconds": 62
+    },
+    {
+     "id": "k12",
+     "contact": "anais",
+     "direction": "incoming",
+     "at": "2026-10-11 18:52",
+     "durationSeconds": 38
+    },
+    {
+     "id": "k13",
+     "contact": "besson",
+     "direction": "incoming",
+     "at": "2026-10-13 09:15",
+     "durationSeconds": 120
+    },
+    {
+     "id": "k14",
+     "contact": "lou",
+     "direction": "incoming",
+     "at": "2026-10-14 19:30",
+     "durationSeconds": 402
+    },
+    {
+     "id": "k15",
+     "contact": "mathilde",
+     "direction": "missed",
+     "at": "2026-10-16 16:48",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k16",
+     "contact": "kader",
+     "direction": "outgoing",
+     "at": "2026-10-16 20:40",
+     "durationSeconds": 35
+    },
+    {
+     "id": "k_bastien_0214",
+     "contact": "bastien",
+     "direction": "outgoing",
+     "at": "2026-10-17 02:14",
+     "durationSeconds": 48
+    },
+    {
+     "id": "k_mathilde_0219",
+     "contact": "mathilde",
+     "direction": "incoming",
+     "at": "2026-10-17 02:19",
+     "durationSeconds": 112
+    },
+    {
+     "id": "k_anais_0246",
+     "contact": "anais",
+     "direction": "outgoing",
+     "at": "2026-10-17 02:46",
+     "durationSeconds": 4
+    },
+    {
+     "id": "k_anais_0249",
+     "contact": "anais",
+     "direction": "missed",
+     "at": "2026-10-17 02:49",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_anais_0513",
+     "contact": "anais",
+     "direction": "missed",
+     "at": "2026-10-17 05:13",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_anais_0552",
+     "contact": "anais",
+     "direction": "missed",
+     "at": "2026-10-17 05:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_papa_0708",
+     "contact": "papa",
+     "direction": "missed",
+     "at": "2026-10-17 07:08",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_lou_0714",
+     "contact": "lou",
+     "direction": "missed",
+     "at": "2026-10-17 07:14",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_home",
+     "name": "Home — montée de la Grande-Côte",
+     "kind": "home",
+     "x": 0.395,
+     "y": 0.27,
+     "latitude": 45.7715,
+     "longitude": 4.8325
+    },
+    {
+     "id": "pl_silo",
+     "name": "Le Silo — quai Rambaud",
+     "kind": "work",
+     "x": 0.232,
+     "y": 0.9,
+     "latitude": 45.74,
+     "longitude": 4.817
+    },
+    {
+     "id": "pl_docks",
+     "name": "Docks parking lot",
+     "kind": "parking",
+     "x": 0.258,
+     "y": 0.93,
+     "latitude": 45.7385,
+     "longitude": 4.8195
+    },
+    {
+     "id": "pl_arloing",
+     "name": "Quai Arloing — Vaise",
+     "kind": "street",
+     "x": 0.163,
+     "y": 0.25,
+     "latitude": 45.7725,
+     "longitude": 4.8105,
+     "revealedBy": [
+      "calendar:c_apero_mathilde",
+      "photoInfo:p_pocket_0309",
+      "message:m_staff_012",
+      "photoInfo:p_apero_keys"
+     ]
+    },
+    {
+     "id": "pl_terreaux",
+     "name": "Terreaux-Sud station",
+     "kind": "station",
+     "x": 0.416,
+     "y": 0.35,
+     "latitude": 45.7675,
+     "longitude": 4.8345
+    },
+    {
+     "id": "pl_paulbert",
+     "name": "Rue Paul-Bert — Anaïs's place",
+     "kind": "home",
+     "x": 0.6,
+     "y": 0.56,
+     "latitude": 45.757,
+     "longitude": 4.852
+    },
+    {
+     "id": "pl_gratteciel",
+     "name": "Villeurbanne — Gratte-Ciel",
+     "kind": "district",
+     "x": 0.911,
+     "y": 0.31,
+     "latitude": 45.7695,
+     "longitude": 4.8815,
+     "revealedBy": [
+      "message:m_anais_0307"
+     ]
+    },
+    {
+     "id": "pl_berges",
+     "name": "Rhône riverbank",
+     "kind": "park",
+     "x": 0.505,
+     "y": 0.61,
+     "latitude": 45.7545,
+     "longitude": 4.843
+    },
+    {
+     "id": "pl_marche",
+     "name": "Croix-Rousse market",
+     "kind": "shop",
+     "x": 0.389,
+     "y": 0.18,
+     "latitude": 45.776,
+     "longitude": 4.832
+    },
+    {
+     "id": "pl_friche",
+     "name": "La Friche Nord",
+     "kind": "work",
+     "x": 0.095,
+     "y": 0.1,
+     "latitude": 45.78,
+     "longitude": 4.804,
+     "revealedBy": [
+      "mail:mail_friche_offer"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_me_1",
+       "at": "2026-10-08 15:02",
+       "place": "pl_friche"
+      },
+      {
+       "id": "tp_me_2",
+       "at": "2026-10-09 20:25",
+       "place": "pl_silo"
+      },
+      {
+       "id": "tp_me_3",
+       "at": "2026-10-10 02:40",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_4",
+       "at": "2026-10-10 20:40",
+       "place": "pl_silo"
+      },
+      {
+       "id": "tp_me_5",
+       "at": "2026-10-11 09:35",
+       "place": "pl_berges"
+      },
+      {
+       "id": "tp_me_6",
+       "at": "2026-10-11 11:05",
+       "place": "pl_marche"
+      },
+      {
+       "id": "tp_me_7",
+       "at": "2026-10-14 18:10",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_8",
+       "at": "2026-10-16 20:35",
+       "place": "pl_silo"
+      },
+      {
+       "id": "tp_me_9",
+       "at": "2026-10-17 02:12",
+       "place": "pl_silo",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_me_10",
+       "at": "2026-10-17 02:24",
+       "place": "pl_docks"
+      },
+      {
+       "id": "tp_me_11",
+       "at": "2026-10-17 02:58",
+       "place": "pl_arloing"
+      },
+      {
+       "id": "tp_me_12",
+       "at": "2026-10-17 03:07",
+       "place": "pl_arloing"
+      },
+      {
+       "id": "tp_me_13",
+       "at": "2026-10-17 04:36",
+       "place": "pl_arloing",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_me_14",
+       "at": "2026-10-17 04:52",
+       "place": "pl_terreaux"
+      },
+      {
+       "id": "tp_me_15",
+       "at": "2026-10-17 05:12",
+       "place": "pl_terreaux",
+       "note": "Last known position"
+      }
+     ]
+    },
+    {
+     "id": "t_bastien",
+     "contact": "bastien",
+     "points": [
+      {
+       "id": "tp_ba_1",
+       "at": "2026-10-16 18:30",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_ba_2",
+       "at": "2026-10-16 23:50",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_ba_3",
+       "at": "2026-10-17 02:16",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_ba_4",
+       "at": "2026-10-17 04:30",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_ba_5",
+       "at": "2026-10-17 07:30",
+       "place": "pl_home"
+      }
+     ]
+    },
+    {
+     "id": "t_anais",
+     "contact": "anais",
+     "points": [
+      {
+       "id": "tp_an_1",
+       "at": "2026-10-16 19:10",
+       "place": "pl_paulbert"
+      },
+      {
+       "id": "tp_an_2",
+       "at": "2026-10-17 03:10",
+       "place": "pl_paulbert"
+      },
+      {
+       "id": "tp_an_3",
+       "at": "2026-10-17 06:10",
+       "place": "pl_paulbert",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_an_4",
+       "at": "2026-10-17 06:34",
+       "place": "pl_silo"
+      },
+      {
+       "id": "tp_an_5",
+       "at": "2026-10-17 07:25",
+       "place": "pl_silo"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_view01",
+     "takenAt": "2026-09-20 10:30",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Lyon from the top of the montée de la Grande-Côte.",
+     "details": "Rooftops, Fourvière in the mist.",
+     "place": "Home",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_friche01",
+     "takenAt": "2026-10-08 14:50",
+     "source": "camera",
+     "scene": "gallery",
+     "caption": "The main hall of La Friche Nord, empty.",
+     "details": "A very high ceiling, metal walkways, a mixing desk under a cover.",
+     "place": "La Friche Nord",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_receipt01",
+     "takenAt": "2026-09-16 18:02",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Receipt from the record store.",
+     "details": "Three second-hand records.",
+     "style": "document",
+     "lines": [
+      "DISQUES DE LA COLLINE",
+      "16/09/2026  17:58",
+      "USED VINYL       12.00",
+      "USED VINYL       12.00",
+      "USED VINYL       15.00",
+      "TOTAL            €39.00",
+      "CARD"
+     ],
+     "place": "Croix-Rousse",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_invoice01",
+     "takenAt": "2026-09-22 19:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The technician's invoice for the mixing desk.",
+     "details": "To forward to Mathilde.",
+     "style": "document",
+     "lines": [
+      "ATELIER SON RHÔNE",
+      "Invoice no. 2026-117",
+      "Mixing desk repair — Le Silo",
+      "Replacement of 2 faders",
+      "Total incl. tax   €340.00"
+     ],
+     "place": "Home",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_run_screen",
+     "takenAt": "2026-10-04 10:48",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Sunday's run.",
+     "details": "12.1 km, route along the Rhône.",
+     "style": "screenshot",
+     "lines": [
+      "Run",
+      "Sunday, October 4 · 09:36",
+      "Distance   12.1 km",
+      "Time       1:03:12",
+      "Pace       5'13\" /km"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_contract",
+     "takenAt": "2026-10-08 15:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Employment contract — La Friche Nord.",
+     "details": "First page, signed.",
+     "style": "document",
+     "lines": [
+      "LA FRICHE NORD",
+      "Permanent employment contract",
+      "Position: head of production",
+      "Start date: December 1, 2026",
+      "Signed in Lyon, on October 8, 2026"
+     ],
+     "place": "La Friche Nord",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_meteo",
+     "takenAt": "2026-10-16 18:04",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: tonight's weather.",
+     "details": "It's going to be cold.",
+     "style": "screenshot",
+     "lines": [
+      "Weather — Lyon",
+      "Fri 16  22:00   7°",
+      "Sat 17  02:00   4°",
+      "Sat 17  05:00   2°",
+      "Fog over the Saône"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_issue_1",
+     "takenAt": "2026-09-19 23:08",
+     "source": "camera",
+     "scene": "parking_night",
+     "caption": "Le Silo's courtyard, at night: stacked kegs.",
+     "details": "Six metal kegs stacked against a green door, the courtyard fire exit. The panic bar is blocked.",
+     "style": "night",
+     "place": "Le Silo",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_pistache",
+     "takenAt": "2026-09-23 07:05",
+     "source": "received",
+     "scene": "cat",
+     "caption": "Pistache, Anaïs's cat, lying on her scrubs.",
+     "details": "A tabby cat curled up on blue fabric.",
+     "place": "Rue Paul-Bert",
+     "from": "anais",
+     "receivedAt": "2026-09-23 07:12",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_apero_keys",
+     "takenAt": "2026-09-27 19:41",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "Drinks at Mathilde's: glasses on the coffee table.",
+     "details": "A light wood coffee table on a light wood floor, glasses of red wine, two lit candles. Evening light through the window.",
+     "place": "Quai Arloing — Vaise",
+     "from": "kader",
+     "receivedAt": "2026-09-27 19:44",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p_booth_0248",
+     "takenAt": "2026-10-17 02:48",
+     "source": "received",
+     "scene": "club",
+     "caption": "The DJ booth, red lights.",
+     "details": "The booth seen from the dance floor, backlit by red lasers: a figure at the decks, headphones on one ear, raised arms in the foreground.",
+     "place": "Le Silo",
+     "from": "kader",
+     "receivedAt": "2026-10-17 02:49",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p_door_0304",
+     "takenAt": "2026-10-17 03:04",
+     "source": "received",
+     "scene": "street_night",
+     "caption": "The line outside Le Silo.",
+     "details": "Photo taken from the door, behind the barriers: about thirty people from behind, under the streetlights along the river. Taken and sent with Raphaël's phone.",
+     "place": "Le Silo",
+     "from": "raphael",
+     "receivedAt": "2026-10-17 03:05",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_pocket_0309",
+     "takenAt": "2026-10-17 03:09",
+     "source": "camera",
+     "scene": "pocket",
+     "caption": "Blurry, dark photo.",
+     "details": "Blurry photo, taken by mistake. A light wood floor, the leg of a light wood coffee table, a candle flame.",
+     "style": "blurry",
+     "place": "Quai Arloing — Vaise",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_scr_tcl",
+     "takenAt": "2026-10-06 08:22",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: transit pass renewed.",
+     "details": "Automatic monthly renewal.",
+     "lines": [
+      "Monthly pass",
+      "Renewed ✓",
+      "October 2026",
+      "Zones 1 and 2",
+      "Payment on 06/10"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_rdv_dentiste",
+     "start": "2026-09-22 09:30",
+     "end": "2026-09-22 10:00",
+     "title": "Dentist",
+     "location": "Cabinet des Chartreux"
+    },
+    {
+     "id": "c_apero_mathilde",
+     "start": "2026-09-27 18:30",
+     "end": "2026-09-27 22:00",
+     "title": "Staff drinks at Mathilde's",
+     "location": "14 quai Arloing, 3rd fl. — Vaise",
+     "notes": "Code 4127B. Bring a bottle."
+    },
+    {
+     "id": "c_run_1004",
+     "start": "2026-10-04 09:30",
+     "end": "2026-10-04 10:45",
+     "title": "Riverbank run with Lou",
+     "location": "Guillotière bridge"
+    },
+    {
+     "id": "c_loyer",
+     "start": "2026-10-05 00:00",
+     "title": "Rent — transfer to Bastien (€540)",
+     "allDay": true
+    },
+    {
+     "id": "c_friche_sign",
+     "start": "2026-10-08 15:00",
+     "end": "2026-10-08 16:00",
+     "title": "Sign contract — La Friche Nord",
+     "location": "La Friche Nord, Vaise",
+     "notes": "Bring bank details + ID."
+    },
+    {
+     "id": "c_pistache",
+     "start": "2026-10-10 00:00",
+     "title": "Cat-sitting Pistache 🐈",
+     "allDay": true,
+     "notes": "Anaïs drops him off at 11:00, picks him up Sunday 19:00."
+    },
+    {
+     "id": "c_run_1011",
+     "start": "2026-10-11 09:30",
+     "end": "2026-10-11 10:45",
+     "title": "Riverbank run with Lou",
+     "location": "Guillotière bridge"
+    },
+    {
+     "id": "c_cine",
+     "start": "2026-10-15 20:15",
+     "title": "Movie with Bastien",
+     "location": "Croix-Rousse"
+    },
+    {
+     "id": "c_silo_1016",
+     "start": "2026-10-16 21:00",
+     "end": "2026-10-17 02:00",
+     "title": "Silo — sound (Basses Fréquences)",
+     "location": "Le Silo"
+    },
+    {
+     "id": "c_inspection",
+     "start": "2026-10-19 10:00",
+     "end": "2026-10-19 12:00",
+     "title": "Inspection visit — Silo",
+     "location": "Le Silo, quai Rambaud",
+     "notes": "Acknowledgment received on 15/10."
+    },
+    {
+     "id": "c_papa_bday",
+     "start": "2026-10-24 00:00",
+     "title": "🎂 Dad's birthday",
+     "allDay": true,
+     "notes": "Turntable: half with Anaïs (€180)."
+    },
+    {
+     "id": "c_dej_papa",
+     "start": "2026-10-25 12:30",
+     "title": "Lunch at Dad's",
+     "location": "Villefranche"
+    },
+    {
+     "id": "c_last_day",
+     "start": "2026-11-30 00:00",
+     "title": "Last day at Le Silo",
+     "allDay": true
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_silo",
+     "title": "Silo — keep track",
+     "createdAt": "2026-09-19 23:20",
+     "modifiedAt": "2026-10-12 23:30",
+     "body": "19/09: kegs in front of the fire exit (courtyard). Photo.\n03/10: 1040 people on the counter (capacity 800).\n10/10: kegs still there.\nOvertime Aug + Sept: 26 hours, still not paid.\n\n→ labor inspectorate?"
+    },
+    {
+     "id": "n_friche",
+     "title": "Friche Nord — questions",
+     "createdAt": "2026-09-30 22:10",
+     "modifiedAt": "2026-10-07 23:05",
+     "body": "- gross salary / night hours?\n- date: December 1\n- notice at Silo: 1 month → last day 30/11\n- badge + parking\n- ask for Nico (lighting)"
+    },
+    {
+     "id": "n_patch",
+     "title": "Bass patch — Basses Fréquences",
+     "createdAt": "2026-10-12 17:40",
+     "modifiedAt": "2026-10-15 16:20",
+     "body": "VCO1 sawtooth → LP filter, resonance 11 o'clock\nSlow LFO on cutoff\nSub: sine -1 oct\nDont forget the limiter on the master"
+    },
+    {
+     "id": "n_courses",
+     "title": "Apartment shopping",
+     "createdAt": "2026-09-07 19:25",
+     "modifiedAt": "2026-10-14 18:20",
+     "body": "- TP\n- dish soap\n- coffee\n- cat food (pistache?)\n- batteries"
+    },
+    {
+     "id": "n_vinyles",
+     "title": "Records to find",
+     "createdAt": "2026-06-02 11:00",
+     "modifiedAt": "2026-09-16 18:10",
+     "body": "- reissue of the first album from the Detroit scene\n- house 12-inches 92–95\n- give Yanis back his 3 white labels!!"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_facture",
+     "folder": "inbox",
+     "fromName": "Atelier Son Rhône",
+     "fromAddress": "contact@atelierson-rhone.fr",
+     "to": "clem.aubry@mailo.fr",
+     "at": "2026-09-22 17:12",
+     "subject": "Invoice 2026-117 — mixing desk repair",
+     "body": "Hello,\n\nPlease find attached the invoice for replacing the two faders on Le Silo's mixing desk.\n\nKind regards,\nThe workshop",
+     "attachments": [
+      "Facture_2026-117.pdf"
+     ]
+    },
+    {
+     "id": "mail_run",
+     "folder": "inbox",
+     "fromName": "Rive Gauche Running Club",
+     "fromAddress": "news@courserivegauche.fr",
+     "to": "clem.aubry@mailo.fr",
+     "at": "2026-09-30 08:00",
+     "subject": "October: long runs on Sundays 🏃",
+     "body": "Meet every Sunday at 9:30 at the Guillotière bridge. Two groups: 10 and 15 km."
+    },
+    {
+     "id": "mail_friche_offer",
+     "folder": "inbox",
+     "fromName": "Hélène Castel",
+     "fromAddress": "h.castel@lafrichenord.fr",
+     "to": "clem.aubry@mailo.fr",
+     "at": "2026-10-01 12:30",
+     "subject": "Offer — head of production position",
+     "body": "Dear Clémence,\n\nFurther to our conversations, I am delighted to offer you the position of head of production at La Friche Nord, on a permanent contract, starting December 1, 2026.\n\nYou will find the detailed offer attached. We could sign the contract on Thursday, October 8 at 15:00, on site, quai de la Friche in Vaise.\n\nBest wishes,\nHélène Castel\nTechnical director — La Friche Nord",
+     "attachments": [
+      "Proposition_regie_generale.pdf"
+     ]
+    },
+    {
+     "id": "mail_banque",
+     "folder": "inbox",
+     "fromName": "Banque Saône & Rhône",
+     "fromAddress": "releves@bsr-banque.fr",
+     "to": "clem.aubry@mailo.fr",
+     "at": "2026-10-03 07:00",
+     "subject": "Your September statement is available",
+     "body": "Your account statement is available in your personal area.",
+     "attachments": [
+      "Releve_2026-09.pdf"
+     ]
+    },
+    {
+     "id": "mail_demission",
+     "folder": "sent",
+     "fromName": "Clémence Aubry",
+     "fromAddress": "clem.aubry@mailo.fr",
+     "to": "m.roche@lesilo-lyon.fr",
+     "at": "2026-10-05 10:02",
+     "subject": "Resignation",
+     "body": "Hello Mathilde,\n\nI am writing to resign from my job as sound engineer. My one-month notice starts today; my last day would be November 30 if we can agree on my days off.\n\nThank you for these three years.\n\nClémence"
+    },
+    {
+     "id": "mail_signalement",
+     "folder": "sent",
+     "fromName": "Clémence Aubry",
+     "fromAddress": "clem.aubry@mailo.fr",
+     "to": "signalements.rhone@inspection-travail.fr",
+     "at": "2026-10-13 11:20",
+     "subject": "Report — Le Silo, quai Rambaud (Lyon 2nd district)",
+     "body": "Hello,\n\nI have worked at Le Silo, quai Rambaud, for three years. I would like to report the following:\n\n- the courtyard fire exit is regularly blocked by kegs (photos from September 19 and October 10);\n- the crowd exceeds the authorized capacity of 800 people almost every weekend (1040 people on Saturday, October 3).\n\nI would rather my name not be given to my employer.\n\nClémence Aubry",
+     "attachments": [
+      "issue_secours_1.jpg",
+      "issue_secours_2.jpg"
+     ]
+    },
+    {
+     "id": "mail_inspection_ack",
+     "folder": "inbox",
+     "fromName": "Labor Inspectorate — Rhône",
+     "fromAddress": "signalements.rhone@inspection-travail.fr",
+     "to": "clem.aubry@mailo.fr",
+     "at": "2026-10-15 16:05",
+     "subject": "Acknowledgment — your report of October 13",
+     "body": "Dear Madam,\n\nWe acknowledge receipt of your report of October 13, 2026 concerning the establishment \"Le Silo\", quai Rambaud, Lyon 2 (obstruction of a fire exit, authorized capacity exceeded).\n\nAn inspection visit is scheduled for Monday, October 19 at 10:00. In accordance with procedure, the operator is being informed today. Your identity is not being disclosed.\n\nIn the event of a serious breach, a temporary closure may be recommended to the prefect.\n\nKind regards,\nInspection Unit, Central Lyon"
+    },
+    {
+     "id": "mail_running_order",
+     "folder": "inbox",
+     "fromName": "Mathilde Roche",
+     "fromAddress": "m.roche@lesilo-lyon.fr",
+     "to": "equipe@lesilo-lyon.fr",
+     "at": "2026-10-15 18:30",
+     "subject": "Friday 16 — Basses Fréquences: schedule",
+     "body": "Hello everyone,\n\nHere is Friday's schedule.\n\nDoors open: 23:00\nClosing: 03:30\n\nSound — Clémence: 21:00 – 02:00 (Nico takes over sound after 02:00)\nLighting — Nico: 21:00 – 03:45\nDoor — Raphaël: 22:00 – 04:00\nBar — Kader, Sofia: 22:00 – closing (Kader closes the register)\n\nLine-up:\n23:00 – 00:00  Mila K.\n00:00 – 01:00  Dune Kollektiv\n01:00 – 03:30  Yanis (closing set)\n\nI will leave around 01:30. Thank you all, it's going to be a big night.\n\nMathilde"
+    },
+    {
+     "id": "mail_disquaire",
+     "folder": "inbox",
+     "fromName": "Disques de la Colline",
+     "fromAddress": "bonjour@disquesdelacolline.fr",
+     "to": "clem.aubry@mailo.fr",
+     "at": "2026-09-15 11:00",
+     "subject": "Your order has arrived",
+     "body": "Hello, the record you reserved has arrived. It will be waiting for you in the store until Saturday."
+    }
+   ],
+   "browser": [
+    {
+     "id": "w01",
+     "at": "2026-09-08 23:12",
+     "kind": "search",
+     "text": "eurorack filter module second hand lyon"
+    },
+    {
+     "id": "w02",
+     "at": "2026-09-14 16:05",
+     "kind": "search",
+     "text": "unpaid overtime what to do"
+    },
+    {
+     "id": "w03",
+     "at": "2026-09-14 16:08",
+     "kind": "visit",
+     "text": "Unpaid overtime: your options",
+     "url": "service-public.fr/particuliers/heures-sup",
+     "summary": "Employees can claim payment in writing, then take the case to an employment tribunal within 3 years."
+    },
+    {
+     "id": "w04",
+     "at": "2026-09-26 02:08",
+     "kind": "search",
+     "text": "first metro saturday lyon time"
+    },
+    {
+     "id": "w05",
+     "at": "2026-09-29 23:40",
+     "kind": "search",
+     "text": "how to tell your ex youre leaving"
+    },
+    {
+     "id": "w06",
+     "at": "2026-10-01 12:40",
+     "kind": "search",
+     "text": "la friche nord lyon"
+    },
+    {
+     "id": "w07",
+     "at": "2026-10-01 12:41",
+     "kind": "visit",
+     "text": "La Friche Nord — concert venue, Vaise",
+     "url": "lafrichenord.fr",
+     "summary": "A converted textile mill: 1,500 capacity, two stages, a residency studio. The season opens in December."
+    },
+    {
+     "id": "w08",
+     "at": "2026-10-05 09:30",
+     "kind": "search",
+     "text": "resignation notice permanent contract 3 years"
+    },
+    {
+     "id": "w09",
+     "at": "2026-10-09 18:20",
+     "kind": "search",
+     "text": "quick meal ideas before night shift"
+    },
+    {
+     "id": "w10",
+     "at": "2026-10-12 23:40",
+     "kind": "search",
+     "text": "labor inspectorate anonymous report?"
+    },
+    {
+     "id": "w11",
+     "at": "2026-10-12 23:44",
+     "kind": "visit",
+     "text": "Reporting a danger at work",
+     "url": "travail-emploi.gouv.fr/signaler",
+     "summary": "Any employee can contact the labor inspectorate by letter or email. The inspector must keep the source of the report secret."
+    },
+    {
+     "id": "w12",
+     "at": "2026-10-13 00:02",
+     "kind": "search",
+     "text": "blocked fire exit legal requirements public venue"
+    },
+    {
+     "id": "w13",
+     "at": "2026-10-14 13:55",
+     "kind": "search",
+     "text": "attack saone riverbank saturday"
+    },
+    {
+     "id": "w14",
+     "at": "2026-10-16 18:03",
+     "kind": "search",
+     "text": "weather lyon friday night"
+    },
+    {
+     "id": "w15",
+     "at": "2026-10-17 04:31",
+     "kind": "search",
+     "text": "first metro terreaux saturday"
+    },
+    {
+     "id": "w16",
+     "at": "2026-10-17 04:32",
+     "kind": "visit",
+     "text": "Schedule — Line D: first departures",
+     "url": "tcl-horaires.fr/ligne-d",
+     "summary": "Saturday: first departure 04:55. Passes Terreaux-Sud around 05:04, toward Gare de Vaise."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv01",
+     "afterSeconds": 25,
+     "kind": "message",
+     "app": "messages",
+     "title": "Anaïs Aubry",
+     "body": "yanis says she never came to his place. clem where are you???",
+     "conversation": "c_anais",
+     "message": {
+      "id": "m_live_anais_yanis",
+      "from": "anais",
+      "at": "2026-10-17 07:40",
+      "text": "yanis says she never came to his place. clem where are you???"
+     },
+     "opens": "message:m_live_anais_yanis",
+     "level": "urgent"
+    },
+    {
+     "id": "lv02",
+     "afterSeconds": 80,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Dad",
+     "call": {
+      "id": "k_lv_papa",
+      "contact": "papa",
+      "direction": "missed",
+      "at": "2026-10-17 07:41",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv_papa",
+     "level": "normal",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv03",
+     "afterSeconds": 140,
+     "kind": "message",
+     "app": "messages",
+     "title": "Mathilde Roche",
+     "body": "Clémence, call me back as soon as you see this. I've been worried all night.",
+     "conversation": "c_mathilde",
+     "message": {
+      "id": "m_live_mathilde",
+      "from": "mathilde",
+      "at": "2026-10-17 07:42",
+      "text": "Clémence, call me back as soon as you see this. I've been worried all night."
+     },
+     "opens": "message:m_live_mathilde",
+     "level": "important"
+    },
+    {
+     "id": "lv04",
+     "afterSeconds": 200,
+     "kind": "reminder",
+     "app": "calendar",
+     "title": "Monday 10:00",
+     "body": "Inspection visit — Silo · Le Silo, quai Rambaud",
+     "opens": "calendar:c_inspection",
+     "level": "important"
+    },
+    {
+     "id": "lv05",
+     "afterSeconds": 250,
+     "kind": "message",
+     "app": "messages",
+     "title": "Yanis Ferhat",
+     "body": "it wasn't me. i finished at 3:30 ask kader",
+     "conversation": "c_yanis",
+     "message": {
+      "id": "m_live_yanis",
+      "from": "yanis",
+      "at": "2026-10-17 07:44",
+      "text": "it wasn't me. i finished at 3:30 ask kader"
+     },
+     "opens": "message:m_live_yanis",
+     "level": "normal"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 285,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Bastien Kermarrec",
+     "body": "",
+     "conversation": "c_bastien",
+     "from": "bastien",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv06",
+     "afterSeconds": 310,
+     "kind": "message",
+     "app": "messages",
+     "title": "Silo Staff 🔊 — Kader",
+     "body": "the police are at the silo, they're asking for the footage from the docks parking lot",
+     "conversation": "c_staff",
+     "message": {
+      "id": "m_live_staff_police",
+      "from": "kader",
+      "at": "2026-10-17 07:45",
+      "text": "the police are at the silo, they're asking for the footage from the docks parking lot"
+     },
+     "opens": "message:m_live_staff_police",
+     "level": "important"
+    },
+    {
+     "id": "lv_del",
+     "afterSeconds": 340,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Raphaël Sané",
+     "body": "Raphaël deleted a message",
+     "conversation": "c_raphael",
+     "deletesMessage": "m_raphael_008",
+     "opens": "message:m_raphael_008",
+     "level": "important"
+    },
+    {
+     "id": "lv07",
+     "afterSeconds": 370,
+     "kind": "message",
+     "app": "messages",
+     "title": "Bastien Kermarrec",
+     "body": "I'm so sorry. I should have come to get you",
+     "conversation": "c_bastien",
+     "message": {
+      "id": "m_live_bastien",
+      "from": "bastien",
+      "at": "2026-10-17 07:46",
+      "text": "I'm so sorry. I should have come to get you"
+     },
+     "opens": "message:m_live_bastien",
+     "level": "normal"
+    },
+    {
+     "id": "lv08",
+     "afterSeconds": 430,
+     "kind": "message",
+     "app": "messages",
+     "title": "Anaïs Aubry",
+     "body": "the police are asking me if you had problems at work. I don't know what to tell them",
+     "conversation": "c_anais",
+     "message": {
+      "id": "m_live_anais_police",
+      "from": "anais",
+      "at": "2026-10-17 07:47",
+      "text": "the police are asking me if you had problems at work. I don't know what to tell them"
+     },
+     "opens": "message:m_live_anais_police",
+     "level": "normal"
+    }
+   ],
+   "wallpaper": "ice",
+   "batteryPercent": 9
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_mathilde",
+   "contact": "mathilde",
+   "role": "Manager of Le Silo",
+   "age": 41,
+   "address": "Vaise (Lyon 9th district)",
+   "statement": "\"I left Le Silo around 1:30 and went straight home, to Vaise. I didn't see Clémence again.\"",
+   "verdict": "Mathilde Roche lied. She waited for Clémence at the Docks parking lot, called her at 02:19 and got her into her car. After the argument, she kept the phone, wrote to Anaïs at 03:07 from her own home, quai Arloing, then left it at Terreaux-Sud station."
+  },
+  {
+   "id": "s_yanis",
+   "contact": "yanis",
+   "role": "Resident DJ at Le Silo, Clémence's ex",
+   "age": 32,
+   "address": "Villeurbanne — Gratte-Ciel",
+   "alibi": "At 02:48, Yanis was at the decks at Le Silo (Kader's photo taken at 02:48, at Le Silo), and the schedule has him playing until 03:30. The phone was already on its way to Vaise.",
+   "alibiEvidence": "e_yanis_alibi",
+   "trap": "\"You're gonna regret it\" and a message that says \"I'm sleeping at Yanis's\": everything seemed to point to him. He was talking about her move to La Friche Nord, and the message that names him wasn't written by Clémence.",
+   "statement": "\"I played until closing, 3:30, then took a taxi home to Villeurbanne. She never came to my place.\"",
+   "verdict": "Yanis had nothing to do with it. His \"you're gonna regret it\" was about La Friche Nord. At 02:48, he was at the decks, and the message \"I'm sleeping at Yanis's\" was sent from Vaise, not Villeurbanne: someone wanted to point at him."
+  },
+  {
+   "id": "s_bastien",
+   "contact": "bastien",
+   "role": "Clémence's roommate",
+   "age": 30,
+   "address": "Montée de la Grande-Côte (Croix-Rousse)",
+   "alibi": "His shared location doesn't leave the Croix-Rousse apartment from 23:50 to 07:30.",
+   "alibiEvidence": "e_bastien_alibi",
+   "trap": "He says he slept all night, but he picked up at 02:14 and refused to go get her. He lied out of shame, not to cover himself.",
+   "statement": "\"I was asleep. I didn't hear a thing all night.\"",
+   "verdict": "Bastien lied out of shame: he picked up at 02:14 and refused to come because he'd been drinking. But his location doesn't leave Croix-Rousse all night."
+  },
+  {
+   "id": "s_raphael",
+   "contact": "raphael",
+   "role": "Head of security at Le Silo",
+   "age": 35,
+   "address": "Oullins",
+   "alibi": "At 03:04, he was taking a photo of the line from the door of Le Silo, with his own phone: the photo is dated and located at Le Silo. Clémence's phone was in Vaise at that time, four kilometers away.",
+   "alibiEvidence": "e_raphael_alibi",
+   "trap": "The last one to see her, and weeks of pushy messages offering to walk her home. But he never left the door.",
+   "statement": "\"I left her outside the club at 2:12. I stayed at the door until closing.\"",
+   "verdict": "Raphaël was too pushy, but he told the truth: he stayed at the door of Le Silo. His photo of the line was taken at 03:04, when Clémence's phone was already on quai Arloing."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_fake_message",
+   "title": "The 03:07 message",
+   "importance": "key",
+   "suspects": [
+    "s_mathilde"
+   ],
+   "refs": [
+    "message:m_anais_0307",
+    "track:t_me"
+   ],
+   "meaning": "At 03:07, the message \"I'm sleeping at Yanis's\" is sent from quai Arloing, in Vaise. The phone never went to Villeurbanne. And it isn't how Clémence writes: everywhere else, no capitals, no apostrophes; here, capitals, apostrophes and periods."
+  },
+  {
+   "id": "e_address",
+   "title": "Mathilde's address",
+   "importance": "key",
+   "suspects": [
+    "s_mathilde"
+   ],
+   "refs": [
+    "calendar:c_apero_mathilde",
+    "message:m_staff_012",
+    "photoInfo:p_apero_keys"
+   ],
+   "meaning": "Mathilde lives at 14 quai Arloing, in Vaise (invitation to the staff drinks): the phone spent 1 h 38 there, from 02:58 to 04:36.",
+   "anyOf": true
+  },
+  {
+   "id": "e_call",
+   "title": "The 02:19 call",
+   "importance": "key",
+   "suspects": [
+    "s_mathilde"
+   ],
+   "refs": [
+    "call:k_mathilde_0219"
+   ],
+   "meaning": "Mathilde, who says she never saw her again, calls her at 02:19 for almost 2 minutes. Five minutes later, the phone is at the Docks parking lot."
+  },
+  {
+   "id": "e_motive",
+   "title": "The report",
+   "importance": "key",
+   "suspects": [
+    "s_mathilde"
+   ],
+   "anyOf": true,
+   "refs": [
+    "mail:mail_inspection_ack",
+    "message:m_mathilde_2240"
+   ],
+   "meaning": "Clémence reported Le Silo to the labor inspectorate: visit on Monday 19 at 10:00, possible closure. The very evening Mathilde finds out, she writes \"We need to talk tonight. Not at the club.\""
+  },
+  {
+   "id": "e_keyring",
+   "title": "The 03:09 photo",
+   "importance": "supporting",
+   "suspects": [
+    "s_mathilde"
+   ],
+   "refs": [
+    "photoInfo:p_pocket_0309",
+    "photoInfo:p_apero_keys"
+   ],
+   "meaning": "The photo taken by mistake at 03:09, quai Arloing, shows a light wood floor and a light wood coffee table: the living room from the photo of the drinks at Mathilde's."
+  },
+  {
+   "id": "e_cut_call",
+   "title": "The dropped call",
+   "importance": "supporting",
+   "suspects": [
+    "s_mathilde"
+   ],
+   "refs": [
+    "call:k_anais_0246"
+   ],
+   "meaning": "At 02:46, Clémence calls her sister: 4 seconds, then nothing. She was in Mathilde's car."
+  },
+  {
+   "id": "e_yanis_alibi",
+   "title": "Yanis's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_yanis"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_booth_0248",
+    "mail:mail_running_order"
+   ],
+   "meaning": "At 02:48, Yanis is at the decks at Le Silo (Kader's photo taken at 02:48 at Le Silo); the schedule has him playing until 03:30."
+  },
+  {
+   "id": "e_bastien_alibi",
+   "title": "Bastien's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "track:t_bastien"
+   ],
+   "meaning": "Bastien didn't leave the Croix-Rousse apartment from 23:50 to 07:30."
+  },
+  {
+   "id": "e_raphael_alibi",
+   "title": "Raphaël's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_raphael"
+   ],
+   "refs": [
+    "photoInfo:p_door_0304"
+   ],
+   "meaning": "At 03:04, Raphaël takes a photo of the line from the door of Le Silo: the photo, taken with his own phone, is dated and located at Le Silo."
+  },
+  {
+   "id": "f_yanis_threat",
+   "title": "\"You're gonna regret it\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "message:m_yanis_0152"
+   ],
+   "meaning": "Not a threat: Yanis is talking about her move to La Friche Nord, as the messages around it show."
+  },
+  {
+   "id": "f_bastien_lie",
+   "title": "The roommate who \"was asleep\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "call:k_bastien_0214"
+   ],
+   "meaning": "Bastien picked up for 48 seconds at 02:14 and refused to go get her. He lied out of shame."
+  },
+  {
+   "id": "f_raphael_last",
+   "title": "The last one to see her",
+   "importance": "falseLead",
+   "suspects": [
+    "s_raphael"
+   ],
+   "refs": [
+    "message:m_staff_0213"
+   ],
+   "meaning": "Raphaël left her at the corner of the riverbank at 02:12, then went back to the door. His pushy messages don't make him guilty."
+  },
+  {
+   "id": "f_named_yanis",
+   "title": "\"You two are back together?\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "message:m_anais_0310"
+   ],
+   "meaning": "Anaïs believed the 03:07 message. That's exactly what its author wanted: for everyone to look at Yanis's place."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "It all happens in the night of the 16th to the 17th, between 2:00 and 5:00. Start with Messages (the conversation with Anaïs), the call log and Location.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare each message of that night with where the phone was at the same time, and with the way Clémence usually writes.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "The 03:07 message was sent from Vaise, not Villeurbanne, and it isn't written like the others. Which of the suspects lives in that exact place, and who called Clémence right after she left Le Silo?",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e_fake_message",
+  "e_call",
+  "e_address",
+  "e_motive"
+ ],
+ "solution": {
+  "culprit": "s_mathilde",
+  "headline": "Mathilde Roche kept Clémence's phone and wrote in her place.",
+  "summary": "She said she'd gone home to Vaise alone. Clémence's phone went home with her.",
+  "reveal": [
+   {
+    "at": "2026-10-15 16:05",
+    "text": "The labor inspectorate announces a visit to Le Silo on Monday at 10:00 and informs the manager",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2026-10-16 22:40",
+    "text": "\"We need to talk tonight, after your shift. Not at the club.\"",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2026-10-17 02:14",
+    "text": "Bastien picks up, but refuses to come and get her",
+    "evidence": "f_bastien_lie"
+   },
+   {
+    "at": "2026-10-17 02:19",
+    "text": "Mathilde calls: \"I'm at the Docks parking lot.\" At 02:24, the phone is there",
+    "evidence": "e_call"
+   },
+   {
+    "at": "2026-10-17 02:46",
+    "text": "Clémence tries to call her sister: 4 seconds, cut off",
+    "evidence": "e_cut_call"
+   },
+   {
+    "at": "2026-10-17 02:58",
+    "text": "The phone arrives at quai Arloing, Mathilde's place, and stays there for 1 h 38",
+    "evidence": "e_address"
+   },
+   {
+    "at": "2026-10-17 03:07",
+    "text": "\"Don't worry, I'm sleeping at Yanis's.\" — capitals, periods, and Vaise",
+    "evidence": "e_fake_message"
+   },
+   {
+    "at": "2026-10-17 03:09",
+    "text": "A photo taken by mistake at quai Arloing: the light wood floor and the coffee table from the drinks at Mathilde's",
+    "evidence": "e_keyring"
+   },
+   {
+    "at": "2026-10-17 04:52",
+    "text": "The phone is left on a bench at Terreaux-Sud, before the first metro",
+    "evidence": "e_fake_message"
+   }
+  ],
+  "story": [
+   "On Tuesday, October 13, Clémence reports Le Silo to the labor inspectorate: the courtyard fire exit is blocked by kegs, and the 800-person capacity is exceeded almost every weekend. On Thursday, the inspectorate announces a visit for Monday 10:00 and informs the manager. Mathilde doesn't need a name: only one person had taken a photo of those kegs in the staff group.",
+   "On Friday at 22:40, Mathilde writes: \"We need to talk tonight, after your shift. Not at the club.\" At 01:31, she tells everyone she's going home. In fact, she is waiting in her car, at the Docks parking lot, two hundred meters from the exit.",
+   "At 02:12, Clémence leaves Le Silo. It's 4 degrees out. Bastien, who has been drinking, refuses to come and get her. At 02:19, Mathilde calls and offers her a ride. In the car, she heads toward Vaise \"to talk for five minutes\" and demands that Clémence withdraw her report. At 02:46, Clémence tries to call her sister; Mathilde orders her to hang up.",
+   "At 02:52, on quai Arloing, Clémence slams the car door and walks off along the Saône. Her phone is still on the dashboard charger, unlocked. Mathilde takes it up to her apartment. At 03:07, she answers Anaïs in her sister's place — with capitals, apostrophes, periods — and names Yanis. At 03:09, as she puts it down, she sets off the camera: her own living room appears in the picture, the light wood floor and the coffee table from the staff drinks.",
+   "At 04:36, she goes back out, checks the time of the first metro on Clémence's phone and leaves it at 04:52 on a bench at Terreaux-Sud station, to make it look like Clémence left on her own. A metro worker finds it at 05:12, eight minutes after the first metro went through.",
+   "Thanks to your investigation, the search focuses on the Vaise riverbank. Clémence is found at 9:00 under a bridge, with a twisted ankle and hypothermia, but alive. Mathilde admits she kept the phone and sent the message."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_mathilde",
+   "opening": {
+    "gesture": "She takes off her gloves, one finger at a time.",
+    "text": "I'm listening. I have three employees in the waiting room and a team sick with worry."
+   },
+   "statements": [
+    {
+     "id": "s_mathilde_1",
+     "statement": {
+      "gesture": "She answers without a pause.",
+      "text": "I left at one thirty and went home. I did not see Clémence again."
+     },
+     "pieces": [
+      "call:k_mathilde_0219",
+      "message:m_mathilde_2240"
+     ],
+     "reaction": {
+      "gesture": "She puts a glove back on, without noticing.",
+      "text": "I wanted to make sure she was getting home safely. One call, one minute. I forgot to mention it, that's all."
+     },
+     "otherwise": {
+      "gesture": "She waits, hands clasped.",
+      "text": "I don't see how that contradicts me. Go on."
+     },
+     "unchallenged": {
+      "gesture": "She checks her watch.",
+      "text": "There is nothing to add."
+     }
+    },
+    {
+     "id": "s_mathilde_2",
+     "statement": {
+      "gesture": "She chooses her words.",
+      "text": "I live on the other side of the city. Clémence's phone has no business in my neighborhood."
+     },
+     "pieces": [
+      "track:t_me",
+      "calendar:c_apero_mathilde",
+      "message:m_staff_012",
+      "photo:p_pocket_0309",
+      "photoInfo:p_pocket_0309",
+      "photo:p_apero_keys",
+      "photoInfo:p_apero_keys"
+     ],
+     "reaction": {
+      "gesture": "She stays still for a moment.",
+      "text": "Lots of people live along the river. And she knew the address, I had invited her. She might have… How should I know!"
+     },
+     "otherwise": {
+      "gesture": "She gives a hint of a smile.",
+      "text": "You see. Nothing that leads to my door."
+     },
+     "unchallenged": {
+      "gesture": "She smooths her skirt.",
+      "text": "Vaise is not Confluence."
+     }
+    },
+    {
+     "id": "s_mathilde_3",
+     "statement": {
+      "gesture": "She sighs.",
+      "text": "We got along very well. She was leaving, I accepted it. There was no dispute between us."
+     },
+     "pieces": [
+      "mail:mail_inspection_ack",
+      "mail:mail_signalement",
+      "calendar:c_inspection",
+      "message:m_staff_021",
+      "photo:p_issue_1",
+      "photoInfo:p_issue_1",
+      "message:m_mathilde_016",
+      "note:n_silo"
+     ],
+     "reaction": {
+      "gesture": "She raises her voice.",
+      "text": "Eighteen years I've carried that place! Thirty jobs! You don't settle that with a letter behind people's backs."
+     },
+     "otherwise": {
+      "gesture": "She settles back in her chair.",
+      "text": "Exactly what I was telling you. Work messages."
+     },
+     "unchallenged": {
+      "gesture": "She looks down.",
+      "text": "I had even offered her a farewell party."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She puts her second glove back on.",
+    "text": "I think we'll stop there. My lawyer will take it from here."
+   },
+   "closing": {
+    "gesture": "She gets up, then stays standing.",
+    "text": "You don't know what it's like, watching your life's work disappear over a few kegs in a courtyard."
+   },
+   "afterwards": {
+    "full": "After the verdict, Mathilde told everything: the wait at the Docks, the argument, the phone she kept, the message written in Clémence's place.",
+    "partial": "After the verdict, Mathilde admitted she'd picked Clémence up in her car. About the 3:07 message, she speaks of \"a clumsy mistake.\"",
+    "silent": "Mathilde let her lawyer do the talking. The phone's journey needed no lawyer."
+   }
+  },
+  {
+   "suspect": "s_yanis",
+   "opening": {
+    "gesture": "He still has his headphones around his neck.",
+    "text": "I slept two hours. Did you find her? No? Then hurry up."
+   },
+   "statements": [
+    {
+     "id": "s_yanis_1",
+     "statement": {
+      "gesture": "He shrugs.",
+      "text": "Her leaving Le Silo was fine by me. It's her life."
+     },
+     "pieces": [
+      "message:m_yanis_0152",
+      "message:m_yanis_011",
+      "message:m_yanis_013",
+      "message:m_yanis_030",
+      "message:m_yanis_024"
+     ],
+     "reaction": {
+      "gesture": "He takes off his headphones.",
+      "text": "It wasn't fine, no. Her quitting hit me right in the face. I wrote some childish stuff at two in the morning, between two records."
+     },
+     "otherwise": {
+      "gesture": "He fiddles with the cable.",
+      "text": "Yeah. So, there you go. Nothing there."
+     },
+     "unchallenged": {
+      "gesture": "He nods in rhythm.",
+      "text": "She does what she wants. Seriously."
+     }
+    },
+    {
+     "id": "s_yanis_2",
+     "statement": {
+      "gesture": "He gets a little worked up.",
+      "text": "She never came to sleep at my place. I don't know why everybody's been asking me that since this morning."
+     },
+     "pieces": [
+      "message:m_anais_0307",
+      "message:m_anais_0310",
+      "message:m_live_anais_yanis"
+     ],
+     "reaction": {
+      "gesture": "He reads the message, then reads it again.",
+      "text": "She didn't write that. She never uses periods… And me, like an idiot, I left the door open until five. Just in case."
+     },
+     "otherwise": {
+      "gesture": "He spreads his hands.",
+      "text": "And so? That doesn't say she was at my place."
+     },
+     "unchallenged": {
+      "gesture": "He shakes his head.",
+      "text": "Villeurbanne, at three in the morning, without telling me? Come on."
+     }
+    },
+    {
+     "id": "s_yanis_3",
+     "statement": {
+      "gesture": "He shows his hands.",
+      "text": "I played until closing. I didn't think about anything but the music."
+     },
+     "pieces": [
+      "message:m_yanis_032",
+      "message:m_yanis_027",
+      "message:m_yanis_026",
+      "photo:p_booth_0248",
+      "photoInfo:p_booth_0248",
+      "mail:mail_running_order"
+     ],
+     "reaction": {
+      "gesture": "He stares at the table.",
+      "text": "I messed up two transitions. I was looking at the sound booth, and there was no one in it anymore. I wanted to go with her, okay. Over there. I didn't dare ask."
+     },
+     "otherwise": {
+      "gesture": "He calms down.",
+      "text": "Ask Kader. He was right in front of me with his tray."
+     },
+     "unchallenged": {
+      "gesture": "He taps out a beat with his fingertips.",
+      "text": "Three thirty, last record, lights up."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He puts his headphones back over his ears.",
+    "text": "No, now you're messing with me. A lawyer. Thank you."
+   },
+   "closing": {
+    "gesture": "He stops at the door.",
+    "text": "When you find her, tell her I've got her jack cables. Just tell her that."
+   },
+   "afterwards": {
+    "full": "Yanis confessed everything: he was still in love, and he had put together an application for La Friche Nord without daring to show it.",
+    "partial": "Yanis admitted he'd taken her leaving badly. He wouldn't say more.",
+    "silent": "Yanis shut down. He spent the morning calling Clémence's number back."
+   }
+  },
+  {
+   "suspect": "s_bastien",
+   "opening": {
+    "gesture": "He's wearing two sweaters, one over the other.",
+    "text": "I walked here. I couldn't sit still in the apartment."
+   },
+   "statements": [
+    {
+     "id": "s_bastien_1",
+     "statement": {
+      "gesture": "He looks at his shoes.",
+      "text": "I was asleep. I didn't hear a thing all night, I told you."
+     },
+     "pieces": [
+      "call:k_bastien_0214",
+      "message:m_bastien_0216",
+      "message:m_live_bastien"
+     ],
+     "reaction": {
+      "gesture": "He stays silent for a moment.",
+      "text": "I picked up. She was cold, she wanted me to come. I said no. I said no, and I went back to sleep."
+     },
+     "otherwise": {
+      "gesture": "He looks up.",
+      "text": "I don't see what that changes. I was asleep."
+     },
+     "unchallenged": {
+      "gesture": "He slumps.",
+      "text": "I'm a heavy sleeper. Ask anyone."
+     }
+    },
+    {
+     "id": "s_bastien_2",
+     "statement": {
+      "gesture": "He searches for words.",
+      "text": "If she'd asked me for anything, I would have done it. That's how we are, the two of us."
+     },
+     "pieces": [
+      "message:m_bastien_0216",
+      "message:m_bastien_020",
+      "call:k_bastien_0214"
+     ],
+     "reaction": {
+      "gesture": "He flares up, then lowers his voice.",
+      "text": "I'd had three beers! Four. It was six, okay? I could've taken a taxi with her. It didn't even cross my mind."
+     },
+     "otherwise": {
+      "gesture": "He rubs his arms.",
+      "text": "Well, yeah. That's what roommates are for."
+     },
+     "unchallenged": {
+      "gesture": "He sniffs.",
+      "text": "She'd do the same for me."
+     }
+    },
+    {
+     "id": "s_bastien_3",
+     "statement": {
+      "gesture": "He counts the days.",
+      "text": "At home, everything was fine. No trouble between us, not about money, not about anything."
+     },
+     "pieces": [
+      "message:m_bastien_008",
+      "calendar:c_loyer",
+      "note:n_courses",
+      "calendar:c_last_day",
+      "mail:mail_friche_offer",
+      "message:m_bastien_013"
+     ],
+     "reaction": {
+      "gesture": "He blushes.",
+      "text": "The landlord didn't get my rent. He didn't get Clem's either: I was the one supposed to pay it. I was waiting for the right moment to tell her."
+     },
+     "otherwise": {
+      "gesture": "He almost smiles.",
+      "text": "You see, nothing. We mostly talk about dish soap."
+     },
+     "unchallenged": {
+      "gesture": "He raises his eyebrows.",
+      "text": "Even her sister's cat likes me."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He gets up and sits back down.",
+    "text": "I don't know what I'm saying anymore. I should have a lawyer, right?"
+   },
+   "closing": {
+    "gesture": "He's clutching his keys in his fist.",
+    "text": "I left the hallway light on. It still is."
+   },
+   "afterwards": {
+    "full": "Bastien confessed everything: the call he refused, the six beers, and Clémence's rent, which he had never paid.",
+    "partial": "Bastien admitted the call. He hid something else, probably about money.",
+    "silent": "Bastien stopped talking. He asked three times whether it was cold that night."
+   }
+  },
+  {
+   "suspect": "s_raphael",
+   "opening": {
+    "gesture": "He fills the whole chair, hands flat.",
+    "text": "Raphaël Sané, security. I know the procedure. Go ahead."
+   },
+   "statements": [
+    {
+     "id": "s_raphael_1",
+     "statement": {
+      "gesture": "He talks as if writing a report.",
+      "text": "I walked her to the door, like any coworker. Nothing personal."
+     },
+     "pieces": [
+      "message:m_raphael_006",
+      "message:m_raphael_008",
+      "message:m_raphael_000",
+      "message:m_raphael_004",
+      "message:m_raphael_013",
+      "message:m_raphael_002"
+     ],
+     "reaction": {
+      "gesture": "He looks at the page, then away.",
+      "text": "I was overdoing it. She told me so, nicely. I thought I was protecting her. Mostly, I think I wanted her to see me."
+     },
+     "otherwise": {
+      "gesture": "He gets back into position.",
+      "text": "Affirmative. Working relationship."
+     },
+     "unchallenged": {
+      "gesture": "He nods.",
+      "text": "It's noted in my logbook."
+     }
+    },
+    {
+     "id": "s_raphael_2",
+     "statement": {
+      "gesture": "He stares at a spot on the wall.",
+      "text": "After two twelve, I stayed at the door until closing. No incident."
+     },
+     "pieces": [
+      "photo:p_door_0304",
+      "photoInfo:p_door_0304",
+      "message:m_staff_0213",
+      "message:m_staff_037"
+     ],
+     "reaction": {
+      "gesture": "He loosens his collar.",
+      "text": "I left her alone at the corner of the riverbank. Thirty people pushing, and I chose the line. That's the incident."
+     },
+     "otherwise": {
+      "gesture": "He sits up even straighter.",
+      "text": "That matches what I declared."
+     },
+     "unchallenged": {
+      "gesture": "He folds his hands.",
+      "text": "Door closed at four oh five."
+     }
+    },
+    {
+     "id": "s_raphael_3",
+     "statement": {
+      "gesture": "He pauses.",
+      "text": "On the security side, Le Silo is beyond reproach. I vouch for it."
+     },
+     "pieces": [
+      "message:m_staff_021",
+      "message:m_staff_022",
+      "note:n_silo",
+      "photo:p_issue_1",
+      "photoInfo:p_issue_1",
+      "mail:mail_signalement",
+      "mail:mail_inspection_ack"
+     ],
+     "reaction": {
+      "gesture": "He drops the report voice.",
+      "text": "They told me to count to eight hundred and stop clicking. I did. I signed false registers. I've got two kids."
+     },
+     "otherwise": {
+      "gesture": "He nods, relieved.",
+      "text": "Thank you. I do my job."
+     },
+     "unchallenged": {
+      "gesture": "He adjusts his sleeve.",
+      "text": "Never had anyone hurt. Never."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He pushes his chair back in silence.",
+    "text": "End of the interview. I want a lawyer, that's my right."
+   },
+   "closing": {
+    "gesture": "He finally talks normally.",
+    "text": "One night, she gave me earplugs. For the door. She's the only one who ever thought of it."
+   },
+   "afterwards": {
+    "full": "Raphaël admitted everything: his feelings, and the falsified entry registers they made him sign.",
+    "partial": "Raphaël admitted he'd been too present. About the club's instructions, he hesitated, then said nothing.",
+    "silent": "Raphaël stayed in his role to the end. We found his badge on the chair."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "she's right next to me. she's complaining because the hospital bed squeaks. it's the most beautiful sentence i've ever heard"
+   },
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Le Silo closes its doors",
+    "text": "The labor inspectorate found the fire exit blocked. The club's manager is now explaining herself to the police."
+   },
+   {
+    "kind": "message",
+    "from": "Clémence's father",
+    "text": "Clémence showed me how to send a heart. I am practicing. ❤️"
+   },
+   {
+    "kind": "message",
+    "from": "Clémence",
+    "text": "anaïs says the capitals tipped you off. thanks for reading like that"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Le Silo case: the manager stays silent",
+    "text": "Clémence A. was found alive on the Vaise riverbank. The club is closed until further notice."
+   },
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "she texted me with my sister's phone. and now she has nothing left to say. funny"
+   },
+   {
+    "kind": "message",
+    "from": "Kader",
+    "text": "the silo's not reopening. friday it's at my place, clem picks the music"
+   },
+   {
+    "kind": "message",
+    "from": "Clémence",
+    "text": "i know what happened. thats going to have to be enough for me"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Missing since the first metro: the lead collapses",
+    "text": "The person held in custody has gone home. The police are retracing the phone's journey."
+   },
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "that wasn't it. i keep rereading her 3:07 message. something sounds off and i can't put my finger on it"
+   },
+   {
+    "kind": "message",
+    "from": "Clémence's father",
+    "text": "Hello. I wanted to know if there was any news. I am keeping the phone on."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Squad Office",
+    "text": "Ms. Aubry's phone was returned this morning. The case is moving to another desk."
+   },
+   {
+    "kind": "message",
+    "from": "Anaïs",
+    "text": "now someone else is handling it. he asked me if my sister had good spelling. well exactly, no"
+   },
+   {
+    "kind": "press",
+    "from": "Lyon Presqu'île",
+    "title": "Terreaux-Sud: who left that phone?",
+    "text": "A phone on a bench, before the first metro. And a young woman no one saw go down to the platform."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 6,
+   "audio": "end_002_ok",
+   "text": "It's Lacaze. Her phone rang again. It was her. I picked up, for once."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_002_ko",
+   "text": "It's me. That phone's still ringing. There's no one to answer it. Take it back, would you?"
+  }
+ }
+}

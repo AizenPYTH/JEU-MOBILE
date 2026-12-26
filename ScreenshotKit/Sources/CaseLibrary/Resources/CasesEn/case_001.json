@@ -1,0 +1,3408 @@
+{
+ "dossier": {
+  "rating": 1,
+  "category": "MISSING PERSON",
+  "city": "Marseille",
+  "place": "Harbor district",
+  "subject": "Alex Moreau",
+  "subjectLabel": "MISSING PERSON",
+  "subjectAge": 26,
+  "subjectContact": "me",
+  "lastContact": "2026-09-12 22:08"
+ },
+ "schemaVersion": 1,
+ "id": "case_001",
+ "number": 1,
+ "title": "THE LAST MESSAGE",
+ "tagline": "No one has heard from Alex since Saturday night.",
+ "synopsis": [
+  "On Saturday, September 12, Alex Moreau, 26, leaves his friends at Le Levant, a bar, around 21:30. He never made it home.",
+  "His phone was found this morning, on the ground, in a parking lot in the harbor district. You have access to it for a few minutes.",
+  "Four people were close to him that night: Sarah, his ex; Karim, whom he owed money; Lucas, his best friend; Emma, who runs the Lumen photo collective with him. Not all of them told the truth."
+ ],
+ "objective": "Alex left Le Levant at 21:36 to meet someone. Find out who he met, and who is lying about their evening.",
+ "briefing": {
+  "seconds": 10,
+  "audio": "brief_001_lacaze",
+  "text": "It's Lacaze. His mother called me three times this morning. I didn't know what to tell her. His phone is yours. Find something."
+ },
+ "opening": {
+  "message": "m_c_lucas_025"
+ },
+ "relative": {
+  "name": "Nathalie Moreau",
+  "relation": "Alex's mother",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Hello, I'm Alex's mom. The police gave me your number. Can I ask you a few questions? The waiting is driving me crazy.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Was he meeting someone last night? What time?",
+    "accepts": [
+     "message:m_emma_del1",
+     "message:m_live_ines_rdv",
+     "calendar:c_quai9"
+    ],
+    "reaction": "Meeting someone, on a Saturday night… He didn't tell me about it.",
+    "otherwise": "I don't see a meeting in there. He puts everything in his calendar, you know."
+   },
+   {
+    "id": "rq2",
+    "text": "Was he still all right after 22:00? Please say yes.",
+    "accepts": [
+     "draft:d_sarah",
+     "photo:p_parking",
+     "photoInfo:p_parking"
+    ],
+    "reaction": "So he still had his phone in his hand. Thank you. I'm holding on to that.",
+    "otherwise": "That doesn't tell me if he was all right after 22:00. Maybe he wrote something, or took a picture?"
+   },
+   {
+    "id": "rq3",
+    "text": "He'd looked awful for days. What was eating at him like that?",
+    "accepts": [
+     "mail:mail_comptable",
+     "note:n_lumen",
+     "photo:p_invoice",
+     "photoInfo:p_invoice",
+     "message:m_c_ines_003"
+    ],
+    "reaction": "All he told me was \"lots of work.\" I should have pushed.",
+    "otherwise": "No, there was something else. A worry he didn't dare talk about."
+   },
+   {
+    "id": "rq4",
+    "text": "His friends all tell me not to worry. Is one of them holding something back?",
+    "accepts": [
+     "photoInfo:p_emma_couch",
+     "track:t_lucas",
+     "track:t_emma",
+     "message:m_live_lucas_port",
+     "message:m_live_emma_quit",
+     "message:m_group_lucas_2340"
+    ],
+    "reaction": "I've known those kids for years. They've eaten at my table.",
+    "otherwise": "I don't see a lie in there. Look at what they say about their evening."
+   }
+  ],
+  "closing": "Thank you. I'll let you work. Wednesday is his birthday. Bring him back to me."
+ },
+ "firstLead": "Saturday, 21:36: Alex leaves Le Levant to meet someone. What does his phone say right after?",
+ "difficulty": 1,
+ "durationSeconds": 480,
+ "phoneStartTime": "2026-09-13 10:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_alex",
+   "label": "Alex's phone",
+   "model": "iPhone 13",
+   "lockedApps": [
+    {
+     "app": "notes",
+     "code": "1609",
+     "hint": "My birthday (DDMM)"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Alex Moreau",
+     "phone": "+33 6 41 22 87 90",
+     "relation": "Me",
+     "email": "alex.moreau@mailo.fr",
+     "birthday": "16/09/1999",
+     "avatarHue": 0.58,
+     "isOwner": true
+    },
+    {
+     "id": "emma",
+     "name": "Emma Roussel",
+     "phone": "+33 6 72 10 45 33",
+     "relation": "Lumen collective (treasurer)",
+     "email": "emma.roussel@mailo.fr",
+     "avatarHue": 0.93
+    },
+    {
+     "id": "lucas",
+     "name": "Lucas Ferrand",
+     "phone": "+33 6 18 64 02 71",
+     "relation": "Best friend",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "sarah",
+     "name": "Sarah Vasseur",
+     "phone": "+33 7 81 40 12 56",
+     "relation": "Ex",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "karim",
+     "name": "Karim Haddad",
+     "phone": "+33 6 55 90 31 08",
+     "relation": "Friend",
+     "avatarHue": 0.13
+    },
+    {
+     "id": "ines",
+     "name": "Inès Carpentier",
+     "phone": "+33 6 03 77 61 24",
+     "relation": "Friend",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "tom",
+     "name": "Tom Delorme",
+     "phone": "+33 7 69 25 13 80",
+     "relation": "Climbing",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 80 11 42 07",
+     "relation": "Mother",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "elodie",
+     "name": "Élodie Garnier",
+     "phone": "+33 6 91 52 38 14",
+     "relation": "Coworker — Varenne Agency",
+     "email": "e.garnier@agence-varenne.fr",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo Vasseur",
+     "phone": "+33 6 27 48 90 65",
+     "relation": "Sarah's brother",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "banque",
+     "name": "Banque Azur",
+     "phone": "38 21",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "colis",
+     "name": "Colis Express",
+     "phone": "36 44",
+     "avatarHue": 0.1
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_emma",
+     "participants": [
+      "emma"
+     ],
+     "messages": [
+      {
+       "id": "m_c_emma_000",
+       "from": "emma",
+       "at": "2026-08-17 10:12",
+       "text": "Hey! Do you still have the keys to the collective's space?"
+      },
+      {
+       "id": "m_c_emma_001",
+       "from": "me",
+       "at": "2026-08-17 10:40",
+       "text": "Yep, I'll drop them off Thursday"
+      },
+      {
+       "id": "m_c_emma_002",
+       "from": "emma",
+       "at": "2026-08-17 10:41",
+       "text": "Perfect thanks 🙏"
+      },
+      {
+       "id": "m_c_emma_003",
+       "from": "emma",
+       "at": "2026-08-20 18:05",
+       "text": "The prints for the show are ready. 14 in all"
+      },
+      {
+       "id": "m_c_emma_004",
+       "from": "me",
+       "at": "2026-08-20 18:30",
+       "text": "Great. What frames are we using?"
+      },
+      {
+       "id": "m_c_emma_005",
+       "from": "emma",
+       "at": "2026-08-20 18:31",
+       "text": "Light wood, same as last year. I'll take care of the order"
+      },
+      {
+       "id": "m_c_emma_006",
+       "from": "me",
+       "at": "2026-08-20 18:32",
+       "text": "Ok, tell me how much I owe you"
+      },
+      {
+       "id": "m_c_emma_007",
+       "from": "emma",
+       "at": "2026-08-20 18:40",
+       "text": "The collective's paying, don't worry 😉"
+      },
+      {
+       "id": "m_c_emma_008",
+       "from": "emma",
+       "at": "2026-08-26 21:02",
+       "text": "Did you see the email from city hall about the drinks stand?"
+      },
+      {
+       "id": "m_c_emma_009",
+       "from": "me",
+       "at": "2026-08-26 21:30",
+       "text": "Yes, September 5 works for them"
+      },
+      {
+       "id": "m_c_emma_010",
+       "from": "emma",
+       "at": "2026-08-26 21:31",
+       "text": "Awesome"
+      },
+      {
+       "id": "m_c_emma_011",
+       "from": "emma",
+       "at": "2026-09-01 09:15",
+       "text": "I'll send you the summer expenses spreadsheet tonight"
+      },
+      {
+       "id": "m_c_emma_012",
+       "from": "me",
+       "at": "2026-09-01 12:02",
+       "text": "Thanks. The accountant wants everything by the 8th"
+      },
+      {
+       "id": "m_c_emma_013",
+       "from": "emma",
+       "at": "2026-09-01 12:10",
+       "text": "Yeah yeah I know"
+      },
+      {
+       "id": "m_c_emma_014",
+       "from": "emma",
+       "at": "2026-09-03 23:48",
+       "text": "Spreadsheet sent. 2-3 receipts are missing, I'll track them down"
+      },
+      {
+       "id": "m_c_emma_015",
+       "from": "me",
+       "at": "2026-09-04 08:30",
+       "text": "Ok thanks"
+      },
+      {
+       "id": "m_c_emma_016",
+       "from": "emma",
+       "at": "2026-09-05 23:58",
+       "text": "Thanks for tonight ✨ the opening was perfect"
+      },
+      {
+       "id": "m_c_emma_017",
+       "from": "me",
+       "at": "2026-09-06 10:21",
+       "text": "Thank YOU! Great team"
+      },
+      {
+       "id": "m_c_emma_018",
+       "from": "emma",
+       "at": "2026-09-08 19:04",
+       "text": "Are you coming by the space tomorrow?"
+      },
+      {
+       "id": "m_c_emma_019",
+       "from": "me",
+       "at": "2026-09-08 19:40",
+       "text": "No, big day at work"
+      },
+      {
+       "id": "m_c_emma_020",
+       "from": "emma",
+       "at": "2026-09-09 19:20",
+       "text": "Did the accountant write to you too?"
+      },
+      {
+       "id": "m_c_emma_021",
+       "from": "me",
+       "at": "2026-09-09 19:52",
+       "text": "Yes."
+      },
+      {
+       "id": "m_c_emma_022",
+       "from": "emma",
+       "at": "2026-09-09 19:53",
+       "text": "Can we talk about it?"
+      },
+      {
+       "id": "m_c_emma_023",
+       "from": "me",
+       "at": "2026-09-09 20:15",
+       "text": "Not over text."
+      },
+      {
+       "id": "m_c_emma_024",
+       "from": "emma",
+       "at": "2026-09-10 22:40",
+       "text": "Are you mad at me?"
+      },
+      {
+       "id": "m_c_emma_025",
+       "from": "me",
+       "at": "2026-09-11 08:02",
+       "text": "I just want to understand."
+      },
+      {
+       "id": "m_c_emma_026",
+       "from": "emma",
+       "at": "2026-09-12 16:12",
+       "text": "Did you say anything to the others?"
+      },
+      {
+       "id": "m_c_emma_027",
+       "from": "me",
+       "at": "2026-09-12 16:40",
+       "text": "No."
+      },
+      {
+       "id": "m_c_emma_028",
+       "from": "emma",
+       "at": "2026-09-12 16:41",
+       "text": "Ok. Thanks."
+      },
+      {
+       "id": "m_emma_del1",
+       "from": "emma",
+       "at": "2026-09-12 21:40",
+       "text": "Pier 9 parking lot. 22:00. Come alone.",
+       "deletedAt": "2026-09-12 21:44"
+      },
+      {
+       "id": "m_emma_del2",
+       "from": "emma",
+       "at": "2026-09-12 21:41",
+       "text": "And delete this conversation please.",
+       "deletedAt": "2026-09-12 21:44"
+      },
+      {
+       "id": "m_emma_2230",
+       "from": "emma",
+       "at": "2026-09-12 22:30",
+       "text": "Where are you? I stayed home all evening, look at the state of me 😩",
+       "photo": "p_emma_couch"
+      },
+      {
+       "id": "m_emma_0112",
+       "from": "emma",
+       "at": "2026-09-13 01:12",
+       "text": "Alex???",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_lucas",
+     "participants": [
+      "lucas"
+     ],
+     "messages": [
+      {
+       "id": "m_c_lucas_000",
+       "from": "lucas",
+       "at": "2026-08-16 14:03",
+       "text": "You coming to play tonight?"
+      },
+      {
+       "id": "m_c_lucas_001",
+       "from": "me",
+       "at": "2026-08-16 14:20",
+       "text": "Around 21:00 ok"
+      },
+      {
+       "id": "m_c_lucas_002",
+       "from": "lucas",
+       "at": "2026-08-16 23:58",
+       "text": "GG for that last game 😂"
+      },
+      {
+       "id": "m_c_lucas_003",
+       "from": "lucas",
+       "at": "2026-08-23 11:45",
+       "text": "My Clio is FINALLY out of the shop",
+       "photo": "p_lucas_car"
+      },
+      {
+       "id": "m_c_lucas_004",
+       "from": "me",
+       "at": "2026-08-23 11:50",
+       "text": "It's never been this clean"
+      },
+      {
+       "id": "m_c_lucas_005",
+       "from": "lucas",
+       "at": "2026-08-23 11:51",
+       "text": "400 bucks for the wheel alignment, I'm crying"
+      },
+      {
+       "id": "m_c_lucas_006",
+       "from": "lucas",
+       "at": "2026-08-28 19:10",
+       "text": "Can you help me carry the couch up Sunday?"
+      },
+      {
+       "id": "m_c_lucas_007",
+       "from": "me",
+       "at": "2026-08-28 19:30",
+       "text": "Yeah. 14:00?"
+      },
+      {
+       "id": "m_c_lucas_008",
+       "from": "lucas",
+       "at": "2026-08-28 19:31",
+       "text": "Perfect, I owe you a beer"
+      },
+      {
+       "id": "m_c_lucas_009",
+       "from": "lucas",
+       "at": "2026-08-30 17:22",
+       "text": "Thanks man, without you it'd still be in the stairwell"
+      },
+      {
+       "id": "m_c_lucas_010",
+       "from": "lucas",
+       "at": "2026-09-02 20:44",
+       "text": "Did you see the game??"
+      },
+      {
+       "id": "m_c_lucas_011",
+       "from": "me",
+       "at": "2026-09-02 21:10",
+       "text": "The ending was insane"
+      },
+      {
+       "id": "m_c_lucas_012",
+       "from": "lucas",
+       "at": "2026-09-04 18:02",
+       "text": "Levant Friday night?"
+      },
+      {
+       "id": "m_c_lucas_013",
+       "from": "me",
+       "at": "2026-09-04 18:20",
+       "text": "Not this weekend, the opening's tomorrow night. Next Saturday?"
+      },
+      {
+       "id": "m_c_lucas_014",
+       "from": "lucas",
+       "at": "2026-09-07 12:30",
+       "text": "Can I borrow your tripod this weekend?"
+      },
+      {
+       "id": "m_c_lucas_015",
+       "from": "me",
+       "at": "2026-09-07 12:45",
+       "text": "No problem, come grab it"
+      },
+      {
+       "id": "m_c_lucas_016",
+       "from": "lucas",
+       "at": "2026-09-10 20:14",
+       "text": "Emma's being weird lately, right?"
+      },
+      {
+       "id": "m_c_lucas_017",
+       "from": "me",
+       "at": "2026-09-10 20:40",
+       "text": "Why do you say that"
+      },
+      {
+       "id": "m_c_lucas_018",
+       "from": "lucas",
+       "at": "2026-09-10 20:41",
+       "text": "I dunno, she stopped replying in the group"
+      },
+      {
+       "id": "m_c_lucas_019",
+       "from": "me",
+       "at": "2026-09-10 20:52",
+       "text": "She's swamped with the collective"
+      },
+      {
+       "id": "m_c_lucas_020",
+       "from": "lucas",
+       "at": "2026-09-12 17:30",
+       "text": "Like I said on the phone: 19:30 at Le Levant"
+      },
+      {
+       "id": "m_c_lucas_021",
+       "from": "me",
+       "at": "2026-09-12 17:33",
+       "text": "Yes"
+      },
+      {
+       "id": "m_c_lucas_022",
+       "from": "lucas",
+       "at": "2026-09-12 21:38",
+       "text": "Where'd you go?"
+      },
+      {
+       "id": "m_c_lucas_023",
+       "from": "me",
+       "at": "2026-09-12 21:39",
+       "text": "Something to sort out. I'll explain tomorrow."
+      },
+      {
+       "id": "m_lucas_2209",
+       "from": "lucas",
+       "at": "2026-09-12 22:09",
+       "text": "I'm driving, I'll call you back"
+      },
+      {
+       "id": "m_c_lucas_025",
+       "from": "lucas",
+       "at": "2026-09-13 09:14",
+       "text": "Dude the police called me. Where are you???",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_sarah",
+     "participants": [
+      "sarah"
+     ],
+     "messages": [
+      {
+       "id": "m_c_sarah_000",
+       "from": "sarah",
+       "at": "2026-08-19 20:02",
+       "text": "Do you still have my book on Vivian Maier?"
+      },
+      {
+       "id": "m_c_sarah_001",
+       "from": "me",
+       "at": "2026-08-19 20:30",
+       "text": "Yes, I'll give it back Saturday"
+      },
+      {
+       "id": "m_c_sarah_002",
+       "from": "sarah",
+       "at": "2026-08-19 20:31",
+       "text": "No rush"
+      },
+      {
+       "id": "m_c_sarah_003",
+       "from": "sarah",
+       "at": "2026-08-27 13:15",
+       "text": "Can you resend me the photos from Jade's birthday last year?"
+      },
+      {
+       "id": "m_c_sarah_004",
+       "from": "me",
+       "at": "2026-08-27 13:40",
+       "text": "Looking"
+      },
+      {
+       "id": "m_c_sarah_005",
+       "from": "sarah",
+       "at": "2026-08-27 13:41",
+       "text": "Don't say a word to my parents, it's up to him to tell them"
+      },
+      {
+       "id": "m_c_sarah_006",
+       "from": "me",
+       "at": "2026-08-27 13:45",
+       "text": "Promise"
+      },
+      {
+       "id": "m_c_sarah_007",
+       "from": "sarah",
+       "at": "2026-09-03 08:55",
+       "text": "Thanks for the book ❤️"
+      },
+      {
+       "id": "m_sarah_0907",
+       "from": "sarah",
+       "at": "2026-09-07 22:03",
+       "text": "I know what you did."
+      },
+      {
+       "id": "m_c_sarah_009",
+       "from": "me",
+       "at": "2026-09-07 22:10",
+       "text": "Sarah…"
+      },
+      {
+       "id": "m_c_sarah_010",
+       "from": "sarah",
+       "at": "2026-09-07 22:11",
+       "text": "Don't call me."
+      },
+      {
+       "id": "m_c_sarah_011",
+       "from": "sarah",
+       "at": "2026-09-11 21:14",
+       "text": "We really need to talk."
+      },
+      {
+       "id": "m_c_sarah_012",
+       "from": "me",
+       "at": "2026-09-11 21:30",
+       "text": "Tomorrow at Le Levant?"
+      },
+      {
+       "id": "m_c_sarah_013",
+       "from": "sarah",
+       "at": "2026-09-11 21:31",
+       "text": "Ok"
+      },
+      {
+       "id": "m_c_sarah_014",
+       "from": "sarah",
+       "at": "2026-09-12 18:32",
+       "text": "Are you coming tonight?"
+      },
+      {
+       "id": "m_c_sarah_015",
+       "from": "me",
+       "at": "2026-09-12 18:40",
+       "text": "Yes but I'm leaving early"
+      },
+      {
+       "id": "m_c_sarah_016",
+       "from": "sarah",
+       "at": "2026-09-12 21:06",
+       "text": "I'm off to Jade's birthday, we'll finish this conversation tomorrow"
+      },
+      {
+       "id": "m_c_sarah_017",
+       "from": "sarah",
+       "at": "2026-09-12 23:05",
+       "text": "You home?",
+       "unread": true
+      }
+     ],
+     "draft": {
+      "id": "d_sarah",
+      "text": "If something happens to me, it's because of",
+      "at": "2026-09-12 22:26"
+     }
+    },
+    {
+     "id": "c_karim",
+     "participants": [
+      "karim"
+     ],
+     "messages": [
+      {
+       "id": "m_c_karim_000",
+       "from": "karim",
+       "at": "2026-08-15 12:20",
+       "text": "Got home ok?"
+      },
+      {
+       "id": "m_c_karim_001",
+       "from": "me",
+       "at": "2026-08-15 13:01",
+       "text": "Yes thanks for the ride"
+      },
+      {
+       "id": "m_c_karim_002",
+       "from": "karim",
+       "at": "2026-09-01 18:47",
+       "text": "You still owe me €1,200. It's been 4 months."
+      },
+      {
+       "id": "m_c_karim_003",
+       "from": "me",
+       "at": "2026-09-01 19:30",
+       "text": "I know. End of the month, promise."
+      },
+      {
+       "id": "m_c_karim_004",
+       "from": "karim",
+       "at": "2026-09-01 19:31",
+       "text": "You said the same thing in June."
+      },
+      {
+       "id": "m_karim_0910",
+       "from": "karim",
+       "at": "2026-09-10 23:12",
+       "text": "Saturday, last chance. Or I'm coming to your place."
+      },
+      {
+       "id": "m_c_karim_006",
+       "from": "me",
+       "at": "2026-09-10 23:40",
+       "text": "Ok ok. I'll send you a transfer Saturday."
+      },
+      {
+       "id": "m_c_karim_007",
+       "from": "me",
+       "at": "2026-09-12 20:31",
+       "text": "Transferred 600. The rest at the end of September."
+      },
+      {
+       "id": "m_c_karim_008",
+       "from": "karim",
+       "at": "2026-09-12 20:44",
+       "text": "That's not what we agreed."
+      },
+      {
+       "id": "m_c_karim_009",
+       "from": "karim",
+       "at": "2026-09-12 22:48",
+       "text": "I'm on nights at the hotel. We'll talk about it tomorrow.",
+       "photo": "p_karim_desk"
+      },
+      {
+       "id": "m_c_karim_010",
+       "from": "karim",
+       "at": "2026-09-13 08:40",
+       "text": "Alex answer me. Forget the money, seriously. Where are you?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_group",
+     "participants": [
+      "sarah",
+      "karim",
+      "lucas",
+      "emma",
+      "ines",
+      "tom"
+     ],
+     "messages": [
+      {
+       "id": "m_c_group_000",
+       "from": "ines",
+       "at": "2026-08-21 18:02",
+       "text": "Who's up for Le Levant on Saturday?"
+      },
+      {
+       "id": "m_c_group_001",
+       "from": "tom",
+       "at": "2026-08-21 18:05",
+       "text": "Me!"
+      },
+      {
+       "id": "m_c_group_002",
+       "from": "lucas",
+       "at": "2026-08-21 18:10",
+       "text": "I'm in"
+      },
+      {
+       "id": "m_c_group_003",
+       "from": "emma",
+       "at": "2026-08-21 18:30",
+       "text": "Ok for me"
+      },
+      {
+       "id": "m_c_group_004",
+       "from": "karim",
+       "at": "2026-08-21 19:02",
+       "text": "I work at 21:00 but I'll stop by first"
+      },
+      {
+       "id": "m_c_group_005",
+       "from": "me",
+       "at": "2026-08-21 19:20",
+       "text": "Let's go"
+      },
+      {
+       "id": "m_c_group_006",
+       "from": "sarah",
+       "at": "2026-08-22 23:51",
+       "text": "Thanks for tonight everybody 🫶"
+      },
+      {
+       "id": "m_c_group_007",
+       "from": "tom",
+       "at": "2026-08-24 09:12",
+       "text": "Did anyone find a green scarf?"
+      },
+      {
+       "id": "m_c_group_008",
+       "from": "ines",
+       "at": "2026-08-24 09:30",
+       "text": "It's mine 🙈"
+      },
+      {
+       "id": "m_c_group_009",
+       "from": "lucas",
+       "at": "2026-08-29 20:02",
+       "text": "Who wants tickets for the game on the 20th?"
+      },
+      {
+       "id": "m_c_group_010",
+       "from": "karim",
+       "at": "2026-08-29 20:15",
+       "text": "Me if it's not too pricey"
+      },
+      {
+       "id": "m_c_group_011",
+       "from": "lucas",
+       "at": "2026-08-29 20:16",
+       "text": "18 bucks"
+      },
+      {
+       "id": "m_c_group_012",
+       "from": "karim",
+       "at": "2026-08-29 20:17",
+       "text": "Ok"
+      },
+      {
+       "id": "m_c_group_013",
+       "from": "emma",
+       "at": "2026-09-02 12:02",
+       "text": "Reminder: Lumen opening Saturday the 5th, 19:00, bring everyone!"
+      },
+      {
+       "id": "m_c_group_014",
+       "from": "ines",
+       "at": "2026-09-02 12:10",
+       "text": "I'll be there"
+      },
+      {
+       "id": "m_c_group_015",
+       "from": "tom",
+       "at": "2026-09-02 12:30",
+       "text": "Me too"
+      },
+      {
+       "id": "m_c_group_016",
+       "from": "sarah",
+       "at": "2026-09-02 13:05",
+       "text": "I'll come by later"
+      },
+      {
+       "id": "m_c_group_017",
+       "from": "karim",
+       "at": "2026-09-05 22:41",
+       "text": "Congrats on the show, really"
+      },
+      {
+       "id": "m_c_group_018",
+       "from": "emma",
+       "at": "2026-09-05 22:50",
+       "text": "Thanks ❤️"
+      },
+      {
+       "id": "m_c_group_019",
+       "from": "ines",
+       "at": "2026-09-06 11:02",
+       "text": "I have photos from the opening, sending them over"
+      },
+      {
+       "id": "m_c_group_020",
+       "from": "tom",
+       "at": "2026-09-08 19:40",
+       "text": "Climbing Thursday 19:00?"
+      },
+      {
+       "id": "m_c_group_021",
+       "from": "me",
+       "at": "2026-09-08 19:52",
+       "text": "Ok"
+      },
+      {
+       "id": "m_c_group_022",
+       "from": "ines",
+       "at": "2026-09-10 13:03",
+       "text": "Does anyone have a USB-C charger to lend me tomorrow?"
+      },
+      {
+       "id": "m_c_group_023",
+       "from": "lucas",
+       "at": "2026-09-10 13:10",
+       "text": "Me"
+      },
+      {
+       "id": "m_c_group_024",
+       "from": "lucas",
+       "at": "2026-09-11 18:30",
+       "text": "Levant tomorrow 19:30?"
+      },
+      {
+       "id": "m_c_group_025",
+       "from": "tom",
+       "at": "2026-09-11 18:33",
+       "text": "Yes"
+      },
+      {
+       "id": "m_c_group_026",
+       "from": "sarah",
+       "at": "2026-09-11 18:40",
+       "text": "I'll come but I'm leaving early, Jade's birthday"
+      },
+      {
+       "id": "m_c_group_027",
+       "from": "ines",
+       "at": "2026-09-11 18:41",
+       "text": "Ok!"
+      },
+      {
+       "id": "m_c_group_028",
+       "from": "emma",
+       "at": "2026-09-11 19:02",
+       "text": "Not sure yet"
+      },
+      {
+       "id": "m_c_group_029",
+       "from": "karim",
+       "at": "2026-09-12 18:50",
+       "text": "I'll stop by real quick before work"
+      },
+      {
+       "id": "m_c_group_032",
+       "from": "tom",
+       "at": "2026-09-12 19:30",
+       "text": "We're out on the terrace, at the back"
+      },
+      {
+       "id": "m_group_emma_1958",
+       "from": "emma",
+       "at": "2026-09-12 19:58",
+       "text": "I'm not coming, migraine 🤕 have fun"
+      },
+      {
+       "id": "m_c_group_031",
+       "from": "ines",
+       "at": "2026-09-12 19:59",
+       "text": "Get some rest!"
+      },
+      {
+       "id": "m_c_group_033",
+       "from": "sarah",
+       "at": "2026-09-12 22:21",
+       "text": "Jade's birthday 🎈",
+       "photo": "p_sarah_jade"
+      },
+      {
+       "id": "m_c_group_034",
+       "from": "ines",
+       "at": "2026-09-12 22:22",
+       "text": "So cute"
+      },
+      {
+       "id": "m_group_emma_2234",
+       "from": "emma",
+       "at": "2026-09-12 22:34",
+       "text": "Sorry about tonight, I've been in bed since 20:00 😴"
+      },
+      {
+       "id": "m_group_lucas_2340",
+       "from": "lucas",
+       "at": "2026-09-12 23:40",
+       "text": "Went straight home after Le Levant, in bed at 22:00 😴 good night"
+      },
+      {
+       "id": "m_c_group_037",
+       "from": "ines",
+       "at": "2026-09-13 09:02",
+       "text": "Has anyone heard from Alex? His mom called me",
+       "unread": true
+      },
+      {
+       "id": "m_c_group_038",
+       "from": "tom",
+       "at": "2026-09-13 09:05",
+       "text": "No… he left early last night",
+       "unread": true
+      }
+     ],
+     "title": "The Levantins"
+    },
+    {
+     "id": "c_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m_c_maman_000",
+       "from": "maman",
+       "at": "2026-08-24 19:03",
+       "text": "Did you remember to call your grandmother?"
+      },
+      {
+       "id": "m_c_maman_001",
+       "from": "me",
+       "at": "2026-08-24 20:10",
+       "text": "Yes at lunch"
+      },
+      {
+       "id": "m_c_maman_002",
+       "from": "maman",
+       "at": "2026-08-31 08:20",
+       "text": "Good luck back at work sweetheart"
+      },
+      {
+       "id": "m_c_maman_003",
+       "from": "me",
+       "at": "2026-08-31 08:50",
+       "text": "Thanks mom"
+      },
+      {
+       "id": "m_c_maman_004",
+       "from": "maman",
+       "at": "2026-09-06 17:44",
+       "text": "You've been looking tired lately"
+      },
+      {
+       "id": "m_c_maman_005",
+       "from": "me",
+       "at": "2026-09-06 18:02",
+       "text": "Lots of work, I'm fine"
+      },
+      {
+       "id": "m_c_maman_006",
+       "from": "maman",
+       "at": "2026-09-10 12:15",
+       "text": "Wednesday's the 16th! Are you coming over?"
+      },
+      {
+       "id": "m_c_maman_007",
+       "from": "me",
+       "at": "2026-09-10 12:40",
+       "text": "Yes, around 19:00"
+      },
+      {
+       "id": "m_c_maman_008",
+       "from": "maman",
+       "at": "2026-09-10 12:41",
+       "text": "Great. 27 already…"
+      },
+      {
+       "id": "m_c_maman_009",
+       "from": "maman",
+       "at": "2026-09-13 08:31",
+       "text": "Alex please call me back",
+       "unread": true
+      },
+      {
+       "id": "m_c_maman_010",
+       "from": "maman",
+       "at": "2026-09-13 09:31",
+       "text": "I'm very worried",
+       "unread": true
+      },
+      {
+       "id": "m_c_maman_voice",
+       "from": "maman",
+       "at": "2026-09-13 09:44",
+       "text": "Alex, it's mom. Okay… you're still not answering. Listen, I'm not mad, all right? I just want to hear your voice. Call me back. Even for two seconds… Please.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_001_maman",
+        "tone": "inquiète, à voix basse"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_elodie",
+     "participants": [
+      "elodie"
+     ],
+     "messages": [
+      {
+       "id": "m_c_elodie_000",
+       "from": "elodie",
+       "at": "2026-09-02 09:02",
+       "text": "Do you have the latest version of the Varenne layout?"
+      },
+      {
+       "id": "m_c_elodie_001",
+       "from": "me",
+       "at": "2026-09-02 09:10",
+       "text": "Sending it now"
+      },
+      {
+       "id": "m_c_elodie_002",
+       "from": "elodie",
+       "at": "2026-09-04 17:40",
+       "text": "Varenne approved the layout 🎉"
+      },
+      {
+       "id": "m_c_elodie_003",
+       "from": "me",
+       "at": "2026-09-04 17:45",
+       "text": "Finally!"
+      },
+      {
+       "id": "m_c_elodie_004",
+       "from": "elodie",
+       "at": "2026-09-09 10:22",
+       "text": "Meeting moved to Monday 9:30, does that work?"
+      },
+      {
+       "id": "m_c_elodie_005",
+       "from": "me",
+       "at": "2026-09-09 10:30",
+       "text": "Can't do Monday 9:00, I have the collective's board meeting. 11:00?"
+      },
+      {
+       "id": "m_c_elodie_006",
+       "from": "elodie",
+       "at": "2026-09-09 10:31",
+       "text": "Ok 11:00"
+      },
+      {
+       "id": "m_c_elodie_007",
+       "from": "elodie",
+       "at": "2026-09-11 18:12",
+       "text": "Have a good weekend!"
+      },
+      {
+       "id": "m_c_elodie_008",
+       "from": "me",
+       "at": "2026-09-11 18:20",
+       "text": "You too"
+      }
+     ]
+    },
+    {
+     "id": "c_tom",
+     "participants": [
+      "tom"
+     ],
+     "messages": [
+      {
+       "id": "m_c_tom_000",
+       "from": "tom",
+       "at": "2026-08-18 18:00",
+       "text": "Climbing gym tonight?"
+      },
+      {
+       "id": "m_c_tom_001",
+       "from": "me",
+       "at": "2026-08-18 18:10",
+       "text": "Go 19:00"
+      },
+      {
+       "id": "m_c_tom_002",
+       "from": "tom",
+       "at": "2026-08-25 21:05",
+       "text": "So did you finally get that yellow route?"
+      },
+      {
+       "id": "m_c_tom_003",
+       "from": "me",
+       "at": "2026-08-25 21:20",
+       "text": "Almost 😅"
+      },
+      {
+       "id": "m_c_tom_004",
+       "from": "tom",
+       "at": "2026-09-03 08:12",
+       "text": "Give me back the drill when you can"
+      },
+      {
+       "id": "m_c_tom_005",
+       "from": "me",
+       "at": "2026-09-03 08:40",
+       "text": "This weekend, promise"
+      },
+      {
+       "id": "m_c_tom_006",
+       "from": "tom",
+       "at": "2026-09-10 22:02",
+       "text": "Great session tonight, let's do it again"
+      }
+     ]
+    },
+    {
+     "id": "c_ines",
+     "participants": [
+      "ines"
+     ],
+     "messages": [
+      {
+       "id": "m_c_ines_000",
+       "from": "ines",
+       "at": "2026-09-06 11:05",
+       "text": "Here, the photos from the opening",
+       "photo": "p_vernissage"
+      },
+      {
+       "id": "m_c_ines_001",
+       "from": "me",
+       "at": "2026-09-06 11:30",
+       "text": "Thanks! They're great"
+      },
+      {
+       "id": "m_c_ines_002",
+       "from": "ines",
+       "at": "2026-09-09 20:40",
+       "text": "You look worried lately, is everything ok?"
+      },
+      {
+       "id": "m_c_ines_003",
+       "from": "me",
+       "at": "2026-09-09 21:02",
+       "text": "Something with the collective. I'll tell you about it"
+      }
+     ]
+    },
+    {
+     "id": "c_hugo",
+     "participants": [
+      "hugo"
+     ],
+     "messages": [
+      {
+       "id": "m_c_hugo_000",
+       "from": "hugo",
+       "at": "2026-08-27 19:05",
+       "text": "I'm moving to Lyon in October. Don't tell Sarah or our parents, I'll tell them myself."
+      },
+      {
+       "id": "m_c_hugo_001",
+       "from": "me",
+       "at": "2026-08-27 19:12",
+       "text": "Promise."
+      },
+      {
+       "id": "m_c_hugo_002",
+       "from": "hugo",
+       "at": "2026-09-06 16:20",
+       "text": "I told Sarah you knew about Lyon… sorry"
+      },
+      {
+       "id": "m_c_hugo_003",
+       "from": "me",
+       "at": "2026-09-06 16:45",
+       "text": "It's fine. She's going to be mad at me"
+      },
+      {
+       "id": "m_c_hugo_004",
+       "from": "hugo",
+       "at": "2026-09-06 16:46",
+       "text": "She already is 😬"
+      }
+     ]
+    },
+    {
+     "id": "c_banque",
+     "participants": [
+      "banque"
+     ],
+     "messages": [
+      {
+       "id": "m_c_banque_000",
+       "from": "banque",
+       "at": "2026-08-28 10:00",
+       "text": "Banque Azur: your card was used for a payment of €42.90 at LIBRAIRIE DU PORT."
+      },
+      {
+       "id": "m_c_banque_001",
+       "from": "banque",
+       "at": "2026-09-12 20:30",
+       "text": "Banque Azur: transfer of €600.00 to K. HADDAD completed."
+      }
+     ]
+    },
+    {
+     "id": "c_colis",
+     "participants": [
+      "colis"
+     ],
+     "messages": [
+      {
+       "id": "m_c_colis_000",
+       "from": "colis",
+       "at": "2026-09-04 08:02",
+       "text": "Colis Express: your parcel no. CX4821 will be delivered today between 12:00 and 14:00."
+      },
+      {
+       "id": "m_c_colis_001",
+       "from": "colis",
+       "at": "2026-09-04 13:20",
+       "text": "Colis Express: your parcel has been delivered to your mailbox."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k01",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-08-24 18:40",
+     "durationSeconds": 912
+    },
+    {
+     "id": "k02",
+     "contact": "lucas",
+     "direction": "outgoing",
+     "at": "2026-08-28 19:05",
+     "durationSeconds": 124
+    },
+    {
+     "id": "k03",
+     "contact": "elodie",
+     "direction": "incoming",
+     "at": "2026-09-01 09:30",
+     "durationSeconds": 302
+    },
+    {
+     "id": "k04",
+     "contact": "karim",
+     "direction": "missed",
+     "at": "2026-09-01 18:45",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k05",
+     "contact": "tom",
+     "direction": "outgoing",
+     "at": "2026-09-03 18:02",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k06",
+     "contact": "emma",
+     "direction": "outgoing",
+     "at": "2026-09-05 17:20",
+     "durationSeconds": 188
+    },
+    {
+     "id": "k07",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2026-09-06 18:10",
+     "durationSeconds": 1420
+    },
+    {
+     "id": "k08",
+     "contact": "sarah",
+     "direction": "outgoing",
+     "at": "2026-09-07 22:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k09",
+     "contact": "hugo",
+     "direction": "incoming",
+     "at": "2026-09-08 12:02",
+     "durationSeconds": 214
+    },
+    {
+     "id": "k10",
+     "contact": "emma",
+     "direction": "missed",
+     "at": "2026-09-09 19:40",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11",
+     "contact": "karim",
+     "direction": "missed",
+     "at": "2026-09-10 23:05",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12",
+     "contact": "emma",
+     "direction": "incoming",
+     "at": "2026-09-11 20:05",
+     "durationSeconds": 252
+    },
+    {
+     "id": "k13",
+     "contact": "elodie",
+     "direction": "outgoing",
+     "at": "2026-09-11 17:30",
+     "durationSeconds": 96
+    },
+    {
+     "id": "k14",
+     "contact": "lucas",
+     "direction": "incoming",
+     "at": "2026-09-12 17:20",
+     "durationSeconds": 71
+    },
+    {
+     "id": "k15",
+     "contact": "emma",
+     "direction": "incoming",
+     "at": "2026-09-12 21:34",
+     "durationSeconds": 52
+    },
+    {
+     "id": "k16",
+     "contact": "lucas",
+     "direction": "outgoing",
+     "at": "2026-09-12 22:08",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k17",
+     "contact": "karim",
+     "direction": "missed",
+     "at": "2026-09-12 22:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18",
+     "contact": "sarah",
+     "direction": "missed",
+     "at": "2026-09-12 23:07",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k19",
+     "contact": "maman",
+     "direction": "missed",
+     "at": "2026-09-13 08:29",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k20",
+     "contact": "lucas",
+     "direction": "missed",
+     "at": "2026-09-13 09:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21",
+     "contact": "maman",
+     "direction": "missed",
+     "at": "2026-09-13 09:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k22",
+     "contact": "ines",
+     "direction": "missed",
+     "at": "2026-09-13 09:40",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_home_alex",
+     "name": "Alex's place — rue Vauban",
+     "kind": "home",
+     "x": 0.36,
+     "y": 0.46,
+     "latitude": 43.2855,
+     "longitude": 5.3795
+    },
+    {
+     "id": "pl_levant",
+     "name": "Le Levant (bar)",
+     "kind": "bar",
+     "x": 0.47,
+     "y": 0.38,
+     "latitude": 43.294,
+     "longitude": 5.3833
+    },
+    {
+     "id": "pl_home_emma",
+     "name": "Rue Paradis",
+     "kind": "street",
+     "x": 0.6,
+     "y": 0.27,
+     "latitude": 43.289,
+     "longitude": 5.3785,
+     "revealedBy": [
+      "photoInfo:p_invoice",
+      "photoInfo:p_emma_couch",
+      "track:t_emma"
+     ]
+    },
+    {
+     "id": "pl_home_lucas",
+     "name": "Avenue des Chênes",
+     "kind": "home",
+     "x": 0.18,
+     "y": 0.24,
+     "latitude": 43.3,
+     "longitude": 5.401
+    },
+    {
+     "id": "pl_quai9",
+     "name": "Pier 9 parking lot — harbor district",
+     "kind": "parking",
+     "x": 0.84,
+     "y": 0.8,
+     "latitude": 43.317,
+     "longitude": 5.362,
+     "revealedBy": [
+      "calendar:c_quai9",
+      "browser:w15",
+      "message:m_emma_del1",
+      "photo:p_parking"
+     ]
+    },
+    {
+     "id": "pl_rocade",
+     "name": "North ring road — exit 4",
+     "kind": "road",
+     "x": 0.46,
+     "y": 0.6,
+     "latitude": 43.328,
+     "longitude": 5.405,
+     "revealedBy": [
+      "track:t_lucas"
+     ]
+    },
+    {
+     "id": "pl_lilas",
+     "name": "Rue des Lilas",
+     "kind": "street",
+     "x": 0.14,
+     "y": 0.72,
+     "latitude": 43.277,
+     "longitude": 5.4,
+     "revealedBy": [
+      "photoInfo:p_sarah_jade",
+      "track:t_sarah"
+     ]
+    },
+    {
+     "id": "pl_hotel",
+     "name": "Hôtel Le Cygne",
+     "kind": "work",
+     "x": 0.72,
+     "y": 0.16,
+     "latitude": 43.295,
+     "longitude": 5.373,
+     "revealedBy": [
+      "photoInfo:p_karim_desk",
+      "track:t_karim"
+     ]
+    },
+    {
+     "id": "pl_varenne",
+     "name": "Varenne Agency",
+     "kind": "work",
+     "x": 0.24,
+     "y": 0.56,
+     "latitude": 43.299,
+     "longitude": 5.38
+    },
+    {
+     "id": "pl_bloc",
+     "name": "Bloc Out climbing gym",
+     "kind": "park",
+     "x": 0.26,
+     "y": 0.88,
+     "latitude": 43.28,
+     "longitude": 5.415
+    },
+    {
+     "id": "pl_gare",
+     "name": "Saint-Charles station",
+     "kind": "station",
+     "x": 0.58,
+     "y": 0.52,
+     "latitude": 43.303,
+     "longitude": 5.3805
+    },
+    {
+     "id": "pl_local",
+     "name": "Lumen collective's space",
+     "kind": "shop",
+     "x": 0.52,
+     "y": 0.72,
+     "latitude": 43.2975,
+     "longitude": 5.39
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_me_1",
+       "at": "2026-09-11 08:52",
+       "place": "pl_varenne"
+      },
+      {
+       "id": "tp_me_2",
+       "at": "2026-09-11 18:41",
+       "place": "pl_bloc"
+      },
+      {
+       "id": "tp_me_3",
+       "at": "2026-09-11 21:12",
+       "place": "pl_home_alex"
+      },
+      {
+       "id": "tp_me_4",
+       "at": "2026-09-12 14:05",
+       "place": "pl_local"
+      },
+      {
+       "id": "tp_me_5",
+       "at": "2026-09-12 18:50",
+       "place": "pl_home_alex"
+      },
+      {
+       "id": "tp_me_6",
+       "at": "2026-09-12 19:34",
+       "place": "pl_levant"
+      },
+      {
+       "id": "tp_me_7",
+       "at": "2026-09-12 21:36",
+       "place": "pl_levant",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_me_8",
+       "at": "2026-09-12 21:49",
+       "place": "pl_gare"
+      },
+      {
+       "id": "tp_me_9",
+       "at": "2026-09-12 22:02",
+       "place": "pl_quai9"
+      },
+      {
+       "id": "tp_me_10",
+       "at": "2026-09-12 22:36",
+       "place": "pl_quai9",
+       "note": "Last known position — location sharing cut off"
+      }
+     ]
+    },
+    {
+     "id": "t_lucas",
+     "contact": "lucas",
+     "points": [
+      {
+       "id": "tp_lu_1",
+       "at": "2026-09-12 18:40",
+       "place": "pl_home_lucas"
+      },
+      {
+       "id": "tp_lu_2",
+       "at": "2026-09-12 19:28",
+       "place": "pl_levant"
+      },
+      {
+       "id": "tp_lu_3",
+       "at": "2026-09-12 21:52",
+       "place": "pl_levant",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_lu_4",
+       "at": "2026-09-12 21:58",
+       "place": "pl_home_emma",
+       "note": "3 min stop"
+      },
+      {
+       "id": "tp_lu_5",
+       "at": "2026-09-12 22:17",
+       "place": "pl_quai9"
+      },
+      {
+       "id": "tp_lu_6",
+       "at": "2026-09-12 22:24",
+       "place": "pl_rocade"
+      },
+      {
+       "id": "tp_lu_7",
+       "at": "2026-09-12 22:41",
+       "place": "pl_home_lucas"
+      }
+     ]
+    },
+    {
+     "id": "t_sarah",
+     "contact": "sarah",
+     "points": [
+      {
+       "id": "tp_sa_1",
+       "at": "2026-09-12 19:31",
+       "place": "pl_levant"
+      },
+      {
+       "id": "tp_sa_2",
+       "at": "2026-09-12 21:08",
+       "place": "pl_levant",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp_sa_3",
+       "at": "2026-09-12 21:29",
+       "place": "pl_lilas"
+      },
+      {
+       "id": "tp_sa_4",
+       "at": "2026-09-12 23:52",
+       "place": "pl_lilas"
+      }
+     ]
+    },
+    {
+     "id": "t_karim",
+     "contact": "karim",
+     "points": [
+      {
+       "id": "tp_ka_1",
+       "at": "2026-09-12 19:40",
+       "place": "pl_levant"
+      },
+      {
+       "id": "tp_ka_2",
+       "at": "2026-09-12 20:48",
+       "place": "pl_hotel"
+      },
+      {
+       "id": "tp_ka_3",
+       "at": "2026-09-12 23:59",
+       "place": "pl_hotel"
+      },
+      {
+       "id": "tp_ka_4",
+       "at": "2026-09-13 07:05",
+       "place": "pl_hotel"
+      }
+     ]
+    },
+    {
+     "id": "t_ines",
+     "contact": "ines",
+     "points": [
+      {
+       "id": "tp_in_1",
+       "at": "2026-09-12 19:35",
+       "place": "pl_levant"
+      },
+      {
+       "id": "tp_in_2",
+       "at": "2026-09-12 23:10",
+       "place": "pl_levant"
+      }
+     ]
+    },
+    {
+     "id": "t_emma",
+     "contact": "emma",
+     "points": [
+      {
+       "id": "tp_em_1",
+       "at": "2026-09-12 18:05",
+       "place": "pl_home_emma"
+      },
+      {
+       "id": "tp_em_2",
+       "at": "2026-09-12 19:40",
+       "place": "pl_home_emma"
+      }
+     ],
+     "sharingStoppedAt": "2026-09-12 21:31"
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_b07",
+     "takenAt": "2026-08-24 17:40",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "The neighbor's cat on the landing.",
+     "details": "A ginger cat asleep on the doormat.",
+     "place": "Home",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_b08",
+     "takenAt": "2026-08-25 12:12",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: climbing gym opening hours.",
+     "details": "Mon–Fri 10:00–23:00, Sat–Sun 9:00–21:00.",
+     "device": "iPhone 13",
+     "lines": [
+      "BLOC OUT",
+      "Opening hours",
+      "Mon – Fri   10:00 – 23:00",
+      "Sat – Sun   09:00 – 21:00",
+      "Closed on public holidays"
+     ],
+     "style": "screenshot"
+    },
+    {
+     "id": "p_b21",
+     "takenAt": "2026-09-07 08:05",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: this week's weather.",
+     "details": "Sunny until Saturday, storms on Sunday.",
+     "device": "iPhone 13",
+     "lines": [
+      "Weather — Marseille",
+      "Mon  ☀  27°",
+      "Tue  ☀  28°",
+      "Wed  ☀  26°",
+      "Sat  ⛅  24°",
+      "Sun  ⛈  19°"
+     ],
+     "style": "screenshot"
+    },
+    {
+     "id": "p_doc01",
+     "takenAt": "2026-09-03 12:40",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Receipt — corner store.",
+     "details": "Pasta, coffee, detergent. €23.40.",
+     "style": "document",
+     "lines": [
+      "PROXI MARCHÉ",
+      "03/09/2026  12:38",
+      "PASTA 500G      1.20",
+      "GROUND COFFEE   4.90",
+      "DETERGENT      11.30",
+      "BREAD           1.10",
+      "TOTAL          €23.40"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_doc02",
+     "takenAt": "2026-08-28 10:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Home insurance certificate.",
+     "details": "For the landlord.",
+     "style": "document",
+     "lines": [
+      "INSURANCE CERTIFICATE",
+      "Home — Essential Plan",
+      "Insured: Mr. Alex Moreau",
+      "Address: rue Vauban, Marseille",
+      "Valid from 01/09/2026 to 31/08/2027"
+     ],
+     "place": "Home",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_scr01",
+     "takenAt": "2026-08-24 22:30",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a meme sent by Tom.",
+     "details": "A cat in a climbing harness. \"Me on my first overhang.\"",
+     "style": "screenshot",
+     "lines": [
+      "Tom Delorme",
+      "Me on my first overhang 😭",
+      "Reaction: 😂 3"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_scr02",
+     "takenAt": "2026-09-02 08:14",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: directions to the agency.",
+     "details": "18 min by bike.",
+     "style": "screenshot",
+     "lines": [
+      "Directions",
+      "Home → Varenne Agency",
+      "🚲  18 min · 4.2 km",
+      "🚶  52 min",
+      "🚌  24 min · line 12"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_scr03",
+     "takenAt": "2026-09-11 12:31",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: order confirmation.",
+     "details": "Straps for the tripod.",
+     "style": "screenshot",
+     "lines": [
+      "Order confirmed",
+      "No. 48-22917",
+      "Tripod strap ×2",
+      "Delivery: Tuesday, September 15",
+      "Total: €18.90"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_lucas_car",
+     "takenAt": "2026-08-23 11:43",
+     "source": "received",
+     "scene": "car",
+     "caption": "Lucas's small gray car, out of the shop.",
+     "details": "A small gray hatchback, clean bodywork, parked in front of the garage.",
+     "place": "Garage Martin",
+     "from": "lucas",
+     "receivedAt": "2026-08-23 11:45",
+     "device": "Pixel 7"
+    },
+    {
+     "id": "p_vernissage",
+     "takenAt": "2026-09-05 20:12",
+     "source": "received",
+     "scene": "gallery",
+     "caption": "The Lumen opening, seen from the back of the room.",
+     "details": "Visitors with their backs turned, in front of the 14 prints framed in light wood; glasses on a table.",
+     "place": "Lumen collective's space",
+     "from": "ines",
+     "receivedAt": "2026-09-06 11:05",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p_invoice",
+     "takenAt": "2026-09-09 18:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Photo of a \"Studio Nova\" invoice, no. 114.",
+     "details": "Invoice for €1,650 for \"printing services.\" Signed \"E.R. — treasurer.\" Studio Nova's address is rue Paradis.",
+     "style": "document",
+     "lines": [
+      "STUDIO NOVA",
+      "Rue Paradis, Marseille",
+      "INVOICE No. 114",
+      "Printing services",
+      "Total incl. tax  €1,650.00",
+      "Approved: E.R. — treasurer"
+     ],
+     "place": "Home",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_bar_selfie",
+     "takenAt": "2026-09-12 20:12",
+     "source": "camera",
+     "scene": "bar",
+     "caption": "Le Levant: the table at the back, before Karim leaves.",
+     "details": "Six glasses on the table, Karim's work jacket over the back of a chair. One chair is empty: Emma didn't come.",
+     "place": "Le Levant",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_emma_couch",
+     "takenAt": "2026-09-12 19:42",
+     "source": "received",
+     "scene": "bed",
+     "caption": "\"At home\": the comforter, a steaming mug, the TV on.",
+     "details": "Through the window, behind the bed, the sky is still bright: it's daylight outside.",
+     "place": "Rue Paradis",
+     "from": "emma",
+     "receivedAt": "2026-09-12 22:30",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p_parking",
+     "takenAt": "2026-09-12 22:18",
+     "source": "camera",
+     "scene": "parking_night",
+     "caption": "The Pier 9 parking lot, at night.",
+     "details": "The lot is almost empty under the orange streetlights. In the background, the taillights of a small gray car driving off toward the exit.",
+     "style": "night",
+     "place": "Pier 9 parking lot",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_sarah_jade",
+     "takenAt": "2026-09-12 22:19",
+     "source": "received",
+     "scene": "party",
+     "caption": "Jade's birthday: balloons and string lights.",
+     "details": "A garden on rue des Lilas, string lights, balloons tied to the table, about twenty guests.",
+     "place": "Rue des Lilas",
+     "from": "sarah",
+     "receivedAt": "2026-09-12 22:21",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_karim_desk",
+     "takenAt": "2026-09-12 22:47",
+     "source": "received",
+     "scene": "desk_night",
+     "caption": "The hotel front desk, at night.",
+     "details": "A booking screen, a bell, the keys lined up behind the desk. The lobby is empty.",
+     "place": "Hôtel Le Cygne",
+     "from": "karim",
+     "receivedAt": "2026-09-12 22:48",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p_scr04",
+     "takenAt": "2026-08-31 21:16",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: one of Tom's playlists.",
+     "details": "Six songs for climbing.",
+     "lines": [
+      "Playlist — Tuesday climb",
+      "by Tom D.",
+      "12 songs · 47 min",
+      "Played 34 times"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 13"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_ev01",
+     "start": "2026-08-21 19:00",
+     "title": "Climbing with Tom",
+     "location": "Bloc Out"
+    },
+    {
+     "id": "c_ev02",
+     "start": "2026-08-30 14:00",
+     "title": "Lucas's couch",
+     "location": "Avenue des Chênes"
+    },
+    {
+     "id": "c_ev03",
+     "start": "2026-09-02 10:00",
+     "end": "2026-09-02 11:00",
+     "title": "Varenne check-in",
+     "location": "Agency"
+    },
+    {
+     "id": "c_ev04",
+     "start": "2026-09-05 19:00",
+     "title": "Lumen opening",
+     "location": "Collective's space",
+     "notes": "Bring the speaker."
+    },
+    {
+     "id": "c_ev05",
+     "start": "2026-09-08 09:30",
+     "title": "Dentist — Dr. Lefèvre",
+     "location": "12 rue Garibaldi"
+    },
+    {
+     "id": "c_ev06",
+     "start": "2026-09-10 19:00",
+     "title": "Climbing",
+     "location": "Bloc Out"
+    },
+    {
+     "id": "c_ev07",
+     "start": "2026-09-12 19:30",
+     "title": "Le Levant",
+     "location": "Le Levant"
+    },
+    {
+     "id": "c_quai9",
+     "start": "2026-09-12 22:00",
+     "end": "2026-09-12 22:30",
+     "title": "P. Pier 9 — E.",
+     "location": "Pier 9",
+     "notes": "Created Sept 12 at 21:44"
+    },
+    {
+     "id": "c_ev09",
+     "start": "2026-09-14 09:00",
+     "end": "2026-09-14 10:30",
+     "title": "Lumen board — accounts",
+     "location": "Collective's space",
+     "notes": "Agenda: review of the show, 2026 accounts, supplier invoices."
+    },
+    {
+     "id": "c_ev10",
+     "start": "2026-09-14 11:00",
+     "title": "Varenne meeting (Élodie)",
+     "location": "Agency"
+    },
+    {
+     "id": "c_ev11",
+     "start": "2026-09-16 00:00",
+     "title": "🎂 My birthday",
+     "allDay": true
+    },
+    {
+     "id": "c_ev12",
+     "start": "2026-09-16 19:00",
+     "title": "Mom's place",
+     "location": "Home"
+    },
+    {
+     "id": "c_ev13",
+     "start": "2026-09-20 21:00",
+     "title": "Game with Lucas & Karim",
+     "location": "Stadium"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_lumen",
+     "title": "Lumen — accounts",
+     "createdAt": "2026-09-09 23:10",
+     "modifiedAt": "2026-09-12 17:02",
+     "body": "\"Studio Nova\" invoices: nos. 112, 114, 117.\nTotal: €4,300.\nAll approved by the treasurer.\nStudio Nova = same address as… rue Paradis?? Check.\n\n→ Talk to her BEFORE Monday.\n→ Board meeting Monday 9:00: put everything on the table."
+    },
+    {
+     "id": "n_k",
+     "title": "Never trust K.",
+     "createdAt": "2026-03-14 01:20",
+     "modifiedAt": "2026-03-14 01:20",
+     "body": "Never trust K."
+    },
+    {
+     "id": "n_todo",
+     "title": "To do",
+     "createdAt": "2026-09-01 08:10",
+     "modifiedAt": "2026-09-12 20:33",
+     "body": "- Give Tom his drill back\n- Pay rent\n- Pay back Karim (600 left)\n- Call grandma\n- Renew climbing membership"
+    },
+    {
+     "id": "n_expo",
+     "title": "Spring show ideas",
+     "createdAt": "2026-08-18 22:40",
+     "modifiedAt": "2026-09-06 10:50",
+     "body": "Theme: \"Night people.\" Flash portraits, bus drivers, security guards, nurses.\nAsk Karim about the hotel?"
+    },
+    {
+     "id": "n_wifi",
+     "title": "Wi-Fi at the space",
+     "createdAt": "2026-06-02 12:00",
+     "modifiedAt": "2026-06-02 12:00",
+     "body": "Network: LUMEN-LOCAL\nPassword: argentique2024"
+    },
+    {
+     "id": "n_lisbonne",
+     "title": "Lisbon?",
+     "createdAt": "2026-07-12 22:15",
+     "modifiedAt": "2026-08-20 09:00",
+     "body": "October? Flights ~€120. Check with Lucas and Tom."
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_comptable",
+     "folder": "inbox",
+     "fromName": "Ferran Accounting",
+     "fromAddress": "contact@cabinet-ferran.fr",
+     "to": "alex.moreau@mailo.fr",
+     "at": "2026-09-09 17:48",
+     "subject": "Lumen collective — irregularities in the 2026 accounts",
+     "body": "Dear Mr. Moreau,\n\nWhile preparing the collective's annual report, we found three invoices from the supplier \"Studio Nova\" (nos. 112, 114 and 117) for a total of €4,300, with no purchase order and no proof of work.\n\nThese invoices were approved by the treasurer, Ms. E. Roussel. The company number shown does not match any registered business.\n\nAs president, you may want to clarify the situation before the board meeting.\n\nCopies of the invoices attached.\n\nKind regards,\nP. Ferran",
+     "attachments": [
+      "Facture_StudioNova_112.pdf",
+      "Facture_StudioNova_114.pdf",
+      "Facture_StudioNova_117.pdf"
+     ]
+    },
+    {
+     "id": "mail_reply",
+     "folder": "sent",
+     "fromName": "Alex Moreau",
+     "fromAddress": "alex.moreau@mailo.fr",
+     "to": "contact@cabinet-ferran.fr",
+     "at": "2026-09-09 19:02",
+     "subject": "Re: Lumen collective — irregularities in the 2026 accounts",
+     "body": "Hello,\n\nThank you. I'd rather talk to the person concerned first. I'll get back to you after Monday's board meeting.\n\nAlex"
+    },
+    {
+     "id": "mail_expo",
+     "folder": "inbox",
+     "fromName": "Emma Roussel",
+     "fromAddress": "emma.roussel@mailo.fr",
+     "to": "bureau@collectif-lumen.fr",
+     "at": "2026-09-03 23:47",
+     "subject": "Expenses spreadsheet — summer",
+     "body": "Here's the summer expenses spreadsheet. A few receipts are still missing, I'll add them as soon as I can.\n\nEmma",
+     "attachments": [
+      "Depenses_ete_2026.xlsx"
+     ]
+    },
+    {
+     "id": "mail_bloc",
+     "folder": "inbox",
+     "fromName": "Bloc Out",
+     "fromAddress": "news@blocout.fr",
+     "to": "alex.moreau@mailo.fr",
+     "at": "2026-09-01 10:00",
+     "subject": "New routes in September 🧗",
+     "body": "Come try the 24 new routes set this week."
+    },
+    {
+     "id": "mail_colis",
+     "folder": "inbox",
+     "fromName": "Colis Express",
+     "fromAddress": "noreply@colisexpress.fr",
+     "to": "alex.moreau@mailo.fr",
+     "at": "2026-09-03 18:30",
+     "subject": "Your parcel CX4821 is on its way",
+     "body": "Delivery expected tomorrow."
+    },
+    {
+     "id": "mail_banque",
+     "folder": "inbox",
+     "fromName": "Banque Azur",
+     "fromAddress": "releves@banqueazur.fr",
+     "to": "alex.moreau@mailo.fr",
+     "at": "2026-09-05 07:00",
+     "subject": "Your August statement is available",
+     "body": "Your account statement is available in your personal area.",
+     "attachments": [
+      "Releve_2026-08.pdf"
+     ]
+    },
+    {
+     "id": "mail_mairie",
+     "folder": "inbox",
+     "fromName": "City Hall — Community groups",
+     "fromAddress": "asso@mairie.fr",
+     "to": "bureau@collectif-lumen.fr",
+     "at": "2026-08-26 09:40",
+     "subject": "Drinks permit — opening on September 5",
+     "body": "Your application for a temporary drinks permit has been approved."
+    },
+    {
+     "id": "mail_varenne",
+     "folder": "inbox",
+     "fromName": "Élodie Garnier",
+     "fromAddress": "e.garnier@agence-varenne.fr",
+     "to": "alex.moreau@mailo.fr",
+     "at": "2026-09-11 16:05",
+     "subject": "Monday meeting 11:00",
+     "body": "I'll send you the agenda this weekend. Have a good weekend!"
+    },
+    {
+     "id": "mail_concert",
+     "folder": "inbox",
+     "fromName": "Halcyon Tickets",
+     "fromAddress": "tickets@halcyon.fr",
+     "to": "alex.moreau@mailo.fr",
+     "at": "2026-08-29 20:00",
+     "subject": "Your tickets",
+     "body": "Thank you for your order. 2 tickets — October 4.",
+     "attachments": [
+      "Billets_Halcyon_4-oct.pdf"
+     ]
+    }
+   ],
+   "browser": [
+    {
+     "id": "w01",
+     "at": "2026-08-19 22:30",
+     "kind": "search",
+     "text": "vivian maier exhibition 2026"
+    },
+    {
+     "id": "w02",
+     "at": "2026-08-25 07:50",
+     "kind": "search",
+     "text": "adjust bike derailleur"
+    },
+    {
+     "id": "w03",
+     "at": "2026-08-28 21:15",
+     "kind": "search",
+     "text": "moving truck rental sunday"
+    },
+    {
+     "id": "w04",
+     "at": "2026-08-29 19:44",
+     "kind": "visit",
+     "text": "Halcyon Tickets — Autumn concerts",
+     "url": "halcyon.fr/automne",
+     "summary": "Autumn season: 14 concerts, from September 26 to December 20. Reduced price for under-26s."
+    },
+    {
+     "id": "w05",
+     "at": "2026-09-02 13:10",
+     "kind": "search",
+     "text": "pay back a friend without falling out"
+    },
+    {
+     "id": "w06",
+     "at": "2026-08-27 22:02",
+     "kind": "search",
+     "text": "35mm film lens second hand"
+    },
+    {
+     "id": "w07",
+     "at": "2026-09-07 22:20",
+     "kind": "search",
+     "text": "how to apologize to your ex"
+    },
+    {
+     "id": "w08",
+     "at": "2026-09-09 23:31",
+     "kind": "search",
+     "text": "nonprofit treasurer embezzlement what to do"
+    },
+    {
+     "id": "w09",
+     "at": "2026-09-09 23:40",
+     "kind": "visit",
+     "text": "Embezzlement in a nonprofit: what you can do",
+     "url": "service-public.fr/associations/detournement",
+     "summary": "The president can call a board meeting, request an audit of the accounts and file a complaint for breach of trust."
+    },
+    {
+     "id": "w10",
+     "at": "2026-09-10 08:12",
+     "kind": "search",
+     "text": "studio nova company number"
+    },
+    {
+     "id": "w11",
+     "at": "2026-09-10 08:14",
+     "kind": "visit",
+     "text": "Business directory — no results for \"Studio Nova\"",
+     "url": "annuaire-entreprises.fr/recherche?q=studio+nova",
+     "summary": "No business matches this search."
+    },
+    {
+     "id": "w12",
+     "at": "2026-09-11 12:30",
+     "kind": "search",
+     "text": "weather saturday"
+    },
+    {
+     "id": "w13",
+     "at": "2026-09-12 18:10",
+     "kind": "search",
+     "text": "le levant happy hour"
+    },
+    {
+     "id": "w14",
+     "at": "2026-09-12 21:42",
+     "kind": "search",
+     "text": "night bus line 12 schedule"
+    },
+    {
+     "id": "w15",
+     "at": "2026-09-12 21:44",
+     "kind": "search",
+     "text": "pier 9 parking lot open at night"
+    },
+    {
+     "id": "w16",
+     "at": "2026-09-12 21:55",
+     "kind": "search",
+     "text": "breach of trust nonprofit sentence"
+    },
+    {
+     "id": "w17",
+     "at": "2026-09-12 21:56",
+     "kind": "visit",
+     "text": "Breach of trust: what the offender risks",
+     "url": "justice.fr/fiches/abus-de-confiance",
+     "summary": "Up to 5 years in prison and a fine of €375,000."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv01",
+     "afterSeconds": 25,
+     "kind": "message",
+     "app": "messages",
+     "title": "Lucas Ferrand",
+     "body": "Alex answer pls, I need to talk to you about last night",
+     "conversation": "c_lucas",
+     "message": {
+      "id": "m_lv01",
+      "from": "lucas",
+      "at": "2026-09-13 10:00",
+      "text": "Alex answer pls, I need to talk to you about last night"
+     },
+     "opens": "message:m_lv01",
+     "level": "normal"
+    },
+    {
+     "id": "lv02",
+     "afterSeconds": 70,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Mom",
+     "call": {
+      "id": "k_lv02",
+      "contact": "maman",
+      "direction": "missed",
+      "at": "2026-09-13 10:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv02",
+     "level": "important",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv03",
+     "afterSeconds": 120,
+     "kind": "message",
+     "app": "messages",
+     "title": "The Levantins — Inès",
+     "body": "The police have his phone?? Does anyone know where he was going after Le Levant?",
+     "conversation": "c_group",
+     "message": {
+      "id": "m_lv03",
+      "from": "ines",
+      "at": "2026-09-13 10:00",
+      "text": "The police have his phone?? Does anyone know where he was going after Le Levant?"
+     },
+     "opens": "message:m_lv03",
+     "level": "normal"
+    },
+    {
+     "id": "lv10",
+     "afterSeconds": 150,
+     "kind": "message",
+     "app": "messages",
+     "title": "Inès Carpentier",
+     "body": "If the police are reading this: on Saturday, Alex told me he was meeting someone after Le Levant. Something to do with the collective.",
+     "conversation": "c_ines",
+     "message": {
+      "id": "m_live_ines_rdv",
+      "from": "ines",
+      "at": "2026-09-13 10:00",
+      "text": "If the police are reading this: on Saturday, Alex told me he was meeting someone after Le Levant. Something to do with the collective."
+     },
+     "opens": "message:m_live_ines_rdv",
+     "level": "important"
+    },
+    {
+     "id": "lv04",
+     "afterSeconds": 175,
+     "kind": "message",
+     "app": "messages",
+     "title": "Karim Haddad",
+     "body": "I swear I had nothing to do with this. I was at work all night.",
+     "conversation": "c_karim",
+     "message": {
+      "id": "m_lv04",
+      "from": "karim",
+      "at": "2026-09-13 10:00",
+      "text": "I swear I had nothing to do with this. I was at work all night."
+     },
+     "opens": "message:m_lv04",
+     "level": "important"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 205,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Karim Haddad",
+     "body": "",
+     "conversation": "c_karim",
+     "from": "karim",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv05",
+     "afterSeconds": 230,
+     "kind": "reminder",
+     "app": "calendar",
+     "title": "Tomorrow 09:00",
+     "body": "Lumen board — accounts · Collective's space",
+     "opens": "calendar:c_ev09",
+     "level": "important"
+    },
+    {
+     "id": "lv06",
+     "afterSeconds": 270,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "The Levantins",
+     "body": "Emma deleted a message",
+     "conversation": "c_group",
+     "deletesMessage": "m_group_emma_2234",
+     "opens": "message:m_group_emma_2234",
+     "level": "important"
+    },
+    {
+     "id": "lv07",
+     "afterSeconds": 300,
+     "kind": "message",
+     "app": "messages",
+     "title": "Emma Roussel",
+     "body": "If anyone's reading these messages: Alex was fine when I left him.",
+     "conversation": "c_emma",
+     "message": {
+      "id": "m_live_emma_quit",
+      "from": "emma",
+      "at": "2026-09-13 10:00",
+      "text": "If anyone's reading these messages: Alex was fine when I left him."
+     },
+     "opens": "message:m_live_emma_quit",
+     "level": "urgent"
+    },
+    {
+     "id": "lv08",
+     "afterSeconds": 350,
+     "kind": "message",
+     "app": "messages",
+     "title": "Lucas Ferrand",
+     "body": "I didn't tell the police everything. I dropped someone off at the harbor last night. I can't say who.",
+     "conversation": "c_lucas",
+     "message": {
+      "id": "m_live_lucas_port",
+      "from": "lucas",
+      "at": "2026-09-13 10:00",
+      "text": "I didn't tell the police everything. I dropped someone off at the harbor last night. I can't say who."
+     },
+     "opens": "message:m_live_lucas_port",
+     "level": "urgent"
+    },
+    {
+     "id": "lv09",
+     "afterSeconds": 400,
+     "kind": "message",
+     "app": "messages",
+     "title": "Sarah Vasseur",
+     "body": "My \"I know what you did\" was about Hugo and Lyon. Nothing else. I hate myself for it.",
+     "conversation": "c_sarah",
+     "message": {
+      "id": "m_live_sarah_hugo",
+      "from": "sarah",
+      "at": "2026-09-13 10:00",
+      "text": "My \"I know what you did\" was about Hugo and Lyon. Nothing else. I hate myself for it."
+     },
+     "opens": "message:m_live_sarah_hugo",
+     "level": "normal"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_sarah",
+   "contact": "sarah",
+   "role": "Alex's ex",
+   "age": 27,
+   "address": "Rue des Lilas",
+   "alibi": "At 22:19, Sarah was taking pictures at her sister Jade's birthday, rue des Lilas — her shared location puts her there from 21:29 to midnight.",
+   "alibiEvidence": "e_sarah_alibi",
+   "trap": "\"I know what you did\" sounded like a threat. It was a family matter: Alex knew before she did that her brother was moving to Lyon.",
+   "statement": "\"I left Le Levant around 21:00 for my sister's birthday. I didn't see Alex again.\"",
+   "verdict": "Sarah wasn't involved. Her \"I know what you did\" was about a family matter: Alex knew that her brother Hugo was moving to Lyon. At 22:19, she was taking pictures at her sister's birthday, rue des Lilas, on the other side of the city."
+  },
+  {
+   "id": "s_karim",
+   "contact": "karim",
+   "role": "Friend — Alex owes him €1,200",
+   "age": 30,
+   "address": "Station district",
+   "alibi": "Karim was at the front desk of Hôtel Le Cygne from 20:48 until morning: his location and his 22:47 photo of the desk confirm it.",
+   "alibiEvidence": "e_karim_alibi",
+   "trap": "A debt, threatening messages, a note saying \"Never trust K.\": a perfect motive, but no opportunity.",
+   "statement": "\"I started my shift at Hôtel Le Cygne at 21:00. I didn't leave all night.\"",
+   "verdict": "Karim had a motive — a €1,200 debt and threatening messages — but no opportunity. His location puts him at Hôtel Le Cygne from 20:48 until morning, and his photo of the desk really was taken at 22:47."
+  },
+  {
+   "id": "s_lucas",
+   "contact": "lucas",
+   "role": "Alex's best friend",
+   "age": 27,
+   "address": "Avenue des Chênes",
+   "alibi": "At 22:24, Lucas was already driving on the north ring road, and Alex was still writing at 22:26. He had only dropped someone off at the harbor.",
+   "alibiEvidence": "e_draft",
+   "trap": "He lied about his evening and his car was at the harbor at 22:17. But he was protecting someone, not himself.",
+   "statement": "\"I went straight home after Le Levant. I was in bed around 22:00.\"",
+   "verdict": "Lucas lied, but not to cover for himself. He dropped someone off at the harbor at 22:17, then drove away: at 22:24 he was on the north ring road, and Alex was still writing at 22:26."
+  },
+  {
+   "id": "s_emma",
+   "contact": "emma",
+   "role": "Co-founder and treasurer of the Lumen collective",
+   "age": 28,
+   "address": "Rue Paradis",
+   "statement": "\"I had a migraine. I stayed home all evening.\"",
+   "verdict": "Emma Roussel lied about her whole evening. She told Alex to meet her at the Pier 9 parking lot at 22:00, had Lucas drive her to the harbor, then made herself an alibi with a photo taken at 19:42."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_rdv",
+   "title": "The deleted messages",
+   "importance": "key",
+   "suspects": [
+    "s_emma"
+   ],
+   "anyOf": true,
+   "refs": [
+    "message:m_emma_del1",
+    "message:m_emma_del2"
+   ],
+   "meaning": "\"Pier 9 parking lot. 22:00. Come alone.\" — Emma set the meeting, then asked Alex to delete the conversation."
+  },
+  {
+   "id": "e_photo_meta",
+   "title": "The \"at home\" photo",
+   "importance": "key",
+   "suspects": [
+    "s_emma"
+   ],
+   "refs": [
+    "photoInfo:p_emma_couch",
+    "message:m_emma_2230"
+   ],
+   "meaning": "Sent at 22:30 as proof that she was in bed, the photo was really taken at 19:42 — it was still daylight."
+  },
+  {
+   "id": "e_calendar",
+   "title": "The calendar entry",
+   "importance": "key",
+   "suspects": [
+    "s_emma"
+   ],
+   "refs": [
+    "calendar:c_quai9"
+   ],
+   "meaning": "\"P. Pier 9 — E.\" at 22:00, created at 21:44, right after the deleted messages. \"E.\" is Emma — not Élodie, whom Alex was seeing on Monday at 11:00."
+  },
+  {
+   "id": "e_sharing",
+   "title": "Location sharing cut off",
+   "importance": "supporting",
+   "suspects": [
+    "s_emma"
+   ],
+   "refs": [
+    "track:t_emma"
+   ],
+   "meaning": "Emma stopped sharing her location at 21:31, ten minutes before writing to Alex."
+  },
+  {
+   "id": "e_motive",
+   "title": "The Studio Nova invoices",
+   "importance": "key",
+   "suspects": [
+    "s_emma"
+   ],
+   "anyOf": true,
+   "refs": [
+    "mail:mail_comptable",
+    "note:n_lumen",
+    "photoInfo:p_invoice"
+   ],
+   "meaning": "€4,300 in fake invoices approved by the treasurer, Emma. Alex was going to reveal everything at Monday's board meeting: that's the motive."
+  },
+  {
+   "id": "e_lucas_route",
+   "title": "Lucas's detour",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucas",
+    "s_emma"
+   ],
+   "refs": [
+    "track:t_lucas"
+   ],
+   "meaning": "Lucas stopped on rue Paradis — at Emma's — at 21:58, before going to the harbor. He drove her to the meeting."
+  },
+  {
+   "id": "e_quit",
+   "title": "\"When I left him\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_emma"
+   ],
+   "refs": [
+    "message:m_live_emma_quit"
+   ],
+   "meaning": "Emma, who says she stayed home, admits she saw Alex that night."
+  },
+  {
+   "id": "e_draft",
+   "title": "The last message",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucas"
+   ],
+   "refs": [
+    "draft:d_sarah"
+   ],
+   "meaning": "At 22:26, Alex was still writing \"If something happens to me, it's because of…\": Lucas had already left (north ring road at 22:24)."
+  },
+  {
+   "id": "e_parking",
+   "title": "The parking lot at 22:18",
+   "importance": "supporting",
+   "suspects": [
+    "s_emma"
+   ],
+   "refs": [
+    "photoInfo:p_parking"
+   ],
+   "meaning": "At 22:18, Alex takes a photo of the parking lot: a small gray car is driving off, Lucas's, who has just dropped someone off (22:17). That person stayed with Alex."
+  },
+  {
+   "id": "e_sarah_alibi",
+   "title": "Sarah's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_sarah"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_sarah_jade",
+    "track:t_sarah"
+   ],
+   "meaning": "Sarah was on rue des Lilas from 21:29 to midnight: photo taken at 22:19, location shared."
+  },
+  {
+   "id": "e_karim_alibi",
+   "title": "Karim's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_karim"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_karim_desk",
+    "track:t_karim"
+   ],
+   "meaning": "Karim was at Hôtel Le Cygne all night: location and photo match."
+  },
+  {
+   "id": "e_lucas_confession",
+   "title": "Lucas's confession",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucas",
+    "s_emma"
+   ],
+   "refs": [
+    "message:m_live_lucas_port"
+   ],
+   "meaning": "Lucas admits he dropped someone off at the harbor — without saying who."
+  },
+  {
+   "id": "f_sarah_threat",
+   "title": "\"I know what you did\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sarah"
+   ],
+   "refs": [
+    "message:m_sarah_0907"
+   ],
+   "meaning": "A family argument: Alex knew before she did that her brother Hugo was moving to Lyon."
+  },
+  {
+   "id": "f_karim_debt",
+   "title": "Karim's debt",
+   "importance": "falseLead",
+   "suspects": [
+    "s_karim"
+   ],
+   "anyOf": true,
+   "refs": [
+    "message:m_karim_0910",
+    "call:k17"
+   ],
+   "meaning": "A real motive, but Karim never left the hotel."
+  },
+  {
+   "id": "f_note_k",
+   "title": "\"Never trust K.\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_karim"
+   ],
+   "refs": [
+    "note:n_k"
+   ],
+   "meaning": "A note written in March, two months before Alex borrowed money from Karim. It has nothing to do with the debt or with Saturday."
+  },
+  {
+   "id": "f_lucas_lie",
+   "title": "Lucas's lie",
+   "importance": "falseLead",
+   "suspects": [
+    "s_lucas"
+   ],
+   "refs": [
+    "message:m_group_lucas_2340"
+   ],
+   "meaning": "Lucas lies about his evening to protect Emma, who asked him to keep quiet."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "It all comes down to Saturday night, right after Alex left Le Levant (21:36). Look at Messages — including the Trash —, the Calendar and the photos received that night.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare what each person says about their evening with the time their photos were really taken, and with the positions on the Map.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Something in the phone contradicts one person's alibi: a \"proof\" photo wasn't taken at the time it was sent. And the 22:00 meeting left traces, even deleted ones.",
+   "scoreCost": 10
+  }
+ ],
+ "minimalPath": [
+  "e_rdv",
+  "e_photo_meta",
+  "e_motive"
+ ],
+ "solution": {
+  "culprit": "s_emma",
+  "headline": "Emma Roussel lured Alex to Pier 9 to convince him to keep quiet.",
+  "summary": "She said she'd stayed in bed. She was at the harbor, and on Monday morning she had everything to lose.",
+  "reveal": [
+   {
+    "at": "2026-09-09 17:48",
+    "text": "The accountant reports €4,300 in fake invoices approved by Emma",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2026-09-12 21:31",
+    "text": "Emma stops sharing her location",
+    "evidence": "e_sharing"
+   },
+   {
+    "at": "2026-09-12 21:40",
+    "text": "\"Pier 9 parking lot. 22:00. Come alone.\" — then \"delete this conversation\"",
+    "evidence": "e_rdv"
+   },
+   {
+    "at": "2026-09-12 21:44",
+    "text": "Alex writes down the meeting: \"P. Pier 9 — E.\"",
+    "evidence": "e_calendar"
+   },
+   {
+    "at": "2026-09-12 21:58",
+    "text": "Lucas stops on rue Paradis, at Emma's, then drops her off at the harbor at 22:17",
+    "evidence": "e_lucas_route"
+   },
+   {
+    "at": "2026-09-12 22:26",
+    "text": "Alex starts writing: \"If something happens to me, it's because of…\"",
+    "evidence": "e_draft"
+   },
+   {
+    "at": "2026-09-12 22:30",
+    "text": "Emma sends an \"at home\" photo, really taken at 19:42",
+    "evidence": "e_photo_meta"
+   },
+   {
+    "at": "2026-09-13 10:05",
+    "text": "\"Alex was fine when I left him\": she admits she saw him",
+    "evidence": "e_quit"
+   }
+  ],
+  "story": [
+   "On Wednesday, September 9, the accounting firm warns Alex: three \"Studio Nova\" invoices, €4,300, approved by the treasurer of the Lumen collective. Studio Nova doesn't exist. Its address: rue Paradis, Emma's place.",
+   "Alex decides to talk to her before the board meeting, Monday 9:00. Emma begs him not to tell the others.",
+   "On Saturday, Emma says she has a migraine and stays away from Le Levant. At 21:31, she stops sharing her location. At 21:34, she calls Alex, who leaves Le Levant two minutes later. At 21:40, she puts it in writing: \"Pier 9 parking lot. 22:00. Come alone.\" — then asks Alex to delete the conversation. He does, but writes down the meeting: \"P. Pier 9 — E.\"",
+   "Emma has no car, so she calls Lucas. He picks her up on rue Paradis at 21:58 and drops her off at the harbor at 22:17. She makes him promise not to say a word: he will claim he went straight home.",
+   "The conversation goes wrong. Alex, who was starting to write to Sarah \"If something happens to me…\", falls from the loading dock of a nearby warehouse. Emma panics and runs away on foot, then takes a taxi home. The phone stays on the ground.",
+   "At 22:30, she sends Alex a photo of herself in bed, really taken at 19:42, to make an alibi. At 22:34, she tells the group she's been \"in bed since 20:00.\" This morning, she deleted that message.",
+   "Thanks to your investigation, Alex is found that afternoon, injured but alive, in a warehouse on Pier 9."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_sarah",
+   "opening": {
+    "gesture": "She keeps her coat on her lap.",
+    "text": "I told you everything this morning. Did you find him, or not?"
+   },
+   "statements": [
+    {
+     "id": "s_sarah_1",
+     "statement": {
+      "gesture": "She shrugs with one shoulder.",
+      "text": "Alex and I, it's been over since winter. We run into each other, we're polite. That's it."
+     },
+     "pieces": [
+      "message:m_sarah_0907",
+      "track:t_sarah",
+      "call:k08",
+      "message:m_c_sarah_011"
+     ],
+     "reaction": {
+      "gesture": "She reads, then pushes the page away.",
+      "text": "Fine. We weren't polite, we were angry. He knew my brother was moving to Lyon, and he let me find out from my mother. A week later!"
+     },
+     "otherwise": {
+      "gesture": "She sits up.",
+      "text": "I don't see what that has to do with him and me. Honestly, what are you looking for?"
+     },
+     "unchallenged": {
+      "gesture": "She waits for more.",
+      "text": "There. Not much more to say."
+     }
+    },
+    {
+     "id": "s_sarah_2",
+     "statement": {
+      "gesture": "She speaks faster.",
+      "text": "On Saturday, I left at nine for my sister's birthday. I didn't think about him again all night."
+     },
+     "pieces": [
+      "photo:p_sarah_jade",
+      "photoInfo:p_sarah_jade",
+      "message:m_c_sarah_017",
+      "call:k18",
+      "message:m_c_sarah_016"
+     ],
+     "reaction": {
+      "gesture": "She laughs, joylessly.",
+      "text": "All right. I looked at my phone all evening. I even tried to call him from my sister's garden. Happy now?"
+     },
+     "otherwise": {
+      "gesture": "She crosses her arms.",
+      "text": "That doesn't change a thing. I was at a birthday party, with twenty people."
+     },
+     "unchallenged": {
+      "gesture": "She checks the time.",
+      "text": "Ask my sister, she blew out her candles right in front of me."
+     }
+    },
+    {
+     "id": "s_sarah_3",
+     "statement": {
+      "gesture": "She lowers her voice.",
+      "text": "If he'd had a problem, he would have told Lucas. Not me. He didn't tell me anything anymore."
+     },
+     "pieces": [
+      "draft:d_sarah"
+     ],
+     "reaction": {
+      "gesture": "She puts her hand on the page and leaves it there.",
+      "text": "He was writing to me… He was in trouble and he was writing to me. And I was giving him the silent treatment."
+     },
+     "otherwise": {
+      "gesture": "She shakes her head.",
+      "text": "You show me this as if I'm supposed to understand. I don't."
+     },
+     "unchallenged": {
+      "gesture": "She stares at the door.",
+      "text": "Lucas always knows everything. Ask him."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She puts her coat back on.",
+    "text": "No. Now you're showing me random things. I want a lawyer, and I want to call my mother."
+   },
+   "closing": {
+    "gesture": "She folds her scarf, very slowly.",
+    "text": "I said what I had to say. Find him, that's all I ask."
+   },
+   "afterwards": {
+    "full": "Sarah finally told it all: she wanted Alex back. That Saturday night, she had written three messages without sending them.",
+    "partial": "Sarah admitted she still thought about him. The rest, she kept to herself.",
+    "silent": "Sarah added nothing. She stayed sitting in the hallway until there was news."
+   }
+  },
+  {
+   "suspect": "s_karim",
+   "opening": {
+    "gesture": "He sits on the edge of the chair.",
+    "text": "I got off work at seven, I haven't slept. Go ahead, let's get it over with."
+   },
+   "statements": [
+    {
+     "id": "s_karim_1",
+     "statement": {
+      "gesture": "He lays his hands flat on the table.",
+      "text": "The money was settled. He had to pay me back, he was paying me back. Nothing to make a fuss about."
+     },
+     "pieces": [
+      "message:m_karim_0910",
+      "message:m_c_karim_008",
+      "message:m_c_karim_002",
+      "call:k11",
+      "call:k17",
+      "browser:w05"
+     ],
+     "reaction": {
+      "gesture": "He rubs his face.",
+      "text": "OK, it wasn't settled. I was awful to him. I threatened him over money, and the next day he stopped answering. You think I can sleep?"
+     },
+     "otherwise": {
+      "gesture": "He breathes easier.",
+      "text": "There. That one's not about money. We agree."
+     },
+     "unchallenged": {
+      "gesture": "He nods.",
+      "text": "Twelve hundred euros. Let's not make a drama out of it."
+     }
+    },
+    {
+     "id": "s_karim_2",
+     "statement": {
+      "gesture": "He counts on his fingers.",
+      "text": "I started my shift at the hotel at nine. And I did nothing but my job all night long."
+     },
+     "pieces": [
+      "photo:p_karim_desk",
+      "photoInfo:p_karim_desk",
+      "call:k17",
+      "message:m_c_karim_009"
+     ],
+     "reaction": {
+      "gesture": "He looks down.",
+      "text": "I spent the night on my phone, okay. I kept texting him, I called him. If my boss sees that, I'm out. It's my third hotel."
+     },
+     "otherwise": {
+      "gesture": "He lifts his chin.",
+      "text": "There are cameras in the lobby. Look at them, it'll be faster."
+     },
+     "unchallenged": {
+      "gesture": "He yawns, apologizes.",
+      "text": "Three arrivals, two taxis, a gentleman who'd lost his key. Just a night shift."
+     }
+    },
+    {
+     "id": "s_karim_3",
+     "statement": {
+      "gesture": "He hesitates.",
+      "text": "Alex and I always trusted each other. Even about money. Especially about money."
+     },
+     "pieces": [
+      "note:n_k",
+      "message:m_c_karim_004",
+      "message:m_karim_0910",
+      "note:n_todo"
+     ],
+     "reaction": {
+      "gesture": "He reads it twice.",
+      "text": "He wrote that? About me?… I lent him that money without signing anything. It was for my mother's plane ticket. I never told him."
+     },
+     "otherwise": {
+      "gesture": "He relaxes.",
+      "text": "That proves nothing at all. You know it as well as I do."
+     },
+     "unchallenged": {
+      "gesture": "He smiles a little.",
+      "text": "He still owes me a free show, by the way."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He pushes his chair back.",
+    "text": "No, stop. You're trying to put words in my mouth. I want a lawyer, a real one."
+   },
+   "closing": {
+    "gesture": "He picks up his hotel badge.",
+    "text": "I start again at nine tonight. If you find him before then, call me. Please."
+   },
+   "afterwards": {
+    "full": "Karim let it all out: the money he'd lent was for his mother's plane ticket. He was ashamed of asking for it back so harshly.",
+    "partial": "Karim admitted he'd been hard on Alex. He didn't say where the money came from.",
+    "silent": "Karim said nothing more. He went back to work that same night, without a word."
+   }
+  },
+  {
+   "suspect": "s_lucas",
+   "opening": {
+    "gesture": "He has his phone face down in front of him.",
+    "text": "He's my best friend. I want to help. Just tell me what you've got."
+   },
+   "statements": [
+    {
+     "id": "s_lucas_1",
+     "statement": {
+      "gesture": "He answers too fast.",
+      "text": "After Le Levant, I went straight home. At ten, I was in bed."
+     },
+     "pieces": [
+      "track:t_lucas",
+      "message:m_lucas_2209",
+      "call:k16",
+      "photo:p_parking",
+      "photoInfo:p_parking",
+      "message:m_live_lucas_port"
+     ],
+     "reaction": {
+      "gesture": "He opens his mouth, closes it.",
+      "text": "I made a detour. There, I made a detour! I was driving. I did someone a favor, that's all. Don't ask me who."
+     },
+     "otherwise": {
+      "gesture": "He catches his breath.",
+      "text": "That's nothing. I'm telling you I was in bed."
+     },
+     "unchallenged": {
+      "gesture": "He nods several times.",
+      "text": "Wiped out. I slept like a log."
+     }
+    },
+    {
+     "id": "s_lucas_2",
+     "statement": {
+      "gesture": "He twists his ring.",
+      "text": "I didn't notice anything special lately. Everybody was fine."
+     },
+     "pieces": [
+      "message:m_c_lucas_016",
+      "message:m_c_lucas_018",
+      "message:m_c_lucas_022"
+     ],
+     "reaction": {
+      "gesture": "He gets annoyed.",
+      "text": "Yeah, okay, I felt something was off. I asked Alex, he said it was nothing. I should have pushed. I know. All right, I know!"
+     },
+     "otherwise": {
+      "gesture": "He straightens up.",
+      "text": "You see. Just the usual routine."
+     },
+     "unchallenged": {
+      "gesture": "He looks out the window.",
+      "text": "The game, the couch, Le Levant. A normal September."
+     }
+    },
+    {
+     "id": "s_lucas_3",
+     "statement": {
+      "gesture": "He raises his right hand.",
+      "text": "I told the police everything. And the group too. I've got nothing to hide from anyone."
+     },
+     "pieces": [
+      "message:m_group_lucas_2340",
+      "message:m_live_lucas_port",
+      "track:t_lucas"
+     ],
+     "reaction": {
+      "gesture": "He stops dead.",
+      "text": "I promised. I gave someone my word, and I thought it would last one night. Just one night, you understand?"
+     },
+     "otherwise": {
+      "gesture": "He exhales.",
+      "text": "Show that to anyone you like. I stand by it."
+     },
+     "unchallenged": {
+      "gesture": "He puts his hands under the table.",
+      "text": "Everything. I've told you everything."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He half stands up.",
+    "text": "I'm done. You're mixing everything up. I'm not talking anymore without a lawyer."
+   },
+   "closing": {
+    "gesture": "His eyes are red.",
+    "text": "Alex would have covered for me. So I cover too. Maybe that's the problem."
+   },
+   "afterwards": {
+    "full": "Lucas told everything, except a name. He drove someone to the harbor, on a promise, without asking why. He can't forgive himself.",
+    "partial": "Lucas admitted to a detour. He kept a promise he already regrets.",
+    "silent": "Lucas locked himself into his story. He was shaking when he signed."
+   }
+  },
+  {
+   "suspect": "s_emma",
+   "opening": {
+    "gesture": "She has brought a folder from the collective.",
+    "text": "I came as soon as I could. My head still hurts, so go easy, please."
+   },
+   "statements": [
+    {
+     "id": "s_emma_1",
+     "statement": {
+      "gesture": "She speaks calmly.",
+      "text": "I had a migraine. I didn't leave my bed. I even sent Alex a photo, just look."
+     },
+     "pieces": [
+      "photo:p_emma_couch",
+      "photoInfo:p_emma_couch",
+      "message:m_emma_2230",
+      "message:m_live_emma_quit",
+      "track:t_lucas"
+     ],
+     "reaction": {
+      "gesture": "She puts the page back face down.",
+      "text": "I… I may have taken it earlier. In the afternoon. When you're in pain, you lose track of time, you know."
+     },
+     "otherwise": {
+      "gesture": "She regains her composure.",
+      "text": "Is that all? You see, an evening in bed, there's nothing to show."
+     },
+     "unchallenged": {
+      "gesture": "She massages her temples.",
+      "text": "Total darkness, a pill, and sleep."
+     }
+    },
+    {
+     "id": "s_emma_2",
+     "statement": {
+      "gesture": "She half smiles.",
+      "text": "Alex and I didn't say anything special to each other on Saturday. We were supposed to see each other Monday at the board meeting."
+     },
+     "pieces": [
+      "message:m_emma_del1",
+      "message:m_emma_del2",
+      "call:k15",
+      "calendar:c_quai9",
+      "track:t_emma"
+     ],
+     "reaction": {
+      "gesture": "She touches her phone, then lets go of it.",
+      "text": "We talked, yes. Two minutes. It was private, it was about the collective. I don't see why I should have to explain myself to you!"
+     },
+     "otherwise": {
+      "gesture": "She tilts her head.",
+      "text": "Nothing unusual in there. We write to each other every day."
+     },
+     "unchallenged": {
+      "gesture": "She straightens a page.",
+      "text": "He was in a hurry, as always."
+     }
+    },
+    {
+     "id": "s_emma_3",
+     "statement": {
+      "gesture": "She opens her folder.",
+      "text": "Lumen's accounts are kept to the cent. If something was bothering Alex, it wasn't that."
+     },
+     "pieces": [
+      "mail:mail_comptable",
+      "note:n_lumen",
+      "photo:p_invoice",
+      "photoInfo:p_invoice",
+      "browser:w08",
+      "message:m_c_emma_020"
+     ],
+     "reaction": {
+      "gesture": "She snaps the folder shut.",
+      "text": "Some papers were missing. I was looking for them. I was going to explain everything to him, I just needed a little time!"
+     },
+     "otherwise": {
+      "gesture": "She turns a page.",
+      "text": "I can leave you a copy, if you like. Everything is in order."
+     },
+     "unchallenged": {
+      "gesture": "She taps the cover.",
+      "text": "I've been doing this for six years. Unpaid."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up and gathers her papers.",
+    "text": "I don't feel well. I won't say anything more without a lawyer."
+   },
+   "closing": {
+    "gesture": "She hugs the folder to her chest.",
+    "text": "I did things for this collective that no one knows about. No one ever said thank you."
+   },
+   "afterwards": {
+    "full": "After the verdict, Emma told everything: the fake invoices, the meeting, Alex's fall, and her escape on foot through the harbor district.",
+    "partial": "After the verdict, Emma admitted the invoices and the meeting. About Alex's fall, she said: \"I don't know anymore.\"",
+    "silent": "Emma admitted nothing. Your evidence spoke for her."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "press",
+    "from": "Harbor Courier",
+    "title": "Man missing since Le Levant found alive",
+    "text": "Alex M., 26, had been waiting for help since Saturday night in a warehouse on Pier 9. Someone close to him is being questioned."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, Alex's mother",
+    "text": "He opened his eyes. He asked me for his phone. I laughed, I cried, I don't know in what order anymore."
+   },
+   {
+    "kind": "message",
+    "from": "Inès",
+    "text": "We closed the Levantins group. We opened another one. He's in it, and he answers."
+   },
+   {
+    "kind": "message",
+    "from": "Alex",
+    "text": "I heard someone read my entire phone. That's super embarrassing. Thank you."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Harbor Courier",
+    "title": "Found alive, and still no explanation",
+    "text": "Alex M., 26, was found in a warehouse on Pier 9. The person charged is not answering any questions."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, Alex's mother",
+    "text": "He's alive, that's all I was asking for. But he wants to know why, and I have nothing to tell him."
+   },
+   {
+    "kind": "message",
+    "from": "Lucas",
+    "text": "I wrote to her. She read it. She didn't reply."
+   },
+   {
+    "kind": "message",
+    "from": "Alex",
+    "text": "I just wish she'd said it. Once."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Harbor Courier",
+    "title": "Alex M. disappearance: one person released",
+    "text": "Questioned all night, they walked out free in the morning. The search continues in the harbor."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, Alex's mother",
+    "text": "They told me it wasn't the right person. I don't blame you. But he's still out there."
+   },
+   {
+    "kind": "message",
+    "from": "Inès",
+    "text": "Alex didn't talk much. But he wrote everything down. Really everything."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Evidence Office",
+    "text": "Mr. Moreau's phone has gone to the lab. Another team takes over the case on Monday."
+   },
+   {
+    "kind": "message",
+    "from": "Nathalie, Alex's mother",
+    "text": "A new policeman called me. He made me spell his name. I understood they were starting from scratch."
+   },
+   {
+    "kind": "press",
+    "from": "Harbor Courier",
+    "title": "Port of Marseille: second night without news",
+    "text": "Alex M.'s friends put up posters all the way to the ring road. No one knows where he was going when he left the bar."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 7,
+   "audio": "end_001_ok",
+   "text": "It's Lacaze. His mother called me back. This time, I knew what to tell her. Go home and sleep."
+  },
+  "lacazeFailed": {
+   "seconds": 7,
+   "audio": "end_001_ko",
+   "text": "It's Lacaze. We're not there yet. I've kept the phone on my desk. Come back, I'll leave the light on."
+  }
+ }
+}

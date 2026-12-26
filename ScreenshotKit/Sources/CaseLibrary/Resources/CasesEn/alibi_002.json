@@ -1,0 +1,910 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_002",
+ "number": 102,
+ "mode": "alibi",
+ "title": "THE LAST METRO",
+ "tagline": "A fight at 01:10. He says he was almost asleep.",
+ "synopsis": [
+  "Night of Friday, October 23 to Saturday, October 24, 01:10, rue Masséna, in Lille: Dylan Maes gets punched outside a bar. A witness describes a tall man in a khaki jacket.",
+  "Léo Vandamme, 28, a developer, was at the bar earlier that evening and argued there with Dylan over money. He claims he took the last metro and was home before 1:00.",
+  "His phone is on your desk. Is he telling the truth?"
+ ],
+ "objective": "Check Léo's alibi: was he home, in Villeneuve-d'Ascq, between 00:30 and 01:30?",
+ "opening": {
+  "message": "m2_g13",
+  "excerpt": "The police called me this morning. They were asking who'd gotten into it with Dylan…"
+ },
+ "difficulty": 1,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2026-10-24 11:30",
+ "claim": {
+  "person": "me",
+  "statement": "\"I left rue Masséna around a quarter past midnight. I took the last metro at République–Beaux-Arts. At 1:00, I was home, in Villeneuve-d'Ascq.\"",
+  "place": "Last metro (line 1), then home, in the Triolo neighborhood of Villeneuve-d'Ascq",
+  "from": "2026-10-24 00:30",
+  "to": "2026-10-24 01:30"
+ },
+ "minimalPath": [
+  "e_rame",
+  "e_trajet"
+ ],
+ "dossier": {
+  "category": "ALIBI CHECK",
+  "city": "Lille",
+  "place": "Rue Masséna — outside a bar",
+  "subject": "Léo Vandamme",
+  "subjectLabel": "DECLARANT",
+  "subjectAge": 28,
+  "subjectContact": "me",
+  "rating": 2
+ },
+ "devices": [
+  {
+   "id": "d_leo",
+   "label": "Léo's phone",
+   "model": "iPhone 13",
+   "wallpaper": "ice",
+   "batteryPercent": 14,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Léo Vandamme",
+     "phone": "+33 6 51 27 84 30",
+     "relation": "Me",
+     "email": "leo.vandamme@mailo.fr",
+     "birthday": "09/05/1998",
+     "avatarHue": 0.62,
+     "isOwner": true
+    },
+    {
+     "id": "robin",
+     "name": "Robin Delcourt",
+     "phone": "+33 6 88 14 52 07",
+     "relation": "Roommate",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "warren",
+     "name": "Warren Lefebvre",
+     "phone": "+33 6 37 60 91 25",
+     "relation": "Buddy",
+     "avatarHue": 0.27
+    },
+    {
+     "id": "kenza",
+     "name": "Kenza Amrani",
+     "phone": "+33 7 45 03 68 19",
+     "relation": "Buddy",
+     "avatarHue": 0.88
+    },
+    {
+     "id": "dylan",
+     "name": "Dylan Maes",
+     "phone": "+33 6 70 22 49 81",
+     "relation": "Former roommate",
+     "avatarHue": 0.41
+    },
+    {
+     "id": "lucie",
+     "name": "Lucie Vandamme",
+     "phone": "+33 6 13 97 26 44",
+     "relation": "Sister",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "papa",
+     "name": "Dad",
+     "phone": "+33 6 09 58 31 72",
+     "relation": "Father",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "anouk",
+     "name": "Anouk Deschamps",
+     "phone": "+33 6 62 40 17 93",
+     "relation": "Coworker",
+     "email": "anouk.deschamps@studio-numa.fr",
+     "avatarHue": 0.19
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c2_massena",
+     "title": "Masséna Friday 🍻",
+     "participants": [
+      "warren",
+      "kenza",
+      "dylan"
+     ],
+     "messages": [
+      {
+       "id": "m2_g01",
+       "from": "warren",
+       "at": "2026-10-22 18:30",
+       "text": "Masséna Friday?"
+      },
+      {
+       "id": "m2_g02",
+       "from": "kenza",
+       "at": "2026-10-22 18:41",
+       "text": "So in"
+      },
+      {
+       "id": "m2_g03",
+       "from": "me",
+       "at": "2026-10-22 18:44",
+       "text": "Let's go, but I work Saturday morning so not too late"
+      },
+      {
+       "id": "m2_g04",
+       "from": "dylan",
+       "at": "2026-10-22 18:50",
+       "text": "I might stop by"
+      },
+      {
+       "id": "m2_g05",
+       "from": "warren",
+       "at": "2026-10-23 21:05",
+       "text": "We're in the back, left of the bar"
+      },
+      {
+       "id": "m2_g06",
+       "from": "me",
+       "at": "2026-10-23 21:20",
+       "text": "There in 5"
+      },
+      {
+       "id": "m2_g07",
+       "from": "me",
+       "at": "2026-10-24 00:14",
+       "text": "Heading home guys, last metro. Enjoy the rest of the night"
+      },
+      {
+       "id": "m2_g08",
+       "from": "kenza",
+       "at": "2026-10-24 00:15",
+       "text": "Kisses 🫶"
+      },
+      {
+       "id": "m2_g_0115",
+       "from": "warren",
+       "at": "2026-10-24 01:15",
+       "text": "It's going crazy outside the bar 😳",
+       "photo": "p2_rue"
+      },
+      {
+       "id": "m2_g09",
+       "from": "kenza",
+       "at": "2026-10-24 01:18",
+       "text": "Dylan got punched, the bouncers called an ambulance"
+      },
+      {
+       "id": "m2_g10",
+       "from": "warren",
+       "at": "2026-10-24 01:24",
+       "text": "Léo were you still there?"
+      },
+      {
+       "id": "m2_g11",
+       "from": "me",
+       "at": "2026-10-24 01:31",
+       "text": "No I've been home since 1. Is he ok??"
+      },
+      {
+       "id": "m2_g12",
+       "from": "kenza",
+       "at": "2026-10-24 01:33",
+       "text": "His nose is bleeding but he's ok, he's going home with his sister"
+      },
+      {
+       "id": "m2_g13",
+       "from": "warren",
+       "at": "2026-10-24 09:50",
+       "text": "The police called me this morning. They were asking who'd gotten into it with Dylan… I had to give them your name, sorry"
+      }
+     ]
+    },
+    {
+     "id": "c2_dylan",
+     "participants": [
+      "dylan"
+     ],
+     "messages": [
+      {
+       "id": "m2_d01",
+       "from": "me",
+       "at": "2026-10-12 14:03",
+       "text": "When are you giving me back the €200? It's been two months"
+      },
+      {
+       "id": "m2_d02",
+       "from": "dylan",
+       "at": "2026-10-12 19:40",
+       "text": "end of the month i promise"
+      },
+      {
+       "id": "m2_d_2352",
+       "from": "dylan",
+       "at": "2026-10-23 23:52",
+       "text": "Stop talking to me about that in front of everybody"
+      },
+      {
+       "id": "m2_d_2355",
+       "from": "me",
+       "at": "2026-10-23 23:55",
+       "text": "Then pay it back. It's simple."
+      }
+     ]
+    },
+    {
+     "id": "c2_robin",
+     "participants": [
+      "robin"
+     ],
+     "messages": [
+      {
+       "id": "m2_r01",
+       "from": "robin",
+       "at": "2026-10-21 19:02",
+       "text": "We're out of detergent"
+      },
+      {
+       "id": "m2_r02",
+       "from": "me",
+       "at": "2026-10-21 19:10",
+       "text": "I'll get some tomorrow"
+      },
+      {
+       "id": "m2_r03",
+       "from": "robin",
+       "at": "2026-10-23 20:30",
+       "text": "I'm going to bed early tonight, don't make too much noise when you get in pls 🙏"
+      },
+      {
+       "id": "m2_r04",
+       "from": "me",
+       "at": "2026-10-23 20:31",
+       "text": "Promise"
+      },
+      {
+       "id": "m2_r_0102",
+       "from": "robin",
+       "at": "2026-10-24 01:02",
+       "text": "Was that you who just knocked the bike over in the hallway? 😑"
+      },
+      {
+       "id": "m2_r_0103",
+       "from": "me",
+       "at": "2026-10-24 01:03",
+       "text": "Yes sry… go back to sleep"
+      },
+      {
+       "id": "m2_r05",
+       "from": "robin",
+       "at": "2026-10-24 08:20",
+       "text": "You left the living room light on"
+      }
+     ]
+    },
+    {
+     "id": "c2_lucie",
+     "participants": [
+      "lucie"
+     ],
+     "messages": [
+      {
+       "id": "m2_l01",
+       "from": "lucie",
+       "at": "2026-10-20 12:00",
+       "text": "You coming to dad's birthday on the 31st?"
+      },
+      {
+       "id": "m2_l02",
+       "from": "me",
+       "at": "2026-10-20 12:30",
+       "text": "Yes of course"
+      },
+      {
+       "id": "m2_l03",
+       "from": "lucie",
+       "at": "2026-10-23 17:40",
+       "text": "Can you pick up the cake on Saturday? I'll send you the address"
+      },
+      {
+       "id": "m2_l04",
+       "from": "me",
+       "at": "2026-10-23 17:52",
+       "text": "Yes after work"
+      }
+     ]
+    },
+    {
+     "id": "c2_papa",
+     "participants": [
+      "papa"
+     ],
+     "messages": [
+      {
+       "id": "m2_p01",
+       "from": "papa",
+       "at": "2026-10-19 09:00",
+       "text": "Did you look into the car inspection?"
+      },
+      {
+       "id": "m2_p02",
+       "from": "me",
+       "at": "2026-10-19 12:15",
+       "text": "Not yet, I'll take care of it this week"
+      },
+      {
+       "id": "m2_p03",
+       "from": "papa",
+       "at": "2026-10-22 20:40",
+       "text": "The garage in Ronchin has an opening Tuesday"
+      },
+      {
+       "id": "m2_p04",
+       "from": "me",
+       "at": "2026-10-22 21:02",
+       "text": "Thanks Dad 👍"
+      }
+     ]
+    },
+    {
+     "id": "c2_anouk",
+     "participants": [
+      "anouk"
+     ],
+     "messages": [
+      {
+       "id": "m2_a01",
+       "from": "anouk",
+       "at": "2026-10-23 16:30",
+       "text": "Are you deploying the update tomorrow morning or Monday?"
+      },
+      {
+       "id": "m2_a02",
+       "from": "me",
+       "at": "2026-10-23 16:34",
+       "text": "Tomorrow 9:00. I'll be at the office"
+      },
+      {
+       "id": "m2_a03",
+       "from": "anouk",
+       "at": "2026-10-24 09:40",
+       "text": "Did it work?"
+      },
+      {
+       "id": "m2_a04",
+       "from": "me",
+       "at": "2026-10-24 10:05",
+       "text": "Yes everything's live. I have to run, the police want to see me"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k2_papa_1022",
+     "contact": "papa",
+     "direction": "outgoing",
+     "at": "2026-10-22 19:00",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k2_anouk_1023",
+     "contact": "anouk",
+     "direction": "incoming",
+     "at": "2026-10-23 11:15",
+     "durationSeconds": 185
+    },
+    {
+     "id": "k2_warren_2118",
+     "contact": "warren",
+     "direction": "incoming",
+     "at": "2026-10-23 21:18",
+     "durationSeconds": 25
+    },
+    {
+     "id": "k2_warren_0120",
+     "contact": "warren",
+     "direction": "missed",
+     "at": "2026-10-24 01:20",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k2_warren_0122",
+     "contact": "warren",
+     "direction": "missed",
+     "at": "2026-10-24 01:22",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k2_kenza_0136",
+     "contact": "kenza",
+     "direction": "outgoing",
+     "at": "2026-10-24 01:36",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k2_lucie_1015",
+     "contact": "lucie",
+     "direction": "incoming",
+     "at": "2026-10-24 10:15",
+     "durationSeconds": 96
+    }
+   ],
+   "places": [
+    {
+     "id": "pl2_home",
+     "name": "Home — Triolo, Villeneuve-d'Ascq",
+     "kind": "home",
+     "x": 0.922,
+     "y": 0.813,
+     "latitude": 50.6171,
+     "longitude": 3.1437
+    },
+    {
+     "id": "pl2_triolo",
+     "name": "Triolo station",
+     "kind": "station",
+     "x": 0.903,
+     "y": 0.771,
+     "latitude": 50.6187,
+     "longitude": 3.1409
+    },
+    {
+     "id": "pl2_massena",
+     "name": "Rue Masséna",
+     "kind": "bar",
+     "x": 0.312,
+     "y": 0.426,
+     "latitude": 50.6318,
+     "longitude": 3.0553
+    },
+    {
+     "id": "pl2_republique",
+     "name": "République–Beaux-Arts station",
+     "kind": "station",
+     "x": 0.363,
+     "y": 0.445,
+     "latitude": 50.6311,
+     "longitude": 3.0627
+    },
+    {
+     "id": "pl2_flandres",
+     "name": "Gare Lille-Flandres station",
+     "kind": "station",
+     "x": 0.418,
+     "y": 0.3,
+     "latitude": 50.6366,
+     "longitude": 3.0706
+    },
+    {
+     "id": "pl2_work",
+     "name": "Office — EuraTechnologies",
+     "kind": "work",
+     "x": 0.073,
+     "y": 0.403,
+     "latitude": 50.6327,
+     "longitude": 3.0206
+    },
+    {
+     "id": "pl2_citadelle",
+     "name": "Citadelle park",
+     "kind": "park",
+     "x": 0.237,
+     "y": 0.176,
+     "latitude": 50.6413,
+     "longitude": 3.0443,
+     "revealedBy": [
+      "photo:p2_citadelle"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t2_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp2_01",
+       "at": "2026-10-11 10:50",
+       "place": "pl2_citadelle"
+      },
+      {
+       "id": "tp2_02",
+       "at": "2026-10-23 09:05",
+       "place": "pl2_work"
+      },
+      {
+       "id": "tp2_03",
+       "at": "2026-10-23 21:24",
+       "place": "pl2_massena"
+      },
+      {
+       "id": "tp2_04",
+       "at": "2026-10-24 00:21",
+       "place": "pl2_massena",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp2_05",
+       "at": "2026-10-24 00:29",
+       "place": "pl2_republique"
+      },
+      {
+       "id": "tp2_06",
+       "at": "2026-10-24 00:36",
+       "place": "pl2_flandres"
+      },
+      {
+       "id": "tp2_07",
+       "at": "2026-10-24 00:52",
+       "place": "pl2_triolo"
+      },
+      {
+       "id": "tp2_08",
+       "at": "2026-10-24 00:58",
+       "place": "pl2_home"
+      },
+      {
+       "id": "tp2_09",
+       "at": "2026-10-24 08:48",
+       "place": "pl2_work"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p2_citadelle",
+     "takenAt": "2026-10-11 11:00",
+     "source": "camera",
+     "place": "Lille — Citadelle park",
+     "device": "iPhone 13",
+     "scene": "park",
+     "caption": "A path in Citadelle park covered in dead leaves.",
+     "details": "A Sunday morning. Yellow leaves, an empty bench."
+    },
+    {
+     "id": "p2_code",
+     "takenAt": "2026-10-20 16:45",
+     "source": "camera",
+     "place": "Lille — EuraTechnologies",
+     "device": "iPhone 13",
+     "scene": "laptop",
+     "caption": "A computer screen full of code, a mug next to it.",
+     "details": "Office photo, nothing special."
+    },
+    {
+     "id": "p2_virement",
+     "takenAt": "2026-10-22 12:05",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "style": "screenshot",
+     "caption": "Screenshot: a €200 transfer.",
+     "details": "Screenshot of the banking app.",
+     "lines": [
+      "Transfer sent",
+      "€200.00 — Dylan Maes",
+      "08/14/2026 — \"helping out\""
+     ]
+    },
+    {
+     "id": "p2_pintes",
+     "takenAt": "2026-10-23 22:10",
+     "source": "camera",
+     "place": "Lille — rue Masséna",
+     "device": "iPhone 13",
+     "scene": "bar",
+     "style": "night",
+     "caption": "Two pints sitting on a wooden bar.",
+     "details": "Metadata: 10/23/2026, 22:10, rue Masséna. Orange light from the bar."
+    },
+    {
+     "id": "p2_rame",
+     "takenAt": "2026-10-24 00:39",
+     "source": "camera",
+     "place": "Lille — metro line 1, Gare Lille-Flandres",
+     "device": "iPhone 13",
+     "scene": "metro",
+     "caption": "The inside of an almost empty metro car.",
+     "details": "Metadata: 10/24/2026, 00:39, metro line 1 — Gare Lille-Flandres. Taken with this iPhone. Empty seats, the doors have just closed."
+    },
+    {
+     "id": "p2_rue",
+     "takenAt": "2026-10-24 01:14",
+     "source": "received",
+     "from": "warren",
+     "receivedAt": "2026-10-24 01:15",
+     "place": "Lille — rue Masséna",
+     "device": "Galaxy S23",
+     "scene": "street_night",
+     "style": "night",
+     "caption": "Rue Masséna at night, a crowd outside a bar, flashing lights in the distance.",
+     "details": "Received from Warren at 01:15. Taken at 01:14 with a Galaxy S23 — not with this phone."
+    },
+    {
+     "id": "p2_scr_pizza",
+     "takenAt": "2026-10-15 20:12",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a delivery on its way.",
+     "details": "Thursday night's dinner.",
+     "lines": [
+      "Your order is on its way",
+      "2 pizzas",
+      "Estimated arrival: 20:35"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 13"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal2_foot",
+     "start": "2026-10-21 20:00",
+     "end": "2026-10-21 21:00",
+     "title": "Indoor soccer",
+     "location": "Villeneuve-d'Ascq sports hall"
+    },
+    {
+     "id": "cal2_deploy",
+     "start": "2026-10-24 09:00",
+     "end": "2026-10-24 10:00",
+     "title": "v2.4 release",
+     "location": "EuraTechnologies"
+    },
+    {
+     "id": "cal2_anniv",
+     "start": "2026-10-31 12:00",
+     "title": "Dad's birthday",
+     "allDay": true
+    }
+   ],
+   "notes": [
+    {
+     "id": "n2_samedi",
+     "title": "Saturday",
+     "createdAt": "2026-10-22 22:00",
+     "modifiedAt": "2026-10-23 18:05",
+     "body": "- release 9:00\n- pick up the cake (Lucie)\n- fix the bike light\n- detergent!!"
+    },
+    {
+     "id": "n2_dylan",
+     "title": "Dylan loan",
+     "createdAt": "2026-08-14 20:12",
+     "modifiedAt": "2026-10-12 14:05",
+     "body": "€200 on 08/14.\nHe was supposed to pay it back end of September.\n10/12: reminded him."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml2_foot",
+     "folder": "inbox",
+     "fromName": "Villeneuve-d'Ascq sports hall",
+     "fromAddress": "reservations@halle-va.fr",
+     "to": "leo.vandamme@mailo.fr",
+     "at": "2026-10-19 10:12",
+     "subject": "Booking confirmed — Wednesday 10/21, 20:00",
+     "body": "Your indoor soccer slot is confirmed: field 2, Wednesday, October 21, 20:00–21:00."
+    },
+    {
+     "id": "ml2_deploy",
+     "folder": "inbox",
+     "fromName": "Anouk Deschamps",
+     "fromAddress": "anouk.deschamps@studio-numa.fr",
+     "to": "leo.vandamme@mailo.fr",
+     "at": "2026-10-23 16:20",
+     "subject": "v2.4 — checklist",
+     "body": "Attached is the checklist for the release. Nothing blocking.",
+     "attachments": [
+      "checklist_v2-4.pdf"
+     ]
+    }
+   ],
+   "browser": [
+    {
+     "id": "b2_velo",
+     "at": "2026-10-20 21:40",
+     "kind": "search",
+     "text": "fix dangling bike light"
+    },
+    {
+     "id": "b2_metro",
+     "at": "2026-10-24 00:12",
+     "kind": "search",
+     "text": "last metro line 1 Lille friday"
+    },
+    {
+     "id": "b2_horaires",
+     "at": "2026-10-24 00:13",
+     "kind": "visit",
+     "text": "Metro line 1 — night schedule",
+     "url": "https://www.horaires-metro-lille.fr/ligne-1",
+     "summary": "Line 1, toward 4 Cantons: last departures from République–Beaux-Arts around 00:30 on Fridays."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv2_warren",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "level": "important",
+     "title": "Masséna Friday 🍻",
+     "body": "Warren: The cops are going to look at the bar's video. If you weren't there, you've got nothing to worry about",
+     "conversation": "c2_massena",
+     "message": {
+      "id": "m2_live_warren",
+      "from": "warren",
+      "at": "2026-10-24 11:31",
+      "text": "The cops are going to look at the bar's video. If you weren't there, you've got nothing to worry about"
+     },
+     "opens": "message:m2_live_warren"
+    },
+    {
+     "id": "lv2_lucie",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "level": "normal",
+     "title": "Missed call",
+     "body": "Lucie Vandamme",
+     "call": {
+      "id": "k2_live_lucie",
+      "contact": "lucie",
+      "direction": "missed",
+      "at": "2026-10-24 11:33",
+      "durationSeconds": 0
+     },
+     "opens": "call:k2_live_lucie"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_leo",
+   "contact": "me",
+   "role": "Declarant — developer, Dylan's former roommate",
+   "age": 28,
+   "address": "Triolo neighborhood, Villeneuve-d'Ascq",
+   "statement": "\"I left rue Masséna around a quarter past midnight. I took the last metro at République–Beaux-Arts. At 1:00, I was home, in Villeneuve-d'Ascq.\"",
+   "verdict": "Léo is telling the truth. He leaves rue Masséna at 00:21, photographs an almost empty metro car at 00:39 at Gare Lille-Flandres, and his phone is at Triolo at 00:52, at his home at 00:58. At 01:02, his roommate hears him knock over the bike in the hallway. At 01:10, he was not on rue Masséna: the bar's video showed another man.",
+   "trap": "A photo of rue Masséna taken at 01:14 is in his gallery, and he had argued with Dylan over €200 an hour earlier. But that photo was taken by Warren's phone and simply received at 01:15."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_rame",
+   "title": "The 00:39 metro car",
+   "importance": "key",
+   "suspects": [
+    "s_leo"
+   ],
+   "refs": [
+    "photoInfo:p2_rame"
+   ],
+   "meaning": "Taken with his own phone at 00:39, on metro line 1 at Gare Lille-Flandres, toward Villeneuve-d'Ascq. He really is on the last metro."
+  },
+  {
+   "id": "e_trajet",
+   "title": "The location history",
+   "importance": "key",
+   "suspects": [
+    "s_leo"
+   ],
+   "refs": [
+    "track:t2_me"
+   ],
+   "meaning": "Leaves rue Masséna at 00:21, République–Beaux-Arts at 00:29, Gare Lille-Flandres at 00:36, Triolo at 00:52, home at 00:58. The phone doesn't return to Lille before morning."
+  },
+  {
+   "id": "e_coloc",
+   "title": "\"The bike in the hallway\"",
+   "importance": "key",
+   "suspects": [
+    "s_leo"
+   ],
+   "refs": [
+    "message:m2_r_0102",
+    "message:m2_r_0103"
+   ],
+   "meaning": "At 01:02, Robin hears someone come in and knock over the bike: Léo answers right away. It's not just his phone that came home — it's him."
+  },
+  {
+   "id": "f_photo_rue",
+   "title": "Rue Masséna at 01:14",
+   "importance": "falseLead",
+   "suspects": [
+    "s_leo"
+   ],
+   "refs": [
+    "photoInfo:p2_rue"
+   ],
+   "meaning": "In his gallery, but not his: received from Warren at 01:15, taken with a Galaxy S23. It shows where Warren was, not where Léo was."
+  },
+  {
+   "id": "f_dette",
+   "title": "Dylan's €200",
+   "importance": "falseLead",
+   "suspects": [
+    "s_leo"
+   ],
+   "refs": [
+    "message:m2_d_2352",
+    "message:m2_d_2355"
+   ],
+   "meaning": "A real dispute, and a real reason to be angry. But a motive doesn't place anyone on rue Masséna at 01:10."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Not every photo in the gallery was taken by this phone. Analyze the ones from that night, then open the location history.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_leo",
+  "alibiHolds": true,
+  "headline": "Léo was on the last metro.",
+  "summary": "On the surface, everything accused him. His phone was on its way home to Triolo with him.",
+  "reveal": [
+   {
+    "at": "2026-10-23 23:52",
+    "text": "Argument with Dylan over €200: \"Then pay it back. It's simple.\"",
+    "evidence": "f_dette"
+   },
+   {
+    "at": "2026-10-24 00:21",
+    "text": "The phone leaves rue Masséna",
+    "evidence": "e_trajet"
+   },
+   {
+    "at": "2026-10-24 00:39",
+    "text": "Photo of an almost empty metro car, line 1, Gare Lille-Flandres",
+    "evidence": "e_rame"
+   },
+   {
+    "at": "2026-10-24 00:58",
+    "text": "The phone gets home, at Triolo",
+    "evidence": "e_trajet"
+   },
+   {
+    "at": "2026-10-24 01:02",
+    "text": "Robin: \"Was that you who just knocked the bike over?\" — Léo answers",
+    "evidence": "e_coloc"
+   },
+   {
+    "at": "2026-10-24 01:14",
+    "text": "Rue Masséna, Warren photographs the crowd and sends it to the group",
+    "evidence": "f_photo_rue"
+   }
+  ],
+  "story": [
+   "Léo did argue with Dylan around midnight, over €200 that were never paid back. The whole group saw it, and his is the name Warren gave the police.",
+   "But at 00:21, he left rue Masséna. At 00:39, he photographed the almost empty car of the last metro; at 00:58, his phone was at his home, and at 01:02 his roommate heard him come in.",
+   "The photo of rue Masséna at 01:14 wasn't his: Warren had taken it and sent it to the group. The alibi holds."
+  ]
+ }
+}

@@ -1,0 +1,2758 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "ASSAULT",
+  "city": "Dunkirk",
+  "place": "Quai des Hollandais",
+  "subject": "Justine Deswarte",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 31,
+  "subjectContact": "me",
+  "lastContact": "2027-02-07 23:14"
+ },
+ "schemaVersion": 1,
+ "id": "case_008",
+ "number": 8,
+ "title": "UNDER THE MAKEUP",
+ "tagline": "A carnival night. Nobody recognizes anybody.",
+ "synopsis": [
+  "On Sunday, February 7, carnival night in Dunkirk. At 23:52, a couple finds a woman unconscious at the foot of the quay steps, in a fur coat, her face completely painted. She fell around 23:35, and she wasn't alone.",
+  "In the pocket of the fur coat was this phone. It belongs to Justine Deswarte, 31, a swim instructor. Her family is at the hospital.",
+  "The doctors haven't been able to take her makeup off yet. Her mother gave you the passcode. 12% battery left."
+ ],
+ "objective": "Find out who was with her on the quay, Sunday at 23:35.",
+ "briefing": {
+  "seconds": 15,
+  "audio": "brief_008_lacaze",
+  "text": "It's Lacaze. I questioned eleven witnesses this morning. Two lobsters, a priest, three brides with mustaches. Nobody knows who they were talking to. Neither do I, come to think of it. Start with the phone. At least it's not in costume."
+ },
+ "opening": {
+  "message": "m_noe_personne"
+ },
+ "relative": {
+  "name": "Annick Deswarte",
+  "relation": "Justine's mother",
+  "contact": "maman",
+  "afterSeconds": 45,
+  "intro": "Hello, I'm Justine's mom. I'm right next to her, I'm not allowed to turn on the light. Write to me, it keeps my hands busy.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "They gave me her clothes in a bag. There's a wedding dress. She'd told me a sailor shirt. Do you understand it?",
+    "accepts": [
+     "message:m_maud_fourrure",
+     "photo:p_masques",
+     "photoInfo:p_masques",
+     "note:n8_costume",
+     "message:m_noe_mariniere",
+     "message:m_maud_mariee"
+    ],
+    "reaction": "Maud was the one with the dress? And my mother's fur coat?… Wait. Wait, I'm looking at her hands.",
+    "otherwise": "No, I mean the costume. Who was wearing what, on Sunday?"
+   },
+   {
+    "id": "rq2",
+    "text": "That tattoo is bothering me. My daughter faints at the sight of a safety pin. Have you seen her wrists anywhere?",
+    "accepts": [
+     "photoInfo:p_poignet",
+     "photo:p_poignet",
+     "message:m_ju_aiguille",
+     "message:m_maud_pommes"
+    ],
+    "reaction": "So… this isn't my daughter? Whose hand have I been holding since midnight?",
+    "otherwise": "I'm looking for a photo of her hand, or something she might have written about needles."
+   },
+   {
+    "id": "rq3",
+    "text": "Maud hasn't been well for weeks. Did she say something to Justine?",
+    "accepts": [
+     "message:m_maud_voiture",
+     "message:m_maud_attendu",
+     "message:m_maud_voice",
+     "calendar:c8_maud"
+    ],
+    "reaction": "Last year, after the parade… Maud never came to eat at the house again after that. I thought it was my cooking.",
+    "otherwise": "I was thinking of the messages between the two of them, last week."
+   },
+   {
+    "id": "rq4",
+    "text": "A gentleman called me last week, about the car. What did he want with my daughter?",
+    "accepts": [
+     "message:m_yohan_pere",
+     "message:m_yohan_payer",
+     "message:m_yoh_phare",
+     "browser:w8_appel",
+     "note:n8_voiture"
+    ],
+    "reaction": "My God. A man run over. And nobody told me anything. They're always protecting me, in this family.",
+    "otherwise": "He was talking about a headlight and his father. Don't you have anything on that?"
+   }
+  ],
+  "closing": "I'm staying with her. Daughter or no daughter, someone has to hold her hand."
+ },
+ "firstLead": "On Sunday night, everyone was in costume. Start by finding out who was wearing what.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-02-08 07:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m_maman_001",
+       "from": "maman",
+       "at": "2027-01-24 18:02",
+       "text": "Are you eating here on Sunday? I made too much waterzooi"
+      },
+      {
+       "id": "m_maman_002",
+       "from": "me",
+       "at": "2027-01-24 18:09",
+       "text": "You always make too much waterzooi. I'm coming."
+      },
+      {
+       "id": "m_maman_003",
+       "from": "maman",
+       "at": "2027-01-30 11:15",
+       "text": "Did you get your blood test?"
+      },
+      {
+       "id": "m_maman_004",
+       "from": "me",
+       "at": "2027-01-30 11:20",
+       "text": "No"
+      },
+      {
+       "id": "m_maman_005",
+       "from": "maman",
+       "at": "2027-01-30 11:20",
+       "text": "Justine."
+      },
+      {
+       "id": "m_ju_ramasser",
+       "from": "me",
+       "at": "2027-01-30 11:22",
+       "text": "Mom you KNOW. Last time I broke the nurse's chair when I went down"
+      },
+      {
+       "id": "m_maman_007",
+       "from": "maman",
+       "at": "2027-02-07 12:05",
+       "text": "Wear tights under your dress, it's going to freeze"
+      },
+      {
+       "id": "m_maman_008",
+       "from": "me",
+       "at": "2027-02-07 12:07",
+       "text": "I'm in a sailor shirt, Mom. With two sweaters."
+      },
+      {
+       "id": "m_maman_009",
+       "from": "maman",
+       "at": "2027-02-07 12:08",
+       "text": "And take Grandma Irène's fur coat, that's what it's for"
+      },
+      {
+       "id": "m_maman_010",
+       "from": "maman",
+       "at": "2027-02-08 00:12",
+       "text": "Sweetheart the hospital is calling me, I don't understand what they're saying, where are you",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_famille",
+     "participants": [
+      "maman",
+      "quentin"
+     ],
+     "messages": [
+      {
+       "id": "m_famille_001",
+       "from": "quentin",
+       "at": "2027-01-17 19:30",
+       "text": "who took my drill"
+      },
+      {
+       "id": "m_famille_002",
+       "from": "me",
+       "at": "2027-01-17 19:34",
+       "text": "You did, in 2024, at my place."
+      },
+      {
+       "id": "m_famille_003",
+       "from": "maman",
+       "at": "2027-01-17 19:35",
+       "text": "No fighting before dessert"
+      },
+      {
+       "id": "m_famille_004",
+       "from": "maman",
+       "at": "2027-02-06 20:10",
+       "text": "Tomorrow night nobody drives. NOBODY. There's the shuttle."
+      },
+      {
+       "id": "m_famille_005",
+       "from": "quentin",
+       "at": "2027-02-06 20:15",
+       "text": "yes mom"
+      },
+      {
+       "id": "m_famille_006",
+       "from": "me",
+       "at": "2027-02-06 20:16",
+       "text": "Yes Mom"
+      },
+      {
+       "id": "m_famille_007",
+       "from": "maman",
+       "at": "2027-02-07 16:20",
+       "text": "I'm watching you go by from the balcony!! I don't recognize anyone, it's wonderful"
+      },
+      {
+       "id": "m_fam_rentre",
+       "from": "quentin",
+       "at": "2027-02-07 21:06",
+       "text": "heading home girls, i work at 5. have fun"
+      },
+      {
+       "id": "m_famille_009",
+       "from": "maman",
+       "at": "2027-02-07 21:08",
+       "text": "Good night, big guy"
+      },
+      {
+       "id": "m_famille_010",
+       "from": "maman",
+       "at": "2027-02-08 00:31",
+       "text": "Quentin answer me. Justine is in the hospital, she fell at the quay",
+       "unread": true
+      },
+      {
+       "id": "m_fam_dormais",
+       "from": "quentin",
+       "at": "2027-02-08 01:20",
+       "text": "sorry mom i've been asleep since 21:30, i'm coming",
+       "unread": true
+      },
+      {
+       "id": "m_fam_tatouage",
+       "from": "maman",
+       "at": "2027-02-08 01:38",
+       "text": "They let me hold her hand for two minutes. She's still all painted, I could only see her fingers. Since when does she have a tattoo on her wrist?",
+       "unread": true
+      },
+      {
+       "id": "m_fam_ete",
+       "from": "quentin",
+       "at": "2027-02-08 01:41",
+       "text": "she got it this summer. she was scared to tell you",
+       "unread": true
+      },
+      {
+       "id": "m_famille_014",
+       "from": "maman",
+       "at": "2027-02-08 01:42",
+       "text": "My little girl. As if I would have been angry.",
+       "unread": true
+      }
+     ],
+     "title": "The Deswartes 🏠"
+    },
+    {
+     "id": "c_quentin",
+     "participants": [
+      "quentin"
+     ],
+     "messages": [
+      {
+       "id": "m_q_plot",
+       "from": "quentin",
+       "at": "2026-02-16 08:12",
+       "text": "i brought your car back. i hit a bollard last night on the way home, the headlight took a beating. i'll fix it at the shop, you don't pay a thing"
+      },
+      {
+       "id": "m_quentin_002",
+       "from": "me",
+       "at": "2026-02-16 08:40",
+       "text": "You drove after the parade???"
+      },
+      {
+       "id": "m_quentin_003",
+       "from": "quentin",
+       "at": "2026-02-16 08:44",
+       "text": "300 m. to bring it closer. relax"
+      },
+      {
+       "id": "m_quentin_004",
+       "from": "me",
+       "at": "2026-02-16 08:47",
+       "text": "You're a pain. Thanks for the headlight."
+      },
+      {
+       "id": "m_quentin_005",
+       "from": "quentin",
+       "at": "2026-05-10 14:00",
+       "text": "can you lend me 50 bucks"
+      },
+      {
+       "id": "m_quentin_006",
+       "from": "me",
+       "at": "2026-05-10 14:03",
+       "text": "Are you giving me back the 50 from April?"
+      },
+      {
+       "id": "m_quentin_007",
+       "from": "quentin",
+       "at": "2026-05-10 14:04",
+       "text": "forget it"
+      },
+      {
+       "id": "m_quentin_008",
+       "from": "quentin",
+       "at": "2026-07-21 19:12",
+       "text": "is Maud coming saturday?"
+      },
+      {
+       "id": "m_quentin_009",
+       "from": "me",
+       "at": "2026-07-21 19:20",
+       "text": "Yes why"
+      },
+      {
+       "id": "m_quentin_010",
+       "from": "quentin",
+       "at": "2026-07-21 19:21",
+       "text": "just wondering"
+      },
+      {
+       "id": "m_quentin_011",
+       "from": "me",
+       "at": "2026-07-21 19:30",
+       "text": "You two haven't talked since carnival, what's your problem"
+      },
+      {
+       "id": "m_quentin_012",
+       "from": "quentin",
+       "at": "2026-07-21 19:41",
+       "text": "no problem"
+      },
+      {
+       "id": "m_quentin_013",
+       "from": "me",
+       "at": "2026-08-14 12:10",
+       "text": "Happy belated birthday to your van"
+      },
+      {
+       "id": "m_quentin_014",
+       "from": "quentin",
+       "at": "2026-08-14 12:11",
+       "text": "300,000 km. it cries a little on the hills"
+      },
+      {
+       "id": "m_quentin_015",
+       "from": "me",
+       "at": "2026-08-14 12:12",
+       "text": "There are no hills here"
+      },
+      {
+       "id": "m_quentin_016",
+       "from": "quentin",
+       "at": "2026-08-14 12:13",
+       "text": "it cries anyway"
+      },
+      {
+       "id": "m_quentin_017",
+       "from": "quentin",
+       "at": "2026-10-03 10:10",
+       "text": "your car passed inspection"
+      },
+      {
+       "id": "m_quentin_018",
+       "from": "me",
+       "at": "2026-10-03 10:15",
+       "text": "You're the best half brother on the street."
+      },
+      {
+       "id": "m_quentin_019",
+       "from": "quentin",
+       "at": "2026-10-03 10:16",
+       "text": "i'm the only one on the street"
+      },
+      {
+       "id": "m_quentin_020",
+       "from": "quentin",
+       "at": "2026-12-24 17:55",
+       "text": "i got nothing for mom"
+      },
+      {
+       "id": "m_quentin_021",
+       "from": "me",
+       "at": "2026-12-24 17:56",
+       "text": "I put your name on my card. Like every year."
+      },
+      {
+       "id": "m_quentin_022",
+       "from": "quentin",
+       "at": "2026-12-24 17:57",
+       "text": "❤️"
+      },
+      {
+       "id": "m_ju_sang",
+       "from": "me",
+       "at": "2027-01-12 12:30",
+       "text": "Will you come with me to the blood test? I need someone to pick me up off the floor"
+      },
+      {
+       "id": "m_quentin_024",
+       "from": "quentin",
+       "at": "2027-01-12 12:36",
+       "text": "lmao no. last time you threw up on my shoes"
+      },
+      {
+       "id": "m_quentin_025",
+       "from": "quentin",
+       "at": "2027-01-28 18:20",
+       "text": "seen Maud lately?"
+      },
+      {
+       "id": "m_quentin_026",
+       "from": "me",
+       "at": "2027-01-28 18:31",
+       "text": "This morning. Why?"
+      },
+      {
+       "id": "m_q_pasbien",
+       "from": "quentin",
+       "at": "2027-01-28 18:33",
+       "text": "she doesn't look great that's all"
+      },
+      {
+       "id": "m_q_untruc",
+       "from": "quentin",
+       "at": "2027-02-05 22:03",
+       "text": "did Maud tell you about something?"
+      },
+      {
+       "id": "m_quentin_029",
+       "from": "me",
+       "at": "2027-02-05 22:20",
+       "text": "She wants to talk to me on Sunday. Do you know what about?"
+      },
+      {
+       "id": "m_quentin_030",
+       "from": "quentin",
+       "at": "2027-02-05 22:21",
+       "text": "no idea. she makes a drama out of everything"
+      }
+     ]
+    },
+    {
+     "id": "c_maud",
+     "participants": [
+      "maud"
+     ],
+     "messages": [
+      {
+       "id": "m_maud_001",
+       "from": "maud",
+       "at": "2026-07-18 11:02",
+       "text": "IT'S DONE 🐦 look how pretty it is"
+      },
+      {
+       "id": "m_maud_002",
+       "from": "me",
+       "at": "2026-07-18 11:05",
+       "text": "Don't show the needle don't show the needle"
+      },
+      {
+       "id": "m_maud_pommes",
+       "from": "maud",
+       "at": "2026-07-18 11:06",
+       "text": "Ju you were sitting next to me and you passed out. Because of MY tattoo"
+      },
+      {
+       "id": "m_maud_004",
+       "from": "me",
+       "at": "2026-07-18 11:08",
+       "text": "I maintain that the floor was soft."
+      },
+      {
+       "id": "m_maud_005",
+       "from": "maud",
+       "at": "2027-01-19 20:40",
+       "text": "have you ever kept something too long?"
+      },
+      {
+       "id": "m_maud_006",
+       "from": "me",
+       "at": "2027-01-19 20:44",
+       "text": "A yogurt?"
+      },
+      {
+       "id": "m_maud_007",
+       "from": "maud",
+       "at": "2027-01-19 20:45",
+       "text": "yeah that's it. a yogurt"
+      },
+      {
+       "id": "m_ju_aiguille",
+       "from": "me",
+       "at": "2027-02-02 21:30",
+       "text": "I flunked my blood test again. Never a needle in this arm, never in my life"
+      },
+      {
+       "id": "m_maud_009",
+       "from": "maud",
+       "at": "2027-02-02 21:33",
+       "text": "you'll die in good health and with no proof"
+      },
+      {
+       "id": "m_maud_voiture",
+       "from": "maud",
+       "at": "2027-02-04 22:48",
+       "text": "Ju i need to talk to you. about last year, after the parade. it's about your car"
+      },
+      {
+       "id": "m_maud_011",
+       "from": "me",
+       "at": "2027-02-04 22:50",
+       "text": "My car??? the bollard?"
+      },
+      {
+       "id": "m_maud_attendu",
+       "from": "maud",
+       "at": "2027-02-04 22:52",
+       "text": "not by text. sunday, when it's just the two of us. i've waited too long"
+      },
+      {
+       "id": "m_maud_013",
+       "from": "me",
+       "at": "2027-02-04 22:53",
+       "text": "You're scaring me."
+      },
+      {
+       "id": "m_maud_mariee",
+       "from": "maud",
+       "at": "2027-02-07 14:10",
+       "text": "i'm going as a bride. a 6-foot bride with a mustache"
+      },
+      {
+       "id": "m_maud_015",
+       "from": "me",
+       "at": "2027-02-07 14:12",
+       "text": "Gorgeous. Finally someone's going to marry you."
+      },
+      {
+       "id": "m_maud_voice",
+       "from": "maud",
+       "at": "2027-02-07 21:40",
+       "text": "Ju, it's me, I'm ten yards away from you, but it's too loud. Later on, you hear me out to the end, okay? Even if you hate me after. That's it. All right, I'm going back to dance.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_008_maud",
+        "tone": "elle crie un peu, puis elle devient grave"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_filles",
+     "participants": [
+      "maud",
+      "noemie8",
+      "coralie"
+     ],
+     "messages": [
+      {
+       "id": "m_filles_001",
+       "from": "noemie8",
+       "at": "2027-01-31 19:00",
+       "text": "7 days to go!! who has white face paint"
+      },
+      {
+       "id": "m_filles_002",
+       "from": "maud",
+       "at": "2027-01-31 19:04",
+       "text": "i have chalkboard paint"
+      },
+      {
+       "id": "m_filles_003",
+       "from": "me",
+       "at": "2027-01-31 19:05",
+       "text": "We're going to end up in the dermatology ER"
+      },
+      {
+       "id": "m_filles_004",
+       "from": "noemie8",
+       "at": "2027-02-07 15:02",
+       "text": "Meet in front of the station. I'm the lobster."
+      },
+      {
+       "id": "m_filles_005",
+       "from": "coralie",
+       "at": "2027-02-07 15:04",
+       "text": "which one of the three lobsters"
+      },
+      {
+       "id": "m_filles_006",
+       "from": "noemie8",
+       "at": "2027-02-07 17:45",
+       "text": "group photo!! can't recognize ANYBODY",
+       "photo": "p_bande"
+      },
+      {
+       "id": "m_cora_passe",
+       "from": "coralie",
+       "at": "2027-02-07 22:10",
+       "text": "Good luck with the rest of it, girls. I'm off to work, some of us don't get special treatment"
+      },
+      {
+       "id": "m_filles_008",
+       "from": "me",
+       "at": "2027-02-07 22:12",
+       "text": "What's that message about, Coralie?"
+      },
+      {
+       "id": "m_cora_poste",
+       "from": "coralie",
+       "at": "2027-02-07 22:13",
+       "text": "you know exactly what. the job"
+      },
+      {
+       "id": "m_filles_010",
+       "from": "noemie8",
+       "at": "2027-02-07 22:38",
+       "text": "the two prettiest ones",
+       "photo": "p_masques"
+      },
+      {
+       "id": "m_maud_fourrure",
+       "from": "maud",
+       "at": "2027-02-07 22:49",
+       "text": "Ju i stole your fur coat, i'm in a dress and i'm freezing. getting some air for ten minutes 😘",
+       "unread": true
+      },
+      {
+       "id": "m_noe_personne",
+       "from": "noemie8",
+       "at": "2027-02-08 00:20",
+       "text": "where are you guys??? i've got nobody's keys",
+       "unread": true
+      },
+      {
+       "id": "m_filles_013",
+       "from": "noemie8",
+       "at": "2027-02-08 00:58",
+       "text": "Maud isn't answering either",
+       "unread": true
+      },
+      {
+       "id": "m_noe_introuvable",
+       "from": "noemie8",
+       "at": "2027-02-08 06:40",
+       "text": "They're telling me it's Ju, at the hospital. And Maud is nowhere, she never went home. I'm losing my mind",
+       "unread": true
+      }
+     ],
+     "title": "The Smoked Herrings 🐟"
+    },
+    {
+     "id": "c_kevin",
+     "participants": [
+      "kevin"
+     ],
+     "messages": [
+      {
+       "id": "m_kev_echarpe",
+       "from": "kevin",
+       "at": "2027-01-09 23:40",
+       "text": "do you still wear my scarf?"
+      },
+      {
+       "id": "m_kevin_002",
+       "from": "me",
+       "at": "2027-01-09 23:52",
+       "text": "I gave it to charity, Kévin. With the rest."
+      },
+      {
+       "id": "m_kev_blond",
+       "from": "kevin",
+       "at": "2027-01-22 01:14",
+       "text": "who's the blond guy in your photo"
+      },
+      {
+       "id": "m_kevin_004",
+       "from": "me",
+       "at": "2027-01-22 09:30",
+       "text": "My student. He's 9."
+      },
+      {
+       "id": "m_kevin_menace",
+       "from": "kevin",
+       "at": "2027-02-07 20:15",
+       "text": "i know you're in a sailor shirt. i saw you. if i run into you tonight with someone i won't answer for anything"
+      },
+      {
+       "id": "m_kevin_006",
+       "from": "me",
+       "at": "2027-02-07 20:22",
+       "text": "Go home."
+      },
+      {
+       "id": "m_kevin_urgences",
+       "from": "kevin",
+       "at": "2027-02-07 23:36",
+       "text": "i broke my ankle climbing down from a lamppost. at the er. happy now?",
+       "photo": "p_urgences",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_yohan",
+     "participants": [
+      "yohan"
+     ],
+     "messages": [
+      {
+       "id": "m_yohan_pere",
+       "from": "yohan",
+       "at": "2027-01-25 18:00",
+       "text": "Hello, I'm Yohan Pruvost. My father is the man who was run over last year, on rue du Leughenaer. I'd like to talk to you about your car."
+      },
+      {
+       "id": "m_yohan_002",
+       "from": "me",
+       "at": "2027-01-25 18:31",
+       "text": "Hello. I'm sorry about your dad. But I don't see the connection?"
+      },
+      {
+       "id": "m_yoh_phare",
+       "from": "yohan",
+       "at": "2027-01-25 18:40",
+       "text": "You have a brand-new headlight and a repainted fender"
+      },
+      {
+       "id": "m_q_plot2",
+       "from": "me",
+       "at": "2027-01-25 18:44",
+       "text": "My brother hit a bollard."
+      },
+      {
+       "id": "m_yohan_005",
+       "from": "yohan",
+       "at": "2027-01-25 18:45",
+       "text": "A bollard."
+      },
+      {
+       "id": "m_yohan_payer",
+       "from": "yohan",
+       "at": "2027-02-06 19:20",
+       "text": "He walks with two canes. Someone in your family is going to pay for this. I'll see it through to the end"
+      },
+      {
+       "id": "m_yohan_007",
+       "from": "me",
+       "at": "2027-02-06 19:31",
+       "text": "If you have proof, go to the police. I want to know too, now."
+      }
+     ]
+    },
+    {
+     "id": "c_piscine",
+     "participants": [
+      "dorothee",
+      "coralie",
+      "sylvain"
+     ],
+     "messages": [
+      {
+       "id": "m_piscine_001",
+       "from": "dorothee",
+       "at": "2027-01-20 09:00",
+       "text": "Reminder: only one permanent position this year. Interviews on February 12."
+      },
+      {
+       "id": "m_piscine_002",
+       "from": "sylvain",
+       "at": "2027-01-20 09:12",
+       "text": "good luck girls"
+      },
+      {
+       "id": "m_piscine_003",
+       "from": "me",
+       "at": "2027-01-20 09:15",
+       "text": "May the best woman win. Or the one who can stand the chlorine."
+      },
+      {
+       "id": "m_piscine_004",
+       "from": "coralie",
+       "at": "2027-02-03 16:20",
+       "text": "who changed my thursday schedule?"
+      },
+      {
+       "id": "m_piscine_005",
+       "from": "dorothee",
+       "at": "2027-02-03 16:24",
+       "text": "I did. Justine is taking the baby swimmers."
+      },
+      {
+       "id": "m_cora_evid",
+       "from": "coralie",
+       "at": "2027-02-03 16:26",
+       "text": "of course"
+      },
+      {
+       "id": "m_piscine_007",
+       "from": "sylvain",
+       "at": "2027-02-05 12:30",
+       "text": "the 25 m pool is at 26 degrees, who touched the heating"
+      },
+      {
+       "id": "m_piscine_008",
+       "from": "me",
+       "at": "2027-02-05 12:33",
+       "text": "Not me, I swim in cold water like the real ones"
+      }
+     ],
+     "title": "Paul-Asseman Pool — staff"
+    },
+    {
+     "id": "c_coralie",
+     "participants": [
+      "coralie"
+     ],
+     "messages": [
+      {
+       "id": "m_cora_quasi",
+       "from": "coralie",
+       "at": "2027-02-01 20:11",
+       "text": "Dorothée told me it was practically yours. Thanks for letting me know"
+      },
+      {
+       "id": "m_coralie_002",
+       "from": "me",
+       "at": "2027-02-01 20:15",
+       "text": "Nothing is settled! I would have known!"
+      },
+      {
+       "id": "m_coralie_003",
+       "from": "coralie",
+       "at": "2027-02-01 20:16",
+       "text": "sure"
+      },
+      {
+       "id": "m_coralie_004",
+       "from": "me",
+       "at": "2027-02-07 21:58",
+       "text": "Can we talk without yelling in front of everyone?"
+      },
+      {
+       "id": "m_cora_navette",
+       "from": "coralie",
+       "at": "2027-02-07 22:15",
+       "text": "I'm taking the 22:30 shuttle, I'm driving until 2:00. I'm sharing my location with you, come yell at me at a stop"
+      }
+     ]
+    },
+    {
+     "id": "c_rolande",
+     "participants": [
+      "rolande"
+     ],
+     "messages": [
+      {
+       "id": "m_rolande_001",
+       "from": "rolande",
+       "at": "2027-01-15 10:00",
+       "text": "HELLO JUSTINE THIS IS AUNT ROLANDE I HAVE A CELL PHONE"
+      },
+      {
+       "id": "m_rolande_002",
+       "from": "me",
+       "at": "2027-01-15 10:04",
+       "text": "WELL DONE AUNTIE. You can turn off the caps"
+      },
+      {
+       "id": "m_rolande_003",
+       "from": "rolande",
+       "at": "2027-01-15 10:20",
+       "text": "NO"
+      },
+      {
+       "id": "m_rolande_cle",
+       "from": "rolande",
+       "at": "2027-02-06 17:00",
+       "text": "IF YOU ARE TIRED TOMORROW THE KEY IS UNDER THE POT. I SLEEP WITHOUT MY EARS"
+      },
+      {
+       "id": "m_rolande_005",
+       "from": "me",
+       "at": "2027-02-06 17:05",
+       "text": "You're the best. I might, it's right nearby."
+      }
+     ]
+    },
+    {
+     "id": "c_nageurs",
+     "participants": [
+      "sylvain",
+      "odette8",
+      "bruno8"
+     ],
+     "messages": [
+      {
+       "id": "m_nageurs_001",
+       "from": "odette8",
+       "at": "2027-01-10 11:40",
+       "text": "6 degrees. I've known worse. In 1987."
+      },
+      {
+       "id": "m_nageurs_002",
+       "from": "bruno8",
+       "at": "2027-01-10 11:44",
+       "text": "i think i lost a toe"
+      },
+      {
+       "id": "m_nageurs_003",
+       "from": "me",
+       "at": "2027-01-10 11:45",
+       "text": "You had ten of them this morning, let's recount."
+      },
+      {
+       "id": "m_nageurs_004",
+       "from": "sylvain",
+       "at": "2027-01-17 09:02",
+       "text": "who's coming? wind from the northeast"
+      },
+      {
+       "id": "m_nageurs_005",
+       "from": "me",
+       "at": "2027-01-17 09:05",
+       "text": "Me."
+      },
+      {
+       "id": "m_nageurs_006",
+       "from": "bruno8",
+       "at": "2027-01-17 09:06",
+       "text": "me but i say it without conviction"
+      },
+      {
+       "id": "m_nageurs_007",
+       "from": "odette8",
+       "at": "2027-01-31 12:10",
+       "text": "First one to put on a wetsuit buys the coffee."
+      },
+      {
+       "id": "m_nageurs_008",
+       "from": "bruno8",
+       "at": "2027-01-31 12:15",
+       "text": "how much is a wetsuit"
+      },
+      {
+       "id": "m_nageurs_009",
+       "from": "sylvain",
+       "at": "2027-02-06 18:20",
+       "text": "no swim tomorrow, it's the parade"
+      },
+      {
+       "id": "m_nageurs_010",
+       "from": "odette8",
+       "at": "2027-02-06 18:24",
+       "text": "I'm going in anyway. In costume."
+      }
+     ],
+     "title": "Malo winter swim ❄️"
+    },
+    {
+     "id": "c_proprio",
+     "participants": [
+      "verhulst"
+     ],
+     "messages": [
+      {
+       "id": "m_proprio_001",
+       "from": "verhulst",
+       "at": "2027-01-12 10:00",
+       "text": "Hello, the plumber is coming Thursday between 8:00 and 18:00."
+      },
+      {
+       "id": "m_proprio_002",
+       "from": "me",
+       "at": "2027-01-12 10:12",
+       "text": "Hello, you wouldn't have anything more specific?"
+      },
+      {
+       "id": "m_proprio_003",
+       "from": "verhulst",
+       "at": "2027-01-12 10:40",
+       "text": "Between 8:00 and 17:00."
+      },
+      {
+       "id": "m_proprio_004",
+       "from": "me",
+       "at": "2027-01-14 17:20",
+       "text": "He came. He said \"ah, yes.\" And he left."
+      },
+      {
+       "id": "m_proprio_005",
+       "from": "verhulst",
+       "at": "2027-01-14 17:45",
+       "text": "That's a good sign."
+      },
+      {
+       "id": "m_proprio_006",
+       "from": "verhulst",
+       "at": "2027-02-03 08:30",
+       "text": "He's coming back Tuesday with the part."
+      }
+     ]
+    },
+    {
+     "id": "c_parents",
+     "participants": [
+      "dorothee",
+      "papa_leon",
+      "maman_ines"
+     ],
+     "messages": [
+      {
+       "id": "m_parents_001",
+       "from": "dorothee",
+       "at": "2027-02-03 17:10",
+       "text": "Hello everyone, Justine will be teaching Thursday's class."
+      },
+      {
+       "id": "m_parents_002",
+       "from": "papa_leon",
+       "at": "2027-02-03 17:22",
+       "text": "Léon eats the plastic ducks, is that normal?"
+      },
+      {
+       "id": "m_parents_003",
+       "from": "me",
+       "at": "2027-02-03 17:25",
+       "text": "He's a gourmet. We'll give him a big one."
+      },
+      {
+       "id": "m_parents_004",
+       "from": "maman_ines",
+       "at": "2027-02-04 12:40",
+       "text": "Inès put her head underwater!!! Thank you Justine"
+      },
+      {
+       "id": "m_parents_005",
+       "from": "me",
+       "at": "2027-02-04 12:44",
+       "text": "She even did it on purpose. Good for her."
+      },
+      {
+       "id": "m_parents_006",
+       "from": "papa_leon",
+       "at": "2027-02-04 12:50",
+       "text": "Léon ate a duck"
+      }
+     ],
+     "title": "Baby swimmers — Thursday"
+    },
+    {
+     "id": "c_noemie",
+     "participants": [
+      "noemie8"
+     ],
+     "messages": [
+      {
+       "id": "m_noemie_001",
+       "from": "noemie8",
+       "at": "2027-01-14 21:00",
+       "text": "movie night?"
+      },
+      {
+       "id": "m_noemie_002",
+       "from": "me",
+       "at": "2027-01-14 21:04",
+       "text": "Nothing with syringes, hospitals or mosquitoes"
+      },
+      {
+       "id": "m_noemie_003",
+       "from": "noemie8",
+       "at": "2027-01-14 21:05",
+       "text": "so a documentary about otters"
+      },
+      {
+       "id": "m_noemie_004",
+       "from": "me",
+       "at": "2027-01-14 21:05",
+       "text": "There you go."
+      },
+      {
+       "id": "m_noemie_005",
+       "from": "noemie8",
+       "at": "2027-02-03 13:10",
+       "text": "don't you think Maud's been weird lately"
+      },
+      {
+       "id": "m_noemie_006",
+       "from": "me",
+       "at": "2027-02-03 13:18",
+       "text": "Yes. She says she kept a yogurt too long"
+      },
+      {
+       "id": "m_noemie_007",
+       "from": "noemie8",
+       "at": "2027-02-03 13:19",
+       "text": "???"
+      },
+      {
+       "id": "m_noe_mariniere",
+       "from": "noemie8",
+       "at": "2027-02-07 22:52",
+       "text": "you left?? i saw a sailor shirt heading off toward rue de l'église",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k8_01",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2027-01-24 18:15",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k8_02",
+     "contact": "maud",
+     "direction": "incoming",
+     "at": "2027-01-28 19:02",
+     "durationSeconds": 1120
+    },
+    {
+     "id": "k8_03",
+     "contact": "noemie8",
+     "direction": "outgoing",
+     "at": "2027-01-31 11:20",
+     "durationSeconds": 365
+    },
+    {
+     "id": "k8_04",
+     "contact": "coralie",
+     "direction": "missed",
+     "at": "2027-02-01 20:20",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_05",
+     "contact": "dorothee",
+     "direction": "incoming",
+     "at": "2027-02-03 08:10",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k8_06",
+     "contact": "quentin",
+     "direction": "incoming",
+     "at": "2027-02-05 22:25",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k8_07",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2027-02-06 10:30",
+     "durationSeconds": 610
+    },
+    {
+     "id": "k8_08",
+     "contact": "yohan",
+     "direction": "incoming",
+     "at": "2027-02-06 19:35",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k8_09",
+     "contact": "maud",
+     "direction": "incoming",
+     "at": "2027-02-07 13:20",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k8_10",
+     "contact": "noemie8",
+     "direction": "incoming",
+     "at": "2027-02-07 14:40",
+     "durationSeconds": 40
+    },
+    {
+     "id": "k8_11",
+     "contact": "kevin",
+     "direction": "missed",
+     "at": "2027-02-07 20:18",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_12",
+     "contact": "kevin",
+     "direction": "missed",
+     "at": "2027-02-07 20:19",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_quentin_2314",
+     "contact": "quentin",
+     "direction": "incoming",
+     "at": "2027-02-07 23:14",
+     "durationSeconds": 168
+    },
+    {
+     "id": "k8_14",
+     "contact": "maman",
+     "direction": "missed",
+     "at": "2027-02-08 00:14",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_15",
+     "contact": "noemie8",
+     "direction": "missed",
+     "at": "2027-02-08 00:19",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k8_16",
+     "contact": "noemie8",
+     "direction": "missed",
+     "at": "2027-02-08 00:59",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_bal",
+     "name": "Citadelle ball",
+     "kind": "bar",
+     "x": 0.42,
+     "y": 0.4,
+     "latitude": 51.0442,
+     "longitude": 2.3713
+    },
+    {
+     "id": "pl_quai",
+     "name": "Quai des Hollandais — steps",
+     "kind": "street",
+     "x": 0.5,
+     "y": 0.55,
+     "latitude": 51.0375,
+     "longitude": 2.3745
+    },
+    {
+     "id": "pl_justine",
+     "name": "Justine's place",
+     "kind": "home",
+     "x": 0.7,
+     "y": 0.35,
+     "latitude": 51.0469,
+     "longitude": 2.392
+    },
+    {
+     "id": "pl_piscine",
+     "name": "Paul-Asseman Pool",
+     "kind": "work",
+     "x": 0.66,
+     "y": 0.5,
+     "latitude": 51.048,
+     "longitude": 2.387
+    },
+    {
+     "id": "pl_gare",
+     "name": "Station — shuttle stop",
+     "kind": "station",
+     "x": 0.3,
+     "y": 0.8,
+     "latitude": 51.0312,
+     "longitude": 2.3686
+    },
+    {
+     "id": "pl_malo",
+     "name": "Malo seawall — shuttle stop",
+     "kind": "district",
+     "x": 0.86,
+     "y": 0.2,
+     "latitude": 51.0522,
+     "longitude": 2.403
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_maud",
+     "contact": "maud",
+     "points": [
+      {
+       "id": "tp8m_1",
+       "at": "2027-02-07 15:00",
+       "place": "pl_gare"
+      },
+      {
+       "id": "tp8m_2",
+       "at": "2027-02-07 19:40",
+       "place": "pl_bal"
+      },
+      {
+       "id": "tp8m_3",
+       "at": "2027-02-07 22:47",
+       "place": "pl_bal"
+      },
+      {
+       "id": "tp8m_4",
+       "at": "2027-02-07 22:58",
+       "place": "pl_quai"
+      },
+      {
+       "id": "tp8m_5",
+       "at": "2027-02-07 23:36",
+       "place": "pl_quai",
+       "note": "Location lost, battery dead"
+      }
+     ]
+    },
+    {
+     "id": "t_coralie",
+     "contact": "coralie",
+     "points": [
+      {
+       "id": "tp8c_1",
+       "at": "2027-02-07 22:21",
+       "place": "pl_gare"
+      },
+      {
+       "id": "tp8c_2",
+       "at": "2027-02-07 23:12",
+       "place": "pl_malo"
+      },
+      {
+       "id": "tp8c_3",
+       "at": "2027-02-07 23:34",
+       "place": "pl_gare",
+       "note": "4 min stop"
+      },
+      {
+       "id": "tp8c_4",
+       "at": "2027-02-07 23:58",
+       "place": "pl_malo"
+      },
+      {
+       "id": "tp8c_5",
+       "at": "2027-02-08 02:06",
+       "place": "pl_gare"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_masques",
+     "takenAt": "2027-02-07 22:37",
+     "source": "received",
+     "scene": "party",
+     "caption": "Two made-up figures, arm in arm.",
+     "details": "On the left, a sailor shirt and a feathered hat. On the right, a wedding dress under a big fur coat; on that one's wrist, a little blue swallow.",
+     "from": "noemie8",
+     "receivedAt": "2027-02-07 22:38",
+     "place": "Citadelle ball",
+     "device": "iPhone 13",
+     "style": "night"
+    },
+    {
+     "id": "p_bande",
+     "takenAt": "2027-02-07 17:40",
+     "source": "received",
+     "scene": "street_day",
+     "caption": "The parade in the street, feathers and umbrellas everywhere.",
+     "details": "About twenty painted faces. Nobody is recognizable.",
+     "from": "noemie8",
+     "receivedAt": "2027-02-07 17:45",
+     "place": "Rue de l'Amiral-Ronarc'h",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_poignet",
+     "takenAt": "2027-02-04 12:20",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A two-handed sandwich by the pool.",
+     "details": "Two hands, two bare wrists. The bleachers are empty.",
+     "place": "Paul-Asseman Pool",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_urgences",
+     "takenAt": "2027-02-07 23:31",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "An ankle on a chair, a pirate's pant leg rolled up.",
+     "details": "The wall clock says 23:31. On the wall, a poster about washing your hands.",
+     "from": "kevin",
+     "receivedAt": "2027-02-07 23:36",
+     "place": "Dunkirk ER",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_fifre",
+     "takenAt": "2027-02-07 23:34",
+     "source": "received",
+     "scene": "concert",
+     "caption": "The stage at the ball, musicians in oilskins.",
+     "details": "Taken by Noémie. In the front row, a bearded fife player, a red knit cap.",
+     "from": "noemie8",
+     "receivedAt": "2027-02-08 00:21",
+     "place": "Citadelle ball",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_fourrure",
+     "takenAt": "2027-02-06 18:30",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A big brown fur coat on a hanger, in front of a wardrobe.",
+     "details": "An inside pocket, one button replaced by a red button.",
+     "place": "Dunkirk",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_plage",
+     "takenAt": "2027-01-10 11:12",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "The Malo seawall, the sea far out.",
+     "details": "A pair of boots, dog tracks.",
+     "place": "Malo-les-Bains",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_phare",
+     "takenAt": "2026-02-21 15:30",
+     "source": "camera",
+     "scene": "car",
+     "caption": "A small white car in front of a garage, its headlight brand-new.",
+     "details": "The right front fender is still in gray primer.",
+     "place": "Loridan Body Shop",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_navette",
+     "takenAt": "2027-02-06 20:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: carnival shuttles.",
+     "details": "The night schedule.",
+     "style": "screenshot",
+     "lines": [
+      "CARNIVAL SHUTTLE",
+      "Station ↔ Malo ↔ Citadelle",
+      "Every 20 min",
+      "from 22:30 to 2:00"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_marees",
+     "takenAt": "2027-01-10 09:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: tides.",
+     "details": "For the winter swim.",
+     "style": "screenshot",
+     "lines": [
+      "Dunkirk",
+      "Low tide    11:20",
+      "High tide   17:06",
+      "Water: 6 °C"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_planning",
+     "takenAt": "2027-02-03 16:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The pool schedule.",
+     "details": "Posted in the locker room.",
+     "style": "document",
+     "lines": [
+      "Week 5",
+      "Thursday 10:00: baby swimmers",
+      "JUSTINE (instead of CORALIE)",
+      "Friday: school groups"
+     ],
+     "place": "Paul-Asseman Pool",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_paroles",
+     "takenAt": "2027-02-07 11:15",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: song lyrics.",
+     "details": "To learn before the parade.",
+     "style": "screenshot",
+     "lines": [
+      "Oh! Give us",
+      "some herrings!",
+      "(we throw)",
+      "Chorus x4"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_ordonnance",
+     "takenAt": "2027-01-08 17:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Prescription for a blood test.",
+     "details": "Still not done.",
+     "style": "document",
+     "lines": [
+      "Dr. Vanhée — Dunkirk",
+      "08/01/2027",
+      "Blood panel, fasting",
+      "Very anxious: lay her down"
+     ],
+     "place": "Dunkirk",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_bottes",
+     "takenAt": "2027-01-28 21:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: lined boots.",
+     "details": "Too expensive.",
+     "style": "screenshot",
+     "lines": [
+      "Lined rubber boots",
+      "Size 39",
+      "74,90 €",
+      "Only 2 left"
+     ],
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p_8_perruque",
+     "takenAt": "2027-01-30 16:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Receipt from the costume shop.",
+     "details": "A hat, feathers.",
+     "style": "document",
+     "lines": [
+      "AUX MASQUES DU NORD",
+      "Sailor hat   12.00",
+      "Feathers x20   8.00",
+      "TOTAL   €20.00"
+     ],
+     "place": "Dunkirk",
+     "device": "Galaxy A34"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c8_bande",
+     "start": "2027-02-07 15:00",
+     "end": "2027-02-08 02:00",
+     "title": "THE PARADE 🐟",
+     "location": "Dunkirk",
+     "notes": "Grandma Irène's fur coat. Nothing fragile."
+    },
+    {
+     "id": "c8_maud",
+     "start": "2027-02-07 23:00",
+     "title": "Talk with Maud",
+     "notes": "Just the two of us. She said: not before."
+    },
+    {
+     "id": "c8_entretien",
+     "start": "2027-02-12 10:00",
+     "title": "Permanent position interview",
+     "location": "Pool"
+    },
+    {
+     "id": "c8_sang",
+     "start": "2027-02-10 08:00",
+     "title": "Blood test (courage)",
+     "location": "Labo du Port"
+    },
+    {
+     "id": "c8_eau",
+     "start": "2027-02-14 11:00",
+     "title": "Winter swim in Malo"
+    },
+    {
+     "id": "c8_loto",
+     "start": "2027-02-20 14:00",
+     "title": "Aunt Rolande's bingo"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n8_voiture",
+     "title": "car",
+     "createdAt": "2027-02-05 23:10",
+     "modifiedAt": "2027-02-06 19:50",
+     "body": "February 15, 2026.\nQuentin brought the car back on the 16th.\nMaud had gone home with him.\nA bollard?? What bollard. There are no bollards on rue du Leughenaer.\n\nWait for Maud on Sunday."
+    },
+    {
+     "id": "n8_bebes",
+     "title": "Baby swimmers",
+     "createdAt": "2027-02-03 17:00",
+     "modifiedAt": "2027-02-04 12:30",
+     "body": "ducks x12\nwater at 32\ndon't call all the dads \"sir\""
+    },
+    {
+     "id": "n8_costume",
+     "title": "Costume",
+     "createdAt": "2027-01-30 16:40",
+     "modifiedAt": "2027-02-06 18:40",
+     "body": "sailor shirt, 2 sweaters, hat\nleave the jewelry\nphone in the inside pocket of the fur coat (the red button closes well)"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail8_poste",
+     "folder": "inbox",
+     "fromName": "Dorothée Lams",
+     "fromAddress": "d.lams@piscine-dunkerque.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-01 09:00",
+     "subject": "Permanent position",
+     "body": "Hello Justine,\n\nYour application is the most complete, I'm telling you in confidence. Coralie sent a letter about you. We'll talk about it on the 12th.\n\nDorothée"
+    },
+    {
+     "id": "mail8_assur",
+     "folder": "inbox",
+     "fromName": "Assurance Nord Mutuelle",
+     "fromAddress": "contact@nord-mutuelle.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-05 10:12",
+     "subject": "Your request",
+     "body": "Hello,\n\nAfter checking, no claim was filed for your vehicle in February 2026.\n\nKind regards"
+    },
+    {
+     "id": "mail8_labo",
+     "folder": "inbox",
+     "fromName": "Laboratoire du Port",
+     "fromAddress": "rdv@labo-du-port.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-02 18:00",
+     "subject": "New appointment",
+     "body": "Hello,\n\nYour blood test has been moved to February 10, 8:00. Please remember to bring someone with you, like last time.\n\nThe front desk"
+    },
+    {
+     "id": "mail8_navette",
+     "folder": "inbox",
+     "fromName": "City of Dunkirk",
+     "fromAddress": "infos@ville-carnaval.fr",
+     "to": "justine.deswarte@posteo.fr",
+     "at": "2027-02-05 17:00",
+     "subject": "Carnival: getting home safely",
+     "body": "Hello,\n\nFree shuttles from 22:30 to 2:00. The quays are slippery: do not go down the steps."
+    },
+    {
+     "id": "mail8_out",
+     "folder": "sent",
+     "fromName": "Justine Deswarte",
+     "fromAddress": "justine.deswarte@posteo.fr",
+     "to": "contact@nord-mutuelle.fr",
+     "at": "2027-02-05 08:15",
+     "subject": "Question about last year",
+     "body": "Hello,\n\nCould you tell me if an accident was reported with my car in February 2026? It's important.\n\nJustine Deswarte"
+    }
+   ],
+   "browser": [
+    {
+     "id": "w8_01",
+     "at": "2027-01-28 21:35",
+     "kind": "search",
+     "text": "cheap lined boots"
+    },
+    {
+     "id": "w8_02",
+     "at": "2027-02-02 21:40",
+     "kind": "search",
+     "text": "fear of needles how to cure"
+    },
+    {
+     "id": "w8_03",
+     "at": "2027-02-04 23:05",
+     "kind": "search",
+     "text": "dunkirk carnival accident 2026"
+    },
+    {
+     "id": "w8_appel",
+     "at": "2027-02-04 23:09",
+     "kind": "visit",
+     "text": "Call for witnesses after the parade",
+     "url": "phare-des-dunes.fr/appel-temoins-2026",
+     "summary": "A 58-year-old man was run over on rue du Leughenaer, on February 15, 2026, around 23:00. The driver did not stop. A small white car, right headlight broken."
+    },
+    {
+     "id": "w8_05",
+     "at": "2027-02-05 08:05",
+     "kind": "search",
+     "text": "hit and run passenger liable"
+    },
+    {
+     "id": "w8_06",
+     "at": "2027-02-05 08:08",
+     "kind": "visit",
+     "text": "Staying silent after an accident",
+     "url": "droits-simples.fr/temoin-accident",
+     "summary": "A passenger can testify at any time, even long afterward."
+    },
+    {
+     "id": "w8_07",
+     "at": "2027-02-06 09:20",
+     "kind": "visit",
+     "text": "Carnival shuttles",
+     "url": "ville-carnaval.fr/navettes",
+     "summary": "Free shuttles between the station, Malo and the Citadelle, from 22:30 to 2:00."
+    },
+    {
+     "id": "w8_08",
+     "at": "2027-02-06 20:44",
+     "kind": "search",
+     "text": "white makeup that holds in the rain"
+    },
+    {
+     "id": "w8_09",
+     "at": "2027-02-07 11:10",
+     "kind": "visit",
+     "text": "Lyrics to the parade songs",
+     "url": "bande-dunkerque.fr/paroles",
+     "summary": "To sing in tune, or at least loud."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv8_1",
+     "afterSeconds": 30,
+     "kind": "message",
+     "app": "messages",
+     "title": "Noémie Baert",
+     "body": "I'm outside Maud's place. Shutters closed. Her cat is howling.",
+     "level": "normal",
+     "conversation": "c_filles",
+     "message": {
+      "id": "m_lv8_1",
+      "from": "noemie8",
+      "at": "2027-02-08 07:30",
+      "text": "I'm outside Maud's place. Shutters closed. Her cat is howling."
+     },
+     "opens": "message:m_lv8_1"
+    },
+    {
+     "id": "lv8_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Dorothée Lams",
+     "level": "normal",
+     "call": {
+      "id": "k_lv8_2",
+      "contact": "dorothee",
+      "direction": "missed",
+      "at": "2027-02-08 07:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv8_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv8_3",
+     "afterSeconds": 180,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Coralie Hochart",
+     "body": "",
+     "level": "normal",
+     "conversation": "c_coralie",
+     "from": "coralie",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv8_4",
+     "afterSeconds": 255,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Kévin Dewaele",
+     "body": "Deleted message",
+     "level": "normal",
+     "conversation": "c_kevin",
+     "deletesMessage": "m_kevin_menace"
+    },
+    {
+     "id": "lv8_5",
+     "afterSeconds": 390,
+     "kind": "message",
+     "app": "messages",
+     "title": "Aunt Rolande",
+     "body": "THIS IS JUSTINE. I SLEPT AT ROLANDE'S. WHO HAS MY PHONE???",
+     "level": "urgent",
+     "conversation": "c_rolande",
+     "message": {
+      "id": "m_lv8_5",
+      "from": "rolande",
+      "at": "2027-02-08 07:36",
+      "text": "THIS IS JUSTINE. I SLEPT AT ROLANDE'S. WHO HAS MY PHONE???"
+     },
+     "opens": "message:m_lv8_5"
+    }
+   ],
+   "id": "dev_justine",
+   "label": "Justine's phone",
+   "model": "Galaxy A34",
+   "wallpaper": "storm",
+   "batteryPercent": 12,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Justine Deswarte",
+     "phone": "+33 6 36 72 19 04",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "justine.deswarte@posteo.fr",
+     "birthday": "14/06/1995",
+     "isOwner": true
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 82 30 47 15",
+     "relation": "",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "quentin",
+     "name": "Quentin Loridan",
+     "phone": "+33 6 47 59 83 20",
+     "relation": "Half brother — Loridan Body Shop",
+     "avatarHue": 0.3,
+     "birthday": "21/03/1991"
+    },
+    {
+     "id": "maud",
+     "name": "Maud Lecocq",
+     "phone": "+33 6 15 38 64 72",
+     "relation": "🐦",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "noemie8",
+     "name": "Noémie Baert",
+     "phone": "+33 6 90 27 11 58",
+     "relation": "The lobster",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "coralie",
+     "name": "Coralie Hochart",
+     "phone": "+33 6 58 04 92 36",
+     "relation": "Pool",
+     "avatarHue": 0.72
+    },
+    {
+     "id": "kevin",
+     "name": "Kévin Dewaele",
+     "phone": "+33 7 49 63 05 81",
+     "relation": "DO NOT ANSWER",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "yohan",
+     "name": "Yohan Pruvost",
+     "phone": "+33 6 26 81 50 97",
+     "relation": "His father — accident",
+     "avatarHue": 0.44
+    },
+    {
+     "id": "dorothee",
+     "name": "Dorothée Lams",
+     "phone": "+33 3 28 29 41 66",
+     "relation": "Pool supervisor",
+     "avatarHue": 0.84
+    },
+    {
+     "id": "sylvain",
+     "name": "Sylvain Top",
+     "phone": "+33 6 73 16 28 45",
+     "relation": "Pool",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "odette8",
+     "name": "Odette Vermeersch",
+     "phone": "+33 6 41 27 08 93",
+     "relation": "Winter swim",
+     "avatarHue": 0.04
+    },
+    {
+     "id": "bruno8",
+     "name": "Bruno Carlier",
+     "phone": "+33 6 88 50 61 34",
+     "relation": "Winter swim",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "verhulst",
+     "name": "Mr. Verhulst",
+     "phone": "+33 3 28 63 17 50",
+     "relation": "Landlord",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "papa_leon",
+     "name": "Léon's dad",
+     "phone": "+33 6 17 72 45 08",
+     "relation": "Baby swimmers",
+     "avatarHue": 0.58
+    },
+    {
+     "id": "maman_ines",
+     "name": "Inès's mom",
+     "phone": "+33 6 53 09 84 26",
+     "relation": "Baby swimmers",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "rolande",
+     "name": "Aunt Rolande",
+     "phone": "+33 6 04 95 37 62",
+     "relation": "Rue de l'Église",
+     "avatarHue": 0.9
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_kevin",
+   "contact": "kevin",
+   "role": "Justine's ex-boyfriend",
+   "age": 33,
+   "address": "Dunkirk — Rosendaël",
+   "statement": "\"I did the parade, like everybody. Justine, I saw her from a distance, in the afternoon.\"",
+   "verdict": "Kévin Dewaele won't leave Justine alone, and it's not to his credit. But at the time of the fall, he was in the ER with a broken ankle.",
+   "alibi": "At 23:31, he is in the ER: the wall clock is in his photo.",
+   "alibiEvidence": "e_hospital",
+   "trap": "\"If I run into you tonight with someone, I won't answer for anything.\" Three hours later, he fell off a lamppost."
+  },
+  {
+   "id": "s_yohan",
+   "contact": "yohan",
+   "role": "Musician, son of the man run over in 2026",
+   "age": 29,
+   "address": "Saint-Pol-sur-Mer",
+   "statement": "\"I played all evening at the Citadelle ball. I wrote to that lady twice, for my father.\"",
+   "verdict": "Yohan Pruvost had spent a year looking for the driver who ran over his father. He was very close to the truth. On Sunday night, he was on stage.",
+   "alibi": "At 23:34, a photo by Noémie shows him on the stage at the ball, a fife at his lips.",
+   "alibiEvidence": "e_stage8",
+   "trap": "\"Someone in your family is going to pay for this.\" He was right about the family, and he was waiting for the police."
+  },
+  {
+   "id": "s_quentin",
+   "contact": "quentin",
+   "role": "Justine's half brother, auto body repairman",
+   "age": 35,
+   "address": "Coudekerque-Branche",
+   "statement": "\"I got home at 21:00, I get up at 4:30. My mother's the one who woke me up, around one.\"",
+   "verdict": "Quentin Loridan was on the quay with Maud. She was going to tell Justine what the two of them had been hiding for a year. He held her back, she fell, he ran. Then he let his mother believe it was her daughter."
+  },
+  {
+   "id": "s_coralie",
+   "contact": "coralie",
+   "role": "Justine's coworker at the pool",
+   "age": 30,
+   "address": "Dunkirk — Petite-Synthe",
+   "statement": "\"We argued, yes, everyone heard. After that, I drove the shuttle until 2:00.\"",
+   "verdict": "Coralie Hochart wanted the same job as Justine, and she wrote a letter she isn't proud of. But at 23:34, she was at the wheel of the shuttle, in front of the station.",
+   "alibi": "At 23:34, her shared location puts her at the station stop, at the wheel of the shuttle.",
+   "alibiEvidence": "e_shuttle",
+   "trap": "An argument in public, an hour and a half before the fall. They had already parted ways."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_swap",
+   "title": "The swallow",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "photoInfo:p_masques",
+    "message:m_maud_fourrure"
+   ],
+   "meaning": "At 22:38, Maud is the one wearing the fur coat, and Justine's phone is in the pocket. The swallow on the wrist is hers. The woman on the quay is not Justine.",
+   "anyOf": true
+  },
+  {
+   "id": "e_tattoo_lie",
+   "title": "\"She got it this summer\"",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "message:m_fam_ete"
+   ],
+   "meaning": "Justine faints at the sight of a needle: she never had a tattoo. Her brother knew it. So he also knew it wasn't her."
+  },
+  {
+   "id": "e_call",
+   "title": "2 minutes 48",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "call:k_quentin_2314"
+   ],
+   "meaning": "Quentin says he had been asleep since 21:30. At 23:14, he calls, and someone picks up. The one carrying the phone was Maud."
+  },
+  {
+   "id": "e_motive",
+   "title": "Last year's bollard",
+   "importance": "key",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "message:m_q_plot",
+    "browser:w8_appel"
+   ],
+   "meaning": "On February 15, 2026, a man is run over by a white car with a broken headlight. The next day, Quentin brings back Justine's car, its headlight broken."
+  },
+  {
+   "id": "e_maud_knew",
+   "title": "\"I've waited too long\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "message:m_maud_voiture",
+    "message:m_maud_attendu",
+    "message:m_maud_voice"
+   ],
+   "meaning": "Maud was in the car. On Sunday night, she was going to tell Justine everything.",
+   "anyOf": true
+  },
+  {
+   "id": "e_wrist",
+   "title": "A bare wrist",
+   "importance": "supporting",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "photoInfo:p_poignet",
+    "message:m_ju_aiguille"
+   ],
+   "meaning": "Four days before the carnival, Justine's wrists are bare. And needles knock her out.",
+   "anyOf": true
+  },
+  {
+   "id": "e_quay",
+   "title": "Maud's last location",
+   "importance": "supporting",
+   "suspects": [
+    "s_quentin"
+   ],
+   "refs": [
+    "track:t_maud"
+   ],
+   "meaning": "Maud is on the quay from 22:58 to 23:36. She is the one who was found at the foot of the steps."
+  },
+  {
+   "id": "e_hospital",
+   "title": "Kévin's ankle",
+   "importance": "supporting",
+   "suspects": [
+    "s_kevin"
+   ],
+   "refs": [
+    "photo:p_urgences",
+    "message:m_kevin_urgences"
+   ],
+   "meaning": "At 23:31, Kévin is in the ER, under a clock that proves it.",
+   "anyOf": true
+  },
+  {
+   "id": "e_stage8",
+   "title": "The fife player in the red cap",
+   "importance": "supporting",
+   "suspects": [
+    "s_yohan"
+   ],
+   "refs": [
+    "photo:p_fifre"
+   ],
+   "meaning": "At 23:34, Yohan is playing on the stage at the ball, in front of everyone."
+  },
+  {
+   "id": "e_shuttle",
+   "title": "Coralie's shuttle",
+   "importance": "supporting",
+   "suspects": [
+    "s_coralie"
+   ],
+   "refs": [
+    "track:t_coralie"
+   ],
+   "meaning": "Coralie is driving the shuttle. At 23:34, she is stopped in front of the station."
+  },
+  {
+   "id": "f_kevin",
+   "title": "\"I won't answer for anything\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_kevin"
+   ],
+   "refs": [
+    "message:m_kevin_menace"
+   ],
+   "meaning": "Mostly he had to answer for a lamppost. He fell all by himself."
+  },
+  {
+   "id": "f_yohan",
+   "title": "\"Someone is going to pay\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yohan"
+   ],
+   "refs": [
+    "message:m_yohan_payer",
+    "message:m_yohan_pere"
+   ],
+   "meaning": "He was looking for whoever ran over his father. He was only wrong about a first name.",
+   "anyOf": true
+  },
+  {
+   "id": "f_coralie",
+   "title": "One job for two",
+   "importance": "falseLead",
+   "suspects": [
+    "s_coralie"
+   ],
+   "refs": [
+    "message:m_cora_poste",
+    "message:m_cora_passe",
+    "mail:mail8_poste"
+   ],
+   "meaning": "A poolside rivalry, and a letter she is ashamed of. Nothing more.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Look at the 22:38 photo, and analyze it. Which of the two masks is wearing the fur coat?",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "The woman on the quay has a tattoo on her wrist. Find out what Justine thinks of needles, then reread the family group.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Someone talked with her for 2 min 48, at 23:14, when he said he was asleep. And it all starts a year earlier, with a broken headlight.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e_swap",
+  "e_tattoo_lie",
+  "e_call",
+  "e_motive"
+ ],
+ "solution": {
+  "culprit": "s_quentin",
+  "headline": "Quentin Loridan was on the quay. With Maud, not with Justine.",
+  "summary": "A borrowed coat, a painted face, and everyone got the victim wrong. Everyone, except him.",
+  "reveal": [
+   {
+    "at": "2026-02-15 23:00",
+    "text": "A man is run over on rue du Leughenaer. The car doesn't stop",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2026-02-16 08:12",
+    "text": "\"I hit a bollard, the headlight took a beating\"",
+    "evidence": "e_motive"
+   },
+   {
+    "at": "2027-02-04 22:52",
+    "text": "Maud: \"Sunday, when it's just the two of us. I've waited too long\"",
+    "evidence": "e_maud_knew"
+   },
+   {
+    "at": "2027-02-07 22:38",
+    "text": "The fur coat has changed shoulders. So has the swallow",
+    "evidence": "e_swap"
+   },
+   {
+    "at": "2027-02-07 23:14",
+    "text": "Quentin calls Justine's phone. Maud picks up",
+    "evidence": "e_call"
+   },
+   {
+    "at": "2027-02-07 23:36",
+    "text": "Maud's last location: the quay",
+    "evidence": "e_quay"
+   },
+   {
+    "at": "2027-02-08 01:38",
+    "text": "\"Since when does she have a tattoo?\"",
+    "evidence": "e_wrist"
+   },
+   {
+    "at": "2027-02-08 01:41",
+    "text": "\"She got it this summer\"",
+    "evidence": "e_tattoo_lie"
+   }
+  ],
+  "story": [
+   "On February 15, 2026, after the parade, Quentin has had too much to drink and takes Justine's car. Maud is next to him. On rue du Leughenaer, he runs over a man, and he doesn't stop. He makes Maud promise to keep quiet.",
+   "Maud holds out for a year. The injured man's son finally writes to Justine, and Maud can no longer bear to talk to her as if nothing had happened. She will tell her everything on Sunday, after the parade.",
+   "Around 22:40, Justine, tired, goes off to sleep at her aunt's, two streets away. Maud is cold in her wedding dress. She has borrowed her fur coat. Justine's phone is still in the pocket.",
+   "At 23:14, Quentin calls his sister, to find out if Maud has talked. It's Maud who answers: not yet, but tonight. He meets her on the quay. He holds her back by the coat. She pulls free, she falls. He runs.",
+   "At the hospital, everyone thinks it's Justine: the fur coat, the phone, the painted face. When his mother mentions the tattoo, Quentin answers \"she got it this summer\". It buys him a few hours. That sentence is what gives him away.",
+   "Thanks to your investigation, we found out who was in that bed. Justine got to the hospital at 10:00, in a sailor shirt. She held Maud's hand in turn."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_quentin",
+   "opening": {
+    "gesture": "He still smells of car paint.",
+    "text": "My sister's in a coma and I'm the one you bring in. Okay. Go ahead."
+   },
+   "statements": [
+    {
+     "id": "s_quentin_1",
+     "statement": {
+      "gesture": "He looks straight ahead.",
+      "text": "Sunday, I got home at 21:00. By 21:30 I was asleep. I start at 5:00, you know."
+     },
+     "pieces": [
+      "call:k_quentin_2314",
+      "message:m_fam_dormais",
+      "message:m_fam_rentre"
+     ],
+     "reaction": {
+      "gesture": "He rubs his eyes.",
+      "text": "I must have called half asleep. To see if she'd gotten home. We didn't talk about anything, I don't even remember it."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "21:30. In bed."
+     },
+     "unchallenged": {
+      "gesture": "He stifles a yawn.",
+      "text": "Carnival, at my age, you pay for it the next day."
+     }
+    },
+    {
+     "id": "s_quentin_2",
+     "statement": {
+      "gesture": "His voice cracks a little.",
+      "text": "That's my little sister, in that bed. I recognized her right away."
+     },
+     "pieces": [
+      "photoInfo:p_masques",
+      "photo:p_masques",
+      "message:m_maud_fourrure",
+      "message:m_fam_ete",
+      "message:m_fam_tatouage",
+      "message:m_maud_pommes",
+      "message:m_ju_aiguille",
+      "message:m_ju_ramasser",
+      "message:m_ju_sang",
+      "photoInfo:p_poignet",
+      "photo:p_poignet",
+      "track:t_maud",
+      "note:n8_costume",
+      "message:m_noe_mariniere",
+      "photo:p_8_ordonnance",
+      "photoInfo:p_8_ordonnance",
+      "browser:w8_02",
+      "mail:mail8_labo",
+      "message:m_noe_introuvable",
+      "message:m_rolande_cle",
+      "message:m_lv8_5"
+     ],
+     "reaction": {
+      "gesture": "He opens his mouth, and nothing comes out.",
+      "text": "She was painted up to her neck… Mom said it was her. I wasn't going to… I didn't dare contradict Mom."
+     },
+     "otherwise": {
+      "gesture": "He wipes his nose.",
+      "text": "You recognize your own sister. Even under ten coats of paint."
+     },
+     "unchallenged": {
+      "gesture": "He stares at his hands.",
+      "text": "Her fingers were cold."
+     }
+    },
+    {
+     "id": "s_quentin_3",
+     "statement": {
+      "gesture": "He sits up straight.",
+      "text": "Maud? We've got nothing to say to each other, Maud and me. For a year we've crossed paths, that's all."
+     },
+     "pieces": [
+      "message:m_q_plot",
+      "browser:w8_appel",
+      "message:m_maud_voiture",
+      "message:m_maud_attendu",
+      "message:m_maud_voice",
+      "message:m_q_pasbien",
+      "message:m_q_untruc",
+      "note:n8_voiture",
+      "mail:mail8_assur",
+      "mail:mail8_out",
+      "message:m_yoh_phare",
+      "message:m_yohan_pere",
+      "message:m_q_plot2",
+      "photo:p_phare",
+      "photoInfo:p_phare",
+      "calendar:c8_maud"
+     ],
+     "reaction": {
+      "gesture": "He half rises, then drops back down.",
+      "text": "A year! A year that it's been fine, that nobody's said anything, and she wants to blow it all up on a carnival night?"
+     },
+     "otherwise": {
+      "gesture": "He shrugs.",
+      "text": "Girl stuff."
+     },
+     "unchallenged": {
+      "gesture": "He checks the time.",
+      "text": "Ask Justine. When she's better."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He shuts down all at once.",
+    "text": "I've got nothing more to say. I want a lawyer."
+   },
+   "closing": {
+    "gesture": "He speaks without raising his head.",
+    "text": "If she wakes up, will you let me in? Or is that over?"
+   },
+   "afterwards": {
+    "full": "After the verdict, Quentin told everything: the man on rue du Leughenaer, Maud next to him, and the coat he held on to too hard.",
+    "partial": "After the verdict, Quentin admitted to last year's accident. As for the quay, he keeps saying he only wanted to talk.",
+    "silent": "Quentin said nothing. His mother waited three hours in the hallway. He didn't go see her."
+   }
+  },
+  {
+   "suspect": "s_kevin",
+   "opening": {
+    "gesture": "He leans his crutches against the desk, they fall over.",
+    "text": "Great. Good start. I'm listening."
+   },
+   "statements": [
+    {
+     "id": "s_kevin_1",
+     "statement": {
+      "gesture": "He crosses his arms.",
+      "text": "Justine is in the past. I've turned the page."
+     },
+     "pieces": [
+      "message:m_kev_echarpe",
+      "message:m_kev_blond",
+      "message:m_kevin_menace"
+     ],
+     "reaction": {
+      "gesture": "He blushes up to his ears.",
+      "text": "Okay. It's a heavy page. I write at night, in the morning I'm ashamed, and in the evening I start again."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Page turned. Book closed."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his cast.",
+      "text": "A year and a half already."
+     }
+    },
+    {
+     "id": "s_kevin_2",
+     "statement": {
+      "gesture": "He puffs out his chest.",
+      "text": "Sunday night I was doing the parade, like everybody. I had a great time."
+     },
+     "pieces": [
+      "message:m_kevin_urgences",
+      "photo:p_urgences",
+      "photoInfo:p_urgences"
+     ],
+     "reaction": {
+      "gesture": "He winces.",
+      "text": "I fell off a lamppost. As a pirate. I'd climbed up to see if I could spot her. Happy now?"
+     },
+     "otherwise": {
+      "gesture": "He smiles.",
+      "text": "A great parade."
+     },
+     "unchallenged": {
+      "gesture": "He scratches under his cast.",
+      "text": "You sing, you drink, you forget."
+     }
+    },
+    {
+     "id": "s_kevin_3",
+     "statement": {
+      "gesture": "He shrugs.",
+      "text": "I don't have anything of hers anymore. Nothing at all."
+     },
+     "pieces": [
+      "message:m_kev_echarpe",
+      "message:m_kevin_menace",
+      "message:m_cora_navette",
+      "note:n8_costume"
+     ],
+     "reaction": {
+      "gesture": "He takes a key out of his pocket, and sets it down gently.",
+      "text": "The one to her place. I never used it. I just didn't want to… be the one who gives it back."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Nothing. No scarf, no photo."
+     },
+     "unchallenged": {
+      "gesture": "He puts his hands in his pockets.",
+      "text": "It's better this way."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He picks up his crutches.",
+    "text": "Stop. Lawyer. And a painkiller, if you have one."
+   },
+   "closing": {
+    "gesture": "He stops at the door.",
+    "text": "If she wakes up, don't tell her about the lamppost."
+   },
+   "afterwards": {
+    "full": "Kévin told everything: the late-night messages, the lamppost, and the key he'd kept for a year and a half. He left it on the desk.",
+    "partial": "Kévin owned up to his messages. For the key, he asked for an envelope, and he wrote \"Justine\" on it.",
+    "silent": "Kévin left on his crutches, without a word. The key arrived in the mail, three days later."
+   }
+  },
+  {
+   "suspect": "s_yohan",
+   "opening": {
+    "gesture": "He sets his fife case on his knees.",
+    "text": "I know why I'm here. I should have come to see you first."
+   },
+   "statements": [
+    {
+     "id": "s_yohan_1",
+     "statement": {
+      "gesture": "He chooses his words.",
+      "text": "I contacted Ms. Deswarte once, politely, about a car."
+     },
+     "pieces": [
+      "message:m_yohan_payer",
+      "message:m_yohan_pere",
+      "message:m_yoh_phare",
+      "call:k8_08"
+     ],
+     "reaction": {
+      "gesture": "He lowers his head.",
+      "text": "Politely, no. I wrote that someone was going to pay. It takes my father twenty minutes to get down one floor, you understand?"
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Once. She was decent about it."
+     },
+     "unchallenged": {
+      "gesture": "He strokes the clasp on the case.",
+      "text": "She seemed to be finding out."
+     }
+    },
+    {
+     "id": "s_yohan_2",
+     "statement": {
+      "gesture": "He holds himself upright.",
+      "text": "I take care of my father. We don't ask anyone for anything."
+     },
+     "pieces": [
+      "browser:w8_appel",
+      "photo:p_phare",
+      "photoInfo:p_phare",
+      "mail:mail8_assur",
+      "note:n8_voiture"
+     ],
+     "reaction": {
+      "gesture": "He stays silent for a moment.",
+      "text": "I photographed headlights for a year. Every white car in Dunkirk. My father thinks I'm out cycling."
+     },
+     "otherwise": {
+      "gesture": "He relaxes.",
+      "text": "We're proud, in my family."
+     },
+     "unchallenged": {
+      "gesture": "He barely smiles.",
+      "text": "He's starting to grumble again. That's a good sign."
+     }
+    },
+    {
+     "id": "s_yohan_3",
+     "statement": {
+      "gesture": "He points to the case.",
+      "text": "On Sunday, I played. From start to finish, without thinking about anything."
+     },
+     "pieces": [
+      "photo:p_fifre",
+      "photoInfo:p_fifre"
+     ],
+     "reaction": {
+      "gesture": "He lets out a breath.",
+      "text": "Without thinking about anything… I played while watching the crowd. I was looking for a fur coat and a sailor shirt. I missed my entrance on the second tune, everyone heard it."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Four hours of fife. My lips are on fire."
+     },
+     "unchallenged": {
+      "gesture": "He flexes his fingers.",
+      "text": "The music is what holds the parade together."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, the case under his arm.",
+    "text": "I'm going to stop there. I was given the name of a lawyer, for my father."
+   },
+   "closing": {
+    "gesture": "He hesitates.",
+    "text": "Find the one from last year too, please. I think it's the same story."
+   },
+   "afterwards": {
+    "full": "Yohan told everything: the threats, the photos of headlights, and a year of searching behind his father's back.",
+    "partial": "Yohan admitted to his threats. He left an envelope on the desk: forty photos of headlights.",
+    "silent": "Yohan said nothing more. He walked home, and he played on the seawall."
+   }
+  },
+  {
+   "suspect": "s_coralie",
+   "opening": {
+    "gesture": "She still has white in her eyebrows.",
+    "text": "I drove until 2:00. So excuse the way I look."
+   },
+   "statements": [
+    {
+     "id": "s_coralie_1",
+     "statement": {
+      "gesture": "She purses her lips.",
+      "text": "Justine and I are coworkers. The job, may the best woman win."
+     },
+     "pieces": [
+      "message:m_cora_poste",
+      "message:m_cora_passe",
+      "message:m_cora_quasi",
+      "message:m_cora_evid",
+      "photo:p_8_planning",
+      "photoInfo:p_8_planning"
+     ],
+     "reaction": {
+      "gesture": "She blushes.",
+      "text": "I yelled in front of the whole ball. With a red nose on. I've never been so ashamed in my life."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "Fair play."
+     },
+     "unchallenged": {
+      "gesture": "She tucks back a strand of hair.",
+      "text": "Chlorine brings people together."
+     }
+    },
+    {
+     "id": "s_coralie_2",
+     "statement": {
+      "gesture": "She holds your gaze.",
+      "text": "I never said anything bad about her. To anyone."
+     },
+     "pieces": [
+      "mail:mail8_poste"
+     ],
+     "reaction": {
+      "gesture": "She looks at the desk.",
+      "text": "I wrote to Dorothée. That Justine fainted over nothing. It's true, but it was low. I wanted to take it back, that letter."
+     },
+     "otherwise": {
+      "gesture": "She breathes easier.",
+      "text": "To anyone. That's not my style."
+     },
+     "unchallenged": {
+      "gesture": "She fiddles with her badge.",
+      "text": "In a pool, you can hear everything."
+     }
+    },
+    {
+     "id": "s_coralie_3",
+     "statement": {
+      "gesture": "She shrugs.",
+      "text": "Sunday night, I drove my shuttle. I didn't see anyone I knew."
+     },
+     "pieces": [
+      "track:t_coralie",
+      "message:m_cora_navette",
+      "message:m_noe_mariniere",
+      "photo:p_8_navette",
+      "photoInfo:p_8_navette"
+     ],
+     "reaction": {
+      "gesture": "She hesitates.",
+      "text": "A sailor shirt with a feathered hat got on at the Citadelle. I pretended not to see her. She got off at rue de l'Église."
+     },
+     "otherwise": {
+      "gesture": "She agrees.",
+      "text": "Lobsters, mostly. A lot of lobsters."
+     },
+     "unchallenged": {
+      "gesture": "She yawns.",
+      "text": "Forty round trips, at least."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She pushes back her chair.",
+    "text": "I'd rather check with the union. And a lawyer."
+   },
+   "closing": {
+    "gesture": "She turns around.",
+    "text": "I don't want the job anymore. Not like this."
+   },
+   "afterwards": {
+    "full": "Coralie told everything: the yelling, the letter to management, and that sailor shirt she pretended not to recognize.",
+    "partial": "Coralie admitted to the argument. The next day, her letter was gone from Justine's file. She had taken it back.",
+    "silent": "Coralie said nothing more. She covered Justine's shift at the pool, without being asked."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Annick Deswarte",
+    "text": "Justine walked in at 10:00, in a sailor shirt, with feathers in her hair. I screamed so loud a nurse came."
+   },
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Carnival: the 2026 accident solved too",
+    "text": "A 35-year-old auto body repairman has admitted to both. The man who was run over says he's \"finally going to have someone to complain to\"."
+   },
+   {
+    "kind": "message",
+    "from": "Maud",
+    "text": "i hurt everywhere. Ju is holding my hand and looking the other way because of the IV"
+   },
+   {
+    "kind": "message",
+    "from": "Yohan Pruvost",
+    "text": "My father has been walking with just one cane since this morning. He says it has nothing to do with it."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Quai des Hollandais: a silent suspect",
+    "text": "The half brother of the phone's owner did not answer investigators. Maud L. woke up on Tuesday."
+   },
+   {
+    "kind": "message",
+    "from": "Annick Deswarte",
+    "text": "I have two children, and I no longer know how to talk to one of them. He doesn't look at me either."
+   },
+   {
+    "kind": "message",
+    "from": "Maud",
+    "text": "i can talk now. i waited a year, i'm not going to stop"
+   },
+   {
+    "kind": "message",
+    "from": "Justine",
+    "text": "I gave up my car. I'll bike to the pool."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Carnival: the person questioned has been released",
+    "text": "The victim from the quay has still not regained consciousness. The hospital is checking her identity."
+   },
+   {
+    "kind": "message",
+    "from": "Annick Deswarte",
+    "text": "They took her makeup off this morning. I looked at her for a long time. There's something I can't bring myself to tell you."
+   },
+   {
+    "kind": "message",
+    "from": "Noémie Baert",
+    "text": "I've been looking for Maud since Sunday night. Everyone talks to me about Justine. And Maud, where is she?"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Dunkirk police station",
+    "text": "The phone died at 7:38. We're charging it. The answers are still in there."
+   },
+   {
+    "kind": "message",
+    "from": "Noémie Baert",
+    "text": "Maud still hasn't come home. I fed her cat. He scratched me, he knows it isn't her."
+   },
+   {
+    "kind": "press",
+    "from": "Le Phare des Dunes",
+    "title": "Who is the woman on the quay?",
+    "text": "A fur coat, a painted face, a phone. And a mother with a doubt."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_008_ok",
+   "text": "It's Lacaze. The kid showed up in a sailor shirt, covered in feathers. Never seen a mother run that fast."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_008_ko",
+   "text": "It's Lacaze. I fell asleep in the hallway. I dreamed we had the wrong door. Take it up again, please."
+  }
+ }
+}

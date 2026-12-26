@@ -1,0 +1,149 @@
+{
+ "chapters": [
+  {
+   "id": "chapter_01",
+   "number": 1,
+   "title": "FIRST ASSIGNMENT",
+   "status": "playable",
+   "synopsis": "First night at the Bureau des Enquêtes Numériques. Commander Lacaze hands you a phone under seal: Alex Moreau, twenty-six, has disappeared in Marseille.",
+   "summary": "You turned in your first report before dawn, and Lacaze read it without correcting a thing. At the BEN, that's a way of saying welcome.",
+   "summaryUnsolved": "Your first report named the wrong person. Lacaze filed it without a word, then handed you your card anyway.",
+   "note": "First case turned in on time. We carry on. — B. L.",
+   "steps": [
+    {
+     "id": "arrival",
+     "kind": "scene",
+     "scene": "S01-01",
+     "title": "Arrival at the BEN"
+    },
+    {
+     "id": "office312",
+     "kind": "scene",
+     "scene": "S01-01B",
+     "title": "Office 312"
+    },
+    {
+     "id": "case",
+     "kind": "investigation",
+     "caseID": "case_001",
+     "title": "The last message"
+    },
+    {
+     "id": "return",
+     "kind": "scene",
+     "scene": "S01-02",
+     "title": "Return",
+     "surprise": true
+    },
+    {
+     "id": "result",
+     "kind": "result",
+     "title": "End of the chapter",
+     "reward": {
+      "items": [
+       {
+        "id": "office_card",
+        "name": "BEN card",
+        "provenance": "Handed over by Cdr. Lacaze, office 312"
+       }
+      ],
+      "unlocks": [
+       "office_01"
+      ]
+     }
+    },
+    {
+     "id": "my_office",
+     "kind": "scene",
+     "scene": "S01-03",
+     "title": "My office",
+     "surprise": true
+    },
+    {
+     "id": "office",
+     "kind": "office",
+     "title": "My office"
+    }
+   ]
+  },
+  {
+   "id": "chapter_02",
+   "number": 2,
+   "title": "A MORE COMPLEX CASE",
+   "status": "playable",
+   "synopsis": "Confidential plans have leaked from an architecture firm in the 11th, and an employee's alarm code was used at 22:31. Inès has already extracted her phone.",
+   "summary": "Thomas Bellec had opened Atelier Varin with Maëlle Rocher's code, and your report named him. He owed twelve thousand euros to Olivier Laurier; the Montreuil file was the price.",
+   "summaryUnsolved": "Your report named the wrong person; Inès went back through the phone's trash after you. Thomas Bellec confessed everything to Aubrac: a debt of twelve thousand euros, erased in exchange for a competition file.",
+   "note": "Aubrac says you listen. Coming from him, that's a lot. — B. L.",
+   "steps": [
+    {
+     "id": "c02_openspace",
+     "kind": "scene",
+     "scene": "S02-01",
+     "title": "Open space"
+    },
+    {
+     "id": "c02_office312",
+     "kind": "scene",
+     "scene": "S02-02",
+     "title": "Office 312"
+    },
+    {
+     "id": "c02_case",
+     "kind": "investigation",
+     "caseID": "story_001",
+     "title": "The Varin file"
+    },
+    {
+     "id": "c02_debrief",
+     "kind": "scene",
+     "scene": "S02-03",
+     "title": "Interview room"
+    },
+    {
+     "id": "c02_result",
+     "kind": "result",
+     "title": "End of the chapter",
+     "reward": {
+      "items": [
+       {
+        "id": "office_frame",
+        "name": "Framed sketch",
+        "provenance": "Montreuil media library, sent to the BEN by Atelier Varin"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c02_archives",
+     "kind": "scene",
+     "scene": "S02-04",
+     "title": "Archives",
+     "surprise": true
+    }
+   ]
+  }
+ ],
+ "career": [
+  {
+   "rank": "enqueteur",
+   "cases": 0
+  },
+  {
+   "rank": "inspecteur",
+   "cases": 1,
+   "chapter": 1
+  },
+  {
+   "rank": "senior",
+   "cases": 4,
+   "chapter": 2
+  },
+  {
+   "rank": "experimente",
+   "cases": 6,
+   "chapter": 2
+  }
+ ],
+ "monthsPerChapter": 3
+}

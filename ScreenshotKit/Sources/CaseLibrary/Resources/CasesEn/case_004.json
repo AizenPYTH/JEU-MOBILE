@@ -1,0 +1,3328 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "THEFT",
+  "city": "Paris",
+  "place": "Pavillon Mercure — gala",
+  "subject": "Aurore necklace, 1928",
+  "subjectLabel": "MISSING ITEM",
+  "lastContact": "2026-11-12 22:13",
+  "lastContactLabel": "LAST SEEN"
+ },
+ "schemaVersion": 1,
+ "id": "case_004",
+ "number": 4,
+ "title": "90 SECONDS",
+ "tagline": "Ninety seconds of darkness. A €4 million necklace.",
+ "synopsis": [
+  "Thursday, November 12, opening gala of the exhibition \"Éclats — Jewelry of the 20th Century\" at the Pavillon Mercure, in Paris. Its centerpiece: the Aurore necklace, 1928, on loan from collector Adrien Sterne.",
+  "At 22:14, the hall goes dark for 90 seconds. When the lights come back, case 4 is empty. No sign of a break-in.",
+  "The exhibition's curator, Salomé Tessier, hands you her phone. Everyone has a theory: the temp waiter who ran away, the lighting tech who triggered the blackout, the host who announced it online. As for the lender, he says he is devastated."
+ ],
+ "objective": "Find out who made the Aurore necklace disappear, and how.",
+ "briefing": {
+  "seconds": 12,
+  "audio": "brief_004_lacaze",
+  "text": "It's Lacaze. I got six calls before my first coffee. Everybody wants an answer, right now. Me, I just want someone who looks at things calmly. So I thought of you."
+ },
+ "opening": {
+  "message": "m_team_042"
+ },
+ "relative": {
+  "name": "Camille Tessier",
+  "relation": "Salomé's sister",
+  "contact": "camille",
+  "afterSeconds": 45,
+  "intro": "good evening, camille here, salomé's sister. she's not answering anymore and online there are people saying it was her?? can i ask you some stuff?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "everyone's talking about the waiter who ran away. where was he during the blackout?",
+    "accepts": [
+     "message:m_josiane_2240"
+    ],
+    "reaction": "oh. he was holding a light for the coat check lady. and everyone's piling on him, poor guy",
+    "otherwise": "that doesn't say where he was during the blackout. someone had to be with him"
+   },
+   {
+    "id": "rq2",
+    "text": "and the power cut, was it really a power cut?",
+    "accepts": [
+     "mail:mail_conducteur",
+     "message:m_victor_2216",
+     "photoInfo:p_regie_2215"
+    ],
+    "reaction": "wait, it was PLANNED? but who asks for something like that on a gala night",
+    "otherwise": "i meant the lights. the lighting guy must have a sheet with his timings"
+   },
+   {
+    "id": "rq3",
+    "text": "the case wasn't forced apparently. was my sister the only one with the key?",
+    "accepts": [
+     "message:m_sterne_key",
+     "message:m_helene_008"
+    ],
+    "reaction": "so she wasn't the only one. ok. i can breathe a little",
+    "otherwise": "that's not about the key. look at her messages from before the gala"
+   },
+   {
+    "id": "rq4",
+    "text": "she always checks everything ten times. that necklace, was it normal before the opening?",
+    "accepts": [
+     "photo:p_vitrine_1752",
+     "photoInfo:p_vitrine_1752",
+     "mail:mail_expertise"
+    ],
+    "reaction": "you'd have to compare her photo from before the opening with the expert's report, right? line by line",
+    "otherwise": "she must have taken a photo of it before opening, i know her"
+   }
+  ],
+  "closing": "thank you. tell her i'm on the first train tomorrow. and that i never thought for a second she could do that"
+ },
+ "firstLead": "Case 4 was empty when the lights came back. Piece together the whole day of November 12, not just the 90 seconds.",
+ "difficulty": 2,
+ "durationSeconds": 480,
+ "phoneStartTime": "2026-11-12 23:25",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_salome",
+   "label": "Salomé's phone",
+   "model": "iPhone 16 Pro",
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Salomé Tessier",
+     "phone": "+33 6 12 48 73 05",
+     "relation": "Me",
+     "email": "salome.tessier@volute.fr",
+     "birthday": "09/05/1990",
+     "avatarHue": 0.11,
+     "isOwner": true
+    },
+    {
+     "id": "sterne",
+     "name": "Adrien Sterne",
+     "phone": "+33 6 07 21 94 58",
+     "relation": "Lender — Aurore necklace",
+     "email": "a.sterne@collection-sterne.fr",
+     "avatarHue": 0.09
+    },
+    {
+     "id": "enzo",
+     "name": "Enzo Barros",
+     "phone": "+33 6 51 38 72 44",
+     "relation": "Temp, Relais Intérim (gala)",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "victor",
+     "name": "Victor Almeida",
+     "phone": "+33 6 33 70 15 82",
+     "relation": "Lighting tech — Pavillon Mercure",
+     "email": "v.almeida@pavillon-mercure.fr",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "iris",
+     "name": "Iris Nakamura",
+     "phone": "+33 6 80 44 27 19",
+     "relation": "Gala host",
+     "avatarHue": 0.88
+    },
+    {
+     "id": "josiane",
+     "name": "Josiane Petit",
+     "phone": "+33 6 22 91 03 67",
+     "relation": "Coat check — Pavillon Mercure",
+     "avatarHue": 0.03
+    },
+    {
+     "id": "helene",
+     "name": "Hélène Dubreuil",
+     "phone": "+33 6 45 12 88 30",
+     "relation": "Director of the Pavillon Mercure",
+     "email": "h.dubreuil@pavillon-mercure.fr",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "noemie",
+     "name": "Noémie Castel",
+     "phone": "+33 7 68 02 51 94",
+     "relation": "Assistant",
+     "email": "noemie.castel@volute.fr",
+     "avatarHue": 0.33
+    },
+    {
+     "id": "camille",
+     "name": "Camille Tessier",
+     "phone": "+33 6 74 39 60 12",
+     "relation": "Sister",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "samir",
+     "name": "Samir Bouaziz",
+     "phone": "+33 6 19 57 84 26",
+     "relation": "Friend",
+     "avatarHue": 0.2
+    },
+    {
+     "id": "lemaire",
+     "name": "Pierre-Yves Lemaire",
+     "phone": "+33 6 90 26 47 71",
+     "relation": "Exhibition designer — Bagnolet workshop",
+     "email": "py@lemaire-scenographie.fr",
+     "avatarHue": 0.72
+    },
+    {
+     "id": "garrel",
+     "name": "Étienne Garrel",
+     "phone": "+33 1 42 60 18 35",
+     "relation": "Jewelry expert (condition reports)",
+     "email": "e.garrel@garrel-expertise.fr",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "valmont",
+     "name": "Cécile Morin — Valmont Art",
+     "phone": "+33 1 46 93 70 22",
+     "relation": "Insurer (account manager)",
+     "email": "c.morin@valmont-art.fr",
+     "avatarHue": 0.66
+    },
+    {
+     "id": "agence",
+     "name": "Relais Intérim",
+     "phone": "01 44 52 18 90",
+     "relation": "Temp agency",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "fauve",
+     "name": "Maison Fauve Réceptions",
+     "phone": "01 43 57 62 08",
+     "relation": "Cocktail caterer",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "arteo",
+     "name": "Arteo Transports",
+     "phone": "01 48 12 77 40",
+     "relation": "Art shipping",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "banque",
+     "name": "Banque Citadine",
+     "phone": "36 10",
+     "avatarHue": 0.58
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_sterne",
+     "participants": [
+      "sterne"
+     ],
+     "messages": [
+      {
+       "id": "m_sterne_000",
+       "from": "sterne",
+       "at": "2026-10-02 16:05",
+       "text": "Dear Salomé, thank you for lunch. Your plans for \"Éclats\" have won me over: the Aurore will be with you. My notary will send you the loan agreement this week. Kind regards, A. S."
+      },
+      {
+       "id": "m_sterne_001",
+       "from": "me",
+       "at": "2026-10-02 16:40",
+       "text": "Thank you so much, Mr. Sterne. This is wonderful news for the exhibition."
+      },
+      {
+       "id": "m_sterne_002",
+       "from": "sterne",
+       "at": "2026-10-09 18:22",
+       "text": "Agreement signed today. I am counting on you to see that the Aurore is treated as a person, not as an object. A. S."
+      },
+      {
+       "id": "m_sterne_003",
+       "from": "me",
+       "at": "2026-10-09 18:35",
+       "text": "She will be. Case 4, room 2, in line with the entrance. I'll send you the floor plan as soon as it's approved."
+      },
+      {
+       "id": "m_sterne_004",
+       "from": "sterne",
+       "at": "2026-10-16 11:03",
+       "text": "Dear Salomé, my jeweler has revised the Aurore's valuation: natural pearls of this quality have risen sharply in value these past few years. I have asked Valmont to take it into account. Forgive me these formalities. A. S."
+      },
+      {
+       "id": "m_sterne_005",
+       "from": "me",
+       "at": "2026-10-16 11:20",
+       "text": "No problem at all, I'll pass it on to Hélène for the venue's file."
+      },
+      {
+       "id": "m_sterne_006",
+       "from": "sterne",
+       "at": "2026-10-28 15:48",
+       "text": "Mr. Garrel has just left. He found the Aurore \"in perfect condition\". I confess I am relieved. A. S."
+      },
+      {
+       "id": "m_sterne_007",
+       "from": "me",
+       "at": "2026-10-28 16:02",
+       "text": "Yes, he called me, everything is in order. His report is coming tonight by email, with the front view photo."
+      },
+      {
+       "id": "m_sterne_key",
+       "from": "sterne",
+       "at": "2026-10-29 09:12",
+       "text": "As agreed in the loan agreement, I am keeping the duplicate key to case 4. I prefer it that way. A. S."
+      },
+      {
+       "id": "m_sterne_009",
+       "from": "me",
+       "at": "2026-10-29 09:30",
+       "text": "Understood. The original stays with me, in the Pavillon's safe."
+      },
+      {
+       "id": "m_sterne_010",
+       "from": "sterne",
+       "at": "2026-11-06 19:10",
+       "text": "For the evening, I dream of a true moment of theater around the Aurore. May I have a word about it with your technical team? A. S."
+      },
+      {
+       "id": "m_sterne_011",
+       "from": "me",
+       "at": "2026-11-06 19:31",
+       "text": "Of course, talk directly with Victor, the lighting tech. He loves that kind of challenge."
+      },
+      {
+       "id": "m_sterne_012",
+       "from": "sterne",
+       "at": "2026-11-10 20:05",
+       "text": "I will be there on Thursday from 17:00. I can't wait, and I am a little nervous, I admit. A. S."
+      },
+      {
+       "id": "m_sterne_1712",
+       "from": "sterne",
+       "at": "2026-11-12 17:12",
+       "text": "My jeweler, Mr. Kessler, will come with me at 17:30 for a final cleaning. Twenty minutes, alone, please. A. S."
+      },
+      {
+       "id": "m_sterne_014",
+       "from": "me",
+       "at": "2026-11-12 17:14",
+       "text": "Of course, I'll let security know."
+      },
+      {
+       "id": "m_sterne_015",
+       "from": "sterne",
+       "at": "2026-11-12 17:53",
+       "text": "It is done. She shines like the very first day. Thank you for your trust. A. S."
+      },
+      {
+       "id": "m_sterne_016",
+       "from": "me",
+       "at": "2026-11-12 22:24",
+       "text": "Mr. Sterne, where are you? The police want to see everyone in room 1."
+      }
+     ]
+    },
+    {
+     "id": "c_team",
+     "participants": [
+      "helene",
+      "victor",
+      "noemie",
+      "josiane",
+      "lemaire"
+     ],
+     "messages": [
+      {
+       "id": "m_team_000",
+       "from": "helene",
+       "at": "2026-10-05 09:02",
+       "text": "Hi everyone, I'm creating the group for the 11/12 gala. Please keep conversations here rather than by email 🙏"
+      },
+      {
+       "id": "m_team_001",
+       "from": "noemie",
+       "at": "2026-10-05 09:10",
+       "text": "Perfect!"
+      },
+      {
+       "id": "m_team_002",
+       "from": "victor",
+       "at": "2026-10-05 09:31",
+       "text": "ok"
+      },
+      {
+       "id": "m_team_003",
+       "from": "lemaire",
+       "at": "2026-10-05 10:02",
+       "text": "Hi everyone. First floor plan by Wednesday."
+      },
+      {
+       "id": "m_team_004",
+       "from": "lemaire",
+       "at": "2026-10-07 18:40",
+       "text": "Plan v1 is on the drive. 6 cases, stage on the left."
+      },
+      {
+       "id": "m_team_005",
+       "from": "me",
+       "at": "2026-10-07 19:02",
+       "text": "Thanks PY. Let's talk about it tomorrow at 10 at the Pavillon."
+      },
+      {
+       "id": "m_team_006",
+       "from": "victor",
+       "at": "2026-10-13 14:15",
+       "text": "who has the keys to the equipment room? i need to get the spots out"
+      },
+      {
+       "id": "m_team_007",
+       "from": "helene",
+       "at": "2026-10-13 14:20",
+       "text": "I do. Coming down."
+      },
+      {
+       "id": "m_team_008",
+       "from": "noemie",
+       "at": "2026-10-20 08:47",
+       "text": "Arteo confirms the cases for tomorrow, 8:00-10:00 slot"
+      },
+      {
+       "id": "m_team_009",
+       "from": "me",
+       "at": "2026-10-20 08:50",
+       "text": "Great. We need someone at the loading dock from 7:45"
+      },
+      {
+       "id": "m_team_010",
+       "from": "josiane",
+       "at": "2026-10-20 08:52",
+       "text": "I'll be there, I open up at 7:30 anyway"
+      },
+      {
+       "id": "m_team_011",
+       "from": "noemie",
+       "at": "2026-10-21 10:14",
+       "text": "The truck is stuck on the beltway 🙃 they're saying 11:30"
+      },
+      {
+       "id": "m_team_012",
+       "from": "noemie",
+       "at": "2026-10-21 11:40",
+       "text": "The cases are here! There's a scratch on 6, I'm taking a photo for the claim"
+      },
+      {
+       "id": "m_team_013",
+       "from": "lemaire",
+       "at": "2026-10-23 17:05",
+       "text": "Plan v3 approved by Hélène. Case 4 is in line with the follow spot."
+      },
+      {
+       "id": "m_team_014",
+       "from": "victor",
+       "at": "2026-10-23 17:10",
+       "text": "i'll set it up monday"
+      },
+      {
+       "id": "m_team_015",
+       "from": "helene",
+       "at": "2026-10-27 12:30",
+       "text": "Reminder: names + job titles for the badges before 11/6"
+      },
+      {
+       "id": "m_team_016",
+       "from": "noemie",
+       "at": "2026-10-27 12:44",
+       "text": "I'll do the spreadsheet"
+      },
+      {
+       "id": "m_team_017",
+       "from": "josiane",
+       "at": "2026-11-03 09:15",
+       "text": "How many people at the coat check on the 12th? I have 280 hangers"
+      },
+      {
+       "id": "m_team_018",
+       "from": "me",
+       "at": "2026-11-03 09:40",
+       "text": "350 guests. Shall we get extra racks?"
+      },
+      {
+       "id": "m_team_019",
+       "from": "josiane",
+       "at": "2026-11-03 09:41",
+       "text": "I'll take care of it"
+      },
+      {
+       "id": "m_team_victor_joke",
+       "from": "victor",
+       "at": "2026-11-05 18:22",
+       "text": "still no answer about my overtime for the 11th. i'm gonna end up giving them a blackout in the middle of the speech 😤"
+      },
+      {
+       "id": "m_team_021",
+       "from": "helene",
+       "at": "2026-11-05 18:30",
+       "text": "Victor, let's talk about it tomorrow morning in my office."
+      },
+      {
+       "id": "m_team_022",
+       "from": "noemie",
+       "at": "2026-11-09 16:02",
+       "text": "The labels are here. Typo on case 2: \"1928\" instead of \"1938\""
+      },
+      {
+       "id": "m_team_023",
+       "from": "me",
+       "at": "2026-11-09 16:10",
+       "text": "I'll call the printer back. Thanks Noémie"
+      },
+      {
+       "id": "m_team_024",
+       "from": "helene",
+       "at": "2026-11-11 08:05",
+       "text": "Hang in there, everyone setting up today despite the holiday. Coffee and pastries at the front desk ☕"
+      },
+      {
+       "id": "m_team_025",
+       "from": "lemaire",
+       "at": "2026-11-11 08:30",
+       "text": "Thanks!! 🥐"
+      },
+      {
+       "id": "m_team_026",
+       "from": "noemie",
+       "at": "2026-11-12 07:58",
+       "text": "The big day 💫"
+      },
+      {
+       "id": "m_team_027",
+       "from": "helene",
+       "at": "2026-11-12 13:40",
+       "text": "Security arrives at 16:00. Nobody touches the cases without Salomé or me."
+      },
+      {
+       "id": "m_team_028",
+       "from": "me",
+       "at": "2026-11-12 16:12",
+       "text": "Aurore in place, case 4 locked at 16:10. Thanks Hélène."
+      },
+      {
+       "id": "m_team_029",
+       "from": "victor",
+       "at": "2026-11-12 19:52",
+       "text": "booth ok. cue sheet sent to Salomé"
+      },
+      {
+       "id": "m_team_030",
+       "from": "helene",
+       "at": "2026-11-12 20:01",
+       "text": "Doors open. Have a great evening everyone 🥂"
+      },
+      {
+       "id": "m_team_031",
+       "from": "noemie",
+       "at": "2026-11-12 21:47",
+       "text": "Speech in 3 min, Hélène where are you?"
+      },
+      {
+       "id": "m_team_032",
+       "from": "helene",
+       "at": "2026-11-12 21:48",
+       "text": "Coming"
+      },
+      {
+       "id": "m_team_033",
+       "from": "noemie",
+       "at": "2026-11-12 22:16",
+       "text": "CASE 4 IS EMPTY"
+      },
+      {
+       "id": "m_team_034",
+       "from": "me",
+       "at": "2026-11-12 22:16",
+       "text": "Nobody leaves. Hélène, the doors."
+      },
+      {
+       "id": "m_victor_2216",
+       "from": "victor",
+       "at": "2026-11-12 22:16",
+       "text": "i'm in the booth!! it was the blackout on the cue sheet, cue Q47, 90 s. nobody told you??",
+       "photo": "p_regie_2215"
+      },
+      {
+       "id": "m_team_036",
+       "from": "josiane",
+       "at": "2026-11-12 22:18",
+       "text": "At the coat check everyone's calm, I'm staying put"
+      },
+      {
+       "id": "m_team_2219",
+       "from": "helene",
+       "at": "2026-11-12 22:19",
+       "text": "the temp left through the back!!!"
+      },
+      {
+       "id": "m_team_038",
+       "from": "noemie",
+       "at": "2026-11-12 22:20",
+       "text": "The waiter?? The one from tonight?"
+      },
+      {
+       "id": "m_team_039",
+       "from": "helene",
+       "at": "2026-11-12 22:22",
+       "text": "Security notified. Police called."
+      },
+      {
+       "id": "m_team_040",
+       "from": "helene",
+       "at": "2026-11-12 22:31",
+       "text": "the police are here"
+      },
+      {
+       "id": "m_team_041",
+       "from": "noemie",
+       "at": "2026-11-12 22:58",
+       "text": "They're taking everyone's ID in room 1"
+      },
+      {
+       "id": "m_team_042",
+       "from": "helene",
+       "at": "2026-11-12 23:12",
+       "text": "Salomé, they want your phone too. Sorry.",
+       "unread": true
+      }
+     ],
+     "title": "Éclats — gala team ✨"
+    },
+    {
+     "id": "c_victor",
+     "participants": [
+      "victor"
+     ],
+     "messages": [
+      {
+       "id": "m_victor_000",
+       "from": "victor",
+       "at": "2026-10-08 11:20",
+       "text": "hey, do you have the spec sheet for the cases? i need to know if there are leds inside"
+      },
+      {
+       "id": "m_victor_001",
+       "from": "me",
+       "at": "2026-10-08 11:45",
+       "text": "No built-in LEDs, it all comes from your spots. I'll send you the sheet."
+      },
+      {
+       "id": "m_victor_002",
+       "from": "victor",
+       "at": "2026-10-19 17:02",
+       "text": "your labels are too shiny, i'm gonna get reflections everywhere"
+      },
+      {
+       "id": "m_victor_003",
+       "from": "me",
+       "at": "2026-10-19 17:20",
+       "text": "I'll ask the printer for a matte finish"
+      },
+      {
+       "id": "m_victor_004",
+       "from": "victor",
+       "at": "2026-10-26 22:14",
+       "text": "case 4 lighting done. looks stunning"
+      },
+      {
+       "id": "m_victor_005",
+       "from": "me",
+       "at": "2026-10-26 22:30",
+       "text": "Can't wait to see it!"
+      },
+      {
+       "id": "m_victor_006",
+       "from": "victor",
+       "at": "2026-11-07 10:05",
+       "text": "the necklace guy called me. he wants an effect for the reveal, i'll fill you in"
+      },
+      {
+       "id": "m_victor_007",
+       "from": "me",
+       "at": "2026-11-07 10:40",
+       "text": "Ok, work it out with him as long as it stays elegant. Put everything on the cue sheet."
+      },
+      {
+       "id": "m_victor_008",
+       "from": "victor",
+       "at": "2026-11-12 19:41",
+       "text": "cue sheet v3 in your inbox. read it before 22:00 pls"
+      },
+      {
+       "id": "m_victor_009",
+       "from": "me",
+       "at": "2026-11-12 19:44",
+       "text": "Yes yes as soon as I can breathe"
+      },
+      {
+       "id": "m_victor_2230",
+       "from": "victor",
+       "at": "2026-11-12 22:30",
+       "text": "It wasn't a power cut. Nobody told you?? It's written on the cue sheet, 22:14, i didn't make it up"
+      },
+      {
+       "id": "m_victor_011",
+       "from": "victor",
+       "at": "2026-11-12 22:33",
+       "text": "they're taking pictures of my console like i'm some kind of thief"
+      }
+     ]
+    },
+    {
+     "id": "c_helene",
+     "participants": [
+      "helene"
+     ],
+     "messages": [
+      {
+       "id": "m_helene_000",
+       "from": "helene",
+       "at": "2026-10-01 17:30",
+       "text": "Salomé, the board has approved the dates: gala on November 12, open to the public on the 13th. Congratulations!"
+      },
+      {
+       "id": "m_helene_001",
+       "from": "me",
+       "at": "2026-10-01 17:45",
+       "text": "Thank you Hélène!! We're going to make something beautiful."
+      },
+      {
+       "id": "m_helene_002",
+       "from": "helene",
+       "at": "2026-10-12 09:20",
+       "text": "Can you come by to sign the venue agreement?"
+      },
+      {
+       "id": "m_helene_003",
+       "from": "me",
+       "at": "2026-10-12 09:40",
+       "text": "Thursday morning?"
+      },
+      {
+       "id": "m_helene_004",
+       "from": "helene",
+       "at": "2026-10-12 09:41",
+       "text": "Perfect"
+      },
+      {
+       "id": "m_helene_005",
+       "from": "helene",
+       "at": "2026-10-22 19:02",
+       "text": "Quick question: Victor put in 14 hours of overtime for the setup, is that approved on your end?"
+      },
+      {
+       "id": "m_helene_006",
+       "from": "me",
+       "at": "2026-10-22 19:30",
+       "text": "Yes, he did all the lighting at night. It's justified."
+      },
+      {
+       "id": "m_helene_007",
+       "from": "helene",
+       "at": "2026-10-29 11:05",
+       "text": "The safe is free for the key to 4. Usual code."
+      },
+      {
+       "id": "m_helene_008",
+       "from": "me",
+       "at": "2026-10-29 11:10",
+       "text": "Great. Mr. Sterne is keeping the duplicate, it's in his agreement."
+      },
+      {
+       "id": "m_helene_009",
+       "from": "helene",
+       "at": "2026-10-29 11:12",
+       "text": "Ok, noted for security."
+      },
+      {
+       "id": "m_helene_010",
+       "from": "helene",
+       "at": "2026-11-10 18:00",
+       "text": "Iris Nakamura asked me if she could \"see the necklace up close\" before Thursday. I said no 🙂"
+      },
+      {
+       "id": "m_helene_011",
+       "from": "me",
+       "at": "2026-11-10 18:12",
+       "text": "So did I. Nobody opens 4."
+      },
+      {
+       "id": "m_helene_2217",
+       "from": "helene",
+       "at": "2026-11-12 22:17",
+       "text": "Victor cut the power?! Where is he??"
+      },
+      {
+       "id": "m_helene_013",
+       "from": "me",
+       "at": "2026-11-12 22:18",
+       "text": "He says it was planned. I'm checking."
+      },
+      {
+       "id": "m_helene_014",
+       "from": "helene",
+       "at": "2026-11-12 22:40",
+       "text": "The police want the list of temps. Do you have the agency's contact?"
+      },
+      {
+       "id": "m_helene_015",
+       "from": "me",
+       "at": "2026-11-12 22:41",
+       "text": "Relais Intérim, forwarding it to you."
+      }
+     ]
+    },
+    {
+     "id": "c_iris",
+     "participants": [
+      "iris"
+     ],
+     "messages": [
+      {
+       "id": "m_iris_000",
+       "from": "iris",
+       "at": "2026-10-04 14:22",
+       "text": "Salooomé!! Hélène asked me to host your gala, I'm saying YES obviously 🥹✨"
+      },
+      {
+       "id": "m_iris_001",
+       "from": "me",
+       "at": "2026-10-04 14:50",
+       "text": "So happy!! Shall we grab a coffee to go over the running order?"
+      },
+      {
+       "id": "m_iris_002",
+       "from": "iris",
+       "at": "2026-10-04 14:51",
+       "text": "tuesday the 13th? i'm free from 16:00"
+      },
+      {
+       "id": "m_iris_003",
+       "from": "iris",
+       "at": "2026-10-13 18:05",
+       "text": "thanks for the coffee, love the concept. working on my lines"
+      },
+      {
+       "id": "m_iris_004",
+       "from": "iris",
+       "at": "2026-10-30 21:40",
+       "text": "can you send me 3-4 lines on each piece? my followers are gonna ask questions live"
+      },
+      {
+       "id": "m_iris_005",
+       "from": "me",
+       "at": "2026-10-30 22:10",
+       "text": "I'll send you the label texts tomorrow"
+      },
+      {
+       "id": "m_iris_access",
+       "from": "iris",
+       "at": "2026-11-10 15:32",
+       "text": "Could you open case 4 for me before the evening? Just 2 minutes for a close-up, promise i won't touch 😇"
+      },
+      {
+       "id": "m_iris_007",
+       "from": "me",
+       "at": "2026-11-10 16:05",
+       "text": "No Iris, sorry 😅 Nobody touches it except the lender, it's in the insurance. You'll have the follow spot, that's not bad already."
+      },
+      {
+       "id": "m_iris_008",
+       "from": "iris",
+       "at": "2026-11-10 16:06",
+       "text": "ok ok madam curator 🫡"
+      },
+      {
+       "id": "m_iris_009",
+       "from": "iris",
+       "at": "2026-11-10 21:14",
+       "text": "and my look for thursday, approved?",
+       "photo": "p_iris_look"
+      },
+      {
+       "id": "m_iris_010",
+       "from": "me",
+       "at": "2026-11-10 21:30",
+       "text": "200% approved"
+      },
+      {
+       "id": "m_iris_011",
+       "from": "iris",
+       "at": "2026-11-12 18:45",
+       "text": "i'm here! dressing room 2 right?"
+      },
+      {
+       "id": "m_iris_012",
+       "from": "me",
+       "at": "2026-11-12 18:47",
+       "text": "Dressing room 2 yes. Makeup at 19:00."
+      },
+      {
+       "id": "m_iris_013",
+       "from": "me",
+       "at": "2026-11-12 22:21",
+       "text": "Iris did you post?? Take that down right now pls"
+      },
+      {
+       "id": "m_iris_014",
+       "from": "iris",
+       "at": "2026-11-12 22:25",
+       "text": "i thought i was doing the right thing, everyone was filming anyway 😓"
+      }
+     ]
+    },
+    {
+     "id": "c_josiane",
+     "participants": [
+      "josiane"
+     ],
+     "messages": [
+      {
+       "id": "m_josiane_000",
+       "from": "josiane",
+       "at": "2026-10-20 20:04",
+       "text": "Good evening Salomé, this is Josiane from the coat check. Hélène gave me your number. For the 12th can I have 2 extra people?"
+      },
+      {
+       "id": "m_josiane_001",
+       "from": "me",
+       "at": "2026-10-20 20:30",
+       "text": "Good evening Josiane! I'll ask the agency, that should be fine."
+      },
+      {
+       "id": "m_josiane_002",
+       "from": "josiane",
+       "at": "2026-10-20 20:31",
+       "text": "Thanks sweetie"
+      },
+      {
+       "id": "m_josiane_003",
+       "from": "josiane",
+       "at": "2026-11-12 17:20",
+       "text": "The young temp is as nice as can be. He's helping me set up the racks before he starts serving"
+      },
+      {
+       "id": "m_josiane_004",
+       "from": "me",
+       "at": "2026-11-12 17:25",
+       "text": "Perfect, thank you Josiane!"
+      },
+      {
+       "id": "m_josiane_2240",
+       "from": "josiane",
+       "at": "2026-11-12 22:40",
+       "text": "Salomé, about young Enzo: he was with me at the coat check during the whole blackout, he'd come to bring me a glass of water. He was holding his phone's flashlight so I could see the tickets. He panicked afterwards, he's not on the books, poor thing."
+      },
+      {
+       "id": "m_josiane_006",
+       "from": "me",
+       "at": "2026-11-12 22:42",
+       "text": "Thank you Josiane. Tell the police, it's important."
+      },
+      {
+       "id": "m_josiane_007",
+       "from": "josiane",
+       "at": "2026-11-12 22:43",
+       "text": "I told them. They're writing everything down."
+      }
+     ]
+    },
+    {
+     "id": "c_noemie",
+     "participants": [
+      "noemie"
+     ],
+     "messages": [
+      {
+       "id": "m_noemie_000",
+       "from": "noemie",
+       "at": "2026-10-01 09:05",
+       "text": "Hi! Starting on the loan requests this morning"
+      },
+      {
+       "id": "m_noemie_001",
+       "from": "noemie",
+       "at": "2026-10-06 13:12",
+       "text": "The Lyon museum is ok for the two brooches 🎉"
+      },
+      {
+       "id": "m_noemie_002",
+       "from": "me",
+       "at": "2026-10-06 13:20",
+       "text": "YES"
+      },
+      {
+       "id": "m_noemie_003",
+       "from": "noemie",
+       "at": "2026-10-14 18:50",
+       "text": "I'm leaving early tomorrow, dentist at 16:00, is that ok?"
+      },
+      {
+       "id": "m_noemie_004",
+       "from": "me",
+       "at": "2026-10-14 19:02",
+       "text": "Of course"
+      },
+      {
+       "id": "m_noemie_005",
+       "from": "noemie",
+       "at": "2026-10-23 12:05",
+       "text": "What do you want for a sandwich? I'm going down"
+      },
+      {
+       "id": "m_noemie_006",
+       "from": "me",
+       "at": "2026-10-23 12:06",
+       "text": "Chicken salad pls, thanks!!"
+      },
+      {
+       "id": "m_noemie_007",
+       "from": "noemie",
+       "at": "2026-11-02 10:15",
+       "text": "Press list updated: 42 accredited"
+      },
+      {
+       "id": "m_noemie_008",
+       "from": "me",
+       "at": "2026-11-02 10:30",
+       "text": "Great. Will you chase the monthlies?"
+      },
+      {
+       "id": "m_noemie_009",
+       "from": "noemie",
+       "at": "2026-11-02 10:31",
+       "text": "On it"
+      },
+      {
+       "id": "m_noemie_010",
+       "from": "noemie",
+       "at": "2026-11-09 19:30",
+       "text": "Did you see the article about Sterne in the Gazette? 😬"
+      },
+      {
+       "id": "m_noemie_011",
+       "from": "me",
+       "at": "2026-11-09 19:40",
+       "text": "Yes… We don't talk about it too much, he's touchy."
+      },
+      {
+       "id": "m_noemie_012",
+       "from": "noemie",
+       "at": "2026-11-12 22:13",
+       "text": "the room is gorgeous 😍 (Mr. Sterne is glued to his case, he won't move 😅)",
+       "photo": "p_room_2213"
+      },
+      {
+       "id": "m_noemie_013",
+       "from": "noemie",
+       "at": "2026-11-12 22:50",
+       "text": "Are you ok? I'm with the police in room 1, they're asking for everyone"
+      },
+      {
+       "id": "m_noemie_014",
+       "from": "me",
+       "at": "2026-11-12 22:52",
+       "text": "Hang in there. I'm coming."
+      }
+     ]
+    },
+    {
+     "id": "c_camille",
+     "participants": [
+      "camille"
+     ],
+     "messages": [
+      {
+       "id": "m_camille_000",
+       "from": "camille",
+       "at": "2026-10-03 11:02",
+       "text": "free for a facetime tonight? mom wants to talk about christmas 🙄"
+      },
+      {
+       "id": "m_camille_001",
+       "from": "me",
+       "at": "2026-10-03 11:30",
+       "text": "Around 21:00?"
+      },
+      {
+       "id": "m_camille_002",
+       "from": "camille",
+       "at": "2026-10-03 11:31",
+       "text": "ok"
+      },
+      {
+       "id": "m_camille_003",
+       "from": "camille",
+       "at": "2026-10-11 16:40",
+       "text": "Jules lost his first tooth!!"
+      },
+      {
+       "id": "m_camille_004",
+       "from": "me",
+       "at": "2026-10-11 17:02",
+       "text": "So cute!! Tell him his auntie is sending a coin 😂"
+      },
+      {
+       "id": "m_camille_005",
+       "from": "camille",
+       "at": "2026-10-22 22:14",
+       "text": "i'm coming to paris the weekend of the 7th, can i sleep at yours?"
+      },
+      {
+       "id": "m_camille_006",
+       "from": "me",
+       "at": "2026-10-22 22:40",
+       "text": "Of course! But I'm working Saturday afternoon, the gala's on the 12th"
+      },
+      {
+       "id": "m_camille_007",
+       "from": "camille",
+       "at": "2026-10-22 22:41",
+       "text": "no worries i'll go shopping"
+      },
+      {
+       "id": "m_camille_008",
+       "from": "camille",
+       "at": "2026-11-06 21:15",
+       "text": "train tomorrow 8:04, arriving gare de lyon 10:02"
+      },
+      {
+       "id": "m_camille_009",
+       "from": "me",
+       "at": "2026-11-06 21:20",
+       "text": "I'll come pick you up"
+      },
+      {
+       "id": "m_camille_010",
+       "from": "camille",
+       "at": "2026-11-08 18:55",
+       "text": "got home safe, thanks for the weekend ❤️ good luck for thursday"
+      },
+      {
+       "id": "m_camille_011",
+       "from": "camille",
+       "at": "2026-11-12 22:48",
+       "text": "i just saw something about your gala online??? are you ok?"
+      },
+      {
+       "id": "m_camille_012",
+       "from": "me",
+       "at": "2026-11-12 23:05",
+       "text": "I'm ok. Police. I'll call you tomorrow."
+      },
+      {
+       "id": "m_camille_013",
+       "from": "camille",
+       "at": "2026-11-12 23:06",
+       "text": "ok. love you"
+      },
+      {
+       "id": "m_camille_voice",
+       "from": "camille",
+       "at": "2026-11-12 23:12",
+       "text": "Salo, I know you said tomorrow, but I'm going round in circles. There are people writing all kinds of nonsense about you. Don't read them, okay? Call me. Even at three in the morning.",
+       "unread": true,
+       "voice": {
+        "seconds": 10,
+        "audio": "vm_004_camille",
+        "tone": "chuchote, un enfant dort à côté"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c_samir",
+     "participants": [
+      "samir"
+     ],
+     "messages": [
+      {
+       "id": "m_samir_000",
+       "from": "samir",
+       "at": "2026-10-03 20:12",
+       "text": "Yo, run on Sunday at the Buttes?"
+      },
+      {
+       "id": "m_samir_001",
+       "from": "me",
+       "at": "2026-10-03 20:40",
+       "text": "If it's 10 and not 8, yes"
+      },
+      {
+       "id": "m_samir_002",
+       "from": "samir",
+       "at": "2026-10-03 20:41",
+       "text": "10 deal"
+      },
+      {
+       "id": "m_samir_003",
+       "from": "samir",
+       "at": "2026-10-17 12:05",
+       "text": "seen season 3 yet? i didn't sleep"
+      },
+      {
+       "id": "m_samir_004",
+       "from": "me",
+       "at": "2026-10-17 12:30",
+       "text": "No time to watch anything, I live at the Pavillon 😭"
+      },
+      {
+       "id": "m_samir_005",
+       "from": "samir",
+       "at": "2026-10-25 09:58",
+       "text": "i'm at the park entrance, where are you"
+      },
+      {
+       "id": "m_samir_006",
+       "from": "me",
+       "at": "2026-10-25 10:01",
+       "text": "2 min!!"
+      },
+      {
+       "id": "m_samir_007",
+       "from": "me",
+       "at": "2026-11-04 19:20",
+       "text": "Want to come to the gala on Thursday 12? I have a spot for you"
+      },
+      {
+       "id": "m_samir_008",
+       "from": "samir",
+       "at": "2026-11-04 19:28",
+       "text": "hell yeah. suit required?"
+      },
+      {
+       "id": "m_samir_009",
+       "from": "me",
+       "at": "2026-11-04 19:29",
+       "text": "Evening dress. So yes 😇"
+      },
+      {
+       "id": "m_samir_010",
+       "from": "samir",
+       "at": "2026-11-12 20:22",
+       "text": "i'm here. this place is insane"
+      },
+      {
+       "id": "m_samir_2214",
+       "from": "samir",
+       "at": "2026-11-12 22:14",
+       "text": "lights are all going out?? is that on purpose?",
+       "photo": "p_stage_2214"
+      },
+      {
+       "id": "m_samir_2226",
+       "from": "samir",
+       "at": "2026-11-12 22:26",
+       "text": "dunno if this helps but Iris didn't let go of her mic stand the whole blackout. she was talking, i was in the front row 2 m from her"
+      },
+      {
+       "id": "m_samir_013",
+       "from": "me",
+       "at": "2026-11-12 22:27",
+       "text": "Thanks. Tell the police."
+      }
+     ]
+    },
+    {
+     "id": "c_enzo",
+     "participants": [
+      "enzo"
+     ],
+     "messages": [
+      {
+       "id": "m_enzo_000",
+       "from": "enzo",
+       "at": "2026-11-12 16:52",
+       "text": "hello ma'am this is Enzo from relais interim, im at the staff entrance but the man wont let me in"
+      },
+      {
+       "id": "m_enzo_001",
+       "from": "me",
+       "at": "2026-11-12 16:54",
+       "text": "Hi Enzo, I'm coming down. The small gray door to the right of the steps?"
+      },
+      {
+       "id": "m_enzo_002",
+       "from": "enzo",
+       "at": "2026-11-12 16:54",
+       "text": "yes"
+      },
+      {
+       "id": "m_enzo_003",
+       "from": "me",
+       "at": "2026-11-12 22:44",
+       "text": "Enzo, where are you? Come back or call me, please."
+      },
+      {
+       "id": "m_enzo_004",
+       "from": "enzo",
+       "at": "2026-11-12 23:08",
+       "text": "i swear i didnt take anything ma'am. i got scared thats all. ill come see the police tomorrow if i have to"
+      }
+     ]
+    },
+    {
+     "id": "c_lemaire",
+     "participants": [
+      "lemaire"
+     ],
+     "messages": [
+      {
+       "id": "m_lemaire_000",
+       "from": "lemaire",
+       "at": "2026-10-07 22:05",
+       "text": "Salomé, I think we can gain 40 cm by shifting the stage. I'll show you tomorrow."
+      },
+      {
+       "id": "m_lemaire_001",
+       "from": "me",
+       "at": "2026-10-07 22:30",
+       "text": "Ok. Not too close to 4 though."
+      },
+      {
+       "id": "m_lemaire_002",
+       "from": "me",
+       "at": "2026-10-14 13:05",
+       "text": "I'm outside the workshop"
+      },
+      {
+       "id": "m_lemaire_003",
+       "from": "lemaire",
+       "at": "2026-10-14 13:06",
+       "text": "coming down!"
+      },
+      {
+       "id": "m_lemaire_004",
+       "from": "lemaire",
+       "at": "2026-10-29 17:40",
+       "text": "The velvet busts are ready. The black is deeper than the sample, you'll love it"
+      },
+      {
+       "id": "m_lemaire_005",
+       "from": "me",
+       "at": "2026-10-29 17:52",
+       "text": "Can't wait"
+      },
+      {
+       "id": "m_lemaire_006",
+       "from": "lemaire",
+       "at": "2026-11-12 12:40",
+       "text": "I'll be waiting for you at the workshop at 13:00 for the last stands. Will you stay for a bite?"
+      },
+      {
+       "id": "m_lemaire_007",
+       "from": "me",
+       "at": "2026-11-12 12:42",
+       "text": "A quick one then, I have to be at the Pavillon around 15:00"
+      },
+      {
+       "id": "m_lemaire_008",
+       "from": "lemaire",
+       "at": "2026-11-12 23:01",
+       "text": "I just heard. I'm so sorry. Tell me if there's anything I can do.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_agence",
+     "participants": [
+      "agence"
+     ],
+     "messages": [
+      {
+       "id": "m_agence_000",
+       "from": "agence",
+       "at": "2026-11-12 11:02",
+       "text": "Relais Intérim: extra staff confirmed for the 11/12 gala at the Pavillon Mercure: 1 temp waiter, Enzo B. Starts at 17:00, staff entrance. Assignment contract to be issued on 11/13 (late request)."
+      },
+      {
+       "id": "m_agence_001",
+       "from": "agence",
+       "at": "2026-11-12 11:03",
+       "text": "Relais Intérim: temp's number: 06 51 38 72 44."
+      }
+     ]
+    },
+    {
+     "id": "c_arteo",
+     "participants": [
+      "arteo"
+     ],
+     "messages": [
+      {
+       "id": "m_arteo_000",
+       "from": "arteo",
+       "at": "2026-10-20 16:00",
+       "text": "ARTEO Transports: delivery AT-2210 scheduled for 10/21 between 08:00 and 10:00. Please make sure the dock is accessible."
+      },
+      {
+       "id": "m_arteo_001",
+       "from": "arteo",
+       "at": "2026-10-21 10:12",
+       "text": "ARTEO Transports: your delivery AT-2210 is delayed. New estimated time: 11:30."
+      },
+      {
+       "id": "m_arteo_002",
+       "from": "arteo",
+       "at": "2026-10-21 11:34",
+       "text": "ARTEO Transports: delivery AT-2210 completed. Signed by: J. PETIT."
+      }
+     ]
+    },
+    {
+     "id": "c_banque",
+     "participants": [
+      "banque"
+     ],
+     "messages": [
+      {
+       "id": "m_banque_000",
+       "from": "banque",
+       "at": "2026-10-05 08:00",
+       "text": "Banque Citadine: direct debit RENT OCTOBER of €1,140.00 processed."
+      },
+      {
+       "id": "m_banque_001",
+       "from": "banque",
+       "at": "2026-11-05 08:00",
+       "text": "Banque Citadine: direct debit RENT NOVEMBER of €1,140.00 processed."
+      },
+      {
+       "id": "m_banque_002",
+       "from": "banque",
+       "at": "2026-11-12 18:31",
+       "text": "Banque Citadine: payment of €12.80 at PHARMACIE WILSON."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k01",
+     "contact": "sterne",
+     "direction": "incoming",
+     "at": "2026-10-01 12:10",
+     "durationSeconds": 246
+    },
+    {
+     "id": "k02",
+     "contact": "camille",
+     "direction": "outgoing",
+     "at": "2026-10-03 21:04",
+     "durationSeconds": 1840
+    },
+    {
+     "id": "k03",
+     "contact": "helene",
+     "direction": "incoming",
+     "at": "2026-10-12 09:15",
+     "durationSeconds": 182
+    },
+    {
+     "id": "k04",
+     "contact": "iris",
+     "direction": "outgoing",
+     "at": "2026-10-13 15:40",
+     "durationSeconds": 58
+    },
+    {
+     "id": "k05",
+     "contact": "valmont",
+     "direction": "incoming",
+     "at": "2026-10-20 14:40",
+     "durationSeconds": 312
+    },
+    {
+     "id": "k06",
+     "contact": "arteo",
+     "direction": "missed",
+     "at": "2026-10-21 10:05",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k07",
+     "contact": "lemaire",
+     "direction": "incoming",
+     "at": "2026-10-23 16:50",
+     "durationSeconds": 424
+    },
+    {
+     "id": "k08",
+     "contact": "samir",
+     "direction": "missed",
+     "at": "2026-10-25 09:56",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k09",
+     "contact": "garrel",
+     "direction": "outgoing",
+     "at": "2026-10-26 10:05",
+     "durationSeconds": 151
+    },
+    {
+     "id": "k10",
+     "contact": "garrel",
+     "direction": "incoming",
+     "at": "2026-10-28 12:20",
+     "durationSeconds": 97
+    },
+    {
+     "id": "k11",
+     "contact": "camille",
+     "direction": "incoming",
+     "at": "2026-11-01 19:00",
+     "durationSeconds": 1210
+    },
+    {
+     "id": "k12",
+     "contact": "victor",
+     "direction": "missed",
+     "at": "2026-11-07 10:01",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k13",
+     "contact": "noemie",
+     "direction": "outgoing",
+     "at": "2026-11-11 08:10",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k14",
+     "contact": "agence",
+     "direction": "outgoing",
+     "at": "2026-11-12 10:40",
+     "durationSeconds": 214
+    },
+    {
+     "id": "k15",
+     "contact": "fauve",
+     "direction": "incoming",
+     "at": "2026-11-12 14:20",
+     "durationSeconds": 131
+    },
+    {
+     "id": "k16",
+     "contact": "helene",
+     "direction": "outgoing",
+     "at": "2026-11-12 22:21",
+     "durationSeconds": 62
+    },
+    {
+     "id": "k_sterne_2231",
+     "contact": "sterne",
+     "direction": "incoming",
+     "at": "2026-11-12 22:31",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k17",
+     "contact": "enzo",
+     "direction": "outgoing",
+     "at": "2026-11-12 22:46",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18",
+     "contact": "camille",
+     "direction": "missed",
+     "at": "2026-11-12 22:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k19",
+     "contact": "enzo",
+     "direction": "incoming",
+     "at": "2026-11-12 23:02",
+     "durationSeconds": 160
+    },
+    {
+     "id": "k20",
+     "contact": "valmont",
+     "direction": "missed",
+     "at": "2026-11-12 23:14",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_pavillon",
+     "name": "Pavillon Mercure — avenue du Président-Wilson",
+     "kind": "work",
+     "x": 0.18,
+     "y": 0.52,
+     "latitude": 48.865,
+     "longitude": 2.2975
+    },
+    {
+     "id": "pl_home",
+     "name": "Home — rue des Envierges",
+     "kind": "home",
+     "x": 0.82,
+     "y": 0.36,
+     "latitude": 48.8715,
+     "longitude": 2.3895
+    },
+    {
+     "id": "pl_sterne",
+     "name": "Sterne mansion — avenue Foch",
+     "kind": "home",
+     "x": 0.1,
+     "y": 0.34,
+     "latitude": 48.8715,
+     "longitude": 2.283,
+     "revealedBy": [
+      "mail:mail_avenant"
+     ]
+    },
+    {
+     "id": "pl_kessler",
+     "name": "Kessler workshop — rue de la Paix",
+     "kind": "shop",
+     "x": 0.46,
+     "y": 0.4,
+     "latitude": 48.869,
+     "longitude": 2.331,
+     "revealedBy": [
+      "calendar:c_sterne_1730"
+     ]
+    },
+    {
+     "id": "pl_valmont",
+     "name": "Valmont Art Insurance — La Défense",
+     "kind": "work",
+     "x": 0.04,
+     "y": 0.12,
+     "latitude": 48.892,
+     "longitude": 2.238,
+     "revealedBy": [
+      "mail:mail_avenant"
+     ]
+    },
+    {
+     "id": "pl_rossignol",
+     "name": "Rossignol auction house — rue Drouot",
+     "kind": "shop",
+     "x": 0.52,
+     "y": 0.33,
+     "latitude": 48.874,
+     "longitude": 2.342,
+     "revealedBy": [
+      "browser:w_gazette"
+     ]
+    },
+    {
+     "id": "pl_atelier",
+     "name": "Lemaire workshop — Bagnolet",
+     "kind": "industrial",
+     "x": 0.95,
+     "y": 0.55,
+     "latitude": 48.864,
+     "longitude": 2.417
+    },
+    {
+     "id": "pl_gare",
+     "name": "Gare de Lyon",
+     "kind": "station",
+     "x": 0.7,
+     "y": 0.78,
+     "latitude": 48.8443,
+     "longitude": 2.374
+    },
+    {
+     "id": "pl_cafe",
+     "name": "Café du Jourdain",
+     "kind": "bar",
+     "x": 0.83,
+     "y": 0.3,
+     "latitude": 48.8752,
+     "longitude": 2.389
+    },
+    {
+     "id": "pl_buttes",
+     "name": "Parc des Buttes-Chaumont",
+     "kind": "park",
+     "x": 0.8,
+     "y": 0.2,
+     "latitude": 48.88,
+     "longitude": 2.383
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_me_1",
+       "at": "2026-11-07 09:55",
+       "place": "pl_gare"
+      },
+      {
+       "id": "tp_me_2",
+       "at": "2026-11-07 10:40",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_3",
+       "at": "2026-11-08 10:05",
+       "place": "pl_buttes"
+      },
+      {
+       "id": "tp_me_4",
+       "at": "2026-11-11 08:35",
+       "place": "pl_pavillon"
+      },
+      {
+       "id": "tp_me_5",
+       "at": "2026-11-11 20:10",
+       "place": "pl_home"
+      },
+      {
+       "id": "tp_me_6",
+       "at": "2026-11-12 07:55",
+       "place": "pl_home",
+       "note": "Departure"
+      },
+      {
+       "id": "tp_me_7",
+       "at": "2026-11-12 08:30",
+       "place": "pl_pavillon"
+      },
+      {
+       "id": "tp_me_8",
+       "at": "2026-11-12 12:20",
+       "place": "pl_pavillon",
+       "note": "Departure"
+      },
+      {
+       "id": "tp_me_9",
+       "at": "2026-11-12 12:58",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp_me_10",
+       "at": "2026-11-12 14:25",
+       "place": "pl_atelier",
+       "note": "Departure"
+      },
+      {
+       "id": "tp_me_11",
+       "at": "2026-11-12 15:10",
+       "place": "pl_pavillon"
+      },
+      {
+       "id": "tp_me_12",
+       "at": "2026-11-12 23:20",
+       "place": "pl_pavillon",
+       "note": "Still there"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_b04",
+     "takenAt": "2026-10-09 15:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Loan agreement — page 1.",
+     "details": "A notary's stamp at the bottom of the page.",
+     "style": "document",
+     "lines": [
+      "ARTWORK LOAN AGREEMENT",
+      "Lender: Mr. Adrien Sterne",
+      "Borrower: Pavillon Mercure",
+      "Item: necklace known as \"Aurore\", Paris, 1928",
+      "Exhibition \"Éclats\" — 11/13/2026 – 02/28/2027",
+      "Art. 7 — Access to display cases: see appendix 2"
+     ],
+     "place": "Lanvin notary office",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_b09",
+     "takenAt": "2026-10-23 17:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: floor plan v3.",
+     "details": "Case 4 is in the center, facing the entrance.",
+     "style": "screenshot",
+     "lines": [
+      "ROOM 2 — PLAN v3",
+      "Stage (host) — left side",
+      "Cases 1 to 6",
+      "Case 4: Aurore necklace — follow spot line",
+      "Lighting booth: mezzanine, back of the room",
+      "Coat check: Wilson entrance",
+      "Service exit: corridor B"
+     ],
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_b11",
+     "takenAt": "2026-10-27 23:48",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Taxi receipt.",
+     "details": "Late return from the Pavillon.",
+     "style": "document",
+     "lines": [
+      "TAXI PARISIEN",
+      "27/10/2026  23:21 → 23:46",
+      "Av. du Pdt-Wilson → Rue des Envierges",
+      "Fare: €31.40",
+      "Thank you"
+     ],
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_b12",
+     "takenAt": "2026-10-30 14:12",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Proof of the label for case 4.",
+     "details": "A black label with gold lettering.",
+     "style": "document",
+     "lines": [
+      "CASE 4",
+      "\"Aurore\" necklace",
+      "Paris, 1928",
+      "Graduated natural pearls, platinum, old-cut diamonds",
+      "On loan from Mr. Adrien Sterne"
+     ],
+     "place": "Pavillon Mercure",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_b16",
+     "takenAt": "2026-11-07 10:04",
+     "source": "camera",
+     "scene": "station",
+     "caption": "Gare de Lyon, waiting for Camille.",
+     "details": "The great hall of the gare de Lyon, the crowd in front of the platforms, suitcases.",
+     "style": "quick",
+     "place": "Gare de Lyon",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_b20",
+     "takenAt": "2026-11-12 16:05",
+     "source": "camera",
+     "scene": "vitrine",
+     "caption": "Placing the Aurore in case 4.",
+     "details": "The necklace rests on the black velvet bust, its clasp clearly visible in the center, facing the room. The photo was taken from too far away to count the pearls. The door of the case is still open.",
+     "place": "Pavillon Mercure",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_scr01",
+     "takenAt": "2026-11-12 07:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Thursday's weather.",
+     "details": "Rain in the morning, dry in the evening.",
+     "style": "screenshot",
+     "lines": [
+      "Paris — Thursday, November 12",
+      "08:00  🌧  9°",
+      "14:00  ☁  12°",
+      "20:00  ☁  10°",
+      "23:00  🌙  8°"
+     ],
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_scr02",
+     "takenAt": "2026-11-10 11:15",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: badge list.",
+     "details": "Noémie's spreadsheet.",
+     "style": "screenshot",
+     "lines": [
+      "GALA BADGES — 11/12",
+      "Organizers: S. Tessier, N. Castel",
+      "Pavillon: H. Dubreuil, V. Almeida, J. Petit",
+      "Host: I. Nakamura",
+      "Lender: A. Sterne + 1",
+      "Cocktail: Maison Fauve (8)"
+     ],
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_vitrine_1752",
+     "takenAt": "2026-11-12 17:52",
+     "source": "camera",
+     "scene": "vitrine",
+     "caption": "Case 4 under the spotlights, for social media (right after the \"cleaning\").",
+     "details": "A pearl necklace on a black velvet bust. You can count 41 pearls. The clasp is turned toward the back of the case, out of sight.",
+     "place": "Pavillon Mercure",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_vitrine_2216",
+     "takenAt": "2026-11-12 22:16",
+     "source": "camera",
+     "scene": "vitrine_empty",
+     "caption": "Case 4, empty, under the follow spot.",
+     "details": "The glass door is two centimeters ajar. The lock is intact, with no scratch or tool mark. The velvet bust is empty.",
+     "place": "Pavillon Mercure",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_room_2213",
+     "takenAt": "2026-11-12 22:13",
+     "source": "received",
+     "scene": "gala",
+     "caption": "Room 2 during Iris's presentation.",
+     "details": "Taken from the back of the room, over people's heads. On the left, the stage in the follow spot. On the right, case 4: in front of it, a single figure, seen from behind, in a dark jacket, one hand in his pocket.",
+     "place": "Pavillon Mercure",
+     "from": "noemie",
+     "receivedAt": "2026-11-12 22:13",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p_stage_2214",
+     "takenAt": "2026-11-12 22:14",
+     "source": "received",
+     "scene": "gala",
+     "caption": "The stage at the moment everything goes dark.",
+     "details": "Taken at exactly 22:14, from the front row. Iris's mic stand is the last lit point in the room. Case 4, at the other end, is already in the dark, about twenty meters away.",
+     "style": "night",
+     "place": "Pavillon Mercure",
+     "from": "samir",
+     "receivedAt": "2026-11-12 22:14",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p_regie_2215",
+     "takenAt": "2026-11-12 22:15",
+     "source": "received",
+     "scene": "desk_night",
+     "caption": "The lighting console, in the dark.",
+     "details": "The lighting console, its sliders glowing in the dark. The booth is on the mezzanine at the back of the room, about thirty meters from case 4.",
+     "style": "night",
+     "place": "Pavillon Mercure",
+     "from": "victor",
+     "receivedAt": "2026-11-12 22:16",
+     "device": "Galaxy S23"
+    },
+    {
+     "id": "p_iris_look",
+     "takenAt": "2026-11-10 21:10",
+     "source": "received",
+     "scene": "mirror",
+     "caption": "The black sequin dress for Thursday.",
+     "details": "A sequin dress on a hanger, in a fitting room. Nothing more.",
+     "from": "iris",
+     "receivedAt": "2026-11-10 21:14",
+     "device": "iPhone 16"
+    },
+    {
+     "id": "p_scr_courses",
+     "takenAt": "2026-10-17 11:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a grocery order.",
+     "details": "Delivered to her building.",
+     "lines": [
+      "Order confirmed",
+      "Coffee, detergent, AA batteries",
+      "Delivery Saturday 17:00 – 19:00",
+      "Total: €27.60"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_scr_yoga",
+     "takenAt": "2026-10-20 08:12",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: yoga class canceled.",
+     "details": "The Tuesday evening class.",
+     "lines": [
+      "Studio Envierges",
+      "Yoga — Tuesday 19:30",
+      "Class canceled",
+      "Your session has been credited back"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p_scr_train",
+     "takenAt": "2026-11-02 20:48",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Camille's train.",
+     "details": "The train for the weekend of the 7th.",
+     "lines": [
+      "Lyon Part-Dieu → Paris Gare de Lyon",
+      "Saturday, November 7",
+      "Departure 08:04 · Arrival 10:02",
+      "Car 6, seat 41"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 16 Pro"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_ev01",
+     "start": "2026-10-02 12:30",
+     "end": "2026-10-02 14:30",
+     "title": "Lunch with Mr. Sterne",
+     "location": "His home — avenue Foch"
+    },
+    {
+     "id": "c_ev02",
+     "start": "2026-10-09 15:00",
+     "end": "2026-10-09 16:00",
+     "title": "Signing the loan agreement — Aurore",
+     "location": "Lanvin notary office"
+    },
+    {
+     "id": "c_ev03",
+     "start": "2026-10-13 16:00",
+     "title": "Coffee with Iris — gala running order",
+     "location": "Café du Jourdain"
+    },
+    {
+     "id": "c_ev04",
+     "start": "2026-10-14 13:00",
+     "title": "PY's workshop — display case models",
+     "location": "Bagnolet"
+    },
+    {
+     "id": "c_ev05",
+     "start": "2026-10-21 08:00",
+     "end": "2026-10-21 10:00",
+     "title": "Display case delivery (Arteo)",
+     "location": "Pavillon Mercure — loading dock"
+    },
+    {
+     "id": "c_ev06",
+     "start": "2026-10-28 10:00",
+     "end": "2026-10-28 12:00",
+     "title": "Aurore condition report — É. Garrel",
+     "location": "Avenue Foch"
+    },
+    {
+     "id": "c_ev07",
+     "start": "2026-11-07 10:02",
+     "title": "Camille — gare de Lyon",
+     "location": "Gare de Lyon"
+    },
+    {
+     "id": "c_ev08",
+     "start": "2026-11-11 08:30",
+     "end": "2026-11-11 20:00",
+     "title": "Setup (public holiday!)",
+     "location": "Pavillon Mercure"
+    },
+    {
+     "id": "c_ev09",
+     "start": "2026-11-12 13:00",
+     "end": "2026-11-12 14:30",
+     "title": "PY's workshop — last stands",
+     "location": "Bagnolet"
+    },
+    {
+     "id": "c_ev10",
+     "start": "2026-11-12 16:00",
+     "end": "2026-11-12 16:15",
+     "title": "Place the Aurore + lock case 4 (with Hélène)",
+     "location": "Pavillon Mercure — room 2"
+    },
+    {
+     "id": "c_sterne_1730",
+     "start": "2026-11-12 17:30",
+     "end": "2026-11-12 17:50",
+     "title": "Mr. Sterne + his jeweler (Mr. Kessler) — case 4 open",
+     "location": "Pavillon Mercure — room 2",
+     "notes": "Final cleaning before the gala. Alone, at his request. Notify security."
+    },
+    {
+     "id": "c_gala",
+     "start": "2026-11-12 20:00",
+     "end": "2026-11-13 00:30",
+     "title": "GALA — Éclats",
+     "location": "Pavillon Mercure",
+     "notes": "20:00 doors · 21:50 Hélène's speech · 22:10 Iris: presentation of the pieces, finale on the Aurore · 23:00 DJ"
+    },
+    {
+     "id": "c_presse",
+     "start": "2026-11-13 09:00",
+     "end": "2026-11-13 10:00",
+     "title": "Éclats press briefing",
+     "location": "Pavillon Mercure"
+    },
+    {
+     "id": "c_ev11",
+     "start": "2026-11-13 10:00",
+     "title": "Opening to the public",
+     "location": "Pavillon Mercure"
+    },
+    {
+     "id": "c_ev12",
+     "start": "2026-11-16 00:00",
+     "title": "🎂 Jules — turns 7",
+     "allDay": true
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_todo",
+     "title": "Gala — to do",
+     "createdAt": "2026-11-02 08:50",
+     "modifiedAt": "2026-11-12 15:20",
+     "body": "- Badges (Noémie) ✓\n- Typo on case 2 label ✓\n- Coat check racks (Josiane) ✓\n- Extra temp → Relais ✓\n- Read Victor's cue sheet\n- VIP seating plan\n- Get the key to 4 back from the safe after the party"
+    },
+    {
+     "id": "n_textes",
+     "title": "Texts for Iris",
+     "createdAt": "2026-10-31 10:12",
+     "modifiedAt": "2026-10-31 11:40",
+     "body": "V1 — \"Hirondelle\" brooch, 1911. Gold, plique-à-jour enamel. On loan from the Lyon museum.\nV2 — \"Rails\" bracelet, 1938. Platinum, onyx.\nV4 — \"Aurore\" necklace, Paris, 1928. Graduated natural pearls, platinum clasp with old-cut diamonds. Worn only once in public, in 1931. On loan from Mr. Adrien Sterne.\nV6 — \"Cadran nuit\" bracelet watch, 1952."
+    },
+    {
+     "id": "n_appart",
+     "title": "Apartment",
+     "createdAt": "2026-10-04 21:30",
+     "modifiedAt": "2026-11-03 22:10",
+     "body": "Rent €1,140 on the 5th.\nBoiler: the technician is coming on 11/20 between 8:00 and 12:00.\nGive the cellar keys back to the building manager."
+    },
+    {
+     "id": "n_apres",
+     "title": "After Éclats",
+     "createdAt": "2026-10-18 23:02",
+     "modifiedAt": "2026-11-08 22:30",
+     "body": "Vacation. A real vacation.\n2027 project: artists' jewelry (Calder?). See Noémie about the loan requests."
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_avenant",
+     "folder": "inbox",
+     "fromName": "Cécile Morin — Valmont Art",
+     "fromAddress": "c.morin@valmont-art.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-10-20 15:12",
+     "subject": "Amendment no. 2 — \"Éclats\" exhibition — Aurore necklace",
+     "body": "Dear Ms. Tessier,\n\nFollowing our phone conversation, please find attached amendment no. 2 to the \"nail to nail\" policy for the \"Éclats\" exhibition.\n\nThe insured value of the Aurore necklace is raised from €1.8M to €4.2M at the request of the lender, Mr. Adrien Sterne (avenue Foch, Paris 16th), based on a new valuation made by the Kessler workshop on October 14, 2026.\n\nAll other coverage remains unchanged. The amendment takes effect on October 21, 2026.\n\nI remain at your disposal at our La Défense head office.\n\nBest regards,\nCécile Morin\nAccount manager — Valmont Art",
+     "attachments": [
+      "Avenant_Aurore_n2.pdf"
+     ]
+    },
+    {
+     "id": "mail_avenant_re",
+     "folder": "sent",
+     "fromName": "Salomé Tessier",
+     "fromAddress": "salome.tessier@volute.fr",
+     "to": "c.morin@valmont-art.fr",
+     "at": "2026-10-20 16:02",
+     "subject": "Re: Amendment no. 2 — \"Éclats\" exhibition — Aurore necklace",
+     "body": "Dear Ms. Morin,\n\nReceived, thank you. I'm forwarding it to the management of the Pavillon Mercure.\n\nKind regards,\nSalomé Tessier"
+    },
+    {
+     "id": "mail_expertise",
+     "folder": "inbox",
+     "fromName": "Étienne Garrel",
+     "fromAddress": "e.garrel@garrel-expertise.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-10-28 18:30",
+     "subject": "Pre-exhibition condition report — Aurore necklace",
+     "body": "Dear Ms. Tessier,\n\nHere is my condition report, drawn up this morning at the lender's home.\n\nDescription: necklace of 43 natural pearls, graduated (from 4.1 to 8.6 mm), platinum clasp with old-cut diamonds, displayed with the clasp visible from the front.\n\nCondition: very good. Even luster, recently restrung (2019), no pearl missing or cracked.\n\nRecommendations: climate-controlled case, humidity 45–55%, no handling without gloves.\n\nSincerely,\nÉtienne Garrel\nCourt-certified expert",
+     "attachments": [
+      "Constat_Aurore_face.jpg",
+      "Constat_Aurore.pdf"
+     ]
+    },
+    {
+     "id": "mail_conducteur",
+     "folder": "inbox",
+     "fromName": "Victor Almeida",
+     "fromAddress": "v.almeida@pavillon-mercure.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-11-12 19:40",
+     "subject": "Lighting cue sheet — gala v3",
+     "unread": true,
+     "body": "Hi,\n\nCue sheet v3 attached, the main cues:\n\n19:45 — room preheat, cases at 60%\n20:00 — doors, amber mood\n21:50 — lectern, spot on Hélène\n22:10 — follow spot on Iris (stage)\n22:14:00 — TOTAL BLACKOUT 90 s (emergency lights only). At Mr. Sterne's request: reveal effect, do not warn the room.\n22:15:30 — follow spot on case 4, room lights fade back up.\n23:00 — DJ, club mood\n00:30 — house lights\n\nRead it before 22:00 pls.\n\nVictor",
+     "attachments": [
+      "Conducteur_gala_v3.pdf"
+     ]
+    },
+    {
+     "id": "mail_arteo",
+     "folder": "inbox",
+     "fromName": "Arteo Transports",
+     "fromAddress": "planning@arteo-transports.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-10-19 10:30",
+     "subject": "Confirmation — delivery AT-2210 (6 display cases)",
+     "body": "Hello,\n\nWe confirm the delivery of 6 display cases to the Pavillon Mercure on Wednesday, October 21, 08:00–10:00 slot.\n\nThe Arteo team"
+    },
+    {
+     "id": "mail_presse",
+     "folder": "inbox",
+     "fromName": "Noémie Castel",
+     "fromAddress": "noemie.castel@volute.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-11-02 10:14",
+     "subject": "Press accreditations — list v2",
+     "body": "Hi,\n\nUpdated list: 42 accredited, including 6 photographers. The monthlies need a reminder.\n\nNoémie",
+     "attachments": [
+      "Accreditations_Eclats_v2.xlsx"
+     ]
+    },
+    {
+     "id": "mail_invit",
+     "folder": "inbox",
+     "fromName": "Hélène Dubreuil",
+     "fromAddress": "h.dubreuil@pavillon-mercure.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-10-26 17:05",
+     "subject": "Invitation card — final proof",
+     "body": "Salomé,\n\nThe final proof of the card is attached. I find the gold a little strong, what do you think?\n\nHélène",
+     "attachments": [
+      "Carton_Eclats_BAT.pdf"
+     ]
+    },
+    {
+     "id": "mail_sorel",
+     "folder": "inbox",
+     "fromName": "Imprimerie Sorel",
+     "fromAddress": "compta@imprimerie-sorel.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-11-10 09:05",
+     "subject": "Invoice no. 2026-318 — \"Éclats\" labels",
+     "body": "Dear Ms. Tessier,\n\nPlease find attached our invoice for 24 labels (matte finish) and the reprint of label V2.\n\nAmount: €612.00 incl. tax.",
+     "attachments": [
+      "Facture_2026-318.pdf"
+     ]
+    },
+    {
+     "id": "mail_gazette",
+     "folder": "inbox",
+     "fromName": "La Gazette des ventes",
+     "fromAddress": "lettre@gazette-des-ventes.fr",
+     "to": "salome.tessier@volute.fr",
+     "at": "2026-11-09 07:00",
+     "subject": "The Monday letter",
+     "body": "In this issue: the natural pearl market at its peak, the December sales at Drouot, a major Paris collector parts with some of his collection."
+    }
+   ],
+   "browser": [
+    {
+     "id": "w01",
+     "at": "2026-10-01 22:40",
+     "kind": "search",
+     "text": "20th century jewelry exhibition paris 2026"
+    },
+    {
+     "id": "w02",
+     "at": "2026-10-08 23:10",
+     "kind": "search",
+     "text": "artwork loan agreement private lender clauses keys display case"
+    },
+    {
+     "id": "w03",
+     "at": "2026-10-16 11:30",
+     "kind": "search",
+     "text": "aurore necklace 1928 pearls"
+    },
+    {
+     "id": "w04",
+     "at": "2026-10-16 11:33",
+     "kind": "visit",
+     "text": "The Aurore necklace, a legendary piece from 1928",
+     "url": "bijoux-anciens.fr/aurore-1928",
+     "summary": "Made in Paris in 1928 for a dancer, worn only once in public in 1931. Acquired in 1987 by the Sterne family. No recent photo published."
+    },
+    {
+     "id": "w05",
+     "at": "2026-10-20 15:30",
+     "kind": "search",
+     "text": "insurance amendment artwork loan agreed value"
+    },
+    {
+     "id": "w06",
+     "at": "2026-11-01 22:05",
+     "kind": "search",
+     "text": "museum display case lock how long to open"
+    },
+    {
+     "id": "w07",
+     "at": "2026-11-05 07:52",
+     "kind": "visit",
+     "text": "Directions: Rue des Envierges → Avenue du Président-Wilson",
+     "url": "plan.ratp-itineraires.fr",
+     "summary": "Metro line 11 then line 9: 38 min. Taxi: 27 min."
+    },
+    {
+     "id": "w08",
+     "at": "2026-11-06 21:25",
+     "kind": "search",
+     "text": "train lyon paris 8:04 saturday arrival platform"
+    },
+    {
+     "id": "w_gazette",
+     "at": "2026-11-09 19:34",
+     "kind": "visit",
+     "text": "Adrien Sterne parts with twelve pieces from his collection — sale on December 3",
+     "url": "gazette-des-ventes.fr/actualites/sterne-dispersion",
+     "summary": "The collector is selling off twelve pieces on Thursday, December 3, at the Rossignol auction house, rue Drouot. According to several dealers, he is in serious financial trouble: his avenue Foch mansion is said to be mortgaged. The Aurore is not part of the sale."
+    },
+    {
+     "id": "w10",
+     "at": "2026-11-09 19:41",
+     "kind": "search",
+     "text": "rossignol auction house drouot december 3 catalog"
+    },
+    {
+     "id": "w11",
+     "at": "2026-11-10 15:50",
+     "kind": "search",
+     "text": "iris nakamura followers"
+    },
+    {
+     "id": "w12",
+     "at": "2026-11-12 07:39",
+     "kind": "search",
+     "text": "paris weather thursday evening"
+    },
+    {
+     "id": "w_iris_post",
+     "at": "2026-11-12 22:21",
+     "kind": "visit",
+     "text": "iris.nakamura — post",
+     "url": "fil.social/iris.nakamura/p/8812",
+     "summary": "Posted at 22:17. A blurry photo of the empty case under the follow spot: \"Surreal scene at the Éclats gala: total blackout, and the Aurore necklace is GONE. I'm in shock.\" 12,400 likes. Comments: \"she did it for the buzz 😂\", \"did the booth cut the lights on purpose??\"."
+    },
+    {
+     "id": "w14",
+     "at": "2026-11-12 22:38",
+     "kind": "search",
+     "text": "jewel theft exhibition lender insurance who gets paid"
+    },
+    {
+     "id": "w15",
+     "at": "2026-11-12 22:57",
+     "kind": "search",
+     "text": "temp worker without contract rights"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv01",
+     "afterSeconds": 25,
+     "kind": "message",
+     "app": "messages",
+     "title": "Éclats — gala team — Hélène",
+     "body": "The police want the list of all staff with their hours. Do you have it?",
+     "conversation": "c_team",
+     "message": {
+      "id": "m_live_helene_list",
+      "from": "helene",
+      "at": "2026-11-12 23:25",
+      "text": "The police want the list of all staff with their hours. Do you have it?"
+     },
+     "opens": "message:m_live_helene_list",
+     "level": "normal"
+    },
+    {
+     "id": "lv02",
+     "afterSeconds": 75,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Adrien Sterne",
+     "call": {
+      "id": "k_lv_sterne",
+      "contact": "sterne",
+      "direction": "missed",
+      "at": "2026-11-12 23:26",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv_sterne",
+     "level": "important",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv03",
+     "afterSeconds": 130,
+     "kind": "message",
+     "app": "messages",
+     "title": "Adrien Sterne",
+     "body": "Dear Salomé, I am devastated. My lawyer will contact you tomorrow. A. S.",
+     "conversation": "c_sterne",
+     "message": {
+      "id": "m_live_sterne_lawyer",
+      "from": "sterne",
+      "at": "2026-11-12 23:27",
+      "text": "Dear Salomé, I am devastated. My lawyer will contact you tomorrow. A. S."
+     },
+     "opens": "message:m_live_sterne_lawyer",
+     "level": "important"
+    },
+    {
+     "id": "lv04",
+     "afterSeconds": 190,
+     "kind": "message",
+     "app": "messages",
+     "title": "Iris Nakamura",
+     "body": "i'm sorry about the post, i shouldn't have 🙏",
+     "conversation": "c_iris",
+     "message": {
+      "id": "m_live_iris_sorry",
+      "from": "iris",
+      "at": "2026-11-12 23:28",
+      "text": "i'm sorry about the post, i shouldn't have 🙏"
+     },
+     "opens": "message:m_live_iris_sorry",
+     "level": "normal"
+    },
+    {
+     "id": "lv_type",
+     "afterSeconds": 220,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Enzo Barros",
+     "body": "",
+     "conversation": "c_enzo",
+     "from": "enzo",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv05",
+     "afterSeconds": 250,
+     "kind": "message",
+     "app": "messages",
+     "title": "Victor Almeida",
+     "body": "I gave them the cue sheet. They're looking at me like it was me.",
+     "conversation": "c_victor",
+     "message": {
+      "id": "m_live_victor_cue",
+      "from": "victor",
+      "at": "2026-11-12 23:29",
+      "text": "I gave them the cue sheet. They're looking at me like it was me."
+     },
+     "opens": "message:m_live_victor_cue",
+     "level": "important"
+    },
+    {
+     "id": "lv_del",
+     "afterSeconds": 285,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Iris Nakamura",
+     "body": "Iris deleted a message",
+     "conversation": "c_iris",
+     "deletesMessage": "m_iris_014",
+     "opens": "message:m_iris_014",
+     "level": "important"
+    },
+    {
+     "id": "lv06",
+     "afterSeconds": 310,
+     "kind": "reminder",
+     "app": "calendar",
+     "title": "Tomorrow 09:00",
+     "body": "Éclats press briefing · Pavillon Mercure",
+     "opens": "calendar:c_presse",
+     "level": "normal"
+    },
+    {
+     "id": "lv07",
+     "afterSeconds": 370,
+     "kind": "message",
+     "app": "messages",
+     "title": "Josiane Petit",
+     "body": "Mr. Sterne picked up his coat from the coat check at 22:35, he was in a hurry",
+     "conversation": "c_josiane",
+     "message": {
+      "id": "m_live_josiane_coat",
+      "from": "josiane",
+      "at": "2026-11-12 23:31",
+      "text": "Mr. Sterne picked up his coat from the coat check at 22:35, he was in a hurry"
+     },
+     "opens": "message:m_live_josiane_coat",
+     "level": "normal"
+    },
+    {
+     "id": "lv08",
+     "afterSeconds": 430,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Relais Intérim",
+     "call": {
+      "id": "k_lv_agence",
+      "contact": "agence",
+      "direction": "missed",
+      "at": "2026-11-12 23:32",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv_agence",
+     "level": "normal"
+    }
+   ],
+   "wallpaper": "gold",
+   "batteryPercent": 31
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_enzo",
+   "contact": "enzo",
+   "role": "Temp waiter, hired that very day",
+   "age": 23,
+   "address": "Aubervilliers",
+   "statement": "\"I panicked, I was working off the books. I didn't take anything.\"",
+   "alibi": "During the 90 seconds of darkness, Enzo was at the coat check with Josiane Petit, his phone's flashlight on so she could see the tickets.",
+   "alibiEvidence": "e_enzo_alibi",
+   "trap": "He ran off through the service exit at 22:18. But he was running from a contract that didn't exist yet, not from a theft.",
+   "verdict": "Enzo Barros didn't take anything. He ran because his assignment contract hadn't been issued yet and he thought he was in trouble. During the whole blackout, he was holding his phone's flashlight at the coat check, next to Josiane."
+  },
+  {
+   "id": "s_victor",
+   "contact": "victor",
+   "role": "Lighting tech at the Pavillon",
+   "age": 47,
+   "address": "Montreuil",
+   "statement": "\"I just followed the cue sheet. The blackout was planned.\"",
+   "alibi": "At 22:15, Victor was photographing his console in the booth, on the mezzanine, thirty meters from case 4: the blackout was cue \"Q47\" on the cue sheet.",
+   "alibiEvidence": "e_victor_alibi",
+   "trap": "He's the one who \"cut the power\", and he had joked about a blackout in the middle of the speech. But he only carried out an effect ordered by someone else.",
+   "verdict": "Victor Almeida triggered the blackout, but he didn't invent it: it was written on the cue sheet sent at 19:40, \"at Mr. Sterne's request\". During the 90 seconds, he was in the booth, thirty meters from the case."
+  },
+  {
+   "id": "s_iris",
+   "contact": "iris",
+   "role": "Host of the evening",
+   "age": 34,
+   "address": "Paris 11th",
+   "statement": "\"I was on stage, at the mic, during the whole blackout.\"",
+   "alibi": "Iris never left her mic stand during the blackout: a guest in the front row, two meters away, photographed the stage at 22:14 and heard her talking until the lights came back.",
+   "alibiEvidence": "e_iris_alibi",
+   "trap": "She had asked for case 4 to be opened for her, and she announced the disappearance online three minutes later. A journalist who smelled a scoop, not a thief.",
+   "verdict": "Iris Nakamura wanted a close-up, then a scoop. Nothing more. During the 90 seconds, she was talking into the mic, on stage, about twenty meters from case 4."
+  },
+  {
+   "id": "s_sterne",
+   "contact": "sterne",
+   "role": "Collector, owner of the necklace",
+   "age": 61,
+   "address": "Avenue Foch, Paris 16th",
+   "statement": "\"I was near the case when the lights went out. I saw nothing. That necklace was my whole life.\"",
+   "verdict": "Adrien Sterne staged the disappearance of his own necklace. The real one had been replaced with a copy at 17:30, during the twenty minutes he had demanded \"alone\" with his jeweler. The 22:14 blackout was his order; the case, he opened with his duplicate key."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_pearls",
+   "title": "41 pearls instead of 43",
+   "importance": "key",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "photoInfo:p_vitrine_1752",
+    "mail:mail_expertise"
+   ],
+   "meaning": "In the 17:52 photo, the necklace has only 41 pearls and the clasp is hidden; the expert's report counts 43, clasp facing front. Long before the blackout, case 4 no longer held the real necklace."
+  },
+  {
+   "id": "e_swap_slot",
+   "title": "Twenty minutes, alone",
+   "importance": "key",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "calendar:c_sterne_1730",
+    "message:m_sterne_1712"
+   ],
+   "meaning": "The only time case 4 was opened between the placing (16:05) and the 17:52 photo: Mr. Sterne and \"his jeweler\", alone, from 17:30 to 17:50, at his request. That's when the copy replaced the real necklace.",
+   "anyOf": true
+  },
+  {
+   "id": "e_cue",
+   "title": "The blackout was ordered",
+   "importance": "key",
+   "suspects": [
+    "s_sterne",
+    "s_victor"
+   ],
+   "refs": [
+    "mail:mail_conducteur"
+   ],
+   "meaning": "\"22:14:00 — TOTAL BLACKOUT 90 s. At Mr. Sterne's request: do not warn the room.\" The \"power cut\" was an effect demanded by the lender."
+  },
+  {
+   "id": "e_key",
+   "title": "The duplicate key",
+   "importance": "key",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "message:m_sterne_key",
+    "message:m_helene_008"
+   ],
+   "meaning": "Only Salomé and Adrien Sterne had a key to case 4, and Salomé's was sitting in the safe. The case was not forced.",
+   "anyOf": true
+  },
+  {
+   "id": "e_insurance",
+   "title": "4.2 million",
+   "importance": "key",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "mail:mail_avenant"
+   ],
+   "meaning": "Three weeks before the gala, the Aurore's insured value goes from €1.8M to €4.2M, at the lender's request, on his own jeweler's valuation. That's the motive."
+  },
+  {
+   "id": "e_position",
+   "title": "Alone by the case",
+   "importance": "supporting",
+   "suspects": [
+    "s_sterne",
+    "s_iris"
+   ],
+   "refs": [
+    "photoInfo:p_room_2213",
+    "message:m_noemie_012"
+   ],
+   "meaning": "One minute before the blackout, Adrien Sterne stands alone in front of case 4, his hand in his pocket — where he keeps his key. Iris, meanwhile, is on stage.",
+   "anyOf": true
+  },
+  {
+   "id": "e_debts",
+   "title": "The Sterne sell-off",
+   "importance": "supporting",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "browser:w_gazette"
+   ],
+   "meaning": "Sterne is selling twelve pieces, his mansion is mortgaged: he needs money, fast."
+  },
+  {
+   "id": "e_no_force",
+   "title": "Opened with a key",
+   "importance": "supporting",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "photoInfo:p_vitrine_2216"
+   ],
+   "meaning": "The door of the case is ajar, the lock intact: someone opened it with a key, in the dark, then didn't close it properly."
+  },
+  {
+   "id": "e_coat",
+   "title": "The coat",
+   "importance": "supporting",
+   "suspects": [
+    "s_sterne"
+   ],
+   "refs": [
+    "message:m_live_josiane_coat"
+   ],
+   "meaning": "At 22:35, while the police are gathering everyone, Adrien Sterne hurriedly picks up his coat and leaves. The copy will be found in its lining."
+  },
+  {
+   "id": "e_enzo_alibi",
+   "title": "Enzo's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_enzo"
+   ],
+   "refs": [
+    "message:m_josiane_2240"
+   ],
+   "meaning": "Enzo was at the coat check with Josiane during the whole blackout, his phone's flashlight on."
+  },
+  {
+   "id": "e_victor_alibi",
+   "title": "Victor's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_victor"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_regie_2215",
+    "message:m_victor_2216"
+   ],
+   "meaning": "At 22:15, Victor is in the booth, on the mezzanine, at his console, thirty meters from the case: \"cue Q47, 90 s\". He was following the cue sheet."
+  },
+  {
+   "id": "e_iris_alibi",
+   "title": "Iris's alibi",
+   "importance": "supporting",
+   "suspects": [
+    "s_iris"
+   ],
+   "anyOf": true,
+   "refs": [
+    "photoInfo:p_stage_2214",
+    "message:m_samir_2226"
+   ],
+   "meaning": "Iris is at her mic stand when everything goes dark, and she doesn't let go of it: Samir, in the front row, hears her talking for the whole 90 seconds."
+  },
+  {
+   "id": "f_enzo_fled",
+   "title": "The temp who ran",
+   "importance": "falseLead",
+   "suspects": [
+    "s_enzo"
+   ],
+   "refs": [
+    "message:m_team_2219"
+   ],
+   "meaning": "Enzo ran, but out of fear: his assignment contract was only due to be issued the next day."
+  },
+  {
+   "id": "f_victor_cut",
+   "title": "\"Victor cut the power?!\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "message:m_helene_2217"
+   ],
+   "meaning": "Victor did trigger the blackout, but it was a cue on the sheet, requested by Mr. Sterne."
+  },
+  {
+   "id": "f_victor_joke",
+   "title": "\"A blackout in the middle of the speech\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "message:m_team_victor_joke"
+   ],
+   "meaning": "A joke from a lighting tech angry about overtime. Nothing to do with the 22:14 blackout."
+  },
+  {
+   "id": "f_iris_access",
+   "title": "Iris's close-up",
+   "importance": "falseLead",
+   "suspects": [
+    "s_iris"
+   ],
+   "refs": [
+    "message:m_iris_access"
+   ],
+   "meaning": "Iris wanted a beautiful shot for her followers. She was turned down, and she never went near the case."
+  },
+  {
+   "id": "f_iris_post",
+   "title": "The 22:17 post",
+   "importance": "falseLead",
+   "suspects": [
+    "s_iris"
+   ],
+   "refs": [
+    "browser:w_iris_post"
+   ],
+   "meaning": "Announcing the disappearance that fast looks like a confession. It's only the reflex of a journalist followed by thousands of people."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Maybe it wasn't all decided during the 90 seconds. Go back over the afternoon of November 12: Salomé's Calendar and Photos.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the necklace as the expert described it (Mail) with the one shown in the photo of case 4 taken at 17:52 (analyze it). Then find out who had the case open between the placing and that photo.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Three questions: who had case 4 open all to himself in the afternoon, who holds the other key, and at whose request is the blackout on Victor's cue sheet? One person answers all three. The motive is in an email from the insurer.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 180
+  }
+ ],
+ "minimalPath": [
+  "e_cue",
+  "e_key",
+  "e_swap_slot",
+  "e_insurance"
+ ],
+ "solution": {
+  "culprit": "s_sterne",
+  "headline": "Adrien Sterne stole his own necklace, twice.",
+  "summary": "The blackout wasn't a power cut, and the necklace on display was already no longer the real one.",
+  "reveal": [
+   {
+    "at": "2026-10-20 15:12",
+    "text": "The Aurore's insured value goes from €1.8M to €4.2M, at the lender's request",
+    "evidence": "e_insurance"
+   },
+   {
+    "at": "2026-10-29 09:12",
+    "text": "Sterne keeps the duplicate key to case 4",
+    "evidence": "e_key"
+   },
+   {
+    "at": "2026-11-09 19:34",
+    "text": "He is selling off twelve pieces: his house is mortgaged",
+    "evidence": "e_debts"
+   },
+   {
+    "at": "2026-11-12 17:30",
+    "text": "Twenty minutes alone with \"his jeweler\", case 4 open",
+    "evidence": "e_swap_slot"
+   },
+   {
+    "at": "2026-11-12 17:52",
+    "text": "The photo for social media: 41 pearls, clasp hidden. The report counted 43",
+    "evidence": "e_pearls"
+   },
+   {
+    "at": "2026-11-12 19:40",
+    "text": "The cue sheet: \"TOTAL BLACKOUT 90 s — at Mr. Sterne's request\"",
+    "evidence": "e_cue"
+   },
+   {
+    "at": "2026-11-12 22:13",
+    "text": "Sterne stands alone near case 4, his hand in his pocket",
+    "evidence": "e_position"
+   },
+   {
+    "at": "2026-11-12 22:16",
+    "text": "The case is ajar, the lock intact: opened with a key",
+    "evidence": "e_no_force"
+   }
+  ],
+  "story": [
+   "Adrien Sterne is ruined. His avenue Foch mansion is mortgaged, he is selling off twelve pieces at Drouot. All he has left is the Aurore — and a private buyer, abroad, ready to pay for it without asking questions.",
+   "In October, he lends the necklace to the \"Éclats\" exhibition. Then he has the piece revalued by his own jeweler, Marc Kessler: Valmont Art raises the insured value from €1.8M to €4.2M. He insists on keeping the duplicate key to case 4.",
+   "On November 12, at 17:30, he gets twenty minutes \"alone\" with his jeweler, case open, for a \"final cleaning\". The real necklace leaves in a briefcase; a copy takes its place. The forger forgot two pearls, and Kessler turned the clasp toward the back to hide the imitation. At 17:52, Salomé photographs it without noticing a thing.",
+   "A few days earlier, he had obtained a \"reveal effect\" from Victor: 90 seconds of total blackout at 22:14, without warning the room. Salomé never opened the cue sheet.",
+   "At 22:14, in the dark, he opens the case with his duplicate, pockets the copy and doesn't close it properly. At 22:15:30, the follow spot lights an empty case. The temp runs off, the lighting tech gets the blame, the host posts the news: everyone is looking elsewhere. Sterne calls Salomé at 22:31, devastated.",
+   "At 22:35, while the police are gathering everyone in room 1, he picks up his coat from the coat check and slips away. He is arrested at home during the night: the 41-pearl copy is in the lining. The insurance would have paid 4.2 million for a necklace already sold."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_enzo",
+   "opening": {
+    "gesture": "He still has his waiter's shirt on under his jacket.",
+    "text": "I came back on my own, are you writing that down? Nobody brought me in."
+   },
+   "statements": [
+    {
+     "id": "s_enzo_1",
+     "statement": {
+      "gesture": "He talks very fast.",
+      "text": "I left because I was done. That's all. My shift was over."
+     },
+     "pieces": [
+      "message:m_team_2219",
+      "message:m_enzo_004",
+      "message:m_enzo_003",
+      "browser:w15",
+      "message:m_josiane_2240"
+     ],
+     "reaction": {
+      "gesture": "He stops dead.",
+      "text": "I ran. There. I had no contract, I saw the police, I ran. It's stupid, I know it's stupid!"
+     },
+     "otherwise": {
+      "gesture": "He relaxes.",
+      "text": "There you go. Done, all done."
+     },
+     "unchallenged": {
+      "gesture": "He shrugs.",
+      "text": "They didn't say to stay."
+     }
+    },
+    {
+     "id": "s_enzo_2",
+     "statement": {
+      "gesture": "He sits up straight.",
+      "text": "During the blackout, I was at my post. In the room, with my tray."
+     },
+     "pieces": [
+      "message:m_josiane_2240"
+     ],
+     "reaction": {
+      "gesture": "He looks at his shoes.",
+      "text": "I was at the coat check. The lady, she's scared of the dark, I held the light for her. I wasn't allowed to leave the room, so I didn't say anything."
+     },
+     "otherwise": {
+      "gesture": "He breathes out.",
+      "text": "See. In the room. Twenty glasses, not one broken."
+     },
+     "unchallenged": {
+      "gesture": "He mimes the tray.",
+      "text": "You don't move when you can't see anything. That's the rule."
+     }
+    },
+    {
+     "id": "s_enzo_3",
+     "statement": {
+      "gesture": "He raises both hands.",
+      "text": "I didn't take anything tonight. Not a thing. You can search me."
+     },
+     "pieces": [
+      "message:m_enzo_004",
+      "call:k19",
+      "message:m_josiane_2240",
+      "call:k17"
+     ],
+     "reaction": {
+      "gesture": "He takes out three small pastries wrapped in a napkin.",
+      "text": "That's what I took. For my little sister. They were gonna throw them away… Are you going to tell the agency?"
+     },
+     "otherwise": {
+      "gesture": "He gets his confidence back.",
+      "text": "There. Nothing. Thank you."
+     },
+     "unchallenged": {
+      "gesture": "He turns out his pockets.",
+      "text": "A metro ticket and my keys."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He jumps to his feet.",
+    "text": "You want it to be me, is that it? I want a lawyer. We're allowed, right?"
+   },
+   "closing": {
+    "gesture": "He puts his jacket back on.",
+    "text": "Tonight there was a necklace worth millions, and I get paid eleven euros. Life's weird."
+   },
+   "afterwards": {
+    "full": "Enzo confessed everything: running off without a contract, leaving his post to help Josiane, and three petits fours for his sister.",
+    "partial": "Enzo admitted he panicked. He was keeping something in his pocket, without saying what.",
+    "silent": "Enzo stopped talking. He stayed behind to put the chairs away."
+   }
+  },
+  {
+   "suspect": "s_victor",
+   "opening": {
+    "gesture": "He puts his bunch of flashlights on the table.",
+    "text": "I did my job. I've said it ten times. Eleven, now."
+   },
+   "statements": [
+    {
+     "id": "s_victor_1",
+     "statement": {
+      "gesture": "He counts on his fingers.",
+      "text": "The blackout, everybody knew about it. It was all squared away."
+     },
+     "pieces": [
+      "mail:mail_conducteur",
+      "message:m_victor_008",
+      "message:m_helene_2217",
+      "message:m_victor_2230",
+      "message:m_victor_2216",
+      "message:m_victor_006"
+     ],
+     "reaction": {
+      "gesture": "He grunts.",
+      "text": "Fine. I put \"do not warn\" in small print, and I didn't follow up. I should've picked up my phone. I know it, I've known it for three hours."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Squared away, I'm telling you."
+     },
+     "unchallenged": {
+      "gesture": "He fiddles with a flashlight.",
+      "text": "A cue's a cue. You don't argue with a cue."
+     }
+    },
+    {
+     "id": "s_victor_2",
+     "statement": {
+      "gesture": "He raises his voice.",
+      "text": "I've got no problem with the house. I love what I do."
+     },
+     "pieces": [
+      "message:m_team_victor_joke",
+      "message:m_live_victor_cue"
+     ],
+     "reaction": {
+      "gesture": "He slams his palm on the table.",
+      "text": "Forty hours of overtime, never paid! I made a joke, a dumb joke, and now it's in your papers."
+     },
+     "otherwise": {
+      "gesture": "He softens.",
+      "text": "There. Routine. We grumble, we work."
+     },
+     "unchallenged": {
+      "gesture": "He shrugs.",
+      "text": "Twenty-two years on that mezzanine."
+     }
+    },
+    {
+     "id": "s_victor_3",
+     "statement": {
+      "gesture": "He crosses his arms.",
+      "text": "I didn't leave my console. Not once. Nobody came up."
+     },
+     "pieces": [
+      "photo:p_regie_2215",
+      "photoInfo:p_regie_2215",
+      "message:m_victor_2216",
+      "message:m_victor_011"
+     ],
+     "reaction": {
+      "gesture": "He rubs the back of his neck.",
+      "text": "I took photos. Total darkness, in a full room… It was beautiful, there. While someone was emptying a case, I was up there finding it beautiful."
+     },
+     "otherwise": {
+      "gesture": "He nods slowly.",
+      "text": "Exactly. Didn't move a meter."
+     },
+     "unchallenged": {
+      "gesture": "He points at the ceiling.",
+      "text": "From up there, you see everything. Except when it's dark."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He picks his flashlights back up.",
+    "text": "Alright, I get it. You're after a guy in black. I want a lawyer."
+   },
+   "closing": {
+    "gesture": "He switches a flashlight off, then on again.",
+    "text": "Ninety seconds. I counted them out loud. I can still hear them."
+   },
+   "afterwards": {
+    "full": "Victor admitted everything: he hadn't warned anyone, and he had found that blackout magnificent. He can't forgive himself for it.",
+    "partial": "Victor admitted to being careless. The rest, he mumbled.",
+    "silent": "Victor said nothing more. He handed in his badge, then took it back."
+   }
+  },
+  {
+   "suspect": "s_iris",
+   "opening": {
+    "gesture": "She's still wearing her lapel mic.",
+    "text": "Can I just turn this off? There. Sorry. I'm listening."
+   },
+   "statements": [
+    {
+     "id": "s_iris_1",
+     "statement": {
+      "gesture": "She talks as if on stage.",
+      "text": "I'm here to host. The necklace, I barely went near it."
+     },
+     "pieces": [
+      "message:m_iris_access",
+      "message:m_iris_007",
+      "message:m_iris_004"
+     ],
+     "reaction": {
+      "gesture": "She winces.",
+      "text": "I asked them to open the case for me, yes. For a video. I also asked the man at the coat check, security, and… and everybody, actually."
+     },
+     "otherwise": {
+      "gesture": "Her smile comes back.",
+      "text": "There, you see, I was very good!"
+     },
+     "unchallenged": {
+      "gesture": "She laughs.",
+      "text": "They told me \"don't touch\", I didn't touch."
+     }
+    },
+    {
+     "id": "s_iris_2",
+     "statement": {
+      "gesture": "She puts her hand on her heart.",
+      "text": "My first instinct was to reassure people. To protect the event."
+     },
+     "pieces": [
+      "browser:w_iris_post",
+      "message:m_iris_013",
+      "message:m_iris_014",
+      "message:m_live_iris_sorry"
+     ],
+     "reaction": {
+      "gesture": "She takes off her earrings.",
+      "text": "I posted. Three minutes later. Twelve thousand likes. I was happy. For ten minutes, I was really happy."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "That's the job. Keeping the connection with the room."
+     },
+     "unchallenged": {
+      "gesture": "She straightens her sleeve.",
+      "text": "You have to talk, in the dark. Otherwise people panic."
+     }
+    },
+    {
+     "id": "s_iris_3",
+     "statement": {
+      "gesture": "She looks straight ahead.",
+      "text": "During the whole blackout, I kept talking. I was very calm."
+     },
+     "pieces": [
+      "photo:p_stage_2214",
+      "photoInfo:p_stage_2214",
+      "message:m_samir_2226",
+      "photo:p_room_2213",
+      "photoInfo:p_room_2213"
+     ],
+     "reaction": {
+      "gesture": "Her voice is less steady.",
+      "text": "I recited my grocery list. I swear. I had nothing left, I've always been scared of the dark. The mic stand, I was holding it so I wouldn't fall."
+     },
+     "otherwise": {
+      "gesture": "She spreads her arms.",
+      "text": "A real pro, right!"
+     },
+     "unchallenged": {
+      "gesture": "She turns toward a camera that isn't there.",
+      "text": "Ninety seconds is nothing, on TV."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She turns her mic back on by mistake, then rips it off.",
+    "text": "I want a lawyer. And I want nothing to leave this room."
+   },
+   "closing": {
+    "gesture": "She deletes something on her phone.",
+    "text": "You think people will believe it was me? They already do. I read the comments."
+   },
+   "afterwards": {
+    "full": "Iris said it all: the fear of the dark, the post made for the likes, and the shame ten minutes later.",
+    "partial": "Iris admitted she wanted to make the most of the necklace. She kept to herself what she got out of it.",
+    "silent": "Iris stopped smiling. She deleted the post in the stairwell."
+   }
+  },
+  {
+   "suspect": "s_sterne",
+   "opening": {
+    "gesture": "He sits down, keeping his cane in his hand.",
+    "text": "Tonight I lost what I held most dear. I will grant you ten minutes."
+   },
+   "statements": [
+    {
+     "id": "s_sterne_1",
+     "statement": {
+      "gesture": "He speaks slowly.",
+      "text": "I was near the case, like everyone else. The darkness surprised me as much as you."
+     },
+     "pieces": [
+      "mail:mail_conducteur",
+      "message:m_victor_006",
+      "message:m_sterne_010",
+      "message:m_live_victor_cue"
+     ],
+     "reaction": {
+      "gesture": "He moves his cane to the other hand.",
+      "text": "I had mentioned an effect. A theatrical idea. I do not concern myself with the exact minute, come now… Those people get everything down wrong."
+     },
+     "otherwise": {
+      "gesture": "He bows his head.",
+      "text": "You see. I was in the room, nothing more."
+     },
+     "unchallenged": {
+      "gesture": "He closes his eyes.",
+      "text": "The silence, above all. I remember the silence."
+     }
+    },
+    {
+     "id": "s_sterne_2",
+     "statement": {
+      "gesture": "He raises a finger.",
+      "text": "That case, only the curator could open it. She is the one you should be asking."
+     },
+     "pieces": [
+      "message:m_sterne_key",
+      "message:m_helene_008",
+      "message:m_sterne_1712",
+      "calendar:c_sterne_1730",
+      "message:m_sterne_015"
+     ],
+     "reaction": {
+      "gesture": "He makes an impatient gesture.",
+      "text": "The duplicate? A notary's formality. It is… it is at home, in a drawer. I suppose. I do not spend my life checking my drawers!"
+     },
+     "otherwise": {
+      "gesture": "He smiles politely.",
+      "text": "You said it, not I."
+     },
+     "unchallenged": {
+      "gesture": "He adjusts his lapel.",
+      "text": "I was promised a vault. I was given glass."
+     }
+    },
+    {
+     "id": "s_sterne_3",
+     "statement": {
+      "gesture": "He puts his hand on his chest.",
+      "text": "That necklace, I would not have parted with it for anything in the world. Money has never mattered."
+     },
+     "pieces": [
+      "mail:mail_avenant",
+      "message:m_sterne_004",
+      "browser:w_gazette",
+      "mail:mail_expertise",
+      "photo:p_vitrine_1752",
+      "photoInfo:p_vitrine_1752"
+     ],
+     "reaction": {
+      "gesture": "He strikes the floor with his cane.",
+      "text": "My affairs are my affairs! A man of my standing sells, buys, insures. That concerns neither you nor the press."
+     },
+     "otherwise": {
+      "gesture": "He softens.",
+      "text": "Quite so. There is no price for that."
+     },
+     "unchallenged": {
+      "gesture": "He gazes into the distance.",
+      "text": "My mother wore it to the Opera."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, leaning on his cane.",
+    "text": "These insinuations are beneath contempt. You will speak to my lawyer."
+   },
+   "closing": {
+    "gesture": "He keeps his coat over his arm.",
+    "text": "One is born with a name, investigator. And one spends one's life paying what it costs."
+   },
+   "afterwards": {
+    "full": "After the verdict, Sterne told everything, sitting very straight: the copy, the duplicate key, the buyer, the mortgaged house.",
+    "partial": "After the verdict, Sterne admitted ordering the blackout. He speaks of the rest as a \"misunderstanding\".",
+    "silent": "Sterne admitted nothing. The copy was found in the lining of his coat."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Aurore necklace: the lender had robbed himself",
+    "text": "The copy was in the lining of his coat. The original, sold before the gala, is being sought abroad."
+   },
+   {
+    "kind": "message",
+    "from": "Enzo, the waiter",
+    "text": "hello, ms tessier gave me your number. thanks for checking. usually when i run, nobody checks"
+   },
+   {
+    "kind": "message",
+    "from": "Victor, the lighting tech",
+    "text": "I framed the page from the cue sheet. 22:14, total blackout. It's in my booth."
+   },
+   {
+    "kind": "message",
+    "from": "Camille, Salomé's sister",
+    "text": "She reads all her attachments now. All of them. She's up to 214."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Aurore necklace: the collector isn't talking",
+    "text": "He asked for a glass of water, then his lawyer. The original is still missing."
+   },
+   {
+    "kind": "message",
+    "from": "Salomé",
+    "text": "He greeted me in the hallway, as if it were a gala night. Not a word more."
+   },
+   {
+    "kind": "message",
+    "from": "Enzo, the waiter",
+    "text": "hello, i got my papers back. relais interim offered me another evening. i said yes"
+   },
+   {
+    "kind": "message",
+    "from": "Valmont Art, insurance",
+    "text": "We confirm that the 4.2 million payout will not be made."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Pavillon Mercure: an arrest for nothing",
+    "text": "The suspect walked free. Case 4 is still empty, and visitors are lining up to see it."
+   },
+   {
+    "kind": "message",
+    "from": "Camille, Salomé's sister",
+    "text": "She doesn't sleep anymore. She counts the pearls in her photos, she says it calms her down. She never gets the same number."
+   },
+   {
+    "kind": "message",
+    "from": "Hélène, from the Pavillon",
+    "text": "The board meets tomorrow. I need a name. The right one, this time."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Valmont Art, insurance",
+    "text": "Without new evidence, the Aurore necklace claim will be settled within thirty days."
+   },
+   {
+    "kind": "message",
+    "from": "Camille, Salomé's sister",
+    "text": "They took her phone back. She says she missed an important email. She can't remember which."
+   },
+   {
+    "kind": "press",
+    "from": "Paris Vitrines",
+    "title": "Ninety seconds too many",
+    "text": "No broken glass, no forced lock, three hundred witnesses in the dark. The Pavillon Mercure is still searching."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 7,
+   "audio": "end_004_ok",
+   "text": "It's Lacaze. Nobody's calling me anymore. That's what a closed case sounds like. Good work."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_004_ko",
+   "text": "Lacaze. They wanted a name right away. We gave them the wrong one. Come on. We look again, calmly."
+  }
+ }
+}

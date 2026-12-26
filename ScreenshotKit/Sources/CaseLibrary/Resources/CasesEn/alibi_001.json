@@ -1,0 +1,962 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_001",
+ "number": 101,
+ "mode": "alibi",
+ "title": "THE DINNER",
+ "tagline": "A dinner with friends, from 20:00 to midnight. Really the whole evening?",
+ "synopsis": [
+  "On Friday, November 6, between 21:45 and 22:30, the laptop of the Atelier des Antilles, a shared workshop on the Île de Nantes, disappeared. The door wasn't forced: only the members know the code.",
+  "Mathis Lebreton, a 31-year-old graphic designer, is a member of the workshop. He claims he spent the whole evening at a dinner with friends in Trentemoult, on the other side of the Loire.",
+  "He handed his phone over to the Bureau. Check what he claims."
+ ],
+ "objective": "Check Mathis's alibi: was he at the dinner, in Rezé, between 20:00 and midnight?",
+ "opening": {
+  "message": "m_y04",
+  "excerpt": "Mathis, the workshop's laptop disappeared last night."
+ },
+ "difficulty": 1,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2026-11-07 10:15",
+ "claim": {
+  "person": "me",
+  "statement": "\"I was at dinner at Coline's, in Rezé, from 20:00 to midnight. I never left the table.\"",
+  "place": "Coline and Arthur's place, in Trentemoult (Rezé)",
+  "from": "2026-11-06 20:00",
+  "to": "2026-11-07 00:00"
+ },
+ "minimalPath": [
+  "e_left",
+  "e_calls",
+  "e_grue"
+ ],
+ "dossier": {
+  "category": "ALIBI CHECK",
+  "city": "Nantes",
+  "place": "Atelier des Antilles — Île de Nantes",
+  "subject": "Mathis Lebreton",
+  "subjectLabel": "DECLARANT",
+  "subjectAge": 31,
+  "subjectContact": "me",
+  "rating": 1
+ },
+ "devices": [
+  {
+   "id": "d_mathis",
+   "label": "Mathis's phone",
+   "model": "iPhone 14",
+   "wallpaper": "dusk",
+   "batteryPercent": 58,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Mathis Lebreton",
+     "phone": "+33 6 12 58 40 73",
+     "relation": "Me",
+     "email": "mathis.lebreton@mailo.fr",
+     "birthday": "14/03/1995",
+     "avatarHue": 0.58,
+     "isOwner": true
+    },
+    {
+     "id": "coline",
+     "name": "Coline Rivet",
+     "phone": "+33 6 74 20 31 88",
+     "relation": "Friend",
+     "email": "coline.rivet@mailo.fr",
+     "birthday": "02/07/1994",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "arthur",
+     "name": "Arthur Guillou",
+     "phone": "+33 6 45 91 07 32",
+     "relation": "Friend (Coline's partner)",
+     "avatarHue": 0.33
+    },
+    {
+     "id": "lise",
+     "name": "Lise Tanguy",
+     "phone": "+33 7 68 12 44 90",
+     "relation": "Friend",
+     "avatarHue": 0.82
+    },
+    {
+     "id": "yoann",
+     "name": "Yoann Le Goff",
+     "phone": "+33 6 03 85 26 14",
+     "relation": "Atelier des Antilles",
+     "email": "yoann@atelier-antilles.fr",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 80 47 19 65",
+     "relation": "Mother",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "nadia",
+     "name": "Nadia Cherki",
+     "phone": "+33 6 29 73 58 01",
+     "relation": "Coworker (graphic design studio)",
+     "email": "nadia.cherki@studio-graslin.fr",
+     "avatarHue": 0.46
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c_coline",
+     "participants": [
+      "coline"
+     ],
+     "messages": [
+      {
+       "id": "m_c01",
+       "from": "coline",
+       "at": "2026-11-02 18:12",
+       "text": "Friday 20:00 at our place, still on? Arthur's making his legendary gratin"
+      },
+      {
+       "id": "m_c02",
+       "from": "me",
+       "at": "2026-11-02 18:15",
+       "text": "Of course. What do I bring?"
+      },
+      {
+       "id": "m_c03",
+       "from": "coline",
+       "at": "2026-11-02 18:16",
+       "text": "Wine. And your good mood 😌"
+      },
+      {
+       "id": "m_c04",
+       "from": "me",
+       "at": "2026-11-02 18:16",
+       "text": "Deal"
+      },
+      {
+       "id": "m_c05",
+       "from": "coline",
+       "at": "2026-11-05 21:02",
+       "text": "Lise is coming after all!"
+      },
+      {
+       "id": "m_c06",
+       "from": "me",
+       "at": "2026-11-05 21:10",
+       "text": "Great 👌"
+      },
+      {
+       "id": "m_c07",
+       "from": "me",
+       "at": "2026-11-06 19:41",
+       "text": "Leaving now, 20 min"
+      },
+      {
+       "id": "m_c08",
+       "from": "coline",
+       "at": "2026-11-06 19:43",
+       "text": "Perfect, we haven't started"
+      },
+      {
+       "id": "m_c_2140",
+       "from": "coline",
+       "at": "2026-11-06 21:40",
+       "text": "Mathis where are you? Arthur says you went out with your car keys"
+      },
+      {
+       "id": "m_c_2142",
+       "from": "me",
+       "at": "2026-11-06 21:42",
+       "text": "Little thing to take care of, I'll be back in 30-40 min. Save me some cake"
+      },
+      {
+       "id": "m_c_2151",
+       "from": "coline",
+       "at": "2026-11-06 21:51",
+       "text": "There's one slice left. For now 👀",
+       "photo": "p_gateau"
+      },
+      {
+       "id": "m_c09",
+       "from": "coline",
+       "at": "2026-11-06 22:11",
+       "text": "You're not answering anymore??"
+      },
+      {
+       "id": "m_c10",
+       "from": "me",
+       "at": "2026-11-06 22:38",
+       "text": "I'm downstairs, can you let me in?"
+      },
+      {
+       "id": "m_c11",
+       "from": "me",
+       "at": "2026-11-06 23:58",
+       "text": "Thanks for tonight 🙏 the gratin was insane"
+      },
+      {
+       "id": "m_c12",
+       "from": "coline",
+       "at": "2026-11-07 00:04",
+       "text": "Get home safe!"
+      }
+     ]
+    },
+    {
+     "id": "c_diner",
+     "title": "Friday dinner 🍷",
+     "participants": [
+      "coline",
+      "arthur",
+      "lise"
+     ],
+     "messages": [
+      {
+       "id": "m_g01",
+       "from": "arthur",
+       "at": "2026-11-01 20:15",
+       "text": "So, what are we doing Friday? raclette or gratin?"
+      },
+      {
+       "id": "m_g02",
+       "from": "lise",
+       "at": "2026-11-01 20:17",
+       "text": "Gratin, raclette is for December"
+      },
+      {
+       "id": "m_g03",
+       "from": "me",
+       "at": "2026-11-01 20:18",
+       "text": "Gratin approved"
+      },
+      {
+       "id": "m_g04",
+       "from": "coline",
+       "at": "2026-11-01 20:30",
+       "text": "20:00 at our place in Trentemoult. Park on the quay, the street's under construction"
+      },
+      {
+       "id": "m_g05",
+       "from": "lise",
+       "at": "2026-11-01 20:31",
+       "text": "👍"
+      },
+      {
+       "id": "m_g06",
+       "from": "lise",
+       "at": "2026-11-06 20:02",
+       "text": "I'm running 10 min late sry"
+      },
+      {
+       "id": "m_g07",
+       "from": "arthur",
+       "at": "2026-11-06 20:03",
+       "text": "No worries, Mathis is already here and he opened the wine"
+      },
+      {
+       "id": "m_g_2347",
+       "from": "arthur",
+       "at": "2026-11-06 23:47",
+       "text": "Thanks for coming 🙌 next time at Lise's"
+      },
+      {
+       "id": "m_g08",
+       "from": "lise",
+       "at": "2026-11-06 23:48",
+       "text": "With pleasure 😊 noted"
+      },
+      {
+       "id": "m_g09",
+       "from": "me",
+       "at": "2026-11-06 23:49",
+       "text": "Thank you guys, great evening"
+      }
+     ]
+    },
+    {
+     "id": "c_yoann",
+     "participants": [
+      "yoann"
+     ],
+     "messages": [
+      {
+       "id": "m_y01",
+       "from": "yoann",
+       "at": "2026-10-28 10:02",
+       "text": "Workshop meeting Tuesday 19:00, will you be there?"
+      },
+      {
+       "id": "m_y02",
+       "from": "me",
+       "at": "2026-10-28 10:30",
+       "text": "Yes"
+      },
+      {
+       "id": "m_y_1820",
+       "from": "yoann",
+       "at": "2026-11-04 18:20",
+       "text": "The workshop's new laptop is here. I put it in the back cabinet, padlock code = same as the door"
+      },
+      {
+       "id": "m_y03",
+       "from": "me",
+       "at": "2026-11-04 18:24",
+       "text": "Ok noted"
+      },
+      {
+       "id": "m_y04",
+       "from": "yoann",
+       "at": "2026-11-07 08:40",
+       "text": "Mathis, the workshop's laptop disappeared last night. The door wasn't forced. Can you call me?"
+      },
+      {
+       "id": "m_y05",
+       "from": "me",
+       "at": "2026-11-07 08:52",
+       "text": "What?? Calling you now"
+      }
+     ]
+    },
+    {
+     "id": "c_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m_m01",
+       "from": "maman",
+       "at": "2026-11-01 12:10",
+       "text": "Are you coming next Sunday? Your father wants to show you the garden"
+      },
+      {
+       "id": "m_m02",
+       "from": "me",
+       "at": "2026-11-01 12:40",
+       "text": "Yes should be able to"
+      },
+      {
+       "id": "m_m03",
+       "from": "maman",
+       "at": "2026-11-04 19:30",
+       "text": "Did you remember to call your aunt for her birthday?"
+      },
+      {
+       "id": "m_m04",
+       "from": "me",
+       "at": "2026-11-04 19:55",
+       "text": "Yes all done"
+      },
+      {
+       "id": "m_m05",
+       "from": "maman",
+       "at": "2026-11-06 18:05",
+       "text": "Have a good weekend! Bundle up it's cold"
+      },
+      {
+       "id": "m_m06",
+       "from": "me",
+       "at": "2026-11-06 18:20",
+       "text": "Thanks Mom 😘"
+      }
+     ]
+    },
+    {
+     "id": "c_nadia",
+     "participants": [
+      "nadia"
+     ],
+     "messages": [
+      {
+       "id": "m_n01",
+       "from": "nadia",
+       "at": "2026-11-05 09:15",
+       "text": "Can you proofread the festival poster before 11:00?"
+      },
+      {
+       "id": "m_n02",
+       "from": "me",
+       "at": "2026-11-05 09:20",
+       "text": "Looking at it"
+      },
+      {
+       "id": "m_n03",
+       "from": "me",
+       "at": "2026-11-05 10:42",
+       "text": "Two typos bottom right, otherwise it's good"
+      },
+      {
+       "id": "m_n04",
+       "from": "nadia",
+       "at": "2026-11-06 17:02",
+       "text": "The final file went to the printer. Have a good weekend!"
+      },
+      {
+       "id": "m_n05",
+       "from": "me",
+       "at": "2026-11-06 17:05",
+       "text": "Great thanks, have a good weekend"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k_maman_1103",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2026-11-03 18:40",
+     "durationSeconds": 312
+    },
+    {
+     "id": "k_yoann_1104",
+     "contact": "yoann",
+     "direction": "outgoing",
+     "at": "2026-11-04 17:10",
+     "durationSeconds": 64
+    },
+    {
+     "id": "k_nadia_1105",
+     "contact": "nadia",
+     "direction": "incoming",
+     "at": "2026-11-05 12:30",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k_coline_1939",
+     "contact": "coline",
+     "direction": "incoming",
+     "at": "2026-11-06 19:39",
+     "durationSeconds": 40
+    },
+    {
+     "id": "k_coline_2155",
+     "contact": "coline",
+     "direction": "missed",
+     "at": "2026-11-06 21:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_coline_2210",
+     "contact": "coline",
+     "direction": "missed",
+     "at": "2026-11-06 22:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_coline_2236",
+     "contact": "coline",
+     "direction": "outgoing",
+     "at": "2026-11-06 22:36",
+     "durationSeconds": 22
+    },
+    {
+     "id": "k_yoann_0853",
+     "contact": "yoann",
+     "direction": "outgoing",
+     "at": "2026-11-07 08:53",
+     "durationSeconds": 240
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_home",
+     "name": "Home — rue de Talensac",
+     "kind": "home",
+     "x": 0.708,
+     "y": 0.209,
+     "latitude": 47.2206,
+     "longitude": -1.5575
+    },
+    {
+     "id": "pl_studio",
+     "name": "Design studio — place Graslin",
+     "kind": "work",
+     "x": 0.623,
+     "y": 0.369,
+     "latitude": 47.2134,
+     "longitude": -1.5626
+    },
+    {
+     "id": "pl_coline",
+     "name": "Coline and Arthur's place — Trentemoult",
+     "kind": "district",
+     "x": 0.297,
+     "y": 0.807,
+     "latitude": 47.1937,
+     "longitude": -1.5822
+    },
+    {
+     "id": "pl_atelier",
+     "name": "Atelier des Antilles — quai des Antilles",
+     "kind": "work",
+     "x": 0.473,
+     "y": 0.653,
+     "latitude": 47.2006,
+     "longitude": -1.5716
+    },
+    {
+     "id": "pl_pont",
+     "name": "Pont des Trois-Continents",
+     "kind": "road",
+     "x": 0.723,
+     "y": 0.729,
+     "latitude": 47.1972,
+     "longitude": -1.5566
+    },
+    {
+     "id": "pl_machines",
+     "name": "Machines de l'île",
+     "kind": "park",
+     "x": 0.595,
+     "y": 0.52,
+     "latitude": 47.2066,
+     "longitude": -1.5643
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp01",
+       "at": "2026-10-18 15:05",
+       "place": "pl_machines"
+      },
+      {
+       "id": "tp02",
+       "at": "2026-11-03 18:55",
+       "place": "pl_atelier",
+       "note": "Monthly meeting"
+      },
+      {
+       "id": "tp03",
+       "at": "2026-11-06 09:10",
+       "place": "pl_studio"
+      },
+      {
+       "id": "tp04",
+       "at": "2026-11-06 19:44",
+       "place": "pl_home",
+       "note": "Leaves"
+      },
+      {
+       "id": "tp05",
+       "at": "2026-11-06 20:01",
+       "place": "pl_coline"
+      },
+      {
+       "id": "tp06",
+       "at": "2026-11-06 21:46",
+       "place": "pl_pont"
+      },
+      {
+       "id": "tp07",
+       "at": "2026-11-06 22:01",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp08",
+       "at": "2026-11-06 22:30",
+       "place": "pl_pont"
+      },
+      {
+       "id": "tp09",
+       "at": "2026-11-06 22:37",
+       "place": "pl_coline"
+      },
+      {
+       "id": "tp10",
+       "at": "2026-11-07 00:21",
+       "place": "pl_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_velo",
+     "takenAt": "2026-10-30 08:50",
+     "source": "camera",
+     "place": "Nantes — place Graslin",
+     "device": "iPhone 14",
+     "scene": "street_day",
+     "caption": "A bike locked to a rack, rear tire flat.",
+     "details": "The tire is completely flat. Photo taken on the way into the studio."
+    },
+    {
+     "id": "p_tram",
+     "takenAt": "2026-11-05 08:12",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "style": "screenshot",
+     "caption": "Screenshot: tram service update.",
+     "details": "Screenshot taken on a weekday morning.",
+     "lines": [
+      "Tram line 2 — Commerce",
+      "Service suspended",
+      "from 8:00 to 10:00"
+     ]
+    },
+    {
+     "id": "p_affiche",
+     "takenAt": "2026-11-05 10:40",
+     "source": "camera",
+     "place": "Nantes — place Graslin",
+     "device": "iPhone 14",
+     "scene": "office",
+     "caption": "Poster proofs spread out on a big table at the studio.",
+     "details": "Printed sheets, a box cutter, a metal ruler."
+    },
+    {
+     "id": "p_table",
+     "takenAt": "2026-11-06 20:41",
+     "source": "camera",
+     "place": "Rezé — Trentemoult",
+     "device": "iPhone 14",
+     "scene": "interior_warm",
+     "caption": "The dinner table at Coline and Arthur's: candles, glasses, bottles.",
+     "details": "Metadata: 11/06/2026, 20:41, Rezé — Trentemoult. Taken with this iPhone. Four place settings, the meal has just been served."
+    },
+    {
+     "id": "p_gateau",
+     "takenAt": "2026-11-06 21:50",
+     "source": "received",
+     "from": "coline",
+     "receivedAt": "2026-11-06 21:51",
+     "place": "Rezé — Trentemoult",
+     "device": "iPhone 13",
+     "scene": "interior_warm",
+     "caption": "A slice of chocolate cake, alone on a plate.",
+     "details": "Received from Coline at 21:51. Taken by her phone at 21:50, in Trentemoult."
+    },
+    {
+     "id": "p_grue",
+     "takenAt": "2026-11-06 22:07",
+     "source": "camera",
+     "place": "Nantes — Île de Nantes, quai des Antilles",
+     "device": "iPhone 14",
+     "scene": "street_night",
+     "style": "night",
+     "caption": "The yellow crane lit up at night, on the bank of the Loire.",
+     "details": "Metadata: 11/06/2026, 22:07, Nantes — Île de Nantes, quai des Antilles. Taken with this iPhone. The quay is wet, the photo was taken in a hurry."
+    },
+    {
+     "id": "p_scr_typo",
+     "takenAt": "2026-10-28 11:35",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a typeface.",
+     "details": "A trial license.",
+     "lines": [
+      "\"Garonne\" typeface",
+      "6 weights",
+      "Desktop license: €45",
+      "30-day free trial"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal_atelier",
+     "start": "2026-11-03 19:00",
+     "end": "2026-11-03 21:00",
+     "title": "Monthly workshop meeting",
+     "location": "Atelier des Antilles, quai des Antilles"
+    },
+    {
+     "id": "cal_diner",
+     "start": "2026-11-06 20:00",
+     "end": "2026-11-06 23:30",
+     "title": "Dinner at Coline & Arthur's",
+     "location": "Trentemoult, Rezé",
+     "notes": "Bring 2 bottles"
+    },
+    {
+     "id": "cal_dentiste",
+     "start": "2026-11-12 09:00",
+     "end": "2026-11-12 09:30",
+     "title": "Dentist",
+     "location": "Cours Cambronne dental office"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_courses",
+     "title": "Groceries",
+     "createdAt": "2026-11-04 20:10",
+     "modifiedAt": "2026-11-06 18:30",
+     "body": "wine x2 (Friday)\npasta\nPixel's litter\nremote control batteries\ntrash bags"
+    },
+    {
+     "id": "n_cadeau",
+     "title": "Gift ideas for Mom",
+     "createdAt": "2026-10-12 21:00",
+     "modifiedAt": "2026-10-20 22:15",
+     "body": "- gardening book\n- tickets for the Lieu Unique\n- a plant for the living room?"
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml_affiche",
+     "folder": "inbox",
+     "fromName": "Nadia Cherki",
+     "fromAddress": "nadia.cherki@studio-graslin.fr",
+     "to": "mathis.lebreton@mailo.fr",
+     "at": "2026-11-05 10:05",
+     "subject": "Festival poster — v7",
+     "body": "Here's v7 with yesterday's corrections. Let me know before 11:00 if it works for you.\nNadia",
+     "attachments": [
+      "affiche_festival_v7.pdf"
+     ]
+    },
+    {
+     "id": "ml_atelier",
+     "folder": "inbox",
+     "fromName": "Yoann Le Goff",
+     "fromAddress": "yoann@atelier-antilles.fr",
+     "to": "membres@atelier-antilles.fr",
+     "at": "2026-11-03 22:30",
+     "subject": "Minutes — 11/3 meeting",
+     "body": "Thanks everyone for coming.\n- The new laptop arrives this week (shared, book it on the schedule).\n- December dues: €25.\n- Workshop cleaning: Saturday the 14th.\nYoann"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b_serigraphie",
+     "at": "2026-11-04 12:05",
+     "kind": "visit",
+     "text": "Screen printing: choosing the right screen",
+     "url": "https://www.atelier-serigraphie.fr/ecran",
+     "summary": "A guide to meshes, frames and emulsions."
+    },
+    {
+     "id": "b_meteo",
+     "at": "2026-11-06 19:30",
+     "kind": "search",
+     "text": "weather Nantes tonight"
+    },
+    {
+     "id": "b_pont",
+     "at": "2026-11-06 21:36",
+     "kind": "search",
+     "text": "pont des Trois-Continents traffic"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv_coline",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "level": "important",
+     "title": "Coline Rivet",
+     "body": "The police called me. I told them you were with us Friday night…",
+     "conversation": "c_coline",
+     "message": {
+      "id": "m_live_coline",
+      "from": "coline",
+      "at": "2026-11-07 10:16",
+      "text": "The police called me. I told them you were with us Friday night…"
+     },
+     "opens": "message:m_live_coline"
+    },
+    {
+     "id": "lv_maman",
+     "afterSeconds": 120,
+     "kind": "call",
+     "app": "phone",
+     "level": "normal",
+     "title": "Missed call",
+     "body": "Mom",
+     "call": {
+      "id": "k_live_maman",
+      "contact": "maman",
+      "direction": "missed",
+      "at": "2026-11-07 10:18",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_live_maman"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_mathis",
+   "contact": "me",
+   "role": "Declarant — member of the Atelier des Antilles",
+   "age": 31,
+   "address": "Rue de Talensac, Nantes",
+   "statement": "\"I was at dinner at Coline's, in Rezé, from 20:00 to midnight. I never left the table.\"",
+   "verdict": "Mathis was indeed at the dinner at 20:00, but he left it around 21:40. Coline texts him and calls him twice with no answer; at 22:07, his own phone photographs the yellow crane on the quai des Antilles, a stone's throw from the workshop. He was back in Trentemoult at 22:38. The laptop was found in the trunk of his car.",
+   "trap": "The photo of the table at 20:41, Arthur's \"Mathis is already here\" and the thank-yous at 23:47 give the impression of a whole evening at the table. They tell the truth — except about the hour in the middle."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_left",
+   "title": "\"Little thing to take care of\"",
+   "importance": "key",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "message:m_c_2140",
+    "message:m_c_2142"
+   ],
+   "meaning": "At 21:40, Coline asks where he is: he went out with his car keys. He answers that he'll be back \"in 30-40 min\". So he did leave the table during the evening."
+  },
+  {
+   "id": "e_calls",
+   "title": "Two missed calls from Coline",
+   "importance": "key",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "call:k_coline_2155",
+    "call:k_coline_2210"
+   ],
+   "anyOf": true,
+   "meaning": "At 21:55 and 22:10, Coline calls Mathis with no answer. You don't call someone who is sitting at your table."
+  },
+  {
+   "id": "e_grue",
+   "title": "The yellow crane, 22:07",
+   "importance": "key",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "photoInfo:p_grue"
+   ],
+   "meaning": "Taken with his phone at 22:07, quai des Antilles, on the Île de Nantes — the workshop's quay, on the other side of the Loire, right in the middle of the time window of the disappearance."
+  },
+  {
+   "id": "e_track",
+   "title": "The location history",
+   "importance": "supporting",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "track:t_me"
+   ],
+   "meaning": "The phone leaves Trentemoult around 21:40, crosses the pont des Trois-Continents at 21:46, is on the quai des Antilles at 22:01 and comes back at 22:37."
+  },
+  {
+   "id": "e_portable",
+   "title": "The workshop's new laptop",
+   "importance": "supporting",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "message:m_y_1820"
+   ],
+   "meaning": "Two days earlier, Yoann tells all the members where the laptop is kept and how to open the cabinet."
+  },
+  {
+   "id": "f_table",
+   "title": "The dinner table, 20:41",
+   "importance": "falseLead",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "photoInfo:p_table"
+   ],
+   "meaning": "Genuine: Mathis was in Trentemoult at 20:41. But the photo says nothing about what happens between 21:40 and 22:38."
+  },
+  {
+   "id": "f_merci",
+   "title": "\"Thanks for coming\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_mathis"
+   ],
+   "refs": [
+    "message:m_g_2347"
+   ],
+   "meaning": "At 23:47, Arthur thanks everyone, Mathis included: he had come back. A thank-you at the end of the evening doesn't cover the whole evening."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Between 21:40 and 22:40, who is looking for him, and where does his phone take a photo?",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_mathis",
+  "alibiHolds": false,
+  "headline": "Mathis left the dinner for an hour.",
+  "summary": "He was at the table at 20:00 and at midnight. In between, his phone was on the Île de Nantes.",
+  "reveal": [
+   {
+    "at": "2026-11-04 18:20",
+    "text": "Yoann tells the members where the workshop's new laptop is kept",
+    "evidence": "e_portable"
+   },
+   {
+    "at": "2026-11-06 20:41",
+    "text": "Mathis photographs the dinner table, in Trentemoult",
+    "evidence": "f_table"
+   },
+   {
+    "at": "2026-11-06 21:40",
+    "text": "\"Mathis where are you?\" — \"Little thing to take care of, I'll be back in 30-40 min\"",
+    "evidence": "e_left"
+   },
+   {
+    "at": "2026-11-06 21:55",
+    "text": "Coline calls him. No answer. Then again at 22:10",
+    "evidence": "e_calls"
+   },
+   {
+    "at": "2026-11-06 22:07",
+    "text": "His phone photographs the yellow crane, quai des Antilles",
+    "evidence": "e_grue"
+   },
+   {
+    "at": "2026-11-06 22:37",
+    "text": "The phone comes back to Trentemoult; \"I'm downstairs, can you let me in?\"",
+    "evidence": "e_track"
+   },
+   {
+    "at": "2026-11-06 23:47",
+    "text": "\"Thanks for coming\": he is back at the table",
+    "evidence": "f_merci"
+   }
+  ],
+  "story": [
+   "Mathis got to Trentemoult a little before 20:00. He opened the wine, photographed the table, and everyone remembers it.",
+   "Around 21:40, he went out with his car keys. Coline texted him, then called him twice with no answer. At 22:07, his phone took a photo of the yellow crane, quai des Antilles — a few yards from the workshop.",
+   "He came back at 22:38 and finished the evening at the table. To his friends, he \"never really left\". His phone says otherwise."
+  ]
+ }
+}

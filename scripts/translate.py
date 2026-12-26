@@ -21,6 +21,7 @@ KEEP = set("""id mode at message person from to minimalPath model wallpaper phon
 kind point points place_id track takenAt source_kind scene style receivedAt start end createdAt modifiedAt folder fromAddress attachments url
 level conversation opens deletesMessage culprit importance suspects refs evidence audio accepts app code deletedAt sharingStoppedAt
 alibiEvidence pieces_ref suspect piece phoneStartTime subjectContact proof question revealedBy tone lastContact""".split())
+STORY = {"campaign.json", "characters.json", "locations.json", "npcs.json", "chapter_01.json", "chapter_02.json"}
 def files():
     for a, b in SETS.items():
         for f in sorted((SRC / a).rglob("*.json")): yield f, SRC / b / f.relative_to(SRC / a)
@@ -28,7 +29,9 @@ def shown(path, text, name):
     """Is this string read by the player?"""
     key = path[-1]; up = path[-2] if len(path) > 1 else ""
     if not re.search(r"[A-Za-zÀ-ÿ]", text): return False
-    if name == "daily.json": return key not in ("id", "kind", "icon", "type", "answer")
+    if name in STORY: return key in ("title", "synopsis", "summary", "summaryUnsolved", "note", "name", "provenance", "role", "bio", "label", "text",
+                                     "remember", "place", "description", "hint")
+    if name == "daily.json": return key not in ("id", "kind", "icon", "type", "answer", "format")
     if key == "from" and up in ("solved", "solvedSilent", "wrong", "timeout"): return True
     if key == "message": return False
     if key == "place" and up in ("points",): return False

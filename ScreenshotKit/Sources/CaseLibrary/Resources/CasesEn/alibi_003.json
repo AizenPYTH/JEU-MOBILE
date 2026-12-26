@@ -1,0 +1,812 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_003",
+ "number": 103,
+ "mode": "alibi",
+ "title": "THE APPOINTMENT",
+ "tagline": "An appointment at the bank, written in the calendar. Did it take place?",
+ "synopsis": [
+  "On Thursday, November 19, between 14:00 and 15:00, Aurélie Schmitt's car was keyed along its whole length and one tire was slashed, on place du Marché, in Neudorf (Strasbourg), outside her home.",
+  "Élias Muller, 34, closed their interior design firm with her in September, on bad terms. He claims that at that time he was at an appointment about a loan, at the branch on place Kléber, on the other side of town.",
+  "His calendar says the same thing. Check the rest of the phone."
+ ],
+ "objective": "Check Élias's alibi: was he at his appointment, on place Kléber, between 14:00 and 15:00?",
+ "opening": {
+  "message": "m3_m03"
+ },
+ "difficulty": 2,
+ "durationSeconds": 360,
+ "challengeDurations": {
+  "investigator": 648,
+  "detective": 360,
+  "expert": 252
+ },
+ "phoneStartTime": "2026-11-20 09:40",
+ "claim": {
+  "person": "me",
+  "statement": "\"Between 14:00 and 15:00, I had an appointment at the bank, place Kléber, for my loan. I never set foot in Neudorf.\"",
+  "place": "Caisse Ill & Rhin branch, place Kléber (central Strasbourg)",
+  "from": "2026-11-19 14:00",
+  "to": "2026-11-19 15:00"
+ },
+ "minimalPath": [
+  "e_report",
+  "e_pluie"
+ ],
+ "dossier": {
+  "category": "ALIBI CHECK",
+  "city": "Strasbourg",
+  "place": "Place du Marché — Neudorf",
+  "subject": "Élias Muller",
+  "subjectLabel": "DECLARANT",
+  "subjectAge": 34,
+  "subjectContact": "me",
+  "rating": 3
+ },
+ "devices": [
+  {
+   "id": "d_elias",
+   "label": "Élias's phone",
+   "model": "iPhone 15",
+   "wallpaper": "storm",
+   "batteryPercent": 67,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Élias Muller",
+     "phone": "+33 6 24 71 39 58",
+     "relation": "Me",
+     "email": "elias.muller@mailo.fr",
+     "birthday": "27/01/1992",
+     "avatarHue": 0.05,
+     "isOwner": true
+    },
+    {
+     "id": "aurelie",
+     "name": "Aurélie Schmitt",
+     "phone": "+33 6 58 30 12 67",
+     "relation": "Former business partner",
+     "email": "aurelie.schmitt@atelier-ais.fr",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "jonas",
+     "name": "Jonas Muller",
+     "phone": "+33 6 41 86 25 03",
+     "relation": "Brother",
+     "avatarHue": 0.36
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 72 19 44 86",
+     "relation": "Mother",
+     "avatarHue": 0.97
+    },
+    {
+     "id": "weiss",
+     "name": "Frédéric Weiss",
+     "phone": "+33 3 88 52 60 14",
+     "relation": "Advisor — Caisse Ill & Rhin",
+     "email": "f.weiss@caisse-illrhin.fr",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "yasmine",
+     "name": "Yasmine Ould-Ali",
+     "phone": "+33 6 93 05 72 41",
+     "relation": "Partner (job sites)",
+     "email": "yasmine.ouldali@mailo.fr",
+     "avatarHue": 0.22
+    },
+    {
+     "id": "baptiste",
+     "name": "Baptiste Kern",
+     "phone": "+33 6 35 48 90 16",
+     "relation": "Friend",
+     "avatarHue": 0.7
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c3_aurelie",
+     "participants": [
+      "aurelie"
+     ],
+     "messages": [
+      {
+       "id": "m3_a01",
+       "from": "aurelie",
+       "at": "2026-09-28 10:15",
+       "text": "The liquidator needs your signature before Friday."
+      },
+      {
+       "id": "m3_a02",
+       "from": "me",
+       "at": "2026-09-28 11:02",
+       "text": "I'll sign when I've seen the accounts. Not before."
+      },
+      {
+       "id": "m3_a03",
+       "from": "aurelie",
+       "at": "2026-10-14 20:40",
+       "text": "You got your share. We're even."
+      },
+      {
+       "id": "m3_a04",
+       "from": "me",
+       "at": "2026-10-14 22:05",
+       "text": "Even? You're keeping the client list and all the contracts. We're not even."
+      },
+      {
+       "id": "m3_a_1112",
+       "from": "aurelie",
+       "at": "2026-11-12 21:30",
+       "text": "I saw you circling place du Marché last night. Don't come back outside my place."
+      },
+      {
+       "id": "m3_a_1112b",
+       "from": "me",
+       "at": "2026-11-12 21:48",
+       "text": "I have the right to park wherever I want."
+      }
+     ]
+    },
+    {
+     "id": "c3_jonas",
+     "participants": [
+      "jonas"
+     ],
+     "messages": [
+      {
+       "id": "m3_j01",
+       "from": "jonas",
+       "at": "2026-11-16 19:00",
+       "text": "Sunday at Mom and Dad's, you coming?"
+      },
+      {
+       "id": "m3_j02",
+       "from": "me",
+       "at": "2026-11-16 19:04",
+       "text": "Yes, I'm bringing the wine"
+      },
+      {
+       "id": "m3_j03",
+       "from": "me",
+       "at": "2026-11-19 14:33",
+       "text": "It's pouring 🌧",
+       "photo": "p3_pluie"
+      },
+      {
+       "id": "m3_j04",
+       "from": "jonas",
+       "at": "2026-11-19 14:35",
+       "text": "Here too, the office is leaking through the window 🙃"
+      },
+      {
+       "id": "m3_j05",
+       "from": "jonas",
+       "at": "2026-11-19 18:20",
+       "text": "By the way, did you get your loan?"
+      },
+      {
+       "id": "m3_j06",
+       "from": "me",
+       "at": "2026-11-19 18:32",
+       "text": "We'll see next week"
+      }
+     ]
+    },
+    {
+     "id": "c3_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m3_m01",
+       "from": "maman",
+       "at": "2026-11-17 12:00",
+       "text": "Don't forget your appointment Thursday, wear a shirt 😄"
+      },
+      {
+       "id": "m3_m02",
+       "from": "me",
+       "at": "2026-11-17 12:14",
+       "text": "Yes Mom"
+      },
+      {
+       "id": "m3_m03",
+       "from": "maman",
+       "at": "2026-11-19 16:10",
+       "text": "So, the bank?"
+      },
+      {
+       "id": "m3_m_1625",
+       "from": "me",
+       "at": "2026-11-19 16:25",
+       "text": "It went well, I'll tell you about it Sunday"
+      },
+      {
+       "id": "m3_m04",
+       "from": "maman",
+       "at": "2026-11-19 16:26",
+       "text": "👏👏"
+      }
+     ]
+    },
+    {
+     "id": "c3_yasmine",
+     "participants": [
+      "yasmine"
+     ],
+     "messages": [
+      {
+       "id": "m3_y01",
+       "from": "yasmine",
+       "at": "2026-11-18 09:30",
+       "text": "Can you stop by the rue de Zurich site tomorrow morning?"
+      },
+      {
+       "id": "m3_y02",
+       "from": "me",
+       "at": "2026-11-18 09:45",
+       "text": "Yes around 9, I'm busy in the afternoon"
+      },
+      {
+       "id": "m3_y03",
+       "from": "yasmine",
+       "at": "2026-11-19 09:10",
+       "text": "The tiler's here, you coming?"
+      },
+      {
+       "id": "m3_y04",
+       "from": "me",
+       "at": "2026-11-19 09:12",
+       "text": "5 min"
+      },
+      {
+       "id": "m3_y05",
+       "from": "yasmine",
+       "at": "2026-11-19 12:30",
+       "text": "Thanks for this morning. Good luck with your bank this afternoon"
+      },
+      {
+       "id": "m3_y06",
+       "from": "me",
+       "at": "2026-11-19 12:41",
+       "text": "Thanks 🙏"
+      }
+     ]
+    },
+    {
+     "id": "c3_baptiste",
+     "participants": [
+      "baptiste"
+     ],
+     "messages": [
+      {
+       "id": "m3_b01",
+       "from": "baptiste",
+       "at": "2026-11-15 23:10",
+       "text": "Game next Saturday at the Meinau?"
+      },
+      {
+       "id": "m3_b02",
+       "from": "me",
+       "at": "2026-11-16 10:02",
+       "text": "Totally"
+      },
+      {
+       "id": "m3_b03",
+       "from": "baptiste",
+       "at": "2026-11-19 20:15",
+       "text": "You ok? You're not answering anymore"
+      },
+      {
+       "id": "m3_b04",
+       "from": "me",
+       "at": "2026-11-19 22:40",
+       "text": "Long day, I'll call you tomorrow"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k3_yasmine_1117",
+     "contact": "yasmine",
+     "direction": "incoming",
+     "at": "2026-11-17 10:20",
+     "durationSeconds": 140
+    },
+    {
+     "id": "k3_maman_1118",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2026-11-18 18:00",
+     "durationSeconds": 540
+    },
+    {
+     "id": "k3_weiss_1114",
+     "contact": "weiss",
+     "direction": "missed",
+     "at": "2026-11-19 11:14",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k3_jonas_1352",
+     "contact": "jonas",
+     "direction": "outgoing",
+     "at": "2026-11-19 13:52",
+     "durationSeconds": 65
+    },
+    {
+     "id": "k3_baptiste_1702",
+     "contact": "baptiste",
+     "direction": "missed",
+     "at": "2026-11-19 17:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k3_maman_1930",
+     "contact": "maman",
+     "direction": "incoming",
+     "at": "2026-11-19 19:30",
+     "durationSeconds": 210
+    }
+   ],
+   "places": [
+    {
+     "id": "pl3_home",
+     "name": "Home — Krutenau",
+     "kind": "home",
+     "x": 0.42,
+     "y": 0.506,
+     "latitude": 48.5797,
+     "longitude": 7.7581
+    },
+    {
+     "id": "pl3_chantier",
+     "name": "Job site — rue de Zurich",
+     "kind": "work",
+     "x": 0.382,
+     "y": 0.488,
+     "latitude": 48.5806,
+     "longitude": 7.756
+    },
+    {
+     "id": "pl3_kleber",
+     "name": "Place Kléber — Caisse Ill & Rhin",
+     "kind": "district",
+     "x": 0.196,
+     "y": 0.432,
+     "latitude": 48.5834,
+     "longitude": 7.7458
+    },
+    {
+     "id": "pl3_marche",
+     "name": "Place du Marché — Neudorf",
+     "kind": "parking",
+     "x": 0.513,
+     "y": 0.704,
+     "latitude": 48.5698,
+     "longitude": 7.7632
+    },
+    {
+     "id": "pl3_parents",
+     "name": "Parents' place — Robertsau",
+     "kind": "home",
+     "x": 0.773,
+     "y": 0.13,
+     "latitude": 48.5985,
+     "longitude": 7.7775
+    },
+    {
+     "id": "pl3_meinau",
+     "name": "Meinau stadium",
+     "kind": "park",
+     "x": 0.362,
+     "y": 0.898,
+     "latitude": 48.5601,
+     "longitude": 7.7549,
+     "revealedBy": [
+      "message:m3_b01"
+     ]
+    }
+   ],
+   "tracks": [],
+   "photos": [
+    {
+     "id": "p3_petitefrance",
+     "takenAt": "2026-10-25 11:30",
+     "source": "camera",
+     "place": "Strasbourg — Petite France",
+     "device": "iPhone 15",
+     "scene": "street_day",
+     "caption": "The half-timbered houses of Petite France, on the bank of the Ill.",
+     "details": "A Sunday morning in the fall, soft light."
+    },
+    {
+     "id": "p3_tram",
+     "takenAt": "2026-11-05 08:15",
+     "source": "camera",
+     "place": "Strasbourg — Homme de Fer",
+     "device": "iPhone 15",
+     "scene": "street_day",
+     "caption": "A tram stopped at the Homme de Fer station.",
+     "details": "In the morning, under a white sky."
+    },
+    {
+     "id": "p3_simulation",
+     "takenAt": "2026-11-10 21:05",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "style": "screenshot",
+     "caption": "Screenshot: a loan simulation.",
+     "details": "Screenshot of an online simulator.",
+     "lines": [
+      "Loan simulation",
+      "Amount: €38,000",
+      "Term: 84 months"
+     ]
+    },
+    {
+     "id": "p3_chantier",
+     "takenAt": "2026-11-19 09:40",
+     "source": "camera",
+     "place": "Strasbourg — Krutenau, rue de Zurich",
+     "device": "iPhone 15",
+     "scene": "interior_warm",
+     "caption": "A bathroom under construction, tiles half laid.",
+     "details": "Metadata: 11/19/2026, 09:40, rue de Zurich. Buckets of adhesive, tile spacers."
+    },
+    {
+     "id": "p3_pluie",
+     "takenAt": "2026-11-19 14:31",
+     "source": "camera",
+     "place": "Strasbourg — Neudorf, place du Marché",
+     "device": "iPhone 15",
+     "scene": "rain",
+     "caption": "Rain on a windshield, blurry parked cars behind it.",
+     "details": "Metadata: 11/19/2026, 14:31, Strasbourg — Neudorf, place du Marché. Taken with this iPhone, from inside a car."
+    },
+    {
+     "id": "p3_kleber",
+     "takenAt": "2026-11-19 15:24",
+     "source": "camera",
+     "place": "Strasbourg — place Kléber",
+     "device": "iPhone 15",
+     "scene": "street_day",
+     "caption": "Place Kléber in the rain, shiny cobblestones.",
+     "details": "Metadata: 11/19/2026, 15:24, Strasbourg — place Kléber. Taken with this iPhone."
+    },
+    {
+     "id": "p3_scr_tram",
+     "takenAt": "2026-11-03 07:52",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: tram service update.",
+     "details": "Weekend work on one line.",
+     "lines": [
+      "Service update",
+      "Line C — track work",
+      "Saturday 7 and Sunday 8",
+      "Replacement buses"
+     ],
+     "style": "screenshot",
+     "device": "iPhone 15"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal3_chantier",
+     "start": "2026-11-19 09:00",
+     "end": "2026-11-19 11:30",
+     "title": "Rue de Zurich site (bathroom)",
+     "location": "Rue de Zurich, Strasbourg"
+    },
+    {
+     "id": "cal3_banque",
+     "start": "2026-11-19 14:00",
+     "end": "2026-11-19 15:00",
+     "title": "Loan appt — F. Weiss",
+     "location": "Caisse Ill & Rhin, place Kléber",
+     "notes": "Bring: last 3 statements, tax notice, truck quote"
+    },
+    {
+     "id": "cal3_parents",
+     "start": "2026-11-22 12:00",
+     "end": "2026-11-22 16:00",
+     "title": "Lunch at Mom and Dad's",
+     "location": "Robertsau"
+    },
+    {
+     "id": "cal3_report",
+     "start": "2026-11-26 10:00",
+     "end": "2026-11-26 11:00",
+     "title": "Loan appt — F. Weiss (postponed)",
+     "location": "Caisse Ill & Rhin, place Kléber"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n3_pret",
+     "title": "Loan — to prepare",
+     "createdAt": "2026-11-10 21:10",
+     "modifiedAt": "2026-11-18 22:30",
+     "body": "€38,000 over 7 years (truck + tools)\n- Sept/Oct/Nov statements\n- 2026 tax notice\n- truck quote\n- old firm's balance sheet ??"
+    },
+    {
+     "id": "n3_liquidation",
+     "title": "Liquidation",
+     "createdAt": "2026-09-20 18:00",
+     "modifiedAt": "2026-10-14 22:20",
+     "body": "Ask the liquidator for the general ledger.\nWho keeps the contact list?\nCurrent contracts → A. is keeping them all.\nDon't sign anything else without reading it."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml3_devis",
+     "folder": "sent",
+     "fromName": "Élias Muller",
+     "fromAddress": "elias.muller@mailo.fr",
+     "to": "yasmine.ouldali@mailo.fr",
+     "at": "2026-11-16 18:40",
+     "subject": "Tile quote — rue de Zurich",
+     "body": "Here's the revised quote, with the sea-green tiles.",
+     "attachments": [
+      "devis_zurich_v2.pdf"
+     ]
+    },
+    {
+     "id": "ml3_salon",
+     "folder": "inbox",
+     "fromName": "Salon Habitat Strasbourg",
+     "fromAddress": "invitations@salon-habitat-strasbourg.fr",
+     "to": "elias.muller@mailo.fr",
+     "at": "2026-11-18 08:00",
+     "subject": "Your professional invitation",
+     "body": "The show opens its doors December 4 to 6 at the Parc des expositions. Show this email at the entrance.",
+     "unread": true
+    },
+    {
+     "id": "ml3_report",
+     "folder": "inbox",
+     "fromName": "Frédéric Weiss",
+     "fromAddress": "f.weiss@caisse-illrhin.fr",
+     "to": "elias.muller@mailo.fr",
+     "at": "2026-11-19 11:20",
+     "subject": "Your appointment this Thursday at 14:00",
+     "body": "Hello Mr. Muller,\n\nI am out this afternoon for health reasons and I tried to reach you. I am taking the liberty of moving our 14:00 appointment to Thursday, November 26 at 10:00, same branch, place Kléber.\n\nMy sincere apologies.\nFrédéric Weiss\nBusiness advisor — Caisse Ill & Rhin"
+    },
+    {
+     "id": "ml3_reply",
+     "folder": "sent",
+     "fromName": "Élias Muller",
+     "fromAddress": "elias.muller@mailo.fr",
+     "to": "f.weiss@caisse-illrhin.fr",
+     "at": "2026-11-19 11:31",
+     "subject": "Re: Your appointment this Thursday at 14:00",
+     "body": "Hello,\n\nGot it, the 26th at 10:00 works for me. Get well soon.\n\nÉlias Muller"
+    },
+    {
+     "id": "ml3_parking",
+     "folder": "inbox",
+     "fromName": "PayStat",
+     "fromAddress": "recus@paystat.fr",
+     "to": "elias.muller@mailo.fr",
+     "at": "2026-11-19 14:06",
+     "subject": "Your parking receipt",
+     "body": "Thank you for using PayStat.\n\nZone: Strasbourg — Neudorf, place du Marché\nStart: 11/19/2026 14:06\nScheduled end: 11/19/2026 15:06\nAmount: €2.40\nVehicle: FX-318-KL"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b3_simulateur",
+     "at": "2026-11-10 21:00",
+     "kind": "visit",
+     "text": "Business loan simulator",
+     "url": "https://www.simulateur-pret-pro.fr",
+     "summary": "Estimated monthly payments for €38,000 over 84 months."
+    },
+    {
+     "id": "b3_meteo",
+     "at": "2026-11-19 08:05",
+     "kind": "search",
+     "text": "weather Strasbourg thursday rain"
+    },
+    {
+     "id": "b3_parking",
+     "at": "2026-11-19 13:41",
+     "kind": "search",
+     "text": "parking place du Marché Neudorf rates"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv3_maman",
+     "afterSeconds": 50,
+     "kind": "message",
+     "app": "messages",
+     "level": "important",
+     "title": "Mom",
+     "body": "The police asked me if you were really at the bank on Thursday. Why? Call me back",
+     "conversation": "c3_maman",
+     "message": {
+      "id": "m3_live_maman",
+      "from": "maman",
+      "at": "2026-11-20 09:41",
+      "text": "The police asked me if you were really at the bank on Thursday. Why? Call me back"
+     },
+     "opens": "message:m3_live_maman"
+    },
+    {
+     "id": "lv3_rappel",
+     "afterSeconds": 170,
+     "kind": "reminder",
+     "app": "calendar",
+     "level": "normal",
+     "title": "Reminder",
+     "body": "Loan appt — F. Weiss (postponed) · Thursday, November 26, 10:00",
+     "opens": "calendar:cal3_report"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_elias",
+   "contact": "me",
+   "role": "Declarant — Aurélie Schmitt's former business partner",
+   "age": 34,
+   "address": "Krutenau, Strasbourg",
+   "statement": "\"Between 14:00 and 15:00, I had an appointment at the bank, place Kléber, for my loan. I never set foot in Neudorf.\"",
+   "verdict": "The appointment never took place: the advisor postponed it by email at 11:20, and Élias replied at 11:31. At 14:06, he pays for parking on place du Marché, in Neudorf, until 15:06; at 14:31, his phone photographs the rain there from his car. He only gets to place Kléber at 15:24, after the facts.",
+   "trap": "The calendar still shows \"Loan appt — 14:00, place Kléber\", a photo of place Kléber is dated the same afternoon, and he writes to his mother that \"it went well\". Everything looks true — but the appointment had been moved to the 26th, and the photo was taken at 15:24."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_report",
+   "title": "The postponed appointment",
+   "importance": "key",
+   "suspects": [
+    "s_elias"
+   ],
+   "refs": [
+    "mail:ml3_report",
+    "mail:ml3_reply",
+    "calendar:cal3_report"
+   ],
+   "anyOf": true,
+   "meaning": "At 11:20, the advisor moves the appointment to November 26; Élias answers \"got it\" at 11:31 and the new appointment is in his calendar. He knew he had no business on place Kléber at 14:00."
+  },
+  {
+   "id": "e_pluie",
+   "title": "The rain on the windshield, 14:31",
+   "importance": "key",
+   "suspects": [
+    "s_elias"
+   ],
+   "refs": [
+    "photoInfo:p3_pluie"
+   ],
+   "meaning": "Taken with his phone at 14:31, place du Marché in Neudorf — where Aurélie's car was parked — from inside a car."
+  },
+  {
+   "id": "e_parking",
+   "title": "The parking receipt",
+   "importance": "key",
+   "suspects": [
+    "s_elias"
+   ],
+   "refs": [
+    "mail:ml3_parking"
+   ],
+   "meaning": "Parking paid on place du Marché, in Neudorf, from 14:06 to 15:06: exactly the time slot of his \"appointment\"."
+  },
+  {
+   "id": "e_aurelie",
+   "title": "\"Don't come back outside my place\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_elias"
+   ],
+   "refs": [
+    "message:m3_a_1112",
+    "message:m3_a_1112b"
+   ],
+   "meaning": "A week earlier, Aurélie had already seen him circling place du Marché, outside her home. He knew the place."
+  },
+  {
+   "id": "f_agenda",
+   "title": "The calendar: Loan appt at 14:00",
+   "importance": "falseLead",
+   "suspects": [
+    "s_elias"
+   ],
+   "refs": [
+    "calendar:cal3_banque"
+   ],
+   "meaning": "The event was never deleted. A calendar says what was planned, not what took place."
+  },
+  {
+   "id": "f_kleber",
+   "title": "Place Kléber, that same afternoon",
+   "importance": "falseLead",
+   "suspects": [
+    "s_elias"
+   ],
+   "refs": [
+    "photoInfo:p3_kleber"
+   ],
+   "meaning": "Élias did go to place Kléber that Thursday — at 15:24, after the facts. The place is right, the time isn't."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "A calendar says what was planned. Cross-check it with that day's emails and the metadata of the afternoon's photos.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_elias",
+  "alibiHolds": false,
+  "headline": "Élias's appointment never took place.",
+  "summary": "Postponed that very morning. At 14:00, Élias was parked on place du Marché, in Neudorf.",
+  "reveal": [
+   {
+    "at": "2026-11-12 21:30",
+    "text": "Aurélie: \"I saw you circling place du Marché last night\"",
+    "evidence": "e_aurelie"
+   },
+   {
+    "at": "2026-11-19 11:20",
+    "text": "The advisor moves the appointment to the 26th; Élias answers \"got it\" at 11:31",
+    "evidence": "e_report"
+   },
+   {
+    "at": "2026-11-19 14:00",
+    "text": "The calendar still shows \"Loan appt — place Kléber\"",
+    "evidence": "f_agenda"
+   },
+   {
+    "at": "2026-11-19 14:06",
+    "text": "Parking paid on place du Marché, Neudorf, until 15:06",
+    "evidence": "e_parking"
+   },
+   {
+    "at": "2026-11-19 14:31",
+    "text": "His phone photographs the rain on the windshield, place du Marché",
+    "evidence": "e_pluie"
+   },
+   {
+    "at": "2026-11-19 15:24",
+    "text": "He gets to place Kléber and takes a photo of the square",
+    "evidence": "f_kleber"
+   },
+   {
+    "at": "2026-11-19 16:25",
+    "text": "To his mother: \"It went well\""
+   }
+  ],
+  "story": [
+   "The 14:00 appointment did exist, and it's still in the calendar. But at 11:20, the advisor moved it to November 26, and Élias replied right away.",
+   "At 14:06, he paid for parking on place du Marché, in Neudorf, outside Aurélie's home. At 14:31, he photographed the rain on his windshield and sent it to his brother, without saying where he was.",
+   "At 15:24, he was on place Kléber, early enough for a photo, too late for an alibi. That evening, he told his mother that \"it went well\"."
+  ]
+ }
+}

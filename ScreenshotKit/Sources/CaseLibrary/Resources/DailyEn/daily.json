@@ -1,0 +1,2615 @@
+{
+ "schema": 1,
+ "challenges": [
+  {
+   "id": "d01",
+   "format": "lie",
+   "level": 1,
+   "title": "A quiet evening",
+   "who": "Sonia, upstairs neighbor",
+   "context": "Last night, I stayed home. I didn't set foot outside.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From her sister · last night, 22:50",
+     "text": "Good night, see you tomorrow!"
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Internet box · last night",
+     "text": "Television on from 19:02 to 23:15."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "To her sister · last night, 19:10",
+     "text": "Don't feel like going out tonight. Pajamas and a series."
+    },
+    {
+     "id": "d",
+     "kind": "control",
+     "source": "Bus inspection · last night, 20:42",
+     "text": "Sonia Marec, identity checked. Valid ticket."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Neighbor across the street",
+     "text": "There was a light on at her place all evening."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "At 20:42, Sonia was on a bus. The television and the light were running without her."
+  },
+  {
+   "id": "d02",
+   "format": "order",
+   "level": 2,
+   "title": "The snowman in the yard",
+   "context": "Three days of winter.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From the neighbor",
+     "text": "Someone took his scarf! Otherwise he's still standing nice and straight."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The snowman is leaning. The carrot points to the ground."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A puddle. A carrot in the grass."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A snowman standing straight: carrot, blue scarf."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The lawn is green. The first flakes are falling."
+    }
+   ],
+   "answer": [
+    "e",
+    "d",
+    "a",
+    "b",
+    "c"
+   ],
+   "steps": [
+    "You need snow to make a snowman.",
+    "He had his scarf, then someone took it.",
+    "He was still standing straight when the neighbor wrote.",
+    "He leans, then he melts."
+   ]
+  },
+  {
+   "id": "d03",
+   "format": "lie",
+   "level": 3,
+   "title": "The departure",
+   "who": "Vincent, tenant",
+   "context": "I parked my car the night before at 19:00 and I didn't touch it again until I left, at 6:00.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Overnight weather",
+     "text": "Snow from 22:00 to 3:00. Clear skies after that."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Vincent · the night before, 21:00",
+     "text": "Going to bed, I'm leaving early tomorrow."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo of the parking lot · 5:50",
+     "text": "All the cars are covered in snow. Vincent's doesn't have a single flake on it, and the ground is white underneath."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Gas station · the night before, 18:40",
+     "text": "One full tank."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Office badge · 6:40",
+     "text": "Entry: Vincent T."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Parked since 19:00, his car would be covered in snow and the ground underneath would be dry. It came back after 3:00."
+  },
+  {
+   "id": "d04",
+   "format": "code",
+   "level": 1,
+   "title": "Jules's bike",
+   "context": "A four-digit lock.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Jules's memo",
+     "text": "Bike lock: the year Grandma was born."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Jules · January 12, 2026",
+     "text": "Happy birthday Grandma!"
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo from the same day",
+     "text": "A cake. On top, in icing: 80 YEARS."
+    }
+   ],
+   "answer": [
+    "1",
+    "9",
+    "4",
+    "6"
+   ],
+   "explanation": "Grandma turned 80 in January 2026: she was born in 1946."
+  },
+  {
+   "id": "d05",
+   "format": "lie",
+   "level": 2,
+   "title": "Missed delivery",
+   "who": "Éric, delivery driver",
+   "context": "Number 12, rue des Lilas? I climbed to the fourth floor, rang the bell, and nobody answered.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Delivery notice · 11:20",
+     "text": "You were out. Parcel available for pickup tomorrow."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From a coworker · 11:05",
+     "text": "Where are you at? We're running late."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Street camera · 11:18",
+     "text": "A van double-parked in front of number 12."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Real estate listing",
+     "text": "12, rue des Lilas. Small three-floor building, quiet, no elevator."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Today's route",
+     "text": "31 parcels, 6 delivery notices."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "There are only three floors: he can't have climbed to the fourth. The van, on the other hand, really was there."
+  },
+  {
+   "id": "d06",
+   "format": "order",
+   "level": 1,
+   "title": "The red umbrella",
+   "context": "Léa's day, out of order.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Léa",
+     "text": "Got it back. And it's raining, perfect."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Léa",
+     "text": "I'm off! Taking the red umbrella, you never know."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo by Léa",
+     "text": "A train car. The red umbrella is lying on the next seat."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Léa",
+     "text": "Oh no, I left it on the train!"
+    },
+    {
+     "id": "e",
+     "kind": "mail",
+     "source": "Lost and found",
+     "text": "A red umbrella is waiting for you at the counter."
+    }
+   ],
+   "answer": [
+    "b",
+    "c",
+    "d",
+    "e",
+    "a"
+   ],
+   "steps": [
+    "She takes it before getting on the train.",
+    "It's still next to her in the photo: she hasn't lost it yet.",
+    "The counter replies after she forgot it.",
+    "She gets it back after the email."
+   ]
+  },
+  {
+   "id": "d07",
+   "format": "lie",
+   "level": 3,
+   "title": "A call to Grandma",
+   "who": "Alice, night owl",
+   "context": "I called Grandma during the night of March 28 to 29. It was exactly 2:30, I looked at the clock on my phone.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo by Alice · March 28, 23:00",
+     "text": "A dance floor, string lights."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Taxi · March 29",
+     "text": "Ride ended at 1:50."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Grandma · March 29, 9:00",
+     "text": "You scared me, calling in the middle of the night!"
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Reminder from city hall",
+     "text": "Night of March 28 to 29: clocks go forward for summer time. At 2:00, it is immediately 3:00."
+    },
+    {
+     "id": "e",
+     "kind": "call",
+     "source": "Grandma's phone",
+     "text": "One call from Alice during the night. Duration: 6 min."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "That night, 2:30 never existed: phones went from 1:59 to 3:00."
+  },
+  {
+   "id": "d08",
+   "format": "code",
+   "level": 1,
+   "title": "Nora's suitcase",
+   "context": "A forgotten suitcase, a four-digit code.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "In the front pocket",
+     "text": "Code: my street number, then my door."
+    },
+    {
+     "id": "b",
+     "kind": "mail",
+     "source": "Envelope",
+     "text": "Nora Petit, 27, rue du Port"
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Intercom at number 27",
+     "text": "PETIT N.: door 41"
+    }
+   ],
+   "answer": [
+    "2",
+    "7",
+    "4",
+    "1"
+   ],
+   "explanation": "The street first, 27. Then the door, 41."
+  },
+  {
+   "id": "d09",
+   "format": "lie",
+   "level": 2,
+   "title": "On the balcony",
+   "who": "Odile, facing the harbor",
+   "context": "On the evening of July 14, I watched the harbor fireworks from my balcony. Magnificent.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · in the spring",
+     "text": "The view from Odile's balcony: the whole harbor, with nothing in the way."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "City hall notice · July 14, 18:00",
+     "text": "Due to the wind, the harbor fireworks are postponed until tomorrow night."
+    },
+    {
+     "id": "c",
+     "kind": "mail",
+     "source": "Festival program · June",
+     "text": "July 14: dance at 21:00, harbor fireworks at 23:00."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Odile · July 12",
+     "text": "Come to my place, you can see everything!"
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Corner store · July 14, 17:00",
+     "text": "Lemonade, cups, a paper tablecloth."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "There were no fireworks that night: they were postponed to the 15th. The June program didn't know that yet."
+  },
+  {
+   "id": "d10",
+   "format": "order",
+   "level": 3,
+   "title": "The blue living room",
+   "context": "Five photos of the same living room, undated.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Four bare blue walls. The ladder is against the door."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A painting on the blue wall. A new couch, still wrapped in plastic."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The painting, the couch. On the couch, a stain and a child looking the other way."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Four white walls. A ladder, unopened paint cans."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Three blue walls, one white wall. The ladder is in the middle."
+    }
+   ],
+   "answer": [
+    "d",
+    "e",
+    "a",
+    "b",
+    "c"
+   ],
+   "steps": [
+    "The cans are closed: nothing is painted yet.",
+    "Three walls, then four.",
+    "The walls were bare, then the painting went up.",
+    "The plastic had to come off before the couch could be stained."
+   ]
+  },
+  {
+   "id": "d11",
+   "format": "lie",
+   "level": 1,
+   "title": "The last slice",
+   "who": "Théo, sixteen",
+   "context": "The cake? I didn't touch it. I hate chocolate.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Théo to a friend · 16:20",
+     "text": "Heading home, I'm starving."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Théo to his grandmother · in March",
+     "text": "Your chocolate fondant is the best in the world. I had three helpings."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From his sister · 17:10",
+     "text": "WHO finished the cake???"
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · 17:05",
+     "text": "An empty bakery box on the living room table."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Health record",
+     "text": "Théo: allergic to walnuts. Nothing else to report."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Théo loves chocolate: he wrote so himself to his grandmother. The hunger and the empty box, on the other hand, don't accuse anyone."
+  },
+  {
+   "id": "d12",
+   "format": "code",
+   "level": 2,
+   "title": "The three cats",
+   "context": "Sarah's diary, with a padlock.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "On the back of the diary",
+     "text": "The ages of my three cats, from oldest to youngest."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Sarah",
+     "text": "Filou is twelve. Four years older than Nino."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Sarah",
+     "text": "Zoé is still a baby: five years younger than Nino."
+    }
+   ],
+   "answer": [
+    "1",
+    "2",
+    "8",
+    "3"
+   ],
+   "explanation": "Filou is 12, Nino 8, Zoé 3: 12, 8, 3."
+  },
+  {
+   "id": "d13",
+   "format": "lie",
+   "level": 1,
+   "title": "The drill",
+   "who": "Marc, coworker",
+   "context": "Your drill? Never seen it. Nobody ever lent it to me.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "List at the office",
+     "text": "Tools to return before the end of the month."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Marc · Thursday",
+     "text": "Do you know anything about shelves?"
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Marc · Saturday, 18:12",
+     "text": "Yours weighs a ton! But the holes are perfect."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo by Marc · Saturday",
+     "text": "A brand-new shelf, perfectly level, above a couch."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Hardware store · Friday",
+     "text": "Wall plugs × 20, screws × 20."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "\"Yours\", \"the holes\": Marc really was talking about the drill. As for the shelf, he could have put it up with another one."
+  },
+  {
+   "id": "d14",
+   "format": "order",
+   "level": 3,
+   "title": "The torn statement",
+   "context": "Five lines from a bank statement. Each line gives the balance after the transaction.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Groceries",
+     "text": "− €38. Balance: €112."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Transfer received",
+     "text": "+ €50. Balance: €150."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Movie",
+     "text": "− €11. Balance: €64."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Gas",
+     "text": "− €62. Balance: €50."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Refund",
+     "text": "+ €25. Balance: €75."
+    }
+   ],
+   "answer": [
+    "b",
+    "a",
+    "d",
+    "e",
+    "c"
+   ],
+   "steps": [
+    "150 − 38 = 112.",
+    "112 − 62 = 50.",
+    "50 + 25 = 75.",
+    "75 − 11 = 64."
+   ]
+  },
+  {
+   "id": "d15",
+   "format": "lie",
+   "level": 1,
+   "title": "The weekend in Lyon",
+   "who": "Inès, a friend from Paris",
+   "context": "On Saturday, I was in Lyon all day and all evening. I went back to Paris on Sunday.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Train ticket",
+     "text": "Lyon → Paris, Sunday, departs 18:30."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Train ticket",
+     "text": "Paris → Lyon, Saturday, departs 7:04."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · Saturday, 11:20",
+     "text": "Inès on a footbridge, above the Rhône."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Late-night pharmacy, Paris · Saturday, 21:30",
+     "text": "Prescription handed in person to Inès R."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Inès · Sunday, 20:45",
+     "text": "Home safe, I'm dead tired."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "On Saturday at 21:30, she was handed her medicine in Paris, in person. A return ticket doesn't prove it was used."
+  },
+  {
+   "id": "d16",
+   "format": "code",
+   "level": 2,
+   "title": "Grandpa's watch",
+   "context": "A box of keepsakes locked with a code.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "On the box",
+     "text": "The code is the time when Grandpa's watch stopped."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "The watch",
+     "text": "The big hand is on the 8. The small one is between the 4 and the 5."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Grandpa",
+     "text": "It stopped one afternoon. And in this house we say \"fourteen hundred\", not \"two o'clock\"."
+    }
+   ],
+   "answer": [
+    "1",
+    "6",
+    "4",
+    "0"
+   ],
+   "explanation": "The watch shows 4:40. In the afternoon, that makes 16:40."
+  },
+  {
+   "id": "d17",
+   "format": "lie",
+   "level": 3,
+   "title": "The call from Montreal",
+   "who": "Thomas, in Paris",
+   "context": "Camille called me from Montreal at noon, local time over there. I didn't answer: it was past midnight here, I was asleep.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Note on the fridge",
+     "text": "Camille is in Montreal! 6 hours behind us."
+    },
+    {
+     "id": "b",
+     "kind": "call",
+     "source": "Thomas's phone",
+     "text": "One missed call from Camille, on the day she arrived."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Thomas · the next day",
+     "text": "Sorry, I was asleep!"
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Plane ticket",
+     "text": "Paris → Montreal, one passenger: Camille D."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Camille",
+     "text": "I'll call you at noon, local time here."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Noon in Montreal is 18:00 in Paris. A bit early to be asleep."
+  },
+  {
+   "id": "d18",
+   "format": "order",
+   "level": 1,
+   "title": "Eight candles",
+   "context": "Sam's birthday.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Corner store",
+     "text": "Candles × 8."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A whole cake, eight little flames."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "List",
+     "text": "To buy: candles! Eight."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Sam's father",
+     "text": "There are two slices left, come by tomorrow."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The same cake, whole. Eight wisps of smoke."
+    }
+   ],
+   "answer": [
+    "c",
+    "a",
+    "b",
+    "e",
+    "d"
+   ],
+   "steps": [
+    "You make the list before you go shopping.",
+    "You need the candles before you can light them.",
+    "Flames first, smoke after.",
+    "You cut the slices once the candles are blown out."
+   ]
+  },
+  {
+   "id": "d19",
+   "format": "lie",
+   "level": 2,
+   "title": "Only one key",
+   "who": "Mrs. Roy, homeowner",
+   "context": "Nobody else can get into my home. There is only one key, and it never leaves my bag.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "To a friend · in May",
+     "text": "No, I don't leave my key with anyone, not even for the plants."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Locksmith · March 3",
+     "text": "In the name of Roy: two key copies, €14."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "An open bag: a wallet, a handkerchief, a key."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Insurance",
+     "text": "Remember to change your lock every ten years."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From her son · 18:15",
+     "text": "I'm outside your door, when are you getting home?"
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "She had two copies made in March: so there are three keys. Her son, as it happens, didn't have one."
+  },
+  {
+   "id": "d20",
+   "format": "code",
+   "level": 1,
+   "title": "Paul's phone",
+   "context": "A locked screen.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Paul",
+     "text": "My code? The exact time I became a dad."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Birth announcement",
+     "text": "Alma was born this morning, at a quarter past seven."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Paul",
+     "text": "Four digits. If the hour is small, I put a zero in front."
+    }
+   ],
+   "answer": [
+    "0",
+    "7",
+    "1",
+    "5"
+   ],
+   "explanation": "A quarter past seven, with a zero in front: 07 15."
+  },
+  {
+   "id": "d21",
+   "format": "lie",
+   "level": 3,
+   "title": "A clear night",
+   "who": "Gaspard, camper",
+   "context": "On the night of the 14th, I saw everything from my tent. No flashlight, no need: there was a full moon.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · the 14th, 20:00",
+     "text": "Gaspard's tent, facing the lake."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Gaspard · the 14th, 23:00",
+     "text": "What a night, you can see all the stars!"
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Weather · night of the 14th",
+     "text": "Clear sky, no clouds, 16 degrees."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Campground office",
+     "text": "Site 7, from the 12th to the 16th."
+    },
+    {
+     "id": "e",
+     "kind": "agenda",
+     "source": "Campground calendar",
+     "text": "The 14th: new moon. The 29th: full moon."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "At new moon, you can't see the moon: it was pitch-dark. That is precisely why you could see all the stars."
+  },
+  {
+   "id": "d22",
+   "format": "order",
+   "level": 1,
+   "title": "New address",
+   "context": "Amir's move.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The same living room. One shelf put together, half the boxes open."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Amir",
+     "text": "If you hear of an apartment for rent, I'm still looking."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Amir",
+     "text": "Last box unpacked! Are you coming Friday?"
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Rental agency",
+     "text": "Your application has been accepted. Keys handed over on Saturday."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "An empty living room. Closed boxes up to the ceiling."
+    }
+   ],
+   "answer": [
+    "b",
+    "d",
+    "e",
+    "a",
+    "c"
+   ],
+   "steps": [
+    "He looks, then he finds.",
+    "He needs the keys to bring in his boxes.",
+    "The boxes are all closed, then half open.",
+    "The last box comes at the end."
+   ]
+  },
+  {
+   "id": "d23",
+   "format": "lie",
+   "level": 2,
+   "title": "An indoor cat",
+   "who": "Mr. Petit, neighbor",
+   "context": "Moustache can't have gotten into your place. He's gray, he's old, and he never goes out.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Vet · last week",
+     "text": "Moustache: one tick removed, one scratch from another cat."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Mr. Petit",
+     "text": "He sleeps eighteen hours a day, you know."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Notice in the lobby",
+     "text": "A ginger cat is roaming the rooftops. Whose is it?"
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Pet store",
+     "text": "Litter, 10 kg. Dry food for senior cats."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A gray cat behind a window, on the third floor."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "A tick and a fight: Moustache goes out. The rooftop cat is ginger, so it isn't him."
+  },
+  {
+   "id": "d24",
+   "format": "code",
+   "level": 3,
+   "title": "The dog's name",
+   "context": "Adèle's phone.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Adèle",
+     "text": "My code is my dog's name. Four letters, typed on the keys."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A white dog, nose in the air. Caption: \"She's named after the month she was born in. School's out, and July is next.\""
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Old keypad",
+     "text": "2 ABC · 3 DEF · 4 GHI · 5 JKL · 6 MNO · 7 PQRS · 8 TUV · 9 WXYZ"
+    }
+   ],
+   "answer": [
+    "5",
+    "8",
+    "6",
+    "3"
+   ],
+   "explanation": "The dog is called June: J = 5, U = 8, N = 6, E = 3."
+  },
+  {
+   "id": "d25",
+   "format": "lie",
+   "level": 1,
+   "title": "Running late",
+   "who": "Karima, in a meeting",
+   "context": "I couldn't let anyone know: at 8:00, my phone was already off, dead battery.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "agenda",
+     "source": "Calendar",
+     "text": "Team meeting, 8:30, blue room."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Transit alert · 8:05",
+     "text": "Line 4 suspended until 8:40."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From a coworker · 8:45",
+     "text": "Where are you? We've started. (unread)"
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Station newsstand · 8:50",
+     "text": "One coffee, one newspaper."
+    },
+    {
+     "id": "e",
+     "kind": "call",
+     "source": "Karima's phone · 8:12",
+     "text": "Outgoing call to \"Mom\". Duration: 4 min."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "At 8:12, she was calling her mother on that very phone. The delay on line 4, on the other hand, was real."
+  },
+  {
+   "id": "d26",
+   "format": "order",
+   "level": 2,
+   "title": "Hugo's wrist",
+   "context": "A bad Sunday, and what came next.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Two wrists side by side. The left one is much paler."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Hugo and his cast, all white."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The cast, covered in signatures."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Sunday, on the field. Hugo is running after a ball, both arms equally tanned."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "X-ray",
+     "text": "Left wrist: fracture. Cast needed."
+    }
+   ],
+   "answer": [
+    "d",
+    "e",
+    "b",
+    "c",
+    "a"
+   ],
+   "steps": [
+    "His two arms still match: he hasn't had a cast yet.",
+    "The X-ray decides on the cast.",
+    "The cast is white before it gets signed.",
+    "The wrist turned pale under the cast."
+   ]
+  },
+  {
+   "id": "d27",
+   "format": "lie",
+   "level": 1,
+   "title": "The neighbor's plants",
+   "who": "Hugo, second floor",
+   "context": "From August 1 to 15, I watered your plants every day, without exception.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Garden center · August 3",
+     "text": "One watering can, €9.90."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Note on the table",
+     "text": "One glass of water each, no more. Thank you Hugo!"
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · August 5",
+     "text": "The living room plants, nice and green."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Hugo · August 1",
+     "text": "Got the keys, have a good trip."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Hugo to a friend · August 9",
+     "text": "I'm at my mother's in Brest until Tuesday, see you after?"
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "On August 9, he was in Brest, and for several days. \"Without exception\" doesn't hold up."
+  },
+  {
+   "id": "d28",
+   "format": "code",
+   "level": 3,
+   "title": "The teacher's safe",
+   "context": "He taught math.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "First sheet",
+     "text": "Four consecutive digits, from smallest to largest."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Second sheet",
+     "text": "They add up to 22."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Third sheet",
+     "text": "Too easy. So I swapped the first and the last."
+    }
+   ],
+   "answer": [
+    "7",
+    "5",
+    "6",
+    "4"
+   ],
+   "explanation": "4 + 5 + 6 + 7 = 22. Swap the 4 and the 7: 7564."
+  },
+  {
+   "id": "d29",
+   "format": "lie",
+   "level": 1,
+   "title": "Forty-two kilometers",
+   "who": "Damien, athlete",
+   "context": "On Sunday, I ran the marathon. All of it, right to the finish line.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Official results · Damien V.",
+     "text": "Halfway split: 2:04. 30 km split: none. Finish: none."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · Sunday, 8:50",
+     "text": "Damien at the start, bib 4418, thumbs up."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Damien · Sunday, 15:00",
+     "text": "I hurt everywhere, I can't feel my legs."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Registration",
+     "text": "Pick up your bib before 18:00 on Saturday."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Pharmacy · Sunday, 14:10",
+     "text": "Bandages, muscle cream."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "He did start the race, but he vanished from the records before the 30th kilometer."
+  },
+  {
+   "id": "d30",
+   "format": "order",
+   "level": 2,
+   "title": "Anna's novel",
+   "context": "A book passed from hand to hand.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Anna",
+     "text": "Page 40. My money's on the notary."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "First page of the book",
+     "text": "For Anna, have a good trip. Don't read the ending!"
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Anna",
+     "text": "It was the sister! I'll lend it to you, you're going to love it."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Anna",
+     "text": "The notary is dead. I had it all wrong."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Malik",
+     "text": "I'll give it back tomorrow. I left a stain on page 12, sorry."
+    }
+   ],
+   "answer": [
+    "b",
+    "a",
+    "d",
+    "c",
+    "e"
+   ],
+   "steps": [
+    "She gets it as a gift before she reads it.",
+    "She bets on the notary, then he dies.",
+    "She knows the ending after getting it wrong.",
+    "Malik returns it after she lent it."
+   ]
+  },
+  {
+   "id": "d31",
+   "format": "lie",
+   "level": 3,
+   "title": "Two hours of violin",
+   "who": "Hélène, musician",
+   "context": "On the evening of the 7th, I was rehearsing at home, on my violin. The neighbors will tell you.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Downstairs neighbor · the 7th",
+     "text": "We heard violin from 20:00 to 22:00, like every evening."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Living room speaker · the 7th",
+     "text": "On from 19:58 to 22:01."
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Hélène's calendar",
+     "text": "The 12th: concert. Rehearse!!"
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Hélène · the 5th",
+     "text": "A string snapped, and the bridge is loose."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Violin maker's workshop",
+     "text": "One violin in Hélène's name. Dropped off on the 6th, picked up on the 9th. No loan instrument."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "On the 7th, her violin was at the violin maker's. The neighbors heard a recording, played on the speaker."
+  },
+  {
+   "id": "d32",
+   "format": "code",
+   "level": 1,
+   "title": "Léon's padlock",
+   "context": "A small padlock, on a box of love letters.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Under the lid",
+     "text": "The code is the day we met: the day, then the month."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Léon",
+     "text": "To think we met the day before Valentine's Day…"
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Calendar",
+     "text": "February 14: Valentine's Day."
+    }
+   ],
+   "answer": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ],
+   "explanation": "The day before February 14 is February 13. The day, then the month: 13 02."
+  },
+  {
+   "id": "d33",
+   "format": "lie",
+   "level": 2,
+   "title": "The old notebook",
+   "who": "Édouard, born in 1974",
+   "context": "This notebook is from 1994. I bought it when I was twenty and filled it that same year.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · 1994",
+     "text": "Édouard on a bench, a notebook in his hand."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "First page",
+     "text": "Monday, October 3, 1994. It's raining, I'm twenty."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo of the back of the notebook",
+     "text": "The original price tag, a bit yellowed: €3.50."
+    },
+    {
+     "id": "d",
+     "kind": "log",
+     "source": "ID card",
+     "text": "Édouard M., born March 2, 1974."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Last page",
+     "text": "I'll reread all this when I'm old."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "In 1994, people in France paid in francs. A notebook with a price tag in euros was sold in 2002 at the earliest."
+  },
+  {
+   "id": "d34",
+   "format": "order",
+   "level": 1,
+   "title": "A funny noise",
+   "context": "Christine's car.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Garage",
+     "text": "Invoice: belt replaced. Paid."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Christine",
+     "text": "It's making a funny noise. I'm dropping it off at the garage tomorrow."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Christine",
+     "text": "Not a sound! I'm driving it home."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Christine to the garage",
+     "text": "All right, go ahead."
+    },
+    {
+     "id": "e",
+     "kind": "mail",
+     "source": "Garage",
+     "text": "Quote: belt needs replacing. We are waiting for your approval."
+    }
+   ],
+   "answer": [
+    "b",
+    "e",
+    "d",
+    "a",
+    "c"
+   ],
+   "steps": [
+    "The garage examines the car after it's dropped off.",
+    "She gives her approval after the quote.",
+    "The garage was waiting for that approval before the repair.",
+    "She drives it away once the repair is paid for."
+   ]
+  },
+  {
+   "id": "d35",
+   "format": "lie",
+   "level": 3,
+   "title": "The flowers",
+   "who": "Denis, in love",
+   "context": "I bought these flowers myself at the market on the square, on the morning of Monday, March 9.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Denis · March 9, 8:00",
+     "text": "I have a surprise for you tonight."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · March 9, 19:00",
+     "text": "A bouquet of tulips, still in its paper."
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Denis's calendar · March 9",
+     "text": "One year together!"
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Tram · March 9, 8:20",
+     "text": "\"Market square\" stop."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Sign on the square",
+     "text": "Market every Tuesday, Thursday and Saturday, from 8:00 to 13:00."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "Tuesday, Thursday, Saturday: there's no market on Mondays. His tram does stop there, but the square was empty."
+  },
+  {
+   "id": "d36",
+   "format": "code",
+   "level": 1,
+   "title": "Rose's safe",
+   "context": "A safe, and an aunt whose memory is gone.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "On the safe",
+     "text": "The same digit four times, it's simpler."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Rose",
+     "text": "My lucky number? The number of children I have, of course."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Family photo",
+     "text": "\"My children: Luc, Marie, Jean, Anne, Paul and Lise.\""
+    }
+   ],
+   "answer": [
+    "6",
+    "6",
+    "6",
+    "6"
+   ],
+   "explanation": "Rose has six children: the digit 6, four times."
+  },
+  {
+   "id": "d37",
+   "format": "lie",
+   "level": 2,
+   "title": "Wednesday, 15:00",
+   "who": "Sami, thirty",
+   "context": "On Wednesday at 15:00, I was in my dentist's chair, Dr. Vidal's.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "agenda",
+     "source": "Sami's calendar",
+     "text": "Wednesday, 15:00: dentist!!"
+    },
+    {
+     "id": "b",
+     "kind": "mail",
+     "source": "Dr. Vidal · in January",
+     "text": "Remember your yearly checkup."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From his sister · Wednesday, 12:00",
+     "text": "Good luck with your tooth."
+    },
+    {
+     "id": "d",
+     "kind": "call",
+     "source": "Dr. Vidal's answering machine",
+     "text": "The office is open Monday, Tuesday, Thursday and Friday. Closed on Wednesday."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Tram · Wednesday, 14:20",
+     "text": "One trip, zone 1."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "The office is closed on Wednesdays. The calendar and his sister only repeat what Sami said."
+  },
+  {
+   "id": "d38",
+   "format": "order",
+   "level": 3,
+   "title": "Clara's hair",
+   "context": "One long year, five moments. And only one trip to the hairdresser for a cut.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Clara, very short hair, brown."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Clara",
+     "text": "It's decided. Tomorrow, I'm cutting it all off."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Clara, shoulder-length hair, blond, with brown roots."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · at Jo's wedding",
+     "text": "Clara, long brown hair down to her waist. \"Never been cut in my life\", says the caption."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Clara, very short hair, all blond."
+    }
+   ],
+   "answer": [
+    "d",
+    "b",
+    "a",
+    "e",
+    "c"
+   ],
+   "steps": [
+    "It had never been cut yet.",
+    "She announces it, then she does it.",
+    "Brown right after the cut, blond later on.",
+    "Only one cut: it just grew back, and so did the brown."
+   ]
+  },
+  {
+   "id": "d39",
+   "format": "lie",
+   "level": 1,
+   "title": "First visit",
+   "who": "Clara, guest",
+   "context": "Your place is lovely! I had never been to this house before.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Directions · 19:10",
+     "text": "Route found: 24 min to the house."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Florist · 18:40",
+     "text": "One bouquet, €25."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Clara · 18:02",
+     "text": "Can you send me the address again?"
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From the host · 17:30",
+     "text": "Can't wait to show you the garden!"
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "House photo album · three years ago",
+     "text": "A birthday in this living room. In the front row, Clara blows out the candles with the others."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "She is in the photo, in that same living room. You can ask again for an address you've forgotten."
+  },
+  {
+   "id": "d40",
+   "format": "code",
+   "level": 2,
+   "title": "Two theater seats",
+   "context": "A phone, and a couple who love the theater.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Lou",
+     "text": "My code: your row, then your seat. Two digits each, and row A is 01."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Lou's ticket",
+     "text": "Row H, seat 17."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Lou",
+     "text": "What a night! You were right behind me, one row back, same seat number."
+    }
+   ],
+   "answer": [
+    "0",
+    "9",
+    "1",
+    "7"
+   ],
+   "explanation": "The row after H is I, the ninth letter: 09. Same seat: 17."
+  },
+  {
+   "id": "d41",
+   "format": "lie",
+   "level": 1,
+   "title": "The glasses",
+   "who": "Gérard, retired",
+   "context": "My glasses had been broken since the morning. So I didn't drive all day.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "agenda",
+     "source": "Calendar · 14:00",
+     "text": "Cards at Raymond's (canceled)."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Speed camera · 16:20",
+     "text": "Gérard's car. At the wheel, Gérard, with glasses on his nose."
+    },
+    {
+     "id": "c",
+     "kind": "call",
+     "source": "Gérard's phone · 9:30",
+     "text": "Call to \"Optician\". Duration: 2 min."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Optician · the next day",
+     "text": "One lens to replace. Dropped off at 10:00."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "To his son · 9:05",
+     "text": "I sat on my glasses. What an idiot."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "The camera photographed him at the wheel. He probably had an old spare pair."
+  },
+  {
+   "id": "d42",
+   "format": "order",
+   "level": 3,
+   "title": "The candle in the hut",
+   "context": "A single night in the mountain hut, from evening to morning. Five photos of the same table.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The candle, almost whole, is burning. The cards are being dealt."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The candle, half burned down, is out. Sunlight on the cards."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The candle, half burned down, is out. A wisp of smoke. The window is black."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The candle, half burned down, is burning. Only two players are left."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A new candle, unlit. Backpacks still closed."
+    }
+   ],
+   "answer": [
+    "e",
+    "a",
+    "d",
+    "c",
+    "b"
+   ],
+   "steps": [
+    "It's new, then it has started to burn.",
+    "The cards are dealt, then players get knocked out. The candle has gone down.",
+    "Same height: it has just been blown out.",
+    "Smoke first; daylight after."
+   ]
+  },
+  {
+   "id": "d43",
+   "format": "lie",
+   "level": 1,
+   "title": "From start to finish",
+   "who": "Lina, student",
+   "context": "On Friday, I saw the whole concert, from the first song to the last.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo by Lina · Friday, 19:40",
+     "text": "The concert poster, at the entrance."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Lina · Friday, 21:47",
+     "text": "I'm downstairs at your place, open up!"
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Coat check · Friday, 19:45",
+     "text": "One coat, token 212."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From a friend · Friday, 23:10",
+     "text": "So, was it good?"
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Venue program",
+     "text": "Friday: doors at 19:00. Concert from 20:00 to 22:30, no intermission."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "At 21:47, the concert had another forty minutes to go, and Lina was outside someone's door."
+  },
+  {
+   "id": "d44",
+   "format": "code",
+   "level": 2,
+   "title": "Two books",
+   "context": "A keen reader's phone.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Bookmark",
+     "text": "My code: what my two favorite books cost me, together. Without the decimal point."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Bookstore",
+     "text": "The novel: €12.50"
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Bookstore",
+     "text": "The comic book: €9.90"
+    }
+   ],
+   "answer": [
+    "2",
+    "2",
+    "4",
+    "0"
+   ],
+   "explanation": "12.50 + 9.90 = 22.40. Without the decimal point: 2240."
+  },
+  {
+   "id": "d45",
+   "format": "lie",
+   "level": 3,
+   "title": "A glass of water",
+   "who": "Suzanne, owner of the cabin",
+   "context": "I left that glass of water there when I went out, at 14:00. Nobody went in before I got back, at 20:00: I have the only key.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo of the living room · 19:30, through the window",
+     "text": "On the table, a glass of water with two perfectly square ice cubes."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Suzanne · 19:40",
+     "text": "Another twenty minutes on the road."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Locksmith",
+     "text": "Cabin lock: one key, no copy."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Toll booth · 14:25",
+     "text": "Suzanne's car, mountain → town direction."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Weather · the afternoon",
+     "text": "Bright sun, 31 degrees."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "At 31 degrees Celsius, ice cubes don't last five hours. Someone poured themselves a drink shortly before 19:30."
+  },
+  {
+   "id": "d46",
+   "format": "order",
+   "level": 1,
+   "title": "Missing cat",
+   "context": "The neighborhood is looking for Caramel, a ginger cat.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From his owner",
+     "text": "He's asleep on my bed. You can take the posters down."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From his owner",
+     "text": "It's him, I'm sure of it! I'm coming with the carrier."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From a neighbor",
+     "text": "I saw your poster. There's a ginger cat under my deck."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A ginger cat, looking furious, in a pet carrier."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Poster",
+     "text": "Lost yesterday: Caramel, ginger cat, very shy."
+    }
+   ],
+   "answer": [
+    "e",
+    "c",
+    "b",
+    "d",
+    "a"
+   ],
+   "steps": [
+    "The neighbor saw the poster.",
+    "She answers the neighbor.",
+    "She brings the carrier before putting the cat in it.",
+    "The carrier first, the bed after."
+   ]
+  },
+  {
+   "id": "d47",
+   "format": "lie",
+   "level": 2,
+   "title": "Alone in Rome",
+   "who": "Noé, traveler",
+   "context": "I was alone in Rome. I took all the photos myself, by hand, without asking anyone for anything.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "mail",
+     "source": "Hotel",
+     "text": "Single room, three nights, one breakfast a day."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo 9",
+     "text": "A shop window. In the reflection, Noé, his phone in his hand."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo 14",
+     "text": "Noé from behind, both hands in his pockets, in the middle of a square."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo 11",
+     "text": "A half-melted ice cream, held at arm's length."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Plane ticket",
+     "text": "Paris → Rome, one passenger."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "You can't photograph yourself from behind with your hands in your pockets. Someone was holding the camera."
+  },
+  {
+   "id": "d48",
+   "format": "code",
+   "level": 1,
+   "title": "Mehdi's locker",
+   "context": "A locker room, a closed locker.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Mehdi",
+     "text": "My code is my jersey number, twice in a row."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo from last year",
+     "text": "Mehdi, jersey 32."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Mehdi · this season",
+     "text": "They changed my number, so I changed my code. I just flipped the two digits."
+    }
+   ],
+   "answer": [
+    "2",
+    "3",
+    "2",
+    "3"
+   ],
+   "explanation": "Last year, 32. This season, the reverse: 23. Twice in a row, 23 23."
+  },
+  {
+   "id": "d49",
+   "format": "lie",
+   "level": 3,
+   "title": "Sea view",
+   "who": "Régine, traveler",
+   "context": "I was sitting on the left, facing forward. From Port-Blanc to Cap-Rouge, I had the sea at my window.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Train ticket",
+     "text": "Port-Blanc → Cap-Rouge. Car 3, seat 41."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Régine · 10:15",
+     "text": "The train just left, it's almost empty."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Map of the line",
+     "text": "Port-Blanc is on the left, Cap-Rouge on the right. The sea is drawn just below the track."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Brochure",
+     "text": "The most beautiful line in the country: the sea all the way."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Plan of car 3",
+     "text": "Odd-numbered seats: window side."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Going from left to right on the map, the sea below is on your right-hand side. On the left, she saw the hills."
+  },
+  {
+   "id": "d50",
+   "format": "order",
+   "level": 1,
+   "title": "A letter for Claire",
+   "context": "A story of mail.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A sealed envelope addressed to Claire. New stamp, no postmark."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "The same envelope, with the postmark."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Claire",
+     "text": "I answered you by letter too. Watch your mailbox."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Draft",
+     "text": "Dear Claire. (crossed out) Claire, (crossed out) My dear Claire,"
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Claire",
+     "text": "I just read your letter. Three times."
+    }
+   ],
+   "answer": [
+    "d",
+    "a",
+    "b",
+    "e",
+    "c"
+   ],
+   "steps": [
+    "You write the letter before sealing the envelope.",
+    "The postmark comes after it's mailed.",
+    "Claire reads it after it's delivered.",
+    "She answers after reading it."
+   ]
+  },
+  {
+   "id": "d51",
+   "format": "lie",
+   "level": 2,
+   "title": "The house at the end",
+   "who": "Mr. Brun, homeowner",
+   "context": "The house has been empty since January. Nobody lives there, I guarantee it.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "House water meter",
+     "text": "January: 0 m³. February: 0 m³. March: 11 m³. April: 12 m³."
+    },
+    {
+     "id": "b",
+     "kind": "mail",
+     "source": "Insurance · January",
+     "text": "Policy maintained for an unoccupied home."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo from the road · April",
+     "text": "The shutters are closed, the grass is tall."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Sign",
+     "text": "FOR SALE. Beautiful house, needs work."
+    },
+    {
+     "id": "e",
+     "kind": "mail",
+     "source": "Real estate agency · April",
+     "text": "Still no visits for your house."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Eleven, then twelve cubic meters of water: since March, someone has been living in that house."
+  },
+  {
+   "id": "d52",
+   "format": "code",
+   "level": 3,
+   "title": "Last Friday",
+   "context": "A concert ticket, a locked phone.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Sticky note",
+     "text": "Code: the date of the concert. The day, then the month."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Yasmine",
+     "text": "See you at the concert, the last Friday in October!"
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Calendar",
+     "text": "October 1: Thursday."
+    }
+   ],
+   "answer": [
+    "3",
+    "0",
+    "1",
+    "0"
+   ],
+   "explanation": "If October 1 is a Thursday, the Fridays fall on the 2nd, 9, 16, 23 and 30. The last one: 30 10."
+  },
+  {
+   "id": "d53",
+   "format": "lie",
+   "level": 1,
+   "title": "The two brothers",
+   "who": "Bruno, the eldest",
+   "context": "My brother? We haven't spoken in ten years.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "mail",
+     "source": "Greeting card · January",
+     "text": "For Alain. Return to sender: address unknown."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From their mother · in March",
+     "text": "Call your brother, I'm begging you."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Notary",
+     "text": "The house goes to my two sons, in equal shares."
+    },
+    {
+     "id": "d",
+     "kind": "call",
+     "source": "Bruno's phone bill · last Tuesday",
+     "text": "Call to \"Alain (my brother)\". Duration: 18 min."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo · summer 2009",
+     "text": "Bruno and Alain on a boat, arm in arm."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Eighteen minutes on the phone, on Tuesday. The returned card and the worried mother, on the other hand, do fit with a real falling-out."
+  },
+  {
+   "id": "d54",
+   "format": "order",
+   "level": 2,
+   "title": "Rising tide",
+   "context": "An afternoon at the beach.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Water fills the castle's moat."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "A finished sandcastle. The sea is far behind it."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "No more castle. A wave catches the corner of a towel."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Jade",
+     "text": "Everything's soaked. We're drying off on the seawall."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Jade",
+     "text": "We're putting our towels down, the sea is way out there."
+    }
+   ],
+   "answer": [
+    "e",
+    "b",
+    "a",
+    "c",
+    "d"
+   ],
+   "steps": [
+    "They arrive before they build.",
+    "The sea is far away, then it touches the castle.",
+    "The castle is still standing, then it's gone.",
+    "The towels get wet before they dry."
+   ]
+  },
+  {
+   "id": "d55",
+   "format": "lie",
+   "level": 1,
+   "title": "A week in Brittany",
+   "who": "Fabrice, at the office",
+   "context": "A lousy vacation. It rained from morning to night, every single day. We never saw the sun.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · Sunday",
+     "text": "The whole family in yellow raincoats, under an awning."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Fabrice · Monday",
+     "text": "Can't wait to get back to work, I swear."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Toy store · Tuesday",
+     "text": "One 1,000-piece puzzle."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Rental",
+     "text": "Cottage from Saturday the 8th to Saturday the 15th. Enjoy your stay!"
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Roscoff pharmacy · Wednesday",
+     "text": "Soothing cream. Advice: stay out of the sun for three days, severe sunburn."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "You don't get a severe sunburn in the rain."
+  },
+  {
+   "id": "d56",
+   "format": "code",
+   "level": 3,
+   "title": "Twice as old",
+   "context": "A sister, a brother, a riddle.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Maud's riddle",
+     "text": "My code is the year when I was exactly twice my brother's age."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Family record book",
+     "text": "Maud, born January 1, 1990."
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Family record book",
+     "text": "Oscar, born January 1, 1997."
+    }
+   ],
+   "answer": [
+    "2",
+    "0",
+    "0",
+    "4"
+   ],
+   "explanation": "They are seven years apart: she was twice his age when he turned 7 and she turned 14, in 2004."
+  },
+  {
+   "id": "d57",
+   "format": "lie",
+   "level": 1,
+   "title": "Samuel's computer",
+   "who": "Julie, roommate",
+   "context": "I didn't open his computer. I don't even know the password.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "agenda",
+     "source": "Julie's calendar",
+     "text": "15:00: job interview."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo of the desk",
+     "text": "The computer closed, a mug sitting on it."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From Samuel · 18:30",
+     "text": "Someone's been messing with my files."
+    },
+    {
+     "id": "d",
+     "kind": "log",
+     "source": "Samuel's computer · 14:02",
+     "text": "Session opened."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "From Julie to Samuel · last month",
+     "text": "Your password works, thanks! I printed my tickets."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "She used it last month: she knows the password. Nothing, however, says who opened the session at 14:02."
+  },
+  {
+   "id": "d58",
+   "format": "order",
+   "level": 2,
+   "title": "Mrs. Klein's keys",
+   "context": "A week away.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "From Mrs. Klein",
+     "text": "I'm back. Not a drop! Here are your €60."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "From Mrs. Klein",
+     "text": "Darn. Get a plumber in, I'll pay you back."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "From the neighbor",
+     "text": "The plants are fine. But the faucet is dripping."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Mrs. Klein",
+     "text": "I slipped you my keys. I'm leaving tonight, thanks for the plants!"
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Plumber",
+     "text": "One seal replaced. €60, paid by the neighbor."
+    }
+   ],
+   "answer": [
+    "d",
+    "c",
+    "b",
+    "e",
+    "a"
+   ],
+   "steps": [
+    "The neighbor gets in with the keys.",
+    "She answers about the faucet.",
+    "The plumber comes at her request.",
+    "She pays back after the bill."
+   ]
+  },
+  {
+   "id": "d59",
+   "format": "lie",
+   "level": 3,
+   "title": "Nine o'clock sharp",
+   "who": "Tom, in front of his mirror",
+   "context": "Look at my mirror selfie: the hallway clock says 9 o'clock. So I was home at 9 o'clock.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo of the hallway",
+     "text": "A round clock with hands, no numbers."
+    },
+    {
+     "id": "b",
+     "kind": "agenda",
+     "source": "Tom's calendar",
+     "text": "11:00: appointment at the bank."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "The selfie",
+     "text": "Taken in the mirror, the letters on the T-shirt are backward. In the reflection, the small hand is on the left, the big one at the very top."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "From Tom · 9:05",
+     "text": "I'm at home, taking it easy."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Hallway clock",
+     "text": "Bought in 2019. Always on time."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "A mirror swaps left and right. In reality, the small hand was on the right: it was 3 o'clock, not 9."
+  },
+  {
+   "id": "d60",
+   "format": "code",
+   "level": 1,
+   "title": "The gate",
+   "context": "An old house, a gate with a code.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Note from the caretaker",
+     "text": "The gate code is the year carved on the house."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo of the front",
+     "text": "Above the door, in the stone: MCMVIII."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "School notebook",
+     "text": "M = 1000, CM = 900, V = 5, I = 1."
+    }
+   ],
+   "answer": [
+    "1",
+    "9",
+    "0",
+    "8"
+   ],
+   "explanation": "1000 + 900 + 5 + 1 + 1 + 1 = 1908."
+  }
+ ]
+}

@@ -1,0 +1,3265 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "FIRE",
+  "city": "Mirecourt",
+  "place": "Vautrin Workshop — violin making",
+  "subject": "Blanche Vautrin",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 58,
+  "subjectContact": "me",
+  "lastContact": "2027-01-22 21:36"
+ },
+ "schemaVersion": 1,
+ "id": "case_006",
+ "number": 6,
+ "title": "TO THE HOUR",
+ "tagline": "Two phones, one evening. They don't tell the same story.",
+ "synopsis": [
+  "On Friday, January 22, in Mirecourt, Blanche Vautrin's violin workshop catches fire during the town band's concert. Firefighters put the start at around 21:40. A glue pot switched back on, spilled alcohol: this was no accident.",
+  "Blanche, 58, was inside. Everyone thought she was at the concert. She is in a coma in Épinal.",
+  "You have two phones: hers, picked up in the courtyard, and her son Théo's, which he handed over this morning. Switch from one to the other from the home screen."
+ ],
+ "objective": "Find out who set fire to the workshop, on Friday around 21:40.",
+ "briefing": {
+  "seconds": 14,
+  "audio": "brief_006_lacaze",
+  "text": "It's Lacaze. Two phones, this time. The mother's still smells of smoke. The son's, he held it out to me before I even asked. His hands were shaking. Take your time. Well… so to speak."
+ },
+ "opening": {
+  "message": "m_odile_004"
+ },
+ "relative": {
+  "name": "Colette Vautrin",
+  "relation": "Blanche's sister",
+  "contact": "colette",
+  "afterSeconds": 45,
+  "intro": "Hello, Colette Vautrin, Blanche's sister. I was in the front row last night. There are things I don't understand, may I ask you?",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Blanche was supposed to stay seated next to me. Have you found what made her leave?",
+    "accepts": [
+     "calendar:c_rosny",
+     "message:m_colette_2112",
+     "draft:d_martin",
+     "mail:mail_out_rosny",
+     "message:m_martin_1901"
+    ],
+    "reaction": "That violin… She told me \"ten minutes\". I was cross with her for missing the second half. Can you imagine.",
+    "otherwise": "I don't think that's it. She had an important appointment the next morning."
+   },
+   {
+    "id": "rq2",
+    "text": "Théo called me at 22:33, I was already on my feet. He swears his phone says something else. What does it say?",
+    "accepts": [
+     "call:k_b_2153"
+    ],
+    "reaction": "21:53? But at 21:53 he was playing! He was right in front of me, red as a tomato.",
+    "otherwise": "No, I mean his call, to me. In Théo's phone."
+   },
+   {
+    "id": "rq3",
+    "text": "I was told about a photo taken at the bar at 21:38. The bar, at that hour? Are you sure?",
+    "accepts": [
+     "photo:p_programme",
+     "photoInfo:p_programme",
+     "message:m_tharmo_buvette",
+     "mail:mail_t_harmonie"
+    ],
+    "reaction": "22:10, that's what I thought. I stood in line for a mulled wine, I remember it. So that photo, where does it come from?",
+    "otherwise": "I'd like to know when the bar opened. Someone must have written it down somewhere."
+   },
+   {
+    "id": "rq4",
+    "text": "The landlord wanted her out. Did he dare put it in writing?",
+    "accepts": [
+     "mail:mail_promoteur",
+     "message:m_didier_menace",
+     "message:m_didier_promo"
+    ],
+    "reaction": "What a man. But I'll be honest: at the time of the fire, he was snoring against my shoulder.",
+    "otherwise": "I mean Grosjean, the one who owns the building."
+   }
+  ],
+  "closing": "Thank you. I'm going back to read her messages to her. She hates it when I read badly, maybe that will wake her up."
+ },
+ "firstLead": "Everyone says where they were at 21:40. Start with the ones who have proof.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-01-23 11:10",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c_theo",
+     "participants": [
+      "theo"
+     ],
+     "messages": [
+      {
+       "id": "m_theo_001",
+       "from": "me",
+       "at": "2027-01-04 12:20",
+       "text": "Sweetie, your clarinet is on the hallway radiator again. The radiator."
+      },
+      {
+       "id": "m_theo_002",
+       "from": "theo",
+       "at": "2027-01-04 12:41",
+       "text": "oops. i'll come get it"
+      },
+      {
+       "id": "m_theo_003",
+       "from": "me",
+       "at": "2027-01-04 12:42",
+       "text": "It's going to end up in three pieces and you'll ask me why."
+      },
+      {
+       "id": "m_theo_004",
+       "from": "theo",
+       "at": "2027-01-08 19:03",
+       "text": "i'm eating at Lison's tonight"
+      },
+      {
+       "id": "m_theo_005",
+       "from": "me",
+       "at": "2027-01-08 19:05",
+       "text": "All right. There's soup if you change your mind."
+      },
+      {
+       "id": "m_theo_006",
+       "from": "me",
+       "at": "2027-01-13 18:30",
+       "text": "Can we talk on Friday? About the workshop. Calmly this time."
+      },
+      {
+       "id": "m_theo_007",
+       "from": "theo",
+       "at": "2027-01-13 18:52",
+       "text": "mom i already answered"
+      },
+      {
+       "id": "m_theo_008",
+       "from": "me",
+       "at": "2027-01-13 18:53",
+       "text": "You answered the school in Strasbourg, not me."
+      },
+      {
+       "id": "m_theo_009",
+       "from": "theo",
+       "at": "2027-01-20 21:14",
+       "text": "stop asking people to talk me into it. Colette, Martin, even the pharmacist"
+      },
+      {
+       "id": "m_theo_010",
+       "from": "me",
+       "at": "2027-01-20 21:15",
+       "text": "I just want you to think about it. Three generations, Théo."
+      },
+      {
+       "id": "m_theo_011",
+       "from": "theo",
+       "at": "2027-01-20 21:17",
+       "text": "three generations of back pain and bills"
+      },
+      {
+       "id": "m_theo_mechant",
+       "from": "me",
+       "at": "2027-01-20 21:18",
+       "text": "That's cruel."
+      },
+      {
+       "id": "m_theo_brule",
+       "from": "theo",
+       "at": "2027-01-20 21:19",
+       "text": "you want to know what i think? let it burn, your workshop. we'll all be free"
+      },
+      {
+       "id": "m_theo_014",
+       "from": "me",
+       "at": "2027-01-20 21:26",
+       "text": "I'm going to bed."
+      },
+      {
+       "id": "m_theo_015",
+       "from": "theo",
+       "at": "2027-01-20 21:58",
+       "text": "i didn't mean it"
+      },
+      {
+       "id": "m_theo_016",
+       "from": "me",
+       "at": "2027-01-21 07:02",
+       "text": "I know. Have a good day, my big boy."
+      },
+      {
+       "id": "m_theo_017",
+       "from": "theo",
+       "at": "2027-01-21 18:20",
+       "text": "are you coming tomorrow? we're playing the Shostakovich"
+      },
+      {
+       "id": "m_theo_018",
+       "from": "me",
+       "at": "2027-01-21 18:24",
+       "text": "Front row with your aunt. I even did some ironing."
+      },
+      {
+       "id": "m_theo_019",
+       "from": "me",
+       "at": "2027-01-22 19:48",
+       "text": "Good luck for later 🎼"
+      },
+      {
+       "id": "m_theo_020",
+       "from": "theo",
+       "at": "2027-01-22 19:50",
+       "text": "you don't say good luck. you say break a leg"
+      }
+     ]
+    },
+    {
+     "id": "c_martin",
+     "participants": [
+      "martin"
+     ],
+     "messages": [
+      {
+       "id": "m_martin_001",
+       "from": "martin",
+       "at": "2026-12-14 08:10",
+       "text": "I've lit the stove, you can come in without mittens."
+      },
+      {
+       "id": "m_martin_002",
+       "from": "me",
+       "at": "2026-12-14 08:12",
+       "text": "You're a saint."
+      },
+      {
+       "id": "m_martin_003",
+       "from": "me",
+       "at": "2026-12-22 17:40",
+       "text": "The Rosny has arrived. 1768, you'll see the back, it's maple like you can't find anymore. We'll take care of it together."
+      },
+      {
+       "id": "m_martin_004",
+       "from": "martin",
+       "at": "2026-12-22 17:44",
+       "text": "Can I look at it tonight?"
+      },
+      {
+       "id": "m_martin_005",
+       "from": "me",
+       "at": "2026-12-22 17:45",
+       "text": "Look with your eyes 😉"
+      },
+      {
+       "id": "m_martin_006",
+       "from": "me",
+       "at": "2027-01-05 16:30",
+       "text": "Top glued back on. I took a photo for Mrs. de Rosny, she's getting impatient."
+      },
+      {
+       "id": "m_martin_007",
+       "from": "martin",
+       "at": "2027-01-05 16:33",
+       "text": "That's fine work Blanche."
+      },
+      {
+       "id": "m_martin_008",
+       "from": "martin",
+       "at": "2027-01-09 18:12",
+       "text": "I've locked up the workshop. Everything's put away."
+      },
+      {
+       "id": "m_martin_009",
+       "from": "me",
+       "at": "2027-01-09 18:20",
+       "text": "Thank you Martin. Get some rest, you don't sound well."
+      },
+      {
+       "id": "m_martin_010",
+       "from": "me",
+       "at": "2027-01-12 08:31",
+       "text": "Have you seen the Rosny? The case isn't on the shelf anymore."
+      },
+      {
+       "id": "m_martin_011",
+       "from": "martin",
+       "at": "2027-01-12 08:40",
+       "text": "I took it up to the storeroom, it's less humid. I'm finishing the varnish touch-ups."
+      },
+      {
+       "id": "m_martin_012",
+       "from": "me",
+       "at": "2027-01-12 08:41",
+       "text": "Perfect."
+      },
+      {
+       "id": "m_martin_013",
+       "from": "martin",
+       "at": "2027-01-15 12:05",
+       "text": "I have two bows to deliver in Vittel, I'm taking the van."
+      },
+      {
+       "id": "m_martin_014",
+       "from": "me",
+       "at": "2027-01-15 12:07",
+       "text": "Take the chains, they're forecasting snow."
+      },
+      {
+       "id": "m_martin_015",
+       "from": "me",
+       "at": "2027-01-19 17:22",
+       "text": "Mrs. de Rosny is coming Saturday at 10:00. Will it be ready?"
+      },
+      {
+       "id": "m_martin_1901",
+       "from": "martin",
+       "at": "2027-01-19 17:51",
+       "text": "The varnish is still fresh. The case shouldn't be opened before Monday."
+      },
+      {
+       "id": "m_martin_017",
+       "from": "me",
+       "at": "2027-01-19 17:53",
+       "text": "She's playing in Brussels on Sunday, I can't do that to her. We'll see on Saturday."
+      },
+      {
+       "id": "m_martin_018",
+       "from": "martin",
+       "at": "2027-01-19 18:30",
+       "text": "All right."
+      },
+      {
+       "id": "m_martin_019",
+       "from": "me",
+       "at": "2027-01-22 12:10",
+       "text": "Are you coming tonight? Colette is saving seats."
+      },
+      {
+       "id": "m_martin_020",
+       "from": "martin",
+       "at": "2027-01-22 12:19",
+       "text": "Yes of course. For Théo."
+      },
+      {
+       "id": "m_martin_021",
+       "from": "martin",
+       "at": "2027-01-23 02:14",
+       "text": "Blanche. Please wake up.",
+       "unread": true
+      }
+     ],
+     "draft": {
+      "id": "d_martin",
+      "text": "Martin, I opened the case. Why didn't you tell me anything? Violins break. Eleven years we've worked together, we'll find a solution, come see m",
+      "at": "2027-01-22 21:36"
+     }
+    },
+    {
+     "id": "c_colette",
+     "participants": [
+      "colette"
+     ],
+     "messages": [
+      {
+       "id": "m_colette_001",
+       "from": "colette",
+       "at": "2027-01-06 10:15",
+       "text": "I'll give you back your gratin dish on Sunday. It's been through a lot."
+      },
+      {
+       "id": "m_colette_002",
+       "from": "me",
+       "at": "2027-01-06 10:22",
+       "text": "It had already been through a lot when Mom gave it to me."
+      },
+      {
+       "id": "m_colette_003",
+       "from": "colette",
+       "at": "2027-01-11 20:40",
+       "text": "So, Théo?"
+      },
+      {
+       "id": "m_colette_004",
+       "from": "me",
+       "at": "2027-01-11 20:48",
+       "text": "He's leaving. He isn't saying it, but he's leaving."
+      },
+      {
+       "id": "m_colette_005",
+       "from": "colette",
+       "at": "2027-01-11 20:49",
+       "text": "He's 26, Blanche. And you're 58. Have you thought of Martin to take over?"
+      },
+      {
+       "id": "m_colette_reprise",
+       "from": "me",
+       "at": "2027-01-11 20:52",
+       "text": "Every day. In fact I wanted to offer it to him this weekend."
+      },
+      {
+       "id": "m_colette_grosjean",
+       "from": "colette",
+       "at": "2027-01-17 11:30",
+       "text": "Old Grosjean cornered me at the market. He says you should accept his offer while he's in a good mood."
+      },
+      {
+       "id": "m_colette_008",
+       "from": "me",
+       "at": "2027-01-17 11:34",
+       "text": "He has never been in a good mood."
+      },
+      {
+       "id": "m_colette_009",
+       "from": "colette",
+       "at": "2027-01-22 18:05",
+       "text": "I'm leaving early, I want the front row. I have my honey drops."
+      },
+      {
+       "id": "m_colette_010",
+       "from": "me",
+       "at": "2027-01-22 18:07",
+       "text": "Save me a seat at the end, because of my knee."
+      },
+      {
+       "id": "m_colette_2112",
+       "from": "me",
+       "at": "2027-01-22 21:12",
+       "text": "I'm running over to the workshop, I want to see that violin before tomorrow. Ten minutes. Don't tell Martin, he'd think I'm checking up on him."
+      },
+      {
+       "id": "m_colette_012",
+       "from": "colette",
+       "at": "2027-01-22 21:14",
+       "text": "During intermission?? You'll miss the second half"
+      },
+      {
+       "id": "m_colette_2134",
+       "from": "colette",
+       "at": "2027-01-22 21:34",
+       "text": "It's started again. And Martin isn't back in his seat either, he left his coat. Did you two plan this?",
+       "unread": true
+      },
+      {
+       "id": "m_colette_2141",
+       "from": "colette",
+       "at": "2027-01-22 21:41",
+       "text": "Your son, 2nd row on the left. You're missing everything",
+       "photo": "p_scene",
+       "unread": true
+      },
+      {
+       "id": "m_colette_2143",
+       "from": "colette",
+       "at": "2027-01-22 21:43",
+       "text": "And Grosjean is snoring next to me. He kept his fishing jacket on. In the MIDDLE of the Shostakovich",
+       "unread": true
+      },
+      {
+       "id": "m_colette_016",
+       "from": "colette",
+       "at": "2027-01-22 22:12",
+       "text": "Well, they're opening the bar. Where are you?",
+       "unread": true
+      },
+      {
+       "id": "m_colette_017",
+       "from": "colette",
+       "at": "2027-01-22 22:29",
+       "text": "Blanche, there are sirens",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_hortense",
+     "participants": [
+      "hortense"
+     ],
+     "messages": [
+      {
+       "id": "m_hortense_1911",
+       "from": "hortense",
+       "at": "2026-12-21 14:02",
+       "text": "Good day. I will entrust the instrument to you tomorrow at 15:00. May I remind you that it has not left my family since 1911."
+      },
+      {
+       "id": "m_hortense_002",
+       "from": "me",
+       "at": "2026-12-21 14:20",
+       "text": "Good day, I'll be expecting you. I know what it means."
+      },
+      {
+       "id": "m_hortense_003",
+       "from": "me",
+       "at": "2027-01-05 16:41",
+       "text": "The top is glued back on, the small crack is sound. Only the varnish is left.",
+       "photo": "p_violon"
+      },
+      {
+       "id": "m_hortense_004",
+       "from": "hortense",
+       "at": "2027-01-05 17:30",
+       "text": "Good news at last. The date?"
+      },
+      {
+       "id": "m_hortense_005",
+       "from": "me",
+       "at": "2027-01-05 17:35",
+       "text": "The 23rd."
+      },
+      {
+       "id": "m_hortense_dates",
+       "from": "hortense",
+       "at": "2027-01-18 09:12",
+       "text": "You told me November, then Christmas, then the 23rd. I play in Brussels on the 24th."
+      },
+      {
+       "id": "m_hortense_007",
+       "from": "me",
+       "at": "2027-01-18 09:31",
+       "text": "The 23rd, without fail."
+      },
+      {
+       "id": "m_hortense_menace",
+       "from": "hortense",
+       "at": "2027-01-21 19:47",
+       "text": "If I do not have it on Saturday at 10:00, you will regret it. I have passed the file on to my lawyer."
+      },
+      {
+       "id": "m_hortense_009",
+       "from": "me",
+       "at": "2027-01-21 19:55",
+       "text": "You will have it on Saturday, madam."
+      },
+      {
+       "id": "m_hortense_2144",
+       "from": "hortense",
+       "at": "2027-01-22 21:44",
+       "text": "Train canceled, I am stuck at Nancy station. I will arrive on the first train tomorrow. Have my violin ready.",
+       "photo": "p_nancy",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_didier",
+     "participants": [
+      "didier"
+     ],
+     "messages": [
+      {
+       "id": "m_didier_001",
+       "from": "didier",
+       "at": "2027-01-07 09:00",
+       "text": "January rent. It's the 7th."
+      },
+      {
+       "id": "m_didier_002",
+       "from": "me",
+       "at": "2027-01-07 09:26",
+       "text": "Transfer made on Monday, Didier. Check your account."
+      },
+      {
+       "id": "m_didier_003",
+       "from": "didier",
+       "at": "2027-01-07 09:41",
+       "text": "Seen."
+      },
+      {
+       "id": "m_didier_tableau",
+       "from": "me",
+       "at": "2027-01-14 10:20",
+       "text": "The plumber says the electrical panel dates from 1970. It's up to you to replace it."
+      },
+      {
+       "id": "m_didier_menace",
+       "from": "didier",
+       "at": "2027-01-14 10:52",
+       "text": "I'm not putting 8000 into a building I'm selling. With your solvents and those wires, it'll end badly one day, don't come crying to me"
+      },
+      {
+       "id": "m_didier_006",
+       "from": "me",
+       "at": "2027-01-14 10:58",
+       "text": "I note that it's in writing."
+      },
+      {
+       "id": "m_didier_promo",
+       "from": "didier",
+       "at": "2027-01-18 15:05",
+       "text": "The developer wants an answer. Empty, it's worth double. Think about it, you're not twenty anymore"
+      },
+      {
+       "id": "m_didier_008",
+       "from": "me",
+       "at": "2027-01-18 15:30",
+       "text": "My lease runs until 2031."
+      },
+      {
+       "id": "m_didier_009",
+       "from": "didier",
+       "at": "2027-01-23 08:40",
+       "text": "I heard. I'm no angel but I didn't want that",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_odile",
+     "participants": [
+      "odile"
+     ],
+     "messages": [
+      {
+       "id": "m_odile_001",
+       "from": "odile",
+       "at": "2027-01-16 09:30",
+       "text": "Blanche I have a package for you, the mailman rang at my place again"
+      },
+      {
+       "id": "m_odile_002",
+       "from": "me",
+       "at": "2027-01-16 09:41",
+       "text": "My ebony pegs! Coming."
+      },
+      {
+       "id": "m_odile_2153",
+       "from": "odile",
+       "at": "2027-01-22 21:53",
+       "text": "BLANCHE THERE'S SMOKE COMING FROM YOUR PLACE i called the fire department",
+       "unread": true
+      },
+      {
+       "id": "m_odile_004",
+       "from": "odile",
+       "at": "2027-01-22 21:54",
+       "text": "tell me you're at the concert",
+       "unread": true
+      },
+      {
+       "id": "m_odile_voice",
+       "from": "odile",
+       "at": "2027-01-22 23:48",
+       "text": "Blanche, it's Odile. I picked up two violins in the snow, outside your place. I put them somewhere dry, in my bathroom. There. I didn't know what else to do.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_006_odile",
+        "tone": "voisine âgée, encore essoufflée"
+       }
+      },
+      {
+       "id": "m_odile_0040",
+       "from": "odile",
+       "at": "2027-01-23 00:40",
+       "text": "I found your phone in the courtyard, it was on. I used it to call Théo, at 22:31, to tell him to come. I'm giving it to the police tomorrow.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c_famille",
+     "participants": [
+      "theo",
+      "colette"
+     ],
+     "messages": [
+      {
+       "id": "m_famille_001",
+       "from": "colette",
+       "at": "2027-01-01 00:03",
+       "text": "HAPPY NEW YEAR VAUTRINS 🎉"
+      },
+      {
+       "id": "m_famille_002",
+       "from": "theo",
+       "at": "2027-01-01 00:05",
+       "text": "happy new year auntie. happy new year mom"
+      },
+      {
+       "id": "m_famille_003",
+       "from": "me",
+       "at": "2027-01-01 00:06",
+       "text": "Happy New Year my darlings. Colette, put that phone down."
+      },
+      {
+       "id": "m_famille_004",
+       "from": "me",
+       "at": "2027-01-10 12:15",
+       "text": "Sunday lunch at my place. Colette, will you bring the cheese?"
+      },
+      {
+       "id": "m_famille_005",
+       "from": "colette",
+       "at": "2027-01-10 12:18",
+       "text": "I'll bring the cheese AND my opinion."
+      },
+      {
+       "id": "m_famille_006",
+       "from": "theo",
+       "at": "2027-01-10 12:20",
+       "text": "we're scared"
+      },
+      {
+       "id": "m_famille_007",
+       "from": "colette",
+       "at": "2027-01-16 20:02",
+       "text": "It's snowed up to the mailbox. Théo, come shovel your aunt out"
+      },
+      {
+       "id": "m_famille_008",
+       "from": "theo",
+       "at": "2027-01-16 20:10",
+       "text": "i'm in Épinal until tomorrow. ask Martin he's built for it"
+      },
+      {
+       "id": "m_famille_009",
+       "from": "colette",
+       "at": "2027-01-16 20:14",
+       "text": "Martin came on Tuesday. He shoveled without a word, it was like a funeral"
+      },
+      {
+       "id": "m_famille_010",
+       "from": "colette",
+       "at": "2027-01-19 13:22",
+       "text": "I have three seats in the front row on Friday. THREE. I had to fight for them"
+      },
+      {
+       "id": "m_famille_011",
+       "from": "me",
+       "at": "2027-01-19 13:25",
+       "text": "We don't doubt it."
+      }
+     ],
+     "title": "Vautrin & co"
+    },
+    {
+     "id": "c_ancel",
+     "participants": [
+      "ancel"
+     ],
+     "messages": [
+      {
+       "id": "m_ancel_001",
+       "from": "ancel",
+       "at": "2027-01-08 11:00",
+       "text": "Hello Blanche, would you be free on March 12 for the second-year jury?"
+      },
+      {
+       "id": "m_ancel_002",
+       "from": "me",
+       "at": "2027-01-08 11:20",
+       "text": "With pleasure. I'll be nice."
+      },
+      {
+       "id": "m_ancel_003",
+       "from": "ancel",
+       "at": "2027-01-08 11:21",
+       "text": "You say that every year."
+      },
+      {
+       "id": "m_ancel_004",
+       "from": "ancel",
+       "at": "2027-01-15 14:10",
+       "text": "Two students are looking for a workshop for the summer. Would you take someone?"
+      },
+      {
+       "id": "m_ancel_005",
+       "from": "me",
+       "at": "2027-01-15 14:32",
+       "text": "Just one. And one who isn't afraid of sweeping."
+      }
+     ]
+    },
+    {
+     "id": "c_haxaire",
+     "participants": [
+      "haxaire"
+     ],
+     "messages": [
+      {
+       "id": "m_haxaire_001",
+       "from": "haxaire",
+       "at": "2027-01-11 08:15",
+       "text": "Hello, Risoux spruce just in, seasoned for 12 years. Shall I keep 4 tops for you?"
+      },
+      {
+       "id": "m_haxaire_002",
+       "from": "me",
+       "at": "2027-01-11 08:20",
+       "text": "Six. And a discount."
+      },
+      {
+       "id": "m_haxaire_003",
+       "from": "haxaire",
+       "at": "2027-01-11 08:22",
+       "text": "Six and a coffee"
+      },
+      {
+       "id": "m_haxaire_004",
+       "from": "haxaire",
+       "at": "2027-01-21 10:05",
+       "text": "Your 6 tops are ready, come by whenever you like"
+      }
+     ]
+    },
+    {
+     "id": "c_kine",
+     "participants": [
+      "kine"
+     ],
+     "messages": [
+      {
+       "id": "m_kine_001",
+       "from": "kine",
+       "at": "2027-01-12 17:30",
+       "text": "Reminder: session on Wednesday at 14:15, for the knee."
+      },
+      {
+       "id": "m_kine_002",
+       "from": "me",
+       "at": "2027-01-14 08:05",
+       "text": "I'll be there. So will the knee."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "ka01",
+     "contact": "colette",
+     "direction": "incoming",
+     "at": "2027-01-06 18:20",
+     "durationSeconds": 640
+    },
+    {
+     "id": "ka02",
+     "contact": "colette",
+     "direction": "outgoing",
+     "at": "2027-01-11 20:55",
+     "durationSeconds": 1210
+    },
+    {
+     "id": "ka03",
+     "contact": "ancel",
+     "direction": "incoming",
+     "at": "2027-01-13 09:15",
+     "durationSeconds": 180
+    },
+    {
+     "id": "ka04",
+     "contact": "haxaire",
+     "direction": "outgoing",
+     "at": "2027-01-15 08:02",
+     "durationSeconds": 95
+    },
+    {
+     "id": "ka05",
+     "contact": "didier",
+     "direction": "incoming",
+     "at": "2027-01-18 11:40",
+     "durationSeconds": 210
+    },
+    {
+     "id": "ka06",
+     "contact": "hortense",
+     "direction": "missed",
+     "at": "2027-01-19 10:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "ka07",
+     "contact": "hortense",
+     "direction": "outgoing",
+     "at": "2027-01-19 10:32",
+     "durationSeconds": 260
+    },
+    {
+     "id": "ka08",
+     "contact": "kine",
+     "direction": "incoming",
+     "at": "2027-01-20 18:15",
+     "durationSeconds": 40
+    },
+    {
+     "id": "ka09",
+     "contact": "colette",
+     "direction": "incoming",
+     "at": "2027-01-21 12:30",
+     "durationSeconds": 420
+    },
+    {
+     "id": "ka10",
+     "contact": "martin",
+     "direction": "outgoing",
+     "at": "2027-01-22 09:05",
+     "durationSeconds": 65
+    },
+    {
+     "id": "ka11",
+     "contact": "odile",
+     "direction": "incoming",
+     "at": "2027-01-22 17:20",
+     "durationSeconds": 130
+    },
+    {
+     "id": "ka12",
+     "contact": "odile",
+     "direction": "missed",
+     "at": "2027-01-22 21:56",
+     "durationSeconds": 0
+    },
+    {
+     "id": "ka13",
+     "contact": "odile",
+     "direction": "missed",
+     "at": "2027-01-22 21:57",
+     "durationSeconds": 0
+    },
+    {
+     "id": "ka14",
+     "contact": "colette",
+     "direction": "missed",
+     "at": "2027-01-22 22:14",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k_a_2231",
+     "contact": "theo",
+     "direction": "outgoing",
+     "at": "2027-01-22 22:31",
+     "durationSeconds": 72
+    },
+    {
+     "id": "ka16",
+     "contact": "colette",
+     "direction": "missed",
+     "at": "2027-01-22 22:35",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_atelier",
+     "name": "Vautrin Workshop — rue des Luthiers",
+     "kind": "work",
+     "x": 0.42,
+     "y": 0.5,
+     "latitude": 48.2989,
+     "longitude": 6.1331
+    },
+    {
+     "id": "pl_salle",
+     "name": "Salle des Tilleuls",
+     "kind": "bar",
+     "x": 0.6,
+     "y": 0.36,
+     "latitude": 48.3036,
+     "longitude": 6.1392
+    },
+    {
+     "id": "pl_blanche",
+     "name": "Blanche's place",
+     "kind": "home",
+     "x": 0.3,
+     "y": 0.62,
+     "latitude": 48.2962,
+     "longitude": 6.1289
+    },
+    {
+     "id": "pl_boisier",
+     "name": "Haxaire Bois",
+     "kind": "shop",
+     "x": 0.82,
+     "y": 0.78,
+     "latitude": 48.2871,
+     "longitude": 6.1534
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_blanche",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_a_1",
+       "at": "2027-01-22 08:25",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp_a_2",
+       "at": "2027-01-22 18:40",
+       "place": "pl_blanche"
+      },
+      {
+       "id": "tp_a_3",
+       "at": "2027-01-22 20:12",
+       "place": "pl_salle"
+      },
+      {
+       "id": "tp_a_4",
+       "at": "2027-01-22 21:15",
+       "place": "pl_salle",
+       "note": "Departure"
+      },
+      {
+       "id": "tp_a_5",
+       "at": "2027-01-22 21:21",
+       "place": "pl_atelier"
+      },
+      {
+       "id": "tp_a_6",
+       "at": "2027-01-22 21:55",
+       "place": "pl_atelier",
+       "note": "Hasn't moved since"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_scene",
+     "takenAt": "2027-01-22 21:41",
+     "source": "received",
+     "scene": "concert",
+     "caption": "The band on stage, seen from the front row.",
+     "details": "Taken by Colette's phone, front row. In the 2nd row on the left, a clarinetist with curly hair: Théo.",
+     "from": "colette",
+     "receivedAt": "2027-01-22 21:41",
+     "place": "Salle des Tilleuls",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p_violon",
+     "takenAt": "2027-01-05 16:28",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Mrs. de Rosny's violin on the workbench.",
+     "details": "The top has just been glued back on. The body is whole, the neck is straight.",
+     "place": "Vautrin Workshop",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_nancy",
+     "takenAt": "2027-01-22 21:43",
+     "source": "received",
+     "scene": "station",
+     "caption": "An empty station platform, snow under the lamps.",
+     "details": "The train at the platform has all its lights off. A suitcase and an empty violin case in the foreground.",
+     "from": "hortense",
+     "receivedAt": "2027-01-22 21:44",
+     "place": "Nancy station",
+     "device": "iPhone 15",
+     "style": "night"
+    },
+    {
+     "id": "p_atelier",
+     "takenAt": "2026-12-18 08:35",
+     "source": "camera",
+     "scene": "desk_night",
+     "caption": "The workshop in the early morning, the stove lit.",
+     "details": "Violins hang from the wire, a row of varnish jars under the window.",
+     "place": "Vautrin Workshop",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_neige",
+     "takenAt": "2027-01-16 09:10",
+     "source": "camera",
+     "scene": "snow",
+     "caption": "The courtyard under the snow.",
+     "details": "The mailbox has almost disappeared. Footprints lead to the back door.",
+     "place": "Vautrin Workshop",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_a_meteo",
+     "takenAt": "2027-01-15 07:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: weekend weather.",
+     "details": "Snow forecast until Sunday.",
+     "style": "screenshot",
+     "lines": [
+      "Mirecourt",
+      "Fri  🌨  -1°",
+      "Sat  🌨  -4°",
+      "Sun  ☁  -2°"
+     ],
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_a_genou",
+     "takenAt": "2027-01-06 11:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Physical therapy prescription.",
+     "details": "Ten sessions, one a week.",
+     "style": "document",
+     "lines": [
+      "Dr. Mangin — Mirecourt",
+      "06/01/2027",
+      "10 rehab sessions",
+      "Right knee"
+     ],
+     "place": "Mirecourt",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_a_soupe",
+     "takenAt": "2027-01-08 17:30",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a pumpkin soup.",
+     "details": "A page opened before dinner.",
+     "style": "screenshot",
+     "lines": [
+      "Pumpkin soup",
+      "45 minutes",
+      "Pumpkin, onion, cream",
+      "Keeps for three days"
+     ],
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p_a_bois",
+     "takenAt": "2027-01-11 08:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Wood order form.",
+     "details": "Six spruce tops, delivered to the workshop.",
+     "style": "document",
+     "lines": [
+      "HAXAIRE — Tonewood",
+      "6 spruce tops, first grade",
+      "Seasoned 12 years",
+      "TOTAL   €540.00"
+     ],
+     "place": "Vautrin Workshop",
+     "device": "iPhone 11"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_jury",
+     "start": "2027-03-12 09:00",
+     "end": "2027-03-12 17:00",
+     "title": "Violin-making school jury",
+     "location": "Mirecourt"
+    },
+    {
+     "id": "c_concert",
+     "start": "2027-01-22 20:30",
+     "end": "2027-01-22 22:30",
+     "title": "Théo's concert",
+     "location": "Salle des Tilleuls",
+     "notes": "Front row. Tissues."
+    },
+    {
+     "id": "c_rosny",
+     "start": "2027-01-23 10:00",
+     "title": "Mrs. de Rosny picks up the violin",
+     "location": "Workshop",
+     "notes": "Check the varnish BEFORE."
+    },
+    {
+     "id": "c_kine_rdv",
+     "start": "2027-01-27 14:15",
+     "title": "Physical therapy"
+    },
+    {
+     "id": "c_diner",
+     "start": "2027-01-24 12:00",
+     "end": "2027-01-24 15:00",
+     "title": "Lunch with Martin",
+     "location": "My place",
+     "notes": "Talk to him about the future. He'll say no three times."
+    },
+    {
+     "id": "c_bail",
+     "start": "2031-06-30 09:00",
+     "title": "Grosjean lease ends"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_reprise",
+     "title": "For Sunday",
+     "createdAt": "2027-01-11 21:10",
+     "modifiedAt": "2027-01-21 22:05",
+     "body": "Martin.\n- eleven years\n- better hand than mine with varnish\n- gradual handover, three years, I stay two days a week\n- name on the door: Vautrin & Aubel?\n\nDon't cry."
+    },
+    {
+     "id": "n_courses6",
+     "title": "Groceries",
+     "createdAt": "2027-01-19 08:00",
+     "modifiedAt": "2027-01-22 12:30",
+     "body": "- leeks\n- screw-in bulbs\n- lozenges for Colette\n- ice melt salt"
+    },
+    {
+     "id": "n_vernis",
+     "title": "Winter varnish",
+     "createdAt": "2026-11-30 10:00",
+     "modifiedAt": "2027-01-08 16:00",
+     "body": "95% alcohol, shellac, one night in the cold.\nAlways switch the glue pot off at night. ALWAYS."
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_avocat",
+     "folder": "inbox",
+     "fromName": "Delvaux Law Firm",
+     "fromAddress": "contact@delvaux-avocats.fr",
+     "to": "blanche@atelier-vautrin.fr",
+     "at": "2027-01-21 17:02",
+     "subject": "Formal notice — Mrs. de Rosny's violin",
+     "body": "Dear Ms. Vautrin,\n\nMrs. de Rosny, whom we represent, entrusted you with an instrument on December 22, 2026. Failing its return on Saturday, January 23 at 10:00, we will take the matter to court.\n\nDelvaux Law Firm",
+     "unread": true
+    },
+    {
+     "id": "mail_promoteur",
+     "folder": "inbox",
+     "fromName": "Didier Grosjean",
+     "fromAddress": "d.grosjean@orange.fr",
+     "to": "blanche@atelier-vautrin.fr",
+     "at": "2027-01-18 15:20",
+     "subject": "Offer for you to leave",
+     "body": "Hello,\n\nThe developer is buying the building EMPTY. I'm offering you €15,000 to leave before the summer.\n\nThink hard, there won't be a second offer.\n\nD. Grosjean"
+    },
+    {
+     "id": "mail_assurance",
+     "folder": "inbox",
+     "fromName": "Mutuelle des Artisans",
+     "fromAddress": "contact@mutuelle-artisans.fr",
+     "to": "blanche@atelier-vautrin.fr",
+     "at": "2027-01-04 09:00",
+     "subject": "Your 2027 certificate",
+     "body": "Hello,\n\nYour certificate is available. Instruments left in your care are covered up to their declared value.\n\nBest regards"
+    },
+    {
+     "id": "mail_ecole",
+     "folder": "inbox",
+     "fromName": "National School of Violin Making",
+     "fromAddress": "jury@ecole-lutherie.fr",
+     "to": "blanche@atelier-vautrin.fr",
+     "at": "2027-01-08 11:30",
+     "subject": "March 12 jury",
+     "body": "Dear Blanche,\n\nHere is the list of students. Thank you again for accepting.\n\nF. Ancel",
+     "attachments": [
+      "eleves_2e_annee.pdf"
+     ]
+    },
+    {
+     "id": "mail_out_rosny",
+     "folder": "sent",
+     "fromName": "Blanche Vautrin",
+     "fromAddress": "blanche@atelier-vautrin.fr",
+     "to": "h.derosny@quatuor-rosny.fr",
+     "at": "2027-01-19 18:40",
+     "subject": "Your violin",
+     "body": "Dear Mrs. de Rosny,\n\nYour violin will be waiting for you on Saturday at 10:00. I will have checked it myself.\n\nBlanche Vautrin"
+    }
+   ],
+   "browser": [
+    {
+     "id": "wa01",
+     "at": "2027-01-06 21:15",
+     "kind": "search",
+     "text": "knee exercises stairs"
+    },
+    {
+     "id": "wa02",
+     "at": "2027-01-08 17:28",
+     "kind": "visit",
+     "text": "Pumpkin soup",
+     "url": "soupes-dhiver.fr/potimarron",
+     "summary": "A winter soup, forty-five minutes."
+    },
+    {
+     "id": "wa03",
+     "at": "2027-01-12 22:02",
+     "kind": "search",
+     "text": "passing on your workshop to an employee"
+    },
+    {
+     "id": "wa04",
+     "at": "2027-01-12 22:06",
+     "kind": "visit",
+     "text": "Passing on a craft business",
+     "url": "artisanat-transmission.fr/salarie",
+     "summary": "The steps of a gradual takeover by an employee, over three to five years."
+    },
+    {
+     "id": "wa05",
+     "at": "2027-01-16 08:00",
+     "kind": "visit",
+     "text": "Mirecourt weather",
+     "url": "meteo-lorraine.fr/mirecourt",
+     "summary": "Snow until Sunday, below-freezing temperatures."
+    },
+    {
+     "id": "wa06",
+     "at": "2027-01-20 22:40",
+     "kind": "search",
+     "text": "how to talk to your son"
+    },
+    {
+     "id": "wa07",
+     "at": "2027-01-21 20:10",
+     "kind": "search",
+     "text": "formal notice deadline"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv_a1",
+     "afterSeconds": 25,
+     "kind": "message",
+     "app": "messages",
+     "title": "Colette Vautrin",
+     "body": "I'm reading Théo's messages aloud to you. I know you can hear.",
+     "level": "normal",
+     "conversation": "c_colette",
+     "message": {
+      "id": "m_lv_a1",
+      "from": "colette",
+      "at": "2027-01-23 11:10",
+      "text": "I'm reading Théo's messages aloud to you. I know you can hear."
+     },
+     "opens": "message:m_lv_a1"
+    },
+    {
+     "id": "lv_a2",
+     "afterSeconds": 95,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Hortense de Rosny",
+     "level": "normal",
+     "call": {
+      "id": "k_lv_a2",
+      "contact": "hortense",
+      "direction": "missed",
+      "at": "2027-01-23 11:11",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv_a2",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv_a3",
+     "afterSeconds": 175,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Didier Grosjean",
+     "body": "",
+     "level": "normal",
+     "conversation": "c_didier",
+     "from": "didier",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv_a4",
+     "afterSeconds": 265,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Hortense de Rosny",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c_hortense",
+     "deletesMessage": "m_hortense_menace"
+    },
+    {
+     "id": "lv_a5",
+     "afterSeconds": 350,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ms. Ancel — School of Violin Making",
+     "body": "Blanche, the whole school is thinking of you. The students made a banner. It's hideous.",
+     "level": "normal",
+     "conversation": "c_ancel",
+     "message": {
+      "id": "m_lv_a5",
+      "from": "ancel",
+      "at": "2027-01-23 11:15",
+      "text": "Blanche, the whole school is thinking of you. The students made a banner. It's hideous."
+     },
+     "opens": "message:m_lv_a5"
+    }
+   ],
+   "id": "dev_blanche",
+   "label": "Blanche's phone",
+   "model": "iPhone 11",
+   "wallpaper": "gold",
+   "batteryPercent": 46,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Blanche Vautrin",
+     "phone": "+33 6 74 20 18 53",
+     "relation": "Me",
+     "avatarHue": 0.08,
+     "email": "blanche@atelier-vautrin.fr",
+     "birthday": "30/05/1968",
+     "isOwner": true
+    },
+    {
+     "id": "theo",
+     "name": "Théo Vautrin",
+     "phone": "+33 6 58 31 90 44",
+     "relation": "My son",
+     "avatarHue": 0.55,
+     "birthday": "11/08/2000"
+    },
+    {
+     "id": "martin",
+     "name": "Martin Aubel",
+     "phone": "+33 6 43 77 12 09",
+     "relation": "Workshop",
+     "avatarHue": 0.32
+    },
+    {
+     "id": "colette",
+     "name": "Colette Vautrin",
+     "phone": "+33 6 21 05 64 38",
+     "relation": "My sister",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "hortense",
+     "name": "Hortense de Rosny",
+     "phone": "+33 6 80 14 55 72",
+     "relation": "1768 violin",
+     "avatarHue": 0.72,
+     "email": "h.derosny@quatuor-rosny.fr"
+    },
+    {
+     "id": "didier",
+     "name": "Didier Grosjean",
+     "phone": "+33 6 07 33 48 15",
+     "relation": "Landlord",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "odile",
+     "name": "Odile Thouvenin",
+     "phone": "+33 3 29 55 81 40",
+     "relation": "Neighbor",
+     "avatarHue": 0.46
+    },
+    {
+     "id": "ancel",
+     "name": "Ms. Ancel — School of Violin Making",
+     "phone": "+33 3 29 55 12 66",
+     "relation": "School",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "haxaire",
+     "name": "Haxaire Tonewood",
+     "phone": "+33 3 29 51 70 22",
+     "relation": "Supplier",
+     "avatarHue": 0.18
+    },
+    {
+     "id": "kine",
+     "name": "Saulcy Physical Therapy",
+     "phone": "+33 3 29 55 43 07",
+     "relation": "Knee",
+     "avatarHue": 0.4
+    }
+   ]
+  },
+  {
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c_tmaman",
+     "participants": [
+      "blanche"
+     ],
+     "messages": [
+      {
+       "id": "m_tmaman_001",
+       "from": "me",
+       "at": "2027-01-08 19:03",
+       "text": "i'm eating at Lison's tonight"
+      },
+      {
+       "id": "m_tmaman_002",
+       "from": "blanche",
+       "at": "2027-01-08 19:05",
+       "text": "All right. There's soup if you change your mind."
+      },
+      {
+       "id": "m_tmaman_brule",
+       "from": "me",
+       "at": "2027-01-20 21:19",
+       "text": "you want to know what i think? let it burn, your workshop. we'll all be free"
+      },
+      {
+       "id": "m_tmaman_004",
+       "from": "blanche",
+       "at": "2027-01-20 21:26",
+       "text": "I'm going to bed."
+      },
+      {
+       "id": "m_tmaman_005",
+       "from": "me",
+       "at": "2027-01-20 21:58",
+       "text": "i didn't mean it"
+      },
+      {
+       "id": "m_tmaman_006",
+       "from": "blanche",
+       "at": "2027-01-21 07:02",
+       "text": "I know. Have a good day, my big boy."
+      },
+      {
+       "id": "m_tmaman_007",
+       "from": "me",
+       "at": "2027-01-21 18:20",
+       "text": "are you coming tomorrow? we're playing the Shostakovich"
+      },
+      {
+       "id": "m_tmaman_008",
+       "from": "blanche",
+       "at": "2027-01-21 18:24",
+       "text": "Front row with your aunt. I even did some ironing."
+      },
+      {
+       "id": "m_tmaman_009",
+       "from": "blanche",
+       "at": "2027-01-22 19:48",
+       "text": "Good luck for later 🎼"
+      },
+      {
+       "id": "m_tmaman_010",
+       "from": "me",
+       "at": "2027-01-22 19:50",
+       "text": "you don't say good luck. you say break a leg"
+      },
+      {
+       "id": "m_tmaman_011",
+       "from": "me",
+       "at": "2027-01-23 01:30",
+       "text": "they're letting me stay in the hallway. you missed the Shostakovich. we'll play it again"
+      }
+     ]
+    },
+    {
+     "id": "c_tmartin",
+     "participants": [
+      "martin"
+     ],
+     "messages": [
+      {
+       "id": "m_tmartin_001",
+       "from": "martin",
+       "at": "2027-01-03 11:20",
+       "text": "Coming to the hockey on Saturday? I have two tickets"
+      },
+      {
+       "id": "m_tmartin_002",
+       "from": "me",
+       "at": "2027-01-03 11:31",
+       "text": "hell yeah"
+      },
+      {
+       "id": "m_tmartin_a",
+       "from": "martin",
+       "at": "2027-01-09 23:18",
+       "text": "are you awake?"
+      },
+      {
+       "id": "m_tmartin_004",
+       "from": "me",
+       "at": "2027-01-09 23:20",
+       "text": "yeah what"
+      },
+      {
+       "id": "m_tmartin_connerie",
+       "from": "martin",
+       "at": "2027-01-09 23:24",
+       "text": "i screwed up. for real. the kind of thing that can't be fixed"
+      },
+      {
+       "id": "m_tmartin_006",
+       "from": "me",
+       "at": "2027-01-09 23:25",
+       "text": "?? with who"
+      },
+      {
+       "id": "m_tmartin_007",
+       "from": "martin",
+       "at": "2027-01-09 23:26",
+       "text": "at work. forget it"
+      },
+      {
+       "id": "m_tmartin_008",
+       "from": "me",
+       "at": "2027-01-09 23:28",
+       "text": "talk to mom, she won't bite your head off"
+      },
+      {
+       "id": "m_tmartin_promets",
+       "from": "martin",
+       "at": "2027-01-09 23:33",
+       "text": "Definitely not. Keep it to yourself. Promise"
+      },
+      {
+       "id": "m_tmartin_010",
+       "from": "me",
+       "at": "2027-01-09 23:34",
+       "text": "ok ok i promise. you're freaking me out"
+      },
+      {
+       "id": "m_tmartin_011",
+       "from": "me",
+       "at": "2027-01-14 18:02",
+       "text": "is your thing getting better?"
+      },
+      {
+       "id": "m_tmartin_012",
+       "from": "martin",
+       "at": "2027-01-14 18:40",
+       "text": "Yes yes. It's sorted"
+      },
+      {
+       "id": "m_tmartin_013",
+       "from": "me",
+       "at": "2027-01-22 17:10",
+       "text": "you're coming right. i have an 8-bar solo, the whole world has to see this"
+      },
+      {
+       "id": "m_tmartin_014",
+       "from": "martin",
+       "at": "2027-01-22 17:15",
+       "text": "I'll be there."
+      },
+      {
+       "id": "m_tmartin_2250",
+       "from": "me",
+       "at": "2027-01-22 22:50",
+       "text": "they're taking her to Épinal. can you come??"
+      },
+      {
+       "id": "m_tmartin_2258",
+       "from": "martin",
+       "at": "2027-01-22 22:58",
+       "text": "I'm coming. I'm sorry Théo"
+      },
+      {
+       "id": "m_tmartin_017",
+       "from": "me",
+       "at": "2027-01-22 23:02",
+       "text": "it's not your fault"
+      },
+      {
+       "id": "m_tmartin_018",
+       "from": "martin",
+       "at": "2027-01-23 09:15",
+       "text": "You gave your phone to the police?"
+      },
+      {
+       "id": "m_tmartin_019",
+       "from": "me",
+       "at": "2027-01-23 09:22",
+       "text": "i'm giving it to them this morning. they say it can help"
+      },
+      {
+       "id": "m_tmartin_0923",
+       "from": "martin",
+       "at": "2027-01-23 09:23",
+       "text": "Are you sure that's a good idea? Your whole life is in there"
+      }
+     ]
+    },
+    {
+     "id": "c_tlison",
+     "participants": [
+      "lison"
+     ],
+     "messages": [
+      {
+       "id": "m_tlison_001",
+       "from": "lison",
+       "at": "2027-01-10 12:30",
+       "text": "you snore in B flat"
+      },
+      {
+       "id": "m_tlison_002",
+       "from": "me",
+       "at": "2027-01-10 12:33",
+       "text": "that's the house key"
+      },
+      {
+       "id": "m_tlison_sait",
+       "from": "lison",
+       "at": "2027-01-15 20:11",
+       "text": "does your mom know about Strasbourg?"
+      },
+      {
+       "id": "m_tlison_004",
+       "from": "me",
+       "at": "2027-01-15 20:20",
+       "text": "she knows. she pretends she doesn't. it's worse"
+      },
+      {
+       "id": "m_tlison_005",
+       "from": "lison",
+       "at": "2027-01-20 21:40",
+       "text": "you ok? you left in a hurry"
+      },
+      {
+       "id": "m_tlison_moche",
+       "from": "me",
+       "at": "2027-01-20 21:44",
+       "text": "had a fight. i said something awful"
+      },
+      {
+       "id": "m_tlison_007",
+       "from": "lison",
+       "at": "2027-01-22 18:44",
+       "text": "i'm at the back on the left, i can't see you but i can hear you 💛"
+      },
+      {
+       "id": "m_tlison_008",
+       "from": "me",
+       "at": "2027-01-22 21:26",
+       "text": "first half without a squeak. we're back on in 4 min, that's when my solo is"
+      },
+      {
+       "id": "m_tlison_009",
+       "from": "lison",
+       "at": "2027-01-22 21:27",
+       "text": "breathe in the right places 💛"
+      },
+      {
+       "id": "m_tlison_2244",
+       "from": "me",
+       "at": "2027-01-22 22:44",
+       "text": "the workshop burned down. mom was inside. i'm in the ambulance"
+      },
+      {
+       "id": "m_tlison_011",
+       "from": "lison",
+       "at": "2027-01-22 22:45",
+       "text": "i'm coming. i'm coming"
+      },
+      {
+       "id": "m_tlison_0012",
+       "from": "me",
+       "at": "2027-01-23 00:12",
+       "text": "she's alive. and my phone was 40 min slow, i thought i had time to see the doctor, he was gone. i put the time back on automatic"
+      },
+      {
+       "id": "m_tlison_013",
+       "from": "lison",
+       "at": "2027-01-23 00:14",
+       "text": "your phone? doesn't it set the time by itself?"
+      },
+      {
+       "id": "m_tlison_0015",
+       "from": "me",
+       "at": "2027-01-23 00:15",
+       "text": "normally yes. i never touched it"
+      },
+      {
+       "id": "m_tlison_015",
+       "from": "lison",
+       "at": "2027-01-23 00:16",
+       "text": "get some sleep my love"
+      }
+     ]
+    },
+    {
+     "id": "c_tharmo",
+     "participants": [
+      "fabrice",
+      "lison2",
+      "remy"
+     ],
+     "messages": [
+      {
+       "id": "m_tharmo_001",
+       "from": "fabrice",
+       "at": "2027-01-12 19:02",
+       "text": "Dress rehearsal Thursday 20:00. Clarinets, we all breathe in the same places, thank you."
+      },
+      {
+       "id": "m_tharmo_002",
+       "from": "remy",
+       "at": "2027-01-12 19:05",
+       "text": "and us saxes don't breathe at all"
+      },
+      {
+       "id": "m_tharmo_003",
+       "from": "lison2",
+       "at": "2027-01-19 12:10",
+       "text": "who has my part for the finale?? it has my name and a coffee stain on it"
+      },
+      {
+       "id": "m_tharmo_004",
+       "from": "me",
+       "at": "2027-01-19 12:14",
+       "text": "i have a coffee stain with no name"
+      },
+      {
+       "id": "m_tharmo_005",
+       "from": "fabrice",
+       "at": "2027-01-22 17:58",
+       "text": "Tonight's program. No running, no talking backstage.",
+       "photo": "p_programme"
+      },
+      {
+       "id": "m_tharmo_buvette",
+       "from": "fabrice",
+       "at": "2027-01-22 18:00",
+       "text": "And the bar opens at 22:10, AFTER the finale. Not before. Rémy, I'm looking at you."
+      },
+      {
+       "id": "m_tharmo_007",
+       "from": "remy",
+       "at": "2027-01-22 18:03",
+       "text": "slander"
+      },
+      {
+       "id": "m_tharmo_2221",
+       "from": "me",
+       "at": "2027-01-22 22:21",
+       "text": "Martin is making me pose. proof that i can hold a cup",
+       "photo": "p_buvette"
+      },
+      {
+       "id": "m_tharmo_009",
+       "from": "remy",
+       "at": "2027-01-22 22:23",
+       "text": "great solo Théo 👏"
+      },
+      {
+       "id": "m_tharmo_010",
+       "from": "lison2",
+       "at": "2027-01-22 22:24",
+       "text": "your eyes are red, did you cry at your own solo"
+      },
+      {
+       "id": "m_tharmo_011",
+       "from": "fabrice",
+       "at": "2027-01-22 22:41",
+       "text": "We just heard. Théo, we're all with you."
+      }
+     ],
+     "title": "Band — woodwinds"
+    },
+    {
+     "id": "c_tcolette",
+     "participants": [
+      "colette"
+     ],
+     "messages": [
+      {
+       "id": "m_tcolette_001",
+       "from": "colette",
+       "at": "2027-01-17 16:40",
+       "text": "Your mother acts tough but she's sleeping badly. Be nice."
+      },
+      {
+       "id": "m_tcolette_002",
+       "from": "me",
+       "at": "2027-01-17 16:52",
+       "text": "i am nice. i'm just not a violin maker"
+      },
+      {
+       "id": "m_tcolette_2236",
+       "from": "colette",
+       "at": "2027-01-22 22:36",
+       "text": "I'm outside the hall with the car. Come"
+      },
+      {
+       "id": "m_tcolette_004",
+       "from": "colette",
+       "at": "2027-01-23 08:12",
+       "text": "Have you eaten anything?"
+      },
+      {
+       "id": "m_tcolette_005",
+       "from": "me",
+       "at": "2027-01-23 08:20",
+       "text": "a twix from the hospital"
+      }
+     ]
+    },
+    {
+     "id": "c_tstras",
+     "participants": [
+      "studio"
+     ],
+     "messages": [
+      {
+       "id": "m_tstras_ok",
+       "from": "studio",
+       "at": "2027-01-11 10:00",
+       "text": "Hello Théo, we confirm your place in the sound engineering course, starting March 1. An answer before the 31st?"
+      },
+      {
+       "id": "m_tstras_002",
+       "from": "me",
+       "at": "2027-01-11 10:42",
+       "text": "Hello, thank you!! i'll get back to you very soon"
+      },
+      {
+       "id": "m_tstras_rappel",
+       "from": "studio",
+       "at": "2027-01-21 09:12",
+       "text": "Hello, just a little reminder about your answer 🙂"
+      }
+     ]
+    },
+    {
+     "id": "c_tremy",
+     "participants": [
+      "remy"
+     ],
+     "messages": [
+      {
+       "id": "m_tremy_001",
+       "from": "remy",
+       "at": "2027-01-16 14:30",
+       "text": "indoor soccer on sunday?"
+      },
+      {
+       "id": "m_tremy_002",
+       "from": "me",
+       "at": "2027-01-16 14:41",
+       "text": "i'm shoveling my aunt out"
+      },
+      {
+       "id": "m_tremy_003",
+       "from": "remy",
+       "at": "2027-01-16 14:42",
+       "text": "respect"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "kb01",
+     "contact": "blanche",
+     "direction": "incoming",
+     "at": "2027-01-10 13:05",
+     "durationSeconds": 220
+    },
+    {
+     "id": "kb02",
+     "contact": "lison",
+     "direction": "outgoing",
+     "at": "2027-01-12 18:30",
+     "durationSeconds": 1840
+    },
+    {
+     "id": "kb03",
+     "contact": "martin",
+     "direction": "incoming",
+     "at": "2027-01-16 18:05",
+     "durationSeconds": 90
+    },
+    {
+     "id": "kb04",
+     "contact": "colette",
+     "direction": "incoming",
+     "at": "2027-01-17 10:20",
+     "durationSeconds": 310
+    },
+    {
+     "id": "kb05",
+     "contact": "blanche",
+     "direction": "missed",
+     "at": "2027-01-20 21:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "kb06",
+     "contact": "lison",
+     "direction": "incoming",
+     "at": "2027-01-21 22:10",
+     "durationSeconds": 960
+    },
+    {
+     "id": "kb07",
+     "contact": "fabrice",
+     "direction": "incoming",
+     "at": "2027-01-22 16:35",
+     "durationSeconds": 85
+    },
+    {
+     "id": "k_b_2151",
+     "contact": "blanche",
+     "direction": "incoming",
+     "at": "2027-01-22 21:51",
+     "durationSeconds": 72
+    },
+    {
+     "id": "k_b_2153",
+     "contact": "colette",
+     "direction": "outgoing",
+     "at": "2027-01-22 21:53",
+     "durationSeconds": 48
+    },
+    {
+     "id": "k_b_2154",
+     "contact": "martin",
+     "direction": "outgoing",
+     "at": "2027-01-22 21:54",
+     "durationSeconds": 0
+    },
+    {
+     "id": "kb11",
+     "contact": "lison",
+     "direction": "missed",
+     "at": "2027-01-22 21:58",
+     "durationSeconds": 0
+    },
+    {
+     "id": "kb12",
+     "contact": "colette",
+     "direction": "incoming",
+     "at": "2027-01-23 07:45",
+     "durationSeconds": 190
+    }
+   ],
+   "places": [
+    {
+     "id": "pl_epinal",
+     "name": "Épinal Hospital",
+     "kind": "work",
+     "x": 0.9,
+     "y": 0.2,
+     "latitude": 48.1794,
+     "longitude": 6.4433
+    },
+    {
+     "id": "pl_lison",
+     "name": "Lison's place",
+     "kind": "home",
+     "x": 0.75,
+     "y": 0.3,
+     "latitude": 48.174,
+     "longitude": 6.449
+    },
+    {
+     "id": "pl_theo_salle",
+     "name": "Backstage at the Salle des Tilleuls",
+     "kind": "bar",
+     "x": 0.55,
+     "y": 0.38,
+     "latitude": 48.3037,
+     "longitude": 6.1394
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t_theo",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_b_1",
+       "at": "2027-01-22 17:40",
+       "place": "pl_theo_salle"
+      },
+      {
+       "id": "tp_b_2",
+       "at": "2027-01-22 22:15",
+       "place": "pl_theo_salle"
+      },
+      {
+       "id": "tp_b_3",
+       "at": "2027-01-22 23:20",
+       "place": "pl_epinal"
+      },
+      {
+       "id": "tp_b_4",
+       "at": "2027-01-23 07:30",
+       "place": "pl_epinal"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p_buvette",
+     "takenAt": "2027-01-22 21:38",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Botched selfie at the bar: two cups raised.",
+     "details": "Taken by this phone. Two sleeves: a black concert jacket, a gray cable-knit sweater. Behind them, people standing and paper tablecloths.",
+     "place": "Salle des Tilleuls",
+     "device": "Pixel 7a",
+     "style": "quick"
+    },
+    {
+     "id": "p_clarinette",
+     "takenAt": "2027-01-14 17:50",
+     "source": "camera",
+     "scene": "station",
+     "caption": "The clarinet in its case, on the bus seat.",
+     "details": "A band-aid holds the case's zipper together.",
+     "place": "Épinal–Mirecourt line",
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p_patinoire",
+     "takenAt": "2027-01-16 19:20",
+     "source": "camera",
+     "scene": "club",
+     "caption": "The Épinal ice rink during warm-up.",
+     "details": "Two folded tickets in the foreground.",
+     "place": "Épinal ice rink",
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p_programme",
+     "takenAt": "2027-01-22 17:55",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "The concert program.",
+     "details": "Sent by Fabrice to the woodwinds.",
+     "style": "screenshot",
+     "lines": [
+      "MIRECOURT TOWN BAND",
+      "January concert",
+      "20:30   First half",
+      "21:10   Intermission",
+      "21:30   Shostakovich, finale",
+      "22:10   Bar"
+     ],
+     "from": "fabrice",
+     "receivedAt": "2027-01-22 17:58",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p_b_stras",
+     "takenAt": "2027-01-11 10:50",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the sound course in Strasbourg.",
+     "details": "The deadline is January 31.",
+     "style": "screenshot",
+     "lines": [
+      "Sound technician",
+      "9 months — Strasbourg",
+      "Start: March 1, 2027",
+      "Reply before January 31"
+     ],
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p_b_bus",
+     "takenAt": "2027-01-13 07:12",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: bus times.",
+     "details": "The last one leaves at 18:40.",
+     "style": "screenshot",
+     "lines": [
+      "Mirecourt → Épinal",
+      "07:20   12:35   17:05",
+      "Last departure: 18:40"
+     ],
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p_b_hockey",
+     "takenAt": "2027-01-15 21:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: two hockey tickets.",
+     "details": "Bought by Martin.",
+     "style": "screenshot",
+     "lines": [
+      "Épinal – Gap",
+      "Saturday, January 16, 19:30",
+      "Stand B — 2 seats"
+     ],
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p_b_playlist",
+     "takenAt": "2027-01-18 23:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a playlist.",
+     "details": "Forest and train ambiences.",
+     "style": "screenshot",
+     "lines": [
+      "Sounds for sleeping",
+      "Rain on a roof   1 h 02",
+      "Night train   48 min"
+     ],
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p_b_partition",
+     "takenAt": "2027-01-19 12:12",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A page of sheet music stained with coffee.",
+     "details": "The eight-bar solo is circled in pencil.",
+     "style": "document",
+     "lines": [
+      "Finale — clarinet 2",
+      "bars 112 to 119: SOLO",
+      "BREATHE!!"
+     ],
+     "place": "Mirecourt",
+     "device": "Pixel 7a"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "c_t_gen",
+     "start": "2027-01-21 20:00",
+     "end": "2027-01-21 22:00",
+     "title": "Dress rehearsal",
+     "location": "Salle des Tilleuls"
+    },
+    {
+     "id": "c_t_concert",
+     "start": "2027-01-22 20:30",
+     "end": "2027-01-22 22:10",
+     "title": "CONCERT",
+     "location": "Salle des Tilleuls",
+     "notes": "Black shirt. Spare reeds."
+    },
+    {
+     "id": "c_t_stras",
+     "start": "2027-01-31 23:59",
+     "title": "Answer Strasbourg!!!"
+    },
+    {
+     "id": "c_t_lison",
+     "start": "2027-02-14 20:00",
+     "title": "Lison"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n_t_lettre",
+     "title": "to tell mom",
+     "createdAt": "2027-01-15 23:10",
+     "modifiedAt": "2027-01-21 23:40",
+     "body": "it's not against you\nit's not against grandpa\ni hear the violins but i don't see them\nMartin sees them\n\n(don't start with \"listen\")"
+    },
+    {
+     "id": "n_t_reed",
+     "title": "reeds",
+     "createdAt": "2026-12-10 10:00",
+     "modifiedAt": "2027-01-18 12:00",
+     "body": "strength 3 for the hall\n2.5 at Lison's (neighbors)"
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail_t_stras",
+     "folder": "inbox",
+     "fromName": "Strasbourg sound course",
+     "fromAddress": "admissions@son-strasbourg.fr",
+     "to": "theo.vautrin@posteo.fr",
+     "at": "2027-01-11 09:58",
+     "subject": "Your admission",
+     "body": "Hello Théo,\n\nYou have been accepted. Please confirm before January 31.\n\nThe team"
+    },
+    {
+     "id": "mail_t_harmonie",
+     "folder": "inbox",
+     "fromName": "Mirecourt Town Band",
+     "fromAddress": "bureau@harmonie-mirecourt.fr",
+     "to": "theo.vautrin@posteo.fr",
+     "at": "2027-01-20 08:30",
+     "subject": "Concert: instructions",
+     "body": "Hello everyone,\n\nCall time is 18:00. Nobody leaves the stage between 21:30 and 22:10.\n\nThe committee"
+    }
+   ],
+   "browser": [
+    {
+     "id": "wb01",
+     "at": "2027-01-11 10:52",
+     "kind": "visit",
+     "text": "Sound course",
+     "url": "son-strasbourg.fr/technicien",
+     "summary": "A nine-month course, one studio for every two students."
+    },
+    {
+     "id": "wb02",
+     "at": "2027-01-19 23:05",
+     "kind": "search",
+     "text": "telling your mother bad news"
+    },
+    {
+     "id": "wb03",
+     "at": "2027-01-20 22:15",
+     "kind": "search",
+     "text": "apologizing by text or in person"
+    },
+    {
+     "id": "wb04",
+     "at": "2027-01-23 02:40",
+     "kind": "search",
+     "text": "inhaled smoke waking up how long"
+    },
+    {
+     "id": "wb05",
+     "at": "2027-01-23 02:52",
+     "kind": "visit",
+     "text": "Smoke inhalation",
+     "url": "sante-info.fr/fumees",
+     "summary": "Waking up can take several days. Loved ones can talk to the patient."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv_b1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Rémy Géhin",
+     "body": "dude we're all outside the hospital with our instruments, they won't let us play",
+     "level": "normal",
+     "conversation": "c_tremy",
+     "message": {
+      "id": "m_lv_b1",
+      "from": "remy",
+      "at": "2027-01-23 11:11",
+      "text": "dude we're all outside the hospital with our instruments, they won't let us play"
+     },
+     "opens": "message:m_lv_b1"
+    },
+    {
+     "id": "lv_b2",
+     "afterSeconds": 225,
+     "kind": "message",
+     "app": "messages",
+     "title": "Lison Marchal",
+     "body": "they said yes to ONE clarinet",
+     "level": "normal",
+     "conversation": "c_tlison",
+     "message": {
+      "id": "m_lv_b2",
+      "from": "lison",
+      "at": "2027-01-23 11:13",
+      "text": "they said yes to ONE clarinet"
+     },
+     "opens": "message:m_lv_b2"
+    },
+    {
+     "id": "lv_b3",
+     "afterSeconds": 310,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Strasbourg sound course",
+     "level": "normal",
+     "call": {
+      "id": "k_lv_b3",
+      "contact": "studio",
+      "direction": "missed",
+      "at": "2027-01-23 11:15",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv_b3",
+     "lastsSeconds": 6
+    }
+   ],
+   "id": "dev_theo",
+   "label": "Théo's phone",
+   "model": "Pixel 7a",
+   "wallpaper": "dusk",
+   "batteryPercent": 58,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Théo Vautrin",
+     "phone": "+33 6 58 31 90 44",
+     "relation": "Me",
+     "avatarHue": 0.55,
+     "email": "theo.vautrin@posteo.fr",
+     "birthday": "11/08/2000",
+     "isOwner": true
+    },
+    {
+     "id": "blanche",
+     "name": "Mom",
+     "phone": "+33 6 74 20 18 53",
+     "relation": "",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "martin",
+     "name": "Martin Aubel",
+     "phone": "+33 6 43 77 12 09",
+     "relation": "the big brother i never had",
+     "avatarHue": 0.32
+    },
+    {
+     "id": "colette",
+     "name": "Colette Vautrin",
+     "phone": "+33 6 21 05 64 38",
+     "relation": "Auntie",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "lison",
+     "name": "Lison Marchal",
+     "phone": "+33 6 95 40 27 13",
+     "relation": "💛",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "fabrice",
+     "name": "Fabrice Claudel",
+     "phone": "+33 6 12 66 09 51",
+     "relation": "Band director",
+     "avatarHue": 0.22
+    },
+    {
+     "id": "lison2",
+     "name": "Bérénice Humbert",
+     "phone": "+33 6 33 82 47 60",
+     "relation": "Clarinet",
+     "avatarHue": 0.66
+    },
+    {
+     "id": "remy",
+     "name": "Rémy Géhin",
+     "phone": "+33 6 71 19 38 24",
+     "relation": "Sax",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "studio",
+     "name": "Strasbourg sound course",
+     "phone": "+33 3 88 41 20 07",
+     "relation": "",
+     "avatarHue": 0.8
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_martin",
+   "contact": "martin",
+   "role": "Violin maker employed at the workshop",
+   "age": 34,
+   "address": "Mirecourt — rue Basse",
+   "statement": "\"I was at the concert all evening. At 21:40, I was at the bar with Théo, there's a photo. I heard everything from him.\"",
+   "verdict": "Martin Aubel set fire to the workshop he believed was empty, so that no one would discover the violin he had broken. Then he set the clock on Théo's phone back forty minutes, just long enough for a photo."
+  },
+  {
+   "id": "s_theo",
+   "contact": "theo",
+   "role": "Blanche's son, clarinetist",
+   "age": 26,
+   "address": "Mirecourt and Épinal",
+   "statement": "\"I played the whole concert. It was a phone call that told me. I didn't understand a word of what they were saying.\"",
+   "verdict": "Théo had nothing to do with it. At 21:41, he was on stage, in front of the whole hall. If his phone says he was told at 21:51, it's because its clock was forty minutes slow.",
+   "alibi": "At 21:41, Colette's phone photographs him on stage, in the second row on the left.",
+   "alibiEvidence": "e_stage",
+   "trap": "\"Let it burn, your workshop.\" And a call logged at 21:51, one minute before the fire department was called. But that time was wrong."
+  },
+  {
+   "id": "s_didier",
+   "contact": "didier",
+   "role": "Landlord",
+   "age": 61,
+   "address": "Mirecourt — faubourg Saint-Vincent",
+   "statement": "\"I was at the concert, in the front row. I saw nothing, heard nothing. That building is mostly trouble.\"",
+   "verdict": "Didier Grosjean wanted to sell the building empty and refused to replace the wiring. But at the time of the fire, he was asleep in the front row.",
+   "alibi": "At 21:43, he was asleep in the front row, next to Colette, who wrote it down on the spot.",
+   "alibiEvidence": "e_didier_alibi",
+   "trap": "He had everything to gain from an empty building, and he had written that it would \"end badly\"."
+  },
+  {
+   "id": "s_hortense",
+   "contact": "hortense",
+   "role": "Violinist, owner of the 1768 violin",
+   "age": 47,
+   "address": "Paris 16th",
+   "statement": "\"I was due to pick up my violin on Saturday at 10. On Friday night, I was on a train.\"",
+   "verdict": "Hortense de Rosny threatened Blanche in writing and through her lawyer. But that night, her train never left Nancy, and she wanted that violin intact.",
+   "alibi": "At 21:43, she photographs a platform at Nancy station: the photo comes from her phone, fifty kilometers away.",
+   "alibiEvidence": "e_hortense_alibi",
+   "trap": "\"You will regret it\", the day before the fire. She meant a lawsuit."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e_buvette",
+   "title": "The photo at the bar",
+   "importance": "key",
+   "suspects": [
+    "s_martin"
+   ],
+   "refs": [
+    "photo:p_buvette"
+   ],
+   "meaning": "The photo is marked 21:38. But the bar only opened at 22:10, and Théo sent it at 22:21: it was taken much later, by a phone that wasn't on time."
+  },
+  {
+   "id": "e_stage",
+   "title": "Théo on stage at 21:41",
+   "importance": "key",
+   "suspects": [
+    "s_martin",
+    "s_theo"
+   ],
+   "refs": [
+    "photo:p_scene",
+    "message:m_colette_2141"
+   ],
+   "meaning": "At 21:41, Colette's phone photographs Théo in the middle of the concert. He couldn't have been raising a cup with Martin three minutes earlier.",
+   "anyOf": true
+  },
+  {
+   "id": "e_two_calls",
+   "title": "One call, two times",
+   "importance": "key",
+   "suspects": [
+    "s_martin",
+    "s_theo"
+   ],
+   "refs": [
+    "call:k_a_2231",
+    "call:k_b_2151"
+   ],
+   "meaning": "One minute twelve, in both phones. 22:31 on Blanche's, 21:51 on Théo's: that night, Théo's clock was 40 minutes slow."
+  },
+  {
+   "id": "e_violin",
+   "title": "What can't be fixed",
+   "importance": "key",
+   "suspects": [
+    "s_martin"
+   ],
+   "refs": [
+    "draft:d_martin",
+    "message:m_tmartin_connerie"
+   ],
+   "meaning": "On January 9, Martin dropped Mrs. de Rosny's violin. Blanche discovered it at 21:36, and was already writing to him that they'd find a solution.",
+   "anyOf": true
+  },
+  {
+   "id": "e_clock",
+   "title": "The clock reset at midnight",
+   "importance": "supporting",
+   "suspects": [
+    "s_martin"
+   ],
+   "refs": [
+    "message:m_tlison_0012",
+    "message:m_tlison_0015"
+   ],
+   "meaning": "Théo never touched the time on his phone. Someone did it for him, just long enough for a photo.",
+   "anyOf": true
+  },
+  {
+   "id": "e_seat",
+   "title": "The empty seat",
+   "importance": "supporting",
+   "suspects": [
+    "s_martin"
+   ],
+   "refs": [
+    "message:m_colette_2134"
+   ],
+   "meaning": "At 21:34, Martin isn't back in his seat. His coat is."
+  },
+  {
+   "id": "e_programme",
+   "title": "When the bar opened",
+   "importance": "supporting",
+   "suspects": [
+    "s_martin"
+   ],
+   "refs": [
+    "photo:p_programme",
+    "message:m_tharmo_buvette"
+   ],
+   "meaning": "The bar opened at 22:10, after the finale. Nobody was drinking there at 21:38.",
+   "anyOf": true
+  },
+  {
+   "id": "e_didier_alibi",
+   "title": "Colette's neighbor",
+   "importance": "supporting",
+   "suspects": [
+    "s_didier"
+   ],
+   "refs": [
+    "message:m_colette_2143"
+   ],
+   "meaning": "At 21:43, Didier Grosjean was asleep in the front row, next to Colette."
+  },
+  {
+   "id": "e_hortense_alibi",
+   "title": "Stuck in Nancy",
+   "importance": "supporting",
+   "suspects": [
+    "s_hortense"
+   ],
+   "refs": [
+    "photo:p_nancy",
+    "message:m_hortense_2144"
+   ],
+   "meaning": "At 21:43, Hortense de Rosny is on a platform in Nancy, fifty kilometers away.",
+   "anyOf": true
+  },
+  {
+   "id": "f_theo_brule",
+   "title": "\"Let it burn, your workshop\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_theo"
+   ],
+   "refs": [
+    "message:m_theo_brule",
+    "message:m_tmaman_brule"
+   ],
+   "meaning": "Words said too fast on a Wednesday night. He regretted them half an hour later.",
+   "anyOf": true
+  },
+  {
+   "id": "f_theo_savait",
+   "title": "He knew before the firefighters?",
+   "importance": "falseLead",
+   "suspects": [
+    "s_theo"
+   ],
+   "refs": [
+    "call:k_b_2151",
+    "call:k_b_2153"
+   ],
+   "meaning": "His phone says 21:51, the fire department was called at 21:52. Théo didn't know anything in advance: his clock was slow.",
+   "anyOf": true
+  },
+  {
+   "id": "f_didier",
+   "title": "\"It'll end badly one day\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_didier"
+   ],
+   "refs": [
+    "message:m_didier_menace",
+    "mail:mail_promoteur"
+   ],
+   "meaning": "He wanted to sell the building empty, and not pay the electrician. He didn't set it on fire.",
+   "anyOf": true
+  },
+  {
+   "id": "f_hortense",
+   "title": "\"You will regret it\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_hortense"
+   ],
+   "refs": [
+    "message:m_hortense_menace",
+    "mail:mail_avocat"
+   ],
+   "meaning": "She meant her lawyer. That violin is the last thing she would have wanted to see burn.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Everything happens on Friday 22, between intermission and midnight. Look at that evening in both phones: photos, calls, messages.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "A call leaves a line in both phones. Find the same call on both sides, and compare the time.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "That night, one of the phones was slow: its photos and calls are off by forty minutes. Which alibi depends on that phone alone?",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e_buvette",
+  "e_stage",
+  "e_two_calls",
+  "e_violin"
+ ],
+ "solution": {
+  "culprit": "s_martin",
+  "headline": "Martin Aubel set the fire to hide a broken violin.",
+  "summary": "His alibi hung on a photo. The photo hung on a clock. And the clock was forty minutes slow.",
+  "reveal": [
+   {
+    "at": "2027-01-09 23:24",
+    "text": "\"i screwed up. the kind of thing that can't be fixed\"",
+    "evidence": "e_violin"
+   },
+   {
+    "at": "2027-01-22 21:21",
+    "text": "Blanche arrives at the workshop to check the violin. Only her sister knows"
+   },
+   {
+    "at": "2027-01-22 21:34",
+    "text": "Martin's seat is empty, his coat is still there",
+    "evidence": "e_seat"
+   },
+   {
+    "at": "2027-01-22 21:36",
+    "text": "Blanche opens the case. She starts a message: \"we'll find a solution\"",
+    "evidence": "e_violin"
+   },
+   {
+    "at": "2027-01-22 21:41",
+    "text": "Théo is on stage, in the middle of the finale",
+    "evidence": "e_stage"
+   },
+   {
+    "at": "2027-01-22 22:18",
+    "text": "Martin takes a photo with Théo's phone. It's marked 21:38",
+    "evidence": "e_buvette"
+   },
+   {
+    "at": "2027-01-22 22:31",
+    "text": "The same call: 22:31 in one phone, 21:51 in the other",
+    "evidence": "e_two_calls"
+   },
+   {
+    "at": "2027-01-23 00:12",
+    "text": "Théo sets his phone back to the right time, without understanding",
+    "evidence": "e_clock"
+   }
+  ],
+  "story": [
+   "On January 9, alone in the workshop, Martin drops Mrs. de Rosny's violin. The body splits open. He puts the case away in the storeroom and tells no one, except halfway, Théo, one night when he can't sleep.",
+   "The date is getting closer. Mrs. de Rosny is coming on Saturday at 10. Martin can neither repair nor confess. On Friday, the whole town is at the concert: he leaves at intermission, crosses the snow, switches the glue pot back on and spills the alcohol. It's 21:40. As far as he knows, the workshop is empty.",
+   "It isn't. Blanche has gone up to the storeroom to see the violin. She has opened the case. She isn't angry: she's writing to him that violins break, and that they'll find a solution.",
+   "Martin returns to the hall after the finale. He borrows Théo's phone for a photo, sets the time back forty minutes, and smiles. The photo will say 21:38. He forgets to put the time right. Half an hour later, Odile calls Théo with Blanche's phone: 22:31 on one side, 21:51 on the other.",
+   "Thanks to your investigation, the alibi collapses. Blanche wakes up on Monday. She asks for Théo first, then for Martin. In her calendar, on Sunday at noon, there was a lunch: she wanted to offer him the workshop."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_martin",
+   "opening": {
+    "gesture": "He keeps his hands flat on the table.",
+    "text": "I'll answer you, of course. But quickly, if we can. Théo is all alone in that hallway."
+   },
+   "statements": [
+    {
+     "id": "s_martin_1",
+     "statement": {
+      "gesture": "He speaks quietly, without hesitating.",
+      "text": "At 21:40, I was at the bar with Théo. There's a photo, you've seen it."
+     },
+     "pieces": [
+      "photo:p_buvette",
+      "photoInfo:p_buvette",
+      "photo:p_scene",
+      "photoInfo:p_scene",
+      "message:m_colette_2141",
+      "photo:p_programme",
+      "photoInfo:p_programme",
+      "message:m_tharmo_buvette",
+      "message:m_tharmo_2221",
+      "call:k_a_2231",
+      "call:k_b_2151",
+      "call:k_b_2153",
+      "message:m_tlison_0012",
+      "message:m_tlison_0015",
+      "mail:mail_t_harmonie"
+     ],
+     "reaction": {
+      "gesture": "He looks at the exhibit longer than he needs to.",
+      "text": "Maybe it was a little later. I didn't look at the time. Why would I have looked at the time?"
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "There. I was with Théo."
+     },
+     "unchallenged": {
+      "gesture": "He waits for the next question.",
+      "text": "We raised a cup. It was a lovely evening, up to then."
+     }
+    },
+    {
+     "id": "s_martin_2",
+     "statement": {
+      "gesture": "He rubs his thumb, stained with varnish.",
+      "text": "I didn't leave the hall. I was in the front row, with Colette."
+     },
+     "pieces": [
+      "message:m_colette_2134",
+      "track:t_blanche",
+      "message:m_colette_2112"
+     ],
+     "reaction": {
+      "gesture": "He searches for words.",
+      "text": "I got some air at intermission. I was suffocating. It happens, doesn't it, feeling suffocated?"
+     },
+     "otherwise": {
+      "gesture": "His shoulders drop.",
+      "text": "Ask Colette. She had her honey drops."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the door.",
+      "text": "The hall was packed."
+     }
+    },
+    {
+     "id": "s_martin_3",
+     "statement": {
+      "gesture": "He almost smiles.",
+      "text": "At the workshop, everything was fine. Blanche and I never had a cross word."
+     },
+     "pieces": [
+      "draft:d_martin",
+      "message:m_tmartin_connerie",
+      "message:m_tmartin_a",
+      "message:m_tmartin_promets",
+      "message:m_martin_1901",
+      "calendar:c_rosny",
+      "mail:mail_out_rosny",
+      "note:n_reprise",
+      "calendar:c_diner",
+      "message:m_colette_reprise"
+     ],
+     "reaction": {
+      "gesture": "He doesn't touch the exhibit.",
+      "text": "Eleven years. Do you know what it's like, eleven years of being afraid to disappoint her? She's the one who wrote that?"
+     },
+     "otherwise": {
+      "gesture": "He relaxes a little.",
+      "text": "You see. Eleven years, not one argument."
+     },
+     "unchallenged": {
+      "gesture": "He lowers his voice.",
+      "text": "She taught me everything. I owe her everything."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He takes his hands off the table.",
+    "text": "I'd like a lawyer. Sorry. I don't want to talk anymore."
+   },
+   "closing": {
+    "gesture": "He gets up, then sits back down.",
+    "text": "Is she in pain? Just tell me if she's in pain."
+   },
+   "afterwards": {
+    "full": "After the verdict, Martin told everything: the violin dropped on January 9, the glue pot, Théo's clock. He kept repeating that he thought the workshop was empty.",
+    "partial": "After the verdict, Martin admitted the violin and the photo. About the fire, he only says he thought the workshop was empty.",
+    "silent": "Martin said nothing. He asked for a letter to be given to Blanche, sealed."
+   }
+  },
+  {
+   "suspect": "s_theo",
+   "opening": {
+    "gesture": "He's still wearing his concert shirt, stained with coffee.",
+    "text": "Go ahead. I've been asking myself the same questions since last night anyway."
+   },
+   "statements": [
+    {
+     "id": "s_theo_1",
+     "statement": {
+      "gesture": "He pulls on his sleeves.",
+      "text": "I played the whole concert. I didn't know a thing until the phone rang."
+     },
+     "pieces": [
+      "call:k_b_2151",
+      "call:k_b_2153",
+      "call:k_a_2231",
+      "message:m_tlison_0012",
+      "message:m_odile_0040",
+      "message:m_odile_2153"
+     ],
+     "reaction": {
+      "gesture": "He reads the time twice.",
+      "text": "But that's impossible. At that time I was playing! My phone's been acting up since yesterday, I set it back to the right time during the night."
+     },
+     "otherwise": {
+      "gesture": "He breathes out.",
+      "text": "Yeah. Right. I played, that's all."
+     },
+     "unchallenged": {
+      "gesture": "He stares at his shoes.",
+      "text": "I ran through the snow in my shirt."
+     }
+    },
+    {
+     "id": "s_theo_2",
+     "statement": {
+      "gesture": "He answers too fast.",
+      "text": "Things were fine with my mom. We bicker, like everybody."
+     },
+     "pieces": [
+      "message:m_theo_brule",
+      "message:m_tmaman_brule",
+      "message:m_tlison_moche",
+      "message:m_theo_mechant",
+      "note:n_t_lettre"
+     ],
+     "reaction": {
+      "gesture": "His voice cracks.",
+      "text": "I wrote that. Let it burn. You think I don't think about it every five minutes?"
+     },
+     "otherwise": {
+      "gesture": "He lifts one shoulder.",
+      "text": "Bickering. That's what I said."
+     },
+     "unchallenged": {
+      "gesture": "He bites his cheek.",
+      "text": "She'd done some ironing, to come."
+     }
+    },
+    {
+     "id": "s_theo_3",
+     "statement": {
+      "gesture": "He looks away.",
+      "text": "We weren't talking about the workshop anymore. It was settled."
+     },
+     "pieces": [
+      "mail:mail_t_stras",
+      "photo:p_b_stras",
+      "photoInfo:p_b_stras",
+      "message:m_tstras_ok",
+      "message:m_tstras_rappel",
+      "calendar:c_t_stras",
+      "message:m_tlison_sait",
+      "browser:wb01"
+     ],
+     "reaction": {
+      "gesture": "He lets out a sad little laugh.",
+      "text": "Strasbourg. I didn't even dare tell her that in my head I'd already said yes. That's my big secret."
+     },
+     "otherwise": {
+      "gesture": "He sits up.",
+      "text": "You see. Settled."
+     },
+     "unchallenged": {
+      "gesture": "He plays with a button.",
+      "text": "To each their own trade."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He crosses his arms.",
+    "text": "Stop. I'm calling my aunt, she knows a lawyer."
+   },
+   "closing": {
+    "gesture": "He wipes his eyes with his sleeve.",
+    "text": "Can I go back? She's going to wake up and nobody will be there."
+   },
+   "afterwards": {
+    "full": "Théo said it all: the fight, Strasbourg, and those words he wishes he could take back. As for the rest of his evening, three hundred people heard it.",
+    "partial": "Théo talked about the fight with his mother, not about Strasbourg. He wanted to tell her first.",
+    "silent": "Théo went quiet. He was only afraid that his words would be read back to him in front of his mother."
+   }
+  },
+  {
+   "suspect": "s_didier",
+   "opening": {
+    "gesture": "He puts his cap on the table, nice and flat.",
+    "text": "I put on my clean jacket. Go on, let's get it over with."
+   },
+   "statements": [
+    {
+     "id": "s_didier_1",
+     "statement": {
+      "gesture": "He counts on his fingers.",
+      "text": "That building, I rent it out, I get my rent, that's about as much as I bother with it."
+     },
+     "pieces": [
+      "mail:mail_promoteur",
+      "message:m_didier_promo",
+      "message:m_colette_grosjean",
+      "calendar:c_bail"
+     ],
+     "reaction": {
+      "gesture": "He puts his cap back on, takes it off.",
+      "text": "Fine. The developer made me an offer. Empty, it's worth double. I've got a right to sell what's mine, don't I?"
+     },
+     "otherwise": {
+      "gesture": "He pats the table.",
+      "text": "A landlord, that's all. Nothing more."
+     },
+     "unchallenged": {
+      "gesture": "He shrugs.",
+      "text": "The rent comes in, that's it."
+     }
+    },
+    {
+     "id": "s_didier_2",
+     "statement": {
+      "gesture": "He frowns.",
+      "text": "The wiring, nobody ever told me anything. I don't live in the walls."
+     },
+     "pieces": [
+      "message:m_didier_menace",
+      "message:m_didier_tableau"
+     ],
+     "reaction": {
+      "gesture": "He turns red.",
+      "text": "Eight thousand euros! Have you got that lying around? I said it'd end badly, I didn't say I wanted it to end badly!"
+     },
+     "otherwise": {
+      "gesture": "He leans back in his chair.",
+      "text": "Well, there you go. You can't know everything."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the ceiling.",
+      "text": "It's old, around here, everything's old."
+     }
+    },
+    {
+     "id": "s_didier_3",
+     "statement": {
+      "gesture": "He puffs out his chest.",
+      "text": "I listened to that concert from start to finish. I love classical."
+     },
+     "pieces": [
+      "message:m_colette_2143",
+      "message:m_colette_2134"
+     ],
+     "reaction": {
+      "gesture": "He shrinks a little.",
+      "text": "I closed my eyes. Ten minutes. I get up at four to go fishing. Don't go telling the band."
+     },
+     "otherwise": {
+      "gesture": "He smiles, pleased with himself.",
+      "text": "Very nice. The man with the drumsticks, especially."
+     },
+     "unchallenged": {
+      "gesture": "He hums something.",
+      "text": "It was Russian, I think."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He picks his cap back up.",
+    "text": "That's enough. My son-in-law's a lawyer in Vittel, take it up with him."
+   },
+   "closing": {
+    "gesture": "He turns his cap around in his hands.",
+    "text": "I never liked her, Blanche. But she paid. And she said good morning."
+   },
+   "afterwards": {
+    "full": "Didier admitted everything: the developer's offer, the electrical panel never replaced, and the nap in the front row. The nap is what bothered him most.",
+    "partial": "Didier admitted the developer's offer. As for the wiring, he says he was going to see to it in the spring.",
+    "silent": "Didier said nothing more. The next day, he called in an electrician. Too late, and he knew it."
+   }
+  },
+  {
+   "suspect": "s_hortense",
+   "opening": {
+    "gesture": "She sets a violin case down in front of her, empty.",
+    "text": "I am to play in Brussels tomorrow. On what, I have no idea. I am listening."
+   },
+   "statements": [
+    {
+     "id": "s_hortense_1",
+     "statement": {
+      "gesture": "She answers in an even tone.",
+      "text": "My exchanges with Ms. Vautrin have always been courteous."
+     },
+     "pieces": [
+      "message:m_hortense_menace",
+      "mail:mail_avocat",
+      "message:m_hortense_dates"
+     ],
+     "reaction": {
+      "gesture": "She opens the case, closes it again.",
+      "text": "I was harsh. Three dates, three excuses. I wrote that on a train, in anger."
+     },
+     "otherwise": {
+      "gesture": "She bows her head.",
+      "text": "Courteous, I maintain."
+     },
+     "unchallenged": {
+      "gesture": "She adjusts her sleeve.",
+      "text": "Demanding, but courteous."
+     }
+    },
+    {
+     "id": "s_hortense_2",
+     "statement": {
+      "gesture": "She doesn't blink.",
+      "text": "Last night, I was on my way. I was due in Mirecourt around ten."
+     },
+     "pieces": [
+      "photo:p_nancy",
+      "photoInfo:p_nancy",
+      "message:m_hortense_2144",
+      "mail:mail_out_rosny"
+     ],
+     "reaction": {
+      "gesture": "She sighs.",
+      "text": "I never got there. I slept on a station bench, in Nancy, with an empty case for a pillow. So much for the grand lady."
+     },
+     "otherwise": {
+      "gesture": "She checks a folded ticket.",
+      "text": "So you have nothing against a train journey."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the snow through the window.",
+      "text": "The trains in this region are an ordeal."
+     }
+    },
+    {
+     "id": "s_hortense_3",
+     "statement": {
+      "gesture": "She strokes the lid.",
+      "text": "This violin has been in my family since 1911. It has no price."
+     },
+     "pieces": [
+      "photo:p_violon",
+      "photoInfo:p_violon",
+      "message:m_hortense_1911",
+      "mail:mail_assurance"
+     ],
+     "reaction": {
+      "gesture": "She takes her time to answer.",
+      "text": "It has one. I was going to sell it in the spring. I can no longer afford to keep it, and nobody in my quartet knows."
+     },
+     "otherwise": {
+      "gesture": "She lifts her chin.",
+      "text": "No price. You can see it for yourself."
+     },
+     "unchallenged": {
+      "gesture": "She rests her hand on the case.",
+      "text": "My great-grandfather went through two wars with it."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She snaps the case shut.",
+    "text": "My lawyer will answer you. He is used to writing."
+   },
+   "closing": {
+    "gesture": "She stands up, holding the case against her.",
+    "text": "She had repaired it, you know. I saw the photo. It was magnificent work."
+   },
+   "afterwards": {
+    "full": "Hortense said it all: her anger, her night on a bench in Nancy, and that violin she could no longer afford to keep.",
+    "partial": "Hortense admitted her threats. She didn't say why that violin worried her so much.",
+    "silent": "Hortense let her lawyer do the talking. She left with her empty case under her arm."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Théo",
+    "text": "she woke up. she asked if i breathed in the right places. YES MOM"
+   },
+   {
+    "kind": "press",
+    "from": "La Plaine des Vosges",
+    "title": "Vautrin workshop: someone close to the family charged",
+    "text": "A 1768 violin, broken and kept quiet, is said to be behind the fire. The violin-making school is lending Blanche V. a room."
+   },
+   {
+    "kind": "message",
+    "from": "Colette",
+    "text": "She read her draft, the one she didn't finish. She asked me for a pen. I think she's finishing it."
+   },
+   {
+    "kind": "message",
+    "from": "Blanche",
+    "text": "Strasbourg isn't that far. I looked at the trains."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "La Plaine des Vosges",
+    "title": "Mirecourt fire: a close friend's silence",
+    "text": "The man charged hasn't said a word. Blanche V., 58, came out of her coma on Monday."
+   },
+   {
+    "kind": "message",
+    "from": "Colette",
+    "text": "He left her a letter. She put it on the nightstand. She says she'll open it when her throat hurts less."
+   },
+   {
+    "kind": "message",
+    "from": "Théo",
+    "text": "i keep trying to figure out when i should have pushed. he almost told me everything"
+   },
+   {
+    "kind": "message",
+    "from": "Blanche",
+    "text": "I wish he had told me. I would have scolded him, and then we would have glued it."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "La Plaine des Vosges",
+    "title": "Fire: suspect released",
+    "text": "The person questioned since Saturday has gone home. The police have asked for the concert program again."
+   },
+   {
+    "kind": "message",
+    "from": "Colette",
+    "text": "It wasn't the right person. I set my watch this morning, I don't know why, it gave me a chill."
+   },
+   {
+    "kind": "message",
+    "from": "Mrs. de Rosny",
+    "text": "I played in Brussels on a borrowed violin. I thought of her at every bar. Find them."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Mirecourt police",
+    "text": "Both phones are going to the lab in Nancy. Results within three weeks."
+   },
+   {
+    "kind": "message",
+    "from": "Théo",
+    "text": "they lent me an old phone. at least this one's on time"
+   },
+   {
+    "kind": "press",
+    "from": "La Plaine des Vosges",
+    "title": "Who knew Blanche V. was at the workshop?",
+    "text": "Three hundred people at the concert, and one empty seat in the front row. Maybe two."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_006_ok",
+   "text": "It's Lacaze. She opened her eyes, and she asked what time it was. I looked at my watch twice before answering."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_006_ko",
+   "text": "It's Lacaze. I've got the two phones in front of me, side by side. Something doesn't add up. Come and see."
+  }
+ }
+}
