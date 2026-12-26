@@ -426,7 +426,7 @@ private struct ChoiceSlip: View {
         .tilt("choice." + choice.id, range: 1)
         .opacity(picked == nil || chosen ? 1 : 0)
         .animation(.easeOut(duration: 0.2), value: picked)
-        .accessibilityLabel(Text(choice.silent ? L10n.t("story.choice.silence") : "\(prefix) : \(choice.text)"))
+        .accessibilityLabel(Text(choice.silent ? L10n.t("story.choice.silence") : "\(prefix)\(L10n.colon)\(choice.text)"))
         .accessibilityAddTraits(chosen ? .isSelected : [])
         .accessibilityIdentifier("story.choice.\(choice.id)")
     }

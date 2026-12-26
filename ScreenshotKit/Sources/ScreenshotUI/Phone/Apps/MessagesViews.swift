@@ -155,7 +155,7 @@ struct ConversationRow: View {
     private var preview: String {
         guard let last = summary.last else { return "" }
         if last.state == .removedBySender { return L10n.t("messages.removed") }
-        let prefix = summary.conversation.isGroup ? "\(game.name(of: last.message.from).split(separator: " ").first ?? "") : " : ""
+        let prefix = summary.conversation.isGroup ? "\(game.name(of: last.message.from).split(separator: " ").first ?? "")\(L10n.colon)" : ""
         return prefix + MessageText.shown(last.message, in: game)
     }
 }
@@ -576,7 +576,7 @@ struct MessageBubble: View {
             // A voice message keeps its own play button; any other bubble reads as one element.
             .accessibilityElement(children: message.voice == nil ? .combine : .contain)
             // A message removed by its sender reads as removed: its text stays hidden until recovered.
-            .accessibilityLabel(Text("\(session.game.name(of: message.from)), \(PhoneFormat.time(message.at)) : \(visible.state == .removedBySender ? L10n.t("messages.removed") : spokenText(message))"))
+            .accessibilityLabel(Text("\(session.game.name(of: message.from)), \(PhoneFormat.time(message.at))\(L10n.colon)\(visible.state == .removedBySender ? L10n.t("messages.removed") : spokenText(message))"))
             .accessibilityIdentifier("message.\(message.id)")
             .overlay {
                 if spotlight { CoachRing(radius: Theme.Radius.bubble) }
