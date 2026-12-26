@@ -43,7 +43,7 @@ def done():
     return o
 def create(i):
     return buf.gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ...on PostActionSuccess{post{id status dueAt channelService text}} ...on MutationError{message}}}',{'i':i})['createPost']
-HOURS={'tiktok':(8,19),'instagram':(8,19),'youtube':(19,)}   # YouTube takes one post a day through Buffer
+HOURS={'tiktok':(8,19),'instagram':(8,19),'youtube':()}   # YouTube: one post per 24 h through Buffer, so each one 24 h 03 after the last
 def slots(first,n,hours=(8,19)):
     """Paris time."""
     d=first.astimezone(P).date(); o=[]
@@ -53,6 +53,9 @@ def slots(first,n,hours=(8,19)):
             if t>first+D.timedelta(minutes=10) and len(o)<n: o.append(t)
         d+=D.timedelta(days=1)
     return o
+def when(s,now,last,n):
+    if HOURS[s]: return slots(max(now,(last or now)+D.timedelta(minutes=1)),n,HOURS[s])
+    f=last+D.timedelta(hours=24,minutes=3) if last else now+D.timedelta(minutes=5); f=max(f,now+D.timedelta(minutes=5)); return [f+k*D.timedelta(hours=24,minutes=3) for k in range(n)]
 def queue(per=10):
     """Each network follows the plan in order, on its own calendar."""
     link=online()
@@ -60,11 +63,10 @@ def queue(per=10):
     now=D.datetime.now(P); O=done()
     for s in HOURS:
         mine={k.split('/')[0]:x for k,x in O.items() if k.endswith('/'+s)}; last=max([d for _,d in mine.values()] or [now])
-        if len(HOURS[s])==1 and last.date()>=now.date(): last=last.replace(hour=23,minute=0)   # one a day
         todo=[v for v in PLAN if v['id'] not in mine][:max(0,per-sum(st=='scheduled' for st,_ in mine.values()))]
         miss=[v for v in todo if name(v) not in ideas()]
         if miss: raise SystemExit(f"{[name(v) for v in miss]} n'est pas dans Buffer")
-        for v,due in zip(todo,slots(max(now,last+D.timedelta(minutes=1)),len(todo),HOURS[s])):
+        for v,due in zip(todo,when(s,now,last if mine else None,len(todo))):
             r=create(inp(v,s,due,link=link)); print(v['id'],s,due.strftime('%d/%m %H:%M') if r['__typename']=='PostActionSuccess' else f'ÉCHEC {r}')
 if __name__=='__main__':
     c=sys.argv[1]
