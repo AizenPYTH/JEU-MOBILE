@@ -67,35 +67,34 @@ struct PhoneView: View {
             }
             .zIndex(2)
 
-            if let banner = session.banner {
-                if banner.level == .urgent {
-                    Theme.Colors.scrim
-                        .onTapGesture { session.dismissBanner() }
-                        .transition(.opacity)
-                        .zIndex(3)
-                }
-                NotificationBanner(notification: banner, session: session)
-                    .padding(.horizontal, 10)
-                    .padding(.top, statusBar + Theme.Spacing.s2)
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
-                    .zIndex(4)
-            } else if let signal = session.signal {
-                SignalBanner(signal: signal, session: session)
-                    .padding(.horizontal, 10)
-                    .padding(.top, statusBar + Theme.Spacing.s2)
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
-                    .zIndex(4)
+            if session.banner?.level == .urgent {
+                Theme.Colors.scrim
+                    .onTapGesture { session.dismissBanner() }
+                    .transition(.opacity)
+                    .zIndex(3)
             }
 
-            // Short confirmations (« Retirée du dossier »…): a taped paper label at the top, under
-            // the status bar.
-            if let toast = session.toast {
-                ToastView(toast: toast)
-                    .padding(.top, statusBar + Theme.Spacing.s3)
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
-                    .allowsHitTesting(false)
-                    .zIndex(5)
+            // One column, so that a short confirmation goes under a notification, never over it.
+            VStack(spacing: Theme.Spacing.s3) {
+                if let banner = session.banner {
+                    NotificationBanner(notification: banner, session: session)
+                        .padding(.horizontal, 10)
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                } else if let signal = session.signal {
+                    SignalBanner(signal: signal, session: session)
+                        .padding(.horizontal, 10)
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                }
+                // Short confirmations (« Retirée du dossier »…): a taped paper label at the top, under
+                // the status bar.
+                if let toast = session.toast {
+                    ToastView(toast: toast)
+                        .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
+                        .allowsHitTesting(false)
+                }
             }
+            .padding(.top, statusBar + Theme.Spacing.s2)
+            .zIndex(4)
 
             // Back from the background (or the pause sheet): « En pause » until the first tap.
             if session.isPaused {

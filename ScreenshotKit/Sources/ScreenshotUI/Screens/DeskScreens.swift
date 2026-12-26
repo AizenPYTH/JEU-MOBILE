@@ -112,9 +112,10 @@ struct LeaderLine: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    labelText
+                    // The dots give way first: a word is never cut to leave them room.
+                    labelText.layoutPriority(1)
                     DottedLeader()
-                    valueText
+                    valueText.layoutPriority(1)
                 }
             }
         }
