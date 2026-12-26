@@ -22,7 +22,7 @@ struct LocationView: View {
                 }
             }
             .overlay(alignment: .topLeading) {
-                VStack(alignment: .leading, spacing: Theme.Spacing.s2) {
+                HStack(spacing: Theme.Spacing.s2) {
                     Label(L10n.f("n.places", known.count), systemImage: "mappin")
                         .modifier(MapTag())
                     if hasRealMap, let scene = session.caseFile.dossier, scene.latitude != nil {

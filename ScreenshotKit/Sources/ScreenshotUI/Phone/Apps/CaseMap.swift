@@ -21,10 +21,27 @@ struct CaseMap: View {
 
     let markers: [Marker]
     /// The route of an open track, in time order.
-    var route: [CLLocationCoordinate2D] = []
+    let route: [CLLocationCoordinate2D]
     /// The phone's last known position.
-    var me: CLLocationCoordinate2D? = nil
-    @State private var position: MapCameraPosition = .automatic
+    let me: CLLocationCoordinate2D?
+    @State private var position: MapCameraPosition
+
+    init(markers: [Marker], route: [CLLocationCoordinate2D] = [], me: CLLocationCoordinate2D? = nil) {
+        self.markers = markers
+        self.route = route
+        self.me = me
+        _position = State(initialValue: Self.framing(markers.map(\.coordinate) + route))
+    }
+
+    /// Every pin in view, with room above them: a pin stands on its place, and the labels are at the top.
+    private static func framing(_ points: [CLLocationCoordinate2D]) -> MapCameraPosition {
+        guard let south = points.map(\.latitude).min(), let north = points.map(\.latitude).max(),
+              let west = points.map(\.longitude).min(), let east = points.map(\.longitude).max() else { return .automatic }
+        let height = max(north - south, 0.012), width = max(east - west, 0.012)
+        return .region(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: (north + south) / 2 + height * 0.3, longitude: (west + east) / 2),
+            span: MKCoordinateSpan(latitudeDelta: height * 2, longitudeDelta: width * 1.35)))
+    }
 
     var body: some View {
         Map(position: $position, interactionModes: .all) {
