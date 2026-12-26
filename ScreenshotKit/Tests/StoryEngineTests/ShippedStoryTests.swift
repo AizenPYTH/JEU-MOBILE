@@ -9,7 +9,7 @@ import StoryLibrary
 /// playable chapter, and wired to investigations that exist.
 @Suite("Shipped story")
 struct ShippedStoryTests {
-    static func content() throws -> StoryContent { try StoryLibrary.load() }
+    static func content(english: Bool = false) throws -> StoryContent { try StoryLibrary.load(english: english) }
 
     @Test func theStoryIsValid() throws {
         let cases = Set(try CaseLibrary.loadCases().map(\.id))
@@ -49,11 +49,11 @@ struct ShippedStoryTests {
 
     /// Everyone but the player speaks: each line has its recording, one per agreement when its words
     /// change with the player's; no recording is left without its line. The player's lines have none.
-    @Test func everyLineOfTheBENIsSpoken() throws {
+    @Test(arguments: [false, true]) func everyLineOfTheBENIsSpoken(english: Bool) throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Sources/ScreenshotUI/Resources/Voices")
-        let files = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasPrefix("st_") })
-        let content = try Self.content()
+        let files = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasPrefix("st_") && $0.hasSuffix("_en.m4a") == english })
+        let content = try Self.content(english: english)
         var expected: Set<String> = []
         for scene in content.scenes {
             for node in scene.dialogue ?? [] {
@@ -62,11 +62,21 @@ struct ShippedStoryTests {
                 for agreement in [Agreement.feminine, .masculine, .neutral] {
                     let player = StoryPlayer(firstName: "Camille", lastName: "Arnaud", appearance: content.catalog.defaultAppearance,
                                              agreement: agreement)
-                    expected.insert(StoryText.resolve(voice, player: player, rank: .enqueteur) + ".m4a")
+                    expected.insert(StoryText.resolve(voice, player: player, rank: .enqueteur) + (english ? "_en.m4a" : ".m4a"))
                 }
             }
         }
         #expect(expected == files, "\(expected.symmetricDifference(files).sorted())")
+    }
+
+    /// The English story is the same one: valid, same scenes, same lines, same steps.
+    @Test func theStoryIsTheSameInEnglish() throws {
+        let fr = try Self.content(), en = try Self.content(english: true)
+        #expect(StoryValidator.validate(en, knownCases: Set(try CaseLibrary.loadCases(english: true).map(\.id))).map { "\($0)" } == [])
+        #expect(fr.scenes.map(\.id) == en.scenes.map(\.id))
+        #expect(fr.scenes.flatMap { ($0.dialogue ?? []).map(\.id) } == en.scenes.flatMap { ($0.dialogue ?? []).map(\.id) })
+        #expect(fr.campaign.chapters.map(\.id) == en.campaign.chapters.map(\.id))
+        #expect(zip(fr.campaign.chapters, en.campaign.chapters).allSatisfy { $0.title != $1.title })
     }
 
     /// Chapter 1 follows STORY_SCENES §5: the corridor, office 312, #001, the return, the result, my office.

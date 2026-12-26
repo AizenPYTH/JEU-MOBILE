@@ -97,6 +97,7 @@ def main():
     if args.write:
         return write_names(script["lines"])
     who = speakers()
+    suffix = "" if script["language"] == "fr" else "_" + script["language"]
     groups = {}
     for key, text in script["lines"].items():
         groups.setdefault((key.split("#")[0], who[key.split(".")[0]]), []).append((key, text))
@@ -137,7 +138,7 @@ def main():
         cuts += [spans[-1][1] + 1.0]
         for i, (key, _) in enumerate(lines):
             start, end = cuts[i], cuts[i + 1]
-            cut(raw, start, end, Path(args.out) / (name(key) + ".m4a"))
+            cut(raw, start, end, Path(args.out) / (name(key) + suffix + ".m4a"))
     print(f"Coût : ≈ {total} crédits")
 
 

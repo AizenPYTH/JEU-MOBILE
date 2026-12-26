@@ -3,12 +3,14 @@
   "rating": 1,
   "category": "MISSING PERSON",
   "city": "Marseille",
-  "place": "Harbor district",
+  "place": "Port of Arenc",
   "subject": "Alex Moreau",
   "subjectLabel": "MISSING PERSON",
   "subjectAge": 26,
   "subjectContact": "me",
-  "lastContact": "2026-09-12 22:08"
+  "lastContact": "2026-09-12 22:08",
+  "latitude": 43.316,
+  "longitude": 5.365
  },
  "schemaVersion": 1,
  "id": "case_001",
@@ -16,8 +18,8 @@
  "title": "THE LAST MESSAGE",
  "tagline": "No one has heard from Alex since Saturday night.",
  "synopsis": [
-  "On Saturday, September 12, Alex Moreau, 26, leaves his friends at Le Levant, a bar, around 21:30. He never made it home.",
-  "His phone was found this morning, on the ground, in a parking lot in the harbor district. You have access to it for a few minutes.",
+  "On Saturday, September 12, Alex Moreau, 26, leaves his friends at the bar Le Levant, on cours Julien, in Marseille, around 21:30. He never made it home.",
+  "His phone was found this morning, on the ground, in a parking lot at the port of Arenc, north of the Vieux-Port. You have access to its contents for a few minutes.",
   "Four people were close to him that night: Sarah, his ex; Karim, whom he owed money; Lucas, his best friend; Emma, who runs the Lumen photo collective with him. Not all of them told the truth."
  ],
  "objective": "Alex left Le Levant at 21:36 to meet someone. Find out who he met, and who is lying about their evening.",
@@ -1105,7 +1107,7 @@
        "text": "Alex, it's mom. Okay… you're still not answering. Listen, I'm not mad, all right? I just want to hear your voice. Call me back. Even for two seconds… Please.",
        "unread": true,
        "voice": {
-        "seconds": 13,
+        "seconds": 14,
         "audio": "vm_001_maman",
         "tone": "inquiète, à voix basse"
        }
@@ -1500,16 +1502,18 @@
      "x": 0.36,
      "y": 0.46,
      "latitude": 43.2855,
-     "longitude": 5.3795
+     "longitude": 5.3795,
+     "about": "Where Alex lives"
     },
     {
      "id": "pl_levant",
-     "name": "Le Levant (bar)",
+     "name": "Le Levant (bar) — cours Julien",
      "kind": "bar",
      "x": 0.47,
      "y": 0.38,
-     "latitude": 43.294,
-     "longitude": 5.3833
+     "latitude": 43.2937,
+     "longitude": 5.3837,
+     "about": "The bar where Alex was with his friends"
     },
     {
      "id": "pl_home_emma",
@@ -1517,93 +1521,101 @@
      "kind": "street",
      "x": 0.6,
      "y": 0.27,
-     "latitude": 43.289,
-     "longitude": 5.3785,
+     "latitude": 43.2885,
+     "longitude": 5.3787,
      "revealedBy": [
       "photoInfo:p_invoice",
       "photoInfo:p_emma_couch",
       "track:t_emma"
-     ]
+     ],
+     "about": "A chic downtown street"
     },
     {
      "id": "pl_home_lucas",
-     "name": "Avenue des Chênes",
+     "name": "Avenue des Olives — Lucas's place",
      "kind": "home",
      "x": 0.18,
      "y": 0.24,
-     "latitude": 43.3,
-     "longitude": 5.401
+     "latitude": 43.3335,
+     "longitude": 5.45,
+     "about": "Where Lucas lives"
     },
     {
      "id": "pl_quai9",
-     "name": "Pier 9 parking lot — harbor district",
+     "name": "Pier 9 parking lot — port of Arenc",
      "kind": "parking",
      "x": 0.84,
      "y": 0.8,
-     "latitude": 43.317,
-     "longitude": 5.362,
+     "latitude": 43.316,
+     "longitude": 5.365,
      "revealedBy": [
       "calendar:c_quai9",
       "browser:w15",
       "message:m_emma_del1",
       "photo:p_parking"
-     ]
+     ],
+     "about": "Where Alex's phone was found"
     },
     {
      "id": "pl_rocade",
-     "name": "North ring road — exit 4",
+     "name": "L2 bypass — Sainte-Marthe",
      "kind": "road",
      "x": 0.46,
      "y": 0.6,
-     "latitude": 43.328,
-     "longitude": 5.405,
+     "latitude": 43.3295,
+     "longitude": 5.408,
      "revealedBy": [
       "track:t_lucas"
-     ]
+     ],
+     "about": "The fast road between the port and the eastern districts"
     },
     {
      "id": "pl_lilas",
-     "name": "Rue des Lilas",
+     "name": "Rue des Lilas — Mazargues",
      "kind": "street",
      "x": 0.14,
      "y": 0.72,
-     "latitude": 43.277,
-     "longitude": 5.4,
+     "latitude": 43.249,
+     "longitude": 5.403,
      "revealedBy": [
       "photoInfo:p_sarah_jade",
       "track:t_sarah"
-     ]
+     ],
+     "about": "The garden where the birthday was, in the south of the city"
     },
     {
      "id": "pl_hotel",
-     "name": "Hôtel Le Cygne",
+     "name": "Hôtel Le Cygne — Vieux-Port",
      "kind": "work",
      "x": 0.72,
      "y": 0.16,
-     "latitude": 43.295,
-     "longitude": 5.373,
+     "latitude": 43.2957,
+     "longitude": 5.3725,
      "revealedBy": [
       "photoInfo:p_karim_desk",
       "track:t_karim"
-     ]
+     ],
+     "about": "The hotel where Karim works nights"
     },
     {
      "id": "pl_varenne",
-     "name": "Varenne Agency",
+     "name": "Agence Varenne — la Joliette",
      "kind": "work",
      "x": 0.24,
      "y": 0.56,
-     "latitude": 43.299,
-     "longitude": 5.38
+     "latitude": 43.3045,
+     "longitude": 5.3675,
+     "about": "Where Alex works"
     },
     {
      "id": "pl_bloc",
-     "name": "Bloc Out climbing gym",
+     "name": "Bloc Out climbing gym — la Capelette",
      "kind": "park",
      "x": 0.26,
      "y": 0.88,
-     "latitude": 43.28,
-     "longitude": 5.415
+     "latitude": 43.279,
+     "longitude": 5.406,
+     "about": "Where Alex climbs"
     },
     {
      "id": "pl_gare",
@@ -1612,16 +1624,18 @@
      "x": 0.58,
      "y": 0.52,
      "latitude": 43.303,
-     "longitude": 5.3805
+     "longitude": 5.3805,
+     "about": "Marseille's main train station"
     },
     {
      "id": "pl_local",
-     "name": "Lumen collective's space",
+     "name": "Lumen collective's space — Belle de Mai",
      "kind": "shop",
      "x": 0.52,
      "y": 0.72,
-     "latitude": 43.2975,
-     "longitude": 5.39
+     "latitude": 43.3097,
+     "longitude": 5.3905,
+     "about": "Where the photo collective meets"
     }
    ],
    "tracks": [
@@ -2073,7 +2087,7 @@
      "id": "c_ev02",
      "start": "2026-08-30 14:00",
      "title": "Lucas's couch",
-     "location": "Avenue des Chênes"
+     "location": "Avenue des Olives"
     },
     {
      "id": "c_ev03",
@@ -2093,7 +2107,7 @@
      "id": "c_ev05",
      "start": "2026-09-08 09:30",
      "title": "Dentist — Dr. Lefèvre",
-     "location": "12 rue Garibaldi"
+     "location": "12 boulevard Garibaldi"
     },
     {
      "id": "c_ev06",
@@ -2145,7 +2159,7 @@
      "id": "c_ev13",
      "start": "2026-09-20 21:00",
      "title": "Game with Lucas & Karim",
-     "location": "Stadium"
+     "location": "Stade Vélodrome"
     }
    ],
    "notes": [
@@ -2590,19 +2604,19 @@
    "contact": "sarah",
    "role": "Alex's ex",
    "age": 27,
-   "address": "Rue des Lilas",
+   "address": "Rue des Lilas, in Mazargues",
    "alibi": "At 22:19, Sarah was taking pictures at her sister Jade's birthday, rue des Lilas — her shared location puts her there from 21:29 to midnight.",
    "alibiEvidence": "e_sarah_alibi",
    "trap": "\"I know what you did\" sounded like a threat. It was a family matter: Alex knew before she did that her brother was moving to Lyon.",
    "statement": "\"I left Le Levant around 21:00 for my sister's birthday. I didn't see Alex again.\"",
-   "verdict": "Sarah wasn't involved. Her \"I know what you did\" was about a family matter: Alex knew that her brother Hugo was moving to Lyon. At 22:19, she was taking pictures at her sister's birthday, rue des Lilas, on the other side of the city."
+   "verdict": "Sarah was not involved. Her \"I know what you did\" was about a family matter: Alex knew her brother Hugo was leaving for Lyon. At 22:19, she was photographing her sister's birthday on rue des Lilas, in Mazargues, on the other side of town."
   },
   {
    "id": "s_karim",
    "contact": "karim",
    "role": "Friend — Alex owes him €1,200",
    "age": 30,
-   "address": "Station district",
+   "address": "Near Saint-Charles station",
    "alibi": "Karim was at the front desk of Hôtel Le Cygne from 20:48 until morning: his location and his 22:47 photo of the desk confirm it.",
    "alibiEvidence": "e_karim_alibi",
    "trap": "A debt, threatening messages, a note saying \"Never trust K.\": a perfect motive, but no opportunity.",
@@ -2614,12 +2628,12 @@
    "contact": "lucas",
    "role": "Alex's best friend",
    "age": 27,
-   "address": "Avenue des Chênes",
-   "alibi": "At 22:24, Lucas was already driving on the north ring road, and Alex was still writing at 22:26. He had only dropped someone off at the harbor.",
+   "address": "Avenue des Olives, in the northeast",
+   "alibi": "At 22:24, Lucas was already driving on the L2 bypass, and Alex was still writing at 22:26. He had only dropped someone off at the port.",
    "alibiEvidence": "e_draft",
    "trap": "He lied about his evening and his car was at the harbor at 22:17. But he was protecting someone, not himself.",
    "statement": "\"I went straight home after Le Levant. I was in bed around 22:00.\"",
-   "verdict": "Lucas lied, but not to cover for himself. He dropped someone off at the harbor at 22:17, then drove away: at 22:24 he was on the north ring road, and Alex was still writing at 22:26."
+   "verdict": "Lucas lied, but not to cover for himself. He dropped someone off at the port at 22:17 and then drove away: at 22:24 he was on the L2 bypass, and Alex was still writing at 22:26."
   },
   {
    "id": "s_emma",
@@ -2733,7 +2747,7 @@
    "refs": [
     "draft:d_sarah"
    ],
-   "meaning": "At 22:26, Alex was still writing \"If something happens to me, it's because of…\": Lucas had already left (north ring road at 22:24)."
+   "meaning": "At 22:26, Alex was still writing \"If something happens to me, it's because of…\": Lucas had already left (L2 bypass at 22:24)."
   },
   {
    "id": "e_parking",
@@ -3305,7 +3319,7 @@
     "text": "I did things for this collective that no one knows about. No one ever said thank you."
    },
    "afterwards": {
-    "full": "After the verdict, Emma told everything: the fake invoices, the meeting, Alex's fall, and her escape on foot through the harbor district.",
+    "full": "After the verdict, Emma told everything: the fake invoices, the meeting, Alex's fall, and how she ran away on foot along the Arenc docks.",
     "partial": "After the verdict, Emma admitted the invoices and the meeting. About Alex's fall, she said: \"I don't know anymore.\"",
     "silent": "Emma admitted nothing. Your evidence spoke for her."
    }
@@ -3395,12 +3409,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 7,
+   "seconds": 9,
    "audio": "end_001_ok",
    "text": "It's Lacaze. His mother called me back. This time, I knew what to tell her. Go home and sleep."
   },
   "lacazeFailed": {
-   "seconds": 7,
+   "seconds": 8,
    "audio": "end_001_ko",
    "text": "It's Lacaze. We're not there yet. I've kept the phone on my desk. Come back, I'll leave the light on."
   }

@@ -19,11 +19,11 @@ enum ItemDescriber {
         case .message:
             if let m = index.message(ref.id) {
                 let app: AppID = m.deletedAt != nil ? .trash : .messages
-                return Item(at: m.at, label: "\(game.name(of: m.from, in: ref)) · « \(MessageText.shown(m, in: game)) »", app: app, person: m.from)
+                return Item(at: m.at, label: "\(game.name(of: m.from, in: ref)) · \(L10n.quoted(MessageText.shown(m, in: game)))", app: app, person: m.from)
             }
         case .draft:
             if let d = game.index.draft(ref.id) {
-                return Item(at: d.at, label: "\(L10n.t("messages.draft")) · « \(d.text) »", app: .messages, person: ownerContactID)
+                return Item(at: d.at, label: "\(L10n.t("messages.draft")) · \(L10n.quoted(d.text))", app: .messages, person: ownerContactID)
             }
         case .call:
             if let c = index.call(ref.id) {
@@ -48,7 +48,7 @@ enum ItemDescriber {
         case .mail:
             if let m = index.mail(ref.id) { return Item(at: m.at, label: "\(m.fromName) — \(m.subject)", app: .mail) }
         case .browser:
-            if let b = index.browserEntry(ref.id) { return Item(at: b.at, label: b.kind == .search ? "« \(b.text) »" : b.text, app: .browser) }
+            if let b = index.browserEntry(ref.id) { return Item(at: b.at, label: b.kind == .search ? L10n.quoted(b.text) : b.text, app: .browser) }
         case .contact:
             return Item(at: nil, label: game.name(of: ref.id), app: .contacts, person: ref.id)
         case .app:

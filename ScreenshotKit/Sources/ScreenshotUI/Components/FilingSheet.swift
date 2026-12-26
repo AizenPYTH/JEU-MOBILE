@@ -288,7 +288,7 @@ struct FilingPreview: View {
     }
 
     private func quote(_ text: String, lines: Int = 4) -> some View {
-        Text("« \(text) »")
+        Text(L10n.quoted(text))
             .font(Trace.Fonts.quote)
             .foregroundStyle(Trace.Colors.ink)
             .lineLimit(lines)

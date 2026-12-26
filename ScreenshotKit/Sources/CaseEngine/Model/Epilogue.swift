@@ -6,7 +6,7 @@ import Foundation
 /// When it is not solved, nothing here says who did it (the validator refuses the culprit's name).
 public struct Epilogue: Codable, Sendable, Hashable {
     /// Length of Lacaze's last words, in seconds.
-    public static let longestVoice = 8
+    public static let longestVoice = 11
     public static let longestText = 200
 
     public struct Item: Codable, Sendable, Hashable {

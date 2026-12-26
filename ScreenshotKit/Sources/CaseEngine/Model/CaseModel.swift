@@ -66,9 +66,9 @@ public struct CaseFile: Codable, Sendable, Identifiable {
 /// Commander Lacaze's voice message: what is known, and the phone. He knows no more than the file: he
 /// suspects nobody (the validator refuses the name of any suspect).
 public struct CaseBriefing: Codable, Sendable, Hashable {
-    /// Seconds: 15 at most, and 10 for the case of the first launch.
-    public static let longest = 15
-    public static let longestAtFirstLaunch = 10
+    /// Seconds: 15 at most in French (English takes a little longer), and 10 for the case of the first launch.
+    public static let longest = 19
+    public static let longestAtFirstLaunch = 11
 
     public var seconds: Int
     /// Name of the recording (without extension); without its file, only the text is offered.

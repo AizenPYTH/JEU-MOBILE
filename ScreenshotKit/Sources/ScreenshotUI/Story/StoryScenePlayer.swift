@@ -300,7 +300,7 @@ private struct DialogueLineView: View {
 
     private var isPlayer: Bool { line.speaker == "player" }
     private var isNarrator: Bool { line.speaker == "narrator" || line.speakerName == nil }
-    private var quoted: String { isNarrator ? line.text : "« \(line.text) »" }
+    private var quoted: String { isNarrator ? line.text : L10n.quoted(line.text) }
     /// The role shows on the speaker's first line of the scene only.
     private var showRole: Bool {
         guard let name = line.speakerName, line.speakerRole != nil else { return false }

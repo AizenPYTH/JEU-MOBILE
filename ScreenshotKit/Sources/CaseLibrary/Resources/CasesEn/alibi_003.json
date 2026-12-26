@@ -41,7 +41,9 @@
   "subjectLabel": "DECLARANT",
   "subjectAge": 34,
   "subjectContact": "me",
-  "rating": 3
+  "rating": 3,
+  "latitude": 48.5698,
+  "longitude": 7.7632
  },
  "devices": [
   {
@@ -365,7 +367,8 @@
      "x": 0.42,
      "y": 0.506,
      "latitude": 48.5797,
-     "longitude": 7.7581
+     "longitude": 7.7581,
+     "about": "Where Élias lives"
     },
     {
      "id": "pl3_chantier",
@@ -374,7 +377,8 @@
      "x": 0.382,
      "y": 0.488,
      "latitude": 48.5806,
-     "longitude": 7.756
+     "longitude": 7.756,
+     "about": "A job site in his neighborhood"
     },
     {
      "id": "pl3_kleber",
@@ -383,7 +387,8 @@
      "x": 0.196,
      "y": 0.432,
      "latitude": 48.5834,
-     "longitude": 7.7458
+     "longitude": 7.7458,
+     "about": "Where he says he had an appointment"
     },
     {
      "id": "pl3_marche",
@@ -392,7 +397,8 @@
      "x": 0.513,
      "y": 0.704,
      "latitude": 48.5698,
-     "longitude": 7.7632
+     "longitude": 7.7632,
+     "about": "Where it happened"
     },
     {
      "id": "pl3_parents",
@@ -401,7 +407,8 @@
      "x": 0.773,
      "y": 0.13,
      "latitude": 48.5985,
-     "longitude": 7.7775
+     "longitude": 7.7775,
+     "about": "In the north of the city"
     },
     {
      "id": "pl3_meinau",
@@ -413,7 +420,8 @@
      "longitude": 7.7549,
      "revealedBy": [
       "message:m3_b01"
-     ]
+     ],
+     "about": "The stadium, in the south of the city"
     }
    ],
    "tracks": [],

@@ -15,8 +15,9 @@ final class VoicePlayer {
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private var ending: Task<Void, Never>?
 
+    /// The recording in the game's language: `v_c01.m4a` in French, `v_c01_en.m4a` in English.
     private static func url(_ audio: String?) -> URL? {
-        audio.flatMap { Bundle.module.url(forResource: $0, withExtension: "m4a") }
+        audio.flatMap { Bundle.module.url(forResource: L10n.english ? $0 + "_en" : $0, withExtension: "m4a") }
     }
 
     func canPlay(_ audio: String?) -> Bool { Preferences.sounds && Self.url(audio) != nil }

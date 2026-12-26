@@ -104,17 +104,20 @@ public enum MessageSearch {
         ("sept", 9), ("sep", 9), ("oct", 10), ("nov", 11), ("dec", 12),
     ]
 
-    /// "13/09", "13-09", "13.09", "13 sept", "13 septembre", "le 13".
+    /// "13/09", "13-09", "13.09", "13 sept", "13 septembre", "le 13"; also "09/13" and "sept 13".
     static func parseDate(_ text: String) -> DateQuery? {
         var t = text
         if t.hasPrefix("le ") { t.removeFirst(3) }
         for separator in ["/", "-", "."] where t.contains(separator) {
             let parts = t.split(separator: Character(separator))
-            guard parts.count == 2, let d = Int(parts[0]), let m = Int(parts[1]),
-                  (1...31).contains(d), (1...12).contains(m) else { return nil }
+            guard parts.count == 2, let first = Int(parts[0]), let second = Int(parts[1]) else { return nil }
+            // "13/09" the French way; "09/13" can only be the American one.
+            let (d, m) = second > 12 ? (second, first) : (first, second)
+            guard (1...31).contains(d), (1...12).contains(m) else { return nil }
             return DateQuery(day: d, month: m)
         }
-        let words = t.split(separator: " ")
+        var words = t.split(separator: " ")
+        if words.count == 2, Int(words[0]) == nil { words.reverse() }
         guard let first = words.first, let day = Int(first), (1...31).contains(day), first.count <= 2 else { return nil }
         if words.count == 1 { return text.hasPrefix("le ") ? DateQuery(day: day, month: nil) : nil }
         guard words.count == 2 else { return nil }

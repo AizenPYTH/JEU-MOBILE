@@ -8,7 +8,9 @@
   "subjectLabel": "VICTIM",
   "subjectAge": 33,
   "subjectContact": "paul",
-  "lastContact": "2026-08-23 02:09"
+  "lastContact": "2026-08-23 02:09",
+  "latitude": 44.6362,
+  "longitude": -1.2455
  },
  "schemaVersion": 1,
  "id": "case_003",
@@ -22,7 +24,7 @@
  ],
  "objective": "Paul didn't fall alone. Establish who joined him on the beach stairs, between 2:10 and 2:20.",
  "briefing": {
-  "seconds": 13,
+  "seconds": 15,
   "audio": "brief_003_lacaze",
   "text": "It's Lacaze. I just got off the phone with the hospital. He still hasn't woken up. I hate Sundays like this. His sister gave us her phone without asking a single question. Go easy on her."
  },
@@ -949,7 +951,7 @@
        "text": "Jeanne, it's Grandma. I pressed the little microphone, I hope that's right. Your mother is looking for a flight. You stay close to your brother. And eat something, my darling. Even just a little.",
        "unread": true,
        "voice": {
-        "seconds": 13,
+        "seconds": 14,
         "audio": "vm_003_mamie",
         "tone": "âgée, lente, tendre"
        }
@@ -1774,7 +1776,8 @@
      "x": 0.3,
      "y": 0.46,
      "latitude": 44.6365,
-     "longitude": -1.247
+     "longitude": -1.247,
+     "about": "The house rented for Jeanne's 30th birthday"
     },
     {
      "id": "pl_stairs",
@@ -1788,7 +1791,8 @@
       "photoInfo:p_louise_0214",
       "message:m_louise_019",
       "message:m_fam_0149"
-     ]
+     ],
+     "about": "Where Paul was found"
     },
     {
      "id": "pl_pointe",
@@ -1797,7 +1801,8 @@
      "x": 0.27,
      "y": 0.53,
      "latitude": 44.628,
-     "longitude": -1.25
+     "longitude": -1.25,
+     "about": "Saturday afternoon's beach"
     },
     {
      "id": "pl_phare",
@@ -1806,7 +1811,8 @@
      "x": 0.26,
      "y": 0.42,
      "latitude": 44.6428,
-     "longitude": -1.2491
+     "longitude": -1.2491,
+     "about": "Saturday morning's outing"
     },
     {
      "id": "pl_mamie",
@@ -1818,7 +1824,8 @@
      "longitude": -1.169,
      "revealedBy": [
       "message:m_mamie_0207"
-     ]
+     ],
+     "about": "On the other side of the bay"
     },
     {
      "id": "pl_lege",
@@ -1827,7 +1834,8 @@
      "x": 0.44,
      "y": 0.3,
      "latitude": 44.735,
-     "longitude": -1.195
+     "longitude": -1.195,
+     "about": "On the road between the villa and Arcachon"
     },
     {
      "id": "pl_teste",
@@ -1836,7 +1844,8 @@
      "x": 0.52,
      "y": 0.5,
      "latitude": 44.631,
-     "longitude": -1.145
+     "longitude": -1.145,
+     "about": "Just past Arcachon"
     },
     {
      "id": "pl_chartrons",
@@ -1845,7 +1854,8 @@
      "x": 0.9,
      "y": 0.22,
      "latitude": 44.8545,
-     "longitude": -0.5705
+     "longitude": -0.5705,
+     "about": "Where Jeanne and Maxime live"
     },
     {
      "id": "pl_agence",
@@ -1854,7 +1864,8 @@
      "x": 0.88,
      "y": 0.28,
      "latitude": 44.841,
-     "longitude": -0.5745
+     "longitude": -0.5745,
+     "about": "Where Jeanne works"
     },
     {
      "id": "pl_chu",
@@ -1866,7 +1877,8 @@
      "longitude": -0.607,
      "revealedBy": [
       "call:k_greg_0712"
-     ]
+     ],
+     "about": "The Bordeaux hospital"
     },
     {
      "id": "pl_surf",
@@ -1875,7 +1887,8 @@
      "x": 0.36,
      "y": 0.06,
      "latitude": 45.001,
-     "longitude": -1.201
+     "longitude": -1.201,
+     "about": "Paul and Grégoire's surf school"
     },
     {
      "id": "pl_biarritz",
@@ -1888,7 +1901,8 @@
      "revealedBy": [
       "calendar:c_biarritz",
       "photoInfo:p_diane_biarritz"
-     ]
+     ],
+     "about": "A beach in the Basque Country, 200 km away"
     }
    ],
    "tracks": [
@@ -3428,12 +3442,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 6,
+   "seconds": 7,
    "audio": "end_003_ok",
    "text": "It's Lacaze. The hospital just called. He asked for a coffee. A coffee, can you believe it?"
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_003_ko",
    "text": "Lacaze. I reread the file all evening. I'm missing a piece of that night. Will you find it for me?"
   }

@@ -175,7 +175,7 @@ final class StoryCoordinator {
     func load() {
         guard content == nil, loadError == nil else { return }
         do {
-            let content = try StoryLibrary.load()
+            let content = try StoryLibrary.load(english: L10n.english)
             self.content = content
             if let save = StorySaveStore.load() {
                 makeDirector(content: content, save: save)
@@ -275,8 +275,8 @@ final class StoryCoordinator {
     }
 
     func rankTitle(_ rank: StoryRank? = nil) -> String {
-        guard let save else { return StoryText.rankTitle(rank ?? .enqueteur, form: .feminine) }
-        return StoryText.rankTitle(rank ?? save.rank, form: StoryText.GrammaticalForm(save.player.agreement))
+        guard let save else { return StoryText.rankTitle(rank ?? .enqueteur, form: .feminine, english: L10n.english) }
+        return StoryText.rankTitle(rank ?? save.rank, form: StoryText.GrammaticalForm(save.player.agreement), english: L10n.english)
     }
 
     /// Seniority in game time: 3 months per chapter finished (« 6 mois », « 2 ans »).

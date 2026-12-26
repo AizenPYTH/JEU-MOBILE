@@ -1,0 +1,448 @@
+{
+  "model": "eleven_v4",
+  "language": "en",
+  "voices": [
+    {
+      "id": "vm_001_maman",
+      "case": "case_001",
+      "message": "m_c_maman_voice",
+      "character": "Maman (mère d'Alex)",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "text": "[worried] Alex, it's mom. [exhales] Okay… you're still not answering. [softly] Listen, I'm not mad, all right? I just want to hear your voice. [voice trembling] Call me back. Even for two seconds… [exhales] Please.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "tone": "inquiète, à voix basse"
+    },
+    {
+      "id": "vm_002_anais",
+      "case": "case_002",
+      "message": "m_anais_voice",
+      "character": "Anaïs (sœur de Clémence)",
+      "tone": "en voiture, elle se retient de paniquer",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "text": "[worried] Clem, I'm in the car, I'm almost at Le Silo. [forced laugh] You'd better yell at me for getting worried over nothing. [exhales] Pick up. [voice trembling] Just once, pick up.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_002_papa",
+      "case": "case_002",
+      "message": "m_papa_voice",
+      "character": "Papa (père de Clémence)",
+      "tone": "maladroit avec le téléphone, digne",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "text": "[hesitant] Clémence, it's dad. Well… I never know if this thing is recording. [exhales] I'm keeping the phone in my hand, so you call me whenever you want, my big girl. [softly] There. That was dad.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_003_mamie",
+      "case": "case_003",
+      "message": "m_mamie_voice",
+      "character": "Mamie Odette",
+      "tone": "âgée, lente, tendre",
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "text": "[softly] Jeanne, it's Grandma. I pressed the little microphone, I hope that's right. [sighs] Your mother is looking for a flight. You stay close to your brother. [gently] And eat something, my darling. Even just a little.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_004_camille",
+      "case": "case_004",
+      "message": "m_camille_voice",
+      "character": "Camille (sœur de Salomé)",
+      "tone": "chuchote, un enfant dort à côté",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "text": "[whispers] Salo, I know you said tomorrow, but I'm going round in circles. [worried] There are people writing all kinds of nonsense about you. Don't read them, okay? [exhales] Call me. Even at three in the morning.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_005_beatrice",
+      "case": "case_005",
+      "message": "m_beatrice_voice",
+      "character": "Béatrice (collègue de Solène)",
+      "tone": "essoufflée, dehors dans le froid",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "text": "[breathing heavily] Solène, it's Béa. Agathe is looking for you everywhere. [worried] Tell me you're not on the road, in this fog, you can't even see the end of your hood. [exhales] Call me as soon as you get a signal. As soon as you get a signal, okay?",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_201_samuel",
+      "case": "story_001",
+      "message": "m_sa_voice",
+      "character": "Samuel (compagnon de Maëlle)",
+      "tone": "tendre, un peu gêné",
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "text": "[softly] Maëlle, it's me. [chuckles] I know, you don't have your phone, it's silly to call you. [gently] I just wanted to tell you that I believe you. [exhales] That's it. I'm coming home early tonight.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_001_lacaze",
+      "case": "case_001",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[sighs] It's Lacaze. His mother called me three times this morning. [tired] I didn't know what to tell her. His phone is yours. [softly] Find something.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_002_lacaze",
+      "case": "case_002",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[exhales] It's Lacaze. Her phone is sitting right in front of me, it rang all morning. [tired] I ended up turning it face down on the table. [softly] You take it. I can't listen to it anymore.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_003_lacaze",
+      "case": "case_003",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[sighs] It's Lacaze. I just got off the phone with the hospital. He still hasn't woken up. [tired] I hate Sundays like this. His sister gave us her phone without asking a single question. [softly] Go easy on her.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_004_lacaze",
+      "case": "case_004",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[sighs] It's Lacaze. I got six calls before my first coffee. Everybody wants an answer, right now. [tired] Me, I just want someone who looks at things calmly. [softly] So I thought of you.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_005_lacaze",
+      "case": "case_005",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[exhales] It's Lacaze. It's freezing up there, and they're still searching, with flashlights. [tired] Thirty years I've been doing this job, and I still can't get used to it. [softly] I'm staying by the phone. Call me, even in the middle of the night.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_001_ok",
+      "case": "case_001",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. His mother called me back. [exhales] This time, I knew what to tell her. [softly] Go home and sleep.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_001_ko",
+      "case": "case_001",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. We're not there yet. [exhales] I've kept the phone on my desk. [softly] Come back, I'll leave the light on.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_002_ok",
+      "case": "case_002",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. Her phone rang again. [exhales] It was her. [warmly] I picked up, for once.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_002_ko",
+      "case": "case_002",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's me. That phone's still ringing. [exhales] There's no one to answer it. [softly] Take it back, would you?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_003_ok",
+      "case": "case_003",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. The hospital just called. [warmly] He asked for a coffee. [laughs softly] A coffee, can you believe it?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_003_ko",
+      "case": "case_003",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[sighs] Lacaze. I reread the file all evening. [tired] I'm missing a piece of that night. [softly] Will you find it for me?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_004_ok",
+      "case": "case_004",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. Nobody's calling me anymore. [exhales] That's what a closed case sounds like. [warmly] Good work.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_004_ko",
+      "case": "case_004",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. They wanted a name right away. [exhales] We gave them the wrong one. [softly] Come on. We look again, calmly.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_005_ok",
+      "case": "case_005",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. They brought her back down. [warmly] Her hands are frozen, and she already wants to write. [softly] Go get some sleep.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_005_ko",
+      "case": "case_005",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's me. The snow's starting again up there. [exhales] I'm not moving from here. [softly] Pick up that phone again, we still have the night.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_006_lacaze",
+      "case": "case_006",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[sighs] It's Lacaze. Two phones, this time. The mother's still smells of smoke. [tired] The son's, he held it out to me before I even asked. His hands were shaking. [softly] Take your time. Well… so to speak.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_007_lacaze",
+      "case": "case_007",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[exhales] It's Lacaze. She raises bees, and one sting can kill her. It's been that way for twenty years. [softly] She used to say it was like living by the sea without knowing how to swim. [tired] Right… Find out who emptied that pocket.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_008_lacaze",
+      "case": "case_008",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. I questioned eleven witnesses this morning. Two lobsters, a priest, three brides with mustaches. [exhales] Nobody knows who they were talking to. Neither do I, come to think of it. [softly] Start with the phone. At least it's not in costume.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_006_ok",
+      "case": "case_006",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. She opened her eyes, and she asked what time it was. [warmly] I looked at my watch twice before answering.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_006_ko",
+      "case": "case_006",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. I've got the two phones in front of me, side by side. [exhales] Something doesn't add up. [softly] Come and see.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_007_ok",
+      "case": "case_007",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. She had me taste her honey. The real one. [laughs softly] I got it all over the report. [warmly] Thank you.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_007_ko",
+      "case": "case_007",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. A pen doesn't just fly away. [exhales] Someone knows where it is, and they're not telling us. [softly] Shall we start over?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_008_ok",
+      "case": "case_008",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. The kid showed up in a sailor shirt, covered in feathers. [warmly] Never seen a mother run that fast.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_008_ko",
+      "case": "case_008",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. I fell asleep in the hallway. [exhales] I dreamed we had the wrong door. [softly] Take it up again, please.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_006_odile",
+      "case": "case_006",
+      "message": "m_odile_voice",
+      "character": "Odile (voisine de Blanche)",
+      "tone": "voisine âgée, encore essoufflée",
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "text": "[out of breath] Blanche, it's Odile. [exhales] I picked up two violins in the snow, outside your place. I put them somewhere dry, in my bathroom. [softly] There. I didn't know what else to do.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_007_maeva",
+      "case": "case_007",
+      "message": "m_maeva_voice",
+      "character": "Maëva (saisonnière)",
+      "tone": "elle fait la forte, sa voix lâche",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "text": "[trying to sound strong] Nadège, it's Maëva. I know you're not listening, right now. I sold everything. There's one jar left. [voice trembling] I'm keeping it for you, I'm not selling it to anyone. [exhales] There. [softly] Wake up, please.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_008_maud",
+      "case": "case_008",
+      "message": "m_maud_voice",
+      "character": "Maud (amie de Justine)",
+      "tone": "elle crie un peu, puis elle devient grave",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "text": "[loudly] Ju, it's me, I'm ten yards away from you, but it's too loud. [serious] Later on, you hear me out to the end, okay? Even if you hate me after. [exhales] That's it. [forced cheerful] All right, I'm going back to dance.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    }
+  ]
+}

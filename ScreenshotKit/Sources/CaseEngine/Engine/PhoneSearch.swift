@@ -117,14 +117,15 @@ public enum PhoneSearch {
         }
     }
 
-    private static let weekdays = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+    private static let weekdays = [["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
+                                   ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]]
 
-    /// "samedi", "sam." → weekday number (1 = Monday, as `Moment.weekday`).
+    /// "samedi", "sam.", "saturday" → weekday number (1 = Monday, as `Moment.weekday`).
     static func parseWeekday(_ text: String) -> Int? {
         let t = text.hasPrefix("le ") ? String(text.dropFirst(3)) : text
         let word = t.trimmingCharacters(in: CharacterSet(charactersIn: ". "))
         guard word.count >= 3, !word.contains(" ") else { return nil }
-        return weekdays.firstIndex { $0.hasPrefix(word) }.map { $0 + 1 }
+        return weekdays.lazy.compactMap { names in names.firstIndex { $0.hasPrefix(word) } }.first.map { $0 + 1 }
     }
 
     /// A short piece of a long text around the first match (or its beginning).

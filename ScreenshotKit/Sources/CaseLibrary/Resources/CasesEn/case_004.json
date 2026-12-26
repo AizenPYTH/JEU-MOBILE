@@ -7,7 +7,9 @@
   "subject": "Aurore necklace, 1928",
   "subjectLabel": "MISSING ITEM",
   "lastContact": "2026-11-12 22:13",
-  "lastContactLabel": "LAST SEEN"
+  "lastContactLabel": "LAST SEEN",
+  "latitude": 48.865,
+  "longitude": 2.2975
  },
  "schemaVersion": 1,
  "id": "case_004",
@@ -21,7 +23,7 @@
  ],
  "objective": "Find out who made the Aurore necklace disappear, and how.",
  "briefing": {
-  "seconds": 12,
+  "seconds": 14,
   "audio": "brief_004_lacaze",
   "text": "It's Lacaze. I got six calls before my first coffee. Everybody wants an answer, right now. Me, I just want someone who looks at things calmly. So I thought of you."
  },
@@ -1143,7 +1145,7 @@
        "text": "Salo, I know you said tomorrow, but I'm going round in circles. There are people writing all kinds of nonsense about you. Don't read them, okay? Call me. Even at three in the morning.",
        "unread": true,
        "voice": {
-        "seconds": 10,
+        "seconds": 14,
         "audio": "vm_004_camille",
         "tone": "chuchote, un enfant dort à côté"
        }
@@ -1574,7 +1576,8 @@
      "x": 0.18,
      "y": 0.52,
      "latitude": 48.865,
-     "longitude": 2.2975
+     "longitude": 2.2975,
+     "about": "Where the necklace disappeared"
     },
     {
      "id": "pl_home",
@@ -1583,7 +1586,8 @@
      "x": 0.82,
      "y": 0.36,
      "latitude": 48.8715,
-     "longitude": 2.3895
+     "longitude": 2.3895,
+     "about": "Where Salomé lives"
     },
     {
      "id": "pl_sterne",
@@ -1595,7 +1599,8 @@
      "longitude": 2.283,
      "revealedBy": [
       "mail:mail_avenant"
-     ]
+     ],
+     "about": "Where the necklace's owner lives"
     },
     {
      "id": "pl_kessler",
@@ -1607,7 +1612,8 @@
      "longitude": 2.331,
      "revealedBy": [
       "calendar:c_sterne_1730"
-     ]
+     ],
+     "about": "A jeweler's workshop"
     },
     {
      "id": "pl_valmont",
@@ -1619,7 +1625,8 @@
      "longitude": 2.238,
      "revealedBy": [
       "mail:mail_avenant"
-     ]
+     ],
+     "about": "The necklace's insurer"
     },
     {
      "id": "pl_rossignol",
@@ -1631,7 +1638,8 @@
      "longitude": 2.342,
      "revealedBy": [
       "browser:w_gazette"
-     ]
+     ],
+     "about": "An auction house"
     },
     {
      "id": "pl_atelier",
@@ -1640,7 +1648,8 @@
      "x": 0.95,
      "y": 0.55,
      "latitude": 48.864,
-     "longitude": 2.417
+     "longitude": 2.417,
+     "about": "Where the exhibition's plinths are made"
     },
     {
      "id": "pl_gare",
@@ -1649,7 +1658,8 @@
      "x": 0.7,
      "y": 0.78,
      "latitude": 48.8443,
-     "longitude": 2.374
+     "longitude": 2.374,
+     "about": "Where Salomé went to pick up her sister"
     },
     {
      "id": "pl_cafe",
@@ -1658,7 +1668,8 @@
      "x": 0.83,
      "y": 0.3,
      "latitude": 48.8752,
-     "longitude": 2.389
+     "longitude": 2.389,
+     "about": "A café in Salomé's neighborhood"
     },
     {
      "id": "pl_buttes",
@@ -1667,7 +1678,8 @@
      "x": 0.8,
      "y": 0.2,
      "latitude": 48.88,
-     "longitude": 2.383
+     "longitude": 2.383,
+     "about": "Where she goes running with Samir"
     }
    ],
    "tracks": [
@@ -3315,12 +3327,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 7,
+   "seconds": 8,
    "audio": "end_004_ok",
    "text": "It's Lacaze. Nobody's calling me anymore. That's what a closed case sounds like. Good work."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 10,
    "audio": "end_004_ko",
    "text": "Lacaze. They wanted a name right away. We gave them the wrong one. Come on. We look again, calmly."
   }

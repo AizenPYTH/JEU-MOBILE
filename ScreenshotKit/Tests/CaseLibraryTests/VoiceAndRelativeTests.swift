@@ -70,11 +70,11 @@ struct VoiceAndRelativeTests {
     }
 
     /// The words the player reads are the words recorded, without any acting tag.
-    @Test func transcriptsMatchTheRecordingScript() throws {
-        let url = Self.root.deletingLastPathComponent().appendingPathComponent("scripts/audio/voices.json")
+    @Test(arguments: [false, true]) func transcriptsMatchTheRecordingScript(english: Bool) throws {
+        let url = Self.root.deletingLastPathComponent().appendingPathComponent("scripts/audio/voices\(english ? "_en" : "").json")
         let script = try JSONDecoder().decode(Script.self, from: Data(contentsOf: url))
         var written: [String: (id: String, text: String)] = [:]
-        for file in try CaseLibrary.loadCases() {
+        for file in try CaseLibrary.loadCases(english: english) {
             for message in Self.voices(file) {
                 let text = message.text ?? ""
                 #expect(!text.contains("[") && !text.contains("]"), "\(message.id)")
@@ -105,6 +105,7 @@ struct VoiceAndRelativeTests {
         let names = Set(cases.flatMap(Self.voices).compactMap(\.voice?.audio) + cases.compactMap(\.briefing?.audio)
             + cases.compactMap(\.epilogue).flatMap { [$0.lacazeSolved, $0.lacazeFailed] }.compactMap(\.audio))
         #expect(files.contains("vm_001_maman.m4a"))
-        for file in files { #expect(names.contains(String(file.dropLast(4))), "\(file)") }
+        // Each one exists in French and in English.
+        #expect(Set(files) == Set(names.flatMap { [$0 + ".m4a", $0 + "_en.m4a"] }))
     }
 }

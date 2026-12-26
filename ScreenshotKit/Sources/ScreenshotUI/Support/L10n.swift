@@ -2,8 +2,14 @@
 import Foundation
 
 /// Interface strings from the String Catalog (`Resources/Localizable.xcstrings`), French first, English too.
-/// The *content* of a case (messages, notes…) is written in the language of the seized phone.
+/// The content of the cases, the riddles and the story follows the same language (`english`).
 enum L10n {
+    /// The language the interface is shown in: the phone's, or French when it is neither.
+    static let english = Bundle.module.preferredLocalizations.first?.hasPrefix("en") == true
+
+    /// « words » in French, "words" in English.
+    static func quoted(_ text: String) -> String { english ? "\"\(text)\"" : "« \(text) »" }
+
     static func t(_ key: String) -> String {
         String(localized: String.LocalizationValue(key), bundle: .module)
     }

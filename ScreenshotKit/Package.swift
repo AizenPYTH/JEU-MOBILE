@@ -20,7 +20,8 @@ var targets: [Target] = [
     .target(
         name: "CaseLibrary",
         dependencies: ["CaseEngine"],
-        resources: [.copy("Resources/Cases"), .copy("Resources/Rules"), .copy("Resources/Daily")]
+        resources: [.copy("Resources/Cases"), .copy("Resources/CasesEn"), .copy("Resources/Rules"),
+                    .copy("Resources/Daily"), .copy("Resources/DailyEn")]
     ),
     .target(
         name: "StoryEngine",
@@ -29,7 +30,7 @@ var targets: [Target] = [
     .target(
         name: "StoryLibrary",
         dependencies: ["StoryEngine"],
-        resources: [.copy("Resources/Story")]
+        resources: [.copy("Resources/Story"), .copy("Resources/StoryEn")]
     ),
     .executableTarget(
         name: "CaseLint",

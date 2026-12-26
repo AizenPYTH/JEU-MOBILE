@@ -256,14 +256,16 @@
      "speaker": "ines",
      "text": "You're {player.lastName}. Two seconds.",
      "emotion": "neutral",
-     "animation": "typing"
+     "animation": "typing",
+     "voice": "st_s0201_i_hello"
     },
     {
      "id": "i_extracted",
      "speaker": "ines",
      "text": "Maëlle Rocher's phone. Extracted Saturday, full copy.",
      "emotion": "neutral",
-     "next": "i_rule"
+     "next": "i_rule",
+     "voice": "st_s0201_i_extracted"
     },
     {
      "id": "i_rule",
@@ -274,33 +276,38 @@
       "kind": "closeUp",
       "camera": "cam_os_ines_cu",
       "subject": "ines"
-     }
+     },
+     "voice": "st_s0201_i_rule"
     },
     {
      "id": "a_new",
      "speaker": "aubrac",
      "text": "So you're Lacaze's new recruit.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0201_a_new"
     },
     {
      "id": "a_marseille",
      "speaker": "aubrac",
      "text": "One case in Marseille, and they're already giving you this one.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0201_a_marseille"
     },
     {
      "id": "i_varin",
      "speaker": "ines",
      "text": "Atelier Varin. Architects, rue de la Folie-Méricourt, in the 11th.",
      "emotion": "neutral",
-     "next": "i_contest"
+     "next": "i_contest",
+     "voice": "st_s0201_i_varin"
     },
     {
      "id": "i_contest",
      "speaker": "ines",
      "text": "A public competition: the Montreuil media library. Their file was due out Friday before noon.",
      "emotion": "neutral",
-     "next": "a_laurier"
+     "next": "a_laurier",
+     "voice": "st_s0201_i_contest"
     },
     {
      "id": "a_laurier",
@@ -311,14 +318,16 @@
       "kind": "medium",
       "camera": "cam_os_aubrac_turn",
       "subject": "aubrac"
-     }
+     },
+     "voice": "st_s0201_a_laurier"
     },
     {
      "id": "i_alarm",
      "speaker": "ines",
      "text": "The alarm log. Thursday, 22:31: the code belongs to Maëlle Rocher, the office manager.",
      "emotion": "neutral",
-     "next": "i_denies"
+     "next": "i_denies",
+     "voice": "st_s0201_i_alarm"
     },
     {
      "id": "i_denies",
@@ -329,7 +338,8 @@
       "kind": "medium",
       "camera": "cam_os_ines",
       "subject": "ines"
-     }
+     },
+     "voice": "st_s0201_i_denies"
     },
     {
      "id": "a_question",
@@ -405,7 +415,8 @@
        ],
        "next": "a_quiet"
       }
-     ]
+     ],
+     "voice": "st_s0201_a_question"
     },
     {
      "id": "p_promise",
@@ -422,7 +433,8 @@
       "kind": "closeUp",
       "camera": "cam_os_aubrac_cu",
       "subject": "aubrac"
-     }
+     },
+     "voice": "st_s0201_a_note"
     },
     {
      "id": "p_phone",
@@ -440,7 +452,8 @@
       "camera": "cam_os_ines_cu",
       "subject": "ines"
      },
-     "next": "a_shrug"
+     "next": "a_shrug",
+     "voice": "st_s0201_i_good"
     },
     {
      "id": "a_shrug",
@@ -452,19 +465,22 @@
       "kind": "medium",
       "camera": "cam_os_aubrac_turn",
       "subject": "aubrac"
-     }
+     },
+     "voice": "st_s0201_a_shrug"
     },
     {
      "id": "a_quiet",
      "speaker": "aubrac",
      "text": "At least you're not promising anything.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0201_a_quiet"
     },
     {
      "id": "i_lacaze",
      "speaker": "ines",
      "text": "I've put it back under seal. Lacaze is waiting for you, office 312.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0201_i_lacaze"
     }
    ]
   },
@@ -695,7 +711,8 @@
      "id": "l_enter",
      "speaker": "lacaze",
      "text": "Come in. Sit down.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0202_l_enter"
     },
     {
      "id": "l_heard_promise",
@@ -705,7 +722,8 @@
      "condition": {
       "flag": "c02_promised"
      },
-     "next": "l_heard_phone"
+     "next": "l_heard_phone",
+     "voice": "st_s0202_l_heard_promise"
     },
     {
      "id": "l_heard_phone",
@@ -715,7 +733,8 @@
      "condition": {
       "flag": "c02_phone_speaks"
      },
-     "next": "l_heard_quiet"
+     "next": "l_heard_quiet",
+     "voice": "st_s0202_l_heard_phone"
     },
     {
      "id": "l_heard_quiet",
@@ -724,21 +743,24 @@
      "emotion": "neutral",
      "condition": {
       "flag": "c02_silent_aubrac"
-     }
+     },
+     "voice": "st_s0202_l_heard_quiet"
     },
     {
      "id": "l_plans",
      "speaker": "lacaze",
      "text": "Architect's plans. No death, no blood.",
      "emotion": "tired",
-     "next": "l_money"
+     "next": "l_money",
+     "voice": "st_s0202_l_plans"
     },
     {
      "id": "l_money",
      "speaker": "lacaze",
      "text": "But a public competition, and months of work gone in one night.",
      "emotion": "neutral",
-     "next": "l_questions"
+     "next": "l_questions",
+     "voice": "st_s0202_l_money"
     },
     {
      "id": "l_questions",
@@ -782,7 +804,8 @@
         "subject": "lacaze"
        }
       }
-     ]
+     ],
+     "voice": "st_s0202_l_questions"
     },
     {
      "id": "p_why",
@@ -800,13 +823,15 @@
       "camera": "cam_lac_cu",
       "subject": "lacaze"
      },
-     "next": "l_why_2"
+     "next": "l_why_2",
+     "voice": "st_s0202_l_why"
     },
     {
      "id": "l_why_2",
      "speaker": "lacaze",
      "text": "And phones, around here, we know how to read them.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0202_l_why_2"
     },
     {
      "id": "p_none",
@@ -824,7 +849,8 @@
       "kind": "closeUp",
       "camera": "cam_lac_cu",
       "subject": "lacaze"
-     }
+     },
+     "voice": "st_s0202_l_fine"
     },
     {
      "id": "l_c01_defiant",
@@ -834,7 +860,8 @@
      "condition": {
       "flag": "c01_defiant"
      },
-     "next": "l_c01_dutiful"
+     "next": "l_c01_dutiful",
+     "voice": "st_s0202_l_c01_defiant"
     },
     {
      "id": "l_c01_dutiful",
@@ -844,7 +871,8 @@
      "condition": {
       "flag": "c01_dutiful"
      },
-     "next": "l_c01_silent"
+     "next": "l_c01_silent",
+     "voice": "st_s0202_l_c01_dutiful"
     },
     {
      "id": "l_c01_silent",
@@ -853,46 +881,53 @@
      "emotion": "neutral",
      "condition": {
       "flag": "c01_silent"
-     }
+     },
+     "voice": "st_s0202_l_c01_silent"
     },
     {
      "id": "l_varin",
      "speaker": "lacaze",
      "text": "Complaint from Sonia Varin, the cofounder. Filed Friday at noon.",
      "emotion": "neutral",
-     "next": "l_three"
+     "next": "l_three",
+     "voice": "st_s0202_l_varin"
     },
     {
      "id": "l_three",
      "speaker": "lacaze",
      "text": "Three names in the file. And an alarm code that didn't belong to any of them.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0202_l_three"
     },
     {
      "id": "l_maelle",
      "speaker": "lacaze",
      "text": "Maëlle Rocher handed us her phone on Friday, at fifteen hundred. Of her own free will.",
      "emotion": "neutral",
-     "next": "l_not_yet"
+     "next": "l_not_yet",
+     "voice": "st_s0202_l_maelle"
     },
     {
      "id": "l_not_yet",
      "speaker": "lacaze",
      "text": "Nobody is accusing her. For now.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0202_l_not_yet"
     },
     {
      "id": "l_seal",
      "speaker": "lacaze",
      "text": "You'll sign the evidence register on your way out.",
      "emotion": "neutral",
-     "next": "l_phone"
+     "next": "l_phone",
+     "voice": "st_s0202_l_seal"
     },
     {
      "id": "l_phone",
      "speaker": "lacaze",
      "text": "Maëlle Rocher's phone. It's yours.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0202_l_phone"
     }
    ]
   },
@@ -1111,7 +1146,8 @@
      "condition": {
       "lastCaseSolved": true
      },
-     "next": "a_unsolved"
+     "next": "a_unsolved",
+     "voice": "st_s0203_a_solved"
     },
     {
      "id": "a_unsolved",
@@ -1121,7 +1157,8 @@
      "condition": {
       "lastCaseSolved": false
      },
-     "next": "a_unsolved_2"
+     "next": "a_unsolved_2",
+     "voice": "st_s0203_a_unsolved"
     },
     {
      "id": "a_unsolved_2",
@@ -1131,7 +1168,8 @@
      "condition": {
       "lastCaseSolved": false
      },
-     "next": "a_promise_ok"
+     "next": "a_promise_ok",
+     "voice": "st_s0203_a_unsolved_2"
     },
     {
      "id": "a_promise_ok",
@@ -1147,7 +1185,8 @@
       "camera": "cam_int_cu",
       "subject": "aubrac"
      },
-     "next": "a_promise_ko"
+     "next": "a_promise_ko",
+     "voice": "st_s0203_a_promise_ok"
     },
     {
      "id": "a_promise_ko",
@@ -1163,7 +1202,8 @@
       "camera": "cam_int_cu",
       "subject": "aubrac"
      },
-     "next": "a_debt"
+     "next": "a_debt",
+     "voice": "st_s0203_a_promise_ko"
     },
     {
      "id": "a_debt",
@@ -1175,20 +1215,23 @@
       "camera": "cam_int_ms",
       "subject": "aubrac"
      },
-     "next": "a_deal"
+     "next": "a_deal",
+     "voice": "st_s0203_a_debt"
     },
     {
      "id": "a_deal",
      "speaker": "aubrac",
      "text": "Laurier offered to erase the debt. In exchange for the Montreuil file.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0203_a_deal"
     },
     {
      "id": "i_quits",
      "speaker": "ines",
      "text": "\"We're even.\" That was for Laurier. He sent it to Maëlle.",
      "emotion": "neutral",
-     "next": "a_deleted"
+     "next": "a_deleted",
+     "voice": "st_s0203_i_quits"
     },
     {
      "id": "a_deleted",
@@ -1200,7 +1243,8 @@
       "camera": "cam_int_ms",
       "subject": "aubrac"
      },
-     "next": "i_always"
+     "next": "i_always",
+     "voice": "st_s0203_a_deleted"
     },
     {
      "id": "i_always",
@@ -1211,20 +1255,23 @@
       "kind": "closeUp",
       "camera": "cam_int_ines_cu",
       "subject": "ines"
-     }
+     },
+     "voice": "st_s0203_i_always"
     },
     {
      "id": "i_maelle",
      "speaker": "ines",
      "text": "Maëlle Rocher confirmed it. She gave him her code, then she kept quiet.",
      "emotion": "tired",
-     "next": "i_afraid"
+     "next": "i_afraid",
+     "voice": "st_s0203_i_maelle"
     },
     {
      "id": "i_afraid",
      "speaker": "ines",
      "text": "Giving out your code is forbidden at the firm. She was afraid for her job.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0203_i_afraid"
     },
     {
      "id": "a_write",
@@ -1300,7 +1347,8 @@
        ],
        "next": "a_facts"
       }
-     ]
+     ],
+     "voice": "st_s0203_a_write"
     },
     {
      "id": "p_write",
@@ -1318,7 +1366,8 @@
       "kind": "closeUp",
       "camera": "cam_int_cu",
       "subject": "aubrac"
-     }
+     },
+     "voice": "st_s0203_a_procedure"
     },
     {
      "id": "p_spare",
@@ -1336,7 +1385,8 @@
       "camera": "cam_int_ines_cu",
       "subject": "ines"
      },
-     "next": "a_both"
+     "next": "a_both",
+     "voice": "st_s0203_i_thanks"
     },
     {
      "id": "a_both",
@@ -1348,19 +1398,22 @@
       "kind": "medium",
       "camera": "cam_int_ms",
       "subject": "aubrac"
-     }
+     },
+     "voice": "st_s0203_a_both"
     },
     {
      "id": "a_facts",
      "speaker": "aubrac",
      "text": "Then I'll write the facts. Nothing else.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0203_a_facts"
     },
     {
      "id": "a_sleep",
      "speaker": "aubrac",
      "text": "Go home and sleep, {player.lastName}. Lacaze will read all this tomorrow.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0203_a_sleep"
     }
    ]
   },
@@ -1667,38 +1720,44 @@
      "speaker": "colette",
      "text": "I was just closing.",
      "emotion": "tired",
-     "next": "c_moreau"
+     "next": "c_moreau",
+     "voice": "st_s0204_c_closing"
     },
     {
      "id": "c_moreau",
      "speaker": "colette",
      "text": "The Moreau file, that was you. I put it away last week.",
-     "emotion": "warm"
+     "emotion": "warm",
+     "voice": "st_s0204_c_moreau"
     },
     {
      "id": "c_show",
      "speaker": "colette",
      "text": "Show me.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0204_c_show"
     },
     {
      "id": "c_reads",
      "speaker": "colette",
      "text": "\"Closed case BEN-2019-114 — witness.\"",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0204_c_reads"
     },
     {
      "id": "c_114",
      "speaker": "colette",
      "text": "One hundred fourteen.",
      "emotion": "neutral",
-     "next": "c_where"
+     "next": "c_where",
+     "voice": "st_s0204_c_114"
     },
     {
      "id": "c_where",
      "speaker": "colette",
      "text": "Aisle F. I took it out again tonight.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0204_c_where"
     },
     {
      "id": "c_request",
@@ -1766,7 +1825,8 @@
        ],
        "next": "c_aside"
       }
-     ]
+     ],
+     "voice": "st_s0204_c_request"
     },
     {
      "id": "p_ask",
@@ -1783,7 +1843,8 @@
       "kind": "closeUp",
       "camera": "cam_arc_colette_cu",
       "subject": "colette"
-     }
+     },
+     "voice": "st_s0204_c_tomorrow"
     },
     {
      "id": "p_exists",
@@ -1800,32 +1861,37 @@
       "kind": "closeUp",
       "camera": "cam_arc_colette_cu",
       "subject": "colette"
-     }
+     },
+     "voice": "st_s0204_c_exists"
     },
     {
      "id": "c_aside",
      "speaker": "colette",
      "text": "Yes. No comment needed.",
-     "emotion": "warm"
+     "emotion": "warm",
+     "voice": "st_s0204_c_aside"
     },
     {
      "id": "c_nobody",
      "speaker": "colette",
      "text": "Nobody had asked for it in seven years. You're the first.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0204_c_nobody"
     },
     {
      "id": "c_light",
      "speaker": "colette",
      "text": "It was a light one. With your report, it isn't anymore.",
      "emotion": "neutral",
-     "next": "c_end"
+     "next": "c_end",
+     "voice": "st_s0204_c_light"
     },
     {
      "id": "c_end",
      "speaker": "colette",
      "text": "This time, it's closed. Good night, {player.lastName}.",
-     "emotion": "warm"
+     "emotion": "warm",
+     "voice": "st_s0204_c_end"
     }
    ]
   }

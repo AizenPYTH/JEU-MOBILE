@@ -8,7 +8,9 @@
   "subjectLabel": "VICTIM",
   "subjectAge": 31,
   "subjectContact": "me",
-  "lastContact": "2027-02-07 23:14"
+  "lastContact": "2027-02-07 23:14",
+  "latitude": 51.0375,
+  "longitude": 2.3745
  },
  "schemaVersion": 1,
  "id": "case_008",
@@ -22,7 +24,7 @@
  ],
  "objective": "Find out who was with her on the quay, Sunday at 23:35.",
  "briefing": {
-  "seconds": 15,
+  "seconds": 19,
   "audio": "brief_008_lacaze",
   "text": "It's Lacaze. I questioned eleven witnesses this morning. Two lobsters, a priest, three brides with mustaches. Nobody knows who they were talking to. Neither do I, come to think of it. Start with the phone. At least it's not in costume."
  },
@@ -561,7 +563,7 @@
        "at": "2027-02-07 21:40",
        "text": "Ju, it's me, I'm ten yards away from you, but it's too loud. Later on, you hear me out to the end, okay? Even if you hate me after. That's it. All right, I'm going back to dance.",
        "voice": {
-        "seconds": 12,
+        "seconds": 14,
         "audio": "vm_008_maud",
         "tone": "elle crie un peu, puis elle devient grave"
        }
@@ -1248,7 +1250,8 @@
      "x": 0.42,
      "y": 0.4,
      "latitude": 51.0442,
-     "longitude": 2.3713
+     "longitude": 2.3713,
+     "about": "Where people dance on carnival night"
     },
     {
      "id": "pl_quai",
@@ -1257,7 +1260,8 @@
      "x": 0.5,
      "y": 0.55,
      "latitude": 51.0375,
-     "longitude": 2.3745
+     "longitude": 2.3745,
+     "about": "Where the victim was found"
     },
     {
      "id": "pl_justine",
@@ -1266,7 +1270,8 @@
      "x": 0.7,
      "y": 0.35,
      "latitude": 51.0469,
-     "longitude": 2.392
+     "longitude": 2.392,
+     "about": "Where Justine lives"
     },
     {
      "id": "pl_piscine",
@@ -1275,7 +1280,8 @@
      "x": 0.66,
      "y": 0.5,
      "latitude": 51.048,
-     "longitude": 2.387
+     "longitude": 2.387,
+     "about": "Where Justine works"
     },
     {
      "id": "pl_gare",
@@ -1284,7 +1290,8 @@
      "x": 0.3,
      "y": 0.8,
      "latitude": 51.0312,
-     "longitude": 2.3686
+     "longitude": 2.3686,
+     "about": "A shuttle stop"
     },
     {
      "id": "pl_malo",
@@ -1293,7 +1300,8 @@
      "x": 0.86,
      "y": 0.2,
      "latitude": 51.0522,
-     "longitude": 2.403
+     "longitude": 2.403,
+     "about": "The other end of the shuttle line, by the beach"
     }
    ],
    "tracks": [
@@ -2745,12 +2753,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 7,
    "audio": "end_008_ok",
    "text": "It's Lacaze. The kid showed up in a sailor shirt, covered in feathers. Never seen a mother run that fast."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_008_ko",
    "text": "It's Lacaze. I fell asleep in the hallway. I dreamed we had the wrong door. Take it up again, please."
   }

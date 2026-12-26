@@ -10,7 +10,7 @@ enum StorePage {
 /// The game's website: Apple wants the privacy policy and a way to reach us inside the game too.
 enum SitePage {
     private static let root = "https://aizenpyth.github.io/JEU-MOBILE/"
-    private static var english: Bool { Bundle.module.preferredLocalizations.first?.hasPrefix("en") == true }
+    private static var english: Bool { L10n.english }
     static var privacy: URL? { URL(string: root + (english ? "en/privacy.html" : "confidentialite.html")) }
     static var support: URL? { URL(string: root + (english ? "en/support.html" : "assistance.html")) }
 }

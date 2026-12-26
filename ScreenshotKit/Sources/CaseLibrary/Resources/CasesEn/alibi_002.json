@@ -42,7 +42,9 @@
   "subjectLabel": "DECLARANT",
   "subjectAge": 28,
   "subjectContact": "me",
-  "rating": 2
+  "rating": 2,
+  "latitude": 50.6318,
+  "longitude": 3.0553
  },
  "devices": [
   {
@@ -449,7 +451,8 @@
      "x": 0.922,
      "y": 0.813,
      "latitude": 50.6171,
-     "longitude": 3.1437
+     "longitude": 3.1437,
+     "about": "Where Léo lives"
     },
     {
      "id": "pl2_triolo",
@@ -458,7 +461,8 @@
      "x": 0.903,
      "y": 0.771,
      "latitude": 50.6187,
-     "longitude": 3.1409
+     "longitude": 3.1409,
+     "about": "The metro station near his home"
     },
     {
      "id": "pl2_massena",
@@ -467,7 +471,8 @@
      "x": 0.312,
      "y": 0.426,
      "latitude": 50.6318,
-     "longitude": 3.0553
+     "longitude": 3.0553,
+     "about": "Where it happened"
     },
     {
      "id": "pl2_republique",
@@ -476,7 +481,8 @@
      "x": 0.363,
      "y": 0.445,
      "latitude": 50.6311,
-     "longitude": 3.0627
+     "longitude": 3.0627,
+     "about": "Where he says he took the last metro"
     },
     {
      "id": "pl2_flandres",
@@ -485,7 +491,8 @@
      "x": 0.418,
      "y": 0.3,
      "latitude": 50.6366,
-     "longitude": 3.0706
+     "longitude": 3.0706,
+     "about": "The main train station's metro stop"
     },
     {
      "id": "pl2_work",
@@ -494,7 +501,8 @@
      "x": 0.073,
      "y": 0.403,
      "latitude": 50.6327,
-     "longitude": 3.0206
+     "longitude": 3.0206,
+     "about": "Where Léo works"
     },
     {
      "id": "pl2_citadelle",
@@ -506,7 +514,8 @@
      "longitude": 3.0443,
      "revealedBy": [
       "photo:p2_citadelle"
-     ]
+     ],
+     "about": "The city's big park"
     }
    ],
    "tracks": [

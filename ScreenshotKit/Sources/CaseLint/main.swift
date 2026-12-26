@@ -8,15 +8,19 @@ import StoryLibrary
 //
 //   swift run CaseLint
 //
+//   swift run CaseLint --en      (the English files)
+//
 //   swift run CaseLint --rules path/to/rules.json path/to/case_002.json …
 //
 // For each case: loads it, validates every reference, and checks it can be solved in time.
 // With file arguments, checks those files instead of the shipped cases (to try a case before adding it).
 // Exit code 1 if anything is wrong (used by CI).
 
+let english = CommandLine.arguments.contains("--en")
 var failed = false
 do {
     var arguments = Array(CommandLine.arguments.dropFirst())
+    arguments.removeAll { $0 == "--en" }
     var rulesPath: String?
     if let i = arguments.firstIndex(of: "--rules"), i + 1 < arguments.count {
         rulesPath = arguments[i + 1]
@@ -24,7 +28,7 @@ do {
     }
     let rules = try rulesPath.map { try CaseLoader.loadRules(Data(contentsOf: URL(fileURLWithPath: $0))) } ?? CaseLibrary.loadRules()
     let cases = arguments.isEmpty
-        ? try CaseLibrary.loadCases()
+        ? try CaseLibrary.loadCases(english: english)
         : try arguments.map { path in
             let url = URL(fileURLWithPath: path)
             return try CaseLoader.loadCase(Data(contentsOf: url), name: url.lastPathComponent)
@@ -72,7 +76,7 @@ do {
 }
 // « L'affaire du jour » (Resources/Daily).
 do {
-    let daily = try CaseLibrary.loadDaily()
+    let daily = try CaseLibrary.loadDaily(english: english)
     let issues = DailyValidator.validate(daily)
     print("DAILY · \(daily.challenges.count) challenges")
     if issues.isEmpty { print("  ✓ valid") } else { failed = true; issues.forEach { print("  ✗ \($0)") } }
@@ -82,7 +86,7 @@ do {
 }
 // The story mode (Resources/Story): valid, and a summary of what each chapter plays.
 do {
-    let story = try StoryLibrary.load()
+    let story = try StoryLibrary.load(english: english)
     let knownCases = Set((try? CaseLibrary.loadCases())?.map(\.id) ?? [])
     let issues = StoryValidator.validate(story, knownCases: knownCases)
     print("STORY · \(story.campaign.chapters.count) chapters · \(story.scenes.count) scenes · \(story.locations.count) sets · \(story.npcs.count) people")

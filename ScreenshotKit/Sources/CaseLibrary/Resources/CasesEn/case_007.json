@@ -8,7 +8,9 @@
   "subjectLabel": "VICTIM",
   "subjectAge": 45,
   "subjectContact": "me",
-  "lastContact": "2027-04-06 10:26"
+  "lastContact": "2027-04-06 10:26",
+  "latitude": 44.2841,
+  "longitude": 3.4972
  },
  "schemaVersion": 1,
  "id": "case_007",
@@ -22,7 +24,7 @@
  ],
  "objective": "Find out who took the pen from Nadège's satchel.",
  "briefing": {
-  "seconds": 13,
+  "seconds": 17,
   "audio": "brief_007_lacaze",
   "text": "It's Lacaze. She raises bees, and one sting can kill her. It's been that way for twenty years. She used to say it was like living by the sea without knowing how to swim. Right… Find out who emptied that pocket."
  },
@@ -617,7 +619,7 @@
        "text": "Nadège, it's Maëva. I know you're not listening, right now. I sold everything. There's one jar left. I'm keeping it for you, I'm not selling it to anyone. There. Wake up, please.",
        "unread": true,
        "voice": {
-        "seconds": 12,
+        "seconds": 15,
         "audio": "vm_007_maeva",
         "tone": "elle fait la forte, sa voix lâche"
        }
@@ -1319,7 +1321,8 @@
      "x": 0.42,
      "y": 0.4,
      "latitude": 44.3245,
-     "longitude": 3.5938
+     "longitude": 3.5938,
+     "about": "Where Nadège prepares her honey"
     },
     {
      "id": "pl_causse",
@@ -1328,7 +1331,8 @@
      "x": 0.2,
      "y": 0.62,
      "latitude": 44.2841,
-     "longitude": 3.4972
+     "longitude": 3.4972,
+     "about": "Where Nadège was found"
     },
     {
      "id": "pl_vebron",
@@ -1337,7 +1341,8 @@
      "x": 0.5,
      "y": 0.75,
      "latitude": 44.2494,
-     "longitude": 3.5633
+     "longitude": 3.5633,
+     "about": "Some of Damien's patients"
     },
     {
      "id": "pl_barre",
@@ -1346,7 +1351,8 @@
      "x": 0.78,
      "y": 0.6,
      "latitude": 44.2433,
-     "longitude": 3.6533
+     "longitude": 3.6533,
+     "about": "More of Damien's patients"
     },
     {
      "id": "pl_hopital",
@@ -1355,7 +1361,8 @@
      "x": 0.6,
      "y": 0.1,
      "latitude": 44.518,
-     "longitude": 3.501
+     "longitude": 3.501,
+     "about": "Where Nadège is hospitalized"
     }
    ],
    "tracks": [
@@ -2829,7 +2836,7 @@
    "text": "It's Lacaze. She had me taste her honey. The real one. I got it all over the report. Thank you."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 11,
    "audio": "end_007_ko",
    "text": "It's Lacaze. A pen doesn't just fly away. Someone knows where it is, and they're not telling us. Shall we start over?"
   }

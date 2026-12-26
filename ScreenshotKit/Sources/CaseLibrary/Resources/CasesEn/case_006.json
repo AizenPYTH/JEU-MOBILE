@@ -8,7 +8,9 @@
   "subjectLabel": "VICTIM",
   "subjectAge": 58,
   "subjectContact": "me",
-  "lastContact": "2027-01-22 21:36"
+  "lastContact": "2027-01-22 21:36",
+  "latitude": 48.2989,
+  "longitude": 6.1331
  },
  "schemaVersion": 1,
  "id": "case_006",
@@ -22,7 +24,7 @@
  ],
  "objective": "Find out who set fire to the workshop, on Friday around 21:40.",
  "briefing": {
-  "seconds": 14,
+  "seconds": 16,
   "audio": "brief_006_lacaze",
   "text": "It's Lacaze. Two phones, this time. The mother's still smells of smoke. The son's, he held it out to me before I even asked. His hands were shaking. Take your time. Well… so to speak."
  },
@@ -654,7 +656,7 @@
        "text": "Blanche, it's Odile. I picked up two violins in the snow, outside your place. I put them somewhere dry, in my bathroom. There. I didn't know what else to do.",
        "unread": true,
        "voice": {
-        "seconds": 13,
+        "seconds": 12,
         "audio": "vm_006_odile",
         "tone": "voisine âgée, encore essoufflée"
        }
@@ -957,7 +959,8 @@
      "x": 0.42,
      "y": 0.5,
      "latitude": 48.2989,
-     "longitude": 6.1331
+     "longitude": 6.1331,
+     "about": "Where the fire started"
     },
     {
      "id": "pl_salle",
@@ -966,7 +969,8 @@
      "x": 0.6,
      "y": 0.36,
      "latitude": 48.3036,
-     "longitude": 6.1392
+     "longitude": 6.1392,
+     "about": "Where the concert took place"
     },
     {
      "id": "pl_blanche",
@@ -975,7 +979,8 @@
      "x": 0.3,
      "y": 0.62,
      "latitude": 48.2962,
-     "longitude": 6.1289
+     "longitude": 6.1289,
+     "about": "Where Blanche lives"
     },
     {
      "id": "pl_boisier",
@@ -984,7 +989,8 @@
      "x": 0.82,
      "y": 0.78,
      "latitude": 48.2871,
-     "longitude": 6.1534
+     "longitude": 6.1534,
+     "about": "The workshop's wood supplier"
     }
    ],
    "tracks": [
@@ -2048,7 +2054,8 @@
      "x": 0.9,
      "y": 0.2,
      "latitude": 48.1794,
-     "longitude": 6.4433
+     "longitude": 6.4433,
+     "about": "Where Blanche is hospitalized"
     },
     {
      "id": "pl_lison",
@@ -2057,7 +2064,8 @@
      "x": 0.75,
      "y": 0.3,
      "latitude": 48.174,
-     "longitude": 6.449
+     "longitude": 6.449,
+     "about": "Théo's girlfriend's place"
     },
     {
      "id": "pl_theo_salle",
@@ -2066,7 +2074,8 @@
      "x": 0.55,
      "y": 0.38,
      "latitude": 48.3037,
-     "longitude": 6.1394
+     "longitude": 6.1394,
+     "about": "Backstage at the concert"
     }
    ],
    "tracks": [
@@ -3257,7 +3266,7 @@
    "text": "It's Lacaze. She opened her eyes, and she asked what time it was. I looked at my watch twice before answering."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_006_ko",
    "text": "It's Lacaze. I've got the two phones in front of me, side by side. Something doesn't add up. Come and see."
   }

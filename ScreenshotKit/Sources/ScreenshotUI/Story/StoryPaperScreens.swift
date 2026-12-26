@@ -867,7 +867,7 @@ struct StoryCareerView: View {
             return save.createdAt.map { StoryCoordinator.shownDay($0) }
         }
         let forms: [StoryText.GrammaticalForm] = [.feminine, .masculine, .neutral]
-        let lines = Set(forms.map { L10n.f("story.history.promotion", StoryText.rankTitle(rank, form: $0)) })
+        let lines = Set(forms.map { L10n.f("story.history.promotion", StoryText.rankTitle(rank, form: $0, english: L10n.english)) })
         return save.history.last(where: { lines.contains($0.text) }).map { StoryCoordinator.shownDay($0.date) }
     }
 }

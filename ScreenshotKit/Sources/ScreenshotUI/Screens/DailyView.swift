@@ -173,7 +173,7 @@ struct DailyView: View {
     private var statement: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(challenge.format == .lie ? challenge.who ?? "" : challenge.format.title).fieldLabel(Trace.Colors.red)
-            Text(challenge.format == .lie ? "« \(challenge.context) »" : challenge.context)
+            Text(challenge.format == .lie ? L10n.quoted(challenge.context) : challenge.context)
                 .font(challenge.format == .lie ? Trace.Fonts.quote : Trace.Fonts.body)
                 .foregroundStyle(Trace.Colors.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -445,7 +445,7 @@ enum DailyShare {
     static func text(_ today: DailyToday) -> String {
         let result = today.play.solved ? L10n.f("daily.share.solved", today.play.answers.count) : L10n.t("daily.share.missed")
         return [L10n.f("daily.share.title", today.number),
-                "\(today.challenge.format.title.capitalizedFirst) : « \(today.challenge.title) »",
+                "\(today.challenge.format.title.capitalizedFirst)\(L10n.english ? ":" : " :") \(L10n.quoted(today.challenge.title))",
                 today.streak > 1 ? result + " · " + L10n.f("daily.streak", today.streak) : result]
             .joined(separator: "\n")
     }

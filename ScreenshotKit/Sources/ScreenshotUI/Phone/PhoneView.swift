@@ -267,7 +267,7 @@ enum SpokenDuration {
         formatter.allowedUnits = total >= 60 ? [.minute, .second] : [.second]
         formatter.zeroFormattingBehavior = total == 0 ? .default : .dropAll
         var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = Locale(identifier: Bundle.module.preferredLocalizations.first ?? "fr")
+        calendar.locale = Locale(identifier: L10n.english ? "en" : "fr")
         formatter.calendar = calendar
         return formatter.string(from: TimeInterval(total)) ?? PhoneFormat.countdown(seconds)
     }

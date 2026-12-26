@@ -94,9 +94,9 @@ enum PieceFormat {
     static func preview(_ ref: ItemRef, in game: Investigation) -> String {
         switch ref.kind {
         case .message:
-            if let message = game.index.message(ref.id) { return "« \(MessageText.shown(message, in: game)) »" }
+            if let message = game.index.message(ref.id) { return L10n.quoted(MessageText.shown(message, in: game)) }
         case .draft:
-            if let draft = game.index.draft(ref.id) { return "« \(draft.text) »" }
+            if let draft = game.index.draft(ref.id) { return L10n.quoted(draft.text) }
         case .call:
             if let call = game.index.call(ref.id) { return CallsFormat.label(call) }
         case .app:
@@ -244,7 +244,7 @@ struct ExhibitSupport: View {
             }
         case .note:
             if let note = index.note(ref.id) {
-                Text("« \(note.body) »").font(Trace.Fonts.quote).foregroundStyle(Trace.Colors.ink).lineLimit(compact ? 4 : nil)
+                Text(L10n.quoted(note.body)).font(Trace.Fonts.quote).foregroundStyle(Trace.Colors.ink).lineLimit(compact ? 4 : nil)
                     .fixedSize(horizontal: false, vertical: !compact)
             }
         case .mail:
@@ -263,7 +263,7 @@ struct ExhibitSupport: View {
             if let entry = index.browserEntry(ref.id) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(entry.url ?? L10n.t("piece.search")).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ink2).lineLimit(1)
-                    Text(entry.kind == .search ? "« \(entry.text) »" : entry.text)
+                    Text(entry.kind == .search ? L10n.quoted(entry.text) : entry.text)
                         .font(Trace.Fonts.callout.weight(.semibold)).foregroundStyle(Trace.Colors.ink).lineLimit(compact ? 3 : nil)
                     if let summary = entry.summary, !compact {
                         Text(summary).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.ink2)

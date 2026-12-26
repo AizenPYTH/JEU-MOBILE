@@ -34,7 +34,7 @@ final class LaunchLoader {
     func run() async {
         guard !started else { return }
         started = true
-        let caseURLs = (try? FileManager.default.contentsOfDirectory(at: CaseLibrary.casesDirectory, includingPropertiesForKeys: nil))?
+        let caseURLs = (try? FileManager.default.contentsOfDirectory(at: CaseLibrary.casesDirectory(english: L10n.english), includingPropertiesForKeys: nil))?
             .filter { $0.pathExtension == "json" }
             .sorted { $0.lastPathComponent < $1.lastPathComponent } ?? []
         var data = BootData()

@@ -23,7 +23,7 @@ enum DailyStore {
 
     private static let key = "conclude.daily"
     private static let catalog: DailyCatalog? = {
-        guard let catalog = try? CaseLibrary.loadDaily(), !catalog.challenges.isEmpty else { return nil }
+        guard let catalog = try? CaseLibrary.loadDaily(english: L10n.english), !catalog.challenges.isEmpty else { return nil }
         return catalog
     }()
 

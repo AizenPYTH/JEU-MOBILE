@@ -8,7 +8,9 @@
   "subjectLabel": "MISSING PERSON",
   "subjectAge": 29,
   "subjectContact": "me",
-  "lastContact": "2026-10-17 02:17"
+  "lastContact": "2026-10-17 02:17",
+  "latitude": 45.74,
+  "longitude": 4.817
  },
  "schemaVersion": 1,
  "id": "case_002",
@@ -22,7 +24,7 @@
  ],
  "objective": "Find out who had Clémence's phone between 2:30 and 5:00.",
  "briefing": {
-  "seconds": 12,
+  "seconds": 13,
   "audio": "brief_002_lacaze",
   "text": "It's Lacaze. Her phone is sitting right in front of me, it rang all morning. I ended up turning it face down on the table. You take it. I can't listen to it anymore."
  },
@@ -534,7 +536,7 @@
        "text": "Clem, I'm in the car, I'm almost at Le Silo. You'd better yell at me for getting worried over nothing. Pick up. Just once, pick up.",
        "unread": true,
        "voice": {
-        "seconds": 11,
+        "seconds": 12,
         "audio": "vm_002_anais",
         "tone": "en voiture, elle se retient de paniquer"
        }
@@ -1975,7 +1977,8 @@
      "x": 0.395,
      "y": 0.27,
      "latitude": 45.7715,
-     "longitude": 4.8325
+     "longitude": 4.8325,
+     "about": "Where Clémence lives, with Bastien"
     },
     {
      "id": "pl_silo",
@@ -1984,7 +1987,8 @@
      "x": 0.232,
      "y": 0.9,
      "latitude": 45.74,
-     "longitude": 4.817
+     "longitude": 4.817,
+     "about": "The club where Clémence works"
     },
     {
      "id": "pl_docks",
@@ -1993,7 +1997,8 @@
      "x": 0.258,
      "y": 0.93,
      "latitude": 45.7385,
-     "longitude": 4.8195
+     "longitude": 4.8195,
+     "about": "The parking lot right next to Le Silo"
     },
     {
      "id": "pl_arloing",
@@ -2008,7 +2013,8 @@
       "photoInfo:p_pocket_0309",
       "message:m_staff_012",
       "photoInfo:p_apero_keys"
-     ]
+     ],
+     "about": "On the bank of the Saône, four kilometers from Le Silo"
     },
     {
      "id": "pl_terreaux",
@@ -2017,7 +2023,8 @@
      "x": 0.416,
      "y": 0.35,
      "latitude": 45.7675,
-     "longitude": 4.8345
+     "longitude": 4.8345,
+     "about": "The station where the phone was found"
     },
     {
      "id": "pl_paulbert",
@@ -2026,7 +2033,8 @@
      "x": 0.6,
      "y": 0.56,
      "latitude": 45.757,
-     "longitude": 4.852
+     "longitude": 4.852,
+     "about": "Clémence's sister's place"
     },
     {
      "id": "pl_gratteciel",
@@ -2038,7 +2046,8 @@
      "longitude": 4.8815,
      "revealedBy": [
       "message:m_anais_0307"
-     ]
+     ],
+     "about": "Yanis's neighborhood"
     },
     {
      "id": "pl_berges",
@@ -2047,7 +2056,8 @@
      "x": 0.505,
      "y": 0.61,
      "latitude": 45.7545,
-     "longitude": 4.843
+     "longitude": 4.843,
+     "about": "Where she goes running with Lou"
     },
     {
      "id": "pl_marche",
@@ -2056,7 +2066,8 @@
      "x": 0.389,
      "y": 0.18,
      "latitude": 45.776,
-     "longitude": 4.832
+     "longitude": 4.832,
+     "about": "Her Sunday market"
     },
     {
      "id": "pl_friche",
@@ -2068,7 +2079,8 @@
      "longitude": 4.804,
      "revealedBy": [
       "mail:mail_friche_offer"
-     ]
+     ],
+     "about": "The venue where she is about to start working"
     }
    ],
    "tracks": [
@@ -3702,7 +3714,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 6,
+   "seconds": 7,
    "audio": "end_002_ok",
    "text": "It's Lacaze. Her phone rang again. It was her. I picked up, for once."
   },

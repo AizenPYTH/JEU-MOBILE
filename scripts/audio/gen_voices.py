@@ -80,9 +80,10 @@ def main():
     parser.add_argument("--takes", type=int, default=1)
     parser.add_argument("--force", action="store_true", help="generate again what already exists (paid again)")
     parser.add_argument("--dry-run", action="store_true", help="show the list and the cost, send nothing")
+    parser.add_argument("--lines", default="voices.json", help="voices_en.json for the English recordings")
     args = parser.parse_args()
 
-    config = json.loads((HERE / "voices.json").read_text(encoding="utf-8"))
+    config = json.loads((HERE / args.lines).read_text(encoding="utf-8"))
     entries = [v for v in config["voices"] if not args.only or v["id"] in args.only]
     unknown = set(args.only or []) - {v["id"] for v in entries}
     if unknown:
@@ -91,11 +92,12 @@ def main():
     for entry in [v for v in entries if not v["voice_id"]]:
         print(f"- {entry['id']} : aucune voix choisie (voice_id vide), ignoré")
     entries = [v for v in entries if v["voice_id"]]
+    suffix = "" if config["language"] == "fr" else "_" + config["language"]
 
     jobs = []
     for entry in entries:
         for take in range(1, args.takes + 1):
-            raw = OUT / f"{entry['id']}_take{take}_raw.mp3"
+            raw = OUT / f"{entry['id']}{suffix}_take{take}_raw.mp3"
             if raw.exists() and not args.force:
                 print(f"= {raw.name} existe déjà (--force pour le refaire)")
             else:

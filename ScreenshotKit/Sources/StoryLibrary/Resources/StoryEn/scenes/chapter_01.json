@@ -262,7 +262,8 @@
      "id": "l_close_door",
      "speaker": "lacaze",
      "text": "{player.lastName}. Close the door.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0101b_l_close_door"
     },
     {
      "id": "l_twelve_years",
@@ -337,7 +338,8 @@
         }
        ]
       }
-     ]
+     ],
+     "voice": "st_s0101b_l_twelve_years"
     },
     {
      "id": "p_defiant",
@@ -354,7 +356,8 @@
       "kind": "closeUp",
       "camera": "cam_lac_cu",
       "subject": "lacaze"
-     }
+     },
+     "voice": "st_s0101b_l_not_yet"
     },
     {
      "id": "p_dutiful",
@@ -372,19 +375,22 @@
       "kind": "closeUp",
       "camera": "cam_lac_cu",
       "subject": "lacaze"
-     }
+     },
+     "voice": "st_s0101b_l_we_will_see"
     },
     {
      "id": "l_marseille",
      "speaker": "lacaze",
      "text": "Marseille. A man, twenty-six years old.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0101b_l_marseille"
     },
     {
      "id": "l_phone",
      "speaker": "lacaze",
      "text": "His phone was found this morning. It's yours.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0101b_l_phone"
     }
    ]
   },
@@ -530,13 +536,15 @@
      "speaker": "lacaze",
      "text": "Good.",
      "emotion": "neutral",
-     "animation": "nod"
+     "animation": "nod",
+     "voice": "st_s0102_l_good"
     },
     {
      "id": "l_happens",
      "speaker": "lacaze",
      "text": "It happens. Not twice.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0102_l_happens"
     },
     {
      "id": "l_card",
@@ -576,25 +584,29 @@
         "subject": "lacaze"
        }
       }
-     ]
+     ],
+     "voice": "st_s0102_l_card"
     },
     {
      "id": "l_nothing",
      "speaker": "lacaze",
      "text": "Don't thank me. It's only a card.",
-     "emotion": "tired"
+     "emotion": "tired",
+     "voice": "st_s0102_l_nothing"
     },
     {
      "id": "l_moreau",
      "speaker": "lacaze",
      "text": "It goes to the Marseille prosecutor this morning. With your name on it.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0102_l_moreau"
     },
     {
      "id": "l_office",
      "speaker": "lacaze",
      "text": "Your office is at the end of the hallway.",
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "voice": "st_s0102_l_office"
     }
    ]
   },

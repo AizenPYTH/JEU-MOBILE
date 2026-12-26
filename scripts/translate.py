@@ -56,8 +56,17 @@ def missing(f):
     t = table(key(f)); seen = {}; 
     walk(json.loads(f.read_text(encoding="utf-8")), [], f.name, lambda s, p: seen.setdefault(s, p) and s if s not in t and p not in t else s)
     return list(seen)
+def recorded(o):
+    """The English recordings: how long each one is, and one take where French needs three (le premier, la première…)."""
+    if isinstance(o, list): return [recorded(v) for v in o]
+    if not isinstance(o, dict): return o
+    o = {k: recorded(v) for k, v in o.items()}
+    if "seconds" in o and o.get("audio") in SECONDS: o["seconds"] = SECONDS[o["audio"]]
+    if isinstance(o.get("voice"), str): o["voice"] = o["voice"].replace("_{g:m|f|n}", "")
+    return o
+SECONDS = json.loads((TR / "voices.json").read_text(encoding="utf-8"))
 def translated(f):
-    t = table(key(f)); return walk(json.loads(f.read_text(encoding="utf-8")), [], f.name, lambda s, p: t.get(p + "\n" + s, t.get(p, t.get(s, s))))
+    t = table(key(f)); return recorded(walk(json.loads(f.read_text(encoding="utf-8")), [], f.name, lambda s, p: t.get(p + "\n" + s, t.get(p, t.get(s, s)))))
 def dump(d): return json.dumps(d, ensure_ascii=False, indent=1) + "\n"
 if __name__ == "__main__":
     cmd = sys.argv[1]

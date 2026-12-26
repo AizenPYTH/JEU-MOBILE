@@ -48,7 +48,7 @@ struct BrowserRow: View {
         HStack(spacing: Theme.Spacing.s4) {
             SiteBadge(entry: entry)
             VStack(alignment: .leading, spacing: 2) {
-                Text(entry.kind == .search ? "« \(entry.text) »" : entry.text)
+                Text(entry.kind == .search ? L10n.quoted(entry.text) : entry.text)
                     .font(Theme.Fonts.body)
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .lineLimit(2)

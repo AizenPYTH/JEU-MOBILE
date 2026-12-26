@@ -505,7 +505,7 @@ struct CharacterCreatorView: View {
                     SegmentOption(value: Agreement.masculine, label: L10n.t("story.creator.agreementM"), id: "creator.agreement.m"),
                     SegmentOption(value: Agreement.neutral, label: L10n.t("story.creator.agreementN"), id: "creator.agreement.n"),
                 ], selection: agreement) { agreement = $0 }
-                Text(L10n.f("story.creator.agreementNote", StoryText.rankTitle(.enqueteur, form: StoryText.GrammaticalForm(agreement))))
+                Text(L10n.f("story.creator.agreementNote", StoryText.rankTitle(.enqueteur, form: StoryText.GrammaticalForm(agreement), english: L10n.english)))
                     .font(Trace.StoryFonts.caption)
                     .foregroundStyle(Trace.Colors.ink2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -632,7 +632,7 @@ struct CharacterCreatorView: View {
         .accessibilityIdentifier("creator.file")
     }
 
-    private var rankTitle: String { StoryText.rankTitle(.enqueteur, form: StoryText.GrammaticalForm(agreement)) }
+    private var rankTitle: String { StoryText.rankTitle(.enqueteur, form: StoryText.GrammaticalForm(agreement), english: L10n.english) }
 
     /// The BEN card: the print with initials, the name, the rank, the service number (given at the
     /// signature).

@@ -44,7 +44,15 @@ public enum StoryText {
     }
 
     /// « Enquêtrice », « Inspecteur senior »… (neutral: « Agent »).
-    public static func rankTitle(_ rank: StoryRank, form: GrammaticalForm) -> String {
+    public static func rankTitle(_ rank: StoryRank, form: GrammaticalForm, english: Bool = false) -> String {
+        if english {
+            switch rank {
+            case .enqueteur: return "Investigator"
+            case .inspecteur: return "Inspector"
+            case .senior: return "Senior inspector"
+            case .experimente: return "Expert investigator"
+            }
+        }
         let fem = form == .feminine
         if form == .neutral {
             switch rank {
