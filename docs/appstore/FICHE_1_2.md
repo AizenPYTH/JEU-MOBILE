@@ -63,11 +63,11 @@ EVERY MOVE COSTS TIME
 Reading, searching, analyzing a photo, opening a location: the clock is running. Is this piece of information worth the seconds it costs?
 
 THE GAME NEVER CONCLUDES FOR YOU
-File what looks important, link the pieces to the suspects, then conclude. If you're wrong, the report tells you what you got right and what you missed. The solution is only shown if you ask for it.
+File what looks important, link the evidence to the suspects, then conclude. If you're wrong, the report tells you what you got right and what you missed. The solution is only shown if you ask for it.
 
 IN THE GAME
 • 8 cases, from very accessible to demanding, with three time levels
-• THE CONFRONTATION: face to face with your suspect, with the pieces you found
+• THE CONFRONTATION: face to face with your suspect, with the evidence you found
 • THE CASE OF THE DAY: a one-minute puzzle, the same for everyone
 • 3 ALIBI checks: one person, one statement, true or false?
 • A STORY mode in 2 chapters
