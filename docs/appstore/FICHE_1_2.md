@@ -42,7 +42,7 @@ The whole game is now in English: every case, every message, the Story mode, the
 Keywords (100):
 
 ```
-mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,murder,case,noir,messages,whodunit
+mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,thriller,case,noir,messages,whodunit
 ```
 
 Promotional text (170):
