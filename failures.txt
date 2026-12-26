@@ -1,0 +1,46 @@
+    t =   233.34s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.continue" Any`
+    t =   233.34s         Checking existence of `"confront.continue" Any`
+    t =   233.50s Find the "confront.continue" Any
+    t =   233.87s Find the "confront.continue" Button
+    t =   235.13s Checking `Expect predicate `hittable == 1` for object "confront.continue" Button`
+    t =   235.13s     Find the "confront.continue" Button
+    t =   236.06s Tap "confront.continue" Button
+    t =   236.06s     Wait for com.aizenpyth.screenshot to idle
+    t =   236.07s     Find the "confront.continue" Button
+    t =   236.35s     Check for interrupting elements affecting "confront.continue" Button
+    t =   236.49s     Synthesize event
+    t =   236.82s     Wait for com.aizenpyth.screenshot to idle
+    t =   236.83s Waiting 4.0s for "confront.pass" Any to exist
+    t =   237.87s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.pass" Any`
+    t =   237.87s         Checking existence of `"confront.pass" Any`
+    t =   237.93s Waiting 6.0s for "confront.pass" Any to exist
+    t =   238.99s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.pass" Any`
+    t =   238.99s         Checking existence of `"confront.pass" Any`
+    t =   239.43s Waiting 10.0s for "confront.pass" Any to exist
+    t =   240.47s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.pass" Any`
+    t =   240.47s         Checking existence of `"confront.pass" Any`
+    t =   240.98s Find the "confront.pass" Any
+    t =   242.12s Find the "confront.pass" Button
+    t =   243.50s Checking `Expect predicate `hittable == 1` for object "confront.pass" Button`
+    t =   243.50s     Find the "confront.pass" Button
+    t =   245.47s Tap "confront.pass" Button
+    t =   245.47s     Wait for com.aizenpyth.screenshot to idle
+    t =   245.48s     Find the "confront.pass" Button
+    t =   245.87s     Check for interrupting elements affecting "confront.pass" Button
+    t =   246.16s     Synthesize event
+    t =   246.52s     Wait for com.aizenpyth.screenshot to idle
+    t =   246.53s Waiting 4.0s for "confront.continue" Any to exist
+    t =   247.59s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.continue" Any`
+    t =   247.59s         Checking existence of `"confront.continue" Any`
+    t =   250.17s Waiting 6.0s for "confront.continue" Any to exist
+    t =   251.20s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.continue" Any`
+    t =   251.20s         Checking existence of `"confront.continue" Any`
+    t =   252.98s Waiting 10.0s for "confront.continue" Any to exist
+    t =   254.01s     Checking `Expect predicate `existsNoRetry == 1` for object "confront.continue" Any`
+    t =   254.02s         Checking existence of `"confront.continue" Any`
+    t =   256.68s Find the "confront.continue" Any
+    t =   261.96s Find the "confront.continue" Button
+    t =   267.79s Checking `Expect predicate `hittable == 1` for object "confront.continue" Button`
+    t =   267.79s     Find the "confront.continue" Button
+    t =   272.02s     Requesting snapshot of accessibility hierarchy for app with pid 17125
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:126: error: -[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly] : Failed to determine hittability of "confront.continue" Button: Activ
