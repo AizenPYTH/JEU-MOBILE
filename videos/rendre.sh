@@ -1,0 +1,2 @@
+one(){ python3 lies2.py $1 > r_$1.txt 2>&1; f=$(ls out_[0-9]*_$1.mp4); echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 $f) $(ffmpeg -hide_banner -nostats -i $f -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):' | tr -s ' \n' ' ')"; ffmpeg -v error -y -i $f -vf "fps=1/2.2,scale=200:-1,tile=14x1" -frames:v 1 c_$1.jpg; }
+for k in "$@"; do one $k & [ $(jobs -r | wc -l) -ge 2 ] && wait -n; done; wait

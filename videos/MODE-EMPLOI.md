@@ -1,5 +1,5 @@
 # Publication des vidéos CONCLUDE — mode d'emploi (à relire à chaque passage)
-EN LIGNE depuis le 25/12/2026 (18 h 38) ; site publié. TikTok et Instagram : 2 vidéos par jour (8 h et 19 h, Paris). YouTube : 1 par 24 h, vers 19 h 30 (limite de Buffer, calculée par pub.py). Jusqu'au 8 janvier. Les vidéos 16 à 30 doivent être dans plan.json et Buffer avant le 31/12 (la 15e passe le 1er janvier à 8 h). RIEN avant que l'app soit sur l'App Store.
+EN LIGNE depuis le 25/12/2026 (18 h 38) ; site publié. TikTok et Instagram : 2 vidéos par jour (8 h et 19 h, Paris). YouTube : 1 par 24 h, vers 19 h 30 (limite de Buffer, calculée par pub.py). Jusqu'au 8 janvier. 16, 18, 20, 22, 24, 26 (énigmes, réponse à la fin) prêtes le 26/12. Les autres jusqu'à 30 (histoires) doivent être dans plan.json et Buffer avant le 31/12 (la 15e passe le 1er janvier à 8 h). RIEN avant que l'app soit sur l'App Store.
 Les vidéos finies sont gardées dans Buffer, en idées privées (titre = identifiant de plan.json). Buffer fait foi : ce qui y attend ou y est publié n'est jamais reprogrammé.
 1. `python3 pub.py online` : le lien de l'app, ou None. None = ne rien publier.
 2. `python3 pub.py queue` : programme les suivantes (10 en attente au plus par compte). INCOMPLET ou ÉCHEC = corriger et prévenir. `pub.py state` : le calendrier. `pub.py keep <id>` : range une vidéo dans Buffer.

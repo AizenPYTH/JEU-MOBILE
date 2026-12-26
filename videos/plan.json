@@ -141,5 +141,53 @@
   "image": 3.0,
   "fichier": "out_15_etage.mp4",
   "v": " v2"
+ },
+ {
+  "id": "16_lune",
+  "titre": "Il a tout vu. C'était impossible.",
+  "texte": "Pas de lampe, dit-il : c'était la pleine lune. A, B, C, D ou E ? La réponse est à la fin.",
+  "tags": "#enquete #enigme #detective #jeumobile #nuit",
+  "image": 1.6,
+  "fichier": "out_16_lune.mp4"
+ },
+ {
+  "id": "18_violon",
+  "titre": "Tous les voisins l'ont entendue",
+  "texte": "Elle jouait du violon chez elle, tous les voisins le disent. Et pourtant. Vous aviez trouvé avant la fin ?",
+  "tags": "#enquete #enigme #alibi #jeumobile #detective",
+  "image": 1.6,
+  "fichier": "out_18_violon.mp4"
+ },
+ {
+  "id": "20_montreal",
+  "titre": "Il a raté son appel. Bizarre.",
+  "texte": "Il dormait, il était minuit passé. Vraiment ? Faites le calcul avant la fin.",
+  "tags": "#enquete #enigme #detective #jeumobile #montreal",
+  "image": 1.6,
+  "fichier": "out_20_montreal.mp4"
+ },
+ {
+  "id": "22_maison",
+  "titre": "Cette maison est vide. Quelqu'un y vit.",
+  "texte": "Volets fermés, herbe haute, personne depuis janvier. Une seule pièce dit le contraire. Laquelle ?",
+  "tags": "#mystere #enquete #enigme #jeumobile #detective",
+  "image": 1.6,
+  "fichier": "out_22_maison.mp4"
+ },
+ {
+  "id": "24_dentiste",
+  "titre": "Un agenda, un ticket, un témoin",
+  "texte": "Tout confirme son alibi. Tout, sauf une chose. A, B, C, D ou E ?",
+  "tags": "#enquete #enigme #alibi #jeumobile #detective",
+  "image": 1.6,
+  "fichier": "out_24_dentiste.mp4"
+ },
+ {
+  "id": "26_gateau",
+  "titre": "Qui a fini le gâteau ?",
+  "texte": "« Je déteste le chocolat. » Vous le croyez ? Mentionnez la personne qui finit toujours le gâteau chez vous.",
+  "tags": "#enquete #enigme #gateau #jeumobile #famille",
+  "image": 1.6,
+  "fichier": "out_26_gateau.mp4"
  }
 ]
