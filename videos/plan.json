@@ -9,6 +9,14 @@
   "v": " v2"
  },
  {
+  "id": "00_annonce",
+  "titre": "Et si le jeu de l'année venait de sortir ?",
+  "texte": "Et si le jeu de l'année venait de sortir ? Si vous aimez résoudre des enquêtes, à vous de nous le dire.",
+  "tags": "#enquete #jeumobile #enigme #detective",
+  "image": 2.5,
+  "fichier": "out_00_annonce.mp4"
+ },
+ {
   "id": "02_theo",
   "titre": "Il écrit ça à sa mère. Deux jours plus tard…",
   "texte": "« Qu'il brûle, ton atelier. » Deux jours plus tard, il brûlait. C'est lui, ou c'est trop facile ?",
