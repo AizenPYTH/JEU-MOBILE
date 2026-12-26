@@ -32,4 +32,5 @@ jobs:
 
       - name: Validate the cases (CaseLint)
         working-directory: ScreenshotKit
-        run: swift run CaseLint
+        run: swift run CaseLint && swift run CaseLint --en
+

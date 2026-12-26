@@ -289,7 +289,8 @@ struct StampImage: View {
 
     var body: some View {
         Group {
-            if let image = ArtLibrary.image(asset) {
+            // The words printed on a stamp exist in both languages (scripts/art/gen_stamps_en.py).
+            if let image = (L10n.english ? ArtLibrary.image(asset + "_en") : nil) ?? ArtLibrary.image(asset) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()

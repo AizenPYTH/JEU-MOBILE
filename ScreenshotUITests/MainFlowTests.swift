@@ -19,6 +19,79 @@ final class MainFlowTests: XCTestCase {
 
     private let baseArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReset", "YES"]
 
+    // MARK: - English
+
+    /// The phone in English: words, dates, voices and stamps. No French title may be left on these screens.
+    func testEnglish() {
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-UITestReset", "YES",
+                               "-UITestFirstLaunch", "skip", "-UITestDay", "1", "-UITestDuration", "1800"]
+        app.launch()
+        wait(element("mode.daily"), 20, "Desk")
+        sleep(1)
+        snap("EN01-desk")
+        tap(element("mode.daily"), "Daily", expecting: element("daily.open"))
+        tap(element("daily.open"), "riddle", expecting: element("daily.title"))
+        sleep(1)
+        snap("EN02-daily")
+        reads("Grandma")
+        for digit in "1946" { element("daily.key.\(digit)").tap() }
+        element("daily.submit").tap()
+        wait(element("daily.explanation"), 6, "explanation")
+        snap("EN03-daily-explained")
+        element("daily.back").tap()
+        tap(element("mode.alibi"), "Alibi", expecting: element("alibi.title"))
+        sleep(1)
+        snap("EN04-alibi")
+
+        tap(element("mode.story"), "Story", expecting: element("story.open"))
+        tap(element("story.open"), "open the story", expecting: element("creator.firstName"))
+        tapWhenReady(element("creator.template.vincent"), "Vincent Delmas")
+        sleep(1)
+        snap("EN05-creator")
+        tap(element("creator.next"), "Next", expecting: element("creator.confirm"))
+        element("creator.confirm").press(forDuration: 1.8)
+        if !element("story.scene").waitForExistence(timeout: 6) { element("creator.confirm").press(forDuration: 2.2) }
+        let answer = element("story.choice.c01_dutiful")
+        playScene(until: answer, "Lacaze's question")
+        snap("EN06-story")
+        reads("I'll do the work.")
+        app.terminate()
+
+        app.launchArguments[app.launchArguments.firstIndex(of: "-UITestReset")! + 1] = "YES"
+        app.launch()
+        bureau(20, "Desk")
+        openCaseFile()
+        sleep(1)
+        snap("EN07-file")
+        openPhone()
+        sleep(1)
+        snap("EN08-phone")
+        openApp("messages")
+        sleep(2)
+        snap("EN09-messages")
+        tap(element("conversation.c_group"), "group", expecting: element("message.m_c_group_038"))
+        sleep(1)
+        snap("EN10-conversation")
+        openApp("calendar")
+        sleep(1)
+        snap("EN11-calendar")
+        openApp("location")
+        sleep(3)
+        snap("EN12-map")
+        dismissUrgentBanner()
+        tap(element("phone.recall"), "Reminder", expecting: element("notebook.dossierClose"))
+        reads("Marseille")
+        snap("EN13-reminder")
+        element("notebook.dossierClose").tap()
+        openCarnet()
+        snap("EN14-notebook")
+    }
+
+    private func reads(_ words: String) {
+        let text = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 5), "Not written in English: \(words)")
+    }
+
     // MARK: - Helpers
 
     private func snap(_ name: String) {

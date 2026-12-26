@@ -30,7 +30,7 @@ struct LegacyWordsTests {
             if path.contains("/.git/") || path.contains("/.build/") || path.contains("/.swiftpm/") { continue }
             // The story handoff, kept verbatim (read-only): « Cdt. Lacaze, [head] of the BEN » is police vocabulary.
             if path.contains("/docs/design_story/") { continue }
-            // The English content: a client, a dish on a table… are everyday words there.
+            // The English content: some of these are everyday words there.
             if path.contains("/CasesEn/") || path.contains("/DailyEn/") { continue }
             let ext = url.pathExtension.isEmpty ? url.lastPathComponent.trimmingCharacters(in: ["."]) : url.pathExtension
             guard Self.textExtensions.contains(ext), let text = try? String(contentsOf: url, encoding: .utf8) else { continue }
