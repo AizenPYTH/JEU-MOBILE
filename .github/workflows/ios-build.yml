@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # publishes the UI test screenshots to the ci/11-ui-screenshots branch
+  contents: write   # publishes the UI test screenshots to the ci/ui-<branch> branch
 
 concurrency:
   group: ios-compile-${{ github.ref }}
@@ -119,7 +119,7 @@ jobs:
           ls "$RUNNER_TEMP/screenshots" | head -80
           exit $status
 
-      - name: Publish the screenshots to the ci/11-ui-screenshots branch
+      - name: Publish the screenshots to the ci/ui-<branch> branch
         if: always()
         run: |
           OUT="$RUNNER_TEMP/publish"
@@ -142,12 +142,13 @@ jobs:
           grep -B 45 "error: -" "$RUNNER_TEMP/uitests.log" | cut -c1-220 > "$OUT/failures.txt" || true
           echo "commit ${{ github.sha }}" >> "$OUT/results.txt"
           cd "$OUT"
-          git init -q -b ci/11-ui-screenshots
+          SHOTS="ci/ui-${GITHUB_REF_NAME//\//-}"
+          git init -q -b "$SHOTS"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -q -m "UI test screenshots for ${{ github.sha }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/11-ui-screenshots
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$SHOTS"
 
       - name: Keep the UI test screenshots
         if: always()
