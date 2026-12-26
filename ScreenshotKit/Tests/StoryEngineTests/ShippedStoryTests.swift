@@ -47,6 +47,28 @@ struct ShippedStoryTests {
         for template in catalog.templates { #expect(catalog.isValid(template.appearance, unlocked: []), "\(template.id)") }
     }
 
+    /// Everyone but the player speaks: each line has its recording, one per agreement when its words
+    /// change with the player's; no recording is left without its line. The player's lines have none.
+    @Test func everyLineOfTheBENIsSpoken() throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/ScreenshotUI/Resources/Voices")
+        let files = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasPrefix("st_") })
+        let content = try Self.content()
+        var expected: Set<String> = []
+        for scene in content.scenes {
+            for node in scene.dialogue ?? [] {
+                guard node.speaker != "player" else { #expect(node.voice == nil, "\(scene.id) \(node.id)"); continue }
+                let voice = try #require(node.voice, "\(scene.id) \(node.id)")
+                for agreement in [Agreement.feminine, .masculine, .neutral] {
+                    let player = StoryPlayer(firstName: "Camille", lastName: "Arnaud", appearance: content.catalog.defaultAppearance,
+                                             agreement: agreement)
+                    expected.insert(StoryText.resolve(voice, player: player, rank: .enqueteur) + ".m4a")
+                }
+            }
+        }
+        #expect(expected == files, "\(expected.symmetricDifference(files).sorted())")
+    }
+
     /// Chapter 1 follows STORY_SCENES §5: the corridor, office 312, #001, the return, the result, my office.
     @Test func chapterOneIsTheFirstAssignment() throws {
         let chapter = try #require(try Self.content().campaign.chapter("chapter_01"))

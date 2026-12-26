@@ -1144,7 +1144,10 @@ struct StoryCaseFolderView: View {
     let caseTitle: String
     let label: String
     let chapterNumber: Int
+    /// Already solved in ENQUÊTES: the story goes on with that report, playing it again is a choice.
+    let report: Attempt?
     let onOpen: () -> Void
+    let onUseReport: (Attempt) -> Void
 
     @State private var buttonShown = false
     @State private var opened = false
@@ -1159,9 +1162,25 @@ struct StoryCaseFolderView: View {
                 .padding(.top, 28)
         } bottom: {
             StoryFooter {
-                Button(L10n.t("story.caseFolder.open")) { open() }
-                    .buttonStyle(CTAButtonStyle())
-                    .accessibilityIdentifier("story.caseFolder.open")
+                if let report {
+                    VStack(spacing: 10) {
+                        Text(L10n.t("story.caseFolder.solved"))
+                            .font(Trace.Fonts.callout)
+                            .foregroundStyle(Trace.Colors.ivory)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button(L10n.t("story.caseFolder.useReport")) { useReport(report) }
+                            .buttonStyle(CTAButtonStyle())
+                            .accessibilityIdentifier("story.caseFolder.useReport")
+                        Button(L10n.t("story.caseFolder.replay")) { open() }
+                            .buttonStyle(CTAButtonStyle(kind: .outline))
+                            .accessibilityIdentifier("story.caseFolder.open")
+                    }
+                } else {
+                    Button(L10n.t("story.caseFolder.open")) { open() }
+                        .buttonStyle(CTAButtonStyle())
+                        .accessibilityIdentifier("story.caseFolder.open")
+                }
             }
             .opacity(buttonShown ? 1 : 0)
             .offset(y: buttonShown || still ? 0 : 16)
@@ -1243,6 +1262,14 @@ struct StoryCaseFolderView: View {
         AudioDirector.shared.play(.folder, volume: 0.6)
         Haptics.light()
         onOpen()
+    }
+
+    private func useReport(_ report: Attempt) {
+        guard !opened else { return }
+        opened = true
+        AudioDirector.shared.play(.stamp, volume: 0.6)
+        Haptics.light()
+        onUseReport(report)
     }
 }
 

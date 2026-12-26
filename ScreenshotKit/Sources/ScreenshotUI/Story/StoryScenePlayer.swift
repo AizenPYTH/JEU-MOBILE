@@ -134,6 +134,11 @@ struct StoryScenePlayer: View {
 
     private func choices(_ line: ResolvedLine) -> some View {
         VStack(spacing: 10) {
+            Text(L10n.t("story.scene.answer"))
+                .fieldLabel(Trace.Colors.ivoryMid)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .opacity(picked == nil ? 1 : 0)
+                .accessibilityHidden(true)
             ForEach(Array(line.choices.enumerated()), id: \.element.id) { index, choice in
                 ChoiceSlip(choice: choice, index: index, picked: picked) {
                     guard picked == nil else { return }
@@ -237,11 +242,17 @@ private struct ReportSheet: View {
             if let line {
                 DialogueLineView(story: story, line: line, question: !line.choices.isEmpty)
             } else {
-                Text(verbatim: "…")
-                    .font(Trace.StoryFonts.dialogueFont(size: 28))
-                    .foregroundStyle(Trace.Colors.ink2)
-                    .frame(maxWidth: .infinity, minHeight: 60)
-                    .accessibilityLabel(Text(L10n.t("story.scene.pause")))
+                VStack(spacing: 10) {
+                    Text(verbatim: "…")
+                        .font(Trace.StoryFonts.dialogueFont(size: 28))
+                        .foregroundStyle(Trace.Colors.ink2)
+                        .frame(maxWidth: .infinity, minHeight: 60)
+                        .accessibilityLabel(Text(L10n.t("story.scene.pause")))
+                    ContinueHint(shown: true)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction { story.tap() }
             }
         }
         .padding(.horizontal, 20)
@@ -251,16 +262,41 @@ private struct ReportSheet: View {
     }
 }
 
-/// SPEAKER (+ role on their first line), a rule, then the words typed at the chosen speed; ▸ when
-/// it is all there. The player's own lines in ink2 italic, the narrator's without a name.
+/// « TOUCHEZ POUR CONTINUER ▸ », in words: under every line once it is all there, and during a silence.
+private struct ContinueHint: View {
+    let shown: Bool
+    @State private var pulse = false
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
+
+    private var still: Bool { systemReduceMotion || appReduceMotion }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Spacer(minLength: 0)
+            Text(L10n.t("story.scene.continue"))
+                .fieldLabel(Trace.Colors.red)
+                .multilineTextAlignment(.trailing)
+            Text(verbatim: "▸")
+                .font(Trace.StoryFonts.next)
+                .foregroundStyle(Trace.Colors.red)
+                .offset(x: pulse && !still ? 4 : 0)
+                .animation(still ? nil : .easeInOut(duration: 0.6).repeatForever(autoreverses: true), value: pulse)
+                .accessibilityHidden(true)
+        }
+        .opacity(shown ? 1 : 0)
+        .onAppear { pulse = true }
+    }
+}
+
+/// SPEAKER (+ role on their first line), a rule, then the words typed at the chosen speed; « Touchez
+/// pour continuer ▸ » when it is all there. The player's own lines in ink2 italic, the narrator's without a name.
 private struct DialogueLineView: View {
     let story: StoryCoordinator
     let line: ResolvedLine
-    /// The line asks a question: no ▸ (the answers follow).
+    /// The line asks a question: nothing to continue (the answers follow).
     let question: Bool
     @State private var shown = 0
-    @State private var pulse = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isPlayer: Bool { line.speaker == "player" }
     private var isNarrator: Bool { line.speaker == "narrator" || line.speakerName == nil }
@@ -312,16 +348,8 @@ private struct DialogueLineView: View {
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("story.dialogue")
             if !question {
-                HStack {
-                    Spacer()
-                    Text(verbatim: "▸")
-                        .font(Trace.StoryFonts.next)
-                        .foregroundStyle(Trace.Colors.ink2)
-                        .opacity(complete ? (reduceMotion ? 1 : (pulse ? 1 : 0.5)) : 0)
-                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.6).repeatForever(autoreverses: true), value: pulse)
-                        .onAppear { pulse = true }
-                        .accessibilityHidden(true)
-                }
+                ContinueHint(shown: complete)
+                    .accessibilityHidden(true)
             }
         }
         .accessibilityElement(children: .ignore)

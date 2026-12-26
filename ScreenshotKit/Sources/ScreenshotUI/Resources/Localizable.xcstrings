@@ -12818,6 +12818,57 @@
         }
       }
     },
+    "story.caseFolder.replay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play the case again"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejouer l'enquête"
+          }
+        }
+      }
+    },
+    "story.caseFolder.solved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already solved this case. The story goes on with your report."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez déjà résolu cette enquête. L'histoire reprend avec votre rapport."
+          }
+        }
+      }
+    },
+    "story.caseFolder.useReport": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue the story"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer l'histoire"
+          }
+        }
+      }
+    },
     "story.caseNumber": {
       "extractionState": "manual",
       "localizations": {
@@ -14715,6 +14766,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Présents : %@"
+          }
+        }
+      }
+    },
+    "story.scene.answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap your answer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez votre réponse"
+          }
+        }
+      }
+    },
+    "story.scene.continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to continue"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour continuer"
           }
         }
       }

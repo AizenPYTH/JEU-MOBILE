@@ -88,11 +88,12 @@ jobs:
         run: |
           set +e
           ONLY=$(printf '%s' "$MESSAGE" | grep -oE '\[only test[A-Za-z0-9]*\]' | sed 's/\[only //; s/\]//' || true)
-          SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests"
+          SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests -skip-testing:ScreenshotUITests/WanderTests"
           if [ -n "$ONLY" ]; then
             SCOPE=""
             for T in $ONLY; do
               C=MainFlowTests; grep -q "func $T(" ScreenshotUITests/AppStoreScreensTests.swift && C=AppStoreScreensTests
+              grep -q "func $T(" ScreenshotUITests/WanderTests.swift && C=WanderTests
               SCOPE="$SCOPE -only-testing:ScreenshotUITests/$C/$T"
             done
           fi

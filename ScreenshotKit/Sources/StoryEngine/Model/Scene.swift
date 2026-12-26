@@ -168,7 +168,8 @@ public struct DialogueNode: Codable, Sendable, Hashable, Identifiable {
     public var effects: [StoryEffect]?
     /// Skipped (goes to `next`) when false.
     public var condition: StoryCondition?
-    /// Optional recorded voice (a sound name); never required, text is always shown.
+    /// Optional recorded voice (a recording's name, `{g:m|f|n}` when the line agrees with the player);
+    /// never required, text is always shown.
     public var voice: String?
 }
 

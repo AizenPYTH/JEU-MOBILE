@@ -21,6 +21,9 @@ final class VoicePlayer {
 
     func canPlay(_ audio: String?) -> Bool { Preferences.sounds && Self.url(audio) != nil }
 
+    /// Seconds left in the recording being played.
+    var remaining: Double { player.map { $0.isPlaying ? max(0, $0.duration - $0.currentTime) : 0 } ?? 0 }
+
     /// Plays the recording from its beginning, or stops it if it is the one playing.
     func toggle(_ messageID: String, audio: String?) {
         if playing == messageID { stop(); return }

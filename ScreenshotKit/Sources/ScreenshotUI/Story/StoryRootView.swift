@@ -10,6 +10,8 @@ struct StoryRootView: View {
     let story: StoryCoordinator
     /// Title, file label (« N° 001 », « N° C02-A ») and chapter number of a story case.
     let caseInfo: (String) -> (title: String, label: String, chapter: Int)?
+    /// The report of a case already solved in ENQUÊTES (nil: never solved).
+    let report: (String) -> Attempt?
     let onExit: () -> Void
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
@@ -56,10 +58,17 @@ struct StoryRootView: View {
             let info = caseInfo(id)
             StoryCaseFolderView(story: story, caseID: id, caseTitle: info?.title ?? "", label: info?.label ?? "",
                                 chapterNumber: info?.chapter ?? story.currentChapter?.number ?? 1,
-                                onOpen: { story.openCaseFolder(id) })
+                                report: report(id),
+                                onOpen: { story.openCaseFolder(id) },
+                                onUseReport: { story.useReport(id, $0) })
                 .transition(.opacity)
         case .phone:
+            // Passed through on the way to the phone (GameRoot plays it), never a place to stay.
             Trace.Story.sceneVoid.ignoresSafeArea().accessibilityHidden(true)
+                .task {
+                    try? await Task.sleep(for: .seconds(1))
+                    if !Task.isCancelled { story.recoverFromPhone() }
+                }
         case .result:
             if case .result(let result) = story.mode {
                 StoryResultFlow(story: story, result: result,

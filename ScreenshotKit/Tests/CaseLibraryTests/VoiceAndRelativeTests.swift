@@ -99,7 +99,8 @@ struct VoiceAndRelativeTests {
     /// A recording in the app always belongs to a voice message.
     @Test func recordingsAreAllUsed() throws {
         let folder = Self.root.appendingPathComponent("Sources/ScreenshotUI/Resources/Voices")
-        let files = try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".m4a") }
+        let files = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+            .filter { $0.hasSuffix(".m4a") && !$0.hasPrefix("st_") } // st_: the story's scenes (ShippedStoryTests)
         let cases = try CaseLibrary.loadCases()
         let names = Set(cases.flatMap(Self.voices).compactMap(\.voice?.audio) + cases.compactMap(\.briefing?.audio)
             + cases.compactMap(\.epilogue).flatMap { [$0.lacazeSolved, $0.lacazeFailed] }.compactMap(\.audio))

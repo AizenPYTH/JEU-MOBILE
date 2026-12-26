@@ -14,6 +14,7 @@ enum StoryPreferences {
     static let speedKey = "story.textSpeed"
     static let autoKey = "story.autoAdvance"
     static let voiceKey = "story.voice"
+    static let unfiledKey = "story.unfiledReport"
     /// Settings of the former 3D stage (quality, depth of field, camera motion): removed with the
     /// 3D, still cleared by a reset.
     private static let retiredKeys = ["story.quality", "story.depthOfField", "story.reduceCameraMotion"]
@@ -33,6 +34,12 @@ enum StoryPreferences {
     static var voice: Bool {
         get { UserDefaults.standard.object(forKey: voiceKey) as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: voiceKey) }
+    }
+
+    /// The solved report of a case of the story, not filed yet: kept if the game is left on its report.
+    static var unfiled: Attempt? {
+        get { UserDefaults.standard.data(forKey: unfiledKey).flatMap { try? JSONDecoder().decode(Attempt.self, from: $0) } }
+        set { UserDefaults.standard.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: unfiledKey) }
     }
 
     /// Seconds per character of the typewriter (0: instant).
@@ -78,6 +85,7 @@ enum StorySaveStore {
         if let url = saveURL { try? FileManager.default.removeItem(at: url) }
         if let url = portraitURL { try? FileManager.default.removeItem(at: url) }
         SavedInvestigationStore.clear(.story)
+        StoryPreferences.unfiled = nil
     }
 }
 
@@ -141,7 +149,7 @@ final class StoryCoordinator {
     /// A scripted notification on the player's phone (3 s).
     private(set) var banner: StoryNotice?
     /// The journal is open: the scene is paused.
-    var journalOpen = false { didSet { if journalOpen { cancelTimers() } else { scheduleAutoAdvance() } } }
+    var journalOpen = false { didSet { if journalOpen { cancelTimers(); stopVoice() } else { scheduleAutoAdvance() } } }
     /// AUTO pill.
     var auto: Bool = StoryPreferences.autoAdvance {
         didSet { StoryPreferences.autoAdvance = auto; scheduleAutoAdvance() }
@@ -306,6 +314,7 @@ final class StoryCoordinator {
     /// « Réinitialiser l'histoire » (held 1.6 s): the story only.
     func resetStory() {
         cancelTimers()
+        stopVoice()
         AudioDirector.shared.stopAmbience()
         StorySaveStore.clear()
         director = nil
@@ -355,8 +364,9 @@ final class StoryCoordinator {
             return
         }
         if director.stage.line?.choices.isEmpty == false { return }
-        // A timed beat (a pause, a card) is not cut short by a tap: only lines are.
-        if director.stage.line == nil, director.autoAdvance != nil { return }
+        // Between two scenes (the fade to black), nothing to tap.
+        guard blackout < 0.5 else { return }
+        // A pause or a card moves on too: a tap always answers.
         cancelTimers()
         handle(director.advance())
     }
@@ -398,11 +408,32 @@ final class StoryCoordinator {
     func caseFinished(_ caseID: String, solved: Bool, score: Int, found: Int, total: Int, seconds: Int, alibi: Bool) {
         guard let director else { return }
         SavedInvestigationStore.clear(.story)
+        StoryPreferences.unfiled = nil
         let before = director.save.rank
         begin(fromBlack: 0.7)
         handle(director.caseFinished(caseID, solved: solved, score: score, found: found, total: total, seconds: seconds, alibi: alibi))
         if director.save.rank > before { recordPromotion(director.save.rank) }
         persist()
+    }
+
+    /// « ‹ Histoire » from the briefing, the phone never opened: back to the case folder it came from.
+    func leftBriefing() {
+        guard case .phone(let caseID) = screen else { return }
+        screen = .caseFolder(caseID)
+        bump()
+    }
+
+    /// The phone's place in the story is only passed through: if it is still on screen a moment later
+    /// (nothing plays the case), back to the hub. Never a black screen without a way out.
+    func recoverFromPhone() {
+        guard case .phone = screen else { return }
+        leftPhone()
+    }
+
+    /// The case was already solved in ENQUÊTES: its report counts here too, the story goes on.
+    func useReport(_ caseID: String, _ attempt: Attempt) {
+        caseFinished(caseID, solved: attempt.solved, score: attempt.score, found: attempt.found, total: attempt.total,
+                     seconds: max(0, Int(attempt.timeUsed ?? 0)), alibi: false)
     }
 
     /// The phone was left (paused): back to the hub; CONTINUER resumes the investigation.
@@ -440,6 +471,7 @@ final class StoryCoordinator {
     /// Leaves a scene for the hub (the position is kept).
     func pauseToHub() {
         cancelTimers()
+        stopVoice()
         AudioDirector.shared.stopAmbience()
         persist()
         screen = .hub
@@ -450,6 +482,8 @@ final class StoryCoordinator {
 
     private func handle(_ events: [StoryEvent]) {
         guard let director else { return }
+        // The scene moved on: the voice of the line before does not follow.
+        if director.stage.line == nil { stopVoice() }
         for event in events {
             switch event {
             case .sceneStarted:
@@ -465,7 +499,7 @@ final class StoryCoordinator {
             case .line(let line):
                 lineComplete = StoryPreferences.characterDelay == 0
                 appendJournal(speaker: line.speakerName, text: line.text, choice: false, player: line.speaker == "player")
-                if StoryPreferences.voice, let voice = line.voice { AudioDirector.shared.play(voice) }
+                speak(line)
             case .notification(let notice):
                 banner = notice
                 Haptics.light()
@@ -517,6 +551,19 @@ final class StoryCoordinator {
         handle(director.advance())
     }
 
+    /// The line's recording (Resources/Voices), over the one before it. The player's own lines have none.
+    private func speak(_ line: ResolvedLine) {
+        stopVoice()
+        guard StoryPreferences.voice, let voice = line.voice else { return }
+        VoicePlayer.shared.toggle(Self.voiceID + line.nodeID, audio: voice)
+    }
+
+    private func stopVoice() {
+        if VoicePlayer.shared.playing?.hasPrefix(Self.voiceID) == true { VoicePlayer.shared.stop() }
+    }
+
+    private static let voiceID = "story."
+
     /// Timed beats end by themselves; with AUTO, lines too (1.2 s + 45 ms per character).
     private func scheduleAutoAdvance() {
         timer?.cancel()
@@ -524,7 +571,8 @@ final class StoryCoordinator {
         let delay: Double
         if let line = director.stage.line {
             guard auto, line.choices.isEmpty, lineComplete else { return }
-            delay = Trace.StoryMotion.autoDelay(line.text)
+            // AUTO never cuts a voice.
+            delay = max(Trace.StoryMotion.autoDelay(line.text), VoicePlayer.shared.remaining + 0.5)
         } else if director.stage.notification != nil {
             return
         } else if let seconds = director.autoAdvance {

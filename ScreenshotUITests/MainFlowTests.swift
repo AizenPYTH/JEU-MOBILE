@@ -1401,6 +1401,46 @@ final class MainFlowTests: XCTestCase {
         snap("H23-bureau-depuis-hub")
     }
 
+    /// The path of the 1.1.1: #001 already solved in ENQUÊTES, then its chapter. The briefing's back
+    /// link returns to the case folder (it left a black screen), and the report already filed counts:
+    /// the story goes on without playing the case again.
+    func testStoryWithACaseAlreadySolved() {
+        app.launchArguments += ["-UITestSolved", "case_001"]
+        app.launch()
+        tap(wait(element("mode.story"), 20, "Bureau (segment Histoire)"), "Histoire", expecting: element("story.open"))
+        tap(element("story.open"), "Ouvrir l'histoire", expecting: element("creator.firstName"))
+        tapWhenReady(element("creator.template.vincent"), "modèle Vincent Delmas")
+        tap(element("creator.next"), "Suivant (identité)", expecting: element("creator.confirm"))
+        let confirm = element("creator.confirm")
+        confirm.press(forDuration: 1.8)
+        if !element("story.scene").waitForExistence(timeout: 6), confirm.exists { confirm.press(forDuration: 2.2) }
+        wait(element("story.scene"), 15, "scène 01-01")
+        snap("S1-silence-avec-indication")
+        let answer = element("story.choice.c01_dutiful")
+        playScene(until: answer, "question de Lacaze")
+        sleep(1)
+        snap("S2-choix")
+        tapWhenReady(answer, "Je ferai le travail.")
+        let useReport = element("story.caseFolder.useReport")
+        playScene(until: useReport, "le dossier déjà résolu")
+        sleep(1)
+        snap("S3-dossier-deja-resolu")
+
+        // The case again, then back from its briefing: the folder, never a black screen.
+        tap(element("story.caseFolder.open"), "Rejouer l'enquête", expecting: element("intro.start"))
+        tap(element("intro.close"), "‹ Histoire", expecting: useReport)
+        sleep(1)
+        snap("S4-retour-du-briefing")
+
+        // Back to the hub and to the folder again.
+        tap(element("story.caseFolder.back"), "‹", expecting: element("story.continue"))
+        tap(element("story.continue"), "Continuer", expecting: useReport)
+        tap(useReport, "Continuer l'histoire", expecting: element("story.scene"), timeout: 15)
+        playScene(until: element("story.choice.c01_thanks"), "la carte BEN")
+        sleep(1)
+        snap("S5-la-carte")
+    }
+
     // MARK: - Pictures
 
     /// The pictures of case #001 as the player meets them: the case file, the gallery, a conversation,
