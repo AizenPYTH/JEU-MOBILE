@@ -263,7 +263,7 @@ private struct SpokenReply: View {
         .contentShape(Rectangle())
         .onTapGesture { done = true }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(reply.gesture + " " + speaker + " : " + reply.text))
+        .accessibilityLabel(Text(reply.gesture + " " + speaker + L10n.colon + reply.text))
         .accessibilityIdentifier("confront.reply")
         .task {
             Haptics.light()

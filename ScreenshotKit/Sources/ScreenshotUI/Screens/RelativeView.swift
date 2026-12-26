@@ -96,7 +96,7 @@ struct RelativeView: View {
                 .padding(12)
                 .background(PaperCardBackground(shadow: Trace.Shadow.print))
                 .padding(.trailing, 36)
-                .accessibilityLabel(Text(relative.name + " : " + text))
+                .accessibilityLabel(Text(relative.name + L10n.colon + text))
         case .piece(let ref):
             VStack(alignment: .leading, spacing: 3) {
                 Text(game.pieceNumber(of: ref).map { PieceFormat.title($0) } ?? PieceFormat.kind(ref, in: game))

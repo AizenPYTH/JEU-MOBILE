@@ -176,7 +176,7 @@ struct SearchHitRow: View {
                     .font(Theme.Fonts.data)
                     .foregroundStyle(Theme.Colors.textTertiary)
             }
-            Text(Highlighter.attributed("\(game.name(of: message.from)) : \(MessageText.shown(message, in: game))", query: query))
+            Text(Highlighter.attributed("\(game.name(of: message.from))\(L10n.colon)\(MessageText.shown(message, in: game))", query: query))
                 .font(Theme.Fonts.callout)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .lineLimit(2)
@@ -597,7 +597,7 @@ struct MessageBubble: View {
 
     /// What VoiceOver reads: the text, and the caption of the photo if there is one.
     private func spokenText(_ message: Message) -> String {
-        let photo = message.photo.flatMap(session.game.index.photo).map { "\(L10n.t("item.photo")) : \($0.caption)" }
+        let photo = message.photo.flatMap(session.game.index.photo).map { "\(L10n.t("item.photo"))\(L10n.colon)\($0.caption)" }
         return [photo, message.voice == nil ? message.text : MessageText.shown(message, in: session.game)].compactMap { $0 }.joined(separator: ". ")
     }
 }

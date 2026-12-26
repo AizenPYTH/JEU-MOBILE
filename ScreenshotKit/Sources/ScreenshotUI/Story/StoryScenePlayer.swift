@@ -378,8 +378,8 @@ private struct DialogueLineView: View {
     /// « Bernard Lacaze, commandant : Delmas. Fermez la porte. »
     private var spoken: String {
         guard let name = line.speakerName, !isNarrator else { return line.text }
-        if let role = line.speakerRole { return "\(name), \(role.lowercased()) : \(line.text)" }
-        return "\(name) : \(line.text)"
+        if let role = line.speakerRole { return "\(name), \(role.lowercased())\(L10n.colon)\(line.text)" }
+        return "\(name)\(L10n.colon)\(line.text)"
     }
 }
 

@@ -1341,7 +1341,7 @@ struct CaseBriefSheet: View {
     private var recall: [(label: String, value: String)] {
         var rows = [(facts.subjectLabel.capitalizedFirst, facts.subject), (L10n.t("brief.where"), facts.placeAndCity)]
         if let last = caseFile.dossier?.lastContact {
-            rows.append((facts.lastContactLabel.capitalizedFirst, PhoneFormat.longDay(last).capitalizedFirst + " · " + PhoneFormat.time(last)))
+            rows.append((facts.lastContactLabel.capitalizedFirst, PhoneFormat.longDayCapitalized(last) + " · " + PhoneFormat.time(last)))
         }
         return rows.filter { !$0.1.isEmpty }.map { (label: $0.0, value: $0.1) }
     }

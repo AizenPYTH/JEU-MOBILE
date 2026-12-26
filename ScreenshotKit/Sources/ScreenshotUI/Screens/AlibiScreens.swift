@@ -21,7 +21,7 @@ enum AlibiText {
     /// « Mathis : « Je n'ai pas quitté la table. » (20:00 → 00:00) »
     @MainActor
     static func claimLine(_ claim: AlibiClaim, game: Investigation) -> String {
-        "\(firstName(game.name(of: claim.person))) : \(claim.statement) (\(PhoneFormat.time(claim.from)) → \(PhoneFormat.time(claim.to)))"
+        "\(firstName(game.name(of: claim.person)))\(L10n.colon)\(claim.statement) (\(PhoneFormat.time(claim.from)) → \(PhoneFormat.time(claim.to)))"
     }
 
     static func firstName(_ name: String) -> String {

@@ -7,6 +7,9 @@ enum L10n {
     /// The language the interface is shown in: the phone's, or French when it is neither.
     static let english = Bundle.module.preferredLocalizations.first?.hasPrefix("en") == true
 
+    /// Between a name and what is said: a space before it in French only.
+    static let colon = english ? ": " : " : "
+
     /// « words » in French, "words" in English.
     static func quoted(_ text: String) -> String { english ? "\"\(text)\"" : "« \(text) »" }
 

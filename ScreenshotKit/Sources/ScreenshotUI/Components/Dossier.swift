@@ -944,7 +944,7 @@ enum ConnectionFormat {
             if i > 0, i - 1 < connection.verbs.count { parts.append(verb(connection.verbs[i - 1]).lowercased()) }
             parts.append(tag(node, in: game) + (node.isPerson ? "" : " " + text(node, in: game)))
         }
-        return L10n.f("connection.threadShort", number) + " : " + parts.joined(separator: ", ")
+        return L10n.f("connection.threadShort", number) + L10n.colon + parts.joined(separator: ", ")
     }
 }
 

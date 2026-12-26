@@ -123,7 +123,7 @@ struct GlobalSearchRow: View {
                 }
             }
             if !result.excerpt.isEmpty {
-                Text(Highlighter.attributed(result.excerpt, query: query))
+                Text(Highlighter.attributed(excerpt(of: result), query: query))
                     .font(Theme.Fonts.callout)
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .lineLimit(2)
@@ -133,6 +133,12 @@ struct GlobalSearchRow: View {
         .padding(.vertical, Theme.Spacing.s4)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.Colors.line1).frame(height: 1) }
         .contentShape(Rectangle())
+    }
+
+    /// The engine writes « Name : message », as in French.
+    private func excerpt(of result: PhoneSearchResult) -> String {
+        guard L10n.english, let colon = result.excerpt.range(of: " : ") else { return result.excerpt }
+        return result.excerpt.replacingCharacters(in: colon, with: L10n.colon)
     }
 }
 #endif

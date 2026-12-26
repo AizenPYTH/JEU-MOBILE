@@ -27,13 +27,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Notebook, %ld piece in the file"
+                  "value": "Notebook, %ld exhibit in the file"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Notebook, %ld pieces in the file"
+                  "value": "Notebook, %ld exhibits in the file"
                 }
               }
             }
@@ -694,7 +694,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Key pieces found: %1$ld / %2$ld"
+            "value": "Key evidence found: %1$ld / %2$ld"
           }
         },
         "fr": {
@@ -1085,7 +1085,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your verdict does not stand against the phone's traces. Check again: the timer is full again, your pieces stay in the file."
+            "value": "Your verdict does not stand against the phone's traces. Check again: the timer is full again, your evidence stays in the file."
           }
         },
         "fr": {
@@ -1820,7 +1820,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No piece filed"
+            "value": "No exhibit filed"
           }
         },
         "fr": {
@@ -2537,13 +2537,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%ld piece incriminates them"
+                  "value": "%ld exhibit incriminates them"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%ld pieces incriminate them"
+                  "value": "%ld exhibits incriminate them"
                 }
               }
             }
@@ -2633,7 +2633,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Piece %1$ld, %2$@: %3$@"
+            "value": "Exhibit %1$ld, %2$@: %3$@"
           }
         },
         "fr": {
@@ -2735,7 +2735,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No piece in the file."
+            "value": "No evidence in the file."
           }
         },
         "fr": {
@@ -3041,7 +3041,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Explore the phone to find useful elements."
+            "value": "Explore the phone to find something useful."
           }
         },
         "fr": {
@@ -3058,7 +3058,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No pieces"
+            "value": "No evidence yet"
           }
         },
         "fr": {
@@ -3126,7 +3126,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%ld pieces"
+            "value": "%ld exhibits"
           }
         },
         "fr": {
@@ -3143,7 +3143,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%ld piece"
+            "value": "%ld exhibit"
           }
         },
         "fr": {
@@ -3160,7 +3160,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pieces"
+            "value": "Evidence"
           }
         },
         "fr": {
@@ -3296,7 +3296,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This piece…"
+            "value": "This exhibit…"
           }
         },
         "fr": {
@@ -3347,7 +3347,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pieces"
+            "value": "Evidence"
           }
         },
         "fr": {
@@ -3694,7 +3694,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep investigating. Dated pieces will show here."
+            "value": "Keep investigating. Dated evidence will show here."
           }
         },
         "fr": {
@@ -3864,7 +3864,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Which piece do you lay down?"
+            "value": "Which exhibit do you put down?"
           }
         },
         "fr": {
@@ -3915,7 +3915,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Three statements: answer each one with a piece from your Notebook, or let it go. The clock is stopped."
+            "value": "Three statements: answer each one with an exhibit from your Notebook, or let it go. The clock is stopped."
           }
         },
         "fr": {
@@ -3949,7 +3949,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lay down a piece"
+            "value": "Put down an exhibit"
           }
         },
         "fr": {
@@ -4085,7 +4085,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add an element"
+            "value": "Add an item"
           }
         },
         "fr": {
@@ -4119,7 +4119,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link pieces or people when you find a connection."
+            "value": "Link exhibits or people when you find a connection."
           }
         },
         "fr": {
@@ -4187,7 +4187,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose the first element"
+            "value": "Choose the first item"
           }
         },
         "fr": {
@@ -4204,7 +4204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose the element to add"
+            "value": "Choose the item to add"
           }
         },
         "fr": {
@@ -4255,7 +4255,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pieces"
+            "value": "Evidence"
           }
         },
         "fr": {
@@ -4697,7 +4697,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only one of these pieces contradicts the statement. Which one?"
+            "value": "Only one of these clues contradicts the statement. Which one?"
           }
         },
         "fr": {
@@ -4748,7 +4748,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap the pieces from the oldest to the most recent."
+            "value": "Tap the clues from the oldest to the most recent."
           }
         },
         "fr": {
@@ -4969,7 +4969,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That piece can fit the statement."
+            "value": "That clue can fit the statement."
           }
         },
         "fr": {
@@ -4986,7 +4986,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pieces in the right place: %ld of 5."
+            "value": "Clues in the right place: %ld of 5."
           }
         },
         "fr": {
@@ -5343,7 +5343,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Examine the phone · Piece 01"
+            "value": "Examine the phone · Exhibit 01"
           }
         },
         "fr": {
@@ -5513,7 +5513,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link pieces and people."
+            "value": "Link evidence and people."
           }
         },
         "fr": {
@@ -5669,13 +5669,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%ld piece filed"
+                  "value": "%ld exhibit filed"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%ld pieces filed"
+                  "value": "%ld exhibits filed"
                 }
               }
             }
@@ -6081,7 +6081,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "View the piece"
+            "value": "View it"
           }
         },
         "fr": {
@@ -9369,7 +9369,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Piece %@"
+            "value": "Exhibit %@"
           }
         },
         "fr": {
@@ -10005,7 +10005,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pieces found"
+            "value": "Evidence found"
           }
         },
         "fr": {
@@ -10277,7 +10277,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Answer with a piece"
+            "value": "Answer with an exhibit"
           }
         },
         "fr": {
@@ -10311,7 +10311,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Which piece do you show?"
+            "value": "Which exhibit do you show?"
           }
         },
         "fr": {
@@ -10345,7 +10345,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File a new piece first to answer."
+            "value": "File a new exhibit first to answer."
           }
         },
         "fr": {
@@ -10617,7 +10617,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Key pieces found"
+            "value": "Key evidence found"
           }
         },
         "fr": {
@@ -10940,7 +10940,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "THE %ld DECISIVE PIECES"
+            "value": "THE %ld DECISIVE EXHIBITS"
           }
         },
         "fr": {
@@ -10957,7 +10957,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A piece not found"
+            "value": "Evidence not found"
           }
         },
         "fr": {
@@ -11025,7 +11025,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pieces used"
+            "value": "Exhibits used"
           }
         },
         "fr": {
@@ -11076,7 +11076,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The timer starts full again, your pieces are kept."
+            "value": "The timer starts full again, your evidence is kept."
           }
         },
         "fr": {
@@ -11484,7 +11484,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "0 pieces"
+            "value": "0 exhibits"
           }
         },
         "fr": {
@@ -15691,7 +15691,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "LINKED PIECES (%ld)"
+            "value": "LINKED EVIDENCE (%ld)"
           }
         },
         "fr": {
@@ -15783,7 +15783,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No linked piece"
+            "value": "No linked evidence"
           }
         },
         "fr": {
@@ -15800,7 +15800,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other pieces in the file"
+            "value": "Other evidence in the file"
           }
         },
         "fr": {
@@ -16531,7 +16531,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Decisive pieces · %1$ld/%2$ld"
+            "value": "Decisive evidence · %1$ld/%2$ld"
           }
         },
         "fr": {
