@@ -1739,11 +1739,13 @@ struct StorySettingsView: View {
     private var career: some View {
         SettingsGroup(title: L10n.t("story.settings.career")) {
             linkRow(L10n.t("story.settings.replay"), id: "story.settings.replay") { sheet = .replay }
-            choiceRow(L10n.t("story.settings.agreement"), id: "story.settings.agreement", selection: agreementBinding, options: [
-                StoryPaper.Choice(value: Agreement.feminine, label: L10n.t("story.settings.agreement.f")),
-                StoryPaper.Choice(value: Agreement.masculine, label: L10n.t("story.settings.agreement.m")),
-                StoryPaper.Choice(value: Agreement.neutral, label: L10n.t("story.settings.agreement.n")),
-            ])
+            if !L10n.english {
+                choiceRow(L10n.t("story.settings.agreement"), id: "story.settings.agreement", selection: agreementBinding, options: [
+                    StoryPaper.Choice(value: Agreement.feminine, label: L10n.t("story.settings.agreement.f")),
+                    StoryPaper.Choice(value: Agreement.masculine, label: L10n.t("story.settings.agreement.m")),
+                    StoryPaper.Choice(value: Agreement.neutral, label: L10n.t("story.settings.agreement.n")),
+                ])
+            }
             linkRow(L10n.t("story.settings.reset"), id: "story.settings.reset", color: Trace.Colors.red,
                     divider: false) { sheet = .reset }
         }

@@ -498,17 +498,20 @@ struct CharacterCreatorView: View {
                       text: $firstName, field: .first, id: "creator.firstName")
             nameField(L10n.t("story.creator.lastName"), prompt: L10n.t("story.creator.lastNamePrompt"),
                       text: $lastName, field: .last, id: "creator.lastName")
-            VStack(alignment: .leading, spacing: 10) {
-                StoryLabel(text: L10n.t("story.creator.agreement"))
-                PaperSegmented(options: [
-                    SegmentOption(value: Agreement.feminine, label: L10n.t("story.creator.agreementF"), id: "creator.agreement.f"),
-                    SegmentOption(value: Agreement.masculine, label: L10n.t("story.creator.agreementM"), id: "creator.agreement.m"),
-                    SegmentOption(value: Agreement.neutral, label: L10n.t("story.creator.agreementN"), id: "creator.agreement.n"),
-                ], selection: agreement) { agreement = $0 }
-                Text(L10n.f("story.creator.agreementNote", StoryText.rankTitle(.enqueteur, form: StoryText.GrammaticalForm(agreement), english: L10n.english)))
-                    .font(Trace.StoryFonts.caption)
-                    .foregroundStyle(Trace.Colors.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
+            // English titles do not change with the person.
+            if !L10n.english {
+                VStack(alignment: .leading, spacing: 10) {
+                    StoryLabel(text: L10n.t("story.creator.agreement"))
+                    PaperSegmented(options: [
+                        SegmentOption(value: Agreement.feminine, label: L10n.t("story.creator.agreementF"), id: "creator.agreement.f"),
+                        SegmentOption(value: Agreement.masculine, label: L10n.t("story.creator.agreementM"), id: "creator.agreement.m"),
+                        SegmentOption(value: Agreement.neutral, label: L10n.t("story.creator.agreementN"), id: "creator.agreement.n"),
+                    ], selection: agreement) { agreement = $0 }
+                    Text(L10n.f("story.creator.agreementNote", StoryText.rankTitle(.enqueteur, form: StoryText.GrammaticalForm(agreement), english: L10n.english)))
+                        .font(Trace.StoryFonts.caption)
+                        .foregroundStyle(Trace.Colors.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
         .padding(20)

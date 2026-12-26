@@ -22,7 +22,7 @@ On vous a écoutés.
 ## What's New (English)
 
 ```
-The whole game is now in English: every case, every message, the Story mode, the daily riddle, and the voices.
+The whole game is now in English: every case, every message, the Story mode, the case of the day, and the voices.
 
 • THE PLACE, ALWAYS IN SIGHT: who, where and when, at the top of the phone. Tap the line to review the case and all its places while the clock is paused.
 • A CLEARER MAP: the scene in red, and every place says what it is.
@@ -48,7 +48,7 @@ mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,thriller,case,noir
 Promotional text (170):
 
 ```
-Search a phone, face your suspect. 8 cases, 3 alibis, a Story mode and a one-minute riddle every day. No ads, no in-app purchases, no account.
+Search a phone, face your suspect. 8 cases, 3 alibis, a Story mode and a one-minute case every day. No ads, no in-app purchases, no account.
 ```
 
 Description:
@@ -68,7 +68,7 @@ File what looks important, link the pieces to the suspects, then conclude. If yo
 IN THE GAME
 • 8 cases, from very accessible to demanding, with three time levels
 • THE CONFRONTATION: face to face with your suspect, with the pieces you found
-• A DAILY RIDDLE: one minute, the same for everyone
+• THE CASE OF THE DAY: a one-minute puzzle, the same for everyone
 • 3 ALIBI checks: one person, one statement, true or false?
 • A STORY mode in 2 chapters
 • Someone close to the victim who writes to you during the investigation

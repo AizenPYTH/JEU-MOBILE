@@ -209,7 +209,7 @@
      "id": "ben",
      "name": "BEN — front desk",
      "phone": "+33 1 53 71 40 00",
-     "relation": "Bureau des Enquêtes Numériques",
+     "relation": "Digital Investigations Bureau",
      "avatarHue": 0.0
     }
    ],
@@ -2100,7 +2100,7 @@
      "id": "b13",
      "at": "2026-10-09 12:21",
      "kind": "visit",
-     "text": "BEN — Bureau des Enquêtes Numériques",
+     "text": "BEN — Digital Investigations Bureau",
      "url": "ben.interieur.gouv.fr",
      "summary": "Investigation service specializing in digital evidence. Voluntary handover of a phone: extraction is done in the lab, in the presence of an analyst. The device is returned after the investigation."
     }
