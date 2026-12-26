@@ -3,12 +3,14 @@
   "rating": 1,
   "category": "DISPARITION",
   "city": "Marseille",
-  "place": "Zone portuaire",
+  "place": "Port d'Arenc",
   "subject": "Alex Moreau",
   "subjectLabel": "PERSONNE DISPARUE",
   "subjectAge": 26,
   "subjectContact": "me",
-  "lastContact": "2026-09-12 22:08"
+  "lastContact": "2026-09-12 22:08",
+  "latitude": 43.316,
+  "longitude": 5.365
  },
  "schemaVersion": 1,
  "id": "case_001",
@@ -16,8 +18,8 @@
  "title": "LE DERNIER MESSAGE",
  "tagline": "Alex ne donne plus signe de vie depuis samedi soir.",
  "synopsis": [
-  "Samedi 12 septembre, Alex Moreau, 26 ans, quitte ses amis au bar Le Levant vers 21h30. Il n'est jamais rentré chez lui.",
-  "Son téléphone a été retrouvé ce matin, au sol, dans un parking de la zone portuaire. Vous avez accès à son contenu pendant quelques minutes.",
+  "Samedi 12 septembre, Alex Moreau, 26 ans, quitte ses amis au bar Le Levant, cours Julien, à Marseille, vers 21h30. Il n'est jamais rentré chez lui.",
+  "Son téléphone a été retrouvé ce matin, au sol, dans un parking du port d'Arenc, au nord du Vieux-Port. Vous avez accès à son contenu pendant quelques minutes.",
   "Quatre personnes gravitaient autour de lui ce soir-là : Sarah, son ex ; Karim, à qui il devait de l'argent ; Lucas, son meilleur ami ; Emma, avec qui il dirige le collectif photo Lumen. Toutes n'ont pas dit la vérité."
  ],
  "objective": "Alex a quitté le Levant à 21:36 pour un rendez-vous. Trouvez qui il a rejoint, et qui ment sur sa soirée.",
@@ -1500,16 +1502,18 @@
      "x": 0.36,
      "y": 0.46,
      "latitude": 43.2855,
-     "longitude": 5.3795
+     "longitude": 5.3795,
+     "about": "Où Alex habite"
     },
     {
      "id": "pl_levant",
-     "name": "Le Levant (bar)",
+     "name": "Le Levant (bar) — cours Julien",
      "kind": "bar",
      "x": 0.47,
      "y": 0.38,
-     "latitude": 43.294,
-     "longitude": 5.3833
+     "latitude": 43.2937,
+     "longitude": 5.3837,
+     "about": "Le bar où Alex était avec ses amis"
     },
     {
      "id": "pl_home_emma",
@@ -1517,93 +1521,101 @@
      "kind": "street",
      "x": 0.6,
      "y": 0.27,
-     "latitude": 43.289,
-     "longitude": 5.3785,
+     "latitude": 43.2885,
+     "longitude": 5.3787,
      "revealedBy": [
       "photoInfo:p_invoice",
       "photoInfo:p_emma_couch",
       "track:t_emma"
-     ]
+     ],
+     "about": "Une rue chic du centre-ville"
     },
     {
      "id": "pl_home_lucas",
-     "name": "Avenue des Chênes",
+     "name": "Avenue des Olives — chez Lucas",
      "kind": "home",
      "x": 0.18,
      "y": 0.24,
-     "latitude": 43.3,
-     "longitude": 5.401
+     "latitude": 43.3335,
+     "longitude": 5.45,
+     "about": "Où Lucas habite"
     },
     {
      "id": "pl_quai9",
-     "name": "Parking du Quai 9 — zone portuaire",
+     "name": "Parking du Quai 9 — port d'Arenc",
      "kind": "parking",
      "x": 0.84,
      "y": 0.8,
-     "latitude": 43.317,
-     "longitude": 5.362,
+     "latitude": 43.316,
+     "longitude": 5.365,
      "revealedBy": [
       "calendar:c_quai9",
       "browser:w15",
       "message:m_emma_del1",
       "photo:p_parking"
-     ]
+     ],
+     "about": "Où le téléphone d'Alex a été retrouvé"
     },
     {
      "id": "pl_rocade",
-     "name": "Rocade Nord — sortie 4",
+     "name": "Rocade L2 — Sainte-Marthe",
      "kind": "road",
      "x": 0.46,
      "y": 0.6,
-     "latitude": 43.328,
-     "longitude": 5.405,
+     "latitude": 43.3295,
+     "longitude": 5.408,
      "revealedBy": [
       "track:t_lucas"
-     ]
+     ],
+     "about": "La route rapide entre le port et les quartiers est"
     },
     {
      "id": "pl_lilas",
-     "name": "Rue des Lilas",
+     "name": "Rue des Lilas — Mazargues",
      "kind": "street",
      "x": 0.14,
      "y": 0.72,
-     "latitude": 43.277,
-     "longitude": 5.4,
+     "latitude": 43.249,
+     "longitude": 5.403,
      "revealedBy": [
       "photoInfo:p_sarah_jade",
       "track:t_sarah"
-     ]
+     ],
+     "about": "Le jardin de l'anniversaire, au sud de la ville"
     },
     {
      "id": "pl_hotel",
-     "name": "Hôtel Le Cygne",
+     "name": "Hôtel Le Cygne — Vieux-Port",
      "kind": "work",
      "x": 0.72,
      "y": 0.16,
-     "latitude": 43.295,
-     "longitude": 5.373,
+     "latitude": 43.2957,
+     "longitude": 5.3725,
      "revealedBy": [
       "photoInfo:p_karim_desk",
       "track:t_karim"
-     ]
+     ],
+     "about": "L'hôtel où Karim travaille la nuit"
     },
     {
      "id": "pl_varenne",
-     "name": "Agence Varenne",
+     "name": "Agence Varenne — la Joliette",
      "kind": "work",
      "x": 0.24,
      "y": 0.56,
-     "latitude": 43.299,
-     "longitude": 5.38
+     "latitude": 43.3045,
+     "longitude": 5.3675,
+     "about": "Où Alex travaille"
     },
     {
      "id": "pl_bloc",
-     "name": "Salle d'escalade Bloc Out",
+     "name": "Salle d'escalade Bloc Out — la Capelette",
      "kind": "park",
      "x": 0.26,
      "y": 0.88,
-     "latitude": 43.28,
-     "longitude": 5.415
+     "latitude": 43.279,
+     "longitude": 5.406,
+     "about": "Où Alex fait de l'escalade"
     },
     {
      "id": "pl_gare",
@@ -1612,16 +1624,18 @@
      "x": 0.58,
      "y": 0.52,
      "latitude": 43.303,
-     "longitude": 5.3805
+     "longitude": 5.3805,
+     "about": "La grande gare de Marseille"
     },
     {
      "id": "pl_local",
-     "name": "Local du collectif Lumen",
+     "name": "Local du collectif Lumen — Belle de Mai",
      "kind": "shop",
      "x": 0.52,
      "y": 0.72,
-     "latitude": 43.2975,
-     "longitude": 5.39
+     "latitude": 43.3097,
+     "longitude": 5.3905,
+     "about": "Où se réunit le collectif photo"
     }
    ],
    "tracks": [
@@ -2073,7 +2087,7 @@
      "id": "c_ev02",
      "start": "2026-08-30 14:00",
      "title": "Canapé Lucas",
-     "location": "Avenue des Chênes"
+     "location": "Avenue des Olives"
     },
     {
      "id": "c_ev03",
@@ -2093,7 +2107,7 @@
      "id": "c_ev05",
      "start": "2026-09-08 09:30",
      "title": "Dentiste — Dr Lefèvre",
-     "location": "12 rue Garibaldi"
+     "location": "12 boulevard Garibaldi"
     },
     {
      "id": "c_ev06",
@@ -2145,7 +2159,7 @@
      "id": "c_ev13",
      "start": "2026-09-20 21:00",
      "title": "Match avec Lucas & Karim",
-     "location": "Stade"
+     "location": "Stade Vélodrome"
     }
    ],
    "notes": [
@@ -2590,19 +2604,19 @@
    "contact": "sarah",
    "role": "Ex d'Alex",
    "age": 27,
-   "address": "Rue des Lilas",
+   "address": "Rue des Lilas, à Mazargues",
    "alibi": "À 22:19, Sarah photographiait l'anniversaire de sa sœur Jade, rue des Lilas — sa position partagée l'y place de 21:29 à minuit.",
    "alibiEvidence": "e_sarah_alibi",
    "trap": "« Je sais ce que tu as fait » sonnait comme une menace. C'était une histoire de famille : Alex savait avant elle que son frère partait à Lyon.",
    "statement": "« J'ai quitté le Levant vers 21h pour l'anniversaire de ma sœur. Je n'ai pas revu Alex. »",
-   "verdict": "Sarah n'était pas impliquée. Son « Je sais ce que tu as fait » visait une histoire de famille : Alex savait que son frère Hugo partait à Lyon. À 22:19, elle photographiait l'anniversaire de sa sœur, rue des Lilas, à l'autre bout de la ville."
+   "verdict": "Sarah n'était pas impliquée. Son « Je sais ce que tu as fait » visait une histoire de famille : Alex savait que son frère Hugo partait à Lyon. À 22:19, elle photographiait l'anniversaire de sa sœur, rue des Lilas, à Mazargues, à l'autre bout de la ville."
   },
   {
    "id": "s_karim",
    "contact": "karim",
    "role": "Ami — Alex lui doit 1 200 €",
    "age": 30,
-   "address": "Quartier de la Gare",
+   "address": "Près de la gare Saint-Charles",
    "alibi": "Karim était à l'accueil de l'hôtel Le Cygne de 20:48 au matin : sa position et sa photo du comptoir de 22:47 le confirment.",
    "alibiEvidence": "e_karim_alibi",
    "trap": "Une dette, des messages menaçants, une note « Ne jamais faire confiance à K. » : un mobile parfait, mais aucune occasion.",
@@ -2614,12 +2628,12 @@
    "contact": "lucas",
    "role": "Meilleur ami d'Alex",
    "age": 27,
-   "address": "Avenue des Chênes",
-   "alibi": "À 22:24, Lucas roulait déjà sur la rocade Nord, et Alex écrivait encore à 22:26. Il avait seulement déposé quelqu'un au port.",
+   "address": "Avenue des Olives, au nord-est",
+   "alibi": "À 22:24, Lucas roulait déjà sur la rocade L2, et Alex écrivait encore à 22:26. Il avait seulement déposé quelqu'un au port.",
    "alibiEvidence": "e_draft",
    "trap": "Il a menti sur sa soirée et sa voiture était au port à 22:17. Mais il protégeait quelqu'un, pas lui-même.",
    "statement": "« Je suis rentré directement chez moi après le Levant. J'étais au lit vers 22h. »",
-   "verdict": "Lucas a menti, mais pas pour se couvrir lui-même. Il a déposé quelqu'un au port à 22:17 puis il est reparti : à 22:24 il roulait sur la rocade Nord, et Alex était encore en train d'écrire à 22:26."
+   "verdict": "Lucas a menti, mais pas pour se couvrir lui-même. Il a déposé quelqu'un au port à 22:17 puis il est reparti : à 22:24 il roulait sur la rocade L2, et Alex était encore en train d'écrire à 22:26."
   },
   {
    "id": "s_emma",
@@ -2733,7 +2747,7 @@
    "refs": [
     "draft:d_sarah"
    ],
-   "meaning": "À 22:26, Alex écrivait encore « S'il m'arrive un truc, c'est à cause de… » : Lucas était déjà reparti (rocade Nord à 22:24)."
+   "meaning": "À 22:26, Alex écrivait encore « S'il m'arrive un truc, c'est à cause de… » : Lucas était déjà reparti (rocade L2 à 22:24)."
   },
   {
    "id": "e_parking",
@@ -3305,7 +3319,7 @@
     "text": "J'ai fait des choses pour ce collectif que personne ne sait. Personne ne m'a jamais dit merci."
    },
    "afterwards": {
-    "full": "Après le verdict, Emma a tout raconté : les fausses factures, le rendez-vous, la chute d'Alex, et sa fuite à pied dans la zone portuaire.",
+    "full": "Après le verdict, Emma a tout raconté : les fausses factures, le rendez-vous, la chute d'Alex, et sa fuite à pied sur les quais d'Arenc.",
     "partial": "Après le verdict, Emma a reconnu les factures et le rendez-vous. Sur la chute d'Alex, elle a dit : « Je ne sais plus. »",
     "silent": "Emma n'a rien reconnu. Ce sont vos pièces qui ont parlé à sa place."
    }

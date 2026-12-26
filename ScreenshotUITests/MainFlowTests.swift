@@ -770,6 +770,34 @@ final class MainFlowTests: XCTestCase {
         scrollTo(level)
     }
 
+    /// « Où c'était, déjà ? »: the place and time stay above the rim; a tap opens the whole reminder
+    /// without leaving the phone, and the clock waits meanwhile.
+    func testPlaceReminder() {
+        startCase()
+        wait(element("phone.recall"), 5, "le lieu de l'affaire, toujours là")
+        openApp("messages")
+        XCTAssertTrue(element("phone.recall").isHittable, "Le rappel reste visible dans une application")
+        snap("75-rappel-dans-une-application")
+        let before = secondsLeft()
+        tap(element("phone.recall"), "Rappel", expecting: element("notebook.dossierClose"))
+        sleep(6)
+        snap("76-rappel-ouvert")
+        XCTAssertTrue(element("brief.recall").exists, "Qui, où, quand")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Marseille'")).count > 0, "La ville est écrite")
+        app.swipeUp()
+        sleep(1)
+        snap("77-rappel-lieux")
+        element("notebook.dossierClose").tap()
+        XCTAssertTrue(element("notebook.dossierClose").waitForNonExistence(timeout: 4), "Le rappel se ferme")
+        let after = secondsLeft()
+        XCTAssertTrue(before - after <= 7, "Le chrono attend pendant le rappel : \(before) s avant, \(after) s après")
+        wait(element("conversation.c_emma"), 5, "même écran après le rappel")
+        element("phone.home").tap()
+        openApp("location")
+        wait(element("map.pin.scene"), 8, "le lieu de l'affaire en rouge sur la carte")
+        snap("78-carte-lieu-rouge")
+    }
+
     func testChallengeLevelsAndReplay() {
         app.launch()
         bureau(20, "Bureau")

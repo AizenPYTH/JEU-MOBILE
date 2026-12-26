@@ -243,4 +243,15 @@ struct AllCasesTests {
         }
         #expect(Set(looks).count == cases.count, "two phones look the same: \(looks)")
     }
+
+    /// A player who forgot where they are finds it at any moment: every place says what it is, and the
+    /// place of the case has its own pin.
+    @Test func everyPlaceExplainsItself() throws {
+        for file in try CaseLibrary.loadCases() {
+            #expect(file.dossier?.latitude != nil && file.dossier?.longitude != nil, "\(file.id): the place of the case is not on the map")
+            for place in file.devices.flatMap(\.places) {
+                #expect(!(place.about ?? "").isEmpty, "\(file.id): « \(place.name) » does not say what it is")
+            }
+        }
+    }
 }

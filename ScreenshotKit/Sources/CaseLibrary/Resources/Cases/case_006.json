@@ -8,7 +8,9 @@
   "subjectLabel": "VICTIME",
   "subjectAge": 58,
   "subjectContact": "me",
-  "lastContact": "2027-01-22 21:36"
+  "lastContact": "2027-01-22 21:36",
+  "latitude": 48.2989,
+  "longitude": 6.1331
  },
  "schemaVersion": 1,
  "id": "case_006",
@@ -957,7 +959,8 @@
      "x": 0.42,
      "y": 0.5,
      "latitude": 48.2989,
-     "longitude": 6.1331
+     "longitude": 6.1331,
+     "about": "Où le feu a pris"
     },
     {
      "id": "pl_salle",
@@ -966,7 +969,8 @@
      "x": 0.6,
      "y": 0.36,
      "latitude": 48.3036,
-     "longitude": 6.1392
+     "longitude": 6.1392,
+     "about": "Où avait lieu le concert"
     },
     {
      "id": "pl_blanche",
@@ -975,7 +979,8 @@
      "x": 0.3,
      "y": 0.62,
      "latitude": 48.2962,
-     "longitude": 6.1289
+     "longitude": 6.1289,
+     "about": "Où Blanche habite"
     },
     {
      "id": "pl_boisier",
@@ -984,7 +989,8 @@
      "x": 0.82,
      "y": 0.78,
      "latitude": 48.2871,
-     "longitude": 6.1534
+     "longitude": 6.1534,
+     "about": "Le marchand de bois de l'atelier"
     }
    ],
    "tracks": [
@@ -2048,7 +2054,8 @@
      "x": 0.9,
      "y": 0.2,
      "latitude": 48.1794,
-     "longitude": 6.4433
+     "longitude": 6.4433,
+     "about": "Où Blanche est hospitalisée"
     },
     {
      "id": "pl_lison",
@@ -2057,7 +2064,8 @@
      "x": 0.75,
      "y": 0.3,
      "latitude": 48.174,
-     "longitude": 6.449
+     "longitude": 6.449,
+     "about": "Chez la petite amie de Théo"
     },
     {
      "id": "pl_theo_salle",
@@ -2066,7 +2074,8 @@
      "x": 0.55,
      "y": 0.38,
      "latitude": 48.3037,
-     "longitude": 6.1394
+     "longitude": 6.1394,
+     "about": "Les coulisses du concert"
     }
    ],
    "tracks": [

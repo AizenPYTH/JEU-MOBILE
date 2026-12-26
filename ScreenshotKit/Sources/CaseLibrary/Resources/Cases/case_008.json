@@ -8,7 +8,9 @@
   "subjectLabel": "VICTIME",
   "subjectAge": 31,
   "subjectContact": "me",
-  "lastContact": "2027-02-07 23:14"
+  "lastContact": "2027-02-07 23:14",
+  "latitude": 51.0375,
+  "longitude": 2.3745
  },
  "schemaVersion": 1,
  "id": "case_008",
@@ -1248,7 +1250,8 @@
      "x": 0.42,
      "y": 0.4,
      "latitude": 51.0442,
-     "longitude": 2.3713
+     "longitude": 2.3713,
+     "about": "Où l'on danse, le soir du carnaval"
     },
     {
      "id": "pl_quai",
@@ -1257,7 +1260,8 @@
      "x": 0.5,
      "y": 0.55,
      "latitude": 51.0375,
-     "longitude": 2.3745
+     "longitude": 2.3745,
+     "about": "Où la victime a été retrouvée"
     },
     {
      "id": "pl_justine",
@@ -1266,7 +1270,8 @@
      "x": 0.7,
      "y": 0.35,
      "latitude": 51.0469,
-     "longitude": 2.392
+     "longitude": 2.392,
+     "about": "Où Justine habite"
     },
     {
      "id": "pl_piscine",
@@ -1275,7 +1280,8 @@
      "x": 0.66,
      "y": 0.5,
      "latitude": 51.048,
-     "longitude": 2.387
+     "longitude": 2.387,
+     "about": "Où Justine travaille"
     },
     {
      "id": "pl_gare",
@@ -1284,7 +1290,8 @@
      "x": 0.3,
      "y": 0.8,
      "latitude": 51.0312,
-     "longitude": 2.3686
+     "longitude": 2.3686,
+     "about": "Un arrêt de la navette"
     },
     {
      "id": "pl_malo",
@@ -1293,7 +1300,8 @@
      "x": 0.86,
      "y": 0.2,
      "latitude": 51.0522,
-     "longitude": 2.403
+     "longitude": 2.403,
+     "about": "L'autre bout de la navette, côté plage"
     }
    ],
    "tracks": [

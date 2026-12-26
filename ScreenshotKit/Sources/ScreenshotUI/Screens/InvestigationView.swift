@@ -698,7 +698,7 @@ struct NotebookView: View {
                 .presentationCornerRadius(Trace.Radius.sheet)
                 .presentationBackground(Trace.Colors.paper)
         case .dossier:
-            CaseBriefSheet(caseFile: session.caseFile) { sheet = nil }
+            CaseBriefSheet(caseFile: session.caseFile, places: session.game.knownPlaces) { sheet = nil }
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
                 .presentationCornerRadius(Trace.Radius.sheet)
@@ -1327,9 +1327,36 @@ private struct ConnectionBuilderSheet: View {
 
 /// « Dossier » from the Carnet: the case's objective and its context, as in the briefing — a paper
 /// sheet with an ink rule under its header and the objective framed in red (V4 CaseSheet).
-private struct CaseBriefSheet: View {
+///
+/// Also « Rappel » on the phone's rim: who, where, when, and what each place is, at any moment.
+struct CaseBriefSheet: View {
     let caseFile: CaseFile
+    /// The places the player has come across.
+    let places: [Place]
     let onClose: () -> Void
+
+    private var facts: DossierFacts { DossierFacts(file: caseFile) }
+
+    /// Who, where, when.
+    private var recall: [(label: String, value: String)] {
+        var rows = [(facts.subjectLabel.capitalizedFirst, facts.subject), (L10n.t("brief.where"), facts.placeAndCity)]
+        if let last = caseFile.dossier?.lastContact {
+            rows.append((facts.lastContactLabel.capitalizedFirst, PhoneFormat.longDay(last).capitalizedFirst + " · " + PhoneFormat.time(last)))
+        }
+        return rows.filter { !$0.1.isEmpty }.map { (label: $0.0, value: $0.1) }
+    }
+
+    /// The place of the case first, then the others, in the case's order.
+    private var placeRows: [(id: String, name: String, about: String, isScene: Bool)] {
+        let scene = caseFile.dossier.flatMap { info in places.first { $0.isScene(of: info) } }
+        var rows: [(id: String, name: String, about: String, isScene: Bool)] = []
+        if let scene {
+            rows.append((scene.id, scene.name, scene.about ?? "", true))
+        } else if !facts.place.isEmpty {
+            rows.append(("scene", facts.placeAndCity, "", true))
+        }
+        return rows + places.filter { $0.id != scene?.id }.map { ($0.id, $0.name, $0.about ?? "", false) }
+    }
 
     var body: some View {
         ScrollView {
@@ -1351,6 +1378,22 @@ private struct CaseBriefSheet: View {
                         .padding(.bottom, 4)
                     Rectangle().fill(Trace.Colors.ink).frame(height: 1.5).accessibilityHidden(true)
                 }
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(recall, id: \.label) { row in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(row.label)
+                                .font(Trace.Fonts.caption)
+                                .foregroundStyle(Trace.Colors.ink2)
+                            Text(row.value)
+                                .font(Trace.Fonts.body.weight(.semibold))
+                                .foregroundStyle(Trace.Colors.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("brief.recall")
                 VStack(alignment: .leading, spacing: 6) {
                     SectionHeader(title: L10n.t("carnet.objective"), color: Trace.Colors.red)
                         .padding(.bottom, -4)
@@ -1381,6 +1424,36 @@ private struct CaseBriefSheet: View {
                         .lineSpacing(4)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                VStack(alignment: .leading, spacing: 10) {
+                    SectionHeader(title: L10n.t("brief.places"), color: Trace.Colors.ink2)
+                        .padding(.bottom, -4)
+                    ForEach(placeRows, id: \.id) { row in
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Image(systemName: row.isScene ? "exclamationmark.circle.fill" : "mappin")
+                                .font(Trace.Fonts.callout)
+                                .foregroundStyle(row.isScene ? Trace.Colors.red : Trace.Colors.ink2)
+                                .frame(width: 20)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(row.name)
+                                    .font(Trace.Fonts.callout.weight(.semibold))
+                                    .foregroundStyle(row.isScene ? Trace.Colors.red : Trace.Colors.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Text(row.about.isEmpty ? L10n.t("brief.scene") : row.about)
+                                    .font(Trace.Fonts.caption)
+                                    .foregroundStyle(Trace.Colors.ink2)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("brief.place.\(row.id)")
+                    }
+                    Text(L10n.t("brief.placesHelp"))
+                        .font(Trace.Fonts.caption)
+                        .foregroundStyle(Trace.Colors.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.top, 4)
             }
             .padding(.horizontal, 20)
             .padding(.top, 20)

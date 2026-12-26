@@ -22,6 +22,8 @@ struct InvestigationView: View {
     @State private var relativeOpen = false
     /// « Mettre l'enquête en pause ? »
     @State private var asksPause = false
+    /// « Rappel »: who, where, when and the places, over the phone (the clock waits).
+    @State private var briefOpen = false
     /// Pieces whose slip is still on the phone or gliding to « Carnet »: the counter waits for them.
     @State private var held: Set<ItemRef> = []
     /// The slip gliding to « Carnet » after « Continuer » (a copy drawn at rest).
@@ -50,6 +52,14 @@ struct InvestigationView: View {
                 PhoneView(session: session)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { phoneHeight = $0 }
                     .overlay { veil }
+                CaseRecallBar(caseFile: session.caseFile) { openBrief() }
+                    .sheet(isPresented: $briefOpen, onDismiss: { closeBrief() }) {
+                        CaseBriefSheet(caseFile: session.caseFile, places: session.game.knownPlaces) { briefOpen = false }
+                            .presentationDetents([.large])
+                            .presentationDragIndicator(.visible)
+                            .presentationCornerRadius(Trace.Radius.sheet)
+                            .presentationBackground(Trace.Colors.paper)
+                    }
                 InvestigationRim(session: session, shown: shown, celebrating: celebrating,
                                  onDossier: { askToPause() }, onCarnet: { openNotebook(nil) },
                                  onRelative: { openRelative() },
@@ -274,6 +284,22 @@ struct InvestigationView: View {
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : Trace.Motion.standard) { relativeOpen = false }
     }
 
+    // MARK: The case's reminder
+
+    /// « Où c'était, déjà ? »: the clock stops while the player reads the case again.
+    private func openBrief() {
+        guard session.phase == .investigating else { return }
+        if session.receipt != nil { session.cancelFiling() }
+        session.clearSelection()
+        session.pause()
+        briefOpen = true
+    }
+
+    private func closeBrief() {
+        guard session.phase == .investigating, !asksPause, scenePhase == .active else { return }
+        session.resume()
+    }
+
     /// « Conclure l'enquête » (the Carnet's own button): straight to the conclusion.
     private func conclude() {
         closeEverythingAtOnce()
@@ -330,6 +356,7 @@ struct InvestigationView: View {
             carnetFocus = nil
             relativeOpen = false
             asksPause = false
+            briefOpen = false
             departing = nil
             departed = false
             held.removeAll()
@@ -355,6 +382,56 @@ extension Trace.Colors {
     /// paperCard (the desk's `warning` is too light on paper).
     static let warningOnPaper = Color(hex: 0x8A5A00)
 }
+
+// MARK: - The case's reminder
+
+/// A thin paper line above the rim, always there: where and when it happened. A tap opens the whole
+/// reminder (who, where, when, the objective, what each place is) without leaving the phone.
+struct CaseRecallBar: View {
+    let caseFile: CaseFile
+    let action: () -> Void
+
+    var body: some View {
+        let facts = DossierFacts(file: caseFile)
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: "mappin.and.ellipse")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Trace.Colors.red)
+                // The time goes first when the room runs out; the place always stays.
+                ViewThatFits(in: .horizontal) {
+                    if let when = facts.lastContact {
+                        Text(facts.placeAndCity + " · " + when).lineLimit(1)
+                    }
+                    Text(facts.placeAndCity).lineLimit(1)
+                    Text(facts.place.isEmpty ? facts.city : facts.place).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                .font(Trace.Fonts.caption.weight(.semibold))
+                .foregroundStyle(Trace.Colors.ink)
+                Spacer(minLength: 4)
+                Text(L10n.t("brief.recall"))
+                    .font(Trace.Fonts.caption)
+                    .foregroundStyle(Trace.Colors.ink2)
+                    .lineLimit(1)
+                    .fixedSize()
+                Image(systemName: "info.circle")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Trace.Colors.ink2)
+            }
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: recallBarHeight)
+            .background(Trace.Colors.paperCard)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .environment(\.colorScheme, .light)
+        .accessibilityLabel(Text(L10n.f("brief.recall.a11y", facts.placeAndCity)))
+        .accessibilityIdentifier("phone.recall")
+    }
+}
+
+/// The reminder line's height: thin, the phone keeps its room.
+private let recallBarHeight: CGFloat = 36
 
 // MARK: - InvestigationRim (V4 §3)
 

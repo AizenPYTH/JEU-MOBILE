@@ -43,7 +43,9 @@
     "subjectLabel": "DÉCLARANT",
     "subjectAge": 31,
     "subjectContact": "me",
-    "rating": 1
+    "rating": 1,
+    "latitude": 47.2006,
+    "longitude": -1.5716
   },
   "devices": [
     {
@@ -475,7 +477,8 @@
           "x": 0.708,
           "y": 0.209,
           "latitude": 47.2206,
-          "longitude": -1.5575
+          "longitude": -1.5575,
+          "about": "Où Mathis habite"
         },
         {
           "id": "pl_studio",
@@ -484,7 +487,8 @@
           "x": 0.623,
           "y": 0.369,
           "latitude": 47.2134,
-          "longitude": -1.5626
+          "longitude": -1.5626,
+          "about": "Où Mathis travaille"
         },
         {
           "id": "pl_coline",
@@ -493,7 +497,8 @@
           "x": 0.297,
           "y": 0.807,
           "latitude": 47.1937,
-          "longitude": -1.5822
+          "longitude": -1.5822,
+          "about": "Où il dit avoir passé la soirée"
         },
         {
           "id": "pl_atelier",
@@ -502,7 +507,8 @@
           "x": 0.473,
           "y": 0.653,
           "latitude": 47.2006,
-          "longitude": -1.5716
+          "longitude": -1.5716,
+          "about": "Où les faits ont eu lieu"
         },
         {
           "id": "pl_pont",
@@ -511,7 +517,8 @@
           "x": 0.723,
           "y": 0.729,
           "latitude": 47.1972,
-          "longitude": -1.5566
+          "longitude": -1.5566,
+          "about": "Entre Rezé et l'île de Nantes"
         },
         {
           "id": "pl_machines",
@@ -520,7 +527,8 @@
           "x": 0.595,
           "y": 0.52,
           "latitude": 47.2066,
-          "longitude": -1.5643
+          "longitude": -1.5643,
+          "about": "Sur l'île de Nantes"
         }
       ],
       "tracks": [

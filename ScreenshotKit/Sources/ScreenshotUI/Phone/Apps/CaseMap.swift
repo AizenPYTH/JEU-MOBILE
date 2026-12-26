@@ -15,6 +15,8 @@ struct CaseMap: View {
         let coordinate: CLLocationCoordinate2D
         /// Numbered stop on an open route.
         let step: Int?
+        /// Where the case happened: the red pin.
+        var isScene = false
     }
 
     let markers: [Marker]
@@ -32,9 +34,9 @@ struct CaseMap: View {
             }
             ForEach(markers) { marker in
                 Annotation(marker.name, coordinate: marker.coordinate, anchor: .bottom) {
-                    PlacePin(kind: marker.kind, step: marker.step)
+                    PlacePin(kind: marker.kind, step: marker.step, isScene: marker.isScene)
                         .accessibilityElement()
-                        .accessibilityLabel(Text(marker.name))
+                        .accessibilityLabel(Text(marker.isScene ? L10n.f("map.scene", marker.name) : marker.name))
                         .accessibilityIdentifier("map.pin.\(marker.id)")
                 }
             }
@@ -53,13 +55,21 @@ struct CaseMap: View {
     }
 
     /// Markers for the given places (those with coordinates), numbered along a route if given.
-    static func markers(for places: [Place], route: [TrackPoint] = []) -> [Marker] {
-        places.compactMap { place in
+    /// The place of the case is always there, in red, even before the player has come across it: it is
+    /// in the briefing.
+    static func markers(for places: [Place], route: [TrackPoint] = [], scene: DossierInfo? = nil) -> [Marker] {
+        var markers: [Marker] = places.compactMap { place in
             guard let lat = place.latitude, let lon = place.longitude else { return nil }
             let step = route.firstIndex { $0.place == place.id }.map { $0 + 1 }
             return Marker(id: place.id, name: place.name, kind: place.kind,
-                          coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon), step: step)
+                          coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon), step: step,
+                          isScene: scene.map { place.isScene(of: $0) } ?? false)
         }
+        if let scene, let lat = scene.latitude, let lon = scene.longitude, !markers.contains(where: \.isScene) {
+            markers.append(Marker(id: "scene", name: scene.place, kind: .street,
+                                  coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon), step: nil, isScene: true))
+        }
+        return markers
     }
 
     static func coordinate(of placeID: String, in places: [Place]) -> CLLocationCoordinate2D? {
@@ -68,26 +78,40 @@ struct CaseMap: View {
     }
 }
 
-/// A map pin: a coloured disc with the kind of place (or the stop number on a route) and a tip.
+extension Place {
+    /// This place is where the case happened (same point as the case file's).
+    func isScene(of info: DossierInfo) -> Bool {
+        guard let latitude, let longitude, let lat = info.latitude, let lon = info.longitude else { return false }
+        return abs(latitude - lat) < 0.00005 && abs(longitude - lon) < 0.00005
+    }
+}
+
+/// A map pin: a white disc with the kind of place, a blue one with the stop number on a route; the
+/// place of the case is larger and the only red one.
 struct PlacePin: View {
     let kind: Place.Kind
     var step: Int? = nil
+    var isScene = false
+
+    private var tint: Color { isScene ? Trace.Colors.red : step == nil ? Theme.Colors.bgBase : Theme.Colors.info }
+    private var ink: Color { isScene ? .white : Theme.Colors.textPrimary }
+    private var size: CGFloat { isScene ? 40 : 32 }
 
     var body: some View {
         VStack(spacing: -3) {
             ZStack {
-                Circle().fill(step == nil ? Theme.Colors.mapPin : Theme.Colors.info)
+                Circle().fill(tint)
                 Circle().strokeBorder(Theme.Colors.textPrimary, lineWidth: 2)
                 if let step {
-                    Text("\(step)").font(Theme.font(Theme.FontName.monoBold, 13)).foregroundStyle(Theme.Colors.textPrimary)
+                    Text("\(step)").font(Theme.font(Theme.FontName.monoBold, 13)).foregroundStyle(ink)
                 } else {
-                    Image(systemName: Self.symbol(kind)).font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.Colors.textPrimary)
+                    Image(systemName: isScene ? "exclamationmark" : Self.symbol(kind)).font(.system(size: isScene ? 17 : 13, weight: .bold)).foregroundStyle(ink)
                 }
             }
-            .frame(width: 32, height: 32)
+            .frame(width: size, height: size)
             Image(systemName: "arrowtriangle.down.fill")
                 .font(.system(size: 10))
-                .foregroundStyle(step == nil ? Theme.Colors.mapPin : Theme.Colors.info)
+                .foregroundStyle(isScene || step != nil ? tint : Theme.Colors.textPrimary)
         }
         .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
     }
