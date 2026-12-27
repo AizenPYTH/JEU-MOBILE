@@ -14,31 +14,13 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
-          which ffmpeg > /dev/null || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
           mkdir out
-          one() {
-            gh run download "$1" -R "$REPO" -n ui-screenshots -D "in$1"
-            M=$(find "in$1" -name manifest.json | head -1)
-            jq -r --arg t "$2" '.[] | select(.testIdentifier | contains($t + "(")) | .attachments[] | [.exportedFileName,.suggestedHumanReadableName,(.timestamp|tostring),(.isAssociatedWithFailure|tostring)] | @tsv' "$M" > "out/$1.tsv"
-            cut -f1 "out/$1.tsv" | while read -r F; do
-              P=$(find "in$1" -name "$F" | head -1)
-              case "$F" in
-                *.mp4) ffprobe -v error -show_entries format=duration -of csv=p=0 "$P" >> "out/$1.dur"
-                       ffmpeg -nostdin -loglevel error -sseof -26 -i "$P" -vf "fps=1,scale=330:-2,tile=7x4:padding=6" "out/$1-%02d.jpg";;
-                *.txt) [ $(stat -c %s "$P") -lt 600000 ] && cp "$P" "out/$1-$F";;
-              esac
-            done
-            grep -P 'true$' "out/$1.tsv" | cut -f1 | while read -r F; do cp "$(find "in$1" -name "$F" | head -1)" "out/$1-fail-$F"; done
-            rm -rf "in$1"
-          }
-          one 52029643653 testChallengeLevelsAndReplay
-          one 51997075205 testMainPathSolvedEarly
-          for R in 52029643653 51997075205; do
-            gh run download $R -R "$REPO" -n ui-test-results -D "res$R" && { L=$(find res$R -name uitests.log|head -1); grep -B 60 -A 25 'error: -' "$L" | cut -c1-900 > out/$R.log; }
+          for R in 52029643653 51997075205 52002104751; do
+            gh run download $R -R "$REPO" -n ui-test-results -D "res$R" && { L=$(find res$R -name uitests.log|head -1); grep -E '^ +t = |^Test Case' "$L" | cut -c1-140 | gzip -9 > out/$R.log.gz; }
             rm -rf res$R
           done
           cd out && ls -la
           git init -q -b ci/failure
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add -A && git commit -q -m "Pictures of two failures"
+          git add -A && git commit -q -m "Logs of three series"
           git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" ci/failure
