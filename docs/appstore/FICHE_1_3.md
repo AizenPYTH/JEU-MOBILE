@@ -1,7 +1,7 @@
 # Textes de la 1.3.0 (français et anglais)
 
 **La 1.3 remplace la 1.2 à la validation d'Apple** (décision du porteur de projet, 27 décembre 2026 : la 1.2, encore en attente, est retirée). Les joueurs
-passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1).
+passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique.
 
 La fiche française est dans `APP_STORE_METADATA.md`. Âge, confidentialité et pays : les mêmes.
 
