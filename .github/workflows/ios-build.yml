@@ -146,7 +146,7 @@ jobs:
           grep -B 45 "error: -" "$RUNNER_TEMP/uitests.log" | cut -c1-220 > "$OUT/failures.txt" || true
           echo "commit ${{ github.sha }}" >> "$OUT/results.txt"
           cp "$RUNNER_TEMP/load.txt" "$OUT/load.txt" || true
-          grep -E '^ +t = |^Test Case' "$RUNNER_TEMP/uitests.log" | cut -c1-140 > "$OUT/steps.log" || true
+          grep -E '^ +t = |^Test Case|^RAPPEL' "$RUNNER_TEMP/uitests.log" | cut -c1-140 > "$OUT/steps.log" || true
           cd "$OUT"
           SHOTS="ci/ui-${GITHUB_REF_NAME//\//-}"
           git init -q -b "$SHOTS"
