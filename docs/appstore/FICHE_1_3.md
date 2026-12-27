@@ -8,6 +8,21 @@ Rien n'est envoyé à la validation d'Apple sans l'accord du porteur de projet. 
 - ☐ Site : `index.html` et `presse.html`, « 8 enquêtes » → « 9 enquêtes » (le jour de la sortie, pas avant).
 - Âge et confidentialité : mêmes réponses. Pays : les mêmes.
 
+## Nom, sous-titre et mots-clés français (accord du porteur de projet, 27 décembre 2026)
+
+Relevé du 27/12/2026 (recherche publique d'Apple, France, version 1.1.0, 0 note) : « conclude enquêtes » 1er, « fouiller téléphone » 35e, « alibi » 47e,
+« enquête » 56e ; absent sur « jeu d'enquête », « détective », « enquête criminelle », « crime », « suspect », « mystère ».
+
+- ☐ Nom (30 max) : `CONCLUDE : Jeu d'enquête` (l'icône, le logo et le nom sous l'icône ne changent pas)
+- ☐ Sous-titre (30 max) : `Détective, crime et suspects`
+- ☐ Mots-clés (100 max), sans répéter le nom ni le sous-titre :
+
+```
+mystère,criminelle,policier,téléphone,indices,alibi,polar,énigme,meurtre,affaire,investigation
+```
+
+Si Apple dit que le nom est pris : `CONCLUDE : Jeu d'enquêtes`. Refaire le relevé une semaine après la sortie.
+
 ## Nouveautés (français)
 
 ```

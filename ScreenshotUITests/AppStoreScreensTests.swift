@@ -40,6 +40,14 @@ final class AppStoreScreensTests: XCTestCase {
         if !target.waitForExistence(timeout: 6) || !target.isHittable {
             for _ in 0..<10 where !(target.exists && target.isHittable) { app.swipeUp(velocity: .slow) }
         }
+        // A row at the very bottom counts as reachable while its centre is under the bar of the investigation.
+        let bar = element("phone.timer")
+        if !id.hasPrefix("phone.") && bar.exists {
+            for _ in 0..<3 where target.exists && target.frame.midY < bar.frame.minY + 40 && target.frame.midY > bar.frame.minY - 60 {
+                app.swipeUp(velocity: .slow)
+                sleep(1)
+            }
+        }
         XCTAssertTrue(target.exists, "Missing: \(id)")
         XCTAssertTrue(target.isHittable, "Hors écran : \(id)")
         // By its centre: XCUITest's own tap fails if a notification slides in at that very moment.
