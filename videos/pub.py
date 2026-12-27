@@ -63,7 +63,7 @@ def queue(per=10):
     now=D.datetime.now(P); O=done()
     for s in HOURS:
         mine={k.split('/')[0]:x for k,x in O.items() if k.endswith('/'+s)}; last=max([d for _,d in mine.values()] or [now])
-        todo=[v for v in PLAN if v['id'] not in mine][:max(0,per-sum(st=='scheduled' for st,_ in mine.values()))]
+        todo=[v for v in PLAN if v['id'] not in mine and s not in v.get('sauf',[])][:max(0,per-sum(st=='scheduled' for st,_ in mine.values()))]
         miss=[v for v in todo if name(v) not in ideas()]
         if miss: raise SystemExit(f"{[name(v) for v in miss]} n'est pas dans Buffer")
         for v,due in zip(todo,when(s,now,last if mine else None,len(todo))):

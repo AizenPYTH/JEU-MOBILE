@@ -11,3 +11,5 @@ Réponses : courtes, polies, au nom du jeu ; jamais se faire passer pour un joue
 Les messages privés ne passent pas par Buffer.
 Clé Buffer : ajoutée par le proxy, ne jamais la chercher ni l'écrire.
 Après 10 jours : comparer les types et les accroches (chiffres de `etat`), adapter les suivantes (vidéos 16 à 30).
+
+**« homme » (présentateur créé par IA)** : postée à la main sur TikTok le 26/12, donc jamais à reprogrammer là-bas (`sauf` dans plan.json) ; Instagram le 27/12 au matin, YouTube le 27/12 vers 19 h 31 (demande de l'utilisateur du 27/12). Tout le reste a été décalé d'un créneau ; `pub.py queue` remet les vidéos retirées en bout de file. L'utilisateur veut en faire la PROCHAINE pub payante ; aucune pub sans son accord. `devant.py` passe une vidéo devant les autres, `lien.py <id>` donne ses liens.

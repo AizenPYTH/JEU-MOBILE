@@ -1,5 +1,16 @@
 [
  {
+  "id": "homme",
+  "titre": "Tu ouvres le téléphone d'un disparu. Tu commences par qui ?",
+  "texte": "Tu ouvres le téléphone d'un disparu. Quelqu'un dans ses contacts te ment. Tu commences par qui ?",
+  "tags": "#enquete #detective #mystere #jeumobile",
+  "image": 1.5,
+  "fichier": "out_homme.mp4",
+  "sauf": [
+   "tiktok"
+  ]
+ },
+ {
   "id": "01_heure",
   "titre": "Elle ment. Vous trouvez pourquoi ?",
   "texte": "2 h 30 du matin, elle appelle Mamie. Elle a regardé l'heure. Et pourtant, c'est impossible. Vous aviez trouvé avant la fin ?",
