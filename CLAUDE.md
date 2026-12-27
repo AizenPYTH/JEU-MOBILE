@@ -143,6 +143,16 @@ arrêtée. La fiche App Store se met à jour depuis `release/1.1`. Pas de musiqu
   dans les deux, tout autre id reste unique. #007 a un proche qui ment (`relative.lie`). Solutions et chronologies :
   docs/game_design/case_006.md à case_008.md.
 
+## La 1.3 (branche `release/1.3`)
+
+- **« Tranquille » ou « Défi »** (`Challenge.calm`, `PaceSheet`) : demandé une fois, retenu (`Preferences.pace`), modifiable à chaque enquête et dans
+  Paramètres. Tranquille = aucun chrono, les actions ne coûtent rien à l'écran (`isTimed`) ; tout le reste est identique.
+- **Défier un ami** (`ShareCard.swift`) : image + lien App Store ; jamais le responsable ni la réponse.
+- **Rattraper un défi** (`DailyCatchUp`, `DailyStore.missed`) : les jours ratés récents ; un rattrapage ne compte pas dans les jours de suite.
+- Demande d'avis d'Apple dès la **1re** enquête résolue (au lieu de la 2e), jamais après un échec.
+- **Enquête #009 « UNE HEURE DE TROP »** (fr + en) : l'arme est un calcul d'horaire de marée. Solution : docs/game_design/case_009.md.
+- Traductions : `scripts/translate.py list|merge|build|check` ; textes de la version : docs/appstore/FICHE_1_3.md.
+
 ## Architecture — règles
 
 1. **CaseEngine et StoryEngine n'importent jamais SwiftUI/UIKit/SceneKit.** Foundation uniquement.

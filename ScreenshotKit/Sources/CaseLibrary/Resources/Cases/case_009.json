@@ -1,0 +1,2727 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "MISE EN DANGER",
+  "city": "Noirmoutier",
+  "place": "Passage du Gois",
+  "subject": "Perrine Gaborit",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 34,
+  "subjectContact": "me",
+  "lastContact": "2027-05-17 23:24",
+  "latitude": 46.933,
+  "longitude": -2.128
+ },
+ "schemaVersion": 1,
+ "id": "case_009",
+ "number": 9,
+ "title": "UNE HEURE DE TROP",
+ "tagline": "La mer, elle, n'était pas en retard.",
+ "synopsis": [
+  "Lundi 17 mai, à Noirmoutier. Le Gois est une route que la mer recouvre deux fois par jour. À 23h49, elle a pris la voiture de Perrine Gaborit, 34 ans, experte en automobiles.",
+  "On l'a retrouvée à une heure du matin, accrochée à une balise au milieu de l'eau. Avant de perdre connaissance, elle a répété : « On m'a dit qu'il me restait une heure. »",
+  "Fille de marin, elle connaît cette route depuis l'enfance. Son téléphone était dans la boîte à gants, au sec, dans une pochette étanche. Son père vous a donné le code."
+ ],
+ "objective": "Découvrir qui a fait croire à Perrine que la route était encore ouverte.",
+ "briefing": {
+  "seconds": 15,
+  "audio": "brief_009_lacaze",
+  "text": "C'est Lacaze. J'ai failli prendre le Gois, ce matin. J'ai regardé la mer, elle m'a regardé, j'ai pris le pont. Elle, cette route, elle la connaissait par cœur. Quelqu'un lui a donné une heure qui n'existait pas. Trouvez-moi cette heure."
+ },
+ "opening": {
+  "message": "m9_capucine",
+  "excerpt": "Maman c'est Capucine avec le téléphone de Papi. Tu arrives quand ?"
+ },
+ "relative": {
+  "name": "Marcel Gaborit",
+  "relation": "Père de Perrine",
+  "contact": "papa9",
+  "afterSeconds": 45,
+  "intro": "Bonjour. Marcel, le père. J'ai pêché quarante ans ici. C'est moi qui lui ai appris « tu ajoutes une heure ». Si c'est ma faute, dites-le-moi.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Elle a regardé quoi, lundi ? Mon calendrier, ou le panneau de la route ? C'est pas pareil du tout.",
+    "accepts": [
+     "photo:p9_panneau",
+     "photoInfo:p9_panneau",
+     "message:m9_avant"
+    ],
+    "reaction": "Le panneau. Il est déjà à l'heure d'été, le panneau. Alors elle avait bon. Elle avait bon, ma fille.",
+    "otherwise": "Non, je parle de ce qu'elle a regardé avant de traverser."
+   },
+   {
+    "id": "rq2",
+    "text": "Alors pourquoi elle m'écrit « encore presque une heure », à 23h24 ? Elle a changé d'avis quand ?",
+    "accepts": [
+     "message:m9_uneheure",
+     "call:k9_sabine"
+    ],
+    "reaction": "Je dormais, moi, à cette heure-là. C'est pas ma voix qu'elle avait dans l'oreille. C'est la phrase, mais c'est pas ma voix.",
+    "otherwise": "Il s'est passé quelque chose entre son message pour la soupe et la nuit. Cherchez là."
+   },
+   {
+    "id": "rq3",
+    "text": "On me dit que Fouasson l'avait menacée. Je le connais depuis l'école. Il lui voulait du mal, ou pas ?",
+    "accepts": [
+     "message:m9_gildas_voice",
+     "call:k9_gil1",
+     "call:k9_gil2",
+     "message:m9_chaussure",
+     "message:m9_sauvee",
+     "mail:mail9_out",
+     "note:n9_huitres"
+    ],
+    "reaction": "C'est lui qui est allé la chercher ? On se parle plus depuis 1998. Je vais lui apporter la soupe. Tout le faitout.",
+    "otherwise": "Je veux savoir ce qu'il a fait cette nuit-là, pas ce qu'il a écrit avant."
+   },
+   {
+    "id": "rq4",
+    "text": "Pourquoi elle a pas pris le pont, comme tout le monde ? Ou une chambre d'hôtel ?",
+    "accepts": [
+     "mail:mail9_pont",
+     "message:m9_sab_pont",
+     "message:m9_sab_8h",
+     "calendar:cal9_8h"
+    ],
+    "reaction": "Fermé la nuit. Et attendue à huit heures. Elle avait plus qu'une route, alors. Ça fait beaucoup de hasards, pour un lundi.",
+    "otherwise": "Le pont, je vous dis. Il y a bien quelque chose sur le pont."
+   },
+   {
+    "id": "rq5",
+    "text": "Elle m'a parlé d'une fourgonnette, le matin. Ça avait l'air de l'embêter. C'était quoi ?",
+    "accepts": [
+     "photo:p9_epave27",
+     "photoInfo:p9_epave27",
+     "photo:p9_epave26",
+     "photoInfo:p9_epave26",
+     "note:n9_fourgon",
+     "message:m9_blanche",
+     "message:m9_morceau",
+     "message:m9_connais",
+     "mail:mail9_mission"
+    ],
+    "reaction": "Deux fois la même voiture dans la même mer. Chez nous, on appelle pas ça un accident. On appelle ça un métier.",
+    "otherwise": "Une fourgonnette. Elle a dû la prendre en photo, elle prend tout en photo."
+   }
+  ],
+  "closing": "Merci. J'enlève mon calendrier du mur, quand même. Je la regarde respirer, et je compte. Elle est à l'heure."
+ },
+ "firstLead": "À 21h02, Perrine savait à quelle heure la route fermait. Cherchez à quel moment elle a changé d'avis.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-05-18 11:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_perrine",
+   "label": "Téléphone de Perrine",
+   "model": "Pixel 9a",
+   "wallpaper": "shore",
+   "batteryPercent": 31,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Perrine Gaborit",
+     "phone": "+33 6 41 85 27 60",
+     "relation": "Moi",
+     "avatarHue": 0.55,
+     "email": "perrine.gaborit@posteo.fr",
+     "birthday": "02/09/1992",
+     "isOwner": true
+    },
+    {
+     "id": "papa9",
+     "name": "Papa",
+     "phone": "+33 6 74 19 50 38",
+     "relation": "",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "sabine",
+     "name": "Sabine Morisseau",
+     "phone": "+33 6 58 03 91 46",
+     "relation": "Ma patronne",
+     "avatarHue": 0.88,
+     "email": "s.morisseau@cabinet-morisseau.fr",
+     "birthday": "11/01/1975"
+    },
+    {
+     "id": "dany",
+     "name": "Dany Pineau",
+     "phone": "+33 6 22 67 14 83",
+     "relation": "Garage Pineau, Barbâtre",
+     "avatarHue": 0.07
+    },
+    {
+     "id": "thibaud",
+     "name": "Thibaud Raimond",
+     "phone": "+33 6 95 40 72 11",
+     "relation": "Le père de Capucine",
+     "avatarHue": 0.48
+    },
+    {
+     "id": "gildas",
+     "name": "Gildas Fouasson",
+     "phone": "+33 6 30 88 45 92",
+     "relation": "Ostréiculteur — dossier des parcs",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "fanny",
+     "name": "Fanny Douillard",
+     "phone": "+33 6 13 76 20 54",
+     "relation": "🧡",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "ismael",
+     "name": "Ismaël Traoré",
+     "phone": "+33 6 87 52 39 07",
+     "relation": "Cabinet",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "armelle",
+     "name": "Armelle Bossis",
+     "phone": "+33 2 40 11 27 35",
+     "relation": "Cabinet — accueil",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "loic9",
+     "name": "Loïc Averty",
+     "phone": "+33 6 49 07 63 28",
+     "relation": "Cabinet",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "bernadette",
+     "name": "Bernadette Guérineau",
+     "phone": "+33 6 71 34 88 16",
+     "relation": "Voisine du dessous",
+     "avatarHue": 0.92
+    },
+    {
+     "id": "merlet",
+     "name": "Cédric Merlet",
+     "phone": "+33 6 05 91 47 73",
+     "relation": "Assuré — grêle",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "maitresse",
+     "name": "Mme Corbineau (école)",
+     "phone": "+33 2 51 08 36 19",
+     "relation": "CM1",
+     "avatarHue": 0.42
+    },
+    {
+     "id": "nolwenn9",
+     "name": "Nolwenn Pajot",
+     "phone": "+33 6 66 21 58 40",
+     "relation": "Maman de Gabin",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "corentin9",
+     "name": "Corentin Violleau",
+     "phone": "+33 6 38 45 02 97",
+     "relation": "Chorale",
+     "avatarHue": 0.3
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c9_papa",
+     "participants": [
+      "papa9"
+     ],
+     "messages": [
+      {
+       "id": "m9_papa_01",
+       "from": "papa9",
+       "at": "2027-03-28 11:05",
+       "text": "Aujourd'hui on change d'heure. Je t'ai mis la photo du calendrier sur la table du salon mais comme tu viens pas voilà la photo.",
+       "photo": "p9_calendrier"
+      },
+      {
+       "id": "m9_papa_regle",
+       "from": "papa9",
+       "at": "2027-03-28 11:07",
+       "text": "Sur MON calendrier tu ajoutes une heure jusqu'en octobre. Toujours. C'est ta mère qui s'est fait avoir en 91, on a perdu la 4L."
+      },
+      {
+       "id": "m9_papa_03",
+       "from": "me",
+       "at": "2027-03-28 11:20",
+       "text": "Papa, je travaille sur des voitures noyées. Je sais compter jusqu'à un."
+      },
+      {
+       "id": "m9_papa_04",
+       "from": "papa9",
+       "at": "2027-03-28 11:22",
+       "text": "Tout le monde sait compter jusqu'à un."
+      },
+      {
+       "id": "m9_papa_05",
+       "from": "papa9",
+       "at": "2027-04-18 18:30",
+       "text": "Capucine a mangé 14 huîtres. Je dis ça je dis rien."
+      },
+      {
+       "id": "m9_papa_06",
+       "from": "me",
+       "at": "2027-04-18 18:41",
+       "text": "À 9 ans ?? Et elle va bien ?"
+      },
+      {
+       "id": "m9_papa_07",
+       "from": "papa9",
+       "at": "2027-04-18 18:42",
+       "text": "Elle demande s'il en reste."
+      },
+      {
+       "id": "m9_papa_08",
+       "from": "papa9",
+       "at": "2027-05-09 09:12",
+       "text": "Le facteur a encore laissé le portail ouvert. Le voisin a retrouvé une poule dans sa voiture."
+      },
+      {
+       "id": "m9_papa_09",
+       "from": "me",
+       "at": "2027-05-09 09:30",
+       "text": "Elle voulait juste conduire."
+      },
+      {
+       "id": "m9_papa_10",
+       "from": "me",
+       "at": "2027-05-17 08:10",
+       "text": "Je dépose Capucine à 9h. Je bosse sur l'île toute la journée et je dors chez toi ce soir."
+      },
+      {
+       "id": "m9_papa_11",
+       "from": "papa9",
+       "at": "2027-05-17 08:12",
+       "text": "Un lundi de Pentecôte. Ta patronne a pas de calendrier non plus."
+      },
+      {
+       "id": "m9_avant",
+       "from": "me",
+       "at": "2027-05-17 21:02",
+       "text": "J'ai vu le panneau : faut que je sois passée avant 23h18. Je finis mes notes au café et j'arrive. Tu me gardes de la soupe ?"
+      },
+      {
+       "id": "m9_papa_soupe",
+       "from": "papa9",
+       "at": "2027-05-17 21:09",
+       "text": "Il en reste une louche. Je me couche. La clé est sous le sabot."
+      },
+      {
+       "id": "m9_pars",
+       "from": "me",
+       "at": "2027-05-17 23:24",
+       "text": "Je pars. Le pont est fermé, je prends le Gois, j'ai encore presque une heure. Dors ❤️"
+      },
+      {
+       "id": "m9_papa_voice",
+       "from": "papa9",
+       "at": "2027-05-18 06:52",
+       "text": "Perrine, c'est papa. La soupe est toujours là. J'ai lu ton message, celui de cette nuit. J'ai peur que ce soit ma faute, avec mon calendrier. Dis-moi que t'as dormi à l'hôtel.",
+       "unread": true,
+       "voice": {
+        "seconds": 14,
+        "audio": "vm_009_papa",
+        "tone": "un vieux marin, la gorge serrée"
+       }
+      },
+      {
+       "id": "m9_capucine",
+       "from": "papa9",
+       "at": "2027-05-18 07:20",
+       "text": "Maman c'est Capucine avec le téléphone de Papi. Tu arrives quand ? Le chat a pris ta place mais je lui ai dit que c'était pas pour toujours",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_sabine",
+     "participants": [
+      "sabine"
+     ],
+     "messages": [
+      {
+       "id": "m9_sabine_01",
+       "from": "sabine",
+       "at": "2027-01-12 08:15",
+       "text": "Merci pour les fleurs, ma grande. Tu es la seule à te souvenir que je déteste les roses."
+      },
+      {
+       "id": "m9_sabine_02",
+       "from": "me",
+       "at": "2027-01-12 08:20",
+       "text": "Douze ans que vous me le répétez."
+      },
+      {
+       "id": "m9_sabine_03",
+       "from": "sabine",
+       "at": "2027-02-09 18:40",
+       "text": "Rentre chez toi. Le dossier de la grêle ne va pas fondre."
+      },
+      {
+       "id": "m9_sabine_04",
+       "from": "me",
+       "at": "2027-02-09 18:44",
+       "text": "Techniquement, si."
+      },
+      {
+       "id": "m9_sabine_05",
+       "from": "sabine",
+       "at": "2027-03-19 12:05",
+       "text": "J'ai dit à l'assureur que tu étais la meilleure du cabinet. Il a dit « après vous ». J'ai dit « non »."
+      },
+      {
+       "id": "m9_sabine_06",
+       "from": "me",
+       "at": "2027-03-19 12:11",
+       "text": "Je vais l'imprimer et l'encadrer 😭"
+      },
+      {
+       "id": "m9_sabine_07",
+       "from": "sabine",
+       "at": "2027-04-26 17:30",
+       "text": "Capucine a perdu une dent dans mon bureau. Je la garde ou elle la veut ?"
+      },
+      {
+       "id": "m9_sabine_08",
+       "from": "me",
+       "at": "2027-04-26 17:33",
+       "text": "Elle la veut. Elle a un tarif."
+      },
+      {
+       "id": "m9_sab_pont",
+       "from": "sabine",
+       "at": "2027-05-12 09:02",
+       "text": "Je t'ai transféré l'avis pour le pont. Tu seras sur l'île lundi, organise-toi."
+      },
+      {
+       "id": "m9_sabine_10",
+       "from": "me",
+       "at": "2027-05-12 09:15",
+       "text": "Vu, merci !"
+      },
+      {
+       "id": "m9_sab_8h",
+       "from": "sabine",
+       "at": "2027-05-17 16:20",
+       "text": "Avance bien ? Il me faudrait tes notes demain à 8 h. En vrai, sur papier, tu connais mes yeux."
+      },
+      {
+       "id": "m9_connais",
+       "from": "me",
+       "at": "2027-05-17 19:58",
+       "text": "8h promis. Et faudra qu'on parle de la fourgonnette blanche de chez Pineau. Je crois que je la connais déjà"
+      },
+      {
+       "id": "m9_intrigue",
+       "from": "sabine",
+       "at": "2027-05-17 20:03",
+       "text": "Tu m'intrigues ! Garde ça pour demain, ma grande. N'embête personne avec un jour férié."
+      },
+      {
+       "id": "m9_rentree",
+       "from": "sabine",
+       "at": "2027-05-18 00:12",
+       "text": "Bien rentrée, ma grande ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_cabinet",
+     "participants": [
+      "sabine",
+      "ismael",
+      "armelle",
+      "loic9"
+     ],
+     "title": "Cabinet Morisseau ☕",
+     "messages": [
+      {
+       "id": "m9_cabinet_01",
+       "from": "armelle",
+       "at": "2027-04-01 09:00",
+       "text": "Pour info la machine à café rend la monnaie en jetons de caddie."
+      },
+      {
+       "id": "m9_cabinet_02",
+       "from": "loic9",
+       "at": "2027-04-01 09:04",
+       "text": "C'est un poisson ?"
+      },
+      {
+       "id": "m9_cabinet_03",
+       "from": "armelle",
+       "at": "2027-04-01 09:05",
+       "text": "Non."
+      },
+      {
+       "id": "m9_cabinet_04",
+       "from": "ismael",
+       "at": "2027-04-09 13:52",
+       "text": "On est sur le Gois ! Quelqu'un a pensé aux bottes de Loïc ? Loïc non plus"
+      },
+      {
+       "id": "m9_cabinet_05",
+       "from": "ismael",
+       "at": "2027-04-09 14:20",
+       "text": "La dream team.",
+       "photo": "p9_equipe"
+      },
+      {
+       "id": "m9_loic_heure",
+       "from": "loic9",
+       "at": "2027-04-09 15:31",
+       "text": "Le panneau dit basse mer 14h40. On ajoute l'heure d'été, donc on est tranquilles jusqu'à 17h10 ?"
+      },
+      {
+       "id": "m9_sab_marees",
+       "from": "sabine",
+       "at": "2027-04-09 15:33",
+       "text": "Non, Loïc. Le panneau est déjà à l'heure d'été, on n'ajoute rien. C'est sur les calendriers papier qu'on ajoute une heure. 16h10, dernier carat. On remballe."
+      },
+      {
+       "id": "m9_cabinet_08",
+       "from": "loic9",
+       "at": "2027-04-09 15:34",
+       "text": "Je cours."
+      },
+      {
+       "id": "m9_cabinet_09",
+       "from": "ismael",
+       "at": "2027-04-09 15:41",
+       "text": "Il court. Une seule botte."
+      },
+      {
+       "id": "m9_cabinet_10",
+       "from": "armelle",
+       "at": "2027-04-09 17:02",
+       "text": "Perrine tu as raté quelque chose"
+      },
+      {
+       "id": "m9_paslu",
+       "from": "me",
+       "at": "2027-04-12 08:50",
+       "text": "J'étais en congé, j'ai 43 messages de vous. J'ai lu jusqu'au poisson. Bonne semaine ☕"
+      },
+      {
+       "id": "m9_cabinet_12",
+       "from": "loic9",
+       "at": "2027-05-04 11:12",
+       "text": "Qui a pris mon mètre laser"
+      },
+      {
+       "id": "m9_cabinet_13",
+       "from": "ismael",
+       "at": "2027-05-04 11:13",
+       "text": "Le chat de Capucine fait 31,4 cm. Pour information."
+      },
+      {
+       "id": "m9_cabinet_14",
+       "from": "armelle",
+       "at": "2027-05-17 09:30",
+       "text": "Je rappelle que c'est FÉRIÉ. Je vous vois en ligne."
+      }
+     ]
+    },
+    {
+     "id": "c9_ismael",
+     "participants": [
+      "ismael"
+     ],
+     "messages": [
+      {
+       "id": "m9_ismael_01",
+       "from": "ismael",
+       "at": "2027-05-06 14:10",
+       "text": "T'as une photo de la fourgonnette bleue du Gois ? Celle de l'an dernier. L'assureur archive"
+      },
+      {
+       "id": "m9_ismael_02",
+       "from": "me",
+       "at": "2027-05-06 14:22",
+       "text": "Je cherche. Celle avec le phoque ?"
+      },
+      {
+       "id": "m9_ismael_03",
+       "from": "ismael",
+       "at": "2027-05-06 14:23",
+       "text": "Quel phoque"
+      },
+      {
+       "id": "m9_ismael_04",
+       "from": "me",
+       "at": "2027-05-06 14:25",
+       "text": "À l'arrière. Un phoque en ciré jaune. Capucine en avait réclamé un pendant six mois."
+      },
+      {
+       "id": "m9_phoque",
+       "from": "me",
+       "at": "2027-05-17 19:52",
+       "text": "Tu te souviens du phoque ?"
+      },
+      {
+       "id": "m9_ismael_06",
+       "from": "ismael",
+       "at": "2027-05-17 19:55",
+       "text": "C'est férié. Mais oui."
+      },
+      {
+       "id": "m9_blanche",
+       "from": "me",
+       "at": "2027-05-17 19:56",
+       "text": "Je l'ai devant moi. Sur une fourgonnette BLANCHE."
+      },
+      {
+       "id": "m9_ismael_08",
+       "from": "ismael",
+       "at": "2027-05-17 20:01",
+       "text": "Un autocollant, ça se vend par mille, non ?"
+      },
+      {
+       "id": "m9_morceau",
+       "from": "me",
+       "at": "2027-05-17 20:04",
+       "text": "Avec le même morceau arraché, en haut à droite ?"
+      },
+      {
+       "id": "m9_ismael_10",
+       "from": "ismael",
+       "at": "2027-05-17 20:10",
+       "text": "…Ok. Je regarde le dossier demain matin."
+      },
+      {
+       "id": "m9_cafe",
+       "from": "ismael",
+       "at": "2027-05-18 08:21",
+       "text": "T'es où ? Sabine est au bureau. Elle a fait un seul café. D'habitude, quand elle t'attend, elle en fait deux",
+       "unread": true
+      },
+      {
+       "id": "m9_sauvee",
+       "from": "ismael",
+       "at": "2027-05-18 09:47",
+       "text": "On vient de nous appeler. Je tremble. Un ostréiculteur t'a sortie de l'eau à une heure du matin",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_fanny",
+     "participants": [
+      "fanny"
+     ],
+     "messages": [
+      {
+       "id": "m9_fanny_01",
+       "from": "fanny",
+       "at": "2027-04-20 21:10",
+       "text": "j'ai rompu avec le kiné"
+      },
+      {
+       "id": "m9_fanny_02",
+       "from": "me",
+       "at": "2027-04-20 21:12",
+       "text": "Oh non. Ça va ?"
+      },
+      {
+       "id": "m9_fanny_03",
+       "from": "fanny",
+       "at": "2027-04-20 21:13",
+       "text": "mon dos est anéanti. le reste ça va"
+      },
+      {
+       "id": "m9_fanny_04",
+       "from": "me",
+       "at": "2027-05-02 19:20",
+       "text": "Capucine veut savoir si tu viens à son anniversaire « avec ou sans monsieur »."
+      },
+      {
+       "id": "m9_fanny_05",
+       "from": "fanny",
+       "at": "2027-05-02 19:24",
+       "text": "SANS. et avec un cadeau bruyant"
+      },
+      {
+       "id": "m9_fanny_06",
+       "from": "fanny",
+       "at": "2027-05-14 22:40",
+       "text": "Thibaud t'a encore écrit pour la garde ?"
+      },
+      {
+       "id": "m9_fanny_07",
+       "from": "me",
+       "at": "2027-05-14 22:44",
+       "text": "Son avocate cette fois. Il est pas méchant. Il est vexé."
+      },
+      {
+       "id": "m9_fanny_08",
+       "from": "fanny",
+       "at": "2027-05-14 22:45",
+       "text": "les vexés c'est les pires"
+      },
+      {
+       "id": "m9_fanny_09",
+       "from": "fanny",
+       "at": "2027-05-17 20:44",
+       "text": "alors cette île ? t'as vu la mer ou que des carburateurs"
+      },
+      {
+       "id": "m9_fanny_10",
+       "from": "me",
+       "at": "2027-05-17 20:48",
+       "text": "Les deux en même temps. C'est mon métier."
+      },
+      {
+       "id": "m9_uneheure",
+       "from": "me",
+       "at": "2027-05-17 21:19",
+       "text": "Je raccroche à l'instant. Je suis bête, j'avais oublié l'heure d'été : il faut ajouter une heure, comme sur le calendrier de papa ! Donc c'est bon jusqu'à minuit passé. Je finis mon rapport tranquille"
+      },
+      {
+       "id": "m9_fanny_12",
+       "from": "fanny",
+       "at": "2027-05-17 21:26",
+       "text": "moi qui croyais que t'étais née avec un marégraphe"
+      },
+      {
+       "id": "m9_fanny_13",
+       "from": "me",
+       "at": "2027-05-17 21:27",
+       "text": "On me l'a rappelé gentiment 😅"
+      },
+      {
+       "id": "m9_fanny_14",
+       "from": "fanny",
+       "at": "2027-05-17 23:02",
+       "text": "tu m'écris quand t'es chez ton père"
+      },
+      {
+       "id": "m9_fanny_15",
+       "from": "me",
+       "at": "2027-05-17 23:21",
+       "text": "Promis. Le café ferme, je suis la dernière avec un monsieur et son chien"
+      },
+      {
+       "id": "m9_fanny_q",
+       "from": "fanny",
+       "at": "2027-05-18 00:40",
+       "text": "Perrine ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_dany",
+     "participants": [
+      "dany"
+     ],
+     "messages": [
+      {
+       "id": "m9_dany_01",
+       "from": "dany",
+       "at": "2027-05-11 10:20",
+       "text": "j'ai la fourgonnette blanche dans la cour. sortie du Gois hier soir. moteur plein de crevettes"
+      },
+      {
+       "id": "m9_dany_02",
+       "from": "me",
+       "at": "2027-05-11 10:45",
+       "text": "Je passe lundi 17, je suis sur l'île. Vous la gardez telle quelle ?"
+      },
+      {
+       "id": "m9_dany_03",
+       "from": "dany",
+       "at": "2027-05-11 10:46",
+       "text": "un férié ? vous dormez jamais vous"
+      },
+      {
+       "id": "m9_dany_04",
+       "from": "me",
+       "at": "2027-05-17 19:30",
+       "text": "Je suis devant le portail."
+      },
+      {
+       "id": "m9_dany_05",
+       "from": "dany",
+       "at": "2027-05-17 19:31",
+       "text": "c'est ouvert. attention à l'oie"
+      },
+      {
+       "id": "m9_casse",
+       "from": "me",
+       "at": "2027-05-17 20:12",
+       "text": "Dany, la fourgonnette bleue de l'an dernier, elle est partie à la casse ? Vous l'avez vue partir ?"
+      },
+      {
+       "id": "m9_dame",
+       "from": "dany",
+       "at": "2027-05-17 20:19",
+       "text": "je l'ai vendue. à la dame d'Embruns Auto. en liquide et sans facture, voilà. vous êtes contente ?"
+      },
+      {
+       "id": "m9_dany_08",
+       "from": "me",
+       "at": "2027-05-17 20:21",
+       "text": "Quelle dame ?"
+      },
+      {
+       "id": "m9_dany_09",
+       "from": "dany",
+       "at": "2027-05-17 20:24",
+       "text": "jamais vue. elle téléphone, elle envoie un camion"
+      },
+      {
+       "id": "m9_epaves",
+       "from": "dany",
+       "at": "2027-05-17 20:57",
+       "text": "comme je vous l'ai dit au téléphone. arrêtez de fouiller dans mes épaves. ici les curieux finissent mouillés"
+      },
+      {
+       "id": "m9_dany_11",
+       "from": "me",
+       "at": "2027-05-17 20:59",
+       "text": "Bonne soirée à l'oie."
+      }
+     ]
+    },
+    {
+     "id": "c9_thibaud",
+     "participants": [
+      "thibaud"
+     ],
+     "messages": [
+      {
+       "id": "m9_thibaud_01",
+       "from": "thibaud",
+       "at": "2027-04-24 18:02",
+       "text": "Capu a oublié son ciré chez moi"
+      },
+      {
+       "id": "m9_thibaud_02",
+       "from": "me",
+       "at": "2027-04-24 18:05",
+       "text": "Elle l'a oublié exprès, elle veut le jaune."
+      },
+      {
+       "id": "m9_thibaud_03",
+       "from": "thibaud",
+       "at": "2027-05-05 20:30",
+       "text": "J'ai vu l'avocate. Je demande une semaine sur deux."
+      },
+      {
+       "id": "m9_thibaud_04",
+       "from": "me",
+       "at": "2027-05-05 20:51",
+       "text": "On pouvait en parler, toi et moi."
+      },
+      {
+       "id": "m9_thibaud_05",
+       "from": "thibaud",
+       "at": "2027-05-05 20:53",
+       "text": "Avec toi faut prendre rendez-vous"
+      },
+      {
+       "id": "m9_garde",
+       "from": "thibaud",
+       "at": "2027-05-14 19:12",
+       "text": "Continue comme ça et tu la verras plus grandir. Je plaisante pas"
+      },
+      {
+       "id": "m9_thibaud_07",
+       "from": "me",
+       "at": "2027-05-14 19:40",
+       "text": "Je ne réponds pas à ça un vendredi soir."
+      },
+      {
+       "id": "m9_thibaud_08",
+       "from": "me",
+       "at": "2027-05-17 20:55",
+       "text": "Capucine dort chez mon père. Je les rejoins ce soir."
+      },
+      {
+       "id": "m9_prends",
+       "from": "thibaud",
+       "at": "2027-05-17 21:11",
+       "text": "Prends ton temps va. Une heure de plus ou de moins, elle a l'habitude de t'attendre"
+      },
+      {
+       "id": "m9_demitour",
+       "from": "thibaud",
+       "at": "2027-05-17 23:31",
+       "text": "C'est ta voiture que je viens de voir passer ??? Le Gois est fermé depuis 23h18. Perrine fais demi-tour",
+       "unread": true
+      },
+      {
+       "id": "m9_secours",
+       "from": "thibaud",
+       "at": "2027-05-17 23:33",
+       "text": "Réponds. J'appelle les secours",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_gildas",
+     "participants": [
+      "gildas"
+     ],
+     "messages": [
+      {
+       "id": "m9_gildas_01",
+       "from": "gildas",
+       "at": "2027-04-28 07:15",
+       "text": "Bonjour. 11 tonnes d'huîtres mortes et vous écrivez « entretien insuffisant ». Venez les voir mes poches."
+      },
+      {
+       "id": "m9_gildas_02",
+       "from": "me",
+       "at": "2027-04-28 08:30",
+       "text": "Bonjour monsieur Fouasson. Je suis venue deux fois. Je peux revenir une troisième."
+      },
+      {
+       "id": "m9_mer",
+       "from": "gildas",
+       "at": "2027-05-12 19:44",
+       "text": "Refusé. 38 ans de métier. Vous qui aimez tant le Gois, c'est la mer qui se chargera de vous"
+      },
+      {
+       "id": "m9_gildas_04",
+       "from": "me",
+       "at": "2027-05-12 20:10",
+       "text": "Je suis désolée. J'ai demandé une contre-expertise pour vous, contre l'avis du cabinet. Vous aurez le courrier."
+      },
+      {
+       "id": "m9_gildas_05",
+       "from": "gildas",
+       "at": "2027-05-12 20:31",
+       "text": "On verra."
+      },
+      {
+       "id": "m9_gildas_voice",
+       "from": "gildas",
+       "at": "2027-05-17 23:46",
+       "text": "C'est Fouasson ! Je vois vos phares depuis ma cabane. Faites demi-tour ! L'eau est déjà sur la route, vous entendez ? Laissez la voiture, montez sur la balise ! J'arrive avec le bateau !",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_009_gildas",
+        "tone": "il crie, il court, on entend le vent"
+       }
+      },
+      {
+       "id": "m9_chaussure",
+       "from": "gildas",
+       "at": "2027-05-18 06:10",
+       "text": "J'ai votre chaussure gauche. Reposez-vous. On parlera de mes huîtres après",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_merlet",
+     "participants": [
+      "merlet"
+     ],
+     "messages": [
+      {
+       "id": "m9_merlet_01",
+       "from": "merlet",
+       "at": "2027-04-15 12:30",
+       "text": "Bonjour, la grêle a fait 212 impacts sur mon capot, je les ai comptés"
+      },
+      {
+       "id": "m9_merlet_02",
+       "from": "me",
+       "at": "2027-04-15 13:10",
+       "text": "Bonjour, j'en ai trouvé 209. On partage la différence ?"
+      },
+      {
+       "id": "m9_merlet_03",
+       "from": "merlet",
+       "at": "2027-04-15 13:12",
+       "text": "Vous avez pas compté le toit"
+      },
+      {
+       "id": "m9_merlet_04",
+       "from": "merlet",
+       "at": "2027-05-07 09:20",
+       "text": "Bien reçu le virement. Merci. Je regrette presque la grêle"
+      }
+     ]
+    },
+    {
+     "id": "c9_ecole",
+     "participants": [
+      "maitresse",
+      "nolwenn9"
+     ],
+     "title": "CM1 — sorties",
+     "messages": [
+      {
+       "id": "m9_ecole_01",
+       "from": "maitresse",
+       "at": "2027-05-03 17:00",
+       "text": "Bonjour à tous, sortie à l'écomusée le 27 mai. Pique-nique sans verre, merci."
+      },
+      {
+       "id": "m9_ecole_02",
+       "from": "nolwenn9",
+       "at": "2027-05-03 17:20",
+       "text": "Gabin demande si les chips sont en verre"
+      },
+      {
+       "id": "m9_ecole_03",
+       "from": "me",
+       "at": "2027-05-03 17:31",
+       "text": "Capucine apporte des huîtres. Je m'excuse d'avance."
+      },
+      {
+       "id": "m9_ecole_04",
+       "from": "maitresse",
+       "at": "2027-05-03 17:33",
+       "text": "On verra ça ensemble, Mme Gaborit."
+      },
+      {
+       "id": "m9_ecole_05",
+       "from": "nolwenn9",
+       "at": "2027-05-15 10:00",
+       "text": "Qui a le caleçon de bain de Gabin ? Avec des ananas"
+      },
+      {
+       "id": "m9_ecole_06",
+       "from": "me",
+       "at": "2027-05-15 10:42",
+       "text": "Chez nous. Le chat dort dessus."
+      }
+     ]
+    },
+    {
+     "id": "c9_chorale",
+     "participants": [
+      "corentin9",
+      "fanny"
+     ],
+     "title": "Chorale du jeudi 🎶",
+     "messages": [
+      {
+       "id": "m9_chorale_01",
+       "from": "corentin9",
+       "at": "2027-05-10 20:00",
+       "text": "Rappel : les altos, on respire APRÈS la phrase."
+      },
+      {
+       "id": "m9_chorale_02",
+       "from": "fanny",
+       "at": "2027-05-10 20:03",
+       "text": "et si on meurt avant"
+      },
+      {
+       "id": "m9_chorale_03",
+       "from": "corentin9",
+       "at": "2027-05-10 20:04",
+       "text": "On meurt en rythme."
+      },
+      {
+       "id": "m9_chorale_04",
+       "from": "me",
+       "at": "2027-05-10 20:20",
+       "text": "Je serai en retard jeudi, je termine à 19h."
+      },
+      {
+       "id": "m9_chorale_05",
+       "from": "corentin9",
+       "at": "2027-05-10 20:21",
+       "text": "Tu es toujours en retard, Perrine, on t'a écrit une entrée exprès."
+      }
+     ]
+    },
+    {
+     "id": "c9_bernadette",
+     "participants": [
+      "bernadette"
+     ],
+     "messages": [
+      {
+       "id": "m9_bernadette_01",
+       "from": "bernadette",
+       "at": "2027-05-08 22:14",
+       "text": "Bonsoir la petite fait du trampoline ?"
+      },
+      {
+       "id": "m9_bernadette_02",
+       "from": "me",
+       "at": "2027-05-08 22:16",
+       "text": "C'est le chat. Désolée. Il a des projets."
+      },
+      {
+       "id": "m9_bernadette_03",
+       "from": "bernadette",
+       "at": "2027-05-08 22:20",
+       "text": "Ah. Il est lourd."
+      },
+      {
+       "id": "m9_bernadette_04",
+       "from": "bernadette",
+       "at": "2027-05-16 18:00",
+       "text": "J'arrose vos tomates lundi. Celles du balcon, pas celles du chat"
+      },
+      {
+       "id": "m9_bernadette_05",
+       "from": "me",
+       "at": "2027-05-16 18:12",
+       "text": "Vous êtes un ange. Je rentre mardi."
+      }
+     ]
+    },
+    {
+     "id": "c9_loic",
+     "participants": [
+      "loic9"
+     ],
+     "messages": [
+      {
+       "id": "m9_loic_01",
+       "from": "loic9",
+       "at": "2027-05-13 16:40",
+       "text": "Tu peux relire mon rapport ? J'ai mis « véhicule décédé »"
+      },
+      {
+       "id": "m9_loic_02",
+       "from": "me",
+       "at": "2027-05-13 16:44",
+       "text": "« Économiquement irréparable », Loïc."
+      },
+      {
+       "id": "m9_loic_03",
+       "from": "loic9",
+       "at": "2027-05-13 16:45",
+       "text": "C'est moins triste"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k9_01",
+     "contact": "papa9",
+     "direction": "incoming",
+     "at": "2027-04-25 18:02",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k9_02",
+     "contact": "fanny",
+     "direction": "outgoing",
+     "at": "2027-05-02 20:10",
+     "durationSeconds": 1460
+    },
+    {
+     "id": "k9_03",
+     "contact": "armelle",
+     "direction": "incoming",
+     "at": "2027-05-04 09:12",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k9_06",
+     "contact": "merlet",
+     "direction": "incoming",
+     "at": "2027-05-06 11:30",
+     "durationSeconds": 160
+    },
+    {
+     "id": "k9_04",
+     "contact": "gildas",
+     "direction": "incoming",
+     "at": "2027-05-12 19:20",
+     "durationSeconds": 210
+    },
+    {
+     "id": "k9_05",
+     "contact": "thibaud",
+     "direction": "missed",
+     "at": "2027-05-14 19:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_07",
+     "contact": "sabine",
+     "direction": "incoming",
+     "at": "2027-05-16 11:05",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k9_08",
+     "contact": "papa9",
+     "direction": "outgoing",
+     "at": "2027-05-16 19:40",
+     "durationSeconds": 260
+    },
+    {
+     "id": "k9_09",
+     "contact": "ismael",
+     "direction": "missed",
+     "at": "2027-05-17 20:14",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_dany",
+     "contact": "dany",
+     "direction": "incoming",
+     "at": "2027-05-17 20:52",
+     "durationSeconds": 170
+    },
+    {
+     "id": "k9_sabine",
+     "contact": "sabine",
+     "direction": "incoming",
+     "at": "2027-05-17 21:14",
+     "durationSeconds": 245
+    },
+    {
+     "id": "k9_thib",
+     "contact": "thibaud",
+     "direction": "missed",
+     "at": "2027-05-17 23:34",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_gil1",
+     "contact": "gildas",
+     "direction": "missed",
+     "at": "2027-05-17 23:44",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_gil2",
+     "contact": "gildas",
+     "direction": "missed",
+     "at": "2027-05-17 23:45",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_16",
+     "contact": "papa9",
+     "direction": "missed",
+     "at": "2027-05-18 07:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_15",
+     "contact": "fanny",
+     "direction": "missed",
+     "at": "2027-05-18 08:55",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl9_balise",
+     "name": "Balise refuge du Gois",
+     "kind": "road",
+     "x": 0.55,
+     "y": 0.6,
+     "latitude": 46.933,
+     "longitude": -2.128,
+     "about": "Où Perrine a été retrouvée, accrochée à la balise"
+    },
+    {
+     "id": "pl9_panneau",
+     "name": "Entrée du Gois, côté île",
+     "kind": "road",
+     "x": 0.44,
+     "y": 0.57,
+     "latitude": 46.929,
+     "longitude": -2.156,
+     "about": "Le panneau des horaires est ici"
+    },
+    {
+     "id": "pl9_garage",
+     "name": "Garage Pineau",
+     "kind": "shop",
+     "x": 0.36,
+     "y": 0.5,
+     "latitude": 46.942,
+     "longitude": -2.179,
+     "about": "Où sont gardées les voitures sorties de l'eau"
+    },
+    {
+     "id": "pl9_cafe",
+     "name": "Café de la Bonne Attente",
+     "kind": "bar",
+     "x": 0.38,
+     "y": 0.55,
+     "latitude": 46.9385,
+     "longitude": -2.1735,
+     "about": "Où Perrine a écrit ses notes, lundi soir"
+    },
+    {
+     "id": "pl9_papa",
+     "name": "Chez Marcel Gaborit",
+     "kind": "home",
+     "x": 0.78,
+     "y": 0.66,
+     "latitude": 46.915,
+     "longitude": -2.045,
+     "about": "Où dort Capucine, de l'autre côté du Gois"
+    },
+    {
+     "id": "pl9_cabane",
+     "name": "Cabane Fouasson",
+     "kind": "work",
+     "x": 0.7,
+     "y": 0.62,
+     "latitude": 46.934,
+     "longitude": -2.09,
+     "about": "La cabane à huîtres, face au Gois"
+    },
+    {
+     "id": "pl9_cabinet",
+     "name": "Cabinet Morisseau Expertise",
+     "kind": "work",
+     "x": 0.92,
+     "y": 0.2,
+     "latitude": 47.209,
+     "longitude": -1.565,
+     "about": "Où Perrine travaille, à Nantes"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t9_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp9_1",
+       "at": "2027-05-17 09:04",
+       "place": "pl9_papa"
+      },
+      {
+       "id": "tp9_2",
+       "at": "2027-05-17 19:29",
+       "place": "pl9_garage"
+      },
+      {
+       "id": "tp9_3",
+       "at": "2027-05-17 20:36",
+       "place": "pl9_panneau",
+       "note": "Arrêt de 3 min"
+      },
+      {
+       "id": "tp9_4",
+       "at": "2027-05-17 20:47",
+       "place": "pl9_cafe",
+       "note": "Arrêt de 2 h 35"
+      },
+      {
+       "id": "tp9_5",
+       "at": "2027-05-17 23:36",
+       "place": "pl9_panneau"
+      },
+      {
+       "id": "tp9_6",
+       "at": "2027-05-17 23:49",
+       "place": "pl9_balise",
+       "note": "Position perdue"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p9_epave26",
+     "takenAt": "2026-03-03 10:20",
+     "source": "camera",
+     "scene": "car",
+     "caption": "Une fourgonnette bleue pleine d'algues, dans une cour.",
+     "details": "Sur la vitre arrière, un autocollant : un phoque en ciré jaune. Il en manque un morceau, en haut à droite. Dossier 26-114.",
+     "place": "Garage Pineau",
+     "device": "Pixel 6a"
+    },
+    {
+     "id": "p9_epave27",
+     "takenAt": "2027-05-17 19:41",
+     "source": "camera",
+     "scene": "car",
+     "caption": "Une fourgonnette blanche, dans la même cour.",
+     "details": "Sur la vitre arrière, un autocollant : un phoque en ciré jaune. Il en manque un morceau, en haut à droite. Sous un éclat de peinture blanche, du bleu.",
+     "place": "Garage Pineau",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_panneau",
+     "takenAt": "2027-05-17 20:37",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le panneau des horaires, à l'entrée du Gois.",
+     "details": "Le panneau est à l'heure légale, l'heure d'été est déjà comptée. 21 h 48 et une heure trente : 23 h 18.",
+     "style": "document",
+     "lines": [
+      "PASSAGE DU GOIS",
+      "Lundi 17 mai 2027",
+      "BASSE MER   21 h 48",
+      "Heure légale (été comprise)",
+      "Passage conseillé :",
+      "1 h 30 avant, 1 h 30 après"
+     ],
+     "place": "Entrée du Gois, côté île",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_calendrier",
+     "takenAt": "2027-03-28 11:00",
+     "source": "received",
+     "scene": "document",
+     "caption": "Le calendrier des marées, punaisé sur un mur.",
+     "details": "Un petit calendrier en papier. L'heure imprimée est celle de l'hiver.",
+     "from": "papa9",
+     "receivedAt": "2027-03-28 11:05",
+     "style": "document",
+     "lines": [
+      "CALENDRIER DES MARÉES 2027",
+      "Coopérative maritime",
+      "Heures d'hiver (UT + 1)",
+      "En été : ajouter 1 h",
+      "« TOUJOURS !! » (au stylo)"
+     ],
+     "place": "Beauvoir-sur-Mer",
+     "device": "Galaxy A15"
+    },
+    {
+     "id": "p9_equipe",
+     "takenAt": "2027-04-09 14:18",
+     "source": "received",
+     "scene": "group",
+     "caption": "Quatre collègues de dos, sur la route mouillée.",
+     "details": "Une route de pavés, des flaques. L'un des quatre porte une seule botte.",
+     "from": "ismael",
+     "receivedAt": "2027-04-09 14:20",
+     "place": "Passage du Gois",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p9_gois",
+     "takenAt": "2027-05-17 10:12",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Le Gois à marée basse, une balise en bois au loin.",
+     "details": "Des pavés, du sable, des algues. Une échelle monte jusqu'à une petite plateforme.",
+     "place": "Passage du Gois",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_huitres",
+     "takenAt": "2027-04-28 15:06",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Des poches à huîtres empilées devant une cabane.",
+     "details": "Les coquilles sont grandes ouvertes. Un tracteur rouillé, un petit bateau plat.",
+     "place": "Beauvoir-sur-Mer",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_soupe",
+     "takenAt": "2027-05-16 19:52",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Un faitout sur une toile cirée, trois bols.",
+     "details": "Un chat roux regarde le faitout. Au mur, des casseroles.",
+     "place": "Beauvoir-sur-Mer",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_voile",
+     "takenAt": "2027-04-24 15:20",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Des petits voiliers tirés sur une plage.",
+     "details": "Une école de voile. Six coques, une remorque, personne.",
+     "place": "Noirmoutier",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_chat",
+     "takenAt": "2027-05-08 22:05",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "Un gros chat roux au milieu d'un couloir.",
+     "details": "Une balle en mousse, un tapis de travers.",
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour1",
+     "takenAt": "2027-05-10 18:22",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Liste de courses.",
+     "details": "Écrite par deux personnes.",
+     "style": "document",
+     "lines": [
+      "pain",
+      "lessive",
+      "croquettes",
+      "CHIPS (Capucine)",
+      "non",
+      "si"
+     ],
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour2",
+     "takenAt": "2027-05-06 20:14",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : far breton.",
+     "details": "Pour l'anniversaire.",
+     "style": "screenshot",
+     "lines": [
+      "FAR BRETON",
+      "4 œufs · 200 g de farine",
+      "75 cl de lait",
+      "Pruneaux : débat familial"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour3",
+     "takenAt": "2027-05-11 08:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : météo.",
+     "details": "Pour lundi.",
+     "style": "screenshot",
+     "lines": [
+      "Noirmoutier — lundi",
+      "16 °C · vent 25 km/h",
+      "Ciel clair en soirée",
+      "Coucher du soleil 21 h 38"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour4",
+     "takenAt": "2027-04-15 12:58",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une feuille avec des petits bâtons.",
+     "details": "Un comptage, à la main.",
+     "style": "document",
+     "lines": [
+      "CAPOT MERLET",
+      "209 impacts",
+      "(lui : 212)"
+     ],
+     "place": "Nantes",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour5",
+     "takenAt": "2027-05-03 17:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le mot de l'école.",
+     "details": "Plié en huit.",
+     "style": "document",
+     "lines": [
+      "ÉCOMUSÉE — 27 mai",
+      "Départ 8 h 45",
+      "Pique-nique, casquette",
+      "Pas de verre"
+     ],
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour6",
+     "takenAt": "2027-05-02 12:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une liste de cadeaux, au feutre.",
+     "details": "Les prix sont barrés, puis augmentés.",
+     "style": "document",
+     "lines": [
+      "MES 10 ANS",
+      "1. un phoque",
+      "2. un vrai phoque",
+      "3. des bottes jaunes",
+      "Dent : 3 €"
+     ],
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour7",
+     "takenAt": "2027-05-17 12:35",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de déjeuner.",
+     "details": "Midi, sur l'île.",
+     "style": "document",
+     "lines": [
+      "CRÊPERIE DU PORT",
+      "1 complète   11,50",
+      "1 cidre doux   3,80",
+      "TOTAL   15,30 €",
+      "Sourire offert"
+     ],
+     "place": "Noirmoutier",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour8",
+     "takenAt": "2027-04-22 19:30",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : partition des altos.",
+     "details": "Annotée.",
+     "style": "screenshot",
+     "lines": [
+      "ALTOS — page 3",
+      "respirer ICI",
+      "PAS ICI"
+     ],
+     "device": "Pixel 9a"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal9_ile",
+     "start": "2027-05-17 09:30",
+     "end": "2027-05-17 19:00",
+     "title": "Expertises sur l'île (3 dossiers)",
+     "location": "Noirmoutier",
+     "notes": "Bottes. Pique-nique. Batterie."
+    },
+    {
+     "id": "cal9_8h",
+     "start": "2027-05-18 08:00",
+     "title": "Sabine — notes en main propre",
+     "location": "Cabinet"
+    },
+    {
+     "id": "cal9_anniv",
+     "start": "2027-05-22 15:00",
+     "title": "10 ans de Capucine 🦭",
+     "location": "Chez Papa"
+    },
+    {
+     "id": "cal9_eco",
+     "start": "2027-05-27 08:45",
+     "title": "Écomusée CM1"
+    },
+    {
+     "id": "cal9_mediation",
+     "start": "2027-06-03 14:00",
+     "title": "Médiation avec Thibaud",
+     "location": "Challans",
+     "notes": "Ne pas s'énerver. Même s'il arrive en short."
+    },
+    {
+     "id": "cal9_chorale",
+     "start": "2027-05-20 19:00",
+     "title": "Chorale (retard prévu)"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n9_fourgon",
+     "title": "fourgonnette",
+     "createdAt": "2027-05-17 20:22",
+     "modifiedAt": "2027-05-17 23:12",
+     "body": "26-114, la bleue : noyée au Gois en février 2026. Rapport : « détruite ».\n27-091, la blanche : noyée au Gois le 10 mai.\nMême phoque. Même déchirure.\n\nUne voiture détruite ne se noie pas deux fois.\nQui l'a déclarée détruite ? Revoir le mail."
+    },
+    {
+     "id": "n9_cadeaux",
+     "title": "Anniv Capucine",
+     "createdAt": "2027-04-30 21:00",
+     "modifiedAt": "2027-05-15 22:10",
+     "body": "ballons\nphoque (en peluche !!)\nfar : AVEC pruneaux pour papa, SANS pour le reste du monde"
+    },
+    {
+     "id": "n9_bagages",
+     "title": "Sac pour l'île",
+     "createdAt": "2027-05-16 20:30",
+     "modifiedAt": "2027-05-16 21:04",
+     "body": "bottes\nlampe\nchargeur voiture\npochette étanche pour le téléphone (boîte à gants)\nmode conduite ON, sinon Fanny"
+    },
+    {
+     "id": "n9_huitres",
+     "title": "M. Fouasson",
+     "createdAt": "2027-04-28 16:00",
+     "modifiedAt": "2027-05-12 20:05",
+     "body": "Il a raison. L'eau était trop chaude, ce n'est pas l'entretien.\nDemander la contre-expertise."
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail9_signe",
+     "folder": "inbox",
+     "fromName": "Sabine Morisseau",
+     "fromAddress": "s.morisseau@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2026-03-09 18:12",
+     "subject": "Dossier 26-114, fourgonnette bleue",
+     "body": "Ma grande,\n\nJ'ai repris ton dossier 26-114, tu avais assez de travail. J'ai signé le rapport moi-même : véhicule détruit, 9 400 € versés. Tu peux classer.\n\nSabine",
+     "attachments": [
+      "rapport_26-114.pdf"
+     ]
+    },
+    {
+     "id": "mail9_mission",
+     "folder": "inbox",
+     "fromName": "Armelle Bossis",
+     "fromAddress": "accueil@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-05-11 14:30",
+     "subject": "Lundi : 3 dossiers sur l'île",
+     "body": "Coucou,\n\n1. Fourgonnette blanche 27-091, noyée au Gois. Vendue en avril par Embruns Auto, assurée depuis trois semaines.\n2. Un bateau tombé d'une remorque.\n3. Une remorque tombée d'un bateau (ne me demande pas).\n\nMadame Morisseau voulait prendre le 1 elle-même, mais tu es déjà sur place.\n\nArmelle"
+    },
+    {
+     "id": "mail9_pont",
+     "folder": "inbox",
+     "fromName": "Sabine Morisseau",
+     "fromAddress": "s.morisseau@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-05-12 09:00",
+     "subject": "Tr : Pont de Noirmoutier fermé la nuit",
+     "body": "Pour lundi, ma grande.\n\n----- Message transféré -----\nTravaux : le pont de Noirmoutier est fermé de 22 h à 5 h, du 17 au 21 mai. Le Gois reste ouvert aux heures de marée basse."
+    },
+    {
+     "id": "mail9_galette",
+     "folder": "inbox",
+     "fromName": "Sabine Morisseau",
+     "fromAddress": "s.morisseau@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-01-04 12:00",
+     "subject": "Galette à la maison",
+     "body": "Mes chers tous,\n\nGalette vendredi à 19 h, chez moi, 4 rue des Salorges. Sonnez à Vrignaud, je n'ai jamais changé l'étiquette de mon mari.\n\nSabine"
+    },
+    {
+     "id": "mail9_avocate",
+     "folder": "inbox",
+     "fromName": "Me Claire Haudebourg",
+     "fromAddress": "contact@haudebourg-avocate.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-05-14 17:20",
+     "subject": "Garde de Capucine",
+     "body": "Madame,\n\nM. Raimond, que je représente, demande une résidence alternée. Il propose une médiation le 3 juin.\n\nCordialement"
+    },
+    {
+     "id": "mail9_out",
+     "folder": "sent",
+     "fromName": "Perrine Gaborit",
+     "fromAddress": "perrine.gaborit@posteo.fr",
+     "to": "sinistres@mutuelle-ocean.fr",
+     "at": "2027-05-12 20:08",
+     "subject": "Contre-expertise, M. Fouasson",
+     "body": "Bonjour,\n\nJe demande une contre-expertise pour les parcs de M. Fouasson. Je me suis trompée, et je préfère l'écrire.\n\nPerrine Gaborit"
+    }
+   ],
+   "browser": [
+    {
+     "id": "w9_01",
+     "at": "2027-05-08 22:30",
+     "kind": "search",
+     "text": "chat qui court la nuit pourquoi"
+    },
+    {
+     "id": "w9_02",
+     "at": "2027-05-02 21:15",
+     "kind": "search",
+     "text": "peluche phoque ciré jaune"
+    },
+    {
+     "id": "w9_03",
+     "at": "2027-05-12 19:52",
+     "kind": "search",
+     "text": "mortalité huîtres température eau"
+    },
+    {
+     "id": "w9_04",
+     "at": "2027-05-14 20:05",
+     "kind": "search",
+     "text": "garde alternée enfant 9 ans avis"
+    },
+    {
+     "id": "w9_05",
+     "at": "2027-05-16 21:10",
+     "kind": "search",
+     "text": "horaires crêperie noirmoutier férié"
+    },
+    {
+     "id": "w9_embruns",
+     "at": "2027-05-17 20:28",
+     "kind": "visit",
+     "text": "Embruns Auto — fiche d'entreprise",
+     "url": "annuaire-pro.fr/embruns-auto",
+     "summary": "Achat et vente de véhicules accidentés. Gérante : S. Vrignaud. Siège : 4 rue des Salorges, Nantes. Créée en 2024. Aucun salarié."
+    },
+    {
+     "id": "w9_06",
+     "at": "2027-05-17 20:33",
+     "kind": "search",
+     "text": "voiture déclarée détruite revendue"
+    },
+    {
+     "id": "w9_07",
+     "at": "2027-05-17 22:41",
+     "kind": "search",
+     "text": "oie agressive que faire"
+    },
+    {
+     "id": "w9_08",
+     "at": "2027-05-15 23:02",
+     "kind": "search",
+     "text": "comment dire à sa fille que le far a des pruneaux"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv9_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Fanny Douillard",
+     "body": "je suis à l'hôpital de Challans. ils me laissent pas entrer. je chante dans le couloir",
+     "level": "normal",
+     "conversation": "c9_fanny",
+     "message": {
+      "id": "m_lv9_1",
+      "from": "fanny",
+      "at": "2027-05-18 11:30",
+      "text": "je suis à l'hôpital de Challans. ils me laissent pas entrer. je chante dans le couloir"
+     },
+     "opens": "message:m_lv9_1"
+    },
+    {
+     "id": "lv9_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Armelle Bossis",
+     "level": "normal",
+     "call": {
+      "id": "k_lv9_2",
+      "contact": "armelle",
+      "direction": "missed",
+      "at": "2027-05-18 11:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv9_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv9_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Thibaud Raimond",
+     "body": "",
+     "level": "normal",
+     "conversation": "c9_thibaud",
+     "from": "thibaud",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv9_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Dany Pineau",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c9_dany",
+     "deletesMessage": "m9_epaves"
+    },
+    {
+     "id": "lv9_5",
+     "afterSeconds": 385,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ismaël Traoré",
+     "body": "Le dossier 26-114 a disparu de l'armoire. Il y était vendredi. Je l'ai vu, il y a une tache de café en forme de Corse",
+     "level": "urgent",
+     "conversation": "c9_ismael",
+     "message": {
+      "id": "m_lv9_5",
+      "from": "ismael",
+      "at": "2027-05-18 11:36",
+      "text": "Le dossier 26-114 a disparu de l'armoire. Il y était vendredi. Je l'ai vu, il y a une tache de café en forme de Corse"
+     },
+     "opens": "message:m_lv9_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_dany",
+   "contact": "dany",
+   "role": "Garagiste, il remorque les voitures noyées",
+   "age": 44,
+   "address": "Barbâtre, île de Noirmoutier",
+   "statement": "« Elle est passée voir une épave. On s'est rappelés vers 21 heures, un peu fort. La marée, c'est pas moi qui lui en ai parlé. »",
+   "verdict": "Dany Pineau a vendu une épave en liquide, et il avait peur que ça se sache. Mais après son appel, Perrine connaissait encore la bonne heure.",
+   "alibi": "Son appel finit à 20h55. À 21h02, Perrine écrit encore « avant 23h18 ».",
+   "alibiEvidence": "e9_avant",
+   "trap": "« Ici, les curieux finissent mouillés. » Trois heures plus tard, sa voiture était sous l'eau."
+  },
+  {
+   "id": "s_thibaud",
+   "contact": "thibaud",
+   "role": "Moniteur de voile, père de Capucine",
+   "age": 36,
+   "address": "Barbâtre, île de Noirmoutier",
+   "statement": "« On se dispute pour la garde, oui. Lundi soir, j'étais chez moi. Je lui ai écrit, elle n'a pas répondu. »",
+   "verdict": "Thibaud Raimond est en colère, et il écrit trop vite. Mais quand il a vu passer la voiture, il a tout fait pour qu'elle s'arrête.",
+   "alibi": "À 23h31, il lui écrit que le Gois est fermé depuis 23h18, et il appelle les secours.",
+   "alibiEvidence": "e9_demitour",
+   "trap": "« Une heure de plus ou de moins, elle a l'habitude. » Il parlait de leur fille, pas de la mer."
+  },
+  {
+   "id": "s_gildas",
+   "contact": "gildas",
+   "role": "Ostréiculteur, son dossier a été refusé",
+   "age": 58,
+   "address": "Beauvoir-sur-Mer",
+   "statement": "« Je lui en voulais. Je le lui ai écrit. Lundi soir, j'étais à ma cabane, comme tous les soirs. »",
+   "verdict": "Gildas Fouasson lui avait promis la mer. C'est lui qui est allé la chercher dedans, à une heure du matin, avec un bateau de quatre mètres.",
+   "alibi": "Il l'appelle deux fois et lui laisse un vocal : « faites demi-tour ». C'est lui qui l'a sauvée.",
+   "alibiEvidence": "e9_vocal",
+   "trap": "« C'est la mer qui se chargera de vous. » Cinq jours plus tard, la mer était là."
+  },
+  {
+   "id": "s_sabine",
+   "contact": "sabine",
+   "role": "Directrice du cabinet d'expertise",
+   "age": 52,
+   "address": "Nantes",
+   "statement": "« Je l'ai appelée vers 21 heures, pour son rendez-vous du lendemain. Les marées, moi, je n'y connais rien. »",
+   "verdict": "Sabine Morisseau n'a pas quitté Nantes. Elle a seulement dit une phrase vraie, au mauvais endroit : « il faut ajouter une heure »."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e9_panneau",
+   "title": "Le panneau est déjà à l'heure",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "photoInfo:p9_panneau"
+   ],
+   "meaning": "Le panneau du Gois compte déjà l'heure d'été. Le vrai délai, c'était 23h18. La règle « on ajoute une heure » ne vaut que pour le calendrier en papier."
+  },
+  {
+   "id": "e9_uneheure",
+   "title": "« Il faut ajouter une heure »",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_uneheure",
+    "call:k9_sabine"
+   ],
+   "meaning": "À 21h02, Perrine a la bonne heure. À 21h19, elle a une heure de trop, et elle vient de raccrocher. Entre les deux, un seul appel : celui de Sabine."
+  },
+  {
+   "id": "e9_savait",
+   "title": "« On n'ajoute rien »",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_sab_marees"
+   ],
+   "meaning": "Sabine dit qu'elle n'y connaît rien. En avril, elle explique la règle mieux que tout le monde, et elle fait remballer l'équipe à temps. Perrine était en congé : elle ne l'a jamais lu."
+  },
+  {
+   "id": "e9_phoque",
+   "title": "Le même phoque",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "photoInfo:p9_epave26",
+    "photoInfo:p9_epave27"
+   ],
+   "meaning": "Même autocollant, même déchirure, et du bleu sous le blanc : c'est la même fourgonnette. Elle a été noyée, et payée, deux fois."
+  },
+  {
+   "id": "e9_signe",
+   "title": "Détruite, signé Sabine",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "mail:mail9_signe"
+   ],
+   "meaning": "C'est Sabine qui a déclaré la fourgonnette bleue détruite. Si Perrine parle, tout remonte à cette signature."
+  },
+  {
+   "id": "e9_embruns",
+   "title": "4 rue des Salorges",
+   "importance": "supporting",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "browser:w9_embruns",
+    "mail:mail9_galette"
+   ],
+   "meaning": "La « dame » d'Embruns Auto habite chez Sabine. Vrignaud, c'est le nom sur sa sonnette."
+  },
+  {
+   "id": "e9_pont",
+   "title": "Une seule route",
+   "importance": "supporting",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "mail:mail9_pont",
+    "message:m9_sab_pont"
+   ],
+   "meaning": "Le pont fermait à 22 heures. Sabine le savait : c'est elle qui a transféré l'avis.",
+   "anyOf": true
+  },
+  {
+   "id": "e9_cafe",
+   "title": "Un seul café",
+   "importance": "supporting",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_cafe"
+   ],
+   "meaning": "À 8 heures, elle attendait Perrine avec ses notes. Elle n'a pourtant préparé qu'un seul café."
+  },
+  {
+   "id": "e9_avant",
+   "title": "« Avant 23h18 »",
+   "importance": "supporting",
+   "suspects": [
+    "s_dany",
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_avant"
+   ],
+   "meaning": "À 21h02, Perrine ne se trompe pas. Tout ce qui s'est dit avant ne compte plus : ni le calendrier de son père, ni l'appel de Dany."
+  },
+  {
+   "id": "e9_demitour",
+   "title": "« Fais demi-tour »",
+   "importance": "supporting",
+   "suspects": [
+    "s_thibaud"
+   ],
+   "refs": [
+    "message:m9_demitour",
+    "message:m9_secours"
+   ],
+   "meaning": "Thibaud voit passer la voiture et donne la bonne heure de fermeture. Le téléphone était en mode conduite.",
+   "anyOf": true
+  },
+  {
+   "id": "e9_vocal",
+   "title": "Le vocal de 23h46",
+   "importance": "supporting",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m9_gildas_voice",
+    "message:m9_chaussure"
+   ],
+   "meaning": "Gildas a vu les phares. Il a appelé, puis il est parti en bateau.",
+   "anyOf": true
+  },
+  {
+   "id": "f9_dany",
+   "title": "« Les curieux finissent mouillés »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_dany"
+   ],
+   "refs": [
+    "message:m9_epaves",
+    "message:m9_dame"
+   ],
+   "meaning": "Il cachait une vente en liquide. Il ne savait même pas à qui il avait vendu.",
+   "anyOf": true
+  },
+  {
+   "id": "f9_thibaud",
+   "title": "« Une heure de plus ou de moins »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_thibaud"
+   ],
+   "refs": [
+    "message:m9_prends",
+    "message:m9_garde"
+   ],
+   "meaning": "Une phrase méchante, un soir de colère. Elle parlait de leur fille.",
+   "anyOf": true
+  },
+  {
+   "id": "f9_gildas",
+   "title": "« La mer se chargera de vous »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m9_mer"
+   ],
+   "meaning": "Il avait perdu onze tonnes d'huîtres. Et Perrine, sans le lui dire, lui avait donné raison."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Analysez la photo du panneau, puis lisez les messages de lundi soir dans l'ordre : son père à 21h02, son amie à 21h19.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Entre ces deux messages, le téléphone n'a sonné qu'une fois. Ensuite, cherchez dans le groupe du travail qui sait vraiment lire ce panneau.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Comparez les deux fourgonnettes, la bleue et la blanche. Une voiture détruite ne se noie pas deux fois : un e-mail de 2026 dit qui a signé.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e9_panneau",
+  "e9_uneheure",
+  "e9_savait",
+  "e9_phoque",
+  "e9_signe"
+ ],
+ "solution": {
+  "culprit": "s_sabine",
+  "headline": "Sabine Morisseau n'a pas bougé de Nantes. Elle a dit une phrase.",
+  "summary": "Une règle vraie, apprise par un père, et dite au mauvais endroit : il faut ajouter une heure.",
+  "reveal": [
+   {
+    "at": "2026-03-09 18:12",
+    "text": "La fourgonnette bleue est déclarée détruite. Sabine signe",
+    "evidence": "e9_signe"
+   },
+   {
+    "at": "2027-04-09 15:33",
+    "text": "« Le panneau est déjà à l'heure d'été, on n'ajoute rien »",
+    "evidence": "e9_savait"
+   },
+   {
+    "at": "2027-05-17 19:41",
+    "text": "Le phoque en ciré jaune, sur une fourgonnette blanche",
+    "evidence": "e9_phoque"
+   },
+   {
+    "at": "2027-05-17 20:37",
+    "text": "Perrine photographie le panneau : 21h48, donc 23h18",
+    "evidence": "e9_panneau"
+   },
+   {
+    "at": "2027-05-17 21:02",
+    "text": "« Faut que je sois passée avant 23h18 »",
+    "evidence": "e9_avant"
+   },
+   {
+    "at": "2027-05-17 21:14",
+    "text": "Sabine appelle. Quatre minutes",
+    "evidence": "e9_uneheure"
+   },
+   {
+    "at": "2027-05-17 21:19",
+    "text": "« Il faut ajouter une heure »",
+    "evidence": "e9_uneheure"
+   },
+   {
+    "at": "2027-05-17 23:46",
+    "text": "« Laissez la voiture, montez sur la balise ! »",
+    "evidence": "e9_vocal"
+   },
+   {
+    "at": "2027-05-18 08:00",
+    "text": "Au cabinet, un seul café",
+    "evidence": "e9_cafe"
+   }
+  ],
+  "story": [
+   "Depuis trois ans, Sabine Morisseau rachète des épaves en liquide, sous le nom de son mari. On les repeint, on les assure, on les noie sur le Gois. Puis son cabinet écrit qu'elles sont détruites, et l'assurance paie. Une fois. Puis deux.",
+   "Lundi, Perrine reconnaît un autocollant : un phoque en ciré jaune, déchiré en haut à droite. À 19h58, elle l'écrit à la personne en qui elle a le plus confiance.",
+   "Sabine sait que le pont ferme à 22 heures. Elle connaît la règle du vieux Marcel, Perrine la raconte à toutes les galettes. À 21h14, elle appelle, très douce : « Tu as pensé à l'heure d'été ? Il faut ajouter une heure. »",
+   "La règle est vraie, sur un calendrier en papier. Elle est fausse sur le panneau. Perrine était fatiguée, et c'était Sabine. Elle l'a crue.",
+   "Les trois personnes qui lui en voulaient n'y étaient pour rien. L'une a couru en chaussettes derrière ses phares. Une autre a attendu qu'il y ait assez d'eau pour un bateau, puis l'a décrochée de la balise à une heure du matin.",
+   "Perrine s'est réveillée mercredi. Son père lui a demandé pardon pour le calendrier. Elle lui a demandé s'il restait de la soupe."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_dany",
+   "opening": {
+    "gesture": "Il s'essuie les mains sur un chiffon plus sale qu'elles.",
+    "text": "J'ai sorti sa voiture à dix heures, moi. Avec le tracteur. J'ai rien touché dedans, à part une crevette."
+   },
+   "statements": [
+    {
+     "id": "s_dany_1",
+     "statement": {
+      "gesture": "Il croise les bras.",
+      "text": "Lundi, elle a regardé la fourgonnette, elle est repartie. On s'est quittés bons amis."
+     },
+     "pieces": [
+      "message:m9_epaves",
+      "call:k9_dany",
+      "message:m9_casse"
+     ],
+     "reaction": {
+      "gesture": "Il regarde le chiffon.",
+      "text": "Bon. Je l'ai rappelée pour lui crier dessus. J'avais peur pour le garage, j'ai deux gamins. J'ai écrit une bêtise, après."
+     },
+     "otherwise": {
+      "gesture": "Il hausse une épaule.",
+      "text": "Bons amis, je vous dis."
+     },
+     "unchallenged": {
+      "gesture": "Il renifle.",
+      "text": "Même l'oie l'aimait bien. Et l'oie aime personne."
+     }
+    },
+    {
+     "id": "s_dany_2",
+     "statement": {
+      "gesture": "Il parle plus vite.",
+      "text": "La bleue de l'an dernier ? Partie à la casse. Comme toutes les autres."
+     },
+     "pieces": [
+      "message:m9_dame",
+      "photo:p9_epave26",
+      "photoInfo:p9_epave26",
+      "photo:p9_epave27",
+      "photoInfo:p9_epave27",
+      "browser:w9_embruns",
+      "note:n9_fourgon",
+      "message:m9_blanche",
+      "message:m9_morceau",
+      "mail:mail9_signe"
+     ],
+     "reaction": {
+      "gesture": "Il s'assoit enfin.",
+      "text": "Je l'ai vendue. Six cents euros, en billets, dans une enveloppe. Une voix de dame, très polie. Je l'ai jamais vue, je le jure."
+     },
+     "otherwise": {
+      "gesture": "Il fait un geste vague.",
+      "text": "À la casse. C'est là que ça va, les épaves."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde vers la cour.",
+      "text": "La mer, elle rend rien en bon état."
+     }
+    },
+    {
+     "id": "s_dany_3",
+     "statement": {
+      "gesture": "Il montre ses paumes.",
+      "text": "Les marées, je lui en ai pas dit un mot. Elle les connaissait mieux que moi."
+     },
+     "pieces": [
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau"
+     ],
+     "reaction": {
+      "gesture": "Il hoche la tête, soulagé.",
+      "text": "Voilà, 23h18, c'est ce qu'elle m'a dit, à moi aussi ! Elle regardait l'heure toutes les deux minutes. Alors qui lui a changé ça ?"
+     },
+     "otherwise": {
+      "gesture": "Il insiste.",
+      "text": "Pas un mot. Demandez-lui, quand elle pourra."
+     },
+     "unchallenged": {
+      "gesture": "Il plie son chiffon.",
+      "text": "Elle regardait tout le temps sa montre."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève.",
+    "text": "Mon beau-frère connaît un avocat. Je vais commencer par mon beau-frère."
+   },
+   "closing": {
+    "gesture": "Il s'arrête à la porte.",
+    "text": "Sa voiture, je la garde à l'abri. Je lui compterai pas le remorquage."
+   },
+   "afterwards": {
+    "full": "Dany Pineau a déclaré sa vente à la gendarmerie, avec l'enveloppe vide. Il garde la voiture de Perrine sous une bâche.",
+    "partial": "Dany Pineau a fini par parler de l'enveloppe. Il demande si l'oie doit venir signer aussi.",
+    "silent": "Dany Pineau n'a plus rien dit. Le lendemain, il avait accroché un panneau au portail : « Fermé pour réflexion »."
+   }
+  },
+  {
+   "suspect": "s_thibaud",
+   "opening": {
+    "gesture": "Il a gardé son coupe-vent. Il ne s'assoit pas.",
+    "text": "Capucine est chez son grand-père. Elle croit que sa mère a une panne. Faites vite, s'il vous plaît."
+   },
+   "statements": [
+    {
+     "id": "s_thibaud_1",
+     "statement": {
+      "gesture": "Il remonte sa fermeture éclair.",
+      "text": "Avec Perrine, ça se passe bien. On n'est plus ensemble, c'est tout. On se parle normalement."
+     },
+     "pieces": [
+      "message:m9_garde",
+      "message:m9_prends",
+      "mail:mail9_avocate",
+      "calendar:cal9_mediation",
+      "browser:w9_04"
+     ],
+     "reaction": {
+      "gesture": "Il redescend la fermeture.",
+      "text": "J'ai écrit ça un vendredi soir, tout seul, devant des pâtes. J'ai honte de chaque mot. Je veux juste voir ma fille plus souvent."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Normalement. Comme des adultes."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde par la fenêtre.",
+      "text": "Elle chante faux, Perrine. Ça me manque."
+     }
+    },
+    {
+     "id": "s_thibaud_2",
+     "statement": {
+      "gesture": "Il fronce les sourcils.",
+      "text": "Je suis moniteur de voile. Si elle m'avait demandé, pour la marée, je lui aurais dit."
+     },
+     "pieces": [
+      "message:m9_sab_marees",
+      "message:m9_loic_heure",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau",
+      "photo:p9_calendrier",
+      "photoInfo:p9_calendrier",
+      "message:m9_papa_regle",
+      "photo:p9_equipe",
+      "photoInfo:p9_equipe",
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars"
+     ],
+     "reaction": {
+      "gesture": "Il compte sur ses doigts.",
+      "text": "Vingt et une heures quarante-huit, plus une heure trente. Le panneau, on n'y touche pas ! Celui qui lui a fait ajouter une heure savait qu'elle le croirait."
+     },
+     "otherwise": {
+      "gesture": "Il secoue la tête.",
+      "text": "Elle ne m'a rien demandé. Rien."
+     },
+     "unchallenged": {
+      "gesture": "Il se frotte la nuque.",
+      "text": "Elle demande jamais, avec moi."
+     }
+    },
+    {
+     "id": "s_thibaud_3",
+     "statement": {
+      "gesture": "Sa voix baisse.",
+      "text": "Lundi soir, j'étais à la maison. J'ai vu passer personne."
+     },
+     "pieces": [
+      "message:m9_demitour",
+      "message:m9_secours",
+      "call:k9_thib",
+      "track:t9_me"
+     ],
+     "reaction": {
+      "gesture": "Il s'assoit d'un coup.",
+      "text": "J'ai vu ses phares. J'ai couru jusqu'au bout de la rue en chaussettes. Je l'ai pas rattrapée. Je l'ai même pas dit à Marcel."
+     },
+     "otherwise": {
+      "gesture": "Il fixe ses chaussures.",
+      "text": "Personne. J'étais chez moi."
+     },
+     "unchallenged": {
+      "gesture": "Il serre ses mains.",
+      "text": "On voit tout passer, depuis ma fenêtre."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il lève une main.",
+    "text": "J'ai déjà une avocate. Elle me coûte un bras, autant qu'elle serve."
+   },
+   "closing": {
+    "gesture": "Il hésite sur le seuil.",
+    "text": "Si elle se réveille, dites-lui que la petite a son ciré jaune. Elle comprendra."
+   },
+   "afterwards": {
+    "full": "Thibaud Raimond a raconté la rue, les phares, les chaussettes trempées. Il a annulé son avocate le matin même.",
+    "partial": "Thibaud Raimond a reconnu les messages. Il a demandé s'il pouvait les effacer. On lui a dit non.",
+    "silent": "Thibaud Raimond n'a plus rien dit. Il a attendu dehors, sur un banc, avec un ciré d'enfant sur les genoux."
+   }
+  },
+  {
+   "suspect": "s_gildas",
+   "opening": {
+    "gesture": "Ses bottes laissent de l'eau sur le carrelage.",
+    "text": "Je sens l'huître, je sais. Je me suis pas changé depuis lundi. Dites-moi d'abord si elle respire toute seule."
+   },
+   "statements": [
+    {
+     "id": "s_gildas_1",
+     "statement": {
+      "gesture": "Il garde sa casquette à la main.",
+      "text": "Cette dame, je la connais à peine. Elle est venue voir mes parcs, et c'est tout."
+     },
+     "pieces": [
+      "message:m9_mer",
+      "call:k9_04",
+      "note:n9_huitres",
+      "mail:mail9_out",
+      "photo:p9_huitres",
+      "photoInfo:p9_huitres",
+      "browser:w9_03"
+     ],
+     "reaction": {
+      "gesture": "Il tord sa casquette.",
+      "text": "Je lui ai écrit une horreur. J'avais tout perdu, elle avait signé en bas de la feuille. Et vous me dites qu'elle avait réclamé pour moi ?"
+     },
+     "otherwise": {
+      "gesture": "Il se racle la gorge.",
+      "text": "Des papiers. Des histoires de papiers."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses bottes.",
+      "text": "Elle avait des bonnes bottes. C'est rare, chez les experts."
+     }
+    },
+    {
+     "id": "s_gildas_2",
+     "statement": {
+      "gesture": "Il bougonne.",
+      "text": "Lundi soir, j'étais à ma cabane. J'ai rien vu, rien entendu. Je dormais dans mon fauteuil."
+     },
+     "pieces": [
+      "message:m9_gildas_voice",
+      "call:k9_gil1",
+      "call:k9_gil2",
+      "message:m9_chaussure",
+      "message:m9_sauvee"
+     ],
+     "reaction": {
+      "gesture": "Il souffle fort par le nez.",
+      "text": "Bon, c'est moi qui suis allé la chercher. J'ai pas de permis pour ce bateau. Depuis onze ans. Voilà, vous savez tout."
+     },
+     "otherwise": {
+      "gesture": "Il remet sa casquette.",
+      "text": "Un bon fauteuil. Je dormais."
+     },
+     "unchallenged": {
+      "gesture": "Il se gratte la barbe.",
+      "text": "La nuit, le Gois, ça fait un bruit de drap qu'on tire."
+     }
+    },
+    {
+     "id": "s_gildas_3",
+     "statement": {
+      "gesture": "Il pointe un doigt vers la fenêtre.",
+      "text": "Une fille de marin qui se trompe de marée ? Dans cette famille-là ? J'y crois pas une seconde."
+     },
+     "pieces": [
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars",
+      "message:m9_sab_marees",
+      "message:m9_loic_heure",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau",
+      "photo:p9_calendrier",
+      "photoInfo:p9_calendrier",
+      "message:m9_papa_regle",
+      "photo:p9_equipe",
+      "photoInfo:p9_equipe"
+     ],
+     "reaction": {
+      "gesture": "Il s'approche de la table.",
+      "text": "Elle avait la bonne heure, alors. Elle l'avait ! Là-haut, sur la balise, elle répétait « il me restait une heure ». Quelqu'un la lui a mise en tête."
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "J'y crois pas, c'est tout. Demandez à Marcel."
+     },
+     "unchallenged": {
+      "gesture": "Il hoche la tête longtemps.",
+      "text": "Marcel, il lui a appris à marcher là-dessus."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il fait non de la tête.",
+    "text": "Un avocat ? Pour me dire de me taire ? Ça, je sais faire tout seul."
+   },
+   "closing": {
+    "gesture": "Il sort une chaussure de sa poche.",
+    "text": "C'est la gauche. L'autre, la mer l'a gardée. Vous lui donnerez."
+   },
+   "afterwards": {
+    "full": "Gildas Fouasson a tout raconté, le bateau, la balise, le froid. On a oublié de noter l'histoire du permis.",
+    "partial": "Gildas Fouasson a reconnu le message. Pour le reste, il a dit : « J'ai fait ce qu'on fait. »",
+    "silent": "Gildas Fouasson s'est tu. Il a laissé une bourriche d'huîtres à l'accueil, sans un mot dessus."
+   }
+  },
+  {
+   "suspect": "s_sabine",
+   "opening": {
+    "gesture": "Elle pose son sac, puis ses gants, bien à plat.",
+    "text": "Perrine, c'est presque ma fille. Je l'ai formée, douze ans. Demandez-moi tout ce que vous voudrez."
+   },
+   "statements": [
+    {
+     "id": "s_sabine_1",
+     "statement": {
+      "gesture": "Elle croise les doigts.",
+      "text": "Je l'ai appelée vers 21 heures, pour son rendez-vous. Trois minutes. On n'a parlé que de travail."
+     },
+     "pieces": [
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars",
+      "message:m9_papa_regle"
+     ],
+     "reaction": {
+      "gesture": "Elle déplace un gant.",
+      "text": "Elle était fatiguée. J'ai peut-être parlé de l'heure d'été, pour la rassurer. On dit tant de choses, au téléphone."
+     },
+     "otherwise": {
+      "gesture": "Elle sourit un peu.",
+      "text": "De travail. Elle ne pense qu'à ça, je la gronde assez."
+     },
+     "unchallenged": {
+      "gesture": "Elle lisse le cuir du gant.",
+      "text": "Elle avait une petite voix. J'aurais dû insister pour l'hôtel."
+     }
+    },
+    {
+     "id": "s_sabine_2",
+     "statement": {
+      "gesture": "Elle rit doucement.",
+      "text": "Les marées ? Je suis nantaise, vous savez. Pour moi, la mer, c'est un dessin sur une carte."
+     },
+     "pieces": [
+      "message:m9_sab_marees",
+      "message:m9_loic_heure",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau",
+      "photo:p9_calendrier",
+      "photoInfo:p9_calendrier",
+      "message:m9_papa_regle",
+      "photo:p9_equipe",
+      "photoInfo:p9_equipe",
+      "mail:mail9_pont",
+      "message:m9_sab_pont"
+     ],
+     "reaction": {
+      "gesture": "Le rire s'arrête.",
+      "text": "C'était un message pour un stagiaire en retard. Tout le monde lit un panneau. Perrine aussi l'avait lu, son panneau, non ?"
+     },
+     "otherwise": {
+      "gesture": "Elle ouvre les mains.",
+      "text": "Un dessin. Du bleu, et des chiffres."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde l'heure au mur.",
+      "text": "C'est Perrine, notre marin. Pas moi."
+     }
+    },
+    {
+     "id": "s_sabine_3",
+     "statement": {
+      "gesture": "Elle remet une mèche en place.",
+      "text": "Cette fourgonnette ? Un dossier parmi deux cents. Je n'ai rien remarqué de particulier."
+     },
+     "pieces": [
+      "photo:p9_epave26",
+      "photoInfo:p9_epave26",
+      "photo:p9_epave27",
+      "photoInfo:p9_epave27",
+      "mail:mail9_signe",
+      "note:n9_fourgon",
+      "message:m9_blanche",
+      "message:m9_morceau",
+      "message:m9_phoque",
+      "message:m9_connais",
+      "message:m9_intrigue",
+      "browser:w9_embruns",
+      "mail:mail9_galette",
+      "message:m9_dame",
+      "message:m9_casse",
+      "mail:mail9_mission",
+      "browser:w9_06",
+      "message:m_lv9_5"
+     ],
+     "reaction": {
+      "gesture": "Elle range ses gants dans son sac.",
+      "text": "Vingt-six ans que je tiens ce cabinet. Les salaires, le loyer, tout. Vous croyez que c'est avec de la grêle qu'on paie tout ça ?"
+     },
+     "otherwise": {
+      "gesture": "Elle secoue la tête.",
+      "text": "Une épave, c'est une épave. Elles se ressemblent toutes."
+     },
+     "unchallenged": {
+      "gesture": "Elle referme son sac.",
+      "text": "Je ferai chercher le dossier. Armelle le retrouvera."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève sans bruit.",
+    "text": "Je crois que nous allons continuer avec mon avocat. Vous comprenez, j'en suis sûre."
+   },
+   "closing": {
+    "gesture": "Elle enfile un seul gant.",
+    "text": "Elle prend son café sans sucre. Dites-le aux infirmières. Personne n'y pense jamais."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Sabine a tout reconnu : les épaves, l'enveloppe, et la phrase. « Je n'ai dit qu'une phrase », répète-t-elle.",
+    "partial": "Après le verdict, Sabine a reconnu les deux rapports. Pour l'appel, elle parle d'un malentendu.",
+    "silent": "Sabine n'a rien dit. Elle a demandé à ce qu'on arrose les plantes du cabinet."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "Elle a ouvert les yeux à marée basse. Le médecin dit que c'est un hasard. Il est de Cholet."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Épaves du Gois : une directrice de cabinet mise en examen",
+    "text": "Onze véhicules auraient été noyés, puis payés, plusieurs fois. L'enquête est partie d'un autocollant."
+   },
+   {
+    "kind": "message",
+    "from": "Gildas Fouasson",
+    "text": "Marcel est passé avec un faitout. On a pas parlé. On a mangé."
+   },
+   {
+    "kind": "message",
+    "from": "Capucine",
+    "text": "Maman a dit que le phoque c'était un témoin. Du coup j'en ai eu un vrai (en peluche)"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Gois : la suspecte garde le silence",
+    "text": "La directrice du cabinet n'a répondu à aucune question. Onze dossiers d'épaves sont rouverts."
+   },
+   {
+    "kind": "message",
+    "from": "Ismaël Traoré",
+    "text": "J'ai retrouvé le dossier 26-114. Dans la broyeuse. Elle était débranchée."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "Perrine m'a demandé pourquoi. J'ai pas su. J'ai réchauffé la soupe."
+   },
+   {
+    "kind": "message",
+    "from": "Fanny Douillard",
+    "text": "elle a chanté ce matin. faux. on a pleuré comme des nouilles"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Passage du Gois : la personne interrogée est repartie",
+    "text": "La gendarmerie parle d'une « heure de trop » que personne n'explique encore."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "Vous vous êtes trompé de personne. C'est pas grave. La mer aussi, des fois, elle rapporte la mauvaise botte."
+   },
+   {
+    "kind": "message",
+    "from": "Ismaël Traoré",
+    "text": "Au bureau tout le monde parle bas. Il manque un dossier dans l'armoire."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Gendarmerie de Noirmoutier",
+    "text": "On a dû rouvrir la route. Le téléphone est au sec, il vous attend. Les horaires aussi."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "J'ai rendormi la petite. Elle demande si la mer rend les gens. J'ai dit oui, souvent."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Le Gois rouvre, la question reste",
+    "text": "Pourquoi une fille de marin s'est-elle engagée vingt minutes trop tard ?"
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_009_ok",
+   "text": "C'est Lacaze. Elle a réclamé sa soupe. Froide. Elle dit que c'est la meilleure de sa vie. J'ai rappelé ma fille."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_009_ko",
+   "text": "C'est Lacaze. La mer est remontée pendant qu'on cherchait. Bon. Elle redescend toujours. On reprend ?"
+  }
+ }
+}

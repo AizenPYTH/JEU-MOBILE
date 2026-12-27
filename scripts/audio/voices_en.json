@@ -443,6 +443,71 @@
         "stability": 0.35,
         "similarity_boost": 0.8
       }
+    },
+    {
+      "id": "vm_009_papa",
+      "case": "case_009",
+      "message": "m9_papa_voice",
+      "character": "Marcel (père de Perrine)",
+      "tone": "un vieux marin, la gorge serrée",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "text": "[worried] Perrine, it's dad. The soup's still here. [exhales] I read your message, the one from last night. [voice breaking] I'm scared it's my fault, with my calendar. Tell me you slept at the hotel.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_009_gildas",
+      "case": "case_009",
+      "message": "m9_gildas_voice",
+      "character": "Gildas Fouasson (ostréiculteur)",
+      "tone": "il crie, il court",
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "[shouting] It's Fouasson! I can see your headlights from my hut. Turn around! [panicked] The water's already on the road, you hear me? [shouting] Leave the car, climb the beacon! [out of breath] I'm coming with the boat!",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_009_lacaze",
+      "case": "case_009",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. I nearly took the Gois this morning. I looked at the sea, the sea looked at me, I took the bridge. [exhales] She knew that road by heart. Someone gave her an hour that didn't exist. [softly] Find me that hour.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_009_ok",
+      "case": "case_009",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. She asked for her soup. Cold. She says it's the best of her life. [warmly] I called my daughter.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_009_ko",
+      "case": "case_009",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. The sea came back up while we were searching. [exhales] Well. It always goes back down. [softly] Shall we start over?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

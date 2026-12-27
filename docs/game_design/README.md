@@ -15,6 +15,7 @@ chemin, textes que seule une image impossible pouvait montrer.
 | #006 À L'HEURE PRÈS (1.1) | — → 3 | intermédiaire, deux téléphones | e_buvette, e_stage, e_two_calls, e_violin (4) | 85 s |
 | #007 LE DEUXIÈME STYLO (1.1) | — → 3,5 | intermédiaire + | e_warning, e_lamp, e_pen, e_motive (4) | 151 s |
 | #008 SOUS LE MAQUILLAGE (1.1) | — → 4 | la plus retorse | e_swap, e_tattoo_lie, e_call, e_motive (4) | 96 s |
+| #009 UNE HEURE DE TROP (1.3) | — → 4 | exigeante, un calcul à refaire | e9_panneau, e9_uneheure, e9_savait, e9_phoque, e9_signe (5) | 171 s |
 
 \* estimation de `CaseAnalysis.minimalPathSeconds` (coûts en temps + lecture), niveau Détective (8 min). Les tests
 exigent que l'essentiel soit visible en moins de la moitié du temps, et que #001 demande le moins de pièces.
@@ -33,5 +34,5 @@ Ce qui a changé partout :
   l'appareil et ce qu'on remarque. Un indice visuel est toujours écrit, de façon neutre.
 
 Le détail par affaire (audit, chemin minimal : essentiels / secondaires / ambiance / fausses pistes / inutiles, liste
-des changements, adaptations photo, risques) : `case_001.md` … `case_008.md`. Solutions, coupables et logique
+des changements, adaptations photo, risques) : `case_001.md` … `case_009.md`. Solutions, coupables et logique
 centrale : inchangés.

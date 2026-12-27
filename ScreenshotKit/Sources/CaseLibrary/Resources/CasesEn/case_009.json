@@ -1,0 +1,2727 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "RECKLESS ENDANGERMENT",
+  "city": "Noirmoutier",
+  "place": "Passage du Gois",
+  "subject": "Perrine Gaborit",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 34,
+  "subjectContact": "me",
+  "lastContact": "2027-05-17 23:24",
+  "latitude": 46.933,
+  "longitude": -2.128
+ },
+ "schemaVersion": 1,
+ "id": "case_009",
+ "number": 9,
+ "title": "ONE HOUR TOO MANY",
+ "tagline": "The sea was right on time.",
+ "synopsis": [
+  "Monday, May 17, in Noirmoutier. The Gois is a road the sea covers twice a day. At 23:49, it took the car of Perrine Gaborit, 34, a car loss adjuster.",
+  "She was found at one in the morning, clinging to a beacon in the middle of the water. Before passing out, she kept repeating: \"They told me I had an hour left.\"",
+  "A fisherman's daughter, she has known this road since childhood. Her phone was in the glove box, dry, in a waterproof pouch. Her father gave you the passcode."
+ ],
+ "objective": "Find out who made Perrine believe the road was still open.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_009_lacaze",
+  "text": "It's Lacaze. I nearly took the Gois this morning. I looked at the sea, the sea looked at me, I took the bridge. She knew that road by heart. Someone gave her an hour that didn't exist. Find me that hour."
+ },
+ "opening": {
+  "message": "m9_capucine",
+  "excerpt": "Mommy it's Capucine on Grandpa's phone. When are you getting here?"
+ },
+ "relative": {
+  "name": "Marcel Gaborit",
+  "relation": "Perrine's father",
+  "contact": "papa9",
+  "afterSeconds": 45,
+  "intro": "Hello. Marcel, the father. I fished here for forty years. I'm the one who taught her \"you add an hour.\" If it's my fault, tell me.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "What did she look at on Monday? My calendar, or the sign by the road? It's not the same thing at all.",
+    "accepts": [
+     "photo:p9_panneau",
+     "photoInfo:p9_panneau",
+     "message:m9_avant"
+    ],
+    "reaction": "The sign. The sign's already on summer time. So she had it right. My girl had it right.",
+    "otherwise": "No, I mean what she looked at before crossing."
+   },
+   {
+    "id": "rq2",
+    "text": "Then why does she write me \"still almost an hour,\" at 23:24? When did she change her mind?",
+    "accepts": [
+     "message:m9_uneheure",
+     "call:k9_sabine"
+    ],
+    "reaction": "I was asleep at that hour. It wasn't my voice she had in her ear. It's my sentence, but it's not my voice.",
+    "otherwise": "Something happened between her message about the soup and that night. Look there."
+   },
+   {
+    "id": "rq3",
+    "text": "They tell me Fouasson threatened her. I've known him since school. Did he want to hurt her, or not?",
+    "accepts": [
+     "message:m9_gildas_voice",
+     "call:k9_gil1",
+     "call:k9_gil2",
+     "message:m9_chaussure",
+     "message:m9_sauvee",
+     "mail:mail9_out",
+     "note:n9_huitres"
+    ],
+    "reaction": "He's the one who went out to get her? We haven't spoken since 1998. I'll bring him the soup. The whole pot.",
+    "otherwise": "I want to know what he did that night, not what he wrote before."
+   },
+   {
+    "id": "rq4",
+    "text": "Why didn't she take the bridge, like everybody? Or a hotel room?",
+    "accepts": [
+     "mail:mail9_pont",
+     "message:m9_sab_pont",
+     "message:m9_sab_8h",
+     "calendar:cal9_8h"
+    ],
+    "reaction": "Closed at night. And expected at eight o'clock. So she only had one road left. That's a lot of coincidences for a Monday.",
+    "otherwise": "The bridge, I'm telling you. There must be something about the bridge."
+   },
+   {
+    "id": "rq5",
+    "text": "She told me about a van, that morning. It seemed to bother her. What was it?",
+    "accepts": [
+     "photo:p9_epave27",
+     "photoInfo:p9_epave27",
+     "photo:p9_epave26",
+     "photoInfo:p9_epave26",
+     "note:n9_fourgon",
+     "message:m9_blanche",
+     "message:m9_morceau",
+     "message:m9_connais",
+     "mail:mail9_mission"
+    ],
+    "reaction": "Twice the same car in the same sea. Around here we don't call that an accident. We call that a trade.",
+    "otherwise": "A van. She must have taken a picture, she takes pictures of everything."
+   }
+  ],
+  "closing": "Thank you. I'm taking my calendar off the wall anyway. I watch her breathe, and I count. She's on time."
+ },
+ "firstLead": "At 21:02, Perrine knew what time the road closed. Find the moment she changed her mind.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-05-18 11:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_perrine",
+   "label": "Perrine's phone",
+   "model": "Pixel 9a",
+   "wallpaper": "shore",
+   "batteryPercent": 31,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Perrine Gaborit",
+     "phone": "+33 6 41 85 27 60",
+     "relation": "Me",
+     "avatarHue": 0.55,
+     "email": "perrine.gaborit@posteo.fr",
+     "birthday": "02/09/1992",
+     "isOwner": true
+    },
+    {
+     "id": "papa9",
+     "name": "Dad",
+     "phone": "+33 6 74 19 50 38",
+     "relation": "",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "sabine",
+     "name": "Sabine Morisseau",
+     "phone": "+33 6 58 03 91 46",
+     "relation": "My boss",
+     "avatarHue": 0.88,
+     "email": "s.morisseau@cabinet-morisseau.fr",
+     "birthday": "11/01/1975"
+    },
+    {
+     "id": "dany",
+     "name": "Dany Pineau",
+     "phone": "+33 6 22 67 14 83",
+     "relation": "Pineau Garage, Barbâtre",
+     "avatarHue": 0.07
+    },
+    {
+     "id": "thibaud",
+     "name": "Thibaud Raimond",
+     "phone": "+33 6 95 40 72 11",
+     "relation": "Capucine's father",
+     "avatarHue": 0.48
+    },
+    {
+     "id": "gildas",
+     "name": "Gildas Fouasson",
+     "phone": "+33 6 30 88 45 92",
+     "relation": "Oyster farmer — oyster beds file",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "fanny",
+     "name": "Fanny Douillard",
+     "phone": "+33 6 13 76 20 54",
+     "relation": "🧡",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "ismael",
+     "name": "Ismaël Traoré",
+     "phone": "+33 6 87 52 39 07",
+     "relation": "Office",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "armelle",
+     "name": "Armelle Bossis",
+     "phone": "+33 2 40 11 27 35",
+     "relation": "Office — front desk",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "loic9",
+     "name": "Loïc Averty",
+     "phone": "+33 6 49 07 63 28",
+     "relation": "Office",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "bernadette",
+     "name": "Bernadette Guérineau",
+     "phone": "+33 6 71 34 88 16",
+     "relation": "Downstairs neighbor",
+     "avatarHue": 0.92
+    },
+    {
+     "id": "merlet",
+     "name": "Cédric Merlet",
+     "phone": "+33 6 05 91 47 73",
+     "relation": "Policyholder — hail",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "maitresse",
+     "name": "Mrs. Corbineau (school)",
+     "phone": "+33 2 51 08 36 19",
+     "relation": "4th grade",
+     "avatarHue": 0.42
+    },
+    {
+     "id": "nolwenn9",
+     "name": "Nolwenn Pajot",
+     "phone": "+33 6 66 21 58 40",
+     "relation": "Gabin's mom",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "corentin9",
+     "name": "Corentin Violleau",
+     "phone": "+33 6 38 45 02 97",
+     "relation": "Choir",
+     "avatarHue": 0.3
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c9_papa",
+     "participants": [
+      "papa9"
+     ],
+     "messages": [
+      {
+       "id": "m9_papa_01",
+       "from": "papa9",
+       "at": "2027-03-28 11:05",
+       "text": "The clocks change today. I put the picture of the calendar on the living room table but since you never come here's the picture.",
+       "photo": "p9_calendrier"
+      },
+      {
+       "id": "m9_papa_regle",
+       "from": "papa9",
+       "at": "2027-03-28 11:07",
+       "text": "On MY calendar you add an hour until October. Always. Your mother got caught out in 91, we lost the Renault."
+      },
+      {
+       "id": "m9_papa_03",
+       "from": "me",
+       "at": "2027-03-28 11:20",
+       "text": "Dad, I work on drowned cars. I can count to one."
+      },
+      {
+       "id": "m9_papa_04",
+       "from": "papa9",
+       "at": "2027-03-28 11:22",
+       "text": "Everybody can count to one."
+      },
+      {
+       "id": "m9_papa_05",
+       "from": "papa9",
+       "at": "2027-04-18 18:30",
+       "text": "Capucine ate 14 oysters. Just saying."
+      },
+      {
+       "id": "m9_papa_06",
+       "from": "me",
+       "at": "2027-04-18 18:41",
+       "text": "At 9 years old?? And she's okay?"
+      },
+      {
+       "id": "m9_papa_07",
+       "from": "papa9",
+       "at": "2027-04-18 18:42",
+       "text": "She's asking if there are any left."
+      },
+      {
+       "id": "m9_papa_08",
+       "from": "papa9",
+       "at": "2027-05-09 09:12",
+       "text": "The mailman left the gate open again. The neighbor found a hen in his car."
+      },
+      {
+       "id": "m9_papa_09",
+       "from": "me",
+       "at": "2027-05-09 09:30",
+       "text": "She just wanted to drive."
+      },
+      {
+       "id": "m9_papa_10",
+       "from": "me",
+       "at": "2027-05-17 08:10",
+       "text": "I'm dropping Capucine off at 9. I'm working on the island all day and I'm sleeping at your place tonight."
+      },
+      {
+       "id": "m9_papa_11",
+       "from": "papa9",
+       "at": "2027-05-17 08:12",
+       "text": "On Whit Monday. Your boss doesn't have a calendar either."
+      },
+      {
+       "id": "m9_avant",
+       "from": "me",
+       "at": "2027-05-17 21:02",
+       "text": "I saw the sign: I have to be across before 23:18. I'll finish my notes at the café and I'm on my way. Will you save me some soup?"
+      },
+      {
+       "id": "m9_papa_soupe",
+       "from": "papa9",
+       "at": "2027-05-17 21:09",
+       "text": "There's a ladleful left. I'm going to bed. The key's under the clog."
+      },
+      {
+       "id": "m9_pars",
+       "from": "me",
+       "at": "2027-05-17 23:24",
+       "text": "I'm leaving. The bridge is closed, I'm taking the Gois, I still have almost an hour. Sleep ❤️"
+      },
+      {
+       "id": "m9_papa_voice",
+       "from": "papa9",
+       "at": "2027-05-18 06:52",
+       "text": "Perrine, it's dad. The soup's still here. I read your message, the one from last night. I'm scared it's my fault, with my calendar. Tell me you slept at the hotel.",
+       "unread": true,
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_009_papa",
+        "tone": "un vieux marin, la gorge serrée"
+       }
+      },
+      {
+       "id": "m9_capucine",
+       "from": "papa9",
+       "at": "2027-05-18 07:20",
+       "text": "Mommy it's Capucine on Grandpa's phone. When are you getting here? The cat took your spot but I told him it wasn't forever",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_sabine",
+     "participants": [
+      "sabine"
+     ],
+     "messages": [
+      {
+       "id": "m9_sabine_01",
+       "from": "sabine",
+       "at": "2027-01-12 08:15",
+       "text": "Thank you for the flowers, my dear. You're the only one who remembers I hate roses."
+      },
+      {
+       "id": "m9_sabine_02",
+       "from": "me",
+       "at": "2027-01-12 08:20",
+       "text": "You've been telling me for twelve years."
+      },
+      {
+       "id": "m9_sabine_03",
+       "from": "sabine",
+       "at": "2027-02-09 18:40",
+       "text": "Go home. The hail file isn't going to melt."
+      },
+      {
+       "id": "m9_sabine_04",
+       "from": "me",
+       "at": "2027-02-09 18:44",
+       "text": "Technically, it is."
+      },
+      {
+       "id": "m9_sabine_05",
+       "from": "sabine",
+       "at": "2027-03-19 12:05",
+       "text": "I told the insurer you were the best in the office. He said \"after you.\" I said \"no.\""
+      },
+      {
+       "id": "m9_sabine_06",
+       "from": "me",
+       "at": "2027-03-19 12:11",
+       "text": "I'm going to print that and frame it 😭"
+      },
+      {
+       "id": "m9_sabine_07",
+       "from": "sabine",
+       "at": "2027-04-26 17:30",
+       "text": "Capucine lost a tooth in my office. Do I keep it or does she want it?"
+      },
+      {
+       "id": "m9_sabine_08",
+       "from": "me",
+       "at": "2027-04-26 17:33",
+       "text": "She wants it. She has a rate."
+      },
+      {
+       "id": "m9_sab_pont",
+       "from": "sabine",
+       "at": "2027-05-12 09:02",
+       "text": "I forwarded you the notice about the bridge. You'll be on the island Monday, plan around it."
+      },
+      {
+       "id": "m9_sabine_10",
+       "from": "me",
+       "at": "2027-05-12 09:15",
+       "text": "Got it, thanks!"
+      },
+      {
+       "id": "m9_sab_8h",
+       "from": "sabine",
+       "at": "2027-05-17 16:20",
+       "text": "Getting on all right? I'd need your notes tomorrow at 8. In person, on paper, you know my eyes."
+      },
+      {
+       "id": "m9_connais",
+       "from": "me",
+       "at": "2027-05-17 19:58",
+       "text": "8 o'clock, promise. And we need to talk about the white van at Pineau's. I think I already know it"
+      },
+      {
+       "id": "m9_intrigue",
+       "from": "sabine",
+       "at": "2027-05-17 20:03",
+       "text": "You've got me curious! Save it for tomorrow, my dear. Don't bother anyone on a public holiday."
+      },
+      {
+       "id": "m9_rentree",
+       "from": "sabine",
+       "at": "2027-05-18 00:12",
+       "text": "Home safe, my dear?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_cabinet",
+     "participants": [
+      "sabine",
+      "ismael",
+      "armelle",
+      "loic9"
+     ],
+     "title": "Morisseau Office ☕",
+     "messages": [
+      {
+       "id": "m9_cabinet_01",
+       "from": "armelle",
+       "at": "2027-04-01 09:00",
+       "text": "FYI the coffee machine is giving change in shopping cart tokens."
+      },
+      {
+       "id": "m9_cabinet_02",
+       "from": "loic9",
+       "at": "2027-04-01 09:04",
+       "text": "Is this an April Fools'?"
+      },
+      {
+       "id": "m9_cabinet_03",
+       "from": "armelle",
+       "at": "2027-04-01 09:05",
+       "text": "No."
+      },
+      {
+       "id": "m9_cabinet_04",
+       "from": "ismael",
+       "at": "2027-04-09 13:52",
+       "text": "We're on the Gois! Did anyone think of Loïc's boots? Neither did Loïc"
+      },
+      {
+       "id": "m9_cabinet_05",
+       "from": "ismael",
+       "at": "2027-04-09 14:20",
+       "text": "The dream team.",
+       "photo": "p9_equipe"
+      },
+      {
+       "id": "m9_loic_heure",
+       "from": "loic9",
+       "at": "2027-04-09 15:31",
+       "text": "The sign says low tide 14:40. We add the summer hour, so we're fine until 17:10?"
+      },
+      {
+       "id": "m9_sab_marees",
+       "from": "sabine",
+       "at": "2027-04-09 15:33",
+       "text": "No, Loïc. The sign is already on summer time, we add nothing. It's on paper calendars that you add an hour. 16:10, last call. We're packing up."
+      },
+      {
+       "id": "m9_cabinet_08",
+       "from": "loic9",
+       "at": "2027-04-09 15:34",
+       "text": "I'm running."
+      },
+      {
+       "id": "m9_cabinet_09",
+       "from": "ismael",
+       "at": "2027-04-09 15:41",
+       "text": "He's running. In one boot."
+      },
+      {
+       "id": "m9_cabinet_10",
+       "from": "armelle",
+       "at": "2027-04-09 17:02",
+       "text": "Perrine you missed something"
+      },
+      {
+       "id": "m9_paslu",
+       "from": "me",
+       "at": "2027-04-12 08:50",
+       "text": "I was off, I have 43 messages from you people. I read as far as the April Fools'. Have a good week ☕"
+      },
+      {
+       "id": "m9_cabinet_12",
+       "from": "loic9",
+       "at": "2027-05-04 11:12",
+       "text": "Who took my laser measure"
+      },
+      {
+       "id": "m9_cabinet_13",
+       "from": "ismael",
+       "at": "2027-05-04 11:13",
+       "text": "Capucine's cat is 31.4 cm. For your information."
+      },
+      {
+       "id": "m9_cabinet_14",
+       "from": "armelle",
+       "at": "2027-05-17 09:30",
+       "text": "I remind you that it's a HOLIDAY. I can see you online."
+      }
+     ]
+    },
+    {
+     "id": "c9_ismael",
+     "participants": [
+      "ismael"
+     ],
+     "messages": [
+      {
+       "id": "m9_ismael_01",
+       "from": "ismael",
+       "at": "2027-05-06 14:10",
+       "text": "Do you have a picture of the blue van from the Gois? Last year's. The insurer is archiving"
+      },
+      {
+       "id": "m9_ismael_02",
+       "from": "me",
+       "at": "2027-05-06 14:22",
+       "text": "Looking. The one with the seal?"
+      },
+      {
+       "id": "m9_ismael_03",
+       "from": "ismael",
+       "at": "2027-05-06 14:23",
+       "text": "What seal"
+      },
+      {
+       "id": "m9_ismael_04",
+       "from": "me",
+       "at": "2027-05-06 14:25",
+       "text": "On the back. A seal in a yellow raincoat. Capucine begged for one for six months."
+      },
+      {
+       "id": "m9_phoque",
+       "from": "me",
+       "at": "2027-05-17 19:52",
+       "text": "Remember the seal?"
+      },
+      {
+       "id": "m9_ismael_06",
+       "from": "ismael",
+       "at": "2027-05-17 19:55",
+       "text": "It's a holiday. But yes."
+      },
+      {
+       "id": "m9_blanche",
+       "from": "me",
+       "at": "2027-05-17 19:56",
+       "text": "It's right in front of me. On a WHITE van."
+      },
+      {
+       "id": "m9_ismael_08",
+       "from": "ismael",
+       "at": "2027-05-17 20:01",
+       "text": "Stickers like that sell by the thousand, don't they?"
+      },
+      {
+       "id": "m9_morceau",
+       "from": "me",
+       "at": "2027-05-17 20:04",
+       "text": "With the same piece torn off, top right?"
+      },
+      {
+       "id": "m9_ismael_10",
+       "from": "ismael",
+       "at": "2027-05-17 20:10",
+       "text": "…Okay. I'll check the file tomorrow morning."
+      },
+      {
+       "id": "m9_cafe",
+       "from": "ismael",
+       "at": "2027-05-18 08:21",
+       "text": "Where are you? Sabine's at the office. She made just one coffee. Usually, when she's expecting you, she makes two",
+       "unread": true
+      },
+      {
+       "id": "m9_sauvee",
+       "from": "ismael",
+       "at": "2027-05-18 09:47",
+       "text": "They just called us. I'm shaking. An oyster farmer pulled you out of the water at one in the morning",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_fanny",
+     "participants": [
+      "fanny"
+     ],
+     "messages": [
+      {
+       "id": "m9_fanny_01",
+       "from": "fanny",
+       "at": "2027-04-20 21:10",
+       "text": "i broke up with the physical therapist"
+      },
+      {
+       "id": "m9_fanny_02",
+       "from": "me",
+       "at": "2027-04-20 21:12",
+       "text": "Oh no. Are you okay?"
+      },
+      {
+       "id": "m9_fanny_03",
+       "from": "fanny",
+       "at": "2027-04-20 21:13",
+       "text": "my back is devastated. the rest is fine"
+      },
+      {
+       "id": "m9_fanny_04",
+       "from": "me",
+       "at": "2027-05-02 19:20",
+       "text": "Capucine wants to know if you're coming to her birthday \"with or without the gentleman.\""
+      },
+      {
+       "id": "m9_fanny_05",
+       "from": "fanny",
+       "at": "2027-05-02 19:24",
+       "text": "WITHOUT. and with a noisy present"
+      },
+      {
+       "id": "m9_fanny_06",
+       "from": "fanny",
+       "at": "2027-05-14 22:40",
+       "text": "did Thibaud write to you again about custody?"
+      },
+      {
+       "id": "m9_fanny_07",
+       "from": "me",
+       "at": "2027-05-14 22:44",
+       "text": "His lawyer this time. He's not mean. He's hurt."
+      },
+      {
+       "id": "m9_fanny_08",
+       "from": "fanny",
+       "at": "2027-05-14 22:45",
+       "text": "the hurt ones are the worst"
+      },
+      {
+       "id": "m9_fanny_09",
+       "from": "fanny",
+       "at": "2027-05-17 20:44",
+       "text": "so how's the island? did you see the sea or just carburetors"
+      },
+      {
+       "id": "m9_fanny_10",
+       "from": "me",
+       "at": "2027-05-17 20:48",
+       "text": "Both at once. That's my job."
+      },
+      {
+       "id": "m9_uneheure",
+       "from": "me",
+       "at": "2027-05-17 21:19",
+       "text": "Just hung up. I'm so dumb, I'd forgotten summer time: you have to add an hour, like on dad's calendar! So I'm good until past midnight. I can finish my report in peace"
+      },
+      {
+       "id": "m9_fanny_12",
+       "from": "fanny",
+       "at": "2027-05-17 21:26",
+       "text": "and i thought you were born with a tide gauge"
+      },
+      {
+       "id": "m9_fanny_13",
+       "from": "me",
+       "at": "2027-05-17 21:27",
+       "text": "I got a kind reminder 😅"
+      },
+      {
+       "id": "m9_fanny_14",
+       "from": "fanny",
+       "at": "2027-05-17 23:02",
+       "text": "text me when you're at your dad's"
+      },
+      {
+       "id": "m9_fanny_15",
+       "from": "me",
+       "at": "2027-05-17 23:21",
+       "text": "Promise. The café's closing, I'm the last one here with a man and his dog"
+      },
+      {
+       "id": "m9_fanny_q",
+       "from": "fanny",
+       "at": "2027-05-18 00:40",
+       "text": "Perrine?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_dany",
+     "participants": [
+      "dany"
+     ],
+     "messages": [
+      {
+       "id": "m9_dany_01",
+       "from": "dany",
+       "at": "2027-05-11 10:20",
+       "text": "i've got the white van in the yard. pulled out of the Gois last night. engine full of shrimp"
+      },
+      {
+       "id": "m9_dany_02",
+       "from": "me",
+       "at": "2027-05-11 10:45",
+       "text": "I'll come by Monday the 17th, I'll be on the island. Can you keep it as is?"
+      },
+      {
+       "id": "m9_dany_03",
+       "from": "dany",
+       "at": "2027-05-11 10:46",
+       "text": "on a holiday? don't you ever sleep"
+      },
+      {
+       "id": "m9_dany_04",
+       "from": "me",
+       "at": "2027-05-17 19:30",
+       "text": "I'm at the gate."
+      },
+      {
+       "id": "m9_dany_05",
+       "from": "dany",
+       "at": "2027-05-17 19:31",
+       "text": "it's open. watch out for the goose"
+      },
+      {
+       "id": "m9_casse",
+       "from": "me",
+       "at": "2027-05-17 20:12",
+       "text": "Dany, last year's blue van, did it go to the scrapyard? Did you see it leave?"
+      },
+      {
+       "id": "m9_dame",
+       "from": "dany",
+       "at": "2027-05-17 20:19",
+       "text": "i sold it. to the Embruns Auto lady. cash, no invoice, there. happy?"
+      },
+      {
+       "id": "m9_dany_08",
+       "from": "me",
+       "at": "2027-05-17 20:21",
+       "text": "What lady?"
+      },
+      {
+       "id": "m9_dany_09",
+       "from": "dany",
+       "at": "2027-05-17 20:24",
+       "text": "never seen her. she calls, she sends a truck"
+      },
+      {
+       "id": "m9_epaves",
+       "from": "dany",
+       "at": "2027-05-17 20:57",
+       "text": "like i told you on the phone. stop digging through my wrecks. around here nosy people end up wet"
+      },
+      {
+       "id": "m9_dany_11",
+       "from": "me",
+       "at": "2027-05-17 20:59",
+       "text": "Say good night to the goose."
+      }
+     ]
+    },
+    {
+     "id": "c9_thibaud",
+     "participants": [
+      "thibaud"
+     ],
+     "messages": [
+      {
+       "id": "m9_thibaud_01",
+       "from": "thibaud",
+       "at": "2027-04-24 18:02",
+       "text": "Capu left her raincoat at my place"
+      },
+      {
+       "id": "m9_thibaud_02",
+       "from": "me",
+       "at": "2027-04-24 18:05",
+       "text": "She left it on purpose, she wants the yellow one."
+      },
+      {
+       "id": "m9_thibaud_03",
+       "from": "thibaud",
+       "at": "2027-05-05 20:30",
+       "text": "I saw the lawyer. I'm asking for every other week."
+      },
+      {
+       "id": "m9_thibaud_04",
+       "from": "me",
+       "at": "2027-05-05 20:51",
+       "text": "We could have talked about it, you and me."
+      },
+      {
+       "id": "m9_thibaud_05",
+       "from": "thibaud",
+       "at": "2027-05-05 20:53",
+       "text": "With you I need an appointment"
+      },
+      {
+       "id": "m9_garde",
+       "from": "thibaud",
+       "at": "2027-05-14 19:12",
+       "text": "Keep this up and you won't see her grow up. I'm not kidding"
+      },
+      {
+       "id": "m9_thibaud_07",
+       "from": "me",
+       "at": "2027-05-14 19:40",
+       "text": "I'm not answering that on a Friday night."
+      },
+      {
+       "id": "m9_thibaud_08",
+       "from": "me",
+       "at": "2027-05-17 20:55",
+       "text": "Capucine's sleeping at my dad's. I'm joining them tonight."
+      },
+      {
+       "id": "m9_prends",
+       "from": "thibaud",
+       "at": "2027-05-17 21:11",
+       "text": "Sure, take your time. An hour more or less, she's used to waiting for you"
+      },
+      {
+       "id": "m9_demitour",
+       "from": "thibaud",
+       "at": "2027-05-17 23:31",
+       "text": "Was that your car I just saw go by??? The Gois has been closed since 23:18. Perrine turn around",
+       "unread": true
+      },
+      {
+       "id": "m9_secours",
+       "from": "thibaud",
+       "at": "2027-05-17 23:33",
+       "text": "Answer me. I'm calling for help",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_gildas",
+     "participants": [
+      "gildas"
+     ],
+     "messages": [
+      {
+       "id": "m9_gildas_01",
+       "from": "gildas",
+       "at": "2027-04-28 07:15",
+       "text": "Hello. 11 tons of dead oysters and you write \"insufficient maintenance.\" Come and look at my bags."
+      },
+      {
+       "id": "m9_gildas_02",
+       "from": "me",
+       "at": "2027-04-28 08:30",
+       "text": "Hello Mr. Fouasson. I came twice. I can come a third time."
+      },
+      {
+       "id": "m9_mer",
+       "from": "gildas",
+       "at": "2027-05-12 19:44",
+       "text": "Refused. 38 years on the job. You love the Gois so much, the sea will take care of you"
+      },
+      {
+       "id": "m9_gildas_04",
+       "from": "me",
+       "at": "2027-05-12 20:10",
+       "text": "I'm sorry. I asked for a second assessment for you, against the office's advice. You'll get the letter."
+      },
+      {
+       "id": "m9_gildas_05",
+       "from": "gildas",
+       "at": "2027-05-12 20:31",
+       "text": "We'll see."
+      },
+      {
+       "id": "m9_gildas_voice",
+       "from": "gildas",
+       "at": "2027-05-17 23:46",
+       "text": "It's Fouasson! I can see your headlights from my hut. Turn around! The water's already on the road, you hear me? Leave the car, climb the beacon! I'm coming with the boat!",
+       "unread": true,
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_009_gildas",
+        "tone": "il crie, il court, on entend le vent"
+       }
+      },
+      {
+       "id": "m9_chaussure",
+       "from": "gildas",
+       "at": "2027-05-18 06:10",
+       "text": "I have your left shoe. Get some rest. We'll talk about my oysters later",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c9_merlet",
+     "participants": [
+      "merlet"
+     ],
+     "messages": [
+      {
+       "id": "m9_merlet_01",
+       "from": "merlet",
+       "at": "2027-04-15 12:30",
+       "text": "Hello, the hail left 212 dents in my hood, I counted them"
+      },
+      {
+       "id": "m9_merlet_02",
+       "from": "me",
+       "at": "2027-04-15 13:10",
+       "text": "Hello, I found 209. Shall we split the difference?"
+      },
+      {
+       "id": "m9_merlet_03",
+       "from": "merlet",
+       "at": "2027-04-15 13:12",
+       "text": "You didn't count the roof"
+      },
+      {
+       "id": "m9_merlet_04",
+       "from": "merlet",
+       "at": "2027-05-07 09:20",
+       "text": "Got the payment. Thanks. I almost miss the hail"
+      }
+     ]
+    },
+    {
+     "id": "c9_ecole",
+     "participants": [
+      "maitresse",
+      "nolwenn9"
+     ],
+     "title": "4th grade — field trips",
+     "messages": [
+      {
+       "id": "m9_ecole_01",
+       "from": "maitresse",
+       "at": "2027-05-03 17:00",
+       "text": "Hello everyone, trip to the folk museum on May 27. Packed lunch, no glass, thank you."
+      },
+      {
+       "id": "m9_ecole_02",
+       "from": "nolwenn9",
+       "at": "2027-05-03 17:20",
+       "text": "Gabin is asking if potato chips count as glass"
+      },
+      {
+       "id": "m9_ecole_03",
+       "from": "me",
+       "at": "2027-05-03 17:31",
+       "text": "Capucine is bringing oysters. I apologize in advance."
+      },
+      {
+       "id": "m9_ecole_04",
+       "from": "maitresse",
+       "at": "2027-05-03 17:33",
+       "text": "We'll discuss it, Ms. Gaborit."
+      },
+      {
+       "id": "m9_ecole_05",
+       "from": "nolwenn9",
+       "at": "2027-05-15 10:00",
+       "text": "Who has Gabin's swim trunks? With pineapples"
+      },
+      {
+       "id": "m9_ecole_06",
+       "from": "me",
+       "at": "2027-05-15 10:42",
+       "text": "We do. The cat sleeps on them."
+      }
+     ]
+    },
+    {
+     "id": "c9_chorale",
+     "participants": [
+      "corentin9",
+      "fanny"
+     ],
+     "title": "Thursday choir 🎶",
+     "messages": [
+      {
+       "id": "m9_chorale_01",
+       "from": "corentin9",
+       "at": "2027-05-10 20:00",
+       "text": "Reminder: altos, we breathe AFTER the phrase."
+      },
+      {
+       "id": "m9_chorale_02",
+       "from": "fanny",
+       "at": "2027-05-10 20:03",
+       "text": "and if we die before that"
+      },
+      {
+       "id": "m9_chorale_03",
+       "from": "corentin9",
+       "at": "2027-05-10 20:04",
+       "text": "We die in rhythm."
+      },
+      {
+       "id": "m9_chorale_04",
+       "from": "me",
+       "at": "2027-05-10 20:20",
+       "text": "I'll be late Thursday, I finish at 19:00."
+      },
+      {
+       "id": "m9_chorale_05",
+       "from": "corentin9",
+       "at": "2027-05-10 20:21",
+       "text": "You're always late, Perrine, we wrote you an entrance just for that."
+      }
+     ]
+    },
+    {
+     "id": "c9_bernadette",
+     "participants": [
+      "bernadette"
+     ],
+     "messages": [
+      {
+       "id": "m9_bernadette_01",
+       "from": "bernadette",
+       "at": "2027-05-08 22:14",
+       "text": "Good evening is the little one on a trampoline?"
+      },
+      {
+       "id": "m9_bernadette_02",
+       "from": "me",
+       "at": "2027-05-08 22:16",
+       "text": "It's the cat. Sorry. He has projects."
+      },
+      {
+       "id": "m9_bernadette_03",
+       "from": "bernadette",
+       "at": "2027-05-08 22:20",
+       "text": "Ah. He's heavy."
+      },
+      {
+       "id": "m9_bernadette_04",
+       "from": "bernadette",
+       "at": "2027-05-16 18:00",
+       "text": "I'll water your tomatoes Monday. The ones on the balcony, not the cat's"
+      },
+      {
+       "id": "m9_bernadette_05",
+       "from": "me",
+       "at": "2027-05-16 18:12",
+       "text": "You're an angel. I'm back Tuesday."
+      }
+     ]
+    },
+    {
+     "id": "c9_loic",
+     "participants": [
+      "loic9"
+     ],
+     "messages": [
+      {
+       "id": "m9_loic_01",
+       "from": "loic9",
+       "at": "2027-05-13 16:40",
+       "text": "Can you proofread my report? I wrote \"deceased vehicle\""
+      },
+      {
+       "id": "m9_loic_02",
+       "from": "me",
+       "at": "2027-05-13 16:44",
+       "text": "\"Total loss,\" Loïc."
+      },
+      {
+       "id": "m9_loic_03",
+       "from": "loic9",
+       "at": "2027-05-13 16:45",
+       "text": "That's less sad"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k9_01",
+     "contact": "papa9",
+     "direction": "incoming",
+     "at": "2027-04-25 18:02",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k9_02",
+     "contact": "fanny",
+     "direction": "outgoing",
+     "at": "2027-05-02 20:10",
+     "durationSeconds": 1460
+    },
+    {
+     "id": "k9_03",
+     "contact": "armelle",
+     "direction": "incoming",
+     "at": "2027-05-04 09:12",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k9_06",
+     "contact": "merlet",
+     "direction": "incoming",
+     "at": "2027-05-06 11:30",
+     "durationSeconds": 160
+    },
+    {
+     "id": "k9_04",
+     "contact": "gildas",
+     "direction": "incoming",
+     "at": "2027-05-12 19:20",
+     "durationSeconds": 210
+    },
+    {
+     "id": "k9_05",
+     "contact": "thibaud",
+     "direction": "missed",
+     "at": "2027-05-14 19:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_07",
+     "contact": "sabine",
+     "direction": "incoming",
+     "at": "2027-05-16 11:05",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k9_08",
+     "contact": "papa9",
+     "direction": "outgoing",
+     "at": "2027-05-16 19:40",
+     "durationSeconds": 260
+    },
+    {
+     "id": "k9_09",
+     "contact": "ismael",
+     "direction": "missed",
+     "at": "2027-05-17 20:14",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_dany",
+     "contact": "dany",
+     "direction": "incoming",
+     "at": "2027-05-17 20:52",
+     "durationSeconds": 170
+    },
+    {
+     "id": "k9_sabine",
+     "contact": "sabine",
+     "direction": "incoming",
+     "at": "2027-05-17 21:14",
+     "durationSeconds": 245
+    },
+    {
+     "id": "k9_thib",
+     "contact": "thibaud",
+     "direction": "missed",
+     "at": "2027-05-17 23:34",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_gil1",
+     "contact": "gildas",
+     "direction": "missed",
+     "at": "2027-05-17 23:44",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_gil2",
+     "contact": "gildas",
+     "direction": "missed",
+     "at": "2027-05-17 23:45",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_16",
+     "contact": "papa9",
+     "direction": "missed",
+     "at": "2027-05-18 07:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k9_15",
+     "contact": "fanny",
+     "direction": "missed",
+     "at": "2027-05-18 08:55",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl9_balise",
+     "name": "Gois refuge beacon",
+     "kind": "road",
+     "x": 0.55,
+     "y": 0.6,
+     "latitude": 46.933,
+     "longitude": -2.128,
+     "about": "Where Perrine was found, clinging to the beacon"
+    },
+    {
+     "id": "pl9_panneau",
+     "name": "Gois entrance, island side",
+     "kind": "road",
+     "x": 0.44,
+     "y": 0.57,
+     "latitude": 46.929,
+     "longitude": -2.156,
+     "about": "The sign with the times is here"
+    },
+    {
+     "id": "pl9_garage",
+     "name": "Pineau Garage",
+     "kind": "shop",
+     "x": 0.36,
+     "y": 0.5,
+     "latitude": 46.942,
+     "longitude": -2.179,
+     "about": "Where cars pulled out of the water are kept"
+    },
+    {
+     "id": "pl9_cafe",
+     "name": "Café de la Bonne Attente",
+     "kind": "bar",
+     "x": 0.38,
+     "y": 0.55,
+     "latitude": 46.9385,
+     "longitude": -2.1735,
+     "about": "Where Perrine wrote her notes on Monday night"
+    },
+    {
+     "id": "pl9_papa",
+     "name": "Marcel Gaborit's house",
+     "kind": "home",
+     "x": 0.78,
+     "y": 0.66,
+     "latitude": 46.915,
+     "longitude": -2.045,
+     "about": "Where Capucine is sleeping, on the other side of the Gois"
+    },
+    {
+     "id": "pl9_cabane",
+     "name": "Fouasson hut",
+     "kind": "work",
+     "x": 0.7,
+     "y": 0.62,
+     "latitude": 46.934,
+     "longitude": -2.09,
+     "about": "The oyster hut, facing the Gois"
+    },
+    {
+     "id": "pl9_cabinet",
+     "name": "Cabinet Morisseau Expertise",
+     "kind": "work",
+     "x": 0.92,
+     "y": 0.2,
+     "latitude": 47.209,
+     "longitude": -1.565,
+     "about": "Where Perrine works, in Nantes"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t9_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp9_1",
+       "at": "2027-05-17 09:04",
+       "place": "pl9_papa"
+      },
+      {
+       "id": "tp9_2",
+       "at": "2027-05-17 19:29",
+       "place": "pl9_garage"
+      },
+      {
+       "id": "tp9_3",
+       "at": "2027-05-17 20:36",
+       "place": "pl9_panneau",
+       "note": "3 min stop"
+      },
+      {
+       "id": "tp9_4",
+       "at": "2027-05-17 20:47",
+       "place": "pl9_cafe",
+       "note": "2 h 35 stop"
+      },
+      {
+       "id": "tp9_5",
+       "at": "2027-05-17 23:36",
+       "place": "pl9_panneau"
+      },
+      {
+       "id": "tp9_6",
+       "at": "2027-05-17 23:49",
+       "place": "pl9_balise",
+       "note": "Location lost"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p9_epave26",
+     "takenAt": "2026-03-03 10:20",
+     "source": "camera",
+     "scene": "car",
+     "caption": "A blue van covered in seaweed, in a yard.",
+     "details": "On the rear window, a sticker: a seal in a yellow raincoat. A piece is missing, top right. File 26-114.",
+     "place": "Pineau Garage",
+     "device": "Pixel 6a"
+    },
+    {
+     "id": "p9_epave27",
+     "takenAt": "2027-05-17 19:41",
+     "source": "camera",
+     "scene": "car",
+     "caption": "A white van, in the same yard.",
+     "details": "On the rear window, a sticker: a seal in a yellow raincoat. A piece is missing, top right. Under a chip in the white paint, some blue.",
+     "place": "Pineau Garage",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_panneau",
+     "takenAt": "2027-05-17 20:37",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The sign with the times, at the entrance to the Gois.",
+     "details": "The sign is on legal time, summer time is already included. 21:48 plus an hour and thirty minutes: 23:18.",
+     "style": "document",
+     "lines": [
+      "PASSAGE DU GOIS",
+      "Monday, May 17, 2027",
+      "LOW TIDE   21:48",
+      "Legal time (summer time incl.)",
+      "Advised crossing:",
+      "1 h 30 before, 1 h 30 after"
+     ],
+     "place": "Gois entrance, island side",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_calendrier",
+     "takenAt": "2027-03-28 11:00",
+     "source": "received",
+     "scene": "document",
+     "caption": "The tide calendar, pinned to a wall.",
+     "details": "A small paper calendar. The time printed on it is winter time.",
+     "from": "papa9",
+     "receivedAt": "2027-03-28 11:05",
+     "style": "document",
+     "lines": [
+      "TIDE CALENDAR 2027",
+      "Fishermen's cooperative",
+      "Winter time (UT + 1)",
+      "In summer: add 1 h",
+      "\"ALWAYS!!\" (in pen)"
+     ],
+     "place": "Beauvoir-sur-Mer",
+     "device": "Galaxy A15"
+    },
+    {
+     "id": "p9_equipe",
+     "takenAt": "2027-04-09 14:18",
+     "source": "received",
+     "scene": "group",
+     "caption": "Four colleagues from behind, on the wet road.",
+     "details": "A cobbled road, puddles. One of the four is wearing a single boot.",
+     "from": "ismael",
+     "receivedAt": "2027-04-09 14:20",
+     "place": "Passage du Gois",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p9_gois",
+     "takenAt": "2027-05-17 10:12",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "The Gois at low tide, a wooden beacon in the distance.",
+     "details": "Cobbles, sand, seaweed. A ladder goes up to a small platform.",
+     "place": "Passage du Gois",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_huitres",
+     "takenAt": "2027-04-28 15:06",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Oyster bags stacked in front of a hut.",
+     "details": "The shells are wide open. A rusty tractor, a small flat boat.",
+     "place": "Beauvoir-sur-Mer",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_soupe",
+     "takenAt": "2027-05-16 19:52",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A pot on an oilcloth, three bowls.",
+     "details": "A ginger cat is watching the pot. Pans on the wall.",
+     "place": "Beauvoir-sur-Mer",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_voile",
+     "takenAt": "2027-04-24 15:20",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Small sailboats pulled up on a beach.",
+     "details": "A sailing school. Six hulls, a trailer, nobody.",
+     "place": "Noirmoutier",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_chat",
+     "takenAt": "2027-05-08 22:05",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A big ginger cat in the middle of a hallway.",
+     "details": "A foam ball, a crooked rug.",
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour1",
+     "takenAt": "2027-05-10 18:22",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Shopping list.",
+     "details": "Written by two people.",
+     "style": "document",
+     "lines": [
+      "bread",
+      "laundry detergent",
+      "cat food",
+      "CHIPS (Capucine)",
+      "no",
+      "yes"
+     ],
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour2",
+     "takenAt": "2027-05-06 20:14",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Breton far.",
+     "details": "For the birthday.",
+     "style": "screenshot",
+     "lines": [
+      "BRETON FAR",
+      "4 eggs · 200 g flour",
+      "75 cl milk",
+      "Prunes: family debate"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour3",
+     "takenAt": "2027-05-11 08:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: weather.",
+     "details": "For Monday.",
+     "style": "screenshot",
+     "lines": [
+      "Noirmoutier — Monday",
+      "16 °C · wind 25 km/h",
+      "Clear sky in the evening",
+      "Sunset 21:38"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour4",
+     "takenAt": "2027-04-15 12:58",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A sheet of paper with little tally marks.",
+     "details": "A count, by hand.",
+     "style": "document",
+     "lines": [
+      "MERLET HOOD",
+      "209 dents",
+      "(him: 212)"
+     ],
+     "place": "Nantes",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour5",
+     "takenAt": "2027-05-03 17:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The note from school.",
+     "details": "Folded in eight.",
+     "style": "document",
+     "lines": [
+      "FOLK MUSEUM — May 27",
+      "Departure 8:45",
+      "Packed lunch, cap",
+      "No glass"
+     ],
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour6",
+     "takenAt": "2027-05-02 12:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A gift list, in marker.",
+     "details": "The prices are crossed out, then raised.",
+     "style": "document",
+     "lines": [
+      "MY 10TH BIRTHDAY",
+      "1. a seal",
+      "2. a real seal",
+      "3. yellow boots",
+      "Tooth: 3 €"
+     ],
+     "place": "Challans",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour7",
+     "takenAt": "2027-05-17 12:35",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A lunch receipt.",
+     "details": "Noon, on the island.",
+     "style": "document",
+     "lines": [
+      "CRÊPERIE DU PORT",
+      "1 complète   11.50",
+      "1 sweet cider   3.80",
+      "TOTAL   15.30 €",
+      "Smile on the house"
+     ],
+     "place": "Noirmoutier",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p9_cour8",
+     "takenAt": "2027-04-22 19:30",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: alto sheet music.",
+     "details": "Annotated.",
+     "style": "screenshot",
+     "lines": [
+      "ALTOS — page 3",
+      "breathe HERE",
+      "NOT HERE"
+     ],
+     "device": "Pixel 9a"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal9_ile",
+     "start": "2027-05-17 09:30",
+     "end": "2027-05-17 19:00",
+     "title": "Assessments on the island (3 files)",
+     "location": "Noirmoutier",
+     "notes": "Boots. Packed lunch. Battery."
+    },
+    {
+     "id": "cal9_8h",
+     "start": "2027-05-18 08:00",
+     "title": "Sabine — notes in person",
+     "location": "Office"
+    },
+    {
+     "id": "cal9_anniv",
+     "start": "2027-05-22 15:00",
+     "title": "Capucine turns 10 🦭",
+     "location": "Dad's house"
+    },
+    {
+     "id": "cal9_eco",
+     "start": "2027-05-27 08:45",
+     "title": "Folk museum, 4th grade"
+    },
+    {
+     "id": "cal9_mediation",
+     "start": "2027-06-03 14:00",
+     "title": "Mediation with Thibaud",
+     "location": "Challans",
+     "notes": "Don't get upset. Even if he shows up in shorts."
+    },
+    {
+     "id": "cal9_chorale",
+     "start": "2027-05-20 19:00",
+     "title": "Choir (planned to be late)"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n9_fourgon",
+     "title": "van",
+     "createdAt": "2027-05-17 20:22",
+     "modifiedAt": "2027-05-17 23:12",
+     "body": "26-114, the blue one: drowned on the Gois in February 2026. Report: \"destroyed.\"\n27-091, the white one: drowned on the Gois on May 10.\nSame seal. Same tear.\n\nA destroyed car doesn't drown twice.\nWho declared it destroyed? Look at the email again."
+    },
+    {
+     "id": "n9_cadeaux",
+     "title": "Capucine's bday",
+     "createdAt": "2027-04-30 21:00",
+     "modifiedAt": "2027-05-15 22:10",
+     "body": "balloons\nseal (stuffed!!)\nfar: WITH prunes for dad, WITHOUT for the rest of the world"
+    },
+    {
+     "id": "n9_bagages",
+     "title": "Bag for the island",
+     "createdAt": "2027-05-16 20:30",
+     "modifiedAt": "2027-05-16 21:04",
+     "body": "boots\nflashlight\ncar charger\nwaterproof pouch for the phone (glove box)\ndriving mode ON, or else Fanny"
+    },
+    {
+     "id": "n9_huitres",
+     "title": "Mr. Fouasson",
+     "createdAt": "2027-04-28 16:00",
+     "modifiedAt": "2027-05-12 20:05",
+     "body": "He's right. The water was too warm, it's not the maintenance.\nAsk for the second assessment."
+    }
+   ],
+   "mails": [
+    {
+     "id": "mail9_signe",
+     "folder": "inbox",
+     "fromName": "Sabine Morisseau",
+     "fromAddress": "s.morisseau@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2026-03-09 18:12",
+     "subject": "File 26-114, blue van",
+     "body": "My dear,\n\nI took over your file 26-114, you had enough work. I signed the report myself: vehicle destroyed, 9,400 € paid out. You can close it.\n\nSabine",
+     "attachments": [
+      "rapport_26-114.pdf"
+     ]
+    },
+    {
+     "id": "mail9_mission",
+     "folder": "inbox",
+     "fromName": "Armelle Bossis",
+     "fromAddress": "accueil@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-05-11 14:30",
+     "subject": "Monday: 3 files on the island",
+     "body": "Hi,\n\n1. White van 27-091, drowned on the Gois. Sold in April by Embruns Auto, insured for three weeks.\n2. A boat that fell off a trailer.\n3. A trailer that fell off a boat (don't ask me).\n\nMrs. Morisseau wanted to take number 1 herself, but you're already out there.\n\nArmelle"
+    },
+    {
+     "id": "mail9_pont",
+     "folder": "inbox",
+     "fromName": "Sabine Morisseau",
+     "fromAddress": "s.morisseau@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-05-12 09:00",
+     "subject": "Fwd: Noirmoutier bridge closed at night",
+     "body": "For Monday, my dear.\n\n----- Forwarded message -----\nRoadworks: the Noirmoutier bridge is closed from 22:00 to 5:00, May 17 to 21. The Gois stays open around low tide."
+    },
+    {
+     "id": "mail9_galette",
+     "folder": "inbox",
+     "fromName": "Sabine Morisseau",
+     "fromAddress": "s.morisseau@cabinet-morisseau.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-01-04 12:00",
+     "subject": "Epiphany cake at my place",
+     "body": "Dear all,\n\nEpiphany cake on Friday at 19:00, at my place, 4 rue des Salorges. Ring at Vrignaud, I never changed my husband's label.\n\nSabine"
+    },
+    {
+     "id": "mail9_avocate",
+     "folder": "inbox",
+     "fromName": "Claire Haudebourg, attorney",
+     "fromAddress": "contact@haudebourg-avocate.fr",
+     "to": "perrine.gaborit@posteo.fr",
+     "at": "2027-05-14 17:20",
+     "subject": "Custody of Capucine",
+     "body": "Dear Ms. Gaborit,\n\nMr. Raimond, whom I represent, requests shared custody. He suggests a mediation on June 3.\n\nSincerely"
+    },
+    {
+     "id": "mail9_out",
+     "folder": "sent",
+     "fromName": "Perrine Gaborit",
+     "fromAddress": "perrine.gaborit@posteo.fr",
+     "to": "sinistres@mutuelle-ocean.fr",
+     "at": "2027-05-12 20:08",
+     "subject": "Second assessment, Mr. Fouasson",
+     "body": "Hello,\n\nI request a second assessment for Mr. Fouasson's oyster beds. I was wrong, and I'd rather put it in writing.\n\nPerrine Gaborit"
+    }
+   ],
+   "browser": [
+    {
+     "id": "w9_01",
+     "at": "2027-05-08 22:30",
+     "kind": "search",
+     "text": "cat running at night why"
+    },
+    {
+     "id": "w9_02",
+     "at": "2027-05-02 21:15",
+     "kind": "search",
+     "text": "stuffed seal yellow raincoat"
+    },
+    {
+     "id": "w9_03",
+     "at": "2027-05-12 19:52",
+     "kind": "search",
+     "text": "oyster mortality water temperature"
+    },
+    {
+     "id": "w9_04",
+     "at": "2027-05-14 20:05",
+     "kind": "search",
+     "text": "shared custody 9 year old reviews"
+    },
+    {
+     "id": "w9_05",
+     "at": "2027-05-16 21:10",
+     "kind": "search",
+     "text": "crêperie noirmoutier hours public holiday"
+    },
+    {
+     "id": "w9_embruns",
+     "at": "2027-05-17 20:28",
+     "kind": "visit",
+     "text": "Embruns Auto — company profile",
+     "url": "annuaire-pro.fr/embruns-auto",
+     "summary": "Buys and sells damaged vehicles. Manager: S. Vrignaud. Registered office: 4 rue des Salorges, Nantes. Founded in 2024. No employees."
+    },
+    {
+     "id": "w9_06",
+     "at": "2027-05-17 20:33",
+     "kind": "search",
+     "text": "car declared destroyed sold again"
+    },
+    {
+     "id": "w9_07",
+     "at": "2027-05-17 22:41",
+     "kind": "search",
+     "text": "aggressive goose what to do"
+    },
+    {
+     "id": "w9_08",
+     "at": "2027-05-15 23:02",
+     "kind": "search",
+     "text": "how to tell your daughter there are prunes in the cake"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv9_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Fanny Douillard",
+     "body": "i'm at the hospital in Challans. they won't let me in. i'm singing in the hallway",
+     "level": "normal",
+     "conversation": "c9_fanny",
+     "message": {
+      "id": "m_lv9_1",
+      "from": "fanny",
+      "at": "2027-05-18 11:30",
+      "text": "i'm at the hospital in Challans. they won't let me in. i'm singing in the hallway"
+     },
+     "opens": "message:m_lv9_1"
+    },
+    {
+     "id": "lv9_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Armelle Bossis",
+     "level": "normal",
+     "call": {
+      "id": "k_lv9_2",
+      "contact": "armelle",
+      "direction": "missed",
+      "at": "2027-05-18 11:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv9_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv9_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Thibaud Raimond",
+     "body": "",
+     "level": "normal",
+     "conversation": "c9_thibaud",
+     "from": "thibaud",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv9_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Dany Pineau",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c9_dany",
+     "deletesMessage": "m9_epaves"
+    },
+    {
+     "id": "lv9_5",
+     "afterSeconds": 385,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ismaël Traoré",
+     "body": "File 26-114 is gone from the cabinet. It was there on Friday. I saw it, it has a coffee stain shaped like Corsica",
+     "level": "urgent",
+     "conversation": "c9_ismael",
+     "message": {
+      "id": "m_lv9_5",
+      "from": "ismael",
+      "at": "2027-05-18 11:36",
+      "text": "File 26-114 is gone from the cabinet. It was there on Friday. I saw it, it has a coffee stain shaped like Corsica"
+     },
+     "opens": "message:m_lv9_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_dany",
+   "contact": "dany",
+   "role": "Garage owner, he tows the drowned cars",
+   "age": 44,
+   "address": "Barbâtre, island of Noirmoutier",
+   "statement": "\"She came to see a wreck. We talked again on the phone around 21:00, a bit loudly. The tide, I'm not the one who brought it up.\"",
+   "verdict": "Dany Pineau sold a wreck for cash, and he was afraid it would get out. But after his call, Perrine still knew the right time.",
+   "alibi": "His call ends at 20:55. At 21:02, Perrine still writes \"before 23:18.\"",
+   "alibiEvidence": "e9_avant",
+   "trap": "\"Around here, nosy people end up wet.\" Three hours later, her car was under water."
+  },
+  {
+   "id": "s_thibaud",
+   "contact": "thibaud",
+   "role": "Sailing instructor, Capucine's father",
+   "age": 36,
+   "address": "Barbâtre, island of Noirmoutier",
+   "statement": "\"We're fighting over custody, yes. Monday night, I was home. I wrote to her, she didn't answer.\"",
+   "verdict": "Thibaud Raimond is angry, and he writes too fast. But when he saw the car go by, he did everything he could to stop it.",
+   "alibi": "At 23:31, he writes to her that the Gois has been closed since 23:18, and he calls for help.",
+   "alibiEvidence": "e9_demitour",
+   "trap": "\"An hour more or less, she's used to it.\" He was talking about their daughter, not the sea."
+  },
+  {
+   "id": "s_gildas",
+   "contact": "gildas",
+   "role": "Oyster farmer, his claim was refused",
+   "age": 58,
+   "address": "Beauvoir-sur-Mer",
+   "statement": "\"I was angry with her. I wrote it to her. Monday night, I was at my hut, like every night.\"",
+   "verdict": "Gildas Fouasson had promised her the sea. He's the one who went in to get her, at one in the morning, with a four-meter boat.",
+   "alibi": "He calls her twice and leaves a voice message: \"turn around.\" He's the one who saved her.",
+   "alibiEvidence": "e9_vocal",
+   "trap": "\"The sea will take care of you.\" Five days later, the sea was there."
+  },
+  {
+   "id": "s_sabine",
+   "contact": "sabine",
+   "role": "Head of the assessment office",
+   "age": 52,
+   "address": "Nantes",
+   "statement": "\"I called her around 21:00, about her appointment the next day. Tides? I don't know a thing about them.\"",
+   "verdict": "Sabine Morisseau never left Nantes. She only said one true sentence, in the wrong place: \"you have to add an hour.\""
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e9_panneau",
+   "title": "The sign is already on time",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "photoInfo:p9_panneau"
+   ],
+   "meaning": "The Gois sign already includes summer time. The real deadline was 23:18. The \"add an hour\" rule only works for the paper calendar."
+  },
+  {
+   "id": "e9_uneheure",
+   "title": "\"You have to add an hour\"",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_uneheure",
+    "call:k9_sabine"
+   ],
+   "meaning": "At 21:02, Perrine has the right time. At 21:19, she has one hour too many, and she has just hung up. Between the two, a single call: Sabine's."
+  },
+  {
+   "id": "e9_savait",
+   "title": "\"We add nothing\"",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_sab_marees"
+   ],
+   "meaning": "Sabine says she doesn't know a thing about it. In April, she explains the rule better than anyone, and gets the team off in time. Perrine was off that day: she never read it."
+  },
+  {
+   "id": "e9_phoque",
+   "title": "The same seal",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "photoInfo:p9_epave26",
+    "photoInfo:p9_epave27"
+   ],
+   "meaning": "Same sticker, same tear, and blue under the white: it's the same van. It was drowned, and paid for, twice."
+  },
+  {
+   "id": "e9_signe",
+   "title": "Destroyed, signed Sabine",
+   "importance": "key",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "mail:mail9_signe"
+   ],
+   "meaning": "Sabine is the one who declared the blue van destroyed. If Perrine talks, everything leads back to that signature."
+  },
+  {
+   "id": "e9_embruns",
+   "title": "4 rue des Salorges",
+   "importance": "supporting",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "browser:w9_embruns",
+    "mail:mail9_galette"
+   ],
+   "meaning": "The Embruns Auto \"lady\" lives at Sabine's address. Vrignaud is the name on her doorbell."
+  },
+  {
+   "id": "e9_pont",
+   "title": "Only one road",
+   "importance": "supporting",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "mail:mail9_pont",
+    "message:m9_sab_pont"
+   ],
+   "meaning": "The bridge closed at 22:00. Sabine knew: she's the one who forwarded the notice.",
+   "anyOf": true
+  },
+  {
+   "id": "e9_cafe",
+   "title": "Just one coffee",
+   "importance": "supporting",
+   "suspects": [
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_cafe"
+   ],
+   "meaning": "At 8 o'clock, she was expecting Perrine with her notes. Yet she made just one coffee."
+  },
+  {
+   "id": "e9_avant",
+   "title": "\"Before 23:18\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_dany",
+    "s_sabine"
+   ],
+   "refs": [
+    "message:m9_avant"
+   ],
+   "meaning": "At 21:02, Perrine has it right. Nothing said before that counts anymore: not her father's calendar, not Dany's call."
+  },
+  {
+   "id": "e9_demitour",
+   "title": "\"Turn around\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_thibaud"
+   ],
+   "refs": [
+    "message:m9_demitour",
+    "message:m9_secours"
+   ],
+   "meaning": "Thibaud sees the car go by and gives the right closing time. The phone was in driving mode.",
+   "anyOf": true
+  },
+  {
+   "id": "e9_vocal",
+   "title": "The 23:46 voice message",
+   "importance": "supporting",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m9_gildas_voice",
+    "message:m9_chaussure"
+   ],
+   "meaning": "Gildas saw the headlights. He called, then he set off in his boat.",
+   "anyOf": true
+  },
+  {
+   "id": "f9_dany",
+   "title": "\"Nosy people end up wet\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_dany"
+   ],
+   "refs": [
+    "message:m9_epaves",
+    "message:m9_dame"
+   ],
+   "meaning": "He was hiding a cash sale. He didn't even know who he had sold to.",
+   "anyOf": true
+  },
+  {
+   "id": "f9_thibaud",
+   "title": "\"An hour more or less\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_thibaud"
+   ],
+   "refs": [
+    "message:m9_prends",
+    "message:m9_garde"
+   ],
+   "meaning": "A mean sentence, on an angry night. It was about their daughter.",
+   "anyOf": true
+  },
+  {
+   "id": "f9_gildas",
+   "title": "\"The sea will take care of you\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m9_mer"
+   ],
+   "meaning": "He had lost eleven tons of oysters. And Perrine, without telling him so, had proved him right."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Analyze the photo of the sign, then read Monday night's messages in order: her father at 21:02, her friend at 21:19.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Between those two messages, the phone rang only once. Then look in the work group for who really knows how to read that sign.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Compare the two vans, the blue one and the white one. A destroyed car doesn't drown twice: an email from 2026 says who signed.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e9_panneau",
+  "e9_uneheure",
+  "e9_savait",
+  "e9_phoque",
+  "e9_signe"
+ ],
+ "solution": {
+  "culprit": "s_sabine",
+  "headline": "Sabine Morisseau never left Nantes. She said one sentence.",
+  "summary": "A true rule, taught by a father, and said in the wrong place: you have to add an hour.",
+  "reveal": [
+   {
+    "at": "2026-03-09 18:12",
+    "text": "The blue van is declared destroyed. Sabine signs",
+    "evidence": "e9_signe"
+   },
+   {
+    "at": "2027-04-09 15:33",
+    "text": "\"The sign is already on summer time, we add nothing\"",
+    "evidence": "e9_savait"
+   },
+   {
+    "at": "2027-05-17 19:41",
+    "text": "The seal in a yellow raincoat, on a white van",
+    "evidence": "e9_phoque"
+   },
+   {
+    "at": "2027-05-17 20:37",
+    "text": "Perrine takes a picture of the sign: 21:48, so 23:18",
+    "evidence": "e9_panneau"
+   },
+   {
+    "at": "2027-05-17 21:02",
+    "text": "\"I have to be across before 23:18\"",
+    "evidence": "e9_avant"
+   },
+   {
+    "at": "2027-05-17 21:14",
+    "text": "Sabine calls. Four minutes",
+    "evidence": "e9_uneheure"
+   },
+   {
+    "at": "2027-05-17 21:19",
+    "text": "\"You have to add an hour\"",
+    "evidence": "e9_uneheure"
+   },
+   {
+    "at": "2027-05-17 23:46",
+    "text": "\"Leave the car, climb the beacon!\"",
+    "evidence": "e9_vocal"
+   },
+   {
+    "at": "2027-05-18 08:00",
+    "text": "At the office, just one coffee",
+    "evidence": "e9_cafe"
+   }
+  ],
+  "story": [
+   "For three years, Sabine Morisseau has been buying wrecks for cash, under her husband's name. They get repainted, insured, and drowned on the Gois. Then her office writes that they're destroyed, and the insurance pays. Once. Then twice.",
+   "On Monday, Perrine recognizes a sticker: a seal in a yellow raincoat, torn at the top right. At 19:58, she writes about it to the person she trusts most.",
+   "Sabine knows the bridge closes at 22:00. She knows old Marcel's rule, Perrine tells it at every Epiphany party. At 21:14, she calls, very gently: \"Did you think of summer time? You have to add an hour.\"",
+   "The rule is true, on a paper calendar. It's false on the sign. Perrine was tired, and it was Sabine. She believed her.",
+   "The three people who were angry with her had nothing to do with it. One ran after her headlights in his socks. Another waited until there was enough water for a boat, then got her down from the beacon at one in the morning.",
+   "Perrine woke up on Wednesday. Her father apologized for the calendar. She asked him if there was any soup left."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_dany",
+   "opening": {
+    "gesture": "He wipes his hands on a rag that's dirtier than they are.",
+    "text": "I got her car out at ten o'clock, me. With the tractor. I didn't touch a thing inside, except one shrimp."
+   },
+   "statements": [
+    {
+     "id": "s_dany_1",
+     "statement": {
+      "gesture": "He crosses his arms.",
+      "text": "On Monday she looked at the van and left. We parted as good friends."
+     },
+     "pieces": [
+      "message:m9_epaves",
+      "call:k9_dany",
+      "message:m9_casse"
+     ],
+     "reaction": {
+      "gesture": "He looks at the rag.",
+      "text": "Okay. I called her back to yell at her. I was scared for the garage, I've got two kids. Then I wrote something stupid."
+     },
+     "otherwise": {
+      "gesture": "He lifts one shoulder.",
+      "text": "Good friends, I'm telling you."
+     },
+     "unchallenged": {
+      "gesture": "He sniffs.",
+      "text": "Even the goose liked her. And the goose doesn't like anybody."
+     }
+    },
+    {
+     "id": "s_dany_2",
+     "statement": {
+      "gesture": "He talks faster.",
+      "text": "Last year's blue one? Gone to the scrapyard. Like all the others."
+     },
+     "pieces": [
+      "message:m9_dame",
+      "photo:p9_epave26",
+      "photoInfo:p9_epave26",
+      "photo:p9_epave27",
+      "photoInfo:p9_epave27",
+      "browser:w9_embruns",
+      "note:n9_fourgon",
+      "message:m9_blanche",
+      "message:m9_morceau",
+      "mail:mail9_signe"
+     ],
+     "reaction": {
+      "gesture": "He finally sits down.",
+      "text": "I sold it. Six hundred euros, in bills, in an envelope. A lady's voice, very polite. I never saw her, I swear."
+     },
+     "otherwise": {
+      "gesture": "He waves vaguely.",
+      "text": "The scrapyard. That's where wrecks go."
+     },
+     "unchallenged": {
+      "gesture": "He looks toward the yard.",
+      "text": "The sea never gives anything back in good shape."
+     }
+    },
+    {
+     "id": "s_dany_3",
+     "statement": {
+      "gesture": "He shows his palms.",
+      "text": "Tides? I didn't say a word to her about them. She knew them better than me."
+     },
+     "pieces": [
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau"
+     ],
+     "reaction": {
+      "gesture": "He nods, relieved.",
+      "text": "There, 23:18, that's what she told me too! She was checking the time every two minutes. So who changed that for her?"
+     },
+     "otherwise": {
+      "gesture": "He insists.",
+      "text": "Not a word. Ask her, when she's able to."
+     },
+     "unchallenged": {
+      "gesture": "He folds his rag.",
+      "text": "She was looking at her watch the whole time."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up.",
+    "text": "My brother-in-law knows a lawyer. I'll start with my brother-in-law."
+   },
+   "closing": {
+    "gesture": "He stops at the door.",
+    "text": "I'm keeping her car under cover. I won't charge her for the tow."
+   },
+   "afterwards": {
+    "full": "Dany Pineau reported his sale to the gendarmes, with the empty envelope. He's keeping Perrine's car under a tarp.",
+    "partial": "Dany Pineau ended up talking about the envelope. He's asking if the goose has to come and sign too.",
+    "silent": "Dany Pineau didn't say another word. The next day, he had hung a sign on the gate: \"Closed for thinking.\""
+   }
+  },
+  {
+   "suspect": "s_thibaud",
+   "opening": {
+    "gesture": "He has kept his windbreaker on. He doesn't sit down.",
+    "text": "Capucine's at her grandfather's. She thinks her mom's car broke down. Make it quick, please."
+   },
+   "statements": [
+    {
+     "id": "s_thibaud_1",
+     "statement": {
+      "gesture": "He zips up his jacket.",
+      "text": "Things are fine with Perrine. We're not together anymore, that's all. We talk normally."
+     },
+     "pieces": [
+      "message:m9_garde",
+      "message:m9_prends",
+      "mail:mail9_avocate",
+      "calendar:cal9_mediation",
+      "browser:w9_04"
+     ],
+     "reaction": {
+      "gesture": "He unzips it again.",
+      "text": "I wrote that on a Friday night, all alone, in front of a plate of pasta. I'm ashamed of every word. I just want to see my daughter more often."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Normally. Like adults."
+     },
+     "unchallenged": {
+      "gesture": "He looks out the window.",
+      "text": "Perrine sings off-key. I miss it."
+     }
+    },
+    {
+     "id": "s_thibaud_2",
+     "statement": {
+      "gesture": "He frowns.",
+      "text": "I'm a sailing instructor. If she'd asked me about the tide, I would have told her."
+     },
+     "pieces": [
+      "message:m9_sab_marees",
+      "message:m9_loic_heure",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau",
+      "photo:p9_calendrier",
+      "photoInfo:p9_calendrier",
+      "message:m9_papa_regle",
+      "photo:p9_equipe",
+      "photoInfo:p9_equipe",
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars"
+     ],
+     "reaction": {
+      "gesture": "He counts on his fingers.",
+      "text": "Twenty-one forty-eight, plus an hour and a half. You don't touch the sign! Whoever got her to add an hour knew she'd believe them."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head.",
+      "text": "She didn't ask me anything. Nothing."
+     },
+     "unchallenged": {
+      "gesture": "He rubs the back of his neck.",
+      "text": "She never asks, with me."
+     }
+    },
+    {
+     "id": "s_thibaud_3",
+     "statement": {
+      "gesture": "His voice drops.",
+      "text": "Monday night, I was at home. I didn't see anyone go by."
+     },
+     "pieces": [
+      "message:m9_demitour",
+      "message:m9_secours",
+      "call:k9_thib",
+      "track:t9_me"
+     ],
+     "reaction": {
+      "gesture": "He sits down all at once.",
+      "text": "I saw her headlights. I ran to the end of the street in my socks. I didn't catch her. I didn't even tell Marcel."
+     },
+     "otherwise": {
+      "gesture": "He stares at his shoes.",
+      "text": "Nobody. I was home."
+     },
+     "unchallenged": {
+      "gesture": "He squeezes his hands together.",
+      "text": "You see everything go by from my window."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He raises a hand.",
+    "text": "I already have a lawyer. She costs me an arm and a leg, she might as well be useful."
+   },
+   "closing": {
+    "gesture": "He hesitates in the doorway.",
+    "text": "If she wakes up, tell her the little one has her yellow raincoat. She'll understand."
+   },
+   "afterwards": {
+    "full": "Thibaud Raimond told them about the street, the headlights, the soaked socks. He canceled his lawyer that same morning.",
+    "partial": "Thibaud Raimond admitted to the messages. He asked if he could delete them. He was told no.",
+    "silent": "Thibaud Raimond didn't say another word. He waited outside, on a bench, with a child's raincoat on his lap."
+   }
+  },
+  {
+   "suspect": "s_gildas",
+   "opening": {
+    "gesture": "His boots leave water on the tiles.",
+    "text": "I smell of oysters, I know. I haven't changed since Monday. First tell me if she's breathing on her own."
+   },
+   "statements": [
+    {
+     "id": "s_gildas_1",
+     "statement": {
+      "gesture": "He keeps his cap in his hand.",
+      "text": "That lady, I hardly know her. She came to see my oyster beds, and that's all."
+     },
+     "pieces": [
+      "message:m9_mer",
+      "call:k9_04",
+      "note:n9_huitres",
+      "mail:mail9_out",
+      "photo:p9_huitres",
+      "photoInfo:p9_huitres",
+      "browser:w9_03"
+     ],
+     "reaction": {
+      "gesture": "He twists his cap.",
+      "text": "I wrote her something awful. I'd lost everything, she'd signed at the bottom of the page. And you're telling me she stood up for me?"
+     },
+     "otherwise": {
+      "gesture": "He clears his throat.",
+      "text": "Paperwork. It was all paperwork."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his boots.",
+      "text": "She had good boots. That's rare, for an adjuster."
+     }
+    },
+    {
+     "id": "s_gildas_2",
+     "statement": {
+      "gesture": "He grumbles.",
+      "text": "Monday night, I was at my hut. I saw nothing, heard nothing. I was asleep in my armchair."
+     },
+     "pieces": [
+      "message:m9_gildas_voice",
+      "call:k9_gil1",
+      "call:k9_gil2",
+      "message:m9_chaussure",
+      "message:m9_sauvee"
+     ],
+     "reaction": {
+      "gesture": "He breathes hard through his nose.",
+      "text": "All right, I'm the one who went out to get her. I don't have a license for that boat. Haven't for eleven years. There, now you know everything."
+     },
+     "otherwise": {
+      "gesture": "He puts his cap back on.",
+      "text": "A good armchair. I was asleep."
+     },
+     "unchallenged": {
+      "gesture": "He scratches his beard.",
+      "text": "At night, the Gois sounds like someone pulling a sheet."
+     }
+    },
+    {
+     "id": "s_gildas_3",
+     "statement": {
+      "gesture": "He points a finger at the window.",
+      "text": "A fisherman's daughter getting the tide wrong? In that family? I don't believe it for a second."
+     },
+     "pieces": [
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars",
+      "message:m9_sab_marees",
+      "message:m9_loic_heure",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau",
+      "photo:p9_calendrier",
+      "photoInfo:p9_calendrier",
+      "message:m9_papa_regle",
+      "photo:p9_equipe",
+      "photoInfo:p9_equipe"
+     ],
+     "reaction": {
+      "gesture": "He comes closer to the table.",
+      "text": "So she had the right time. She had it! Up there, on the beacon, she kept saying \"I had an hour left.\" Someone put that in her head."
+     },
+     "otherwise": {
+      "gesture": "He shrugs.",
+      "text": "I don't believe it, that's all. Ask Marcel."
+     },
+     "unchallenged": {
+      "gesture": "He nods for a long time.",
+      "text": "Marcel taught her to walk on that road."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He shakes his head no.",
+    "text": "A lawyer? To tell me to keep quiet? I can do that all by myself."
+   },
+   "closing": {
+    "gesture": "He takes a shoe out of his pocket.",
+    "text": "It's the left one. The sea kept the other. You'll give it to her."
+   },
+   "afterwards": {
+    "full": "Gildas Fouasson told them everything, the boat, the beacon, the cold. They forgot to write down the part about the license.",
+    "partial": "Gildas Fouasson admitted to the message. As for the rest, he said: \"I did what you do.\"",
+    "silent": "Gildas Fouasson went quiet. He left a basket of oysters at the front desk, without a note."
+   }
+  },
+  {
+   "suspect": "s_sabine",
+   "opening": {
+    "gesture": "She puts down her bag, then her gloves, nice and flat.",
+    "text": "Perrine is almost a daughter to me. I trained her, twelve years. Ask me anything you like."
+   },
+   "statements": [
+    {
+     "id": "s_sabine_1",
+     "statement": {
+      "gesture": "She laces her fingers.",
+      "text": "I called her around 21:00, about her appointment. Three minutes. We only talked about work."
+     },
+     "pieces": [
+      "message:m9_uneheure",
+      "call:k9_sabine",
+      "message:m9_avant",
+      "message:m9_pars",
+      "message:m9_papa_regle"
+     ],
+     "reaction": {
+      "gesture": "She moves a glove.",
+      "text": "She was tired. I may have mentioned summer time, to reassure her. One says so many things on the phone."
+     },
+     "otherwise": {
+      "gesture": "She smiles a little.",
+      "text": "About work. It's all she thinks about, I scold her often enough."
+     },
+     "unchallenged": {
+      "gesture": "She smooths the leather of the glove.",
+      "text": "She sounded a little down. I should have insisted on the hotel."
+     }
+    },
+    {
+     "id": "s_sabine_2",
+     "statement": {
+      "gesture": "She laughs softly.",
+      "text": "Tides? I'm from Nantes, you know. To me, the sea is a drawing on a map."
+     },
+     "pieces": [
+      "message:m9_sab_marees",
+      "message:m9_loic_heure",
+      "photo:p9_panneau",
+      "photoInfo:p9_panneau",
+      "photo:p9_calendrier",
+      "photoInfo:p9_calendrier",
+      "message:m9_papa_regle",
+      "photo:p9_equipe",
+      "photoInfo:p9_equipe",
+      "mail:mail9_pont",
+      "message:m9_sab_pont"
+     ],
+     "reaction": {
+      "gesture": "The laughter stops.",
+      "text": "It was a message for a colleague running late. Anyone can read a sign. Perrine had read hers too, hadn't she?"
+     },
+     "otherwise": {
+      "gesture": "She opens her hands.",
+      "text": "A drawing. Some blue, and some numbers."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the clock on the wall.",
+      "text": "Perrine is our sailor. Not me."
+     }
+    },
+    {
+     "id": "s_sabine_3",
+     "statement": {
+      "gesture": "She tucks a strand of hair back in place.",
+      "text": "That van? One file out of two hundred. I didn't notice anything special."
+     },
+     "pieces": [
+      "photo:p9_epave26",
+      "photoInfo:p9_epave26",
+      "photo:p9_epave27",
+      "photoInfo:p9_epave27",
+      "mail:mail9_signe",
+      "note:n9_fourgon",
+      "message:m9_blanche",
+      "message:m9_morceau",
+      "message:m9_phoque",
+      "message:m9_connais",
+      "message:m9_intrigue",
+      "browser:w9_embruns",
+      "mail:mail9_galette",
+      "message:m9_dame",
+      "message:m9_casse",
+      "mail:mail9_mission",
+      "browser:w9_06",
+      "message:m_lv9_5"
+     ],
+     "reaction": {
+      "gesture": "She puts her gloves away in her bag.",
+      "text": "I've run this office for twenty-six years. The salaries, the rent, everything. Do you think hail pays for all that?"
+     },
+     "otherwise": {
+      "gesture": "She shakes her head.",
+      "text": "A wreck is a wreck. They all look alike."
+     },
+     "unchallenged": {
+      "gesture": "She closes her bag.",
+      "text": "I'll have someone look for the file. Armelle will find it."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up without a sound.",
+    "text": "I think we'll continue with my lawyer. You understand, I'm sure."
+   },
+   "closing": {
+    "gesture": "She puts on a single glove.",
+    "text": "She takes her coffee without sugar. Tell the nurses. Nobody ever thinks of it."
+   },
+   "afterwards": {
+    "full": "After the verdict, Sabine admitted everything: the wrecks, the envelope, and the sentence. \"I only said one sentence,\" she keeps repeating.",
+    "partial": "After the verdict, Sabine admitted to the two reports. As for the call, she speaks of a misunderstanding.",
+    "silent": "Sabine said nothing. She asked for someone to water the office plants."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "She opened her eyes at low tide. The doctor says it's a coincidence. He's from Cholet."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Gois wrecks: head of assessment office charged",
+    "text": "Eleven vehicles were allegedly drowned, then paid for, several times over. The investigation started with a sticker."
+   },
+   {
+    "kind": "message",
+    "from": "Gildas Fouasson",
+    "text": "Marcel came by with a pot. We didn't talk. We ate."
+   },
+   {
+    "kind": "message",
+    "from": "Capucine",
+    "text": "Mommy said the seal was a witness. So I got a real one (stuffed)"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Gois: the suspect stays silent",
+    "text": "The head of the office answered no questions. Eleven wreck files have been reopened."
+   },
+   {
+    "kind": "message",
+    "from": "Ismaël Traoré",
+    "text": "I found file 26-114. In the shredder. It was unplugged."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "Perrine asked me why. I didn't know. I warmed up the soup."
+   },
+   {
+    "kind": "message",
+    "from": "Fanny Douillard",
+    "text": "she sang this morning. off-key. we cried like idiots"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "Passage du Gois: the person questioned has been released",
+    "text": "The gendarmes speak of \"one hour too many\" that no one can explain yet."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "You got the wrong person. It's all right. The sea does that too, sometimes it brings back the wrong boot."
+   },
+   {
+    "kind": "message",
+    "from": "Ismaël Traoré",
+    "text": "Everyone's whispering at the office. There's a file missing from the cabinet."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Noirmoutier Gendarmerie",
+    "text": "We had to reopen the road. The phone is dry, it's waiting for you. So are the times."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Gaborit",
+    "text": "I got the little one back to sleep. She's asking if the sea gives people back. I said yes, often."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier des Deux Rives",
+    "title": "The Gois reopens, the question remains",
+    "text": "Why did a fisherman's daughter set out twenty minutes too late?"
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_009_ok",
+   "text": "It's Lacaze. She asked for her soup. Cold. She says it's the best of her life. I called my daughter."
+  },
+  "lacazeFailed": {
+   "seconds": 10,
+   "audio": "end_009_ko",
+   "text": "It's Lacaze. The sea came back up while we were searching. Well. It always goes back down. Shall we start over?"
+  }
+ }
+}

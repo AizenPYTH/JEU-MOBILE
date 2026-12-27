@@ -680,7 +680,7 @@ final class MainFlowTests: XCTestCase {
     // MARK: - The last investigation solved: thanks, share, review
 
     func testThanksAfterTheLastInvestigation() {
-        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008"]
+        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009"]
         startCase()
         concludeFromCarnet()
         choose(element("accuse.suspect.s_emma"))
@@ -1031,7 +1031,7 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(element("map.pin.pl_quai9").exists, "Le trajet passe par le Quai 9 : il apparaît sur la carte")
     }
 
-    // MARK: - Cases #002–#008: the opening (lock screen) and each case's own phone
+    // MARK: - Cases #002–#009: the opening (lock screen) and each case's own phone
 
     /// A conversation that only exists in that case's phone, and the case's title.
     private let newCases: [(id: String, title: String, conversation: String)] = [
@@ -1042,6 +1042,7 @@ final class MainFlowTests: XCTestCase {
         ("case_006", "À L'HEURE PRÈS", "c_odile"),
         ("case_007", "LE DEUXIÈME STYLO", "c_choeur"),
         ("case_008", "SOUS LE MAQUILLAGE", "c_nageurs"),
+        ("case_009", "UNE HEURE DE TROP", "c9_cabinet"),
     ]
 
     func testEveryNewCaseOpensItsOwnPhone() {

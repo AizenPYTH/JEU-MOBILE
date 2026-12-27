@@ -19,7 +19,8 @@
       "alibi_003": "This phone's owner is a contractor: practical photos taken on the go, one hand, wide lens distortion.",
       "case_006": "The two phones of this case are ordinary: casual, hurried family shots, slightly crooked.",
       "case_007": "This phone's owner is a beekeeper in the Cévennes: practical, quick shots, natural light, a bit of dirt on the lens.",
-      "case_008": "This phone's owner is a lifeguard from Dunkirk: cheerful, spontaneous shots, grey northern light."
+      "case_008": "This phone's owner is a lifeguard from Dunkirk: cheerful, spontaneous shots, grey northern light.",
+      "case_009": "This phone's owner is a car loss adjuster in Vendée, on the Atlantic coast: practical, well-exposed evidence shots at work, warm casual ones at home."
     }
   },
   "images": [
@@ -1487,6 +1488,149 @@
         720
       ],
       "take": 1
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_epave26",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Rear three-quarter view of a small old BLUE panel van standing in the gravel yard of a village garage, seen from behind at 3 metres: it has just been pulled out of the sea, seaweed hanging from the bumper and door handles, salt streaks, mud on the wheels, grey March light. The rear door has one window; in the lower left corner of that window, clearly visible, a round sticker about 15 cm wide: a cartoon grey seal wearing a yellow raincoat, facing us. The number plate is covered by seaweed.",
+      "take": 2
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_epave27",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The same van model from the same angle in the same gravel yard, but its body has been repainted WHITE, a little unevenly, warm evening sunlight in May, a white goose standing in the background. It has also been pulled out of the sea: fresh green seaweed on the bumper, wet sand. In the lower left corner of the rear window, exactly the same round sticker: the cartoon grey seal in a yellow raincoat. Near the wheel arch, a chip in the white paint shows BLUE paint underneath. The number plate is missing.",
+      "take": 2,
+      "ref": "p9_epave26"
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_equipe",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Four colleagues seen from behind, walking on a wet cobbled causeway across the sea bed at low tide, April light, puddles and seaweed on both sides, wide empty mud flats, a perfectly flat horizon with only a low thin line of pine trees: no village, no church, no island, no building. From left to right: a tall Black man in a navy jacket, an older woman with a neat short grey bob and a beige coat, a young man wearing only ONE rubber boot and carrying the other shoe in his hand, a woman with short red hair in a burgundy raincoat. No face visible.",
+      "take": 3
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_gois",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A long cobbled causeway crossing the sea bed at low tide on the Atlantic coast of France, morning light in May, wet stones, seaweed, sand; at some distance beside the road, a tall wooden refuge beacon: a thick pole with a ladder and a small railed platform on top. No people, no cars.",
+      "take": 1
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_huitres",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Stacks of flat mesh oyster bags in front of a small tarred wooden hut by a muddy tidal channel in Vendée, many oysters with their shells wide open and empty, a rusty old tractor and a small flat-bottomed aluminium boat, overcast April afternoon.",
+      "take": 1
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_soupe",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A table with a worn flowered oilcloth in an old fisherman's house: a big dented enamel pot of soup with a ladle, three bowls, bread; a fat ginger cat sitting on a chair stares at the pot. Warm ceiling lamp, evening.",
+      "take": 1
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_voile",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Six small sailing dinghies with their sails down pulled up on a sandy beach on the island of Noirmoutier, a boat trailer, white beach huts far away, bright April afternoon, nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "p9_chat",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A very big fat ginger cat standing in the middle of a narrow flat corridor at night, lit by a ceiling lamp, a foam ball in front of it, a rug all crooked behind it, the cat looks proud.",
+      "take": 1
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "portrait_dany",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 44, stocky, weathered red cheeks, thick black moustache, receding curly black hair, friendly dark eyes with crow's feet. In front of an open garage door in daylight, taken by a neighbour. Blue mechanic's overalls with grease stains.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "portrait_thibaud",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 36, sailing instructor, tanned with sunburnt nose, light brown wavy hair bleached by salt, short beard, green eyes, a slightly sad smile. On a beach with wind in his hair, taken from slightly below. Red technical windbreaker with no logo.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "portrait_gildas",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 58, oyster farmer, deeply wrinkled weathered face, white stubble, pale blue eyes, heavy eyebrows, stern but not mean. In front of a tarred wooden hut, grey light. Navy wool cap and thick dark green jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "portrait_sabine",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 52, elegant and warm, neat short grey bob, fine glasses with a thin metal frame, light make-up, kind brown eyes, a motherly smile. In a bright office with a plant behind her, taken by an employee during a small office party. Beige cardigan over a white blouse, a simple necklace.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_009",
+      "number": "009",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 34, a car loss adjuster, long dark brown hair in a messy braid, freckles, hazel eyes, a gap between her front teeth, laughing. On a windy harbour, taken by a friend, head and shoulders only. Green parka.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
     }
   ]
 }
