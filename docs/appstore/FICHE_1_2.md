@@ -87,6 +87,7 @@ Celles de la 1.1, en remplaçant la dernière phrase par : `The game is availabl
 ## Envoi
 
 - Build TestFlight : 1.2.0 (44.1), accepté par Apple le 27/12/2026.
+- Envoi à la validation d'Apple : 27/12/2026, sortie automatique après validation.
 
 ## Le jour de la sortie de la 1.2
 
