@@ -98,6 +98,10 @@ jobs:
             done
           fi
           echo "Scope: $SCOPE"
+          SCOPE="$SCOPE -test-iterations 3"
+          ( while true; do
+              echo "$(date +%T) load $(sysctl -n vm.loadavg) | game $(ps -Ao %cpu,rss,comm | grep 'Screenshot.app/Screenshot$' | awk '{print $1"% "int($2/1024)"MB"}' | head -1) | top $(ps -Aro %cpu,comm | sed -n 2,4p | awk '{n=split($2,a,"/"); print $1"% "a[n]}' | tr '\n' ' ')"
+              sleep 4; done > "$RUNNER_TEMP/load.txt" ) &
           xcodebuild test \
             -project Screenshot.xcodeproj -scheme Screenshot -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" \
@@ -141,6 +145,8 @@ jobs:
           # What the test was doing just before each failure.
           grep -B 45 "error: -" "$RUNNER_TEMP/uitests.log" | cut -c1-220 > "$OUT/failures.txt" || true
           echo "commit ${{ github.sha }}" >> "$OUT/results.txt"
+          cp "$RUNNER_TEMP/load.txt" "$OUT/load.txt" || true
+          grep -E '^ +t = |^Test Case' "$RUNNER_TEMP/uitests.log" | cut -c1-140 > "$OUT/steps.log" || true
           cd "$OUT"
           SHOTS="ci/ui-${GITHUB_REF_NAME//\//-}"
           git init -q -b "$SHOTS"
