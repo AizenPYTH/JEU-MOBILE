@@ -1,0 +1,31 @@
+objc[20452]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1063c4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x103374398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testAlibiModeFirstCheck]' passed (110.558 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testChallengeLevelsAndReplay]' passed (299.682 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testConfrontation]' passed (225.371 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testDailyChallenge]' passed (107.163 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testEnglish]' passed (150.738 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone]' passed (535.527 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testFirstLaunchToTheBureau]' passed (251.249 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testGlobalSearchAcrossApps]' passed (68.801 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testInteractiveMap]' passed (57.182 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testLivingPhone]' passed (238.255 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testLockedNotesCode]' passed (43.407 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly]' passed (301.319 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPicturesOfTheFirstCase]' passed (120.696 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:866: error: -[ScreenshotUITests.MainFlowTests testPlaceReminder] : XCTAssertTrue failed - Le chrono attend pendant le rappel : 473 s avant, 463 s après
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' failed (89.742 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testQuitAndResume]' passed (147.640 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer]' passed (55.137 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testResumeAfterQuittingTheApp]' passed (156.348 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testScrollStartsOnItems]' passed (67.731 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testSettingsRelaxedTime]' passed (89.598 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryFirstChapter]' passed (265.097 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryWithACaseAlreadySolved]' passed (89.261 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testThanksAfterTheLastInvestigation]' passed (101.239 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTimeUpWrongConclusionThenRetry]' passed (281.908 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTwoPhones]' passed (44.956 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testVoiceMessageAndRelative]' passed (107.980 seconds).
+	 Executed 25 tests, with 1 failure (0 unexpected) in 4006.582 (4006.613) seconds
+	 Executed 25 tests, with 1 failure (0 unexpected) in 4006.582 (4006.614) seconds
+	 Executed 25 tests, with 1 failure (0 unexpected) in 4006.582 (4006.615) seconds
+commit d9d5595d87b234284c2d5dfc9d921d66dec8e569

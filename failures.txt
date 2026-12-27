@@ -1,0 +1,46 @@
+    t =    42.27s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    42.27s         Checking existence of `"phone.recall" Any`
+    t =    42.50s Find the "phone.recall" Any
+    t =    42.98s Find the "phone.recall" Button
+    t =    44.18s Checking `Expect predicate `hittable == 1` for object "phone.recall" Button`
+    t =    44.18s     Find the "phone.recall" Button
+    t =    45.50s Tap "phone.recall" Button
+    t =    45.50s     Wait for com.aizenpyth.screenshot to idle
+    t =    45.50s     Find the "phone.recall" Button
+    t =    45.54s     Check for interrupting elements affecting "phone.recall" Button
+    t =    45.62s     Synthesize event
+    t =    45.95s     Wait for com.aizenpyth.screenshot to idle
+    t =    46.35s Waiting 4.0s for "notebook.dossierClose" Any to exist
+    t =    47.40s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    47.40s         Checking existence of `"notebook.dossierClose" Any`
+    t =    50.61s         Capturing element debug description
+    t =    50.61s     Checking existence of `"notebook.dossierClose" Any`
+    t =    60.91s Waiting 6.0s for "notebook.dossierClose" Any to exist
+    t =    61.93s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    61.93s         Checking existence of `"notebook.dossierClose" Any`
+    t =    68.86s Added attachment named '76-rappel-ouvert'
+    t =    68.86s Checking existence of `"brief.recall" Any`
+    t =    69.20s Get number of matches for: Elements matching predicate 'label CONTAINS "Marseille"'
+    t =    69.34s Swipe up Target Application 'com.aizenpyth.screenshot'
+    t =    69.34s     Wait for com.aizenpyth.screenshot to idle
+    t =    69.35s     Find the Target Application 'com.aizenpyth.screenshot'
+    t =    69.41s     Check for interrupting elements affecting "Conclude" Application
+    t =    69.48s     Synthesize event
+    t =    69.93s     Wait for com.aizenpyth.screenshot to idle
+    t =    71.89s Added attachment named '77-rappel-lieux'
+    t =    71.89s Tap "notebook.dossierClose" Any
+    t =    71.89s     Wait for com.aizenpyth.screenshot to idle
+    t =    72.02s     Find the "notebook.dossierClose" Any
+    t =    73.19s     Check for interrupting elements affecting "notebook.dossierClose" Button
+    t =    73.74s     Synthesize event
+    t =    73.81s         Scroll element to visible
+    t =    73.82s         Find the "notebook.dossierClose" Button
+    t =    76.37s         Computed hit point {348, 89} after scrolling to visible
+    t =    76.66s     Wait for com.aizenpyth.screenshot to idle
+    t =    77.02s Waiting 4.0s for "notebook.dossierClose" Any to not exist
+    t =    78.05s     Checking `Expect predicate `existsNoRetry == 0` for object "notebook.dossierClose" Any`
+    t =    78.06s         Checking existence of `"notebook.dossierClose" Any`
+    t =    81.31s     Checking existence of `"notebook.dossierClose" Any`
+    t =    86.88s Find the "phone.timer" Any
+    t =    87.94s Find the "phone.timer" Other
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:866: error: -[ScreenshotUITests.MainFlowTests testPlaceReminder] : XCTAssertTrue failed - Le chrono attend pendant le rappel : 473 s avant, 4
