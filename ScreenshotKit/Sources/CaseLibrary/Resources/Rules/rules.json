@@ -29,6 +29,10 @@
   },
   "challenges": [
     {
+      "challenge": "calm",
+      "durationFactor": 1
+    },
+    {
       "challenge": "investigator",
       "durationFactor": 1.875
     },

@@ -43,7 +43,9 @@ private extension DailyPiece.Kind {
 /// The folder of the « Défi » tab: « L'AFFAIRE DU JOUR », today's title, the days in a row, one button.
 struct DailyFolder: View {
     let today: DailyToday
-    let onOpen: () -> Void
+    /// The days of the last week not finished, the most recent first.
+    let missed: [DailyToday]
+    let onOpen: (DailyToday) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -69,12 +71,59 @@ struct DailyFolder: View {
                 .foregroundStyle(Trace.Colors.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Button(L10n.t(today.play.isOver ? "daily.again" : "daily.open"), action: onOpen)
+            Button(L10n.t(today.play.isOver ? "daily.again" : "daily.open")) { onOpen(today) }
                 .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true))
                 .accessibilityIdentifier("daily.open")
+            if !missed.isEmpty { earlierDays }
         }
         .frame(minHeight: 280, alignment: .top)
         .folderBody()
+        .accessibilityElement(children: .contain)
+    }
+
+    /// « Les jours d'avant »: a line for each challenge of the last week still to play.
+    private var earlierDays: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L10n.t("daily.late.title"))
+                .fieldLabel(Trace.Colors.ink)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                ForEach(missed, id: \.day) { item in
+                    Button { onOpen(item) } label: {
+                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(DailyDay.name(item.day) + " · " + item.challenge.format.title.capitalizedFirst)
+                                    .font(Trace.Fonts.caption)
+                                    .foregroundStyle(Trace.Colors.ink2)
+                                Text(item.challenge.title)
+                                    .font(Trace.Fonts.button)
+                                    .foregroundStyle(Trace.Colors.ink)
+                            }
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Trace.Colors.ink2)
+                                .accessibilityHidden(true)
+                        }
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, minHeight: Trace.Height.hit, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressableStyle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityIdentifier("daily.late.\(today.day.index - item.day.index)")
+                    if item.day != missed.last?.day {
+                        Rectangle().fill(Trace.Colors.ink.opacity(0.2)).frame(height: 1).accessibilityHidden(true)
+                    }
+                }
+            }
+            .padding(.horizontal, 14)
+            .paper(Trace.Colors.paperCard)
+        }
+        .padding(.top, 8)
         .accessibilityElement(children: .contain)
     }
 
@@ -154,7 +203,8 @@ struct DailyView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(L10n.f("daily.kicker", today.number)).fieldLabel(Trace.Colors.ivory2)
+            Text(today.isLate ? L10n.f("daily.late.kicker", DailyDay.name(today.day), today.number) : L10n.f("daily.kicker", today.number))
+                .fieldLabel(Trace.Colors.ivory2)
             Text(challenge.title)
                 .font(Trace.Fonts.title)
                 .foregroundStyle(Trace.Colors.ivory)
@@ -257,7 +307,7 @@ struct DailyView: View {
 
     private func submit() {
         guard today.play.answer(current, to: challenge) else { return }
-        today.streak = DailyStore.record(today.play)
+        today.streak = DailyStore.record(today)
         if play.isOver {
             AudioDirector.shared.play(.stamp)
             if play.solved { Haptics.success() } else { Haptics.selection() }
@@ -334,15 +384,16 @@ struct DailyView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("daily.explanation")
             }
-            if today.streak > 1 {
-                Text(L10n.f("daily.streak", today.streak)).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ink2)
+            if today.isLate {
+                Text(L10n.t("daily.late.note")).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                if today.streak > 1 {
+                    Text(L10n.f("daily.streak", today.streak)).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ink2)
+                }
+                Text(L10n.t("daily.tomorrow")).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.ink2)
             }
-            Text(L10n.t("daily.tomorrow")).font(Trace.Fonts.callout).foregroundStyle(Trace.Colors.ink2)
-            ShareLink(item: DailyShare.text(today)) {
-                Label(L10n.t("share.button"), systemImage: "square.and.arrow.up")
-            }
-            .buttonStyle(CTAButtonStyle(onPaper: true))
-            .accessibilityIdentifier("daily.share")
+            ShareButton(content: DailyShare.content(today), style: CTAButtonStyle(onPaper: true), identifier: "daily.share")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -440,14 +491,34 @@ struct DailyPieceCard: View {
 
 // MARK: - Share
 
-/// Three lines, never the answer.
+/// The title and the number of tries, never the answer.
+@MainActor
 enum DailyShare {
-    static func text(_ today: DailyToday) -> String {
-        let result = today.play.solved ? L10n.f("daily.share.solved", today.play.answers.count) : L10n.t("daily.share.missed")
-        return [L10n.f("daily.share.title", today.number),
-                "\(today.challenge.format.title.capitalizedFirst)\(L10n.english ? ":" : " :") \(L10n.quoted(today.challenge.title))",
-                today.streak > 1 ? result + " · " + L10n.f("daily.streak", today.streak) : result]
-            .joined(separator: "\n")
+    static func content(_ today: DailyToday) -> ShareContent {
+        let solved = today.play.solved
+        let result = solved ? L10n.f("daily.share.solved", today.play.answers.count) : L10n.t("daily.share.missed")
+        let streak = today.streak > 1 ? [L10n.f("daily.streak", today.streak)] : []
+        return ShareContent(kicker: L10n.f("daily.kicker", today.number), title: today.challenge.title,
+                            stamp: L10n.t(solved ? "daily.stamp.solved" : "daily.stamp.explained"), solved: solved,
+                            mark: solved ? "\(today.play.answers.count)/\(DailyPlay.tries)" : "—",
+                            lines: [result] + streak,
+                            question: L10n.t("daily.share.question"),
+                            message: [L10n.f("daily.share.title", today.number), result, L10n.t("daily.share.question")]
+                                .joined(separator: "\n"))
+    }
+}
+
+// MARK: - Days
+
+/// « Hier », « Vendredi »: a day of the last week, from today.
+@MainActor
+enum DailyDay {
+    static func name(_ day: DayStamp) -> String {
+        if let today = DailyStore.today()?.day, today.previous == day { return L10n.t("daily.yesterday") }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: L10n.english ? "en" : "fr")
+        // Foundation counts from Sunday, `DayStamp` from Monday.
+        return formatter.standaloneWeekdaySymbols[(day.weekday + 1) % 7].capitalizedFirst
     }
 }
 #endif

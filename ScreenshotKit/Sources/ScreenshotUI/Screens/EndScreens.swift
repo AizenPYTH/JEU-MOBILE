@@ -770,7 +770,8 @@ struct ResultView: View {
                 .padding(.bottom, Trace.Spacing.xs)
                 .accessibilityAddTraits(.isHeader)
             DottedLedgerRow(label: L10n.t("result.timeChosen"), value: TimeText.chosen(caseFile.durationSeconds, level))
-            DottedLedgerRow(label: L10n.t("result.timeLeft"), value: PhoneFormat.countdown(Double(verdict.remainingSeconds)))
+            DottedLedgerRow(label: L10n.t(verdict.isTimed ? "result.timeLeft" : "result.timeSpent"),
+                            value: PhoneFormat.countdown(Double(verdict.isTimed ? verdict.remainingSeconds : verdict.elapsedSeconds)))
             DottedLedgerRow(label: L10n.t("result.piecesUsed"), value: "\(verdict.pinnedCount)")
             DottedLedgerRow(label: L10n.t("result.cluesFound"), value: "\(verdict.foundCount)/\(verdict.totalCount)")
             DottedLedgerRow(label: L10n.t("result.cluesMissed"), value: "\(missed)",
@@ -943,7 +944,7 @@ struct ResultView: View {
                     .buttonStyle(CTAButtonStyle())
                     .accessibilityIdentifier("result.file")
                 ShareResultLink(title: caseFile.title, verdict: verdict,
-                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds,
+                                timeUsed: verdict.elapsedSeconds,
                                 timeChosen: caseFile.durationSeconds)
             } else if revealed {
                 // The solution was read: the case can only be filed (unsolved), not replayed at once.
@@ -953,7 +954,7 @@ struct ResultView: View {
             } else {
                 Button(L10n.t("result.retry"), action: onRetry)
                     .buttonStyle(CTAButtonStyle())
-                    .accessibilityHint(Text(L10n.t("result.replayHint")))
+                    .accessibilityHint(Text(L10n.t(verdict.isTimed ? "result.replayHint" : "result.replayHintCalm")))
                     .accessibilityIdentifier("result.retry")
                 Button(L10n.t("result.fileShort")) { file(.fileAnyway) }
                     .buttonStyle(TextLinkStyle())
@@ -985,8 +986,8 @@ struct ResultView: View {
     }
 }
 
-/// « Partager mon résultat »: a short text (the case's title, the time, the mark) for the system's
-/// share sheet. Never the culprit, never a clue.
+/// « Défier un ami »: the case's title, the time, the mark, as a picture and a few words with the
+/// App Store page. Never the culprit, never a clue.
 struct ShareResultLink: View {
     let title: String
     let verdict: Verdict
@@ -994,20 +995,24 @@ struct ShareResultLink: View {
     /// The whole time the player gave themselves: a result says little without it.
     let timeChosen: Int
 
-    private var text: String {
-        let line = L10n.f("share.text", title.capitalizedFirst, PhoneFormat.countdown(Double(max(0, timeUsed))),
-                          PhoneFormat.countdown(Double(timeChosen)), verdict.score)
-        guard let outcome = verdict.confrontation else { return line }
-        return line + "\n" + L10n.f("share.confrontation", outcome.stamp)
+    private var content: ShareContent {
+        let time = verdict.isTimed
+            ? L10n.f("share.time", PhoneFormat.countdown(Double(max(0, timeUsed))), PhoneFormat.countdown(Double(timeChosen)))
+            : L10n.t("time.none")
+        let confrontation = verdict.confrontation.map { L10n.f("share.confrontation", $0.stamp.capitalizedFirst) }
+        return ShareContent(kicker: L10n.t("share.filed"), title: title.capitalizedFirst,
+                            stamp: L10n.t("stamp.solved"), solved: true,
+                            mark: "\(verdict.score)/100",
+                            lines: [time] + [confrontation].compactMap { $0 },
+                            question: L10n.t("share.question"),
+                            message: verdict.isTimed
+                                ? L10n.f("share.text", title.capitalizedFirst, time, verdict.score)
+                                : L10n.f("share.textCalm", title.capitalizedFirst, verdict.score))
     }
 
     var body: some View {
-        ShareLink(item: text) {
-            Label(L10n.t("share.button"), systemImage: "square.and.arrow.up")
-        }
-        .buttonStyle(TextLinkStyle())
-        .frame(maxWidth: .infinity)
-        .accessibilityIdentifier("result.share")
+        ShareButton(content: content, style: TextLinkStyle(), identifier: "result.share")
+            .frame(maxWidth: .infinity)
     }
 }
 

@@ -500,7 +500,7 @@ struct TrashView: View {
         let game = session.game
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.s4) {
-                Label(L10n.t("trash.footer"), systemImage: "info.circle")
+                Label(L10n.t(session.isTimed ? "trash.footer" : "trash.footerCalm"), systemImage: "info.circle")
                     .font(Theme.Fonts.callout)
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .padding(.top, Theme.Spacing.s4)

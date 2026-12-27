@@ -8,7 +8,12 @@ struct SavedInvestigation: Codable {
     var snapshot: InvestigationSnapshot
     var path: [PhoneRoute]
 
-    var remainingSeconds: Double {
+    /// nil: investigated without a countdown.
+    var timeLeft: Double? {
+        (snapshot.challenge ?? .detective).isTimed ? remainingSeconds : nil
+    }
+
+    private var remainingSeconds: Double {
         max(0, Double(snapshot.durationSeconds) - snapshot.activeSeconds - snapshot.penaltySeconds)
     }
 }

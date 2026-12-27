@@ -85,7 +85,8 @@ struct AlibiBriefingView: View {
     let onResume: () -> Void
     let onClose: () -> Void
 
-    @State private var level: Challenge = .detective
+    @State private var level: Challenge = Preferences.level(among: [.calm, .investigator, .detective])
+    @State private var askingPace = false
 
     private var person: Contact? { AlibiText.person(of: caseFile) }
 
@@ -106,6 +107,18 @@ struct AlibiBriefingView: View {
             footer
         }
         .background(Trace.Colors.bar.ignoresSafeArea())
+        .sheet(isPresented: $askingPace) {
+            PaceSheet(seconds: durations[.detective] ?? caseFile.durationSeconds) { chosen in
+                askingPace = false
+                level = chosen
+                launch()
+            }
+        }
+    }
+
+    private func launch() {
+        Preferences.pace = level
+        onStart(level)
     }
 
     /// « ‹ Bureau » in ink on the folder, and the OUVERT code stamp (as on the case file, 02).
@@ -282,12 +295,12 @@ struct AlibiBriefingView: View {
                     Button(L10n.t("home.resume"), action: onResume)
                         .accessibilityIdentifier("alibi.briefingResume")
                 } else {
-                    Button(L10n.t("alibi.start")) { onStart(level) }
+                    Button(L10n.t("alibi.start")) { if Preferences.pace == nil { askingPace = true } else { launch() } }
                         .accessibilityIdentifier("alibi.briefingStart")
                 }
             }
             .buttonStyle(CTAButtonStyle(kind: .primary))
-            Text(L10n.f("alibi.time", PhoneFormat.countdown(Double(durations[level] ?? caseFile.durationSeconds))))
+            Text(level.isTimed ? L10n.f("alibi.time", TimeText.of(level, durations[level] ?? caseFile.durationSeconds)) : L10n.t("time.none"))
                 .font(Trace.Fonts.data)
                 .foregroundStyle(Trace.Colors.ivory2)
         }
@@ -607,7 +620,7 @@ struct AlibiResultView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: Trace.Spacing.m) {
-                Text(L10n.t("alibi.wrong"))
+                Text(L10n.t(verdict.isTimed ? "alibi.wrong" : "alibi.wrongCalm"))
                     .font(Trace.Fonts.body)
                     .foregroundStyle(Trace.Colors.ink2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -654,7 +667,8 @@ struct AlibiResultView: View {
     private var figures: some View {
         VStack(spacing: 0) {
             PaperworkLedgerLine(label: L10n.t("result.timeChosen"), value: TimeText.chosen(caseFile.durationSeconds, level))
-            PaperworkLedgerLine(label: L10n.t("result.timeLeft"), value: PhoneFormat.countdown(Double(verdict.remainingSeconds)))
+            PaperworkLedgerLine(label: L10n.t(verdict.isTimed ? "result.timeLeft" : "result.timeSpent"),
+                                value: PhoneFormat.countdown(Double(verdict.isTimed ? verdict.remainingSeconds : verdict.elapsedSeconds)))
             PaperworkLedgerLine(label: L10n.t("result.colHints"), value: "\(verdict.hintsUsed)")
             HStack(alignment: .lastTextBaseline, spacing: 6) {
                 Text(L10n.t("result.finalMark"))
@@ -695,7 +709,7 @@ struct AlibiResultView: View {
                     .buttonStyle(CTAButtonStyle(kind: .primary))
                     .accessibilityIdentifier("result.file")
                 ShareResultLink(title: caseFile.title, verdict: verdict,
-                                timeUsed: caseFile.durationSeconds - verdict.remainingSeconds,
+                                timeUsed: verdict.elapsedSeconds,
                                 timeChosen: caseFile.durationSeconds)
             } else {
                 Button(L10n.t("alibi.retry"), action: onRetry)

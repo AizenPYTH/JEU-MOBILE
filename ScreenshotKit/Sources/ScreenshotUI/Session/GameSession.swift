@@ -119,7 +119,12 @@ final class GameSession {
         case normal, low, critical
     }
 
+    /// nil: investigated without a countdown.
+    var timeLeft: Double? { isTimed ? remainingSeconds : nil }
+    var isTimed: Bool { investigation.isTimed }
+
     var timerLevel: TimerLevel {
+        guard isTimed else { return .normal }
         if remainingSeconds <= Double(rules.criticalTimeSeconds) { return .critical }
         if remainingSeconds <= Double(rules.lowTimeWarningSeconds) { return .low }
         return .normal
@@ -162,7 +167,7 @@ final class GameSession {
         self.path = path
         self.onFinish = onFinish
         self.coach = TutorialCoach(caseNumber: investigation.caseFile.number)
-        coach.remaining = { [weak self] in self?.remainingSeconds ?? 0 }
+        coach.remaining = { [weak self] in self.map { $0.timeLeft ?? .infinity } ?? 0 }
     }
 
     /// The engine. Reading it through this property subscribes the view to `revision`.
@@ -315,7 +320,7 @@ final class GameSession {
 
     /// Under 01:00, a discreet tick each second; under 00:10, a light haptic too (§F-05).
     private func announceCriticalSecond() {
-        guard phase == .investigating, remainingSeconds > 0, remainingSeconds <= 60 else { return }
+        guard isTimed, phase == .investigating, remainingSeconds > 0, remainingSeconds <= 60 else { return }
         let second = Int(remainingSeconds.rounded(.up))
         guard second != lastTickSecond else { return }
         lastTickSecond = second
@@ -326,7 +331,7 @@ final class GameSession {
     /// VoiceOver hears the time left each minute, then at 30 s and at 10 s (§9).
     private func announceTimeForVoiceOver() {
         #if canImport(UIKit)
-        guard UIAccessibility.isVoiceOverRunning, phase == .investigating, !isPaused else { return }
+        guard UIAccessibility.isVoiceOverRunning, isTimed, phase == .investigating, !isPaused else { return }
         let second = Int(remainingSeconds.rounded(.up))
         let mark: Int
         if second > 30 && second % 60 == 0 { mark = second } else if second == 30 || second == 10 { mark = second } else { return }

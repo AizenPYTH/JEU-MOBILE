@@ -101,7 +101,7 @@ struct InvestigationView: View {
             }
 
             if scenePhase != .active {
-                PauseOverlay()
+                PauseOverlay(isTimed: session.isTimed)
                     .zIndex(3)
             }
         }
@@ -111,7 +111,7 @@ struct InvestigationView: View {
         .defersSystemGestures(on: .bottom)
         .sheet(isPresented: pauseBinding) {
             PaperConfirmSheet(title: L10n.t("pause.ask.title"),
-                              message: L10n.t("pause.ask.message"),
+                              message: L10n.t(session.isTimed ? "pause.ask.message" : "pause.ask.messageCalm"),
                               confirm: L10n.t("pause.ask.confirm"),
                               confirmID: "pause.confirm",
                               cancel: L10n.t("pause.ask.cancel"),
@@ -519,7 +519,7 @@ struct InvestigationRim: View {
     /// action just cost sits on its corner, on a small paper tag.
     private func timerLabel(file: String, filed: Int) -> some View {
         VStack(spacing: 1) {
-            BarTimer(remaining: session.remainingSeconds, level: session.timerLevel, paused: session.isPaused)
+            BarTimer(remaining: session.timeLeft, level: session.timerLevel, paused: session.isPaused)
             Text(session.isPaused ? L10n.t("timer.paused") : Self.shortCount(shown))
                 .font(Trace.Fonts.caption)
                 .foregroundStyle(celebrating && !session.isPaused ? Trace.Colors.red : Trace.Colors.ink2)
@@ -621,22 +621,25 @@ private struct RimEdge: View {
 /// 00:10 (colour change in 300 ms, never blinking). VoiceOver: « Temps restant : … » (+ « En
 /// pause »), the digits as its value (UI tests).
 struct BarTimer: View {
-    let remaining: Double
+    /// nil: no countdown (« Sans chrono »).
+    let remaining: Double?
     let level: GameSession.TimerLevel
     let paused: Bool
 
     var body: some View {
-        Text(PhoneFormat.countdown(remaining))
-            .font(Trace.Fonts.dataLarge)
+        Text(shown)
+            .font(remaining == nil ? Trace.Fonts.data : Trace.Fonts.dataLarge)
             .monospacedDigit()
             .foregroundStyle(color)
             .opacity(paused ? 0.6 : 1)
             .animation(.easeInOut(duration: 0.3), value: level)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(accessibilityText))
-            .accessibilityValue(Text(PhoneFormat.countdown(remaining)))
+            .accessibilityValue(Text(shown))
             .accessibilityIdentifier("phone.timer")
     }
+
+    private var shown: String { remaining.map(PhoneFormat.countdown) ?? L10n.t("time.none") }
 
     private var color: Color {
         switch level {
@@ -648,7 +651,7 @@ struct BarTimer: View {
 
     /// « Temps restant : 4 minutes et 12 secondes » (+ « En pause »).
     private var accessibilityText: String {
-        let spoken = L10n.f("a11y.timer", SpokenDuration.text(remaining))
+        let spoken = remaining.map { L10n.f("a11y.timer", SpokenDuration.text($0)) } ?? L10n.t("a11y.noTimer")
         return paused ? spoken + ". " + L10n.t("timer.paused") : spoken
     }
 }
@@ -658,6 +661,8 @@ struct BarTimer: View {
 /// « Enquête en pause »: the app went to the background. A yellow post-it « EN PAUSE », taped on
 /// the desk (it hides the phone in the app switcher).
 struct PauseOverlay: View {
+    let isTimed: Bool
+
     var body: some View {
         ZStack {
             TraceDesk()
@@ -667,7 +672,7 @@ struct PauseOverlay: View {
                     .tracking(2)
                     .textCase(.uppercase)
                     .foregroundStyle(Trace.Colors.ink)
-                Text(L10n.t("pause.stopped"))
+                Text(L10n.t(isTimed ? "pause.stopped" : "pause.stoppedCalm"))
                     .font(Trace.Fonts.callout)
                     .foregroundStyle(Trace.Colors.ink2)
                     .fixedSize(horizontal: false, vertical: true)

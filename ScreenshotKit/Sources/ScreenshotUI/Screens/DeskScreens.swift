@@ -231,7 +231,8 @@ struct StoryDeskSummary {
 /// The state of a case on a folder, a stub or a sheet.
 enum CaseCardState: Equatable {
     case new
-    case open(remaining: Double, pieces: Int)
+    /// `remaining` is nil when the case is investigated without a countdown.
+    case open(remaining: Double?, pieces: Int)
     case solved
     case unsolved
 
@@ -255,7 +256,7 @@ enum CaseCardState: Equatable {
     }
 
     static func of(_ file: CaseFile, progress: CaseProgress?, saved: SavedInvestigation?) -> CaseCardState {
-        if let saved { return .open(remaining: saved.remainingSeconds, pieces: saved.snapshot.notebook.count) }
+        if let saved { return .open(remaining: saved.timeLeft, pieces: saved.snapshot.notebook.count) }
         guard let progress, progress.plays > 0 else { return .new }
         return progress.solved ? .solved : .unsolved
     }
@@ -377,7 +378,9 @@ struct BureauView: View {
     let story: StoryDeskSummary
     /// « L'affaire du jour »; without it, no « Défi » tab.
     var daily: DailyToday? = nil
-    var onDaily: () -> Void = {}
+    /// The challenges of the last week still to play.
+    var missedDaily: [DailyToday] = []
+    var onDaily: (DailyToday) -> Void = { _ in }
     let onOpen: (CaseFile) -> Void
     let onResume: () -> Void
     let onReport: (CaseFile) -> Void
@@ -508,7 +511,7 @@ struct BureauView: View {
             investigationsFolder
         case .daily:
             if let daily {
-                DailyFolder(today: daily, onOpen: onDaily)
+                DailyFolder(today: daily, missed: missedDaily, onOpen: onDaily)
             }
         case .alibi:
             AlibiFolder(cases: alibiCases, progress: progress, inProgressID: alibiInProgressID,
@@ -542,7 +545,7 @@ struct BureauView: View {
             let returning = justFiled == file.id && !still
             CaseFolder(file: file,
                        state: state(of: file),
-                       durationSeconds: durations[file.id] ?? file.durationSeconds,
+                       durationSeconds: durations[file.id],
                        report: ProgressStore.reportAttempt(of: file.id, in: attempts),
                        stamp: stamp(for: file),
                        onOpen: { onOpen(file) },
@@ -632,7 +635,8 @@ struct CaseFolder: View {
 
     let file: CaseFile
     let state: CaseCardState
-    let durationSeconds: Int
+    /// nil: the player investigates without a countdown.
+    let durationSeconds: Int?
     /// The attempt a played case's data comes from (its last solved one, else its last one).
     var report: Attempt? = nil
     var stamp: Stamp = .none
@@ -737,7 +741,7 @@ struct CaseFolder: View {
                 PaperDifficulty(level: facts.rating)
             }
             slipLine(timeLabel) {
-                Text(PhoneFormat.countdown(timeValue))
+                Text(timeValue.map(PhoneFormat.countdown) ?? L10n.t("time.none"))
                     .font(Trace.Fonts.data)
                     .foregroundStyle(Trace.Colors.ink)
             }
@@ -769,13 +773,13 @@ struct CaseFolder: View {
     }
 
     private var timeLabel: String {
-        if case .open = state { return L10n.t("result.timeLeft") }
+        if case .open(let remaining, _) = state, remaining != nil { return L10n.t("result.timeLeft") }
         return L10n.t("desk.duration")
     }
 
-    private var timeValue: Double {
+    private var timeValue: Double? {
         if case .open(let remaining, _) = state { return remaining }
-        return Double(durationSeconds)
+        return durationSeconds.map(Double.init)
     }
 
     /// Pieces filed (in progress) or found (played) over the case's counted pieces.
@@ -807,7 +811,7 @@ struct CaseFolder: View {
                 .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true))
                 .accessibilityIdentifier("home.start")
         case .open(let remaining, let pieces):
-            let title = L10n.f("desk.resumeTime", PhoneFormat.countdown(remaining))
+            let title = TimeText.with("desk.resumeTime", plain: "home.resume", left: remaining)
             Button(title, action: onResume)
                 .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true))
                 .accessibilityLabel(Text(verbatim: "\(title), \(L10n.f("dossier.piecesCount", pieces))"))

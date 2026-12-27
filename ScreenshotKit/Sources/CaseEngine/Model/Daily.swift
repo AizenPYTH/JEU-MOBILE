@@ -132,6 +132,16 @@ public enum DailyStreak {
     }
 }
 
+public enum DailyCatchUp {
+    /// With today, a whole week.
+    public static let daysBack = 6
+
+    /// The days just before today whose challenge is not finished, the most recent first.
+    public static func days(finished: Set<DayStamp>, today: DayStamp) -> [DayStamp] {
+        (1...daysBack).map { DayStamp(index: today.index - $0) }.filter { !finished.contains($0) }
+    }
+}
+
 public enum DailyValidator {
     public static func validate(_ catalog: DailyCatalog) -> [String] {
         var issues: [String] = []

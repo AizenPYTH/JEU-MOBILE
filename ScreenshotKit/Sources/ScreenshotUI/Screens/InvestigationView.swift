@@ -140,7 +140,7 @@ struct NotebookView: View {
             HStack(alignment: .center) {
                 BackLink(title: L10n.t("carnet.back"), identifier: "notebook.close", action: onBack)
                 Spacer(minLength: 8)
-                NotebookTimer(session: session)
+                if session.isTimed { NotebookTimer(session: session) }
             }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .center, spacing: 12) {
@@ -1647,7 +1647,7 @@ struct SuspectFileView: View {
             }
             .padding(.horizontal, 16)
             .background(PaperCardBackground(shadow: Trace.Shadow.print))
-            if onOpenInPhone != nil {
+            if onOpenInPhone != nil, session.isTimed {
                 Text(L10n.t("suspect.shortcutHelp"))
                     .font(Trace.Fonts.caption)
                     .foregroundStyle(Trace.Colors.ink2)

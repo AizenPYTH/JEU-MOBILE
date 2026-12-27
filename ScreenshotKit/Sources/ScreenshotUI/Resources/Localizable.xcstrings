@@ -178,6 +178,23 @@
         }
       }
     },
+    "a11y.noTimer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investigation without a timer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enquête sans chrono"
+          }
+        }
+      }
+    },
     "a11y.openContact": {
       "extractionState": "manual",
       "localizations": {
@@ -208,6 +225,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chrono en pause. Touchez pour reprendre l'enquête."
+          }
+        }
+      }
+    },
+    "a11y.resumeCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investigation paused. Tap to resume."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enquête en pause. Touchez pour la reprendre."
           }
         }
       }
@@ -1092,6 +1126,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre verdict ne tient pas face aux traces du téléphone. Reprenez la vérification : le chrono repart plein, vos pièces restent au dossier."
+          }
+        }
+      }
+    },
+    "alibi.wrongCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your verdict does not stand against the phone's traces. Check again: your evidence stays in the file."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre verdict ne tient pas face aux traces du téléphone. Reprenez la vérification : vos pièces restent au dossier."
           }
         }
       }
@@ -3443,6 +3494,40 @@
         }
       }
     },
+    "challenge.calm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquille"
+          }
+        }
+      }
+    },
+    "challenge.calmPitch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer. Nothing is rushed, nothing costs time."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans chrono. Rien ne presse, rien ne coûte de temps."
+          }
+        }
+      }
+    },
     "challenge.detective": {
       "extractionState": "manual",
       "localizations": {
@@ -3534,13 +3619,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To take your time and discover the case."
+            "value": "A generous timer, to discover the case."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour prendre son temps et découvrir l'affaire."
+            "value": "Un chrono large, pour découvrir l'affaire."
           }
         }
       }
@@ -3926,6 +4011,23 @@
         }
       }
     },
+    "confront.explainCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three statements: answer each one with an exhibit from your Notebook, or let it go."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois déclarations : à chacune, posez une pièce de votre Carnet, ou laissez passer."
+          }
+        }
+      }
+    },
     "confront.full": {
       "extractionState": "manual",
       "localizations": {
@@ -4024,6 +4126,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revenir au dossier · %@"
+          }
+        }
+      }
+    },
+    "confront.returnCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the case file"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir au dossier"
           }
         }
       }
@@ -4674,6 +4793,57 @@
         }
       }
     },
+    "daily.late.kicker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · no. %2$ld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · n° %2$ld"
+          }
+        }
+      }
+    },
+    "daily.late.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case caught up. The streak only counts cases played on their own day."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affaire rattrapée. La série compte seulement les affaires jouées le jour même."
+          }
+        }
+      }
+    },
+    "daily.late.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier days"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les jours d'avant"
+          }
+        }
+      }
+    },
     "daily.lie": {
       "extractionState": "manual",
       "localizations": {
@@ -4806,6 +4976,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elle m'a échappé"
+          }
+        }
+      }
+    },
+    "daily.share.question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many tries will you need?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et vous, en combien d'essais ?"
           }
         }
       }
@@ -4997,6 +5184,23 @@
         }
       }
     },
+    "daily.yesterday": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier"
+          }
+        }
+      }
+    },
     "desk.allClosed": {
       "extractionState": "manual",
       "localizations": {
@@ -5139,13 +5343,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A phone to search, someone responsible to find. Time is short."
+            "value": "A phone to search, someone responsible to find. At your own pace."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un téléphone à fouiller, un responsable à trouver. Le temps est compté."
+            "value": "Un téléphone à fouiller, un responsable à trouver. À votre rythme."
           }
         }
       }
@@ -8717,6 +8921,108 @@
         }
       }
     },
+    "pace.calm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tranquille"
+          }
+        }
+      }
+    },
+    "pace.calmLine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer. Read everything, take your time."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans chrono. Lisez tout, prenez votre temps."
+          }
+        }
+      }
+    },
+    "pace.challenge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Challenge"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défi"
+          }
+        }
+      }
+    },
+    "pace.challengeLine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld minutes. Every move costs seconds."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%ld minutes. Chaque geste coûte des secondes."
+          }
+        }
+      }
+    },
+    "pace.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same story, same evidence. Your choice is remembered, and you can change it before each case."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Même histoire, mêmes preuves. Votre choix est gardé, et vous pouvez en changer avant chaque enquête."
+          }
+        }
+      }
+    },
+    "pace.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you want to investigate?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment voulez-vous enquêter ?"
+          }
+        }
+      }
+    },
     "pause.a11y": {
       "extractionState": "manual",
       "localizations": {
@@ -8785,6 +9091,23 @@
         }
       }
     },
+    "pause.ask.messageCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will pick up exactly where you left off."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous reprendrez exactement où vous en êtes."
+          }
+        }
+      }
+    },
     "pause.ask.title": {
       "extractionState": "manual",
       "localizations": {
@@ -8815,6 +9138,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le chrono est arrêté."
+          }
+        }
+      }
+    },
+    "pause.stoppedCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will pick up where you left off."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous reprendrez où vous en étiez."
           }
         }
       }
@@ -10509,6 +10849,23 @@
         }
       }
     },
+    "reminder.pausedCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is still open on your desk. No rush."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est resté ouvert sur votre bureau. Rien ne presse."
+          }
+        }
+      }
+    },
     "reminder.waiting": {
       "extractionState": "manual",
       "localizations": {
@@ -11087,6 +11444,23 @@
         }
       }
     },
+    "result.replayHintCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your evidence is kept."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos pièces sont gardées."
+          }
+        }
+      }
+    },
     "result.responsible": {
       "extractionState": "manual",
       "localizations": {
@@ -11338,6 +11712,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temps restant"
+          }
+        }
+      }
+    },
+    "result.timeSpent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time spent"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps passé"
           }
         }
       }
@@ -12096,13 +12487,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share my result"
+            "value": "Challenge a friend"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partager mon résultat"
+            "value": "Défier un ami"
           }
         }
       }
@@ -12124,19 +12515,121 @@
         }
       }
     },
+    "share.filed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case closed"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affaire classée"
+          }
+        }
+      }
+    },
+    "share.question": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who would you name?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et vous, qui désigneriez-vous ?"
+          }
+        }
+      }
+    },
+    "share.send": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send the challenge"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer le défi"
+          }
+        }
+      }
+    },
     "share.text": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONCLUDE: ENQUÊTES — I solved “%1$@” in %2$@ out of %3$@, score %4$ld/100. Who would you name?"
+            "value": "I solved “%1$@” in CONCLUDE: ENQUÊTES. Time: %2$@. Score: %3$ld/100. Who would you name?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CONCLUDE : ENQUÊTES — J'ai résolu « %1$@ » en %2$@ sur %3$@, note %4$ld/100. Et vous, qui désigneriez-vous ?"
+            "value": "J'ai résolu « %1$@ » dans CONCLUDE : ENQUÊTES. Temps : %2$@. Note : %3$ld/100. Et vous, qui désigneriez-vous ?"
+          }
+        }
+      }
+    },
+    "share.textCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I solved “%1$@” in CONCLUDE: ENQUÊTES. Score: %2$ld/100. Who would you name?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J'ai résolu « %1$@ » dans CONCLUDE : ENQUÊTES. Note : %2$ld/100. Et vous, qui désigneriez-vous ?"
+          }
+        }
+      }
+    },
+    "share.time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ out of %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sur %2$@"
+          }
+        }
+      }
+    },
+    "share.where": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game is on the App Store, for iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jeu est sur l'App Store, pour iPhone."
           }
         }
       }
@@ -16134,6 +16627,23 @@
         }
       }
     },
+    "time.none": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No timer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans chrono"
+          }
+        }
+      }
+    },
     "time.note": {
       "extractionState": "manual",
       "localizations": {
@@ -16385,6 +16895,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les messages supprimés restent ici 30 jours. Les récupérer prend du temps : choisissez bien."
+          }
+        }
+      }
+    },
+    "trash.footerCalm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted messages stay here for 30 days."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les messages supprimés restent ici 30 jours."
           }
         }
       }

@@ -53,12 +53,13 @@ struct DossierView: View {
     }
 
     private enum Sheet: Identifiable {
-        case report, restart, person(Person)
+        case report, restart, pace, person(Person)
 
         var id: String {
             switch self {
             case .report: "report"
             case .restart: "restart"
+            case .pace: "pace"
             case .person(let p): "person-\(p.id)"
             }
         }
@@ -109,6 +110,12 @@ struct DossierView: View {
                     .presentationCornerRadius(Trace.Radius.sheet)
                     .presentationBackground(Trace.Colors.paper)
                     .presentationDragIndicator(.visible)
+            case .pace:
+                PaceSheet(seconds: durations[.detective] ?? caseFile.durationSeconds) { level in
+                    sheet = nil
+                    selected = level
+                    launch(level)
+                }
             case .report:
                 reportSheet
                     .presentationDetents([.large])
@@ -125,7 +132,7 @@ struct DossierView: View {
                                   cancelID: "intro.restartCancel",
                                   onConfirm: {
                                       sheet = nil
-                                      onStart(selected)
+                                      launch(selected)
                                   },
                                   onCancel: { sheet = nil })
                     .presentationDetents([.medium, .large])
@@ -135,8 +142,8 @@ struct DossierView: View {
         }
         .task {
             guard !appeared else { return }
-            // The normal time by default, always: another one is a choice made here.
-            selected = .detective
+            // The way of investigating last chosen, when this case offers it.
+            selected = Preferences.level(among: unlocked.intersection(offered))
             levelsOpen = attempts.isEmpty && saved == nil
             AudioDirector.shared.play(.folder, volume: 0.45)
             if noMotion {
@@ -269,7 +276,7 @@ struct DossierView: View {
     private var metaLine: String {
         [statusText,
          L10n.t("dossier.difficulty") + " \(facts.rating)/5",
-         PhoneFormat.countdown(Double(seconds))].joined(separator: " · ")
+         TimeText.of(selected, seconds)].joined(separator: " · ")
     }
 
     /// Ouvert, En cours (an investigation is saved) or Classé (the case has been concluded).
@@ -583,7 +590,7 @@ struct DossierView: View {
                         .foregroundStyle(Trace.Colors.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
-                    Text(PhoneFormat.countdown(Double(seconds)))
+                    Text(TimeText.of(selected, seconds))
                         .font(Trace.Fonts.data)
                         .foregroundStyle(Trace.Colors.ink)
                     Image(systemName: levelsOpen ? "chevron.up" : "chevron.down")
@@ -606,6 +613,7 @@ struct DossierView: View {
                                  progress: levels[level], locked: !unlocked.contains(level),
                                  selected: selected == level) {
                             selected = level
+                            Preferences.pace = level
                             Haptics.selection()
                         }
                     }
@@ -638,6 +646,12 @@ struct DossierView: View {
                          angle: -6, color: Trace.Colors.ink)
     }
 
+    /// The phone, at a level that is remembered for the next cases.
+    private func launch(_ level: Challenge) {
+        Preferences.pace = level
+        onStart(level)
+    }
+
     // MARK: Footer
 
     /// On the `bar` colour: [Examiner le téléphone · Pièce 01] + « n pièces versées »; in progress,
@@ -645,7 +659,7 @@ struct DossierView: View {
     private var footer: some View {
         VStack(spacing: 4) {
             if let saved {
-                Button(L10n.f("intro.resume", PhoneFormat.countdown(saved.remainingSeconds)), action: onResume)
+                Button(TimeText.with("intro.resume", plain: "home.resume", left: saved.timeLeft), action: onResume)
                     .buttonStyle(CTAButtonStyle())
                     .accessibilityIdentifier("intro.resume")
                 HStack(spacing: 8) {
@@ -660,10 +674,11 @@ struct DossierView: View {
             } else {
                 Button(startTitle) {
                     VoicePlayer.shared.stop()
-                    onStart(selected)
+                    // Asked once, before the very first phone.
+                    if Preferences.pace == nil { sheet = .pace } else { launch(selected) }
                 }
                     .buttonStyle(CTAButtonStyle())
-                    .accessibilityLabel(Text(startTitle + ", " + PhoneFormat.countdown(Double(seconds))))
+                    .accessibilityLabel(Text(startTitle + ", " + TimeText.of(selected, seconds)))
                     .accessibilityIdentifier("intro.start")
                 Text(L10n.f("dossier.piecesCount", 0))
                     .font(Trace.Fonts.caption)
@@ -828,7 +843,7 @@ private struct LevelRow: View {
                             .font(Trace.Fonts.monoStrong)
                             .foregroundStyle(Trace.Colors.ink)
                         Spacer()
-                        Text(PhoneFormat.countdown(Double(seconds)))
+                        Text(TimeText.of(level, seconds))
                             .font(Trace.Fonts.data)
                             .foregroundStyle(Trace.Colors.ink)
                     }
@@ -862,7 +877,7 @@ private struct LevelRow: View {
         } else if let progress, progress.solved {
             HStack(spacing: 8) {
                 Text(verbatim: "✓ " + L10n.t("challenge.solved")).foregroundStyle(Trace.Colors.green)
-                if let time = progress.bestTime { Text(PhoneFormat.countdown(Double(time))) }
+                if level.isTimed, let time = progress.bestTime { Text(PhoneFormat.countdown(Double(time))) }
                 if let score = progress.bestScore { Text(verbatim: "\(score)/100") }
             }
             .font(Trace.Fonts.data)

@@ -52,12 +52,13 @@ do {
         if !report.isComfortablySolvable {
             print("  ⚠️  estimated solve time is above 75 % of the duration")
         }
-        let levels = Challenge.allCases.map { level -> String in
+        let timed = Challenge.allCases.filter(\.isTimed)
+        let levels = timed.map { level -> String in
             let d = file.duration(for: level, rules: rules)
             return "\(level.rawValue) \(d / 60):\(String(format: "%02d", d % 60))"
         }
         print("  challenges: " + levels.joined(separator: " · "))
-        if let shortest = Challenge.allCases.map({ file.duration(for: $0, rules: rules) }).min(),
+        if let shortest = timed.map({ file.duration(for: $0, rules: rules) }).min(),
            report.estimatedSolveSeconds > shortest * 3 / 4 {
             print("  ✗ not solvable at the hardest level (\(report.estimatedSolveSeconds) s for \(shortest) s)")
             failed = true

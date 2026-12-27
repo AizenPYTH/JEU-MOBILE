@@ -446,7 +446,11 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(element("briefing.voice").waitForExistence(timeout: 4), "Le vocal de Lacaze est sur le dossier")
         snap("F01d-dossier")
         // Nothing in the file is required: from its button, the phone is there within seconds.
-        tapWhenReady(element("intro.start"), "Examiner le téléphone")
+        // Asked once, before the very first phone: with or without a countdown.
+        tap(element("intro.start"), "Examiner le téléphone", expecting: element("pace.calm"))
+        sleep(1)
+        snap("F01g-comment-enqueter")
+        tapWhenReady(element("pace.detective"), "Défi")
         wait(element("opening.view"), 5, "l'ouverture")
         usleep(900_000)
         snap("F02-ouverture")
@@ -508,7 +512,7 @@ final class MainFlowTests: XCTestCase {
         scrollTo(fileIt)
 
         // 12 · Assignment (once), then 13 · the Bureau.
-        XCTAssertTrue(element("result.share").exists, "Partager mon résultat")
+        XCTAssertTrue(element("result.share").exists, "Défier un ami")
         tap(fileIt, "Classer le dossier", expecting: element("who.continue"), timeout: 10)
         let elise = element("who.elise")
         XCTAssertTrue(elise.isSelected, "Élise est présélectionnée")
@@ -920,6 +924,48 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(secondsLeft() <= 5 * 60, "Expert : 5 minutes")
     }
 
+    /// « Tranquille »: no countdown anywhere, remembered for the next case; then « Défier un ami ».
+    func testCalmInvestigationThenShare() {
+        app.launch()
+        bureau(20, "Bureau")
+        openCaseFile()
+        let calm = element("challenge.calm")
+        showLevels(calm)
+        XCTAssertTrue(calm.label.contains("Sans chrono"), "Tranquille : sans chrono (\(calm.label))")
+        tapWhenReady(calm, "Tranquille")
+        sleep(1)
+        snap("86-tranquille-dossier")
+        openPhone("Ouvrir le téléphone (Tranquille)")
+        XCTAssertEqual(secondsLeft(), -1, "Aucun chrono : \(element("phone.timer").label)")
+        openApp("messages")
+        sleep(1)
+        snap("87-tranquille-telephone")
+        element("phone.home").tap()
+        pauseInvestigation()
+        let resume = wait(element("intro.resume"), 10, "retour au dossier")
+        XCTAssertFalse(resume.label.contains(":"), "Reprendre, sans temps restant (\(resume.label))")
+        snap("88-tranquille-reprendre")
+        tap(resume, "Reprendre", expecting: element("phone.timer"))
+        concludeFromCarnet()
+        snap("88b-tranquille-conclusion")
+        choose(element("accuse.suspect.s_emma"))
+        holdToConclude()
+        readReport("89-tranquille-rapport")
+
+        let share = element("result.share")
+        scrollTo(share)
+        tap(share, "Défier un ami", expecting: element("share.card"))
+        sleep(1)
+        snap("89b-defier-un-ami")
+        XCTAssertTrue(element("share.send").isHittable, "Envoyer le défi")
+        tap(element("share.close"), "Fermer", expecting: element("result.file"))
+        scrollTo(element("result.file"))
+        element("result.file").tap()
+        bureau(10, "retour au Bureau")
+        openCaseFile("case_002")
+        XCTAssertTrue(element("briefing.level").label.contains("Tranquille"), "Le choix est gardé (\(element("briefing.level").label))")
+    }
+
     // MARK: - #001 left before its end: the investigator is chosen on the way to the Bureau, once
 
     /// A new player: iOS asks about reminders on the first entry; an investigation left open calls them
@@ -938,7 +984,9 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(question.waitForNonExistence(timeout: 5), "La question se ferme")
 
         openCaseFile()
-        openPhone()
+        tap(element("intro.start"), "Examiner le téléphone", expecting: element("pace.detective"))
+        tapWhenReady(element("pace.detective"), "Défi")
+        wait(element("phone.timer"), 15, "le téléphone de l'enquête")
         pauseInvestigation()
         tap(wait(element("intro.close"), 10, "« ‹ Bureau »"), "‹ Bureau", expecting: element("home.resume"))
         snap("F21-bureau-dossier-ouvert")
@@ -1306,6 +1354,27 @@ final class MainFlowTests: XCTestCase {
         wait(element("daily.card"), 8, "retour au Bureau, onglet Défi")
         XCTAssertTrue(element("daily.card").label.contains("3 jours de suite"), "Série : \(element("daily.card").label)")
         snap("77-serie")
+
+        // The days before the first one played are still there; playing one leaves the days in a row as they are.
+        let late = element("daily.late.3")
+        scrollTo(late)
+        snap("78-jours-d-avant")
+        XCTAssertFalse(element("daily.late.1").exists, "Un jour joué n'est plus proposé")
+        tap(late, "un défi d'avant", expecting: element("daily.title"))
+        snap("79-defi-rattrape")
+        scrollTo(element("daily.piece.c"))
+        element("daily.piece.c").tap()
+        scrollTo(element("daily.submit"))
+        element("daily.submit").tap()
+        wait(element("daily.explanation"), 6, "défi rattrapé")
+        tap(element("daily.share"), "Défier un ami", expecting: element("share.card"))
+        sleep(1)
+        snap("79b-defier-un-ami-defi")
+        tap(element("share.close"), "Fermer", expecting: element("daily.back"))
+        element("daily.back").tap()
+        wait(element("daily.card"), 8, "retour au Bureau, onglet Défi")
+        XCTAssertTrue(late.waitForNonExistence(timeout: 4), "Rattrapé : il quitte la liste")
+        XCTAssertTrue(element("daily.card").label.contains("3 jours de suite"), "Série inchangée : \(element("daily.card").label)")
     }
 
     /// The game is left and opened again a day later (`-UITestDay`), its saves kept.

@@ -27,6 +27,10 @@ public struct Verdict: Sendable {
     public var pinnedCount: Int
     public var relevantPinnedCount: Int
     public var remainingSeconds: Int
+    /// Seconds spent on the investigation (time costs included).
+    public var elapsedSeconds: Int
+    /// False in « Tranquille »: there was no countdown.
+    public var isTimed: Bool
     public var hintsUsed: Int
     public var hintCost: Int
     public var appsOpened: Int
@@ -69,9 +73,10 @@ public struct Verdict: Sendable {
         func ratio(_ part: Int, _ total: Int) -> Double { total == 0 ? 0 : Double(part) / Double(total) }
         let parts = ScoreParts(
             suspect: isCorrect ? scoring.correctSuspect : 0,
-            found: Int(ratio(found.count, counted.count) * Double(scoring.found)),
+            // Without a countdown, the points of the time left go to what was found.
+            found: Int(ratio(found.count, counted.count) * Double(scoring.found + (investigation.isTimed ? 0 : scoring.timeLeft))),
             // Time left only rewards a correct answer: guessing fast must not pay.
-            time: isCorrect ? Int(Double(remaining) / investigation.durationSeconds * Double(scoring.timeLeft)) : 0,
+            time: isCorrect && investigation.isTimed ? Int(Double(remaining) / investigation.durationSeconds * Double(scoring.timeLeft)) : 0,
             precision: Int(ratio(relevantPinned.count, pinned.count) * Double(scoring.notebookPrecision)),
             hintCost: investigation.hintScoreCost
         )
@@ -104,6 +109,8 @@ public struct Verdict: Sendable {
             pinnedCount: pinned.count,
             relevantPinnedCount: relevantPinned.count,
             remainingSeconds: remaining,
+            elapsedSeconds: investigation.isTimed ? file.durationSeconds - remaining : Int(investigation.elapsedSeconds),
+            isTimed: investigation.isTimed,
             hintsUsed: investigation.usedHints.count,
             hintCost: investigation.hintScoreCost,
             appsOpened: investigation.openedApps.count,

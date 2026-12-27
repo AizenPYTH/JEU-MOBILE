@@ -1,7 +1,7 @@
 /// When the App Store review request may be shown: once per install, right after the player solved an
-/// investigation, from the second one on. Never after a failure, never for a replay of the same case.
+/// investigation, from the first one on. Never after a failure, never for a replay of the same case.
 public enum ReviewPrompt {
-    public static let solvedCasesNeeded = 2
+    public static let solvedCasesNeeded = 1
 
     /// - Parameters:
     ///   - solvedCases: how many different investigations are solved, the last one included.

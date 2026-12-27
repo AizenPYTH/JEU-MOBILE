@@ -112,7 +112,7 @@ struct ConfrontationView: View {
                     .accessibilityAddTraits(.isHeader)
             }
             if beat == .opening {
-                Text(L10n.t("confront.explain"))
+                Text(L10n.t(game.isTimed ? "confront.explain" : "confront.explainCalm"))
                     .font(Trace.Fonts.callout)
                     .foregroundStyle(Trace.Colors.ivoryMid)
                     .fixedSize(horizontal: false, vertical: true)
@@ -197,7 +197,7 @@ struct ConfrontationView: View {
                     .buttonStyle(CTAButtonStyle())
                     .accessibilityIdentifier("confront.maintain")
                 if game.canReturnToFile {
-                    Button(L10n.f("confront.return", PhoneFormat.countdown(session.remainingSeconds))) { session.returnToFile() }
+                    Button(TimeText.with("confront.return", plain: "confront.returnCalm", left: session.timeLeft)) { session.returnToFile() }
                         .buttonStyle(TextLinkStyle())
                         .frame(maxWidth: .infinity)
                         .accessibilityIdentifier("confront.return")

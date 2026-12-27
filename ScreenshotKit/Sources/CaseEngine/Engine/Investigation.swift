@@ -201,12 +201,27 @@ public final class Investigation {
 
     // MARK: - Timer
 
+    /// False in « Tranquille »: the time spent is still counted (the phone's clock, what arrives during
+    /// the investigation), but nothing is ever taken from the player.
+    public var isTimed: Bool { challenge.isTimed }
     public var durationSeconds: Double { Double(caseFile.durationSeconds) }
-    public var elapsedSeconds: Double { min(durationSeconds, activeSeconds + penaltySeconds) }
-    public var remainingSeconds: Double { max(0, durationSeconds - activeSeconds - penaltySeconds) }
-    public var isLowOnTime: Bool { remainingSeconds <= Double(rules.lowTimeWarningSeconds) }
+    public var elapsedSeconds: Double {
+        let spent = activeSeconds + penaltySeconds
+        return isTimed ? min(durationSeconds, spent) : spent
+    }
+    /// Without a countdown, the whole time is always left.
+    public var remainingSeconds: Double {
+        isTimed ? max(0, durationSeconds - activeSeconds - penaltySeconds) : durationSeconds
+    }
+    public var isLowOnTime: Bool { isTimed && remainingSeconds <= Double(rules.lowTimeWarningSeconds) }
     /// The phone's own clock: case start time + everything spent so far.
-    public var phoneNow: Moment { caseFile.phoneStartTime.adding(seconds: Int64(elapsedSeconds)) }
+    /// Without a countdown it stops after half an hour, so that a long evening of reading never makes
+    /// « aujourd'hui » become « hier » in the phone.
+    public var phoneNow: Moment {
+        let shown = isTimed ? elapsedSeconds : min(elapsedSeconds, Self.longestPhoneClock)
+        return caseFile.phoneStartTime.adding(seconds: Int64(shown))
+    }
+    static let longestPhoneClock: Double = 1800
 
     /// Starts the countdown (after the briefing).
     public func start() {
@@ -260,7 +275,7 @@ public final class Investigation {
     }
 
     private func spend(_ action: TimedAction, seconds: Int) {
-        guard phase == .investigating, seconds > 0 else { return }
+        guard isTimed, phase == .investigating, seconds > 0 else { return }
         penaltySeconds += Double(seconds)
         pendingEvents.append(.timeSpent(seconds: seconds, action: action))
         afterTimeChange()
@@ -705,7 +720,7 @@ public final class Investigation {
 
     public func state(of hint: Hint) -> HintState {
         if usedHints.contains(where: { $0.id == hint.id }) { return .revealed }
-        if let unlock = hint.unlockAtRemainingSeconds, remainingSeconds > Double(unlock) { return .locked(untilRemaining: unlock) }
+        if isTimed, let unlock = hint.unlockAtRemainingSeconds, remainingSeconds > Double(unlock) { return .locked(untilRemaining: unlock) }
         // Tiers are revealed in order.
         let position = caseFile.hints.firstIndex { $0.id == hint.id } ?? 0
         let previous = caseFile.hints.prefix(position)

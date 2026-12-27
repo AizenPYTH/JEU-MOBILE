@@ -105,4 +105,14 @@ import CaseLibrary
         #expect(DailyStreak.count(played, today: DayStamp(index: 8)) == 0)
         #expect(DailyStreak.count([], today: DayStamp(index: 1)) == 0)
     }
+
+    /// The last week can be caught up, without ever changing the days in a row.
+    @Test func catchUp() {
+        let today = DayStamp(index: 10)
+        #expect(DailyCatchUp.days(finished: [], today: today).map(\.index) == [9, 8, 7, 6, 5, 4])
+        #expect(DailyCatchUp.days(finished: [DayStamp(index: 9), DayStamp(index: 5), today], today: today).map(\.index) == [8, 7, 6, 4])
+        // A week never offers the same challenge twice.
+        let week = [today] + DailyCatchUp.days(finished: [], today: today)
+        #expect(Set(week.map { catalog.challenge(on: $0).id }).count == 7)
+    }
 }

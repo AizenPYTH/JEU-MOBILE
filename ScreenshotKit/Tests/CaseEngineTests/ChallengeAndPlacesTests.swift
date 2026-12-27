@@ -46,6 +46,43 @@ struct ChallengeTests {
         #expect(restored.challenge == .expert && restored.durationSeconds == 180 && restored.remainingSeconds == 170)
     }
 
+    /// « Tranquille »: nothing is ever taken, nothing runs out, and a perfect mark stays possible.
+    @Test func calmHasNoCountdown() throws {
+        let rules = Fixtures.rules
+        let clock = ManualClock(start: Date(timeIntervalSince1970: 1_000_000))
+        let game = Investigation(caseFile: Fixtures.caseFile.configured(for: .calm, rules: rules), rules: rules, clock: clock, challenge: .calm)
+        game.start()
+        game.openApp(.messages)
+        game.openConversation("c_lucas")
+        #expect(game.penaltySeconds == 0 && game.remainingSeconds == 300)
+        #expect(!game.drainEvents().contains { if case .timeSpent = $0 { true } else { false } })
+        for _ in 0..<4000 { clock.advance(by: 1); game.tick() }
+        #expect(game.phase == .investigating && game.remainingSeconds == 300 && !game.isLowOnTime)
+        #expect(game.elapsedSeconds == 4000)
+        #expect(game.deliveredEvents.count == 2) // the phone still lives
+        // The phone's clock stops after half an hour: no change of day under the player's eyes.
+        #expect(game.phoneNow == Fixtures.caseFile.phoneStartTime.adding(seconds: 1800))
+        // No hint waits for the end of a countdown that does not exist.
+        #expect(game.caseFile.hints.allSatisfy { _ in game.useHint() != nil })
+
+        let saved = try #require(game.snapshot())
+        let restored = try #require(Investigation(restoring: saved, caseFile: Fixtures.caseFile, rules: rules, clock: clock))
+        #expect(!restored.isTimed && restored.elapsedSeconds == 4000 && restored.remainingSeconds == 300)
+
+        let verdict = try #require(game.accuse("s_emma"))
+        #expect(!verdict.isTimed && verdict.elapsedSeconds == 4000 && verdict.scoreParts.time == 0)
+        // What the time left would have earned goes to what was found.
+        let whole = rules.scoring.found + rules.scoring.timeLeft
+        #expect(verdict.scoreParts.found == Int(Double(verdict.foundCount) / Double(verdict.totalCount) * Double(whole)))
+        #expect(rules.scoring.correctSuspect + whole + rules.scoring.notebookPrecision == 100)
+    }
+
+    @Test func calmUnlocksNothingAndIsAlwaysOpen() {
+        let rules = Fixtures.rules
+        #expect(rules.isUnlocked(.calm, solvedAt: []))
+        #expect(!rules.isUnlocked(.expert, solvedAt: [.calm]))
+    }
+
     @Test func gamesSavedBeforeLevelsResumeAsDetective() throws {
         let (game, clock) = Fixtures.investigation()
         game.start()

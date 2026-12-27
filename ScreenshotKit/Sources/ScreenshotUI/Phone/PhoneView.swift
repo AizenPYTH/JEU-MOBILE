@@ -102,7 +102,7 @@ struct PhoneView: View {
                     .contentShape(Rectangle())
                     .onTapGesture { session.resume() }
                     .accessibilityElement()
-                    .accessibilityLabel(Text(L10n.t("a11y.resume")))
+                    .accessibilityLabel(Text(L10n.t(session.isTimed ? "a11y.resume" : "a11y.resumeCalm")))
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction { session.resume() }
                     .zIndex(6)

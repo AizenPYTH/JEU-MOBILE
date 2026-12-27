@@ -117,6 +117,7 @@ struct GameRoot: View {
     @AppStorage(Preferences.deskModeKey) private var deskMode: DeskMode = .investigations
     /// Today's challenge (nil if its file cannot be read: the card is simply not there).
     @State private var daily: DailyToday?
+    @State private var missedDaily: [DailyToday] = []
     @Environment(\.scenePhase) private var scenePhase
     /// The story mode (its own save).
     @State private var story = StoryCoordinator()
@@ -203,7 +204,10 @@ struct GameRoot: View {
         }
     }
 
-    private func refreshDaily() { daily = DailyStore.today() }
+    private func refreshDaily() {
+        daily = DailyStore.today()
+        missedDaily = DailyStore.missed()
+    }
 
     /// Screens slide in (fade + 24 pt); with reduced motion, they only fade.
     private var push: AnyTransition {
@@ -239,7 +243,8 @@ struct GameRoot: View {
                            story: storySummary,
                            // Nothing new before the end of the first investigation.
                            daily: daily,
-                           onDaily: { if let daily { stage = .daily(daily) } },
+                           missedDaily: missedDaily,
+                           onDaily: { stage = .daily($0) },
                            onOpen: { stage = .intro($0) },
                            onResume: resumeSaved,
                            onReport: openReport,
@@ -268,7 +273,7 @@ struct GameRoot: View {
                 DossierView(caseFile: file,
                             rules: rules,
                             durations: durations(of: file),
-                            unlocked: [.investigator, .detective],
+                            unlocked: [.calm, .investigator, .detective],
                             levels: [:],
                             saved: nil,
                             attempts: [],
@@ -280,7 +285,7 @@ struct GameRoot: View {
                                 stage = .story
                             },
                             backTitle: L10n.t("desk.mode.story"),
-                            offered: [.investigator, .detective])
+                            offered: [.calm, .investigator, .detective])
                     .environment(\.caseNumber, file.number)
                     .transition(push)
             case .alibiIntro(let file):
@@ -315,9 +320,7 @@ struct GameRoot: View {
                 DossierView(caseFile: file,
                             rules: rules,
                             durations: durations(of: file),
-                            unlocked: Set(Challenge.allCases.filter { level in
-                                rules?.isUnlocked(level, solvedAt: solvedLevels(of: file)) ?? true
-                            }),
+                            unlocked: unlockedLevels(of: file),
                             levels: ProgressStore.levels(of: file.id, in: attempts),
                             saved: resumable?.file.id == file.id ? resumable?.saved : nil,
                             attempts: attempts.filter { $0.caseID == file.id },
@@ -386,9 +389,14 @@ struct GameRoot: View {
     private var mainCases: [CaseFile] { cases.filter(\.isMainInvestigation) }
     private var alibiCases: [CaseFile] { cases.filter(\.isAlibi) }
 
-    /// Seconds of each main case at its intended level (« Temps détendu » included).
+    /// Seconds of each main case the way the player investigates (« Temps détendu » included); none
+    /// without a countdown.
     private var mainDurations: [String: Int] {
-        Dictionary(uniqueKeysWithValues: mainCases.map { ($0.id, durations(of: $0)[.detective] ?? $0.durationSeconds) })
+        guard Preferences.pace != .calm else { return [:] }
+        return Dictionary(uniqueKeysWithValues: mainCases.map { file in
+            let level = Preferences.level(among: unlockedLevels(of: file))
+            return (file.id, durations(of: file)[level] ?? file.durationSeconds)
+        })
     }
 
     /// Rank from the number of investigations solved (ENQUÊTEUR → INSPECTEUR → SENIOR → EXPÉRIMENTÉ).
@@ -478,7 +486,8 @@ struct GameRoot: View {
             case .paused(let id):
                 guard let title = title(of: id) else { return nil }
                 return (L10n.t("reminder.lacaze"), reminder.isSecond ? L10n.f("reminder.paused2", title)
-                    : L10n.f("reminder.paused", title, PhoneFormat.countdown(current?.left ?? 0)))
+                    : current?.left.map { L10n.f("reminder.paused", title, PhoneFormat.countdown($0)) }
+                        ?? L10n.f("reminder.pausedCalm", title))
             case .waiting(let id):
                 guard let title = title(of: id) else { return nil }
                 return (L10n.t(reminder.isSecond ? "reminder.lacaze" : "reminder.waitingTitle"),
@@ -495,11 +504,11 @@ struct GameRoot: View {
     }
 
     /// The investigation in the player's hands, or the one they paused.
-    private var resumableNow: (caseID: String, remaining: Double)? {
+    private var resumableNow: (caseID: String, remaining: Double?)? {
         if case .playing(let session) = stage, session.slot == .main, session.phase == .investigating {
-            return (session.caseFile.id, session.game.remainingSeconds)
+            return (session.caseFile.id, session.timeLeft)
         }
-        return SavedInvestigationStore.load().map { ($0.snapshot.caseID, $0.remainingSeconds) }
+        return SavedInvestigationStore.load().map { ($0.snapshot.caseID, $0.timeLeft) }
     }
 
     /// « Voir le rapport » on a solved CaseCard: the report of its last solved attempt.
@@ -564,6 +573,11 @@ struct GameRoot: View {
     /// Levels at which a case was already solved (ranked or not).
     private func solvedLevels(of file: CaseFile) -> Set<Challenge> {
         Set(attempts.filter { $0.caseID == file.id && $0.solved }.map(\.level))
+    }
+
+    private func unlockedLevels(of file: CaseFile) -> Set<Challenge> {
+        let solved = solvedLevels(of: file)
+        return Set(Challenge.allCases.filter { rules?.isUnlocked($0, solvedAt: solved) ?? true })
     }
 
     /// A new investigation at a challenge level (replaces any saved one). Another case in progress
@@ -701,7 +715,7 @@ struct GameRoot: View {
                 StoryPreferences.unfiled = Attempt(caseID: session.caseFile.id, date: .now, score: verdict.score, solved: true,
                                                    ranked: true, found: verdict.foundCount, total: verdict.totalCount,
                                                    hintsUsed: verdict.hintsUsed, challenge: session.game.challenge,
-                                                   timeUsed: session.caseFile.durationSeconds - verdict.remainingSeconds)
+                                                   timeUsed: verdict.elapsedSeconds)
             }
             stage = .result(Play(session: session, verdict: verdict, attemptID: UUID()))
             return
@@ -709,7 +723,7 @@ struct GameRoot: View {
         let attempt = Attempt(caseID: session.caseFile.id, date: .now, score: verdict.score, solved: verdict.isCorrect,
                               ranked: true, found: verdict.foundCount, total: verdict.totalCount,
                               hintsUsed: verdict.hintsUsed, challenge: session.game.challenge,
-                              timeUsed: session.caseFile.durationSeconds - verdict.remainingSeconds,
+                              timeUsed: verdict.elapsedSeconds,
                               confrontation: verdict.confrontation)
         ProgressStore.record(attempt)
         attempts = ProgressStore.attempts()
@@ -720,7 +734,7 @@ struct GameRoot: View {
         // have changed while it was paused).
         let original = cases.first { $0.id == session.caseFile.id }
         let normal = original.flatMap { file in rules.map { file.duration(for: session.game.challenge, rules: $0) } }
-        let relaxed = session.caseFile.durationSeconds > (normal ?? session.caseFile.durationSeconds)
+        let relaxed = session.isTimed && session.caseFile.durationSeconds > (normal ?? session.caseFile.durationSeconds)
         stage = .result(Play(session: session, verdict: verdict, attemptID: attempt.id, relaxed: relaxed))
     }
 
@@ -730,12 +744,11 @@ struct GameRoot: View {
         if play.session.slot == .story {
             // T-SIG-2: back to the BEN.
             let file = play.session.caseFile
-            let used = file.durationSeconds - Int(play.verdict.remainingSeconds)
             attempts = ProgressStore.attempts()
             refreshStory()
             story.caseFinished(file.id, solved: play.verdict.isCorrect, score: play.verdict.score,
                                found: play.verdict.foundCount, total: play.verdict.totalCount,
-                               seconds: max(0, used), alibi: file.isAlibi)
+                               seconds: play.verdict.elapsedSeconds, alibi: file.isAlibi)
             stage = .story
             return
         }
@@ -766,7 +779,7 @@ struct GameRoot: View {
         }
     }
 
-    /// Apple's review request, once, from the second investigation solved, when the Bureau has settled.
+    /// Apple's review request, once, after the first investigation solved, when the Bureau has settled.
     private func askForReviewIfDue(justSolved: Bool) {
         let solved = mainCases.filter { progress[$0.id]?.solved == true }.count
         guard ReviewPrompt.isDue(solvedCases: solved, justSolved: justSolved,
@@ -868,6 +881,7 @@ enum UITestHooks {
             // Lines appear at once in the tests (the typewriter is tested by its own timing).
             StoryPreferences.textSpeed = .instant
             defaults.removeObject(forKey: Preferences.relaxedTimeKey)
+            defaults.removeObject(forKey: Preferences.paceKey)
             defaults.removeObject(forKey: Preferences.briefingsKey)
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
@@ -883,6 +897,7 @@ enum UITestHooks {
         case "skip":
             PlayerStore.identity = .default
             PlayerStore.isAssigned = true
+            if Preferences.pace == nil { Preferences.pace = .detective }
             TutorialCoach.markSeen()
         case "show":
             PlayerStore.reset()

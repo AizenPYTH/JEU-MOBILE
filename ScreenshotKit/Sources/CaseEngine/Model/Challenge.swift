@@ -1,6 +1,8 @@
 /// A challenge level: the same story and the same evidence, with less time.
 /// Replaying a case at a harder level is about time and score — never a new story.
 public enum Challenge: String, Codable, Sendable, CaseIterable, Hashable, Comparable {
+    /// No countdown at all: nothing costs time, nothing runs out.
+    case calm
     /// Discover the case (the most time).
     case investigator
     /// The intended challenge.
@@ -11,6 +13,9 @@ public enum Challenge: String, Codable, Sendable, CaseIterable, Hashable, Compar
     public static func < (a: Challenge, b: Challenge) -> Bool {
         (allCases.firstIndex(of: a) ?? 0) < (allCases.firstIndex(of: b) ?? 0)
     }
+
+    /// Whether the countdown runs at this level.
+    public var isTimed: Bool { self != .calm }
 }
 
 /// How a challenge level is derived from a case (`rules.json`).
@@ -32,6 +37,7 @@ extension GameRules {
     /// The challenge levels (defaults when `rules.json` has none).
     public var challengeRules: [ChallengeRule] {
         challenges ?? [
+            ChallengeRule(challenge: .calm, durationFactor: 1, unlockedBy: nil),
             ChallengeRule(challenge: .investigator, durationFactor: 1.875, unlockedBy: nil),
             ChallengeRule(challenge: .detective, durationFactor: 1, unlockedBy: nil),
             ChallengeRule(challenge: .expert, durationFactor: 0.625, unlockedBy: .detective),

@@ -1,5 +1,6 @@
 #if os(iOS)
 import Foundation
+import CaseEngine
 
 /// Game settings, stored on the device.
 enum Preferences {
@@ -10,6 +11,9 @@ enum Preferences {
     static let deskModeKey = "conclude.desk.mode"
     /// « Temps détendu » (final handoff §M): the timer is 1.5 × longer, without penalty.
     static let relaxedTimeKey = "conclude.relaxedTime"
+
+    /// The way of investigating last chosen (« Tranquille », or a level with a countdown).
+    static let paceKey = "conclude.pace"
 
     /// The cases whose briefing already played by itself (once per case; replayed on demand).
     static let briefingsKey = "conclude.briefingsPlayed"
@@ -28,6 +32,18 @@ enum Preferences {
 
     static var vibrations: Bool {
         UserDefaults.standard.object(forKey: vibrationsKey) as? Bool ?? true
+    }
+
+    /// nil until the player has answered « Comment voulez-vous enquêter ? ».
+    static var pace: Challenge? {
+        get { UserDefaults.standard.string(forKey: paceKey).flatMap(Challenge.init(rawValue:)) }
+        set { UserDefaults.standard.set(newValue?.rawValue, forKey: paceKey) }
+    }
+
+    /// The remembered level, when this case offers it.
+    static func level(among levels: Set<Challenge>) -> Challenge {
+        guard let pace, levels.contains(pace) else { return .detective }
+        return pace
     }
 
     static var relaxedTime: Bool {

@@ -18,7 +18,7 @@ struct RelativeView: View {
             HStack {
                 BackLink(title: L10n.t("carnet.back"), identifier: "relative.close", action: onBack)
                 Spacer(minLength: 8)
-                BarTimer(remaining: session.remainingSeconds, level: session.timerLevel, paused: session.isPaused)
+                BarTimer(remaining: session.timeLeft, level: session.timerLevel, paused: session.isPaused)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(PaperCardBackground(shadow: Trace.Shadow.print))
