@@ -84,6 +84,10 @@ The stories take place in France. The people, conversations and situations are f
 
 Celles de la 1.1, en remplaçant la dernière phrase par : `The game is available in French and in English; it follows the device's language.`
 
+## Envoi
+
+- Build TestFlight : 1.2.0 (44.1), accepté par Apple le 27/12/2026.
+
 ## Le jour de la sortie de la 1.2
 
 - ☐ Site (`site/en/index.html`) : remplacer « The cases are written in French; the interface also exists in English. » par « In French and in English. »
