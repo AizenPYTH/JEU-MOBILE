@@ -43,7 +43,7 @@ def done():
     return o
 def create(i):
     return buf.gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ...on PostActionSuccess{post{id status dueAt channelService text}} ...on MutationError{message}}}',{'i':i})['createPost']
-HOURS={'tiktok':(8,19),'instagram':(8,19),'youtube':()}   # YouTube: one post per 24 h through Buffer, so each one 24 h 03 after the last
+HOURS={'instagram':(8,19),'youtube':()}   # YouTube: one post per 24 h through Buffer, so each one 24 h 03 after the last. TikTok stopped on 27/12/2026, asked by the developer.
 def slots(first,n,hours=(8,19)):
     """Paris time."""
     d=first.astimezone(P).date(); o=[]

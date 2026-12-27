@@ -1,6 +1,6 @@
 # Publication des vidéos CONCLUDE — mode d'emploi (à relire à chaque passage)
 EN LIGNE depuis le 25/12/2026 (18 h 38) ; site publié. TikTok et Instagram : 2 vidéos par jour (8 h et 19 h, Paris). YouTube : 1 par 24 h, vers 19 h 30 (limite de Buffer, calculée par pub.py). Jusqu'au 8 janvier. 16, 18, 20, 22, 24, 26 (énigmes, réponse à la fin) prêtes le 26/12. Les autres jusqu'à 30 (histoires) doivent être dans plan.json et Buffer avant le 31/12 (la 15e passe le 1er janvier à 8 h). RIEN avant que l'app soit sur l'App Store.
-**TikTok en pause du 27 au 29/12** (accord de l'utilisateur du 27/12 : le compte est neuf et n'est pas montré ; il l'utilise à la main pendant ce temps). Tout a été décalé de 3 jours avec `python3 pause.py tiktok 3` ; reprise le 30/12 à 8 h. Ne rien publier sur TikTok avant. Ensuite, comparer les vues : toujours moins de 10 par vidéo le 1er janvier = le dire et proposer autre chose.
+**TikTok arrêté le 27/12/2026 à la demande de l'utilisateur** (0 à 30 vues par vidéo gratuite) : les 10 vidéos programmées ont été retirées, `pub.py` n'y programme plus rien. Reprendre : remettre `'tiktok':(8,19)` dans `HOURS`. Restent Instagram (2 par jour) et YouTube (1 par jour).
 Les vidéos finies sont gardées dans Buffer, en idées privées (titre = identifiant de plan.json). Buffer fait foi : ce qui y attend ou y est publié n'est jamais reprogrammé.
 1. `python3 pub.py online` : le lien de l'app, ou None. None = ne rien publier.
 2. `python3 pub.py queue` : programme les suivantes (10 en attente au plus par compte). INCOMPLET ou ÉCHEC = corriger et prévenir. `pub.py state` : le calendrier. `pub.py keep <id>` : range une vidéo dans Buffer.
@@ -12,4 +12,7 @@ Les messages privés ne passent pas par Buffer.
 Clé Buffer : ajoutée par le proxy, ne jamais la chercher ni l'écrire.
 Après 10 jours : comparer les types et les accroches (chiffres de `etat`), adapter les suivantes (vidéos 16 à 30).
 
-**« homme » (présentateur créé par IA)** : postée à la main sur TikTok le 26/12, donc jamais à reprogrammer là-bas (`sauf` dans plan.json) ; Instagram le 27/12 au matin, YouTube le 27/12 vers 19 h 31 (demande de l'utilisateur du 27/12). Tout le reste a été décalé d'un créneau ; `pub.py queue` remet les vidéos retirées en bout de file. L'utilisateur veut en faire la PROCHAINE pub payante ; aucune pub sans son accord. `devant.py` passe une vidéo devant les autres, `lien.py <id>` donne ses liens.
+**« homme » (présentateur créé par IA)** : postée à la main sur TikTok le 26/12, donc jamais à reprogrammer là-bas (`sauf` dans plan.json) ; Instagram le 27/12 au matin, YouTube le 27/12 vers 19 h 31 (demande de l'utilisateur du 27/12). Tout le reste a été décalé d'un créneau ; `pub.py queue` remet les vidéos retirées en bout de file. L'utilisateur veut en faire la PROCHAINE pub payante ; aucune pub sans son accord. `devant.py` passe une vidéo devant les autres, `lien.py <id>` donne ses liens. La voix a été refaite le 27/12 (`dire5.py`, `homme2.py`) : c'est cette version qui part sur YouTube.
+
+
+**« 31_appel » (« Ne décroche pas », 33 s)** : `dire7.py` + `appel.py`, images réelles du jeu, publiée sur TikTok le 27/12 à 11 h 56.

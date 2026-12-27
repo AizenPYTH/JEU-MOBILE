@@ -5,10 +5,11 @@
   "texte": "Tu ouvres le téléphone d'un disparu. Quelqu'un dans ses contacts te ment. Tu commences par qui ?",
   "tags": "#enquete #detective #mystere #jeumobile",
   "image": 1.5,
-  "fichier": "out_homme.mp4",
+  "fichier": "out_homme2.mp4",
   "sauf": [
    "tiktok"
-  ]
+  ],
+  "v": " v2"
  },
  {
   "id": "01_heure",
@@ -125,6 +126,14 @@
   "image": 5.5,
   "fichier": "out_12_karim.mp4",
   "v": " v2"
+ },
+ {
+  "id": "31_appel",
+  "titre": "Sa mère appelle. Ne décroche pas.",
+  "texte": "Sa mère appelle. Ne décroche pas. 📱\nIls sont quatre. Toi, tu accuses qui ?",
+  "tags": "#enigme #detective",
+  "image": 0.4,
+  "fichier": "out_appel.mp4"
  },
  {
   "id": "13_julie",
