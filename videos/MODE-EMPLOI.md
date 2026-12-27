@@ -16,3 +16,5 @@ Après 10 jours : comparer les types et les accroches (chiffres de `etat`), adap
 
 
 **« 31_appel » (« Ne décroche pas », 33 s)** : `dire7.py` + `appel.py`, images réelles du jeu, publiée sur TikTok le 27/12 à 11 h 56.
+
+**« 32_telephone » (« Ce téléphone, c'est pas le mien », 21,6 s)** : homme créé par IA (`homme3/` : image de départ puis une seule prise parlée), montage `film_h3.py`. Envoyée sur TikTok le 27/12 à la demande de l'utilisateur, qui la met en pub lui-même. La prise est en 480p agrandie : le solde fal.ai était vide et l'utilisateur a jugé l'image suffisante.

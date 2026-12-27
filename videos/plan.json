@@ -128,6 +128,14 @@
   "v": " v2"
  },
  {
+  "id": "32_telephone",
+  "titre": "Ce téléphone, c'est pas le mien.",
+  "texte": "Ce téléphone, c'est pas le mien. 📱\nIl est à Alex, disparu samedi. Quelqu'un dans ses contacts ment : tu accuses qui ?",
+  "tags": "#enigme #detective",
+  "image": 0.6,
+  "fichier": "out_h3.mp4"
+ },
+ {
   "id": "31_appel",
   "titre": "Sa mère appelle. Ne décroche pas.",
   "texte": "Sa mère appelle. Ne décroche pas. 📱\nIls sont quatre. Toi, tu accuses qui ?",

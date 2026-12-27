@@ -8,7 +8,7 @@ def online():
     d=json.load(urllib.request.urlopen('https://itunes.apple.com/lookup?id=6815301974&country=fr',timeout=30)); return d['results'][0]['trackViewUrl'].split('?')[0] if d['resultCount'] else None
 def words(v,s,link):
     own=[x for x in v['tags'].split() if x not in('#jeumobile','#enquete')][:2]
-    return v['texte']+"\n\n🔎 JEU DISPO sur l'App Store : CONCLUDE : ENQUÊTES\nGratuit, uniquement sur iPhone. Tapez « conclude » dans l'App Store.\nHistoire fictive, tirée du jeu.\n\n"+' '.join(['#jeumobile','#jeuiphone','#enquete']+own)+(' #shorts' if s=='youtube' else '')
+    return v['texte']+"\n\n🔎 JEU DISPO sur l'App Store : CONCLUDE\nGratuit, uniquement sur iPhone. Tapez « conclude » dans l'App Store.\nHistoire fictive, tirée du jeu.\n\n"+' '.join(['#jeumobile','#jeuiphone','#enquete']+own)+(' #shorts' if s=='youtube' else '')
 def inp(v,s,due=None,draft=False,link=None):
     m={'tiktok':{'tiktok':{'isAiGenerated':True,'isBrandedContent':False,'isBrandOrganic':True}},'instagram':{'instagram':{'type':'reel','shouldShareToFeed':True,'isAiGenerated':True}},'youtube':{'youtube':{'title':v['titre'],'categoryId':'20','privacy':'public','madeForKids':False,'notifySubscribers':True,'isAiGenerated':True}}}[s]
     vid={'id':asset(v)}; 
