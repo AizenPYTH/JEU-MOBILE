@@ -1,0 +1,91 @@
+03:33:18 load { 383.38 239.36 125.98 } | game  | top 47.6% iOS 29.8% iOS 24.1% iOS 
+03:33:52 load { 461.28 272.13 141.79 } | game  | top 77.1% iOS 43.7% iOS 20.1% diagnosticd 
+03:34:08 load { 483.84 286.35 149.14 } | game  | top 46.4% iOS 35.1% iOS 31.5% iOS 
+03:34:18 load { 491.24 294.44 153.61 } | game  | top 30.8% iOS 20.0% diskimagesiod 16.6% diagnosticd 
+03:34:23 load { 496.34 298.76 155.97 } | game  | top 32.7% xcodebuild 26.3% iOS 23.6% iOS 
+03:34:28 load { 500.96 303.00 158.30 } | game  | top 55.1% xcodebuild 27.7% iOS 15.7% diagnosticd 
+03:34:33 load { 505.37 307.20 160.63 } | game  | top 31.1% iOS 29.4% xcodebuild 18.1% iOS 
+03:34:40 load { 515.46 315.88 165.42 } | game  | top 28.3% iOS 16.4% iOS 14.8% provjobd2164959146 
+03:34:45 load { 521.75 320.50 167.93 } | game  | top 28.5% (swift-frontend) 27.4% iOS 18.5% iOS 
+03:34:50 load { 526.74 324.88 170.37 } | game  | top 100.0% iOS 20.0% iOS 16.8% iOS 
+03:34:54 load { 526.74 324.88 170.37 } | game  | top 56.8% iOS 32.2% iOS 26.0% xcodebuild 
+03:34:59 load { 532.92 329.51 172.91 } | game  | top 48.2% diskimagesiod 42.1% iOS 20.8% iOS 
+03:35:06 load { 545.03 338.81 178.04 } | game  | top 27.0% xpcproxy_sim 24.0% iOS 20.1% iOS 
+03:35:11 load { 548.79 343.01 180.47 } | game  | top 22.4% iOS 12.8% diagnosticd 12.6% iOS 
+03:35:16 load { 552.65 347.23 182.91 } | game  | top 33.1% ibtoold 31.5% ibtoold 25.7% dasd 
+03:35:21 load { 555.32 351.19 185.27 } | game  | top 31.7% iOS 23.1% ibtoold 16.3% diagnosticd 
+03:35:26 load { 557.62 355.06 187.60 } | game  | top 31.0% iOS 18.2% iOS 17.7% diagnosticd 
+03:35:31 load { 559.33 358.77 189.90 } | game  | top 49.1% iOS 25.9% diagnosticd 25.3% iOS 
+03:35:37 load { 561.38 362.53 192.21 } | game  | top 53.0% iOS 42.7% iOS 34.4% iOS 
+03:35:43 load { 563.36 366.24 194.52 } | game  | top 37.6% iOS 28.3% iOS 25.4% ibtoold 
+03:35:48 load { 566.05 370.07 196.88 } | game  | top 56.3% diskimagesiod 28.7% iOS 23.8% iOS 
+03:35:55 load { 567.65 373.65 199.16 } | game  | top 27.3% iOS 25.8% iOS 23.2% iOS 
+03:36:02 load { 570.54 380.66 203.68 } | game  | top 38.7% iOS 33.9% diskimagesiod 32.2% SWBBuildService 
+03:36:07 load { 571.70 384.05 205.92 } | game  | top 66.8% SWBBuildService 54.9% ibtoold 21.0% ibtoold 
+03:36:12 load { 572.36 387.31 208.11 } | game  | top 67.2% AssetCatalogSimulatorAgent 21.9% mds_stores 20.2% SWBBuildService 
+03:36:16 load { 574.18 390.75 210.38 } | game  | top 41.2% AssetCatalogSimulatorAgent 36.7% swift-frontend 20.7% (swift-frontend) 
+03:36:20 load { 575.52 394.08 212.60 } | game  | top 37.7% xcodebuild 35.5% diskimagesiod 32.1% mds_stores 
+03:36:41 load { 564.60 403.80 220.33 } | game  | top 49.6% diskimagesiod 30.0% mds_stores 25.8% iOS 
+03:36:45 load { 546.70 402.76 221.04 } | game  | top 65.6% diskimagesiod 46.7% iOS 19.4% iOS 
+03:36:50 load { 546.70 402.76 221.04 } | game  | top 68.9% diskimagesiod 61.5% iOS 17.9% iOS 
+03:36:54 load { 532.79 402.27 221.93 } | game  | top 56.1% iOS 54.9% diskimagesiod 25.5% iOS 
+03:37:00 load { 515.57 402.83 224.23 } | game  | top 89.0% iOS 51.9% iOS 38.4% iOS 
+03:37:08 load { 512.24 404.01 225.70 } | game  | top 88.1% iOS 86.3% iOS 30.6% ScreenshotUITests-Runner 
+03:37:16 load { 507.37 406.57 228.69 } | game  | top 44.9% xcodebuild 20.3% provjobd2164959146 19.5% mds_stores 
+03:37:20 load { 502.45 407.22 229.96 } | game  | top 47.1% iOS 40.5% iOS 13.9% iOS 
+03:37:25 load { 485.68 405.33 230.33 } | game 71.1% 258MB | top 112.6% Screenshot 17.2% iOS 10.3% diagnosticd 
+03:37:30 load { 471.05 403.63 230.76 } | game 61.5% 317MB | top 92.1% iOS 42.1% Screenshot 28.1% iOS 
+03:37:35 load { 471.05 403.63 230.76 } | game 14.2% 318MB | top 94.3% iOS 22.8% iOS 15.8% Screenshot 
+03:37:40 load { 460.64 402.59 231.40 } | game 3.2% 319MB | top 46.0% iOS 40.2% mlhostd 28.3% iOS 
+03:37:44 load { 446.73 400.67 231.73 } | game 41.1% 323MB | top 43.3% iOS 29.3% iOS 26.1% Screenshot 
+03:37:49 load { 431.54 398.28 231.88 } | game 0.9% 321MB | top 48.1% iOS 30.1% diagnosticd 30.0% iOS 
+03:37:53 load { 419.24 396.28 232.15 } | game 5.7% 326MB | top 43.0% Screenshot 39.5% iOS 35.6% iOS 
+03:37:58 load { 405.05 393.72 232.21 } | game 63.7% 347MB | top 50.4% Screenshot 33.2% iOS 22.2% iOS 
+03:38:04 load { 396.56 392.15 232.60 } | game 5.0% 342MB | top 59.3% iOS 33.1% iOS 31.1% diagnosticd 
+03:38:08 load { 383.30 389.47 232.59 } | game 4.5% 344MB | top 58.4% iOS 31.3% iOS 30.4% diagnosticd 
+03:38:13 load { 366.62 385.91 232.25 } | game 0.4% 336MB | top 84.1% iOS 51.9% diagnosticd 27.6% iOS 
+03:38:20 load { 340.67 379.75 231.86 } | game 0.4% 326MB | top 51.3% iOS 25.9% diagnosticd 24.9% iOS 
+03:38:24 load { 340.67 379.75 231.86 } | game 0.4% 327MB | top 41.9% iOS 33.7% iOS 31.1% diagnosticd 
+03:38:31 load { 313.07 372.56 231.04 } | game 1.6% 332MB | top 59.7% iOS 35.2% diagnosticd 26.5% iOS 
+03:38:36 load { 300.81 369.03 230.62 } | game 4.1% 331MB | top 60.4% iOS 34.2% diagnosticd 27.1% iOS 
+03:38:40 load { 292.10 366.09 230.39 } | game 72.3% 344MB | top 91.6% iOS 71.8% Screenshot 47.8% iOS 
+03:38:48 load { 289.12 364.25 230.54 } | game 49.8% 13MB | top 79.9% Screenshot 33.0% iOS 19.6% diagnosticd 
+03:38:53 load { 283.19 361.77 230.45 } | game 50.5% 300MB | top 29.7% Screenshot 28.4% iOS 20.0% iOS 
+03:38:57 load { 278.13 359.42 230.38 } | game 30.0% 335MB | top 47.9% iOS 30.0% Screenshot 26.1% diagnosticd 
+03:39:02 load { 270.75 356.54 230.12 } | game 6.4% 336MB | top 53.3% iOS 27.4% diagnosticd 21.2% iOS 
+03:39:07 load { 265.08 353.94 229.95 } | game 2.2% 336MB | top 45.8% iOS 25.8% diagnosticd 24.1% iOS 
+03:39:12 load { 263.64 352.16 230.05 } | game 29.7% 348MB | top 40.2% iOS 26.3% iOS 22.8% diagnosticd 
+03:39:16 load { 253.50 348.59 229.50 } | game 8.8% 347MB | top 60.2% iOS 31.6% diagnosticd 22.3% iOS 
+03:39:21 load { 244.81 345.21 229.01 } | game 2.7% 351MB | top 50.4% iOS 29.3% diagnosticd 27.6% iOS 
+03:39:25 load { 242.66 343.10 228.94 } | game 5.1% 338MB | top 54.1% Screenshot 52.8% WeatherWidget 45.8% iOS 
+03:39:31 load { 236.44 340.14 228.57 } | game 2.1% 348MB | top 58.3% iOS 30.5% diagnosticd 26.5% iOS 
+03:39:36 load { 228.16 336.70 228.01 } | game 6.5% 356MB | top 49.4% iOS 47.5% iOS 25.6% diagnosticd 
+03:39:40 load { 222.62 333.75 227.60 } | game 0.3% 356MB | top 52.8% iOS 52.2% iOS 29.3% iOS 
+03:39:45 load { 222.62 333.75 227.60 } | game 0.4% 351MB | top 54.4% iOS 52.4% iOS 31.8% diagnosticd 
+03:39:49 load { 215.04 330.33 227.02 } | game 0.5% 351MB | top 49.7% iOS 29.0% iOS 26.4% diagnosticd 
+03:39:53 load { 212.32 327.86 226.75 } | game 42.4% 348MB | top 57.1% Screenshot 26.2% iOS 15.1% iOS 
+03:39:58 load { 206.52 324.74 226.24 } | game 46.3% 350MB | top 43.0% iOS 26.6% Screenshot 25.1% iOS 
+03:40:03 load { 207.52 322.98 226.20 } | game 3.1% 349MB | top 50.4% iOS 36.3% assetsd 28.6% diagnosticd 
+03:40:09 load { 205.48 320.64 225.94 } | game 28.0% 340MB | top 50.1% iOS 36.9% Screenshot 27.4% diagnosticd 
+03:40:14 load { 202.56 318.12 225.60 } | game 38.2% 410MB | top 57.1% iOS 30.9% diagnosticd 24.5% iOS 
+03:40:19 load { 205.96 316.91 225.72 } | game 75.8% 135MB | top 96.0% Screenshot 31.6% iOS 21.2% iOS 
+03:40:24 load { 211.40 316.20 226.00 } | game 43.6% 332MB | top 59.8% iOS 37.2% Screenshot 34.6% diagnosticd 
+03:40:29 load { 210.25 314.22 225.83 } | game 44.8% 335MB | top 59.3% iOS 46.4% Screenshot 33.3% diagnosticd 
+03:40:33 load { 203.74 311.14 225.26 } | game 1.5% 335MB | top 34.9% iOS 19.9% provjobd2164959146 19.0% diagnosticd 
+03:40:38 load { 200.24 308.63 224.88 } | game 3.6% 347MB | top 53.4% iOS 30.2% iOS 28.9% diagnosticd 
+03:40:42 load { 192.93 305.32 224.20 } | game 3.4% 344MB | top 47.3% iOS 27.2% diagnosticd 26.9% iOS 
+03:40:47 load { 185.49 301.91 223.47 } | game 70.2% 365MB | top 67.7% Screenshot 53.9% iOS 28.5% iOS 
+03:40:52 load { 185.13 299.90 223.22 } | game 10.4% 350MB | top 46.8% iOS 35.8% Screenshot 27.2% iOS 
+03:40:58 load { 180.48 297.03 222.66 } | game 21.8% 357MB | top 35.7% iOS 23.7% iOS 20.1% diagnosticd 
+03:41:02 load { 174.35 293.83 221.96 } | game 0.7% 356MB | top 42.8% iOS 36.5% iOS 20.8% diagnosticd 
+03:41:07 load { 165.60 290.03 221.04 } | game 10.9% 353MB | top 42.8% iOS 24.4% diagnosticd 21.4% iOS 
+03:41:12 load { 162.50 287.32 220.49 } | game 0.4% 352MB | top 50.1% iOS 37.1% iOS 29.6% diagnosticd 
+03:41:16 load { 159.50 284.62 219.93 } | game 0.3% 352MB | top 49.8% iOS 35.0% iOS 25.8% diagnosticd 
+03:41:21 load { 154.34 281.48 219.20 } | game 0.4% 348MB | top 46.9% iOS 28.7% iOS 27.6% diagnosticd 
+03:41:25 load { 152.79 279.04 218.71 } | game 13.0% 350MB | top 39.4% iOS 37.7% iOS 28.6% Screenshot 
+03:41:29 load { 152.79 279.04 218.71 } | game 26.0% 350MB | top 32.1% Screenshot 31.8% iOS 17.4% diagnosticd 
+03:41:35 load { 151.92 276.77 218.26 } | game 49.9% 420MB | top 38.9% iOS 24.0% iOS 21.4% triald 
+03:41:41 load { 164.23 275.27 218.41 } | game  | top 73.1% iOS 30.4% xcodebuild 25.0% xpcproxy_sim 
+03:41:46 load { 167.89 274.18 218.36 } | game  | top 48.3% xcodebuild 34.7% iOS 34.5% iOS 
+03:41:50 load { 172.54 273.38 218.40 } | game  | top 65.6% iOS 53.9% iOS 38.2% iOS 
+03:41:55 load { 172.54 273.38 218.40 } | game  | top 93.8% iOS 40.3% iOS 23.1% Runner.Worker 

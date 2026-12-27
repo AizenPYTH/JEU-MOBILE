@@ -1,0 +1,520 @@
+    t =      nans Interface orientation changed to Portrait
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' started (Iteration 1 of 3).
+    t =     0.00s Start Test at 2026-12-27 03:37:14.428
+    t =     1.26s Set Up
+    t =     1.28s Open com.aizenpyth.screenshot
+    t =     1.28s     Launch com.aizenpyth.screenshot
+    t =     7.35s         Setting up automation session
+    t =    10.17s         Wait for com.aizenpyth.screenshot to idle
+    t =    12.65s Waiting 20.0s for Any (First Match) to exist
+    t =    13.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.75s         Checking existence of `Any (First Match)`
+    t =    13.84s         Capturing element debug description
+    t =    14.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.70s         Checking existence of `Any (First Match)`
+    t =    15.04s Checking existence of `"home.title" Any`
+    t =    15.78s Added attachment named '01-bureau'
+    t =    15.79s Waiting 3.0s for "case.case_001" Any to exist
+    t =    16.82s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    16.82s         Checking existence of `"case.case_001" Any`
+    t =    18.11s         Capturing element debug description
+    t =    18.80s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    18.80s         Checking existence of `"case.case_001" Any`
+    t =    19.10s         Capturing element debug description
+    t =    19.10s     Checking existence of `"case.case_001" Any`
+    t =    21.34s Collecting debug information to assist test failure triage
+    t =    21.35s     Requesting snapshot of accessibility hierarchy for app with pid 21406
+    t =    21.44s Waiting 3.0s for "home.start" Any to exist
+    t =    22.48s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    22.49s         Checking existence of `"home.start" Any`
+    t =    22.75s Waiting 10.0s for "home.start" Any to exist
+    t =    23.81s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    23.81s         Checking existence of `"home.start" Any`
+    t =    24.08s Find the "home.start" Any
+    t =    24.77s Find the "home.start" Button
+    t =    26.53s Checking `Expect predicate `hittable == 1` for object "home.start" Button`
+    t =    26.54s     Find the "home.start" Button
+    t =    27.52s Tap "home.start" Button
+    t =    27.52s     Wait for com.aizenpyth.screenshot to idle
+    t =    27.52s     Find the "home.start" Button
+    t =    27.78s     Check for interrupting elements affecting "home.start" Button
+    t =    27.90s     Synthesize event
+    t =    28.35s     Wait for com.aizenpyth.screenshot to idle
+    t =    28.48s Waiting 4.0s for Any (First Match) to exist
+    t =    29.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.57s         Checking existence of `Any (First Match)`
+    t =    29.58s Waiting 6.0s for Any (First Match) to exist
+    t =    30.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.62s         Checking existence of `Any (First Match)`
+    t =    31.95s Added attachment named '02-dossier'
+    t =    31.95s Waiting 10.0s for "intro.start" Any to exist
+    t =    33.00s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.start" Any`
+    t =    33.00s         Checking existence of `"intro.start" Any`
+    t =    33.19s Find the "intro.start" Any
+    t =    33.52s Find the "intro.start" Button
+    t =    34.61s Checking `Expect predicate `hittable == 1` for object "intro.start" Button`
+    t =    34.61s     Find the "intro.start" Button
+    t =    35.51s Tap "intro.start" Button
+    t =    35.51s     Wait for com.aizenpyth.screenshot to idle
+    t =    35.51s     Find the "intro.start" Button
+    t =    35.57s     Check for interrupting elements affecting "intro.start" Button
+    t =    35.68s     Synthesize event
+    t =    36.03s     Wait for com.aizenpyth.screenshot to idle
+    t =    36.95s Waiting 15.0s for "phone.timer" Any to exist
+    t =    38.00s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    38.00s         Checking existence of `"phone.timer" Any`
+    t =    38.06s         Capturing element debug description
+    t =    38.99s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    39.00s         Checking existence of `"phone.timer" Any`
+    t =    39.03s         Capturing element debug description
+    t =    39.97s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    39.97s         Checking existence of `"phone.timer" Any`
+    t =    40.33s Waiting 5.0s for "phone.recall" Any to exist
+    t =    41.40s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    41.40s         Checking existence of `"phone.recall" Any`
+    t =    41.47s Checking existence of `"banner.open" Button`
+    t =    41.54s Tap "phone.home" Any
+    t =    41.54s     Wait for com.aizenpyth.screenshot to idle
+    t =    41.55s     Find the "phone.home" Any
+    t =    41.62s     Check for interrupting elements affecting "phone.home" Button
+    t =    41.70s     Synthesize event
+    t =    42.02s     Wait for com.aizenpyth.screenshot to idle
+    t =    42.03s Waiting 5.0s for "app.messages" Any to exist
+    t =    43.07s     Checking `Expect predicate `existsNoRetry == 1` for object "app.messages" Any`
+    t =    43.07s         Checking existence of `"app.messages" Any`
+    t =    43.23s Tap "app.messages" Any
+    t =    43.23s     Wait for com.aizenpyth.screenshot to idle
+    t =    43.23s     Find the "app.messages" Any
+    t =    43.41s     Check for interrupting elements affecting "app.messages" Button
+    t =    43.58s     Synthesize event
+    t =    43.92s     Wait for com.aizenpyth.screenshot to idle
+    t =    44.15s Find the "phone.recall" Any
+    t =    45.34s Added attachment named '75-rappel-dans-une-application'
+    t =    45.35s Find the "phone.timer" Any
+    t =    45.60s Find the "phone.timer" Other
+    t =    45.94s Waiting 10.0s for "phone.recall" Any to exist
+    t =    47.02s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    47.03s         Checking existence of `"phone.recall" Any`
+    t =    47.73s Find the "phone.recall" Any
+    t =    48.06s Find the "phone.recall" Button
+    t =    49.27s Checking `Expect predicate `hittable == 1` for object "phone.recall" Button`
+    t =    49.27s     Find the "phone.recall" Button
+    t =    50.08s Tap "phone.recall" Button
+    t =    50.08s     Wait for com.aizenpyth.screenshot to idle
+    t =    50.09s     Find the "phone.recall" Button
+    t =    50.22s     Check for interrupting elements affecting "phone.recall" Button
+    t =    50.41s     Synthesize event
+    t =    50.73s     Wait for com.aizenpyth.screenshot to idle
+    t =    51.24s Waiting 4.0s for "notebook.dossierClose" Any to exist
+    t =    52.29s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    52.29s         Checking existence of `"notebook.dossierClose" Any`
+    t =    52.59s Waiting 6.0s for "notebook.dossierClose" Any to exist
+    t =    53.65s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    53.65s         Checking existence of `"notebook.dossierClose" Any`
+    t =    74.03s Added attachment named '76-rappel-ouvert'
+    t =    74.03s Checking existence of `"brief.recall" Any`
+    t =    74.31s Get number of matches for: Elements matching predicate 'label CONTAINS "Marseille"'
+    t =    74.49s Swipe up Target Application 'com.aizenpyth.screenshot'
+    t =    74.49s     Wait for com.aizenpyth.screenshot to idle
+    t =    74.49s     Find the Target Application 'com.aizenpyth.screenshot'
+    t =    74.59s     Check for interrupting elements affecting "Conclude" Application
+    t =    74.70s     Synthesize event
+    t =    75.14s     Wait for com.aizenpyth.screenshot to idle
+    t =    77.26s Added attachment named '77-rappel-lieux'
+    t =    77.26s Tap "notebook.dossierClose" Any
+    t =    77.26s     Wait for com.aizenpyth.screenshot to idle
+    t =    77.27s     Find the "notebook.dossierClose" Any
+    t =    77.64s     Check for interrupting elements affecting "notebook.dossierClose" Button
+    t =    77.80s     Synthesize event
+    t =    77.82s         Scroll element to visible
+    t =    77.82s         Find the "notebook.dossierClose" Button
+    t =    78.16s         Computed hit point {348, 89} after scrolling to visible
+    t =    78.46s     Wait for com.aizenpyth.screenshot to idle
+    t =    78.84s Waiting 4.0s for "notebook.dossierClose" Any to not exist
+    t =    79.89s     Checking `Expect predicate `existsNoRetry == 0` for object "notebook.dossierClose" Any`
+    t =    79.89s         Checking existence of `"notebook.dossierClose" Any`
+    t =    80.74s Find the "phone.timer" Any
+    t =    80.88s Find the "phone.timer" Other
+RAPPEL ouvert 23 s, hors rappel 12 s, chrono 474 → 467
+    t =    81.04s Waiting 5.0s for "conversation.c_emma" Any to exist
+    t =    82.10s     Checking `Expect predicate `existsNoRetry == 1` for object "conversation.c_emma" Any`
+    t =    82.10s         Checking existence of `"conversation.c_emma" Any`
+    t =    82.38s Tap "phone.home" Any
+    t =    82.38s     Wait for com.aizenpyth.screenshot to idle
+    t =    82.38s     Find the "phone.home" Any
+    t =    82.49s     Check for interrupting elements affecting "phone.home" Button
+    t =    82.63s     Synthesize event
+    t =    82.96s     Wait for com.aizenpyth.screenshot to idle
+    t =    83.70s Checking existence of `"banner.open" Button`
+    t =    83.79s Tap "phone.home" Any
+    t =    83.79s     Wait for com.aizenpyth.screenshot to idle
+    t =    83.79s     Find the "phone.home" Any
+    t =    83.93s     Check for interrupting elements affecting "phone.home" Button
+    t =    84.03s     Synthesize event
+    t =    84.36s     Wait for com.aizenpyth.screenshot to idle
+    t =    84.37s Waiting 5.0s for "app.location" Any to exist
+    t =    85.40s     Checking `Expect predicate `existsNoRetry == 1` for object "app.location" Any`
+    t =    85.40s         Checking existence of `"app.location" Any`
+    t =    85.58s Tap "app.location" Any
+    t =    85.58s     Wait for com.aizenpyth.screenshot to idle
+    t =    85.58s     Find the "app.location" Any
+    t =    85.79s     Check for interrupting elements affecting "app.location" Button
+    t =    85.88s     Synthesize event
+    t =    86.19s     Wait for com.aizenpyth.screenshot to idle
+    t =    87.01s Waiting 8.0s for "map.pin.scene" Any to exist
+    t =    88.06s     Checking `Expect predicate `existsNoRetry == 1` for object "map.pin.scene" Any`
+    t =    88.06s         Checking existence of `"map.pin.scene" Any`
+    t =    90.84s Added attachment named '78-carte-lieu-rouge'
+    t =    90.85s Tear Down
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' passed (91.389 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' started (Iteration 2 of 3).
+    t =     0.00s Start Test at 2026-12-27 03:38:45.843
+    t =     0.19s Set Up
+    t =     0.20s Open com.aizenpyth.screenshot
+    t =     0.20s     Launch com.aizenpyth.screenshot
+    t =     0.20s         Terminate com.aizenpyth.screenshot:21406
+    t =     2.78s         Setting up automation session
+    t =     4.99s         Wait for com.aizenpyth.screenshot to idle
+    t =     6.79s Waiting 20.0s for Any (First Match) to exist
+    t =     7.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.82s         Checking existence of `Any (First Match)`
+    t =     7.90s         Capturing element debug description
+    t =     8.84s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.84s         Checking existence of `Any (First Match)`
+    t =     8.88s         Capturing element debug description
+    t =     9.84s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.84s         Checking existence of `Any (First Match)`
+    t =     9.88s Checking existence of `"home.title" Any`
+    t =    10.24s Added attachment named '01-bureau'
+    t =    10.25s Waiting 3.0s for "case.case_001" Any to exist
+    t =    11.30s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    11.30s         Checking existence of `"case.case_001" Any`
+    t =    11.70s         Capturing element debug description
+    t =    12.32s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    12.32s         Checking existence of `"case.case_001" Any`
+    t =    12.75s         Capturing element debug description
+    t =    13.26s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    13.26s         Checking existence of `"case.case_001" Any`
+    t =    13.56s         Capturing element debug description
+    t =    13.57s     Checking existence of `"case.case_001" Any`
+    t =    14.40s Collecting debug information to assist test failure triage
+    t =    14.41s     Requesting snapshot of accessibility hierarchy for app with pid 24601
+    t =    14.51s Waiting 3.0s for "home.start" Any to exist
+    t =    15.54s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    15.54s         Checking existence of `"home.start" Any`
+    t =    15.81s Waiting 10.0s for "home.start" Any to exist
+    t =    16.85s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    16.85s         Checking existence of `"home.start" Any`
+    t =    20.29s Find the "home.start" Any
+    t =    21.05s Find the "home.start" Button
+    t =    22.47s Checking `Expect predicate `hittable == 1` for object "home.start" Button`
+    t =    22.47s     Find the "home.start" Button
+    t =    23.72s Tap "home.start" Button
+    t =    23.72s     Wait for com.aizenpyth.screenshot to idle
+    t =    23.72s     Find the "home.start" Button
+    t =    24.16s     Check for interrupting elements affecting "home.start" Button
+    t =    24.27s     Synthesize event
+    t =    24.59s     Wait for com.aizenpyth.screenshot to idle
+    t =    24.63s Waiting 4.0s for Any (First Match) to exist
+    t =    25.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.71s         Checking existence of `Any (First Match)`
+    t =    25.78s Waiting 6.0s for Any (First Match) to exist
+    t =    26.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.83s         Checking existence of `Any (First Match)`
+    t =    28.13s Added attachment named '02-dossier'
+    t =    28.13s Waiting 10.0s for "intro.start" Any to exist
+    t =    29.17s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.start" Any`
+    t =    29.17s         Checking existence of `"intro.start" Any`
+    t =    29.24s Find the "intro.start" Any
+    t =    29.54s Find the "intro.start" Button
+    t =    30.62s Checking `Expect predicate `hittable == 1` for object "intro.start" Button`
+    t =    30.62s     Find the "intro.start" Button
+    t =    31.46s Tap "intro.start" Button
+    t =    31.46s     Wait for com.aizenpyth.screenshot to idle
+    t =    31.46s     Find the "intro.start" Button
+    t =    31.76s     Check for interrupting elements affecting "intro.start" Button
+    t =    31.92s     Synthesize event
+    t =    32.25s     Wait for com.aizenpyth.screenshot to idle
+    t =    32.30s Waiting 15.0s for "phone.timer" Any to exist
+    t =    33.35s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    33.35s         Checking existence of `"phone.timer" Any`
+    t =    33.95s         Capturing element debug description
+    t =    34.37s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    34.37s         Checking existence of `"phone.timer" Any`
+    t =    34.48s         Capturing element debug description
+    t =    35.32s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    35.32s         Checking existence of `"phone.timer" Any`
+    t =    35.95s Waiting 5.0s for "phone.recall" Any to exist
+    t =    37.02s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    37.02s         Checking existence of `"phone.recall" Any`
+    t =    37.15s Checking existence of `"banner.open" Button`
+    t =    37.26s Tap "phone.home" Any
+    t =    37.26s     Wait for com.aizenpyth.screenshot to idle
+    t =    37.27s     Find the "phone.home" Any
+    t =    37.60s     Check for interrupting elements affecting "phone.home" Button
+    t =    37.87s     Synthesize event
+    t =    38.33s     Wait for com.aizenpyth.screenshot to idle
+    t =    38.35s Waiting 5.0s for "app.messages" Any to exist
+    t =    39.39s     Checking `Expect predicate `existsNoRetry == 1` for object "app.messages" Any`
+    t =    39.39s         Checking existence of `"app.messages" Any`
+    t =    40.92s Tap "app.messages" Any
+    t =    40.93s     Wait for com.aizenpyth.screenshot to idle
+    t =    40.96s     Find the "app.messages" Any
+    t =    41.93s     Check for interrupting elements affecting "app.messages" Button
+    t =    42.06s     Synthesize event
+    t =    42.40s     Wait for com.aizenpyth.screenshot to idle
+    t =    42.52s Find the "phone.recall" Any
+    t =    43.71s Added attachment named '75-rappel-dans-une-application'
+    t =    43.71s Find the "phone.timer" Any
+    t =    43.86s Find the "phone.timer" Other
+    t =    43.99s Waiting 10.0s for "phone.recall" Any to exist
+    t =    45.04s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    45.04s         Checking existence of `"phone.recall" Any`
+    t =    45.11s Find the "phone.recall" Any
+    t =    45.43s Find the "phone.recall" Button
+    t =    46.53s Checking `Expect predicate `hittable == 1` for object "phone.recall" Button`
+    t =    46.53s     Find the "phone.recall" Button
+    t =    47.32s Tap "phone.recall" Button
+    t =    47.32s     Wait for com.aizenpyth.screenshot to idle
+    t =    47.32s     Find the "phone.recall" Button
+    t =    47.40s     Check for interrupting elements affecting "phone.recall" Button
+    t =    47.50s     Synthesize event
+    t =    47.85s     Wait for com.aizenpyth.screenshot to idle
+    t =    48.29s Waiting 4.0s for "notebook.dossierClose" Any to exist
+    t =    49.35s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    49.35s         Checking existence of `"notebook.dossierClose" Any`
+    t =    49.97s Waiting 6.0s for "notebook.dossierClose" Any to exist
+    t =    51.01s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    51.01s         Checking existence of `"notebook.dossierClose" Any`
+    t =    71.48s Added attachment named '76-rappel-ouvert'
+    t =    71.48s Checking existence of `"brief.recall" Any`
+    t =    71.75s Get number of matches for: Elements matching predicate 'label CONTAINS "Marseille"'
+    t =    71.87s Swipe up Target Application 'com.aizenpyth.screenshot'
+    t =    71.87s     Wait for com.aizenpyth.screenshot to idle
+    t =    71.88s     Find the Target Application 'com.aizenpyth.screenshot'
+    t =    71.97s     Check for interrupting elements affecting "Conclude" Application
+    t =    72.06s     Synthesize event
+    t =    72.50s     Wait for com.aizenpyth.screenshot to idle
+    t =    74.62s Added attachment named '77-rappel-lieux'
+    t =    74.62s Tap "notebook.dossierClose" Any
+    t =    74.62s     Wait for com.aizenpyth.screenshot to idle
+    t =    74.68s     Find the "notebook.dossierClose" Any
+    t =    75.07s     Check for interrupting elements affecting "notebook.dossierClose" Button
+    t =    75.19s     Synthesize event
+    t =    75.21s         Scroll element to visible
+    t =    75.22s         Find the "notebook.dossierClose" Button
+    t =    75.50s         Computed hit point {348, 89} after scrolling to visible
+    t =    75.80s     Wait for com.aizenpyth.screenshot to idle
+    t =    76.16s Waiting 4.0s for "notebook.dossierClose" Any to not exist
+    t =    77.22s     Checking `Expect predicate `existsNoRetry == 0` for object "notebook.dossierClose" Any`
+    t =    77.23s         Checking existence of `"notebook.dossierClose" Any`
+    t =    80.32s     Checking existence of `"notebook.dossierClose" Any`
+    t =    81.31s Find the "phone.timer" Any
+    t =    81.49s Find the "phone.timer" Other
+RAPPEL ouvert 23 s, hors rappel 14 s, chrono 471 → 463
+    t =    81.60s Waiting 5.0s for "conversation.c_emma" Any to exist
+    t =    82.66s     Checking `Expect predicate `existsNoRetry == 1` for object "conversation.c_emma" Any`
+    t =    82.66s         Checking existence of `"conversation.c_emma" Any`
+    t =    82.91s Tap "phone.home" Any
+    t =    82.92s     Wait for com.aizenpyth.screenshot to idle
+    t =    82.93s     Find the "phone.home" Any
+    t =    82.99s     Check for interrupting elements affecting "phone.home" Button
+    t =    83.09s     Synthesize event
+    t =    83.45s     Wait for com.aizenpyth.screenshot to idle
+    t =    84.14s Checking existence of `"banner.open" Button`
+    t =    84.20s Tap "phone.home" Any
+    t =    84.20s     Wait for com.aizenpyth.screenshot to idle
+    t =    84.20s     Find the "phone.home" Any
+    t =    84.26s     Check for interrupting elements affecting "phone.home" Button
+    t =    84.37s     Synthesize event
+    t =    84.67s     Wait for com.aizenpyth.screenshot to idle
+    t =    84.68s Waiting 5.0s for "app.location" Any to exist
+    t =    85.70s     Checking `Expect predicate `existsNoRetry == 1` for object "app.location" Any`
+    t =    85.70s         Checking existence of `"app.location" Any`
+    t =    85.89s Tap "app.location" Any
+    t =    85.89s     Wait for com.aizenpyth.screenshot to idle
+    t =    85.90s     Find the "app.location" Any
+    t =    86.12s     Check for interrupting elements affecting "app.location" Button
+    t =    86.24s     Synthesize event
+    t =    86.54s     Wait for com.aizenpyth.screenshot to idle
+    t =    86.88s Waiting 8.0s for "map.pin.scene" Any to exist
+    t =    87.92s     Checking `Expect predicate `existsNoRetry == 1` for object "map.pin.scene" Any`
+    t =    87.92s         Checking existence of `"map.pin.scene" Any`
+    t =    89.89s Added attachment named '78-carte-lieu-rouge'
+    t =    89.90s Tear Down
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' passed (90.356 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' started (Iteration 3 of 3).
+    t =     0.00s Start Test at 2026-12-27 03:40:16.201
+    t =     0.06s Set Up
+    t =     0.06s Open com.aizenpyth.screenshot
+    t =     0.06s     Launch com.aizenpyth.screenshot
+    t =     0.06s         Terminate com.aizenpyth.screenshot:24601
+    t =     2.30s         Setting up automation session
+    t =     3.89s         Wait for com.aizenpyth.screenshot to idle
+    t =     5.63s Waiting 20.0s for Any (First Match) to exist
+    t =     6.68s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.68s         Checking existence of `Any (First Match)`
+    t =     6.75s         Capturing element debug description
+    t =     7.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.70s         Checking existence of `Any (First Match)`
+    t =     7.71s         Capturing element debug description
+    t =     8.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.66s         Checking existence of `Any (First Match)`
+    t =     8.72s Checking existence of `"home.title" Any`
+    t =     9.31s Added attachment named '01-bureau'
+    t =     9.31s Waiting 3.0s for "case.case_001" Any to exist
+    t =    10.36s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    10.36s         Checking existence of `"case.case_001" Any`
+    t =    10.82s         Capturing element debug description
+    t =    11.31s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    11.31s         Checking existence of `"case.case_001" Any`
+    t =    11.77s         Capturing element debug description
+    t =    12.31s     Checking `Expect predicate `existsNoRetry == 1` for object "case.case_001" Any`
+    t =    12.31s         Checking existence of `"case.case_001" Any`
+    t =    12.60s         Capturing element debug description
+    t =    12.61s     Checking existence of `"case.case_001" Any`
+    t =    13.29s Collecting debug information to assist test failure triage
+    t =    13.29s     Requesting snapshot of accessibility hierarchy for app with pid 28290
+    t =    13.40s Waiting 3.0s for "home.start" Any to exist
+    t =    14.45s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    14.45s         Checking existence of `"home.start" Any`
+    t =    14.66s Waiting 10.0s for "home.start" Any to exist
+    t =    15.69s     Checking `Expect predicate `existsNoRetry == 1` for object "home.start" Any`
+    t =    15.69s         Checking existence of `"home.start" Any`
+    t =    15.94s Find the "home.start" Any
+    t =    16.59s Find the "home.start" Button
+    t =    17.87s Checking `Expect predicate `hittable == 1` for object "home.start" Button`
+    t =    17.87s     Find the "home.start" Button
+    t =    18.79s Tap "home.start" Button
+    t =    18.79s     Wait for com.aizenpyth.screenshot to idle
+    t =    18.80s     Find the "home.start" Button
+    t =    19.04s     Check for interrupting elements affecting "home.start" Button
+    t =    19.13s     Synthesize event
+    t =    19.45s     Wait for com.aizenpyth.screenshot to idle
+    t =    19.46s Waiting 4.0s for Any (First Match) to exist
+    t =    20.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.49s         Checking existence of `Any (First Match)`
+    t =    20.54s Waiting 6.0s for Any (First Match) to exist
+    t =    21.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.59s         Checking existence of `Any (First Match)`
+    t =    22.92s Added attachment named '02-dossier'
+    t =    22.93s Waiting 10.0s for "intro.start" Any to exist
+    t =    23.96s     Checking `Expect predicate `existsNoRetry == 1` for object "intro.start" Any`
+    t =    23.96s         Checking existence of `"intro.start" Any`
+    t =    24.03s Find the "intro.start" Any
+    t =    24.34s Find the "intro.start" Button
+    t =    25.48s Checking `Expect predicate `hittable == 1` for object "intro.start" Button`
+    t =    25.48s     Find the "intro.start" Button
+    t =    26.27s Tap "intro.start" Button
+    t =    26.27s     Wait for com.aizenpyth.screenshot to idle
+    t =    26.28s     Find the "intro.start" Button
+    t =    26.34s     Check for interrupting elements affecting "intro.start" Button
+    t =    26.46s     Synthesize event
+    t =    26.81s     Wait for com.aizenpyth.screenshot to idle
+    t =    26.83s Waiting 15.0s for "phone.timer" Any to exist
+    t =    27.88s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    27.88s         Checking existence of `"phone.timer" Any`
+    t =    27.93s         Capturing element debug description
+    t =    28.86s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    28.87s         Checking existence of `"phone.timer" Any`
+    t =    29.01s         Capturing element debug description
+    t =    29.83s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.timer" Any`
+    t =    29.83s         Checking existence of `"phone.timer" Any`
+    t =    30.28s Waiting 5.0s for "phone.recall" Any to exist
+    t =    31.35s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    31.35s         Checking existence of `"phone.recall" Any`
+    t =    31.40s Checking existence of `"banner.open" Button`
+    t =    31.46s Tap "phone.home" Any
+    t =    31.46s     Wait for com.aizenpyth.screenshot to idle
+    t =    31.46s     Find the "phone.home" Any
+    t =    31.55s     Check for interrupting elements affecting "phone.home" Button
+    t =    31.62s     Synthesize event
+    t =    31.95s     Wait for com.aizenpyth.screenshot to idle
+    t =    31.96s Waiting 5.0s for "app.messages" Any to exist
+    t =    33.02s     Checking `Expect predicate `existsNoRetry == 1` for object "app.messages" Any`
+    t =    33.02s         Checking existence of `"app.messages" Any`
+    t =    33.36s Tap "app.messages" Any
+    t =    33.36s     Wait for com.aizenpyth.screenshot to idle
+    t =    33.39s     Find the "app.messages" Any
+    t =    34.01s     Check for interrupting elements affecting "app.messages" Button
+    t =    34.11s     Synthesize event
+    t =    34.44s     Wait for com.aizenpyth.screenshot to idle
+    t =    34.52s Find the "phone.recall" Any
+    t =    37.34s Added attachment named '75-rappel-dans-une-application'
+    t =    37.35s Find the "phone.timer" Any
+    t =    37.59s Find the "phone.timer" Other
+    t =    37.75s Waiting 10.0s for "phone.recall" Any to exist
+    t =    38.81s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.recall" Any`
+    t =    38.81s         Checking existence of `"phone.recall" Any`
+    t =    38.87s Find the "phone.recall" Any
+    t =    39.17s Find the "phone.recall" Button
+    t =    40.31s Checking `Expect predicate `hittable == 1` for object "phone.recall" Button`
+    t =    40.31s     Find the "phone.recall" Button
+    t =    41.14s Tap "phone.recall" Button
+    t =    41.14s     Wait for com.aizenpyth.screenshot to idle
+    t =    41.15s     Find the "phone.recall" Button
+    t =    41.23s     Check for interrupting elements affecting "phone.recall" Button
+    t =    41.34s     Synthesize event
+    t =    41.67s     Wait for com.aizenpyth.screenshot to idle
+    t =    42.17s Waiting 4.0s for "notebook.dossierClose" Any to exist
+    t =    43.21s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    43.21s         Checking existence of `"notebook.dossierClose" Any`
+    t =    43.64s Waiting 6.0s for "notebook.dossierClose" Any to exist
+    t =    44.67s     Checking `Expect predicate `existsNoRetry == 1` for object "notebook.dossierClose" Any`
+    t =    44.67s         Checking existence of `"notebook.dossierClose" Any`
+    t =    65.13s Added attachment named '76-rappel-ouvert'
+    t =    65.13s Checking existence of `"brief.recall" Any`
+    t =    65.43s Get number of matches for: Elements matching predicate 'label CONTAINS "Marseille"'
+    t =    65.57s Swipe up Target Application 'com.aizenpyth.screenshot'
+    t =    65.57s     Wait for com.aizenpyth.screenshot to idle
+    t =    65.57s     Find the Target Application 'com.aizenpyth.screenshot'
+    t =    65.63s     Check for interrupting elements affecting "Conclude" Application
+    t =    65.71s     Synthesize event
+    t =    66.15s     Wait for com.aizenpyth.screenshot to idle
+    t =    68.18s Added attachment named '77-rappel-lieux'
+    t =    68.18s Tap "notebook.dossierClose" Any
+    t =    68.18s     Wait for com.aizenpyth.screenshot to idle
+    t =    68.23s     Find the "notebook.dossierClose" Any
+    t =    68.43s     Check for interrupting elements affecting "notebook.dossierClose" Button
+    t =    68.60s     Synthesize event
+    t =    68.61s         Scroll element to visible
+    t =    68.62s         Find the "notebook.dossierClose" Button
+    t =    68.84s         Computed hit point {348, 89} after scrolling to visible
+    t =    69.13s     Wait for com.aizenpyth.screenshot to idle
+    t =    69.52s Waiting 4.0s for "notebook.dossierClose" Any to not exist
+    t =    70.56s     Checking `Expect predicate `existsNoRetry == 0` for object "notebook.dossierClose" Any`
+    t =    70.57s         Checking existence of `"notebook.dossierClose" Any`
+    t =    71.17s Find the "phone.timer" Any
+    t =    71.26s Find the "phone.timer" Other
+RAPPEL ouvert 23 s, hors rappel 10 s, chrono 473 → 467
+    t =    71.36s Waiting 5.0s for "conversation.c_emma" Any to exist
+    t =    72.40s     Checking `Expect predicate `existsNoRetry == 1` for object "conversation.c_emma" Any`
+    t =    72.40s         Checking existence of `"conversation.c_emma" Any`
+    t =    72.76s Tap "phone.home" Any
+    t =    72.76s     Wait for com.aizenpyth.screenshot to idle
+    t =    72.79s     Find the "phone.home" Any
+    t =    72.84s     Check for interrupting elements affecting "phone.home" Button
+    t =    72.97s     Synthesize event
+    t =    73.32s     Wait for com.aizenpyth.screenshot to idle
+    t =    74.05s Checking existence of `"banner.open" Button`
+    t =    74.21s Tap "phone.home" Any
+    t =    74.21s     Wait for com.aizenpyth.screenshot to idle
+    t =    74.21s     Find the "phone.home" Any
+    t =    74.42s     Check for interrupting elements affecting "phone.home" Button
+    t =    74.52s     Synthesize event
+    t =    74.84s     Wait for com.aizenpyth.screenshot to idle
+    t =    74.84s Waiting 5.0s for "app.location" Any to exist
+    t =    75.89s     Checking `Expect predicate `existsNoRetry == 1` for object "app.location" Any`
+    t =    75.90s         Checking existence of `"app.location" Any`
+    t =    76.10s Tap "app.location" Any
+    t =    76.10s     Wait for com.aizenpyth.screenshot to idle
+    t =    76.10s     Find the "app.location" Any
+    t =    76.58s     Check for interrupting elements affecting "app.location" Button
+    t =    76.87s     Synthesize event
+    t =    77.20s     Wait for com.aizenpyth.screenshot to idle
+    t =    77.99s Waiting 8.0s for "map.pin.scene" Any to exist
+    t =    79.06s     Checking `Expect predicate `existsNoRetry == 1` for object "map.pin.scene" Any`
+    t =    79.06s         Checking existence of `"map.pin.scene" Any`
+    t =    82.83s Added attachment named '78-carte-lieu-rouge'
+    t =    82.83s Tear Down
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' passed (83.542 seconds).
