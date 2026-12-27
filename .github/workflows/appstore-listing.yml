@@ -5,7 +5,7 @@ name: App Store – Listing
 on:
   workflow_dispatch:
   push:
-    branches: [release/1.2]
+    branches: [release/1.3]
     paths:
       - "docs/appstore/**"
       - "scripts/ci/asc_listing.py"
@@ -61,7 +61,7 @@ jobs:
         if: contains(github.event.head_commit.message, '[fill listing]')
         continue-on-error: true
         run: |
-          python3 scripts/ci/asc_listing.py page 6815301974 en-US docs/appstore/FICHE_1_2.md
+          python3 scripts/ci/asc_listing.py page 6815301974 en-US docs/appstore/FICHE_1_3.md
           python3 scripts/ci/asc_listing.py screenshots 6815301974 en-US docs/appstore/screenshots/en-US replace
       # « [choose build 37.1] » in the commit message.
       - name: Choose the build

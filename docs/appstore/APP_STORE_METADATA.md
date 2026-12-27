@@ -1,4 +1,4 @@
-# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.2
+# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.3
 
 Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décembre 2026 ; la 1.0.0 ne sort pas).
 
@@ -8,11 +8,11 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 
 | Champ | Valeur |
 |---|---|
-| Nom (30 max) | `CONCLUDE : ENQUÊTES` |
-| Sous-titre (30 max) | `Fouillez. Croisez. Concluez.` |
+| Nom (30 max) | `CONCLUDE : Jeu d'enquête` |
+| Sous-titre (30 max) | `Détective, crime et suspects` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
@@ -25,13 +25,13 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 ## Mots-clés (100 max)
 
 ```
-détective,mystère,téléphone,indices,suspect,alibi,polar,énigme,investigation,messages,crime
+mystère,criminelle,policier,téléphone,indices,alibi,polar,énigme,meurtre,affaire,investigation
 ```
 
 ## Texte promotionnel (170 max)
 
 ```
-Fouillez un téléphone, affrontez votre suspect. 8 enquêtes, 3 alibis, un mode Histoire et un défi d'une minute chaque jour. Sans pub, sans achat intégré, sans compte.
+Fouillez un téléphone, affrontez votre suspect. 9 enquêtes, 3 alibis, un mode Histoire et un défi d'une minute chaque jour. Sans pub, sans achat intégré, sans compte.
 ```
 
 ## Description (4000 max)
@@ -49,13 +49,13 @@ LE JEU NE CONCLUT JAMAIS À VOTRE PLACE
 Versez au dossier ce qui vous semble important, reliez les pièces aux suspects, puis concluez. Si vous vous trompez, le rapport vous dit ce que vous aviez vu juste et ce que vous avez manqué. La solution n'est montrée que si vous la demandez.
 
 DANS LE JEU
-• 8 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
+• 9 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
 • LA CONFRONTATION : face à votre suspect, avec les pièces que vous avez trouvées
 • L'AFFAIRE DU JOUR : un défi d'une minute, le même pour tout le monde
 • 3 vérifications ALIBI : une personne, une déclaration, vraie ou fausse ?
 • Un mode HISTOIRE en 2 chapitres
 • Un proche de la victime qui vous écrit pendant l'enquête
-• Un temps détendu pour jouer sans pression
+• Un mode TRANQUILLE, sans chrono, pour jouer à votre rythme
 
 SANS PUB, SANS ACHAT INTÉGRÉ, SANS COMPTE
 Tout le contenu est accessible. Le jeu fonctionne hors connexion (seul le fond de carte vient d'Apple Plans) et ne collecte aucune donnée.
@@ -68,11 +68,14 @@ Le jeu existe en français et en anglais. Les personnes, les conversations et le
 ```
 On vous a écoutés.
 
-• LE LIEU TOUJOURS SOUS LES YEUX : le lieu de l'affaire reste affiché pendant que vous fouillez. Touchez-le pour revoir qui, où et quand, chrono en pause.
-• UNE CARTE PLUS CLAIRE : le lieu de l'affaire en rouge, et chaque endroit dit ce qu'il est.
+• NOUVELLE ENQUÊTE : UNE HEURE DE TROP. Une route que la mer recouvre deux fois par jour. Une voiture noyée. Et une phrase : « On m'a dit qu'il me restait une heure. »
+• TRANQUILLE OU DÉFI : jouez sans chrono, à votre rythme, ou contre la montre. Le jeu retient votre choix.
+• DÉFIEZ UN AMI : envoyez-lui votre résultat, sans jamais dévoiler la solution.
+• UN DÉFI MANQUÉ ? Rattrapez ceux des derniers jours.
+• LE LIEU TOUJOURS SOUS LES YEUX, et une carte plus claire.
 • LE MODE HISTOIRE PARLE : Lacaze, Inès, Aubrac et Colette ont maintenant une voix.
-• Corrigé : un écran noir en revenant en arrière dans l'Histoire. Une enquête déjà résolue n'est plus à refaire pour avancer.
 • LE JEU EXISTE AUSSI EN ANGLAIS, textes et voix.
+• Corrigé : un écran noir en revenant en arrière dans l'Histoire.
 ```
 
 ## Notes pour l'équipe de validation Apple (anglais)
@@ -86,7 +89,7 @@ Notifications are local reminders scheduled on the device: an investigation left
 
 After choosing a suspect, a short optional text exchange with that suspect ("La Confrontation") can be passed and has no effect on the score. The one-minute daily puzzle is chosen from the device's date, offline.
 
-How to test in two minutes: launch the app, answer the notification question as you like, tap "Ouvrir le dossier", then "Examiner le téléphone", tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
+How to test in two minutes: launch the app, answer the notification question as you like, tap "Ouvrir le dossier", then "Examiner le téléphone". The first time, the game asks how you want to play: "Tranquille" (no timer) or "Défi" (timed); choose either. Tap once to skip the opening. You are in the phone of case #001. Open Messages, tap a message, tap "Verser au dossier". Then tap "Carnet", "Conclure l'enquête", choose a suspect and hold the button.
 
 The privacy policy and the support page open from the game: "Enquêteur" tab, "Paramètres", at the bottom.
 

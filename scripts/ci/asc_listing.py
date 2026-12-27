@@ -271,7 +271,7 @@ def upsert(what: str, kind: str, parent: tuple[str, str, str], locale: str, attr
 
 
 def page(app: str, locale: str, document: str) -> None:
-    """The page of another language (the English one), from docs/appstore/FICHE_1_2.md."""
+    """The page of another language (the English one), from docs/appstore/FICHE_1_3.md."""
     text = open(document, encoding="utf-8").read()
     version, mine = version_of(app), branch_version()
     if version["attributes"]["versionString"] != mine:
@@ -412,6 +412,8 @@ def withdraw(app: str) -> None:
     waiting = [x for x in sent["data"] if x["attributes"].get("state") in ("WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES")]
     if not waiting:
         asc.fail(f"Nothing to take back: {[x['attributes'].get('state') for x in sent['data']]}")
+    if any(x["attributes"].get("state") == "IN_REVIEW" for x in waiting):
+        asc.fail("Apple has already started its review: nothing taken back.")
     for x in waiting:
         done = call("PATCH", f"v1/reviewSubmissions/{x['id']}", {"data": {"type": "reviewSubmissions", "id": x["id"], "attributes": {"canceled": True}}})
         if "error" in done:
