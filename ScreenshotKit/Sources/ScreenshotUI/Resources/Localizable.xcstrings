@@ -9018,7 +9018,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comment voulez-vous enquêter ?"
+            "value": "Comment\nvoulez-vous enquêter ?"
           }
         }
       }
