@@ -1,7 +1,7 @@
 # Textes de la 1.3.0 (français et anglais)
 
 **La 1.3 remplace la 1.2 à la validation d'Apple** (décision du porteur de projet, 27 décembre 2026 : la 1.2, encore en attente, est retirée). Les joueurs
-passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique.
+passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique. En ligne depuis le 27/12/2026 (vers 18 h).
 
 La fiche française est dans `APP_STORE_METADATA.md`. Âge, confidentialité et pays : les mêmes.
 
@@ -94,6 +94,6 @@ The stories take place in France. The people, conversations and situations are f
 
 ## Le jour de la sortie
 
-- ☐ Site : `index.html` et `presse.html`, « 8 enquêtes » → « 9 enquêtes » ; `site/en/index.html`, « The cases are written in French; the interface also
+- ☑ (27/12, 18 h 15) Site : `index.html` et `presse.html`, « 8 enquêtes » → « 9 enquêtes » ; `site/en/index.html`, « The cases are written in French; the interface also
   exists in English. » → « In French and in English. »
 - ☐ Demander au porteur de projet s'il veut ouvrir les pays anglophones.
