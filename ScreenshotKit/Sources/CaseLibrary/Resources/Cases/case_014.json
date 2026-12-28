@@ -1,0 +1,2359 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "AGRESSION",
+  "city": "Besançon",
+  "place": "14, rue des Sept-Fontaines",
+  "subject": "Félicien Courbet",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 68,
+  "subjectContact": "me",
+  "lastContact": "2027-11-20 18:58",
+  "latitude": 47.239,
+  "longitude": 6.026
+ },
+ "schemaVersion": 1,
+ "id": "case_014",
+ "number": 14,
+ "title": "CHERS VOISINS",
+ "tagline": "Quelqu'un écrivait aux voisins. Quelqu'un d'autre a répondu.",
+ "synopsis": [
+  "Au 14, rue des Sept-Fontaines, à Besançon, un inconnu punaise des lettres dans le hall depuis le printemps. Il sait tout sur tout le monde. On l'appelle le corbeau.",
+  "Samedi 20 novembre, Félicien Courbet, 68 ans, facteur à la retraite, trouve une lettre sur sa porte. Un rendez-vous, à 19 heures, à la cave.",
+  "On l'a retrouvé en bas des marches. On l'avait poussé. Il est dans le coma. Tout l'immeuble cherche le corbeau."
+ ],
+ "objective": "Découvrir qui a poussé Félicien dans l'escalier.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_014_lacaze",
+  "text": "C'est Lacaze. Un immeuble, un corbeau, et douze voisins qui n'ont rien entendu. Ils l'ont déjà tous trouvé, leur coupable : celui qui écrit. Moi, je me méfie quand tout le monde est d'accord. Relisez les lettres. Toutes. À voix haute, s'il le faut."
+ },
+ "opening": {
+  "message": "m14_colis_app"
+ },
+ "relative": {
+  "name": "André Mougin",
+  "relation": "Ami de Félicien, ancien facteur",
+  "contact": "andre",
+  "afterSeconds": 45,
+  "intro": "Mougin, André. Dédé. On a fait trente et un ans de tournée ensemble. Félicien, il connaît pas la peur, il connaît que les chiens. Dites-moi ce qui s'est passé.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Ce corbeau. Félicien m'en parlait jamais. C'est louche, il parle de tout. C'est qui ?",
+    "accepts": [
+     "note:n14_brouillons",
+     "note:n14_pourquoi",
+     "note:n14_sidonie",
+     "message:m14_degres",
+     "photo:p14_d1",
+     "photoInfo:p14_d1"
+    ],
+    "reaction": "C'est lui. Le corbeau, c'est Félicien. Ah le bougre. Trente et un ans à porter les lettres des autres, il a fini par écrire les siennes.",
+    "otherwise": "Je demande qui écrivait les lettres du hall. Il a peut-être gardé une trace."
+   },
+   {
+    "id": "rq2",
+    "text": "Mais alors… celle de samedi, sur sa porte ? Il s'est pas écrit à lui-même !",
+    "accepts": [
+     "photo:p14_derniere",
+     "photoInfo:p14_derniere"
+    ],
+    "reaction": "Pas de température. Et « le corbeau », il aurait jamais signé ça. Quelqu'un a mis son manteau.",
+    "otherwise": "Celle de samedi, je vous dis. Montrez-la-moi."
+   },
+   {
+    "id": "rq3",
+    "text": "La Grandjean, avec sa machine à écrire. Je l'ai jamais sentie. C'est elle, non ?",
+    "accepts": [
+     "message:m14_hanche",
+     "message:m14_voix_sid",
+     "photo:p14_plateau",
+     "photoInfo:p14_plateau"
+    ],
+    "reaction": "La hanche. Depuis jeudi. Bon. Je lui porterai des fleurs. Des petites.",
+    "otherwise": "Je parle de la dame aux pigeons. Elle était où ?"
+   },
+   {
+    "id": "rq4",
+    "text": "La porte de la cave était fermée à clé. Félicien était derrière. Qui l'a refermée ?",
+    "accepts": [
+     "message:m14_cles",
+     "message:m14_porte"
+    ],
+    "reaction": "Deux clés. La sienne était dans sa poche. J'ai plus envie de rire.",
+    "otherwise": "Cette serrure, elle est neuve. Combien il y a de clés ?"
+   },
+   {
+    "id": "rq5",
+    "text": "Il m'a dit : « Lundi, je fais ma dernière tournée. » Il portait quoi, lundi ?",
+    "accepts": [
+     "mail:e14_jacquot",
+     "mail:e14_out",
+     "message:m14_lundi",
+     "photo:p14_d8",
+     "photoInfo:p14_d8",
+     "photo:p14_fissure",
+     "photoInfo:p14_fissure",
+     "calendar:cal14_mairie",
+     "mail:e14_mairie",
+     "note:n14_fissure"
+    ],
+    "reaction": "Un rapport. À la mairie. Trente et un ans, et on l'a arrêté à deux jours de la dernière lettre.",
+    "otherwise": "Lundi, 9 heures. Il avait un rendez-vous."
+   }
+  ],
+  "closing": "Il a serré ma main. Deux fois. C'est notre code pour « chien méchant ». J'ai jamais été aussi content."
+ },
+ "firstLead": "Le corbeau a ses habitudes. Comparez la lettre de samedi avec celles du hall.",
+ "difficulty": 5,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-11-21 09:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_felicien",
+   "label": "Téléphone de Félicien",
+   "model": "Galaxy A17",
+   "wallpaper": "storm",
+   "batteryPercent": 71,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Félicien Courbet",
+     "phone": "+33 6 14 79 90 97",
+     "relation": "Moi. 1er étage droite",
+     "avatarHue": 0.6,
+     "email": "felicien.courbet@laposte.net",
+     "birthday": "22/06/1959",
+     "isOwner": true
+    },
+    {
+     "id": "andre",
+     "name": "André Mougin",
+     "phone": "+33 6 84 68 32 35",
+     "relation": "Dédé, 31 ans de tournée avec moi",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "sidonie",
+     "name": "Sidonie Grandjean",
+     "phone": "+33 6 95 33 38 94",
+     "relation": "2e étage. Les pigeons",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "sofiane",
+     "name": "Sofiane Kaci",
+     "phone": "+33 6 10 85 58 39",
+     "relation": "4e étage. La trompette",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "arnaud",
+     "name": "Arnaud Vannier",
+     "phone": "+33 6 60 88 51 51",
+     "relation": "Rez-de-chaussée. Les travaux",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "laurence",
+     "name": "Laurence Delbecq",
+     "phone": "+33 6 16 34 29 41",
+     "relation": "Syndic de l'immeuble",
+     "avatarHue": 0.92,
+     "email": "l.delbecq@delbecq-gestion.fr"
+    },
+    {
+     "id": "marion",
+     "name": "Marion Thévenet",
+     "phone": "+33 6 46 34 47 81",
+     "relation": "3e étage gauche",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "oscar",
+     "name": "Oscar Thévenet",
+     "phone": "+33 6 81 67 20 21",
+     "relation": "8 ans. Le fils de Marion",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "jacquot",
+     "name": "Bernard Jacquot",
+     "phone": "+33 6 71 86 85 36",
+     "relation": "Ingénieur à la retraite, mon ancien client",
+     "avatarHue": 0.25,
+     "email": "b.jacquot@posteo.fr"
+    },
+    {
+     "id": "interphone",
+     "name": "INTERPHONE 14",
+     "phone": "+33 6 22 02 84 09",
+     "relation": "Entrée de l'immeuble",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "hopital14",
+     "name": "Hôpital Minjoz",
+     "phone": "+33 6 16 77 44 04",
+     "relation": "",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "ascenseur",
+     "name": "Ascenseurs Comtois",
+     "phone": "+33 6 11 36 27 49",
+     "relation": "Dépannage",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "colis14",
+     "name": "RelaiDoubs",
+     "phone": "+33 6 52 75 57 78",
+     "relation": "Colis",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "mairie14",
+     "name": "Mairie — habitat",
+     "phone": "+33 6 13 83 88 15",
+     "relation": "",
+     "avatarHue": 0.65
+    },
+    {
+     "id": "niece",
+     "name": "Pauline Courbet",
+     "phone": "+33 6 75 76 82 82",
+     "relation": "Ma nièce, à Montréal",
+     "avatarHue": 0.88
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c14_immeuble",
+     "participants": [
+      "sidonie",
+      "sofiane",
+      "arnaud",
+      "marion",
+      "laurence"
+     ],
+     "title": "Le 14 🏠",
+     "messages": [
+      {
+       "id": "m14_immeuble_01",
+       "from": "sofiane",
+       "at": "2027-11-08 18:10",
+       "text": "QUATRIÈME lettre dans le hall. Cette fois c'est l'ascenseur et la fissure. Il a pas de vie ce corbeau ou quoi"
+      },
+      {
+       "id": "m14_immeuble_02",
+       "from": "sidonie",
+       "at": "2027-11-08 18:14",
+       "text": "Il a dit que mes pigeons étaient « mieux nourris que les étudiants ». C'est exact."
+      },
+      {
+       "id": "m14_immeuble_03",
+       "from": "arnaud",
+       "at": "2027-11-08 18:22",
+       "text": "Moi il m'a compté mes coups de marteau. 212. DEUX CENT DOUZE"
+      },
+      {
+       "id": "m14_immeuble_04",
+       "from": "me",
+       "at": "2027-11-08 18:25",
+       "text": "C'est précis."
+      },
+      {
+       "id": "m14_plainte",
+       "from": "laurence",
+       "at": "2027-11-09 09:05",
+       "text": "Mesdames, messieurs, ces lettres anonymes nuisent à l'immeuble. J'envisage une plainte. Merci de me transmettre toute information."
+      },
+      {
+       "id": "m14_immeuble_06",
+       "from": "marion",
+       "at": "2027-11-09 09:30",
+       "text": "Moi je trouve qu'il écrit bien"
+      },
+      {
+       "id": "m14_immeuble_07",
+       "from": "laurence",
+       "at": "2027-11-15 10:20",
+       "text": "La porte de la cave ferme de nouveau. Merci d'utiliser l'escalier A. L'escalier B est réservé au personnel."
+      },
+      {
+       "id": "m14_immeuble_08",
+       "from": "sidonie",
+       "at": "2027-11-15 10:41",
+       "text": "C'est lequel, le B ?"
+      },
+      {
+       "id": "m14_immeuble_09",
+       "from": "marion",
+       "at": "2027-11-15 10:44",
+       "text": "Le petit, je crois. On a toujours dit « le petit escalier »"
+      },
+      {
+       "id": "m14_immeuble_10",
+       "from": "sofiane",
+       "at": "2027-11-20 14:20",
+       "text": "Félicien a reçu une lettre SUR SA PORTE. Là ça va trop loin"
+      },
+      {
+       "id": "m14_immeuble_11",
+       "from": "arnaud",
+       "at": "2027-11-20 14:24",
+       "text": "Je vous jure que si je le trouve ce corbeau"
+      },
+      {
+       "id": "m14_porte",
+       "from": "marion",
+       "at": "2027-11-20 19:52",
+       "text": "Félicien est tombé à la cave !! La porte était FERMÉE À CLÉ, Arnaud l'a enfoncée. Les pompiers arrivent",
+       "unread": true
+      },
+      {
+       "id": "m14_vesoul",
+       "from": "laurence",
+       "at": "2027-11-20 20:31",
+       "text": "C'est affreux. Je suis à Vesoul depuis ce matin, chez ma mère. Voilà où mènent ces lettres.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_andre",
+     "participants": [
+      "andre"
+     ],
+     "messages": [
+      {
+       "id": "m14_andre_01",
+       "from": "andre",
+       "at": "2027-11-06 08:15",
+       "text": "J'ai retrouvé ma sacoche de 1989. Y a une lettre dedans"
+      },
+      {
+       "id": "m14_andre_02",
+       "from": "me",
+       "at": "2027-11-06 08:20",
+       "text": "Tu l'as lue ?"
+      },
+      {
+       "id": "m14_andre_03",
+       "from": "andre",
+       "at": "2027-11-06 08:21",
+       "text": "On n'ouvre pas, Félicien"
+      },
+      {
+       "id": "m14_andre_04",
+       "from": "me",
+       "at": "2027-11-06 08:33",
+       "text": "On la porte, alors. 38 ans de retard, ce n'est pas une raison."
+      },
+      {
+       "id": "m14_andre_05",
+       "from": "andre",
+       "at": "2027-11-13 19:10",
+       "text": "Tu fais quoi de tes soirées, toi ?"
+      },
+      {
+       "id": "m14_andre_06",
+       "from": "me",
+       "at": "2027-11-13 19:26",
+       "text": "J'écris un peu."
+      },
+      {
+       "id": "m14_andre_07",
+       "from": "andre",
+       "at": "2027-11-13 19:27",
+       "text": "Des cartes ?"
+      },
+      {
+       "id": "m14_andre_08",
+       "from": "me",
+       "at": "2027-11-13 19:40",
+       "text": "Si on veut."
+      },
+      {
+       "id": "m14_curieux",
+       "from": "me",
+       "at": "2027-11-20 14:12",
+       "text": "Figure-toi que le corbeau m'a écrit. C'est très curieux. Plus curieux que tu ne crois. Je te raconte demain."
+      },
+      {
+       "id": "m14_andre_10",
+       "from": "andre",
+       "at": "2027-11-20 14:15",
+       "text": "N'y va pas tout seul"
+      },
+      {
+       "id": "m14_andre_11",
+       "from": "me",
+       "at": "2027-11-20 14:18",
+       "text": "J'ai fait 31 ans de chiens, Dédé."
+      },
+      {
+       "id": "m14_andre_12",
+       "from": "andre",
+       "at": "2027-11-20 21:40",
+       "text": "Rappelle-moi vieux. Je suis debout dans ma cuisine",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_laurence",
+     "participants": [
+      "laurence"
+     ],
+     "messages": [
+      {
+       "id": "m14_laurence_01",
+       "from": "laurence",
+       "at": "2027-10-12 11:00",
+       "text": "Bonjour Monsieur Courbet, je vous confirme que la fissure de l'escalier B est ancienne. Aucune inquiétude."
+      },
+      {
+       "id": "m14_laurence_02",
+       "from": "me",
+       "at": "2027-10-12 11:20",
+       "text": "J'y passe un doigt, madame. En mars, j'y passais un ongle."
+      },
+      {
+       "id": "m14_cles",
+       "from": "laurence",
+       "at": "2027-11-15 10:25",
+       "text": "Comme convenu : nouvelle serrure à la cave. Il n'existe que deux clés, la vôtre et la mienne. Ne la prêtez pas."
+      },
+      {
+       "id": "m14_laurence_04",
+       "from": "me",
+       "at": "2027-11-15 10:40",
+       "text": "Je garde les clés depuis plus longtemps que la serrure."
+      },
+      {
+       "id": "m14_lundi",
+       "from": "laurence",
+       "at": "2027-11-19 17:45",
+       "text": "J'ai bien reçu votre courrier. Je vous demande d'attendre avant d'aller à la mairie. Lundi, c'est trop tôt."
+      },
+      {
+       "id": "m14_laurence_06",
+       "from": "me",
+       "at": "2027-11-19 18:02",
+       "text": "Un doigt, madame. Il y a un enfant au troisième."
+      },
+      {
+       "id": "m14_avance",
+       "from": "laurence",
+       "at": "2027-11-20 13:38",
+       "text": "J'apprends que vous avez reçu une lettre, vous aussi. Si ce corbeau vous donne rendez-vous, soyez prudent."
+      },
+      {
+       "id": "m14_pasencore",
+       "from": "me",
+       "at": "2027-11-20 14:06",
+       "text": "Une lettre ? Je n'en avais pas. Je viens d'ouvrir ma porte. Maintenant, j'en ai une."
+      }
+     ]
+    },
+    {
+     "id": "c14_sidonie",
+     "participants": [
+      "sidonie"
+     ],
+     "messages": [
+      {
+       "id": "m14_sidonie_01",
+       "from": "sidonie",
+       "at": "2027-09-14 16:00",
+       "text": "Vous avez encore descendu mes poubelles, Félicien. Je le sais, elles étaient bien fermées."
+      },
+      {
+       "id": "m14_sidonie_02",
+       "from": "me",
+       "at": "2027-09-14 16:12",
+       "text": "Ce sont les pigeons."
+      },
+      {
+       "id": "m14_regretter",
+       "from": "sidonie",
+       "at": "2027-10-30 09:40",
+       "text": "Tout le monde croit que c'est moi, le corbeau, à cause de ma machine à écrire. Celui qui a lancé cette rumeur va le regretter, et je crois que c'est vous."
+      },
+      {
+       "id": "m14_sidonie_04",
+       "from": "me",
+       "at": "2027-10-30 10:02",
+       "text": "Ce n'est pas moi qui l'ai lancée, Sidonie. Mais je peux l'arrêter."
+      },
+      {
+       "id": "m14_hanche",
+       "from": "sidonie",
+       "at": "2027-11-18 11:20",
+       "text": "Je suis tombée en nourrissant Gertrude. C'est la hanche. On m'opère demain à Minjoz. Occupez-vous des pigeons.",
+       "photo": "p14_plateau"
+      },
+      {
+       "id": "m14_sidonie_06",
+       "from": "me",
+       "at": "2027-11-18 11:31",
+       "text": "Lequel est Gertrude ?"
+      },
+      {
+       "id": "m14_sidonie_07",
+       "from": "sidonie",
+       "at": "2027-11-18 11:33",
+       "text": "Vous le verrez à son regard"
+      },
+      {
+       "id": "m14_voix_sid",
+       "from": "sidonie",
+       "at": "2027-11-21 08:05",
+       "text": "Félicien, c'est Sidonie. Je suis au quatrième, orthopédie. Vous êtes au deuxième, on me l'a dit. Ne bougez pas, je descends vous voir. Dès qu'on me rend ma jambe.",
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_014_sidonie",
+        "tone": "autoritaire, puis plus du tout"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_sofiane",
+     "participants": [
+      "sofiane"
+     ],
+     "messages": [
+      {
+       "id": "m14_avaler",
+       "from": "sofiane",
+       "at": "2027-04-02 21:10",
+       "text": "Si je chope celui qui a écrit que je joue faux, je lui fais avaler sa lettre."
+      },
+      {
+       "id": "m14_sofiane_02",
+       "from": "me",
+       "at": "2027-04-02 21:18",
+       "text": "Vous jouez un peu faux."
+      },
+      {
+       "id": "m14_sofiane_03",
+       "from": "sofiane",
+       "at": "2027-04-02 21:19",
+       "text": "JE SAIS"
+      },
+      {
+       "id": "m14_sofiane_04",
+       "from": "sofiane",
+       "at": "2027-10-22 18:40",
+       "text": "J'ai pris des cours. Écoutez ce soir, 20h, fenêtre ouverte"
+      },
+      {
+       "id": "m14_sofiane_05",
+       "from": "me",
+       "at": "2027-10-22 20:31",
+       "text": "Tout l'étage a applaudi. Même les pigeons."
+      },
+      {
+       "id": "m14_dole",
+       "from": "sofiane",
+       "at": "2027-11-20 19:06",
+       "text": "Première partie à Dole !! On joue dans deux minutes. Si le corbeau est dans la salle, qu'il se lève",
+       "photo": "p14_concert"
+      },
+      {
+       "id": "m14_sofiane_07",
+       "from": "sofiane",
+       "at": "2027-11-20 23:55",
+       "text": "Je viens de lire le groupe. J'ai la trompette sur les genoux et j'arrive pas à la ranger",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_arnaud",
+     "participants": [
+      "arnaud"
+     ],
+     "messages": [
+      {
+       "id": "m14_arnaud_01",
+       "from": "me",
+       "at": "2027-10-05 19:20",
+       "text": "Votre mur de la cuisine, Arnaud. Vous êtes sûr qu'il ne portait rien ?"
+      },
+      {
+       "id": "m14_malfinir",
+       "from": "arnaud",
+       "at": "2027-10-05 19:34",
+       "text": "La fissure c'est PAS mon chantier. Lâchez-moi avec ça, ou ça va mal finir."
+      },
+      {
+       "id": "m14_ouvrier",
+       "from": "arnaud",
+       "at": "2027-10-06 08:10",
+       "text": "Je suis fatigué, pardon. J'ai mis tout mon argent dans ces murs"
+      },
+      {
+       "id": "m14_arnaud_04",
+       "from": "arnaud",
+       "at": "2027-11-16 12:30",
+       "text": "L'ingénieur est passé. Mon mur portait rien. RIEN. J'ai encadré le papier"
+      },
+      {
+       "id": "m14_arnaud_05",
+       "from": "me",
+       "at": "2027-11-16 12:41",
+       "text": "J'apporte une bouteille."
+      }
+     ]
+    },
+    {
+     "id": "c14_marion",
+     "participants": [
+      "marion"
+     ],
+     "messages": [
+      {
+       "id": "m14_marion_01",
+       "from": "marion",
+       "at": "2027-09-22 20:05",
+       "text": "Quelqu'un a écrit dans le hall qu'on m'entendait pleurer. J'ai arraché la lettre. J'ai honte"
+      },
+      {
+       "id": "m14_marion_02",
+       "from": "me",
+       "at": "2027-09-22 20:09",
+       "text": "J'ai trop de mandarines. Je monte."
+      },
+      {
+       "id": "m14_marion_03",
+       "from": "marion",
+       "at": "2027-10-15 21:00",
+       "text": "Oscar a mis « facteur » pour « métier plus tard »"
+      },
+      {
+       "id": "m14_marion_04",
+       "from": "me",
+       "at": "2027-10-15 21:12",
+       "text": "Il faut qu'il aime les chiens."
+      },
+      {
+       "id": "m14_voix_mar",
+       "from": "marion",
+       "at": "2027-11-17 20:44",
+       "text": "Félicien, c'est Marion. Vous savez, la lettre, celle qui disait qu'on m'entendait pleurer. Je l'ai recollée. Je l'ai gardée. Sans elle, personne n'aurait sonné. Bon. Voilà. Il reste du gâteau.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_014_marion",
+        "tone": "douce, elle hésite"
+       }
+      },
+      {
+       "id": "m14_radiateur",
+       "from": "marion",
+       "at": "2027-11-20 18:05",
+       "text": "Arnaud répare mon radiateur. Il jure en plusieurs langues. On vous garde une part pour 19h30 ?"
+      },
+      {
+       "id": "m14_dernier",
+       "from": "me",
+       "at": "2027-11-20 18:58",
+       "text": "Avec plaisir. Je descends à la cave cinq minutes, et j'arrive."
+      }
+     ]
+    },
+    {
+     "id": "c14_interphone",
+     "participants": [
+      "interphone"
+     ],
+     "messages": [
+      {
+       "id": "m14_interphone_01",
+       "from": "interphone",
+       "at": "2027-11-18 08:02",
+       "text": "Entrée 14 : code FACTEUR, 8h02."
+      },
+      {
+       "id": "m14_interphone_02",
+       "from": "interphone",
+       "at": "2027-11-19 10:15",
+       "text": "Entrée 14 : code LIVRAISON, 10h15."
+      },
+      {
+       "id": "m14_interphone_03",
+       "from": "interphone",
+       "at": "2027-11-20 08:05",
+       "text": "Entrée 14 : code FACTEUR, 8h05."
+      },
+      {
+       "id": "m14_code1",
+       "from": "interphone",
+       "at": "2027-11-20 13:31",
+       "text": "Entrée 14 : code SYNDIC, 13h31."
+      },
+      {
+       "id": "m14_code2",
+       "from": "interphone",
+       "at": "2027-11-20 18:46",
+       "text": "Entrée 14 : code SYNDIC, 18h46."
+      },
+      {
+       "id": "m14_interphone_06",
+       "from": "interphone",
+       "at": "2027-11-20 20:03",
+       "text": "Entrée 14 : ouverture POMPIERS, 20h03."
+      }
+     ]
+    },
+    {
+     "id": "c14_oscar",
+     "participants": [
+      "oscar"
+     ],
+     "messages": [
+      {
+       "id": "m14_oscar_01",
+       "from": "oscar",
+       "at": "2027-11-19 17:10",
+       "text": "cé oscar sur le telefone de maman. jai trouver un timbre avec un lyon"
+      },
+      {
+       "id": "m14_oscar_02",
+       "from": "me",
+       "at": "2027-11-19 17:14",
+       "text": "Un lion de Belfort. C'est rare. Garde-le."
+      },
+      {
+       "id": "m14_oscar_03",
+       "from": "oscar",
+       "at": "2027-11-19 17:15",
+       "text": "il a lair triste"
+      },
+      {
+       "id": "m14_oscar_04",
+       "from": "me",
+       "at": "2027-11-19 17:18",
+       "text": "C'est qu'il attend une lettre."
+      }
+     ]
+    },
+    {
+     "id": "c14_pauline",
+     "participants": [
+      "niece"
+     ],
+     "messages": [
+      {
+       "id": "m14_pauline_01",
+       "from": "niece",
+       "at": "2027-11-14 15:20",
+       "text": "Tonton, ici il fait -4. Et chez toi ?"
+      },
+      {
+       "id": "m14_degres",
+       "from": "me",
+       "at": "2027-11-14 15:31",
+       "text": "15 degrés dans l'escalier. J'ai un thermomètre, à côté de ma porte."
+      },
+      {
+       "id": "m14_pauline_03",
+       "from": "niece",
+       "at": "2027-11-14 15:32",
+       "text": "Tu notes la température de L'ESCALIER ?"
+      },
+      {
+       "id": "m14_pauline_04",
+       "from": "me",
+       "at": "2027-11-14 15:33",
+       "text": "Tous les jours."
+      }
+     ]
+    },
+    {
+     "id": "c14_ascenseur",
+     "participants": [
+      "ascenseur"
+     ],
+     "messages": [
+      {
+       "id": "m14_ascenseur_01",
+       "from": "ascenseur",
+       "at": "2027-11-03 09:00",
+       "text": "Votre ascenseur est à l'arrêt. Cause : le bâtiment a bougé de 4 mm. Voir avec le syndic."
+      },
+      {
+       "id": "m14_ascenseur_02",
+       "from": "me",
+       "at": "2027-11-03 09:20",
+       "text": "La machine a raison, comme toujours."
+      }
+     ]
+    },
+    {
+     "id": "c14_colis",
+     "participants": [
+      "colis14"
+     ],
+     "messages": [
+      {
+       "id": "m14_colis_app",
+       "from": "colis14",
+       "at": "2027-11-21 08:30",
+       "text": "Votre colis vous attend : 1 kg de graines pour pigeons. Relais ouvert jusqu'à 12h30.",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k14_01",
+     "contact": "andre",
+     "direction": "incoming",
+     "at": "2027-11-06 08:40",
+     "durationSeconds": 1260
+    },
+    {
+     "id": "k14_09",
+     "contact": "marion",
+     "direction": "incoming",
+     "at": "2027-11-10 18:15",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k14_02",
+     "contact": "niece",
+     "direction": "incoming",
+     "at": "2027-11-14 15:40",
+     "durationSeconds": 900
+    },
+    {
+     "id": "k14_10",
+     "contact": "arnaud",
+     "direction": "outgoing",
+     "at": "2027-11-16 12:45",
+     "durationSeconds": 210
+    },
+    {
+     "id": "k14_03",
+     "contact": "sidonie",
+     "direction": "outgoing",
+     "at": "2027-11-18 11:36",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k14_04",
+     "contact": "jacquot",
+     "direction": "incoming",
+     "at": "2027-11-18 16:10",
+     "durationSeconds": 780
+    },
+    {
+     "id": "k14_08",
+     "contact": "mairie14",
+     "direction": "outgoing",
+     "at": "2027-11-19 11:10",
+     "durationSeconds": 320
+    },
+    {
+     "id": "k14_05",
+     "contact": "laurence",
+     "direction": "incoming",
+     "at": "2027-11-19 17:30",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k14_11",
+     "contact": "hopital14",
+     "direction": "outgoing",
+     "at": "2027-11-19 18:20",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k14_06",
+     "contact": "laurence",
+     "direction": "missed",
+     "at": "2027-11-19 20:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k14_07",
+     "contact": "laurence",
+     "direction": "missed",
+     "at": "2027-11-19 21:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k14_12",
+     "contact": "marion",
+     "direction": "missed",
+     "at": "2027-11-20 19:35",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k14_13",
+     "contact": "andre",
+     "direction": "missed",
+     "at": "2027-11-20 21:38",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl14_immeuble",
+     "name": "Le 14, rue des Sept-Fontaines",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.14,
+     "latitude": 47.239,
+     "longitude": 6.026,
+     "about": "Quatre étages, deux escaliers, un ascenseur en panne"
+    },
+    {
+     "id": "pl14_cave",
+     "name": "La cave du 14",
+     "kind": "parking",
+     "x": 0.88,
+     "y": 0.14,
+     "latitude": 47.2392,
+     "longitude": 6.0263,
+     "about": "En bas du petit escalier. Une porte, deux clés"
+    },
+    {
+     "id": "pl14_syndic",
+     "name": "Cabinet Delbecq Gestion",
+     "kind": "work",
+     "x": 0.87,
+     "y": 0.12,
+     "latitude": 47.243,
+     "longitude": 6.022,
+     "about": "Le bureau du syndic, à dix minutes à pied"
+    },
+    {
+     "id": "pl14_minjoz",
+     "name": "Hôpital Minjoz",
+     "kind": "district",
+     "x": 0.79,
+     "y": 0.21,
+     "latitude": 47.226,
+     "longitude": 5.965,
+     "about": "Félicien au 2e, Sidonie au 4e"
+    },
+    {
+     "id": "pl14_mairie",
+     "name": "Mairie de Besançon",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.15,
+     "latitude": 47.237,
+     "longitude": 6.024,
+     "about": "Le service qui peut faire vider un immeuble"
+    },
+    {
+     "id": "pl14_dole",
+     "name": "Dole",
+     "kind": "bar",
+     "x": 0.12,
+     "y": 0.88,
+     "latitude": 47.093,
+     "longitude": 5.49,
+     "about": "À quarante-cinq kilomètres. Une salle de concert",
+     "revealedBy": [
+      "message:m14_dole",
+      "photo:p14_concert",
+      "photoInfo:p14_concert"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t14_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t14_me_1",
+       "at": "2027-11-18 15:40",
+       "place": "pl14_minjoz",
+       "note": "Arrêt de 40 min"
+      },
+      {
+       "id": "tp_t14_me_2",
+       "at": "2027-11-18 17:05",
+       "place": "pl14_immeuble"
+      },
+      {
+       "id": "tp_t14_me_3",
+       "at": "2027-11-20 18:59",
+       "place": "pl14_cave"
+      },
+      {
+       "id": "tp_t14_me_4",
+       "at": "2027-11-20 20:18",
+       "place": "pl14_minjoz"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p14_derniere",
+     "takenAt": "2027-11-20 14:07",
+     "source": "camera",
+     "scene": "document",
+     "caption": "La lettre de samedi, scotchée sur la porte.",
+     "details": "Imprimée, pas tapée à la machine. Le papier est neuf, plié en trois comme un courrier de bureau.",
+     "style": "document",
+     "lines": [
+      "JE SAIS CE QUE VOUS FAITES.",
+      "JE VOUS ATTENDS CE SOIR À 19 H,",
+      "EN BAS DE L'ESCALIER B,",
+      "DERRIÈRE L'ASCENSEUR.",
+      "VENEZ SEUL.",
+      "LE CORBEAU"
+     ],
+     "place": "Sur ma porte",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_l1",
+     "takenAt": "2027-03-29 18:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "Première lettre du hall.",
+     "details": "Quatre punaises, bien droites.",
+     "from": "sofiane",
+     "receivedAt": "2027-03-29 18:24",
+     "style": "document",
+     "lines": [
+      "Il fait 14 degrés dans l'escalier.",
+      "Au quatrième, on entend la trompette après 22 h.",
+      "On n'est pas contre. On la voudrait juste.",
+      "Un voisin"
+     ],
+     "place": "Le hall",
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p14_l3",
+     "takenAt": "2027-09-21 19:02",
+     "source": "received",
+     "scene": "document",
+     "caption": "Troisième lettre du hall.",
+     "details": "Déchirée en quatre, puis recollée.",
+     "from": "marion",
+     "receivedAt": "2027-11-17 20:45",
+     "style": "document",
+     "lines": [
+      "Il fait 19 degrés dans l'escalier.",
+      "Au troisième gauche, on pleure le soir.",
+      "On n'est pas sourd. On pourrait sonner.",
+      "Un voisin"
+     ],
+     "place": "Le hall",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p14_l4",
+     "takenAt": "2027-11-08 18:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Quatrième lettre du hall.",
+     "details": "Le « e » est un peu bouché, comme sur les vieilles machines.",
+     "style": "document",
+     "lines": [
+      "Il fait 13 degrés dans l'escalier.",
+      "La machine s'est arrêtée toute seule.",
+      "Dans le petit escalier, on passe un doigt dans le mur.",
+      "On voudrait que quelqu'un vienne voir. Un voisin"
+     ],
+     "place": "Le hall",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_fissure",
+     "takenAt": "2027-11-17 08:12",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Une longue fissure dans un mur d'escalier.",
+     "details": "Une vieille carte postale y tient debout toute seule.",
+     "place": "Le petit escalier",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_mandarines",
+     "takenAt": "2027-09-22 20:07",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Un cageot de mandarines dans une petite cuisine.",
+     "details": "Le ticket de caisse est dessous. Elles ont été achetées le jour même.",
+     "place": "Chez Félicien",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_pigeon",
+     "takenAt": "2027-11-19 08:30",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Un gros pigeon sur une rambarde.",
+     "details": "C'est sûrement Gertrude. Elle regarde l'objectif.",
+     "place": "Balcon de Sidonie",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_concert",
+     "takenAt": "2027-11-20 19:04",
+     "source": "received",
+     "scene": "concert",
+     "caption": "Une petite scène, vue des coulisses.",
+     "details": "Une affiche au mur : « Ce soir, 19 h ». Une trompette posée sur un ampli.",
+     "from": "sofiane",
+     "receivedAt": "2027-11-20 19:06",
+     "place": "Dole",
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p14_boites",
+     "takenAt": "2027-11-12 07:55",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Les boîtes aux lettres de l'immeuble.",
+     "details": "Toutes ont une étiquette neuve, écrite à la plume.",
+     "place": "Le hall",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_plateau",
+     "takenAt": "2027-11-18 11:15",
+     "source": "received",
+     "scene": "bed",
+     "caption": "Un lit d'hôpital, un plateau-repas.",
+     "details": "Des miettes sont alignées sur le rebord de la fenêtre.",
+     "from": "sidonie",
+     "receivedAt": "2027-11-18 11:20",
+     "place": "Hôpital Minjoz",
+     "device": "Galaxy A14"
+    },
+    {
+     "id": "p14_d1",
+     "takenAt": "2027-11-14 08:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une page de carnet, avec des chiffres.",
+     "details": "Une ligne par jour, depuis 2019.",
+     "style": "document",
+     "lines": [
+      "Lundi : 16",
+      "Mardi : 15",
+      "Mercredi : 15",
+      "Jeudi : 14, porte restée ouverte"
+     ],
+     "place": "Chez Félicien",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d2",
+     "takenAt": "2027-11-15 11:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une note du syndic.",
+     "details": "Pliée en trois avant d'être affichée.",
+     "style": "document",
+     "lines": [
+      "CABINET DELBECQ GESTION",
+      "L'escalier B est fermé au public.",
+      "L'ascenseur sera réparé prochainement.",
+      "La Direction"
+     ],
+     "place": "Le hall",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d3",
+     "takenAt": "2027-11-06 09:10",
+     "source": "received",
+     "scene": "document",
+     "caption": "Une enveloppe jaunie.",
+     "details": "Jamais ouverte. Un timbre à 2,20 francs.",
+     "from": "andre",
+     "receivedAt": "2027-11-06 09:12",
+     "style": "document",
+     "lines": [
+      "Mademoiselle Josette Faivre",
+      "6, rue de la Madeleine",
+      "Cachet : 14 février 1989"
+     ],
+     "device": "Galaxy S10"
+    },
+    {
+     "id": "p14_d4",
+     "takenAt": "2027-10-16 08:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "Un devoir d'école.",
+     "details": "Un facteur dessiné, avec une cape.",
+     "from": "marion",
+     "receivedAt": "2027-10-16 08:22",
+     "style": "document",
+     "lines": [
+      "Oscar, CE2",
+      "« Plus tard je serai facteur",
+      "comme Félicien",
+      "parce qu'il sait tout »"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p14_d5",
+     "takenAt": "2027-11-16 12:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "Un certificat, dans un cadre doré.",
+     "details": "Accroché à côté du frigo.",
+     "from": "arnaud",
+     "receivedAt": "2027-11-16 12:31",
+     "style": "document",
+     "lines": [
+      "ATTESTATION",
+      "Mur de la cuisine, rez-de-chaussée",
+      "« Ne porte rien »"
+     ],
+     "device": "Pixel 8a"
+    },
+    {
+     "id": "p14_d6",
+     "takenAt": "2027-11-18 12:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : que mange un pigeon.",
+     "details": "Sidonie a ajouté des corrections.",
+     "style": "screenshot",
+     "lines": [
+      "Graines : oui",
+      "Pain : non",
+      "Croissant : « seulement Gertrude »"
+     ],
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d7",
+     "takenAt": "2027-06-22 12:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une carte d'anniversaire signée par l'immeuble.",
+     "details": "Il manque une signature.",
+     "style": "document",
+     "lines": [
+      "« 68 ans ! »",
+      "Sidonie, Sofiane, Marion, Oscar, Arnaud",
+      "« Merci pour les poubelles »"
+     ],
+     "place": "Chez Félicien",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d8",
+     "takenAt": "2027-11-19 11:15",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un papier, près du téléphone.",
+     "details": "L'écriture est très droite.",
+     "style": "document",
+     "lines": [
+      "Mairie, habitat",
+      "Lundi 22, 9 h",
+      "Apporter le rapport",
+      "Bureau 14 (comme chez nous)"
+     ],
+     "place": "Chez Félicien",
+     "device": "Galaxy A17"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal14_mairie",
+     "start": "2027-11-22 09:00",
+     "title": "Mairie, service habitat",
+     "location": "Mairie de Besançon",
+     "notes": "Le rapport. L'original"
+    },
+    {
+     "id": "cal14_sidonie",
+     "start": "2027-11-18 15:30",
+     "title": "Voir Sidonie",
+     "location": "Hôpital Minjoz",
+     "notes": "Donner des nouvelles de Gertrude"
+    },
+    {
+     "id": "cal14_gateau",
+     "start": "2027-11-20 19:30",
+     "title": "Gâteau chez Marion",
+     "location": "3e gauche"
+    },
+    {
+     "id": "cal14_dede",
+     "start": "2027-11-21 10:00",
+     "title": "Dédé : porter la lettre de 1989",
+     "location": "Rue de la Madeleine",
+     "notes": "Mettre la casquette"
+    },
+    {
+     "id": "cal14_ag",
+     "start": "2027-12-09 18:30",
+     "title": "Assemblée de l'immeuble",
+     "location": "Le hall"
+    },
+    {
+     "id": "cal14_anniv",
+     "start": "2027-12-03 17:00",
+     "title": "Oscar a 9 ans",
+     "notes": "Une vraie sacoche"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n14_brouillons",
+     "title": "Pour le hall",
+     "createdAt": "2027-03-28 21:10",
+     "modifiedAt": "2027-11-08 17:40",
+     "body": "1. Il fait 14 degrés dans l'escalier. Au quatrième, on entend la trompette…\n2. Il fait 18 degrés dans l'escalier. Au deuxième, on nourrit des pigeons mieux que des étudiants…\n3. Il fait 19 degrés dans l'escalier. Au troisième gauche, on pleure le soir. On pourrait sonner.\n4. Il fait 13 degrés dans l'escalier. La machine s'est arrêtée…\n(Il n'y a pas de 5.)"
+    },
+    {
+     "id": "n14_pourquoi",
+     "title": "Pourquoi",
+     "createdAt": "2027-03-28 20:30",
+     "modifiedAt": "2027-09-23 22:00",
+     "body": "31 ans, j'ai porté des lettres aux gens. Maintenant, plus personne ne s'écrit.\nDans cet immeuble, on se croise et on regarde ses chaussures.\nAu moins, depuis mars, ils se parlent."
+    },
+    {
+     "id": "n14_sidonie",
+     "title": "Sidonie",
+     "createdAt": "2027-10-30 10:10",
+     "modifiedAt": "2027-11-18 12:00",
+     "body": "On l'accuse à cause de moi. Le dire à l'assemblée du 9.\nPrévoir des gants."
+    },
+    {
+     "id": "n14_fissure",
+     "title": "Le mur",
+     "createdAt": "2027-03-15 08:00",
+     "modifiedAt": "2027-11-17 08:15",
+     "body": "Mars : un ongle. Juillet : une pièce. Novembre : un doigt.\nOscar passe devant quatre fois par jour."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e14_jacquot",
+     "folder": "inbox",
+     "fromName": "Bernard Jacquot",
+     "fromAddress": "b.jacquot@posteo.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-18 17:30",
+     "subject": "Le rapport de 2026",
+     "body": "Mon cher facteur,\n\nJ'ai retrouvé mon rapport. Je l'ai envoyé au cabinet Delbecq le 12 mai 2026 : « Escalier B, risque d'effondrement. Étayer sous trois mois. » On ne m'a jamais répondu.\n\nDix-huit mois. Si ce mur tombe, c'est de la prison pour quelqu'un.\n\nB. Jacquot"
+    },
+    {
+     "id": "e14_out",
+     "folder": "sent",
+     "fromName": "Félicien Courbet",
+     "fromAddress": "felicien.courbet@laposte.net",
+     "to": "l.delbecq@delbecq-gestion.fr",
+     "at": "2027-11-19 09:20",
+     "subject": "Votre rapport",
+     "body": "Madame,\n\nVous l'avez depuis dix-huit mois, et vous nous avez écrit « aucune inquiétude ».\n\nLundi à 9 heures, je le porte à la mairie. J'ai porté des lettres toute ma vie, celle-là arrivera.\n\nF. Courbet"
+    },
+    {
+     "id": "e14_convoc",
+     "folder": "inbox",
+     "fromName": "Laurence Delbecq",
+     "fromAddress": "l.delbecq@delbecq-gestion.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-10 09:00",
+     "subject": "Assemblée du 9 décembre",
+     "body": "Ordre du jour :\n\n1. Peinture du hall\n2. Ascenseur\n3. Escalier B : point d'information (5 minutes)\n4. Lettres anonymes : dépôt de plainte"
+    },
+    {
+     "id": "e14_mairie",
+     "folder": "inbox",
+     "fromName": "Mairie — habitat",
+     "fromAddress": "habitat@besancon-ville.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-19 11:40",
+     "subject": "Votre rendez-vous de lundi",
+     "body": "Monsieur,\n\nRendez-vous confirmé lundi 22 à 9 h. Sans l'original du rapport, nous ne pourrons rien faire dans l'immédiat."
+    },
+    {
+     "id": "e14_amicale",
+     "folder": "inbox",
+     "fromName": "Amicale des facteurs",
+     "fromAddress": "amicale@facteurs-doubs.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-04 10:00",
+     "subject": "Banquet",
+     "body": "Cher ami,\n\nLe banquet a lieu le 11 décembre. Les chiens ne sont toujours pas admis, malgré la demande d'un chien."
+    },
+    {
+     "id": "e14_oscar",
+     "folder": "inbox",
+     "fromName": "Marion Thévenet",
+     "fromAddress": "marion.thevenet@posteo.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-10-02 12:10",
+     "subject": "Merci pour mercredi",
+     "body": "Oscar a appris à plier une lettre en trois, à lécher un timbre, et à dire bonjour aux chiens. Vous revenez quand vous voulez.\n\nMarion"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b14_01",
+     "at": "2027-03-28 20:50",
+     "kind": "search",
+     "text": "vieille machine à écrire ruban neuf"
+    },
+    {
+     "id": "b14_02",
+     "at": "2027-09-22 19:58",
+     "kind": "search",
+     "text": "que dire à quelqu'un qui pleure"
+    },
+    {
+     "id": "b14_03",
+     "at": "2027-11-03 09:30",
+     "kind": "search",
+     "text": "bâtiment qui bouge de 4 mm dangereux"
+    },
+    {
+     "id": "b14_04",
+     "at": "2027-11-17 08:20",
+     "kind": "search",
+     "text": "fissure escalier un doigt que faire"
+    },
+    {
+     "id": "b14_05",
+     "at": "2027-11-18 12:05",
+     "kind": "search",
+     "text": "reconnaître un pigeon"
+    },
+    {
+     "id": "b14_06",
+     "at": "2027-11-20 14:15",
+     "kind": "search",
+     "text": "imiter une lettre anonyme pourquoi"
+    },
+    {
+     "id": "b14_07",
+     "at": "2027-11-06 09:20",
+     "kind": "search",
+     "text": "josette faivre besançon 1989"
+    },
+    {
+     "id": "b14_08",
+     "at": "2027-11-13 19:45",
+     "kind": "search",
+     "text": "sacoche facteur enfant"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv14_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marion Thévenet",
+     "body": "Oscar a scotché son timbre sur ma porte, pour vous. Il dit que comme ça, la lettre arrivera.",
+     "level": "normal",
+     "conversation": "c14_marion",
+     "message": {
+      "id": "m_lv14_1",
+      "from": "marion",
+      "at": "2027-11-21 09:00",
+      "text": "Oscar a scotché son timbre sur ma porte, pour vous. Il dit que comme ça, la lettre arrivera."
+     },
+     "opens": "message:m_lv14_1"
+    },
+    {
+     "id": "lv14_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "André Mougin",
+     "level": "normal",
+     "call": {
+      "id": "k_lv14_2",
+      "contact": "andre",
+      "direction": "missed",
+      "at": "2027-11-21 09:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv14_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv14_3",
+     "afterSeconds": 180,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Sofiane Kaci",
+     "body": "",
+     "level": "normal",
+     "conversation": "c14_sofiane",
+     "from": "sofiane",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv14_4",
+     "afterSeconds": 255,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Arnaud Vannier",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c14_arnaud",
+     "deletesMessage": "m14_malfinir"
+    },
+    {
+     "id": "lv14_5",
+     "afterSeconds": 380,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marion Thévenet",
+     "body": "La police a cherché le rapport chez Félicien. L'enveloppe est vide. Quelqu'un l'a pris dans sa veste.",
+     "level": "urgent",
+     "conversation": "c14_immeuble",
+     "message": {
+      "id": "m_lv14_5",
+      "from": "marion",
+      "at": "2027-11-21 09:06",
+      "text": "La police a cherché le rapport chez Félicien. L'enveloppe est vide. Quelqu'un l'a pris dans sa veste."
+     },
+     "opens": "message:m_lv14_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_sidonie",
+   "contact": "sidonie",
+   "role": "Voisine du 2e, les pigeons",
+   "age": 74,
+   "address": "Besançon",
+   "statement": "« On me prend pour le corbeau parce que j'ai une machine à écrire. J'ai aussi une râpe à fromage, et je n'ai râpé personne. »",
+   "verdict": "Sidonie Grandjean n'a jamais écrit une lettre anonyme. Et samedi, elle avait une hanche neuve et deux perfusions.",
+   "alibi": "Elle est à l'hôpital Minjoz depuis jeudi, opérée vendredi.",
+   "alibiEvidence": "e14_hanche",
+   "trap": "« Celui qui a lancé cette rumeur va le regretter, et je crois que c'est vous. »"
+  },
+  {
+   "id": "s_sofiane",
+   "contact": "sofiane",
+   "role": "Voisin du 4e, trompettiste",
+   "age": 33,
+   "address": "Besançon",
+   "statement": "« J'étais vexé, j'ai crié, j'ai pris des cours. Samedi à sept heures, j'étais sur scène à Dole. J'ai fait un canard, d'ailleurs. »",
+   "verdict": "Sofiane Kaci voulait faire avaler sa lettre au corbeau. Il a surtout appris à jouer juste. À 19h04, il était à Dole.",
+   "alibi": "Il jouait à quarante-cinq kilomètres de là, à 19 heures.",
+   "alibiEvidence": "e14_dole",
+   "trap": "« Si je chope celui qui a écrit ça, je lui fais avaler sa lettre. »"
+  },
+  {
+   "id": "s_arnaud",
+   "contact": "arnaud",
+   "role": "Voisin du rez-de-chaussée, en travaux",
+   "age": 39,
+   "address": "Besançon",
+   "statement": "« Pour le mur, je l'ai envoyé balader. Et samedi, c'est moi qui ai enfoncé la porte. J'ai encore l'épaule bleue. »",
+   "verdict": "Arnaud Vannier avait peur que la fissure vienne de chez lui. Elle n'en venait pas. Samedi, il réparait un radiateur au troisième, et il a couru le premier.",
+   "alibi": "Il était chez Marion depuis 18 heures, une clé anglaise à la main.",
+   "alibiEvidence": "e14_radiateur",
+   "trap": "« Lâchez-moi avec ça, ou ça va mal finir. »"
+  },
+  {
+   "id": "s_laurence",
+   "contact": "laurence",
+   "role": "Syndic de l'immeuble",
+   "age": 52,
+   "address": "Besançon",
+   "statement": "« Ces lettres devaient mal finir, je l'avais dit. Samedi, j'étais à Vesoul, chez ma mère. Je ne suis pas venue au 14 depuis lundi. »",
+   "verdict": "Laurence Delbecq a imité le corbeau pour faire accuser le corbeau. Elle ne savait pas qu'elle écrivait au corbeau lui-même."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e14_tic",
+   "title": "Il n'y a pas de cinquième lettre",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "note:n14_brouillons",
+    "photo:p14_derniere"
+   ],
+   "meaning": "Le corbeau, c'était Félicien. Ses quatre lettres commencent par la température, et disent « on ». Celle de samedi est un faux."
+  },
+  {
+   "id": "e14_escalierb",
+   "title": "« L'escalier B »",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "mail:e14_convoc",
+    "photo:p14_d2",
+    "photoInfo:p14_d2"
+   ],
+   "meaning": "Personne au 14 ne dit « escalier B ». On dit « le petit escalier ». Seul le syndic écrit ainsi.",
+   "anyOf": true
+  },
+  {
+   "id": "e14_rapport",
+   "title": "Dix-huit mois dans un tiroir",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "mail:e14_jacquot",
+    "mail:e14_out"
+   ],
+   "meaning": "Elle savait que l'escalier pouvait tomber. Lundi à 9 heures, la mairie allait le savoir aussi."
+  },
+  {
+   "id": "e14_cle",
+   "title": "Deux clés",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_cles",
+    "message:m14_porte"
+   ],
+   "meaning": "La porte a été refermée à clé derrière Félicien. La sienne était dans sa poche."
+  },
+  {
+   "id": "e14_code",
+   "title": "Code SYNDIC, 18h46",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_code2",
+    "message:m14_vesoul"
+   ],
+   "meaning": "Elle se dit à Vesoul depuis le matin. Son code a ouvert le 14 quatorze minutes avant le rendez-vous."
+  },
+  {
+   "id": "e14_avance",
+   "title": "Une demi-heure trop tôt",
+   "importance": "supporting",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_avance",
+    "message:m14_pasencore"
+   ],
+   "meaning": "À 13h38, elle lui parle de sa lettre. Lui ne la trouve qu'à 14h06."
+  },
+  {
+   "id": "e14_lundi",
+   "title": "« Lundi, c'est trop tôt »",
+   "importance": "supporting",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_lundi",
+    "message:m14_code1"
+   ],
+   "meaning": "Elle voulait qu'il attende. Le lendemain à 13h31, elle passait déposer autre chose."
+  },
+  {
+   "id": "e14_hanche",
+   "title": "Gertrude",
+   "importance": "supporting",
+   "suspects": [
+    "s_sidonie"
+   ],
+   "refs": [
+    "message:m14_hanche",
+    "message:m14_voix_sid",
+    "photo:p14_plateau",
+    "photoInfo:p14_plateau"
+   ],
+   "meaning": "Sidonie est à l'hôpital depuis jeudi. Et Félicien, lui, savait bien que ce n'était pas elle.",
+   "anyOf": true
+  },
+  {
+   "id": "e14_dole",
+   "title": "« On joue dans deux minutes »",
+   "importance": "supporting",
+   "suspects": [
+    "s_sofiane"
+   ],
+   "refs": [
+    "photo:p14_concert",
+    "photoInfo:p14_concert",
+    "message:m14_dole"
+   ],
+   "meaning": "À 19h04, il était dans les coulisses, à Dole.",
+   "anyOf": true
+  },
+  {
+   "id": "e14_radiateur",
+   "title": "Un radiateur au troisième",
+   "importance": "supporting",
+   "suspects": [
+    "s_arnaud"
+   ],
+   "refs": [
+    "message:m14_radiateur",
+    "message:m14_porte"
+   ],
+   "meaning": "Arnaud était chez Marion. C'est lui qui a enfoncé la porte.",
+   "anyOf": true
+  },
+  {
+   "id": "f14_sidonie",
+   "title": "La machine à écrire",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sidonie"
+   ],
+   "refs": [
+    "message:m14_regretter"
+   ],
+   "meaning": "Tout l'immeuble l'accusait. Elle était vexée, pas dangereuse.",
+   "anyOf": true
+  },
+  {
+   "id": "f14_sofiane",
+   "title": "« Je lui fais avaler sa lettre »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sofiane"
+   ],
+   "refs": [
+    "message:m14_avaler"
+   ],
+   "meaning": "C'était en avril. Depuis, il a pris des cours.",
+   "anyOf": true
+  },
+  {
+   "id": "f14_arnaud",
+   "title": "« Ça va mal finir »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_arnaud"
+   ],
+   "refs": [
+    "message:m14_malfinir"
+   ],
+   "meaning": "Il avait peur pour ses murs. L'ingénieur l'a rassuré, et ils ont ouvert une bouteille.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Lisez les lettres du hall, puis celle de samedi. Regardez la première ligne, et les mots choisis.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Le corbeau n'a pas écrit la lettre de samedi. Ses brouillons sont dans ce téléphone.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "« Escalier B. » Cherchez qui emploie ces mots, qui a la deuxième clé de la cave, et ce que Félicien devait faire lundi.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e14_tic",
+  "e14_escalierb",
+  "e14_rapport",
+  "e14_cle",
+  "e14_code"
+ ],
+ "solution": {
+  "culprit": "s_laurence",
+  "headline": "Laurence Delbecq a signé « le corbeau ». Le corbeau, c'était sa victime.",
+  "summary": "Pour faire accuser l'auteur des lettres, elle en a écrit une de plus. Elle l'a envoyée, sans le savoir, à l'auteur lui-même.",
+  "reveal": [
+   {
+    "at": "2026-05-12 09:00",
+    "text": "Le cabinet Delbecq reçoit le rapport : risque d'effondrement",
+    "evidence": "e14_rapport"
+   },
+   {
+    "at": "2027-03-28 21:10",
+    "text": "Félicien écrit sa première lettre",
+    "evidence": "e14_tic"
+   },
+   {
+    "at": "2027-11-19 09:20",
+    "text": "Il prévient le syndic : lundi, il porte le rapport à la mairie",
+    "evidence": "e14_rapport"
+   },
+   {
+    "at": "2027-11-20 13:31",
+    "text": "Le code SYNDIC ouvre l'immeuble. Une lettre est scotchée",
+    "evidence": "e14_lundi"
+   },
+   {
+    "at": "2027-11-20 13:38",
+    "text": "Elle parle d'une lettre qu'il n'a pas encore vue",
+    "evidence": "e14_avance"
+   },
+   {
+    "at": "2027-11-20 18:46",
+    "text": "Le code SYNDIC, encore",
+    "evidence": "e14_code"
+   },
+   {
+    "at": "2027-11-20 19:00",
+    "text": "La cave. La porte est refermée à clé",
+    "evidence": "e14_cle"
+   }
+  ],
+  "story": [
+   "Félicien Courbet a porté des lettres pendant trente et un ans. À la retraite, il a vu que ses voisins ne se parlaient plus. Alors il leur a écrit.",
+   "Il se moquait un peu. Il avait raison souvent. Sofiane a pris des cours. Quelqu'un a sonné chez Marion, avec des mandarines achetées exprès.",
+   "La quatrième lettre parlait d'un mur. Laurence Delbecq avait un rapport dans un tiroir depuis dix-huit mois. Elle n'avait pas osé dire aux familles qu'il faudrait payer, puis elle n'avait plus osé dire qu'elle n'avait pas osé.",
+   "Tout le monde détestait le corbeau. Elle a pris son nom. Elle a écrit « je », « l'ascenseur », « l'escalier B ». Félicien a su tout de suite que c'était un faux. Il est descendu quand même, pour voir qui lui écrivait. On ne lui écrivait jamais.",
+   "Elle a demandé le rapport. Il a dit non. Elle a tiré sur l'enveloppe, puis elle a poussé. Elle a refermé à clé, par réflexe, comme on range.",
+   "Le mur a été étayé le lundi, à 9 heures. Félicien s'est réveillé le mercredi. Sur sa porte, il y avait onze lettres. Toutes commençaient par la température."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_sidonie",
+   "opening": {
+    "gesture": "Elle est en fauteuil roulant, très droite, un sac de graines sur les genoux.",
+    "text": "On m'a descendue exprès. J'ai signé trois papiers. J'espère que vous avez une bonne raison, jeune homme ou jeune femme."
+   },
+   "statements": [
+    {
+     "id": "s_sidonie_1",
+     "statement": {
+      "gesture": "Elle noue le sac de graines.",
+      "text": "Félicien et moi, nous sommes en excellents termes. Il descend mes poubelles. En cachette, mais il les descend."
+     },
+     "pieces": [
+      "message:m14_regretter",
+      "note:n14_sidonie",
+      "note:n14_brouillons"
+     ],
+     "reaction": {
+      "gesture": "Le nœud se défait.",
+      "text": "C'était lui… Et moi qui l'accusais d'avoir lancé la rumeur ! Il allait le dire à l'assemblée ? Avec des gants ? Oh, l'imbécile. Le cher imbécile."
+     },
+     "otherwise": {
+      "gesture": "Elle refait le nœud.",
+      "text": "Excellents. Cordiaux. Nous nous vouvoyons."
+     },
+     "unchallenged": {
+      "gesture": "Elle chasse une graine.",
+      "text": "Il ferme très bien les sacs."
+     }
+    },
+    {
+     "id": "s_sidonie_2",
+     "statement": {
+      "gesture": "Elle serre les accoudoirs.",
+      "text": "Vous me demandez où j'étais ? À mon âge ? Je n'ai de comptes à rendre à personne, sauf à Gertrude."
+     },
+     "pieces": [
+      "message:m14_hanche",
+      "message:m14_voix_sid",
+      "photo:p14_plateau",
+      "photoInfo:p14_plateau"
+     ],
+     "reaction": {
+      "gesture": "Elle montre sa jambe, presque fière.",
+      "text": "Titane. Depuis vendredi. Le chirurgien m'a dit de ne pas pousser. Alors pousser quelqu'un, vous pensez bien."
+     },
+     "otherwise": {
+      "gesture": "Elle regarde ailleurs.",
+      "text": "Chez moi. Ou pas. C'est privé."
+     },
+     "unchallenged": {
+      "gesture": "Elle caresse le sac.",
+      "text": "On mange mal, ici. Les pigeons ne viendraient pas."
+     }
+    },
+    {
+     "id": "s_sidonie_3",
+     "statement": {
+      "gesture": "Elle renifle.",
+      "text": "Le corbeau a fait son coup, voilà tout. Un anonyme, c'est un lâche. On sait comment ça finit."
+     },
+     "pieces": [
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "mail:e14_convoc",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "photo:p14_l1",
+      "photoInfo:p14_l1",
+      "photo:p14_l3",
+      "photoInfo:p14_l3",
+      "photo:p14_l4",
+      "photoInfo:p14_l4",
+      "message:m14_degres"
+     ],
+     "reaction": {
+      "gesture": "Elle met ses lunettes, lit, les retire.",
+      "text": "« Escalier B. » Quarante ans que j'habite là, et je ne savais pas qu'il avait une lettre. Ce n'est pas un voisin qui a écrit ça."
+     },
+     "otherwise": {
+      "gesture": "Elle hausse le menton.",
+      "text": "Un lâche. Avec un joli style, je le reconnais."
+     },
+     "unchallenged": {
+      "gesture": "Elle plisse les yeux.",
+      "text": "Il avait raison, pour les étudiants. Ils sont maigres."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle fait signe à l'infirmier.",
+    "text": "Mon neveu est avocat. Il a peur des pigeons. Il viendra quand même."
+   },
+   "closing": {
+    "gesture": "Le fauteuil s'arrête dans la porte.",
+    "text": "Dites-moi l'étage de Félicien. Deuxième ? C'est sur le chemin."
+   },
+   "afterwards": {
+    "full": "Sidonie Grandjean a tout dit, puis elle s'est fait conduire au deuxième. Elle y est restée quatre jours, avec un tricot.",
+    "partial": "Sidonie Grandjean a parlé de sa hanche. De Félicien, elle a dit seulement qu'il fermait bien les sacs.",
+    "silent": "Sidonie Grandjean n'a plus répondu. Elle a laissé des graines sur la table."
+   }
+  },
+  {
+   "suspect": "s_sofiane",
+   "opening": {
+    "gesture": "Il tient un étui à trompette sur les genoux, des deux bras.",
+    "text": "J'ai pas dormi. J'ai joué toute la nuit sans souffler dedans. Demandez-moi, allez."
+   },
+   "statements": [
+    {
+     "id": "s_sofiane_1",
+     "statement": {
+      "gesture": "Il tape un rythme sur l'étui.",
+      "text": "Le corbeau, moi, il m'a jamais dérangé. Je suis cool avec ça. On est cool, dans l'immeuble."
+     },
+     "pieces": [
+      "message:m14_avaler",
+      "photo:p14_l1",
+      "photoInfo:p14_l1",
+      "note:n14_brouillons",
+      "note:n14_pourquoi"
+     ],
+     "reaction": {
+      "gesture": "Le rythme s'arrête.",
+      "text": "C'est FÉLICIEN ? Il venait m'écouter le vendredi ! Il a écrit que je jouais faux, et puis il est monté applaudir… C'est la chose la plus gentille qu'on m'ait faite."
+     },
+     "otherwise": {
+      "gesture": "Il reprend, plus vite.",
+      "text": "Super cool. La critique, ça fait grandir."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses doigts.",
+      "text": "Je mets une chaussette dedans, maintenant. Après 22 heures."
+     }
+    },
+    {
+     "id": "s_sofiane_2",
+     "statement": {
+      "gesture": "Il serre l'étui.",
+      "text": "Samedi soir, j'étais en déplacement. Les artistes, on bouge, on compte pas les heures."
+     },
+     "pieces": [
+      "photo:p14_concert",
+      "photoInfo:p14_concert",
+      "message:m14_dole"
+     ],
+     "reaction": {
+      "gesture": "Il rit, les yeux rouges.",
+      "text": "Dole ! La gloire ! On était quarante, avec le barman. J'ai fait un canard dès la deuxième mesure. Tout le monde s'en souvient, hélas."
+     },
+     "otherwise": {
+      "gesture": "Il fait un geste vague.",
+      "text": "Par là. Vers le sud."
+     },
+     "unchallenged": {
+      "gesture": "Il pose le menton sur l'étui.",
+      "text": "Il devait venir, Félicien. Il avait un gâteau."
+     }
+    },
+    {
+     "id": "s_sofiane_3",
+     "statement": {
+      "gesture": "Il secoue la tête.",
+      "text": "Cherchez le corbeau, et vous l'avez. Celui qui écrit, c'est celui qui pousse. Logique."
+     },
+     "pieces": [
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "photo:p14_l3",
+      "photoInfo:p14_l3",
+      "photo:p14_l4",
+      "photoInfo:p14_l4",
+      "message:m14_cles",
+      "message:m14_porte",
+      "mail:e14_convoc",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "message:m14_code2"
+     ],
+     "reaction": {
+      "gesture": "Il fredonne, puis s'arrête.",
+      "text": "Attendez. Celle-là, elle a pas le même rythme. Les autres, elles respirent, elles commencent doucement. Celle-là, elle crie. C'est pas le même musicien."
+     },
+     "otherwise": {
+      "gesture": "Il tape du plat de la main.",
+      "text": "Logique. Imparable."
+     },
+     "unchallenged": {
+      "gesture": "Il soupire.",
+      "text": "Je le voyais plus grand, le corbeau."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève, l'étui contre lui.",
+    "text": "Mon batteur a fait du droit. Un an. Je l'appelle ? Non. Un vrai. D'accord."
+   },
+   "closing": {
+    "gesture": "Il ouvre l'étui, le referme.",
+    "text": "L'hôpital, ils laissent jouer ? Doucement ? Avec la chaussette ?"
+   },
+   "afterwards": {
+    "full": "Sofiane Kaci a tout dit, canard compris. Le mercredi, il a joué dans le couloir du deuxième. Juste.",
+    "partial": "Sofiane Kaci a parlé de Dole, et changé de sujet. Il a promis de garder la chaussette.",
+    "silent": "Sofiane Kaci s'est tu. On l'a entendu fredonner dans l'ascenseur du commissariat."
+   }
+  },
+  {
+   "suspect": "s_arnaud",
+   "opening": {
+    "gesture": "Il a du plâtre dans les sourcils, et un bras qu'il lève mal.",
+    "text": "L'épaule, c'est la porte. Elle était solide, cette porte. Vous savez s'il a mal ?"
+   },
+   "statements": [
+    {
+     "id": "s_arnaud_1",
+     "statement": {
+      "gesture": "Il frotte le plâtre sur sa manche.",
+      "text": "Mes travaux, personne s'en plaint. Je fais ça proprement. Félicien passait même voir."
+     },
+     "pieces": [
+      "message:m14_malfinir",
+      "message:m14_ouvrier",
+      "photo:p14_d5",
+      "photoInfo:p14_d5",
+      "call:k14_10"
+     ],
+     "reaction": {
+      "gesture": "Il s'assoit de travers.",
+      "text": "Je lui ai écrit que ça finirait mal. J'avais la trouille. Quarante mille euros dans ces murs, et si c'était moi, la fissure ? C'était pas moi. Il est venu trinquer."
+     },
+     "otherwise": {
+      "gesture": "Il époussette la table.",
+      "text": "Propre. 212 coups, mais propres."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde son plâtre.",
+      "text": "J'ai choisi un bleu, pour la cuisine. Il l'aimait bien."
+     }
+    },
+    {
+     "id": "s_arnaud_2",
+     "statement": {
+      "gesture": "Il hausse l'épaule valide.",
+      "text": "Samedi, je bricolais. Comme tous les samedis. Où, quand, je note pas."
+     },
+     "pieces": [
+      "message:m14_radiateur",
+      "message:m14_porte",
+      "calendar:cal14_gateau"
+     ],
+     "reaction": {
+      "gesture": "Il lève la tête d'un coup.",
+      "text": "Le radiateur de Marion ! J'avais la main dedans quand on a entendu tomber. On a descendu trois étages sans toucher les marches. Demandez au petit, il chronométrait."
+     },
+     "otherwise": {
+      "gesture": "Il gratte une tache.",
+      "text": "Je bricolais, quoi."
+     },
+     "unchallenged": {
+      "gesture": "Il souffle sur ses doigts.",
+      "text": "Il fuit encore, d'ailleurs."
+     }
+    },
+    {
+     "id": "s_arnaud_3",
+     "statement": {
+      "gesture": "Il montre le plafond.",
+      "text": "Cette cave, tout le monde y va. Les vélos, les poubelles. N'importe qui a pu l'attendre."
+     },
+     "pieces": [
+      "message:m14_cles",
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "mail:e14_jacquot",
+      "mail:e14_out",
+      "photo:p14_fissure",
+      "photoInfo:p14_fissure",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "mail:e14_convoc",
+      "message:m14_code2"
+     ],
+     "reaction": {
+      "gesture": "Il compte sur deux doigts, et s'arrête là.",
+      "text": "Non. Plus depuis lundi. Serrure neuve. J'ai demandé une clé pour mon vélo, on m'a dit qu'il y en avait que deux. Alors j'ai mis le vélo dans la baignoire."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "N'importe qui. Un moulin."
+     },
+     "unchallenged": {
+      "gesture": "Il se masse l'épaule.",
+      "text": "Je leur referai une porte. En chêne."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève, un nuage blanc le suit.",
+    "text": "J'en ai un, d'avocat, pour les devis. Il va être content de changer."
+   },
+   "closing": {
+    "gesture": "Il laisse des traces blanches jusqu'à la porte.",
+    "text": "Dites-lui que j'ai étayé la cave, cette nuit. Avec ce que j'avais. Ça tiendra jusqu'à lundi."
+   },
+   "afterwards": {
+    "full": "Arnaud Vannier a tout dit, puis il est retourné tenir le mur. La nouvelle porte est en chêne. Elle a six clés.",
+    "partial": "Arnaud Vannier a parlé de murs, un peu de peur. Il a réparé la poignée du bureau en partant.",
+    "silent": "Arnaud Vannier n'a plus parlé. Il a laissé une main blanche sur la table."
+   }
+  },
+  {
+   "suspect": "s_laurence",
+   "opening": {
+    "gesture": "Elle aligne un stylo et un dossier au bord de la table.",
+    "text": "J'avais demandé une plainte contre ces lettres. Si on m'avait écoutée, nous n'en serions pas là. Que puis-je faire pour vous ?"
+   },
+   "statements": [
+    {
+     "id": "s_laurence_1",
+     "statement": {
+      "gesture": "Elle redresse le stylo.",
+      "text": "Samedi, j'étais à Vesoul. Ma mère fait une potée. Je n'ai appris l'accident que le soir, sur le groupe."
+     },
+     "pieces": [
+      "message:m14_code1",
+      "message:m14_code2",
+      "message:m14_vesoul",
+      "message:m14_porte",
+      "message:m14_cles"
+     ],
+     "reaction": {
+      "gesture": "Le stylo roule, elle le laisse tomber.",
+      "text": "Ce code… C'est moi qui ai fait installer l'interphone. Pour la sécurité. Il envoie tout aux résidents, c'était mon idée."
+     },
+     "otherwise": {
+      "gesture": "Elle note quelque chose.",
+      "text": "Vesoul. Cinquante kilomètres. Une très bonne potée."
+     },
+     "unchallenged": {
+      "gesture": "Elle aligne une feuille.",
+      "text": "Ma mère me demande toujours si je mange."
+     }
+    },
+    {
+     "id": "s_laurence_2",
+     "statement": {
+      "gesture": "Elle ouvre les mains.",
+      "text": "Cette lettre, c'est le corbeau, c'est signé. Je les ai toutes dans un classeur. Le ton est exactement le même."
+     },
+     "pieces": [
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "mail:e14_convoc",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "note:n14_brouillons",
+      "message:m14_avance",
+      "message:m14_pasencore",
+      "message:m14_degres"
+     ],
+     "reaction": {
+      "gesture": "Elle relit, les lèvres bougent.",
+      "text": "La température… Je n'avais pas fait attention à la température. C'était lui ? Je lui ai écrit à lui, en me faisant passer pour lui ?"
+     },
+     "otherwise": {
+      "gesture": "Elle referme le dossier.",
+      "text": "Le même. Je suis assez bonne lectrice."
+     },
+     "unchallenged": {
+      "gesture": "Elle tapote le bord.",
+      "text": "Des lettres au mur, en 2027. Je vous demande un peu."
+     }
+    },
+    {
+     "id": "s_laurence_3",
+     "statement": {
+      "gesture": "Elle parle posément.",
+      "text": "L'escalier B fait l'objet d'un suivi. Il n'y a rien d'urgent, je l'ai écrit à chaque résident."
+     },
+     "pieces": [
+      "mail:e14_jacquot",
+      "mail:e14_out",
+      "message:m14_lundi",
+      "photo:p14_fissure",
+      "photoInfo:p14_fissure",
+      "note:n14_fissure",
+      "calendar:cal14_mairie",
+      "mail:e14_mairie",
+      "photo:p14_d8",
+      "photoInfo:p14_d8"
+     ],
+     "reaction": {
+      "gesture": "Elle pousse le dossier loin d'elle.",
+      "text": "Trente mille euros par famille. Il y a une dame seule au troisième. J'ai rangé le rapport un lundi, pour trouver une solution. Et puis il y a eu d'autres lundis."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "Un point d'information. Cinq minutes, le 9 décembre."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde le mur.",
+      "text": "Tous les murs ont des fissures. Regardez les vôtres."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle range ses affaires dans l'ordre.",
+    "text": "Je connais la procédure. Je ne dirai plus rien sans conseil. Je vous l'écrirai, si vous voulez."
+   },
+   "closing": {
+    "gesture": "Elle s'arrête, une clé à la main.",
+    "text": "Tenez. C'est la deuxième. Je l'ai refermée derrière moi. Je ferme toujours derrière moi."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Laurence a rendu la clé, puis le rapport, puis dix-huit mois de silence, dans cet ordre.",
+    "partial": "Après le verdict, Laurence a reconnu le rapport. Pour l'escalier, elle dit qu'il est « tombé de lui-même ».",
+    "silent": "Laurence n'a rien dit. Son avocat a envoyé un courrier, plié en trois."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "André Mougin",
+    "text": "On a porté la lettre de 1989. Josette Faivre a ouvert. Elle a dit : « Il en a mis, du temps. »"
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "Rue des Sept-Fontaines : l'escalier a été sauvé",
+    "text": "Les voisins ont tenu le mur à tour de rôle. « On ne se connaissait pas », dit l'un d'eux. « Maintenant, si. »"
+   },
+   {
+    "kind": "message",
+    "from": "Marion Thévenet",
+    "text": "Il a repris les lettres. Signées, cette fois. Oscar fait la distribution."
+   },
+   {
+    "kind": "message",
+    "from": "Félicien Courbet",
+    "text": "Il fait 21 degrés dans l'escalier. On vous remercie. Je vous remercie."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "La fausse lettre du 14",
+    "text": "Aucun mot de la personne mise en cause. Le vrai corbeau, lui, a dix-sept invitations à dîner."
+   },
+   {
+    "kind": "message",
+    "from": "Sidonie Grandjean",
+    "text": "Il a ouvert les yeux, et il m'a demandé des nouvelles de Gertrude. C'est un homme bien."
+   },
+   {
+    "kind": "message",
+    "from": "Bernard Jacquot",
+    "text": "Le mur est étayé. Dix-huit mois et trois jours. J'ai fait encadrer l'accusé de réception."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "Affaire du corbeau : fausse piste",
+    "text": "« Vous cherchez celui qui écrit, cherchez plutôt celui qui a copié », dit un ancien facteur."
+   },
+   {
+    "kind": "message",
+    "from": "André Mougin",
+    "text": "C'était pas la bonne adresse. Ça arrive. On retourne au dépôt, et on relit l'enveloppe."
+   },
+   {
+    "kind": "message",
+    "from": "Marion Thévenet",
+    "text": "On a encore entendu craquer, cette nuit. Oscar dort chez sa grand-mère."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Commissariat de Besançon",
+    "text": "Le colis de graines est arrivé chez nous. On a nourri les pigeons. Un seul nous a remerciés."
+   },
+   {
+    "kind": "message",
+    "from": "André Mougin",
+    "text": "J'ai ma casquette sur la tête, et personne à qui porter la lettre avec moi."
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "Qui est le corbeau de la rue des Sept-Fontaines ?",
+    "text": "L'immeuble accuse tout le monde. Le hall est vide, les quatre punaises sont restées."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_014_ok",
+   "text": "C'est Lacaze. J'ai reçu une lettre, ce matin. « Il fait vingt degrés dans le commissariat. » Je l'ai encadrée."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_014_ko",
+   "text": "C'est Lacaze. Tout l'immeuble me regarde de travers. On a dû sauter une ligne. On relit ? Lentement."
+  }
+ }
+}

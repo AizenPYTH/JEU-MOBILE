@@ -1,0 +1,2359 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "ASSAULT",
+  "city": "Besançon",
+  "place": "14 rue des Sept-Fontaines",
+  "subject": "Félicien Courbet",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 68,
+  "subjectContact": "me",
+  "lastContact": "2027-11-20 18:58",
+  "latitude": 47.239,
+  "longitude": 6.026
+ },
+ "schemaVersion": 1,
+ "id": "case_014",
+ "number": 14,
+ "title": "DEAR NEIGHBORS",
+ "tagline": "Someone was writing to the neighbors. Someone else wrote back.",
+ "synopsis": [
+  "At 14 rue des Sept-Fontaines, in Besançon, a stranger has been pinning letters up in the lobby since spring. They know everything about everyone. People call them the Poison Pen.",
+  "On Saturday, November 20, Félicien Courbet, 68, a retired mailman, finds a letter on his door. A meeting, at 19:00, in the cellar.",
+  "He was found at the bottom of the steps. Someone had pushed him. He's in a coma. The whole building is hunting for the Poison Pen."
+ ],
+ "objective": "Find out who pushed Félicien down the stairs.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_014_lacaze",
+  "text": "It's Lacaze. One building, one Poison Pen, and twelve neighbors who heard nothing. They've all found their culprit already: whoever writes the letters. Me, I get suspicious when everybody agrees. Reread the letters. All of them. Out loud, if you have to."
+ },
+ "opening": {
+  "message": "m14_colis_app"
+ },
+ "relative": {
+  "name": "André Mougin",
+  "relation": "Félicien's friend, former mailman",
+  "contact": "andre",
+  "afterSeconds": 45,
+  "intro": "Mougin, André. Dédé. We did thirty-one years on the rounds together. Félicien doesn't know fear, he only knows dogs. Tell me what happened.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "This Poison Pen. Félicien never mentioned it to me. That's fishy, he talks about everything. Who is it?",
+    "accepts": [
+     "note:n14_brouillons",
+     "note:n14_pourquoi",
+     "note:n14_sidonie",
+     "message:m14_degres",
+     "photo:p14_d1",
+     "photoInfo:p14_d1"
+    ],
+    "reaction": "It's him. Félicien's the Poison Pen. That old devil. Thirty-one years delivering other people's letters, and he ended up writing his own.",
+    "otherwise": "I'm asking who wrote the letters in the lobby. Maybe he kept something."
+   },
+   {
+    "id": "rq2",
+    "text": "But then... the one on Saturday, on his door? He didn't write to himself!",
+    "accepts": [
+     "photo:p14_derniere",
+     "photoInfo:p14_derniere"
+    ],
+    "reaction": "No temperature. And he'd never have signed \"The Poison Pen.\" Somebody was wearing his coat.",
+    "otherwise": "Saturday's, I'm telling you. Show it to me."
+   },
+   {
+    "id": "rq3",
+    "text": "That Grandjean woman, with her typewriter. I never trusted her. It's her, right?",
+    "accepts": [
+     "message:m14_hanche",
+     "message:m14_voix_sid",
+     "photo:p14_plateau",
+     "photoInfo:p14_plateau"
+    ],
+    "reaction": "Her hip. Since Thursday. Fine. I'll bring her flowers. Small ones.",
+    "otherwise": "I mean the pigeon lady. Where was she?"
+   },
+   {
+    "id": "rq4",
+    "text": "The cellar door was locked. Félicien was behind it. Who locked it again?",
+    "accepts": [
+     "message:m14_cles",
+     "message:m14_porte"
+    ],
+    "reaction": "Two keys. His was in his pocket. I don't feel like laughing anymore.",
+    "otherwise": "That lock's new. How many keys are there?"
+   },
+   {
+    "id": "rq5",
+    "text": "He told me, \"On Monday I'm doing my last round.\" What was he delivering on Monday?",
+    "accepts": [
+     "mail:e14_jacquot",
+     "mail:e14_out",
+     "message:m14_lundi",
+     "photo:p14_d8",
+     "photoInfo:p14_d8",
+     "photo:p14_fissure",
+     "photoInfo:p14_fissure",
+     "calendar:cal14_mairie",
+     "mail:e14_mairie",
+     "note:n14_fissure"
+    ],
+    "reaction": "A report. To City Hall. Thirty-one years, and they stopped him two days before the last letter.",
+    "otherwise": "Monday, 09:00. He had an appointment."
+   }
+  ],
+  "closing": "He squeezed my hand. Twice. That's our code for \"mean dog.\" I've never been so happy."
+ },
+ "firstLead": "The Poison Pen has habits. Compare Saturday's letter with the ones from the lobby.",
+ "difficulty": 5,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-11-21 09:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_felicien",
+   "label": "Félicien's phone",
+   "model": "Galaxy A17",
+   "wallpaper": "storm",
+   "batteryPercent": 71,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Félicien Courbet",
+     "phone": "+33 6 14 79 90 97",
+     "relation": "Me. 1st floor right",
+     "avatarHue": 0.6,
+     "email": "felicien.courbet@laposte.net",
+     "birthday": "22/06/1959",
+     "isOwner": true
+    },
+    {
+     "id": "andre",
+     "name": "André Mougin",
+     "phone": "+33 6 84 68 32 35",
+     "relation": "Dédé, 31 years on the rounds with me",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "sidonie",
+     "name": "Sidonie Grandjean",
+     "phone": "+33 6 95 33 38 94",
+     "relation": "2nd floor. The pigeons",
+     "avatarHue": 0.78
+    },
+    {
+     "id": "sofiane",
+     "name": "Sofiane Kaci",
+     "phone": "+33 6 10 85 58 39",
+     "relation": "4th floor. The trumpet",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "arnaud",
+     "name": "Arnaud Vannier",
+     "phone": "+33 6 60 88 51 51",
+     "relation": "Ground floor. The building work",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "laurence",
+     "name": "Laurence Delbecq",
+     "phone": "+33 6 16 34 29 41",
+     "relation": "Building manager",
+     "avatarHue": 0.92,
+     "email": "l.delbecq@delbecq-gestion.fr"
+    },
+    {
+     "id": "marion",
+     "name": "Marion Thévenet",
+     "phone": "+33 6 46 34 47 81",
+     "relation": "3rd floor left",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "oscar",
+     "name": "Oscar Thévenet",
+     "phone": "+33 6 81 67 20 21",
+     "relation": "8. Marion's son",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "jacquot",
+     "name": "Bernard Jacquot",
+     "phone": "+33 6 71 86 85 36",
+     "relation": "Retired engineer, used to be on my round",
+     "avatarHue": 0.25,
+     "email": "b.jacquot@posteo.fr"
+    },
+    {
+     "id": "interphone",
+     "name": "INTERCOM 14",
+     "phone": "+33 6 22 02 84 09",
+     "relation": "Building entrance",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "hopital14",
+     "name": "Minjoz Hospital",
+     "phone": "+33 6 16 77 44 04",
+     "relation": "",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "ascenseur",
+     "name": "Comtois Elevators",
+     "phone": "+33 6 11 36 27 49",
+     "relation": "Repairs",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "colis14",
+     "name": "RelaiDoubs",
+     "phone": "+33 6 52 75 57 78",
+     "relation": "Parcels",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "mairie14",
+     "name": "City Hall — Housing",
+     "phone": "+33 6 13 83 88 15",
+     "relation": "",
+     "avatarHue": 0.65
+    },
+    {
+     "id": "niece",
+     "name": "Pauline Courbet",
+     "phone": "+33 6 75 76 82 82",
+     "relation": "My niece, in Montreal",
+     "avatarHue": 0.88
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c14_immeuble",
+     "participants": [
+      "sidonie",
+      "sofiane",
+      "arnaud",
+      "marion",
+      "laurence"
+     ],
+     "title": "Number 14 🏠",
+     "messages": [
+      {
+       "id": "m14_immeuble_01",
+       "from": "sofiane",
+       "at": "2027-11-08 18:10",
+       "text": "FOURTH letter in the lobby. This time it's the elevator and the crack. Does this Poison Pen have no life or what"
+      },
+      {
+       "id": "m14_immeuble_02",
+       "from": "sidonie",
+       "at": "2027-11-08 18:14",
+       "text": "He said my pigeons were \"better fed than the students.\" That's accurate."
+      },
+      {
+       "id": "m14_immeuble_03",
+       "from": "arnaud",
+       "at": "2027-11-08 18:22",
+       "text": "He counted my hammer blows. 212. TWO HUNDRED AND TWELVE"
+      },
+      {
+       "id": "m14_immeuble_04",
+       "from": "me",
+       "at": "2027-11-08 18:25",
+       "text": "That's thorough."
+      },
+      {
+       "id": "m14_plainte",
+       "from": "laurence",
+       "at": "2027-11-09 09:05",
+       "text": "Dear residents, these anonymous letters are harming the building. I am considering filing a complaint. Please send me any information you have."
+      },
+      {
+       "id": "m14_immeuble_06",
+       "from": "marion",
+       "at": "2027-11-09 09:30",
+       "text": "I think he writes well, personally"
+      },
+      {
+       "id": "m14_immeuble_07",
+       "from": "laurence",
+       "at": "2027-11-15 10:20",
+       "text": "The cellar door locks again. Please use Stairwell A. Stairwell B is for staff only."
+      },
+      {
+       "id": "m14_immeuble_08",
+       "from": "sidonie",
+       "at": "2027-11-15 10:41",
+       "text": "Which one is B?"
+      },
+      {
+       "id": "m14_immeuble_09",
+       "from": "marion",
+       "at": "2027-11-15 10:44",
+       "text": "The little one, I think. We've always called it \"the little staircase\""
+      },
+      {
+       "id": "m14_immeuble_10",
+       "from": "sofiane",
+       "at": "2027-11-20 14:20",
+       "text": "Félicien got a letter ON HIS DOOR. This is going too far"
+      },
+      {
+       "id": "m14_immeuble_11",
+       "from": "arnaud",
+       "at": "2027-11-20 14:24",
+       "text": "I swear, if I find that Poison Pen"
+      },
+      {
+       "id": "m14_porte",
+       "from": "marion",
+       "at": "2027-11-20 19:52",
+       "text": "Félicien fell in the cellar!! The door was LOCKED, Arnaud broke it down. The paramedics are coming",
+       "unread": true
+      },
+      {
+       "id": "m14_vesoul",
+       "from": "laurence",
+       "at": "2027-11-20 20:31",
+       "text": "How awful. I've been in Vesoul since this morning, at my mother's. This is where those letters lead.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_andre",
+     "participants": [
+      "andre"
+     ],
+     "messages": [
+      {
+       "id": "m14_andre_01",
+       "from": "andre",
+       "at": "2027-11-06 08:15",
+       "text": "I found my mailbag from 1989. There's a letter in it"
+      },
+      {
+       "id": "m14_andre_02",
+       "from": "me",
+       "at": "2027-11-06 08:20",
+       "text": "Did you read it?"
+      },
+      {
+       "id": "m14_andre_03",
+       "from": "andre",
+       "at": "2027-11-06 08:21",
+       "text": "We don't open them, Félicien"
+      },
+      {
+       "id": "m14_andre_04",
+       "from": "me",
+       "at": "2027-11-06 08:33",
+       "text": "Then we deliver it. 38 years late is no excuse."
+      },
+      {
+       "id": "m14_andre_05",
+       "from": "andre",
+       "at": "2027-11-13 19:10",
+       "text": "What do you do with your evenings, anyway?"
+      },
+      {
+       "id": "m14_andre_06",
+       "from": "me",
+       "at": "2027-11-13 19:26",
+       "text": "I write a little."
+      },
+      {
+       "id": "m14_andre_07",
+       "from": "andre",
+       "at": "2027-11-13 19:27",
+       "text": "Postcards?"
+      },
+      {
+       "id": "m14_andre_08",
+       "from": "me",
+       "at": "2027-11-13 19:40",
+       "text": "You could say that."
+      },
+      {
+       "id": "m14_curieux",
+       "from": "me",
+       "at": "2027-11-20 14:12",
+       "text": "Guess what, the Poison Pen wrote to me. It's very odd. Odder than you think. I'll tell you tomorrow."
+      },
+      {
+       "id": "m14_andre_10",
+       "from": "andre",
+       "at": "2027-11-20 14:15",
+       "text": "Don't go alone"
+      },
+      {
+       "id": "m14_andre_11",
+       "from": "me",
+       "at": "2027-11-20 14:18",
+       "text": "I did 31 years of dogs, Dédé."
+      },
+      {
+       "id": "m14_andre_12",
+       "from": "andre",
+       "at": "2027-11-20 21:40",
+       "text": "Call me back, old man. I'm standing in my kitchen",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_laurence",
+     "participants": [
+      "laurence"
+     ],
+     "messages": [
+      {
+       "id": "m14_laurence_01",
+       "from": "laurence",
+       "at": "2027-10-12 11:00",
+       "text": "Hello Mr. Courbet, I can confirm the crack in Stairwell B is an old one. No cause for concern."
+      },
+      {
+       "id": "m14_laurence_02",
+       "from": "me",
+       "at": "2027-10-12 11:20",
+       "text": "I can fit a finger in it, ma'am. In March, I could fit a fingernail."
+      },
+      {
+       "id": "m14_cles",
+       "from": "laurence",
+       "at": "2027-11-15 10:25",
+       "text": "As agreed: new lock on the cellar. There are only two keys, yours and mine. Please don't lend yours out."
+      },
+      {
+       "id": "m14_laurence_04",
+       "from": "me",
+       "at": "2027-11-15 10:40",
+       "text": "I've been keeping keys longer than that lock has existed."
+      },
+      {
+       "id": "m14_lundi",
+       "from": "laurence",
+       "at": "2027-11-19 17:45",
+       "text": "I received your email. I'm asking you to wait before going to City Hall. Monday is too soon."
+      },
+      {
+       "id": "m14_laurence_06",
+       "from": "me",
+       "at": "2027-11-19 18:02",
+       "text": "A finger, ma'am. There's a child on the third floor."
+      },
+      {
+       "id": "m14_avance",
+       "from": "laurence",
+       "at": "2027-11-20 13:38",
+       "text": "I hear you've received a letter too. If this Poison Pen asks you to meet, be careful."
+      },
+      {
+       "id": "m14_pasencore",
+       "from": "me",
+       "at": "2027-11-20 14:06",
+       "text": "A letter? I didn't have one. I've just opened my door. Now I do."
+      }
+     ]
+    },
+    {
+     "id": "c14_sidonie",
+     "participants": [
+      "sidonie"
+     ],
+     "messages": [
+      {
+       "id": "m14_sidonie_01",
+       "from": "sidonie",
+       "at": "2027-09-14 16:00",
+       "text": "You took my trash down again, Félicien. I can tell, the bags were tied properly."
+      },
+      {
+       "id": "m14_sidonie_02",
+       "from": "me",
+       "at": "2027-09-14 16:12",
+       "text": "It was the pigeons."
+      },
+      {
+       "id": "m14_regretter",
+       "from": "sidonie",
+       "at": "2027-10-30 09:40",
+       "text": "Everyone thinks I'm the Poison Pen, because of my typewriter. Whoever started that rumor will be sorry, and I think it was you."
+      },
+      {
+       "id": "m14_sidonie_04",
+       "from": "me",
+       "at": "2027-10-30 10:02",
+       "text": "I didn't start it, Sidonie. But I can stop it."
+      },
+      {
+       "id": "m14_hanche",
+       "from": "sidonie",
+       "at": "2027-11-18 11:20",
+       "text": "I fell while feeding Gertrude. It's my hip. They're operating tomorrow at Minjoz. Look after the pigeons.",
+       "photo": "p14_plateau"
+      },
+      {
+       "id": "m14_sidonie_06",
+       "from": "me",
+       "at": "2027-11-18 11:31",
+       "text": "Which one is Gertrude?"
+      },
+      {
+       "id": "m14_sidonie_07",
+       "from": "sidonie",
+       "at": "2027-11-18 11:33",
+       "text": "You'll know by the look in her eye"
+      },
+      {
+       "id": "m14_voix_sid",
+       "from": "sidonie",
+       "at": "2027-11-21 08:05",
+       "text": "Félicien, it's Sidonie. I'm on the fourth floor, orthopedics. You're on the second, they told me. Don't move, I'm coming down to see you. As soon as they give me back my leg.",
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_014_sidonie",
+        "tone": "autoritaire, puis plus du tout"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_sofiane",
+     "participants": [
+      "sofiane"
+     ],
+     "messages": [
+      {
+       "id": "m14_avaler",
+       "from": "sofiane",
+       "at": "2027-04-02 21:10",
+       "text": "If I catch whoever wrote that I play out of tune, I'll make him eat his letter."
+      },
+      {
+       "id": "m14_sofiane_02",
+       "from": "me",
+       "at": "2027-04-02 21:18",
+       "text": "You do play a little out of tune."
+      },
+      {
+       "id": "m14_sofiane_03",
+       "from": "sofiane",
+       "at": "2027-04-02 21:19",
+       "text": "I KNOW"
+      },
+      {
+       "id": "m14_sofiane_04",
+       "from": "sofiane",
+       "at": "2027-10-22 18:40",
+       "text": "I took lessons. Listen tonight, 20:00, window open"
+      },
+      {
+       "id": "m14_sofiane_05",
+       "from": "me",
+       "at": "2027-10-22 20:31",
+       "text": "The whole floor clapped. Even the pigeons."
+      },
+      {
+       "id": "m14_dole",
+       "from": "sofiane",
+       "at": "2027-11-20 19:06",
+       "text": "Opening act in Dole!! We're on in two minutes. If the Poison Pen is in the audience, stand up",
+       "photo": "p14_concert"
+      },
+      {
+       "id": "m14_sofiane_07",
+       "from": "sofiane",
+       "at": "2027-11-20 23:55",
+       "text": "I just read the group. I've got the trumpet on my lap and I can't put it away",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c14_arnaud",
+     "participants": [
+      "arnaud"
+     ],
+     "messages": [
+      {
+       "id": "m14_arnaud_01",
+       "from": "me",
+       "at": "2027-10-05 19:20",
+       "text": "Your kitchen wall, Arnaud. Are you sure it wasn't holding anything up?"
+      },
+      {
+       "id": "m14_malfinir",
+       "from": "arnaud",
+       "at": "2027-10-05 19:34",
+       "text": "The crack is NOT from my work. Get off my back about it, or this will end badly."
+      },
+      {
+       "id": "m14_ouvrier",
+       "from": "arnaud",
+       "at": "2027-10-06 08:10",
+       "text": "I'm tired, sorry. I've put all my money into those walls"
+      },
+      {
+       "id": "m14_arnaud_04",
+       "from": "arnaud",
+       "at": "2027-11-16 12:30",
+       "text": "The engineer came by. My wall wasn't holding anything up. NOTHING. I've framed the certificate"
+      },
+      {
+       "id": "m14_arnaud_05",
+       "from": "me",
+       "at": "2027-11-16 12:41",
+       "text": "I'll bring a bottle."
+      }
+     ]
+    },
+    {
+     "id": "c14_marion",
+     "participants": [
+      "marion"
+     ],
+     "messages": [
+      {
+       "id": "m14_marion_01",
+       "from": "marion",
+       "at": "2027-09-22 20:05",
+       "text": "Somebody wrote in the lobby that people can hear me crying. I tore the letter down. I'm so ashamed"
+      },
+      {
+       "id": "m14_marion_02",
+       "from": "me",
+       "at": "2027-09-22 20:09",
+       "text": "I have too many tangerines. I'm coming up."
+      },
+      {
+       "id": "m14_marion_03",
+       "from": "marion",
+       "at": "2027-10-15 21:00",
+       "text": "Oscar put down \"mailman\" for \"what I want to be\""
+      },
+      {
+       "id": "m14_marion_04",
+       "from": "me",
+       "at": "2027-10-15 21:12",
+       "text": "He'll have to like dogs."
+      },
+      {
+       "id": "m14_voix_mar",
+       "from": "marion",
+       "at": "2027-11-17 20:44",
+       "text": "Félicien, it's Marion. You know, that letter, the one that said people could hear me crying. I taped it back together. I kept it. Without it, nobody would have knocked. So. That's all. There's cake left.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_014_marion",
+        "tone": "douce, elle hésite"
+       }
+      },
+      {
+       "id": "m14_radiateur",
+       "from": "marion",
+       "at": "2027-11-20 18:05",
+       "text": "Arnaud's fixing my radiator. He's swearing in several languages. Shall we save you a slice for 19:30?"
+      },
+      {
+       "id": "m14_dernier",
+       "from": "me",
+       "at": "2027-11-20 18:58",
+       "text": "With pleasure. I'm going down to the cellar for five minutes, then I'll be there."
+      }
+     ]
+    },
+    {
+     "id": "c14_interphone",
+     "participants": [
+      "interphone"
+     ],
+     "messages": [
+      {
+       "id": "m14_interphone_01",
+       "from": "interphone",
+       "at": "2027-11-18 08:02",
+       "text": "Entrance 14: MAIL CARRIER code, 08:02."
+      },
+      {
+       "id": "m14_interphone_02",
+       "from": "interphone",
+       "at": "2027-11-19 10:15",
+       "text": "Entrance 14: DELIVERY code, 10:15."
+      },
+      {
+       "id": "m14_interphone_03",
+       "from": "interphone",
+       "at": "2027-11-20 08:05",
+       "text": "Entrance 14: MAIL CARRIER code, 08:05."
+      },
+      {
+       "id": "m14_code1",
+       "from": "interphone",
+       "at": "2027-11-20 13:31",
+       "text": "Entrance 14: MANAGER code, 13:31."
+      },
+      {
+       "id": "m14_code2",
+       "from": "interphone",
+       "at": "2027-11-20 18:46",
+       "text": "Entrance 14: MANAGER code, 18:46."
+      },
+      {
+       "id": "m14_interphone_06",
+       "from": "interphone",
+       "at": "2027-11-20 20:03",
+       "text": "Entrance 14: PARAMEDICS, 20:03."
+      }
+     ]
+    },
+    {
+     "id": "c14_oscar",
+     "participants": [
+      "oscar"
+     ],
+     "messages": [
+      {
+       "id": "m14_oscar_01",
+       "from": "oscar",
+       "at": "2027-11-19 17:10",
+       "text": "its oscar on moms fone. i fownd a stamp with a lyon on it"
+      },
+      {
+       "id": "m14_oscar_02",
+       "from": "me",
+       "at": "2027-11-19 17:14",
+       "text": "A Belfort lion. That's rare. Keep it."
+      },
+      {
+       "id": "m14_oscar_03",
+       "from": "oscar",
+       "at": "2027-11-19 17:15",
+       "text": "he looks sad"
+      },
+      {
+       "id": "m14_oscar_04",
+       "from": "me",
+       "at": "2027-11-19 17:18",
+       "text": "That's because he's waiting for a letter."
+      }
+     ]
+    },
+    {
+     "id": "c14_pauline",
+     "participants": [
+      "niece"
+     ],
+     "messages": [
+      {
+       "id": "m14_pauline_01",
+       "from": "niece",
+       "at": "2027-11-14 15:20",
+       "text": "Uncle, it's -4 here. How about your place?"
+      },
+      {
+       "id": "m14_degres",
+       "from": "me",
+       "at": "2027-11-14 15:31",
+       "text": "15 degrees in the staircase. I have a thermometer, by my door."
+      },
+      {
+       "id": "m14_pauline_03",
+       "from": "niece",
+       "at": "2027-11-14 15:32",
+       "text": "You write down the temperature of THE STAIRCASE?"
+      },
+      {
+       "id": "m14_pauline_04",
+       "from": "me",
+       "at": "2027-11-14 15:33",
+       "text": "Every day."
+      }
+     ]
+    },
+    {
+     "id": "c14_ascenseur",
+     "participants": [
+      "ascenseur"
+     ],
+     "messages": [
+      {
+       "id": "m14_ascenseur_01",
+       "from": "ascenseur",
+       "at": "2027-11-03 09:00",
+       "text": "Your elevator is out of service. Cause: the building has shifted by 4 mm. Contact the building manager."
+      },
+      {
+       "id": "m14_ascenseur_02",
+       "from": "me",
+       "at": "2027-11-03 09:20",
+       "text": "The contraption is right, as always."
+      }
+     ]
+    },
+    {
+     "id": "c14_colis",
+     "participants": [
+      "colis14"
+     ],
+     "messages": [
+      {
+       "id": "m14_colis_app",
+       "from": "colis14",
+       "at": "2027-11-21 08:30",
+       "text": "Your parcel is ready: 1 kg of pigeon seed. Pickup point open until 12:30.",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k14_01",
+     "contact": "andre",
+     "direction": "incoming",
+     "at": "2027-11-06 08:40",
+     "durationSeconds": 1260
+    },
+    {
+     "id": "k14_09",
+     "contact": "marion",
+     "direction": "incoming",
+     "at": "2027-11-10 18:15",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k14_02",
+     "contact": "niece",
+     "direction": "incoming",
+     "at": "2027-11-14 15:40",
+     "durationSeconds": 900
+    },
+    {
+     "id": "k14_10",
+     "contact": "arnaud",
+     "direction": "outgoing",
+     "at": "2027-11-16 12:45",
+     "durationSeconds": 210
+    },
+    {
+     "id": "k14_03",
+     "contact": "sidonie",
+     "direction": "outgoing",
+     "at": "2027-11-18 11:36",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k14_04",
+     "contact": "jacquot",
+     "direction": "incoming",
+     "at": "2027-11-18 16:10",
+     "durationSeconds": 780
+    },
+    {
+     "id": "k14_08",
+     "contact": "mairie14",
+     "direction": "outgoing",
+     "at": "2027-11-19 11:10",
+     "durationSeconds": 320
+    },
+    {
+     "id": "k14_05",
+     "contact": "laurence",
+     "direction": "incoming",
+     "at": "2027-11-19 17:30",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k14_11",
+     "contact": "hopital14",
+     "direction": "outgoing",
+     "at": "2027-11-19 18:20",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k14_06",
+     "contact": "laurence",
+     "direction": "missed",
+     "at": "2027-11-19 20:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k14_07",
+     "contact": "laurence",
+     "direction": "missed",
+     "at": "2027-11-19 21:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k14_12",
+     "contact": "marion",
+     "direction": "missed",
+     "at": "2027-11-20 19:35",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k14_13",
+     "contact": "andre",
+     "direction": "missed",
+     "at": "2027-11-20 21:38",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl14_immeuble",
+     "name": "14 rue des Sept-Fontaines",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.14,
+     "latitude": 47.239,
+     "longitude": 6.026,
+     "about": "Four floors, two staircases, one broken elevator"
+    },
+    {
+     "id": "pl14_cave",
+     "name": "The cellar at number 14",
+     "kind": "parking",
+     "x": 0.88,
+     "y": 0.14,
+     "latitude": 47.2392,
+     "longitude": 6.0263,
+     "about": "At the bottom of the little staircase. One door, two keys"
+    },
+    {
+     "id": "pl14_syndic",
+     "name": "Delbecq Property Management",
+     "kind": "work",
+     "x": 0.87,
+     "y": 0.12,
+     "latitude": 47.243,
+     "longitude": 6.022,
+     "about": "The building manager's office, a ten-minute walk away"
+    },
+    {
+     "id": "pl14_minjoz",
+     "name": "Minjoz Hospital",
+     "kind": "district",
+     "x": 0.79,
+     "y": 0.21,
+     "latitude": 47.226,
+     "longitude": 5.965,
+     "about": "Félicien on the 2nd floor, Sidonie on the 4th"
+    },
+    {
+     "id": "pl14_mairie",
+     "name": "Besançon City Hall",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.15,
+     "latitude": 47.237,
+     "longitude": 6.024,
+     "about": "The department that can order a building evacuated"
+    },
+    {
+     "id": "pl14_dole",
+     "name": "Dole",
+     "kind": "bar",
+     "x": 0.12,
+     "y": 0.88,
+     "latitude": 47.093,
+     "longitude": 5.49,
+     "about": "Forty-five kilometers away. A concert hall",
+     "revealedBy": [
+      "message:m14_dole",
+      "photo:p14_concert",
+      "photoInfo:p14_concert"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t14_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t14_me_1",
+       "at": "2027-11-18 15:40",
+       "place": "pl14_minjoz",
+       "note": "40-minute stop"
+      },
+      {
+       "id": "tp_t14_me_2",
+       "at": "2027-11-18 17:05",
+       "place": "pl14_immeuble"
+      },
+      {
+       "id": "tp_t14_me_3",
+       "at": "2027-11-20 18:59",
+       "place": "pl14_cave"
+      },
+      {
+       "id": "tp_t14_me_4",
+       "at": "2027-11-20 20:18",
+       "place": "pl14_minjoz"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p14_derniere",
+     "takenAt": "2027-11-20 14:07",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Saturday's letter, taped to the door.",
+     "details": "Printed, not typed. The paper is new, folded in three like office mail.",
+     "style": "document",
+     "lines": [
+      "I KNOW WHAT YOU'RE DOING.",
+      "I'LL BE WAITING TONIGHT AT 19:00,",
+      "AT THE BOTTOM OF STAIRWELL B,",
+      "BEHIND THE ELEVATOR.",
+      "COME ALONE.",
+      "THE POISON PEN"
+     ],
+     "place": "On my door",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_l1",
+     "takenAt": "2027-03-29 18:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "First letter in the lobby.",
+     "details": "Four thumbtacks, perfectly straight.",
+     "from": "sofiane",
+     "receivedAt": "2027-03-29 18:24",
+     "style": "document",
+     "lines": [
+      "It is 14 degrees in the staircase.",
+      "On the fourth, one can hear a trumpet after 22:00.",
+      "One has nothing against it. One would like it in tune.",
+      "A neighbor"
+     ],
+     "place": "The lobby",
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p14_l3",
+     "takenAt": "2027-09-21 19:02",
+     "source": "received",
+     "scene": "document",
+     "caption": "Third letter in the lobby.",
+     "details": "Torn in four, then taped back together.",
+     "from": "marion",
+     "receivedAt": "2027-11-17 20:45",
+     "style": "document",
+     "lines": [
+      "It is 19 degrees in the staircase.",
+      "On the third floor left, someone cries at night.",
+      "One is not deaf. One could knock.",
+      "A neighbor"
+     ],
+     "place": "The lobby",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p14_l4",
+     "takenAt": "2027-11-08 18:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Fourth letter in the lobby.",
+     "details": "The \"e\" is slightly clogged, as on old typewriters.",
+     "style": "document",
+     "lines": [
+      "It is 13 degrees in the staircase.",
+      "The contraption has stopped by itself.",
+      "In the little staircase, one can put a finger in the wall.",
+      "One would like someone to come and look. A neighbor"
+     ],
+     "place": "The lobby",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_fissure",
+     "takenAt": "2027-11-17 08:12",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A long crack in a staircase wall.",
+     "details": "An old postcard is standing up in it all by itself.",
+     "place": "The little staircase",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_mandarines",
+     "takenAt": "2027-09-22 20:07",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A crate of tangerines in a small kitchen.",
+     "details": "The receipt is underneath. They were bought that very day.",
+     "place": "Félicien's place",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_pigeon",
+     "takenAt": "2027-11-19 08:30",
+     "source": "camera",
+     "scene": "view",
+     "caption": "A fat pigeon on a railing.",
+     "details": "That must be Gertrude. She's staring straight at the camera.",
+     "place": "Sidonie's balcony",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_concert",
+     "takenAt": "2027-11-20 19:04",
+     "source": "received",
+     "scene": "concert",
+     "caption": "A small stage, seen from the wings.",
+     "details": "A poster on the wall: \"Tonight, 19:00.\" A trumpet resting on an amp.",
+     "from": "sofiane",
+     "receivedAt": "2027-11-20 19:06",
+     "place": "Dole",
+     "device": "Pixel 7a"
+    },
+    {
+     "id": "p14_boites",
+     "takenAt": "2027-11-12 07:55",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "The building's mailboxes.",
+     "details": "Each has a new label, written with a fountain pen.",
+     "place": "The lobby",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_plateau",
+     "takenAt": "2027-11-18 11:15",
+     "source": "received",
+     "scene": "bed",
+     "caption": "A hospital bed, a meal tray.",
+     "details": "Crumbs are lined up on the windowsill.",
+     "from": "sidonie",
+     "receivedAt": "2027-11-18 11:20",
+     "place": "Minjoz Hospital",
+     "device": "Galaxy A14"
+    },
+    {
+     "id": "p14_d1",
+     "takenAt": "2027-11-14 08:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A notebook page, with numbers.",
+     "details": "One line per day, since 2019.",
+     "style": "document",
+     "lines": [
+      "Monday: 16",
+      "Tuesday: 15",
+      "Wednesday: 15",
+      "Thursday: 14, door left open"
+     ],
+     "place": "Félicien's place",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d2",
+     "takenAt": "2027-11-15 11:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A notice from the building manager.",
+     "details": "Folded in three before being put up.",
+     "style": "document",
+     "lines": [
+      "DELBECQ PROPERTY MANAGEMENT",
+      "Stairwell B is closed to residents.",
+      "The elevator will be repaired shortly.",
+      "The Management"
+     ],
+     "place": "The lobby",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d3",
+     "takenAt": "2027-11-06 09:10",
+     "source": "received",
+     "scene": "document",
+     "caption": "A yellowed envelope.",
+     "details": "Never opened. A 2.20-franc stamp.",
+     "from": "andre",
+     "receivedAt": "2027-11-06 09:12",
+     "style": "document",
+     "lines": [
+      "Miss Josette Faivre",
+      "6 rue de la Madeleine",
+      "Postmark: February 14, 1989"
+     ],
+     "device": "Galaxy S10"
+    },
+    {
+     "id": "p14_d4",
+     "takenAt": "2027-10-16 08:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "A school assignment.",
+     "details": "A drawing of a mailman, with a cape.",
+     "from": "marion",
+     "receivedAt": "2027-10-16 08:22",
+     "style": "document",
+     "lines": [
+      "Oscar, 3rd grade",
+      "\"When I grow up I'll be a mailman",
+      "like Félicien",
+      "because he knows everything\""
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p14_d5",
+     "takenAt": "2027-11-16 12:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "A certificate, in a gold frame.",
+     "details": "Hung next to the fridge.",
+     "from": "arnaud",
+     "receivedAt": "2027-11-16 12:31",
+     "style": "document",
+     "lines": [
+      "CERTIFICATE",
+      "Kitchen wall, ground floor",
+      "\"Not load-bearing\""
+     ],
+     "device": "Pixel 8a"
+    },
+    {
+     "id": "p14_d6",
+     "takenAt": "2027-11-18 12:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: what do pigeons eat.",
+     "details": "Sidonie added corrections.",
+     "style": "screenshot",
+     "lines": [
+      "Seeds: yes",
+      "Bread: no",
+      "Croissant: \"Gertrude only\""
+     ],
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d7",
+     "takenAt": "2027-06-22 12:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A birthday card signed by the whole building.",
+     "details": "One signature is missing.",
+     "style": "document",
+     "lines": [
+      "\"68 years old!\"",
+      "Sidonie, Sofiane, Marion, Oscar, Arnaud",
+      "\"Thank you for the trash\""
+     ],
+     "place": "Félicien's place",
+     "device": "Galaxy A17"
+    },
+    {
+     "id": "p14_d8",
+     "takenAt": "2027-11-19 11:15",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A piece of paper, by the phone.",
+     "details": "The handwriting is very upright.",
+     "style": "document",
+     "lines": [
+      "City Hall, housing",
+      "Monday 22, 09:00",
+      "Bring the report",
+      "Room 14 (same as home)"
+     ],
+     "place": "Félicien's place",
+     "device": "Galaxy A17"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal14_mairie",
+     "start": "2027-11-22 09:00",
+     "title": "City Hall, housing department",
+     "location": "Besançon City Hall",
+     "notes": "The report. The original"
+    },
+    {
+     "id": "cal14_sidonie",
+     "start": "2027-11-18 15:30",
+     "title": "Visit Sidonie",
+     "location": "Minjoz Hospital",
+     "notes": "Give her news of Gertrude"
+    },
+    {
+     "id": "cal14_gateau",
+     "start": "2027-11-20 19:30",
+     "title": "Cake at Marion's",
+     "location": "3rd floor left"
+    },
+    {
+     "id": "cal14_dede",
+     "start": "2027-11-21 10:00",
+     "title": "Dédé: deliver the 1989 letter",
+     "location": "Rue de la Madeleine",
+     "notes": "Wear the cap"
+    },
+    {
+     "id": "cal14_ag",
+     "start": "2027-12-09 18:30",
+     "title": "Building meeting",
+     "location": "The lobby"
+    },
+    {
+     "id": "cal14_anniv",
+     "start": "2027-12-03 17:00",
+     "title": "Oscar turns 9",
+     "notes": "A real mailbag"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n14_brouillons",
+     "title": "For the lobby",
+     "createdAt": "2027-03-28 21:10",
+     "modifiedAt": "2027-11-08 17:40",
+     "body": "1. It is 14 degrees in the staircase. On the fourth, one can hear a trumpet…\n2. It is 18 degrees in the staircase. On the second, one feeds pigeons better than students…\n3. It is 19 degrees in the staircase. On the third floor left, someone cries at night. One could knock.\n4. It is 13 degrees in the staircase. The contraption has stopped…\n(There is no 5.)"
+    },
+    {
+     "id": "n14_pourquoi",
+     "title": "Why",
+     "createdAt": "2027-03-28 20:30",
+     "modifiedAt": "2027-09-23 22:00",
+     "body": "For 31 years I delivered people's letters. Now nobody writes anymore.\nIn this building, people pass each other and look at their shoes.\nAt least since March, they've been talking."
+    },
+    {
+     "id": "n14_sidonie",
+     "title": "Sidonie",
+     "createdAt": "2027-10-30 10:10",
+     "modifiedAt": "2027-11-18 12:00",
+     "body": "She's being blamed because of me. Own up at the meeting on the 9th.\nBring gloves."
+    },
+    {
+     "id": "n14_fissure",
+     "title": "The wall",
+     "createdAt": "2027-03-15 08:00",
+     "modifiedAt": "2027-11-17 08:15",
+     "body": "March: a fingernail. July: a coin. November: a finger.\nOscar walks past it four times a day."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e14_jacquot",
+     "folder": "inbox",
+     "fromName": "Bernard Jacquot",
+     "fromAddress": "b.jacquot@posteo.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-18 17:30",
+     "subject": "The 2026 report",
+     "body": "My dear mailman,\n\nI found my report. I sent it to the Delbecq office on May 12, 2026: \"Stairwell B, risk of collapse. Shore up within three months.\" They never replied.\n\nEighteen months. If that wall comes down, somebody goes to prison.\n\nB. Jacquot"
+    },
+    {
+     "id": "e14_out",
+     "folder": "sent",
+     "fromName": "Félicien Courbet",
+     "fromAddress": "felicien.courbet@laposte.net",
+     "to": "l.delbecq@delbecq-gestion.fr",
+     "at": "2027-11-19 09:20",
+     "subject": "Your report",
+     "body": "Madam,\n\nYou've had it for eighteen months, and you wrote to us \"no cause for concern.\"\n\nOn Monday at 09:00, I'm taking it to City Hall. I've delivered letters all my life. This one will arrive.\n\nF. Courbet"
+    },
+    {
+     "id": "e14_convoc",
+     "folder": "inbox",
+     "fromName": "Laurence Delbecq",
+     "fromAddress": "l.delbecq@delbecq-gestion.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-10 09:00",
+     "subject": "Meeting of December 9",
+     "body": "Agenda:\n\n1. Repainting the lobby\n2. Elevator\n3. Stairwell B: information update (5 minutes)\n4. Anonymous letters: filing a complaint"
+    },
+    {
+     "id": "e14_mairie",
+     "folder": "inbox",
+     "fromName": "City Hall — Housing",
+     "fromAddress": "habitat@besancon-ville.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-19 11:40",
+     "subject": "Your Monday appointment",
+     "body": "Dear Sir,\n\nYour appointment is confirmed for Monday the 22nd at 09:00. Without the original report, there is nothing we can do right away."
+    },
+    {
+     "id": "e14_amicale",
+     "folder": "inbox",
+     "fromName": "Mail Carriers' Club",
+     "fromAddress": "amicale@facteurs-doubs.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-11-04 10:00",
+     "subject": "Banquet",
+     "body": "Dear friend,\n\nThe banquet is on December 11. Dogs are still not admitted, despite a request from a dog."
+    },
+    {
+     "id": "e14_oscar",
+     "folder": "inbox",
+     "fromName": "Marion Thévenet",
+     "fromAddress": "marion.thevenet@posteo.fr",
+     "to": "felicien.courbet@laposte.net",
+     "at": "2027-10-02 12:10",
+     "subject": "Thank you for Wednesday",
+     "body": "Oscar learned to fold a letter in three, lick a stamp, and say hello to dogs. Come back anytime.\n\nMarion"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b14_01",
+     "at": "2027-03-28 20:50",
+     "kind": "search",
+     "text": "old typewriter new ribbon"
+    },
+    {
+     "id": "b14_02",
+     "at": "2027-09-22 19:58",
+     "kind": "search",
+     "text": "what to say to someone who is crying"
+    },
+    {
+     "id": "b14_03",
+     "at": "2027-11-03 09:30",
+     "kind": "search",
+     "text": "building shifted 4 mm dangerous"
+    },
+    {
+     "id": "b14_04",
+     "at": "2027-11-17 08:20",
+     "kind": "search",
+     "text": "staircase crack finger wide what to do"
+    },
+    {
+     "id": "b14_05",
+     "at": "2027-11-18 12:05",
+     "kind": "search",
+     "text": "how to tell pigeons apart"
+    },
+    {
+     "id": "b14_06",
+     "at": "2027-11-20 14:15",
+     "kind": "search",
+     "text": "why would someone fake an anonymous letter"
+    },
+    {
+     "id": "b14_07",
+     "at": "2027-11-06 09:20",
+     "kind": "search",
+     "text": "josette faivre besançon 1989"
+    },
+    {
+     "id": "b14_08",
+     "at": "2027-11-13 19:45",
+     "kind": "search",
+     "text": "child size mailbag"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv14_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marion Thévenet",
+     "body": "Oscar taped his stamp to my door, for you. He says that way the letter will get there.",
+     "level": "normal",
+     "conversation": "c14_marion",
+     "message": {
+      "id": "m_lv14_1",
+      "from": "marion",
+      "at": "2027-11-21 09:00",
+      "text": "Oscar taped his stamp to my door, for you. He says that way the letter will get there."
+     },
+     "opens": "message:m_lv14_1"
+    },
+    {
+     "id": "lv14_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "André Mougin",
+     "level": "normal",
+     "call": {
+      "id": "k_lv14_2",
+      "contact": "andre",
+      "direction": "missed",
+      "at": "2027-11-21 09:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv14_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv14_3",
+     "afterSeconds": 180,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Sofiane Kaci",
+     "body": "",
+     "level": "normal",
+     "conversation": "c14_sofiane",
+     "from": "sofiane",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv14_4",
+     "afterSeconds": 255,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Arnaud Vannier",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c14_arnaud",
+     "deletesMessage": "m14_malfinir"
+    },
+    {
+     "id": "lv14_5",
+     "afterSeconds": 380,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marion Thévenet",
+     "body": "The police looked for the report at Félicien's. The envelope is empty. Someone took it from his jacket.",
+     "level": "urgent",
+     "conversation": "c14_immeuble",
+     "message": {
+      "id": "m_lv14_5",
+      "from": "marion",
+      "at": "2027-11-21 09:06",
+      "text": "The police looked for the report at Félicien's. The envelope is empty. Someone took it from his jacket."
+     },
+     "opens": "message:m_lv14_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_sidonie",
+   "contact": "sidonie",
+   "role": "2nd-floor neighbor, the pigeons",
+   "age": 74,
+   "address": "Besançon",
+   "statement": "\"They think I'm the Poison Pen because I own a typewriter. I also own a cheese grater, and I haven't grated anyone.\"",
+   "verdict": "Sidonie Grandjean never wrote an anonymous letter. And on Saturday she had a new hip and two IV lines.",
+   "alibi": "She's been in Minjoz Hospital since Thursday, and was operated on Friday.",
+   "alibiEvidence": "e14_hanche",
+   "trap": "\"Whoever started that rumor will be sorry, and I think it was you.\""
+  },
+  {
+   "id": "s_sofiane",
+   "contact": "sofiane",
+   "role": "4th-floor neighbor, trumpet player",
+   "age": 33,
+   "address": "Besançon",
+   "statement": "\"I was hurt, I yelled, I took lessons. On Saturday at seven I was on stage in Dole. I hit a bad note, too.\"",
+   "verdict": "Sofiane Kaci wanted to make the Poison Pen eat his letter. Mostly, he learned to play in tune. At 19:04, he was in Dole.",
+   "alibi": "He was playing forty-five kilometers away, at 19:00.",
+   "alibiEvidence": "e14_dole",
+   "trap": "\"If I catch whoever wrote that, I'll make him eat his letter.\""
+  },
+  {
+   "id": "s_arnaud",
+   "contact": "arnaud",
+   "role": "Ground-floor neighbor, renovating",
+   "age": 39,
+   "address": "Besançon",
+   "statement": "\"I told him to get lost about the wall. And on Saturday, I'm the one who broke down the door. My shoulder's still blue.\"",
+   "verdict": "Arnaud Vannier was scared the crack came from his place. It didn't. On Saturday, he was fixing a radiator on the third floor, and he was the first to run.",
+   "alibi": "He'd been at Marion's since 18:00, wrench in hand.",
+   "alibiEvidence": "e14_radiateur",
+   "trap": "\"Get off my back about it, or this will end badly.\""
+  },
+  {
+   "id": "s_laurence",
+   "contact": "laurence",
+   "role": "Building manager",
+   "age": 52,
+   "address": "Besançon",
+   "statement": "\"Those letters were bound to end badly, I said so. On Saturday I was in Vesoul, at my mother's. I haven't been to number 14 since Monday.\"",
+   "verdict": "Laurence Delbecq imitated the Poison Pen to get the Poison Pen blamed. She didn't know she was writing to the Poison Pen himself."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e14_tic",
+   "title": "There is no fifth letter",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "note:n14_brouillons",
+    "photo:p14_derniere"
+   ],
+   "meaning": "Félicien was the Poison Pen. His four letters open with the temperature and say \"one.\" Saturday's is a fake."
+  },
+  {
+   "id": "e14_escalierb",
+   "title": "\"Stairwell B\"",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "mail:e14_convoc",
+    "photo:p14_d2",
+    "photoInfo:p14_d2"
+   ],
+   "meaning": "Nobody at number 14 says \"Stairwell B.\" They say \"the little staircase.\" Only the building manager writes that.",
+   "anyOf": true
+  },
+  {
+   "id": "e14_rapport",
+   "title": "Eighteen months in a drawer",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "mail:e14_jacquot",
+    "mail:e14_out"
+   ],
+   "meaning": "She knew the staircase could collapse. On Monday at 09:00, City Hall was going to know too."
+  },
+  {
+   "id": "e14_cle",
+   "title": "Two keys",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_cles",
+    "message:m14_porte"
+   ],
+   "meaning": "The door was locked again behind Félicien. His key was in his pocket."
+  },
+  {
+   "id": "e14_code",
+   "title": "MANAGER code, 18:46",
+   "importance": "key",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_code2",
+    "message:m14_vesoul"
+   ],
+   "meaning": "She says she'd been in Vesoul since morning. Her code opened number 14 fourteen minutes before the meeting."
+  },
+  {
+   "id": "e14_avance",
+   "title": "Half an hour too early",
+   "importance": "supporting",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_avance",
+    "message:m14_pasencore"
+   ],
+   "meaning": "At 13:38, she mentions his letter. He only finds it at 14:06."
+  },
+  {
+   "id": "e14_lundi",
+   "title": "\"Monday is too soon\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_laurence"
+   ],
+   "refs": [
+    "message:m14_lundi",
+    "message:m14_code1"
+   ],
+   "meaning": "She wanted him to wait. The next day at 13:31, she dropped by to leave something else."
+  },
+  {
+   "id": "e14_hanche",
+   "title": "Gertrude",
+   "importance": "supporting",
+   "suspects": [
+    "s_sidonie"
+   ],
+   "refs": [
+    "message:m14_hanche",
+    "message:m14_voix_sid",
+    "photo:p14_plateau",
+    "photoInfo:p14_plateau"
+   ],
+   "meaning": "Sidonie has been in the hospital since Thursday. And Félicien, of all people, knew it wasn't her.",
+   "anyOf": true
+  },
+  {
+   "id": "e14_dole",
+   "title": "\"We're on in two minutes\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_sofiane"
+   ],
+   "refs": [
+    "photo:p14_concert",
+    "photoInfo:p14_concert",
+    "message:m14_dole"
+   ],
+   "meaning": "At 19:04, he was backstage in Dole.",
+   "anyOf": true
+  },
+  {
+   "id": "e14_radiateur",
+   "title": "A radiator on the third floor",
+   "importance": "supporting",
+   "suspects": [
+    "s_arnaud"
+   ],
+   "refs": [
+    "message:m14_radiateur",
+    "message:m14_porte"
+   ],
+   "meaning": "Arnaud was at Marion's. He's the one who broke down the door.",
+   "anyOf": true
+  },
+  {
+   "id": "f14_sidonie",
+   "title": "The typewriter",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sidonie"
+   ],
+   "refs": [
+    "message:m14_regretter"
+   ],
+   "meaning": "The whole building was blaming her. She was offended, not dangerous.",
+   "anyOf": true
+  },
+  {
+   "id": "f14_sofiane",
+   "title": "\"I'll make him eat his letter\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sofiane"
+   ],
+   "refs": [
+    "message:m14_avaler"
+   ],
+   "meaning": "That was in April. Since then, he's taken lessons.",
+   "anyOf": true
+  },
+  {
+   "id": "f14_arnaud",
+   "title": "\"This will end badly\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_arnaud"
+   ],
+   "refs": [
+    "message:m14_malfinir"
+   ],
+   "meaning": "He was scared for his walls. The engineer reassured him, and they opened a bottle.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Read the letters from the lobby, then Saturday's. Look at the first line, and the choice of words.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "The Poison Pen didn't write Saturday's letter. The drafts are in this phone.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "\"Stairwell B.\" Find who uses those words, who has the second cellar key, and what Félicien was going to do on Monday.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e14_tic",
+  "e14_escalierb",
+  "e14_rapport",
+  "e14_cle",
+  "e14_code"
+ ],
+ "solution": {
+  "culprit": "s_laurence",
+  "headline": "Laurence Delbecq signed \"The Poison Pen.\" The Poison Pen was her victim.",
+  "summary": "To pin it on whoever wrote the letters, she wrote one more. Without knowing it, she sent it to the author himself.",
+  "reveal": [
+   {
+    "at": "2026-05-12 09:00",
+    "text": "The Delbecq office receives the report: risk of collapse",
+    "evidence": "e14_rapport"
+   },
+   {
+    "at": "2027-03-28 21:10",
+    "text": "Félicien writes his first letter",
+    "evidence": "e14_tic"
+   },
+   {
+    "at": "2027-11-19 09:20",
+    "text": "He warns the manager: on Monday he's taking the report to City Hall",
+    "evidence": "e14_rapport"
+   },
+   {
+    "at": "2027-11-20 13:31",
+    "text": "The MANAGER code opens the building. A letter is taped up",
+    "evidence": "e14_lundi"
+   },
+   {
+    "at": "2027-11-20 13:38",
+    "text": "She mentions a letter he hasn't seen yet",
+    "evidence": "e14_avance"
+   },
+   {
+    "at": "2027-11-20 18:46",
+    "text": "The MANAGER code, again",
+    "evidence": "e14_code"
+   },
+   {
+    "at": "2027-11-20 19:00",
+    "text": "The cellar. The door is locked again",
+    "evidence": "e14_cle"
+   }
+  ],
+  "story": [
+   "Félicien Courbet delivered letters for thirty-one years. Once retired, he saw that his neighbors no longer spoke to each other. So he wrote to them.",
+   "He teased them a little. He was often right. Sofiane took lessons. Someone knocked at Marion's door, with tangerines bought for the occasion.",
+   "The fourth letter was about a wall. Laurence Delbecq had had a report in a drawer for eighteen months. She hadn't dared tell the residents they'd have to pay, and then she hadn't dared admit she hadn't dared.",
+   "Everyone hated the Poison Pen. She borrowed the name. She wrote \"I,\" \"the elevator,\" \"Stairwell B.\" Félicien knew at once it was a fake. He went down anyway, to see who was writing to him. No one ever wrote to him.",
+   "She asked for the report. He said no. She pulled at the envelope, then she pushed. She locked the door behind her out of habit, like tidying up.",
+   "The wall was shored up on Monday, at 09:00. Félicien woke up on Wednesday. On his door there were eleven letters. Every one of them opened with the temperature."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_sidonie",
+   "opening": {
+    "gesture": "She's in a wheelchair, very upright, a bag of seed on her lap.",
+    "text": "They brought me down specially. I signed three forms. I hope you have a good reason, young man or young lady."
+   },
+   "statements": [
+    {
+     "id": "s_sidonie_1",
+     "statement": {
+      "gesture": "She ties the seed bag shut.",
+      "text": "Félicien and I are on excellent terms. He takes my trash down. In secret, but he does."
+     },
+     "pieces": [
+      "message:m14_regretter",
+      "note:n14_sidonie",
+      "note:n14_brouillons"
+     ],
+     "reaction": {
+      "gesture": "The knot comes undone.",
+      "text": "It was him... And I accused him of starting the rumor! He was going to own up at the meeting? With gloves on? Oh, the fool. The dear old fool."
+     },
+     "otherwise": {
+      "gesture": "She reties the knot.",
+      "text": "Excellent. Cordial. Strictly polite."
+     },
+     "unchallenged": {
+      "gesture": "She flicks away a seed.",
+      "text": "He ties the bags very well."
+     }
+    },
+    {
+     "id": "s_sidonie_2",
+     "statement": {
+      "gesture": "She grips the armrests.",
+      "text": "You're asking me where I was? At my age? I answer to no one, except Gertrude."
+     },
+     "pieces": [
+      "message:m14_hanche",
+      "message:m14_voix_sid",
+      "photo:p14_plateau",
+      "photoInfo:p14_plateau"
+     ],
+     "reaction": {
+      "gesture": "She points to her leg, almost proud.",
+      "text": "Titanium. Since Friday. The surgeon told me not to push myself. So pushing anyone else, you can imagine."
+     },
+     "otherwise": {
+      "gesture": "She looks away.",
+      "text": "At home. Or not. That's private."
+     },
+     "unchallenged": {
+      "gesture": "She strokes the bag.",
+      "text": "The food's bad here. Pigeons wouldn't come."
+     }
+    },
+    {
+     "id": "s_sidonie_3",
+     "statement": {
+      "gesture": "She sniffs.",
+      "text": "The Poison Pen struck, that's all. Anonymous means cowardly. We all know how that ends."
+     },
+     "pieces": [
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "mail:e14_convoc",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "photo:p14_l1",
+      "photoInfo:p14_l1",
+      "photo:p14_l3",
+      "photoInfo:p14_l3",
+      "photo:p14_l4",
+      "photoInfo:p14_l4",
+      "message:m14_degres"
+     ],
+     "reaction": {
+      "gesture": "She puts on her glasses, reads, takes them off.",
+      "text": "\"Stairwell B.\" Forty years I've lived there, and I never knew it had a letter. No neighbor wrote that."
+     },
+     "otherwise": {
+      "gesture": "She lifts her chin.",
+      "text": "A coward. With a nice style, I'll admit."
+     },
+     "unchallenged": {
+      "gesture": "She narrows her eyes.",
+      "text": "He was right about the students. They're skinny."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She signals to the nurse.",
+    "text": "My nephew is a lawyer. He's afraid of pigeons. He'll come anyway."
+   },
+   "closing": {
+    "gesture": "The wheelchair stops in the doorway.",
+    "text": "Tell me what floor Félicien's on. Second? That's on the way."
+   },
+   "afterwards": {
+    "full": "Sidonie Grandjean told everything, then had herself wheeled to the second floor. She stayed there for four days, knitting.",
+    "partial": "Sidonie Grandjean talked about her hip. About Félicien, she only said he tied the bags well.",
+    "silent": "Sidonie Grandjean stopped answering. She left some seed on the table."
+   }
+  },
+  {
+   "suspect": "s_sofiane",
+   "opening": {
+    "gesture": "He's holding a trumpet case on his lap with both arms.",
+    "text": "I haven't slept. I played all night without blowing into it. Go on, ask me."
+   },
+   "statements": [
+    {
+     "id": "s_sofiane_1",
+     "statement": {
+      "gesture": "He taps a rhythm on the case.",
+      "text": "The Poison Pen never bothered me. I'm cool with it. We're all cool in the building."
+     },
+     "pieces": [
+      "message:m14_avaler",
+      "photo:p14_l1",
+      "photoInfo:p14_l1",
+      "note:n14_brouillons",
+      "note:n14_pourquoi"
+     ],
+     "reaction": {
+      "gesture": "The rhythm stops.",
+      "text": "It's FÉLICIEN? He came to listen to me on Fridays! He wrote that I played out of tune, and then he came up and clapped... That's the nicest thing anyone's ever done for me."
+     },
+     "otherwise": {
+      "gesture": "He starts again, faster.",
+      "text": "Super cool. Criticism helps you grow."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his fingers.",
+      "text": "I put a sock in it now. After 22:00."
+     }
+    },
+    {
+     "id": "s_sofiane_2",
+     "statement": {
+      "gesture": "He hugs the case.",
+      "text": "On Saturday night I was on the road. We artists move around, we don't count the hours."
+     },
+     "pieces": [
+      "photo:p14_concert",
+      "photoInfo:p14_concert",
+      "message:m14_dole"
+     ],
+     "reaction": {
+      "gesture": "He laughs, red-eyed.",
+      "text": "Dole! Fame at last! There were forty of us, counting the bartender. I hit a bad note in the second bar. Everyone remembers it, sadly."
+     },
+     "otherwise": {
+      "gesture": "He waves vaguely.",
+      "text": "That way. South."
+     },
+     "unchallenged": {
+      "gesture": "He rests his chin on the case.",
+      "text": "Félicien was going to come. He had a cake thing."
+     }
+    },
+    {
+     "id": "s_sofiane_3",
+     "statement": {
+      "gesture": "He shakes his head.",
+      "text": "Find the Poison Pen, and you've got your man. Whoever writes is whoever pushes. It's logical."
+     },
+     "pieces": [
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "photo:p14_l3",
+      "photoInfo:p14_l3",
+      "photo:p14_l4",
+      "photoInfo:p14_l4",
+      "message:m14_cles",
+      "message:m14_porte",
+      "mail:e14_convoc",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "message:m14_code2"
+     ],
+     "reaction": {
+      "gesture": "He hums, then stops.",
+      "text": "Wait. This one doesn't have the same rhythm. The others breathe, they start softly. This one shouts. It's not the same musician."
+     },
+     "otherwise": {
+      "gesture": "He slaps the case.",
+      "text": "Logical. Airtight."
+     },
+     "unchallenged": {
+      "gesture": "He sighs.",
+      "text": "I pictured the Poison Pen taller."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, holding the case.",
+    "text": "My drummer studied law. For a year. Should I call him? No. A real one. OK."
+   },
+   "closing": {
+    "gesture": "He opens the case, then closes it.",
+    "text": "Do they let people play in the hospital? Softly? With the sock?"
+   },
+   "afterwards": {
+    "full": "Sofiane Kaci told everything, bad note included. On Wednesday, he played in the second-floor corridor. In tune.",
+    "partial": "Sofiane Kaci talked about Dole, then changed the subject. He promised to keep using the sock.",
+    "silent": "Sofiane Kaci fell silent. He could be heard humming in the station elevator."
+   }
+  },
+  {
+   "suspect": "s_arnaud",
+   "opening": {
+    "gesture": "He has plaster in his eyebrows, and an arm he can barely lift.",
+    "text": "The shoulder's from the door. That was a solid door. Do you know if he's in pain?"
+   },
+   "statements": [
+    {
+     "id": "s_arnaud_1",
+     "statement": {
+      "gesture": "He rubs plaster off his sleeve.",
+      "text": "Nobody complains about my work. I do it cleanly. Félicien even dropped by to look."
+     },
+     "pieces": [
+      "message:m14_malfinir",
+      "message:m14_ouvrier",
+      "photo:p14_d5",
+      "photoInfo:p14_d5",
+      "call:k14_10"
+     ],
+     "reaction": {
+      "gesture": "He sits down awkwardly.",
+      "text": "I wrote to him that it would end badly. I was scared stiff. Forty thousand euros in those walls, and what if the crack was my fault? It wasn't. He came over for a drink."
+     },
+     "otherwise": {
+      "gesture": "He dusts off the table.",
+      "text": "Clean. 212 blows, but clean ones."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the plaster dust.",
+      "text": "I picked a blue for the kitchen. He liked it."
+     }
+    },
+    {
+     "id": "s_arnaud_2",
+     "statement": {
+      "gesture": "He shrugs his good shoulder.",
+      "text": "On Saturday I was fixing things. Like every Saturday. Where, when, I don't write it down."
+     },
+     "pieces": [
+      "message:m14_radiateur",
+      "message:m14_porte",
+      "calendar:cal14_gateau"
+     ],
+     "reaction": {
+      "gesture": "He looks up suddenly.",
+      "text": "Marion's radiator! I had my hand inside it when we heard the fall. We came down three floors without touching the steps. Ask the kid, he was timing us."
+     },
+     "otherwise": {
+      "gesture": "He scratches at a stain.",
+      "text": "Just fixing things."
+     },
+     "unchallenged": {
+      "gesture": "He blows on his fingers.",
+      "text": "It still leaks, actually."
+     }
+    },
+    {
+     "id": "s_arnaud_3",
+     "statement": {
+      "gesture": "He points at the ceiling.",
+      "text": "Everyone goes down to that cellar. Bikes, trash. Anyone could have been waiting for him."
+     },
+     "pieces": [
+      "message:m14_cles",
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "mail:e14_jacquot",
+      "mail:e14_out",
+      "photo:p14_fissure",
+      "photoInfo:p14_fissure",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "mail:e14_convoc",
+      "message:m14_code2"
+     ],
+     "reaction": {
+      "gesture": "He counts on two fingers, and stops there.",
+      "text": "No. Not since Monday. New lock. I asked for a key for my bike, and was told there were only two. So I put the bike in the bathtub."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Anyone. It's a free-for-all."
+     },
+     "unchallenged": {
+      "gesture": "He rubs his shoulder.",
+      "text": "I'll make them a new door. In oak."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, a white cloud trailing him.",
+    "text": "I've got a lawyer, for the estimates. He'll be glad of the change."
+   },
+   "closing": {
+    "gesture": "He leaves white footprints all the way to the door.",
+    "text": "Tell him I propped up the cellar last night. With what I had. It'll hold till Monday."
+   },
+   "afterwards": {
+    "full": "Arnaud Vannier told everything, then went back to hold up the wall. The new door is oak. It has six keys.",
+    "partial": "Arnaud Vannier talked about walls, and a little about fear. He fixed the office door handle on his way out.",
+    "silent": "Arnaud Vannier stopped talking. He left a white handprint on the table."
+   }
+  },
+  {
+   "suspect": "s_laurence",
+   "opening": {
+    "gesture": "She lines up a pen and a folder along the edge of the table.",
+    "text": "I asked for a complaint to be filed about those letters. If people had listened, we wouldn't be here. What can I do for you?"
+   },
+   "statements": [
+    {
+     "id": "s_laurence_1",
+     "statement": {
+      "gesture": "She straightens the pen.",
+      "text": "On Saturday I was in Vesoul. My mother makes a stew. I only heard about the accident that evening, in the group."
+     },
+     "pieces": [
+      "message:m14_code1",
+      "message:m14_code2",
+      "message:m14_vesoul",
+      "message:m14_porte",
+      "message:m14_cles"
+     ],
+     "reaction": {
+      "gesture": "The pen rolls away, and she lets it fall.",
+      "text": "That code... I'm the one who had the intercom installed. For security. It sends everything to the residents. That was my idea."
+     },
+     "otherwise": {
+      "gesture": "She writes something down.",
+      "text": "Vesoul. Fifty kilometers. A very good stew."
+     },
+     "unchallenged": {
+      "gesture": "She lines up a sheet of paper.",
+      "text": "My mother always asks if I'm eating."
+     }
+    },
+    {
+     "id": "s_laurence_2",
+     "statement": {
+      "gesture": "She opens her hands.",
+      "text": "That letter is from the Poison Pen, it's signed. I have them all in a binder. The tone is exactly the same."
+     },
+     "pieces": [
+      "photo:p14_derniere",
+      "photoInfo:p14_derniere",
+      "mail:e14_convoc",
+      "photo:p14_d2",
+      "photoInfo:p14_d2",
+      "note:n14_brouillons",
+      "message:m14_avance",
+      "message:m14_pasencore",
+      "message:m14_degres"
+     ],
+     "reaction": {
+      "gesture": "She rereads it, her lips moving.",
+      "text": "The temperature... I never noticed the temperature. It was him? I wrote to him, pretending to be him?"
+     },
+     "otherwise": {
+      "gesture": "She closes the folder.",
+      "text": "The same. I'm quite a good reader."
+     },
+     "unchallenged": {
+      "gesture": "She taps the edge.",
+      "text": "Letters on a wall, in 2027. Honestly."
+     }
+    },
+    {
+     "id": "s_laurence_3",
+     "statement": {
+      "gesture": "She speaks evenly.",
+      "text": "Stairwell B is being monitored. There's nothing urgent, I've written that to every resident."
+     },
+     "pieces": [
+      "mail:e14_jacquot",
+      "mail:e14_out",
+      "message:m14_lundi",
+      "photo:p14_fissure",
+      "photoInfo:p14_fissure",
+      "note:n14_fissure",
+      "calendar:cal14_mairie",
+      "mail:e14_mairie",
+      "photo:p14_d8",
+      "photoInfo:p14_d8"
+     ],
+     "reaction": {
+      "gesture": "She pushes the folder away.",
+      "text": "Thirty thousand euros per household. There's a single mother on the third floor. I put the report away one Monday, to find a solution. And then there were other Mondays."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "An information update. Five minutes, on December 9."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the wall.",
+      "text": "Every wall has cracks. Look at yours."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She puts her things away in order.",
+    "text": "I know the procedure. I won't say anything more without counsel. I can put that in writing, if you like."
+   },
+   "closing": {
+    "gesture": "She stops, a key in her hand.",
+    "text": "Here. This is the second one. I locked it behind me. I always lock up behind me."
+   },
+   "afterwards": {
+    "full": "After the verdict, Laurence handed over the key, then the report, then eighteen months of silence, in that order.",
+    "partial": "After the verdict, Laurence admitted to the report. As for the stairs, she says he \"fell by himself.\"",
+    "silent": "Laurence said nothing. Her lawyer sent a letter, folded in three."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "André Mougin",
+    "text": "We delivered the 1989 letter. Josette Faivre opened the door. She said, \"He certainly took his time.\""
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "Rue des Sept-Fontaines: the staircase is saved",
+    "text": "The neighbors took turns holding up the wall. \"We didn't know each other,\" says one of them. \"Now we do.\""
+   },
+   {
+    "kind": "message",
+    "from": "Marion Thévenet",
+    "text": "He's writing letters again. Signed, this time. Oscar delivers them."
+   },
+   {
+    "kind": "message",
+    "from": "Félicien Courbet",
+    "text": "It is 21 degrees in the staircase. One thanks you. I thank you."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "The fake letter at number 14",
+    "text": "Not a word from the person charged. The real Poison Pen, meanwhile, has seventeen dinner invitations."
+   },
+   {
+    "kind": "message",
+    "from": "Sidonie Grandjean",
+    "text": "He opened his eyes and asked me how Gertrude was. He's a good man."
+   },
+   {
+    "kind": "message",
+    "from": "Bernard Jacquot",
+    "text": "The wall's been shored up. Eighteen months and three days. I framed the receipt."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "Poison Pen case: wrong trail",
+    "text": "\"You're looking for whoever writes, look for whoever copied,\" says a former mailman."
+   },
+   {
+    "kind": "message",
+    "from": "André Mougin",
+    "text": "That was the wrong address. It happens. You go back to the depot and reread the envelope."
+   },
+   {
+    "kind": "message",
+    "from": "Marion Thévenet",
+    "text": "We heard it creak again last night. Oscar's staying at his grandmother's."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Besançon police station",
+    "text": "The parcel of seed was delivered to us. We fed the pigeons. Only one of them thanked us."
+   },
+   {
+    "kind": "message",
+    "from": "André Mougin",
+    "text": "I've got my cap on, and no one to deliver the letter with."
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Bisontin",
+    "title": "Who is the Poison Pen of rue des Sept-Fontaines?",
+    "text": "The building is blaming everyone. The lobby is empty, the four thumbtacks are still there."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_014_ok",
+   "text": "It's Lacaze. I got a letter this morning. \"It is twenty degrees in the police station.\" I had it framed."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_014_ko",
+   "text": "It's Lacaze. The whole building's giving me dirty looks. We must have skipped a line. Shall we reread? Slowly."
+  }
+ }
+}

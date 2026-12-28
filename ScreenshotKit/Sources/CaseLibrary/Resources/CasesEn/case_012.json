@@ -1,0 +1,2400 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "FAILURE TO ASSIST",
+  "city": "Luchon",
+  "place": "Palombe Refuge",
+  "subject": "Gaspard Etcheverry",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 38,
+  "subjectContact": "me",
+  "lastContact": "2027-11-26 19:26",
+  "latitude": 42.735,
+  "longitude": 0.56
+ },
+ "schemaVersion": 1,
+ "id": "case_012",
+ "number": 12,
+ "title": "STORM MODE",
+ "tagline": "In the mountains, you never turn off the lamp.",
+ "synopsis": [
+  "Friday, November 26, above Luchon. At 18:30, Gaspard Etcheverry, 38, keeper of the Palombe refuge, goes out into the storm: someone may have screamed near the stream.",
+  "To get back, he has only one landmark, the big lamp on the roof. Around 19:00, it goes out. He was found at dawn, a hundred meters from the door.",
+  "He's alive, just barely. The people at the refuge all say the same thing: \"Phones were dead. We got nothing.\" His own, held tight against him, was still working."
+ ],
+ "objective": "Find out who turned off the lamp.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_012_lacaze",
+  "text": "It's Lacaze. I climbed up to the refuge. A two-hour hike, I thought I'd die three times. Up there, they all have the same line: dead battery. Funny thing, a battery. It can't lie. Look at the numbers."
+ },
+ "opening": {
+  "message": "m12_soeur_app"
+ },
+ "relative": {
+  "name": "Maïté Etcheverry",
+  "relation": "Gaspard's sister",
+  "contact": "maite",
+  "afterSeconds": 45,
+  "intro": "It's Maïté. He's under three blankets and one of my socks. There were three people at that refuge, and nobody saw a thing. Nobody. Come on.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "People keep bringing up Bastien. He's the one who sent him outside. Was he lying about the scream?",
+    "accepts": [
+     "message:m12_deux",
+     "photo:p12_deux",
+     "photoInfo:p12_deux",
+     "message:m12_cri",
+     "message:m12_dalida",
+     "note:n12_bastien",
+     "mail:e12_fede"
+    ],
+    "reaction": "A ewe. Dalida. My brother nearly died for a ewe who can't sing.",
+    "otherwise": "I mean Bastien. The scream, or his phone."
+   },
+   {
+    "id": "rq2",
+    "text": "That lamp hasn't failed in six years. How did it go out?",
+    "accepts": [
+     "message:m12_regle",
+     "photo:p12_affiche",
+     "photoInfo:p12_affiche",
+     "message:m12_station1",
+     "note:n12_tempete",
+     "mail:e12_lampe"
+    ],
+    "reaction": "Unplugged. To charge a phone. Tell me I'm reading that wrong.",
+    "otherwise": "Look into the outlet. He never stopped talking about that outlet."
+   },
+   {
+    "id": "rq3",
+    "text": "Somebody had battery at 19:00. You need some, to not answer.",
+    "accepts": [
+     "photo:p12_quatre",
+     "photoInfo:p12_quatre",
+     "photo:p12_quarante",
+     "photoInfo:p12_quarante",
+     "message:m12_quatre",
+     "message:m12_efface"
+    ],
+    "reaction": "4 %, then 41. A battery doesn't climb by itself. Not even at altitude.",
+    "otherwise": "Compare the screenshots. The time, and the little number at the top."
+   },
+   {
+    "id": "rq4",
+    "text": "What about the others? The engineer, and Ambre. Gaspard talked to me about both, differently.",
+    "accepts": [
+     "message:m12_reunion",
+     "photo:p12_reunion",
+     "photoInfo:p12_reunion",
+     "mail:e12_crr",
+     "message:m12_chasse",
+     "track:t12_ambre",
+     "photo:p12_chasse",
+     "photoInfo:p12_chasse"
+    ],
+    "reaction": "OK. One was talking to thin air, the other was serving coffee. Crossing them off.",
+    "otherwise": "Where were they on Friday at seven?"
+   },
+   {
+    "id": "rq5",
+    "text": "He told me, \"On Monday I'm going to hurt someone's feelings.\" What was happening on Monday?",
+    "accepts": [
+     "message:m12_41",
+     "message:m12_montre",
+     "photo:p12_montre",
+     "photoInfo:p12_montre",
+     "mail:e12_course",
+     "message:m12_lundi",
+     "note:n12_trace"
+    ],
+    "reaction": "A mountain race by shuttle. And he was worried about hurting feelings.",
+    "otherwise": "Monday. He had a meeting, he was preparing a document."
+   }
+  ],
+  "closing": "He opened his eyes. He looked at the hospital lamp and said, \"That one works.\" I laughed so hard they threw me out."
+ },
+ "firstLead": "Every screenshot shows a time and a battery level. Compare them with what people say.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-11-27 11:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_gaspard",
+   "label": "Gaspard's phone",
+   "model": "Terrain X4",
+   "wallpaper": "ice",
+   "batteryPercent": 22,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Gaspard Etcheverry",
+     "phone": "+33 6 61 35 85 68",
+     "relation": "Me",
+     "avatarHue": 0.58,
+     "email": "gaspard@refuge-palombe.fr",
+     "birthday": "14/01/1989",
+     "isOwner": true
+    },
+    {
+     "id": "maite",
+     "name": "Maïté Etcheverry",
+     "phone": "+33 6 86 45 19 49",
+     "relation": "My sister, in Luchon",
+     "avatarHue": 0.92
+    },
+    {
+     "id": "bastien12",
+     "name": "Bastien Loubet",
+     "phone": "+33 6 02 48 62 36",
+     "relation": "Assistant keeper",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "victor12",
+     "name": "Victor Lanusse",
+     "phone": "+33 6 83 59 89 77",
+     "relation": "Trail runner, \"41,000 followers\"",
+     "avatarHue": 0.08
+    },
+    {
+     "id": "nadege12",
+     "name": "Nadège Carrère",
+     "phone": "+33 6 30 72 01 85",
+     "relation": "Engineer, cable car project",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "ambre",
+     "name": "Ambre Sallaberry",
+     "phone": "+33 6 80 19 57 48",
+     "relation": "Doctor in Luchon. My ex",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "peio",
+     "name": "Peio Harriet",
+     "phone": "+33 6 21 44 27 08",
+     "relation": "Mountain rescue",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "station12",
+     "name": "Palombe Station",
+     "phone": "+33 6 74 26 10 66",
+     "relation": "The refuge's control box",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "meteo12",
+     "name": "Mountain Weather",
+     "phone": "+33 6 88 44 88 52",
+     "relation": "",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "helico",
+     "name": "Heli Supplies",
+     "phone": "+33 6 12 03 08 85",
+     "relation": "Supplies",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "marinette",
+     "name": "Marinette Pujol",
+     "phone": "+33 6 66 29 12 55",
+     "relation": "Shepherd",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "federation",
+     "name": "Refuge Federation",
+     "phone": "+33 6 57 15 85 55",
+     "relation": "",
+     "avatarHue": 0.65
+    },
+    {
+     "id": "chrono",
+     "name": "Chrono-Crêtes",
+     "phone": "+33 6 18 70 41 80",
+     "relation": "The September race",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "aita",
+     "name": "Aita",
+     "phone": "+33 6 72 21 90 07",
+     "relation": "My father",
+     "avatarHue": 0.35
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c12_refuge",
+     "participants": [
+      "bastien12",
+      "victor12",
+      "nadege12"
+     ],
+     "title": "Refuge, tonight 🏔️",
+     "messages": [
+      {
+       "id": "m12_refuge_01",
+       "from": "me",
+       "at": "2027-11-26 14:20",
+       "text": "Welcome to the Palombe! This group is for one thing: if someone goes outside, they say so here."
+      },
+      {
+       "id": "m12_refuge_02",
+       "from": "bastien12",
+       "at": "2027-11-26 14:22",
+       "text": "And to find out who finished the cheese"
+      },
+      {
+       "id": "m12_regle",
+       "from": "me",
+       "at": "2027-11-26 15:31",
+       "text": "Storm due at 17:00. We're switching to STORM MODE: no more power in the rooms. Only one outlet works, in the entrance. It's for the roof lamp. NOBODY TOUCHES IT."
+      },
+      {
+       "id": "m12_refuge_04",
+       "from": "nadege12",
+       "at": "2027-11-26 15:33",
+       "text": "What about charging a phone?"
+      },
+      {
+       "id": "m12_refuge_05",
+       "from": "me",
+       "at": "2027-11-26 15:34",
+       "text": "We read a book. There are three. One is about cows."
+      },
+      {
+       "id": "m12_quatre",
+       "from": "victor12",
+       "at": "2027-11-26 16:02",
+       "text": "Guys, 4 %, say goodbye to civilization 😭",
+       "photo": "p12_quatre"
+      },
+      {
+       "id": "m12_refuge_07",
+       "from": "nadege12",
+       "at": "2027-11-26 17:12",
+       "text": "I found the book about cows. It's excellent."
+      },
+      {
+       "id": "m12_deux",
+       "from": "bastien12",
+       "at": "2027-11-26 17:55",
+       "text": "2 %. Just saying. Soup at 19:00",
+       "photo": "p12_deux"
+      },
+      {
+       "id": "m12_refuge_09",
+       "from": "me",
+       "at": "2027-11-26 18:31",
+       "text": "Going out to check the stream. Bastien heard a scream. Back in half an hour. Keep an eye on the lamp."
+      },
+      {
+       "id": "m12_refuge_10",
+       "from": "me",
+       "at": "2027-11-26 19:04",
+       "text": "Is the lamp off??"
+      },
+      {
+       "id": "m12_appel1",
+       "from": "me",
+       "at": "2027-11-26 19:09",
+       "text": "Turn the lamp back on please. I can't see anything."
+      },
+      {
+       "id": "m12_appel2",
+       "from": "me",
+       "at": "2027-11-26 19:16",
+       "text": "I'm on the ridge or below it I don't know. Turn it on"
+      },
+      {
+       "id": "m12_efface",
+       "from": "victor12",
+       "at": "2027-11-26 19:18",
+       "text": "shit wait ill plug it b",
+       "deletedAt": "2027-11-26 19:19"
+      },
+      {
+       "id": "m12_refuge_14",
+       "from": "me",
+       "at": "2027-11-26 19:26",
+       "text": "anyone"
+      },
+      {
+       "id": "m12_refuge_15",
+       "from": "bastien12",
+       "at": "2027-11-27 06:22",
+       "text": "GASPARD"
+      },
+      {
+       "id": "m12_refuge_16",
+       "from": "bastien12",
+       "at": "2027-11-27 06:24",
+       "text": "WE'RE LOOKING FOR YOU. THE LAMP IS ON. COME TOWARD THE LAMP"
+      }
+     ]
+    },
+    {
+     "id": "c12_victor",
+     "participants": [
+      "victor12"
+     ],
+     "messages": [
+      {
+       "id": "m12_victor_01",
+       "from": "victor12",
+       "at": "2027-11-10 19:40",
+       "text": "Hey Gaspard! I'm coming back up on the 26th to shoot a video at the refuge, storm and all. Insane vibes"
+      },
+      {
+       "id": "m12_victor_02",
+       "from": "me",
+       "at": "2027-11-10 20:05",
+       "text": "You'll pay for the night like everyone else?"
+      },
+      {
+       "id": "m12_victor_03",
+       "from": "victor12",
+       "at": "2027-11-10 20:06",
+       "text": "I'll give you exposure"
+      },
+      {
+       "id": "m12_victor_04",
+       "from": "me",
+       "at": "2027-11-10 20:09",
+       "text": "Exposure is 42 euros. Breakfast included."
+      },
+      {
+       "id": "m12_41",
+       "from": "me",
+       "at": "2027-11-24 21:15",
+       "text": "I looked at your September track. At 7:52 you're doing 41 km/h on the ridge. That's the speed of the mountain shuttle, Victor."
+      },
+      {
+       "id": "m12_montre",
+       "from": "victor12",
+       "at": "2027-11-24 21:22",
+       "text": "The watch glitched. It happens to everyone. You're not going to make a thing of it"
+      },
+      {
+       "id": "m12_victor_07",
+       "from": "me",
+       "at": "2027-11-24 21:30",
+       "text": "The guy who came second cried in my kitchen. I'm seeing the federation on Monday."
+      },
+      {
+       "id": "m12_victor_08",
+       "from": "victor12",
+       "at": "2027-11-26 10:12",
+       "text": "Talk about it tonight at the refuge? Relaxed, man to man"
+      },
+      {
+       "id": "m12_victor_09",
+       "from": "me",
+       "at": "2027-11-26 10:20",
+       "text": "We'll talk over soup."
+      },
+      {
+       "id": "m12_mort",
+       "from": "victor12",
+       "at": "2027-11-27 08:41",
+       "text": "Stay strong brother 🙏 My phone had been dead since 16:00, I never saw a thing. I feel terrible",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_bastien",
+     "participants": [
+      "bastien12"
+     ],
+     "messages": [
+      {
+       "id": "m12_bastien_01",
+       "from": "bastien12",
+       "at": "2027-11-02 08:10",
+       "text": "The stove's smoking. So am I. We get along"
+      },
+      {
+       "id": "m12_place",
+       "from": "bastien12",
+       "at": "2027-11-14 19:22",
+       "text": "You promised me the keeper's job for next year. And I find out from the federation that you're staying. Thanks"
+      },
+      {
+       "id": "m12_bastien_03",
+       "from": "me",
+       "at": "2027-11-14 19:50",
+       "text": "Let's talk when you come down. I changed my mind, not my friend."
+      },
+      {
+       "id": "m12_neige",
+       "from": "bastien12",
+       "at": "2027-11-14 19:52",
+       "text": "One day you'll find yourself all alone up there, and don't bother calling me"
+      },
+      {
+       "id": "m12_bastien_05",
+       "from": "bastien12",
+       "at": "2027-11-19 07:05",
+       "text": "I fixed the sled. It goes way too fast"
+      },
+      {
+       "id": "m12_cri",
+       "from": "bastien12",
+       "at": "2027-11-26 18:21",
+       "text": "Someone's screaming by the stream!! I heard it twice. Should we go?"
+      },
+      {
+       "id": "m12_bastien_07",
+       "from": "me",
+       "at": "2027-11-26 18:24",
+       "text": "I'll go. You look after the soup and the guests."
+      }
+     ]
+    },
+    {
+     "id": "c12_nadege",
+     "participants": [
+      "nadege12"
+     ],
+     "messages": [
+      {
+       "id": "m12_nadege_01",
+       "from": "nadege12",
+       "at": "2027-11-08 09:15",
+       "text": "Hello, I need to finish my measurements before winter. Do you have a bed on the 26th?"
+      },
+      {
+       "id": "m12_nadege_02",
+       "from": "me",
+       "at": "2027-11-08 09:40",
+       "text": "I have a bed. I don't have a cable car."
+      },
+      {
+       "id": "m12_eteindre",
+       "from": "nadege12",
+       "at": "2027-11-08 09:43",
+       "text": "Someday somebody will have to turn that lamp of yours off. People don't hike anymore, Mr. Etcheverry."
+      },
+      {
+       "id": "m12_nadege_04",
+       "from": "me",
+       "at": "2027-11-08 09:52",
+       "text": "I'm saving you the top bunk. It creaks."
+      },
+      {
+       "id": "m12_reunion",
+       "from": "nadege12",
+       "at": "2027-11-27 09:12",
+       "text": "I feel awful. I was in a meeting in the storeroom, door closed, headphones on. I didn't know you were outside. I'm sorry.",
+       "photo": "p12_reunion",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_ambre",
+     "participants": [
+      "ambre"
+     ],
+     "messages": [
+      {
+       "id": "m12_ambre_01",
+       "from": "ambre",
+       "at": "2027-11-18 20:44",
+       "text": "You're coughing on the phone"
+      },
+      {
+       "id": "m12_ambre_02",
+       "from": "me",
+       "at": "2027-11-18 20:45",
+       "text": "It's the stove."
+      },
+      {
+       "id": "m12_ambre_03",
+       "from": "ambre",
+       "at": "2027-11-18 20:46",
+       "text": "It's you"
+      },
+      {
+       "id": "m12_compte",
+       "from": "ambre",
+       "at": "2027-11-25 13:02",
+       "text": "They're forecasting 110 km/h winds. If you go out in that to play hero again, don't count on me to stitch you up anymore."
+      },
+      {
+       "id": "m12_ambre_05",
+       "from": "me",
+       "at": "2027-11-25 13:20",
+       "text": "I never go out."
+      },
+      {
+       "id": "m12_ambre_06",
+       "from": "ambre",
+       "at": "2027-11-25 13:21",
+       "text": "Liar."
+      },
+      {
+       "id": "m12_chasse",
+       "from": "ambre",
+       "at": "2027-11-26 17:40",
+       "text": "The snowplow got stuck outside my office. I offered the driver a coffee, he had six",
+       "photo": "p12_chasse"
+      },
+      {
+       "id": "m12_ambre_08",
+       "from": "ambre",
+       "at": "2027-11-26 20:50",
+       "text": "You're not answering. It's almost nine. Gaspard?",
+       "unread": true
+      },
+      {
+       "id": "m12_secours",
+       "from": "ambre",
+       "at": "2027-11-26 21:06",
+       "text": "I called Peio. Too bad if you're asleep and make fun of me for ten years.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_peio",
+     "participants": [
+      "peio"
+     ],
+     "messages": [
+      {
+       "id": "m12_peio_01",
+       "from": "peio",
+       "at": "2027-11-21 17:30",
+       "text": "Drill on Sunday? We bury you in the snow and the dog looks for you"
+      },
+      {
+       "id": "m12_peio_02",
+       "from": "me",
+       "at": "2027-11-21 17:41",
+       "text": "Why am I always the one getting buried?"
+      },
+      {
+       "id": "m12_peio_03",
+       "from": "peio",
+       "at": "2027-11-21 17:42",
+       "text": "You scream well"
+      },
+      {
+       "id": "m12_peio_04",
+       "from": "peio",
+       "at": "2027-11-26 21:15",
+       "text": "Six of us at the bridge, the road's blocked. We're coming up as soon as it eases. Hang on, big guy",
+       "unread": true
+      },
+      {
+       "id": "m12_peio_05",
+       "from": "peio",
+       "at": "2027-11-27 06:40",
+       "text": "Praline found you. She won't let go of your hand",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_station",
+     "participants": [
+      "station12"
+     ],
+     "messages": [
+      {
+       "id": "m12_station_01",
+       "from": "station12",
+       "at": "2027-11-25 06:00",
+       "text": "Report: batteries 88 %. Roof lamp: OK. Wind 40 km/h."
+      },
+      {
+       "id": "m12_station_02",
+       "from": "station12",
+       "at": "2027-11-26 06:00",
+       "text": "Report: batteries 81 %. Roof lamp: OK. Wind 55 km/h."
+      },
+      {
+       "id": "m12_station_03",
+       "from": "station12",
+       "at": "2027-11-26 15:30",
+       "text": "STORM MODE on. Entrance outlet only. Roof lamp: ON."
+      },
+      {
+       "id": "m12_station1",
+       "from": "station12",
+       "at": "2027-11-26 18:52",
+       "text": "Entrance outlet: lamp UNPLUGGED. New device detected: charger, 45 W."
+      },
+      {
+       "id": "m12_station2",
+       "from": "station12",
+       "at": "2027-11-26 19:58",
+       "text": "Entrance outlet: charger removed. Nothing plugged in."
+      },
+      {
+       "id": "m12_station3",
+       "from": "station12",
+       "at": "2027-11-27 05:47",
+       "text": "Entrance outlet: lamp PLUGGED BACK IN."
+      }
+     ]
+    },
+    {
+     "id": "c12_maite",
+     "participants": [
+      "maite"
+     ],
+     "messages": [
+      {
+       "id": "m12_maite_01",
+       "from": "maite",
+       "at": "2027-11-22 12:10",
+       "text": "Dad told the whole market again that you live with a goat"
+      },
+      {
+       "id": "m12_maite_02",
+       "from": "me",
+       "at": "2027-11-22 12:15",
+       "text": "She's just visiting."
+      },
+      {
+       "id": "m12_maite_03",
+       "from": "maite",
+       "at": "2027-11-22 12:16",
+       "text": "She has a BOWL WITH HER NAME ON IT"
+      },
+      {
+       "id": "m12_maite_04",
+       "from": "maite",
+       "at": "2027-11-25 19:30",
+       "text": "You're coming down for Christmas. That's not a question"
+      },
+      {
+       "id": "m12_maite_05",
+       "from": "me",
+       "at": "2027-11-25 19:44",
+       "text": "With the goat?"
+      },
+      {
+       "id": "m12_maite_06",
+       "from": "maite",
+       "at": "2027-11-25 19:45",
+       "text": "With the goat."
+      },
+      {
+       "id": "m12_voix",
+       "from": "maite",
+       "at": "2027-11-27 07:20",
+       "text": "Gaspard, it's Maïté. I'm in the helicopter with you, they're letting me hold your foot. It's freezing, your foot. I put my sock on it. You'll give it back, right? You'll give it back.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_012_maite",
+        "tone": "elle parle fort pour ne pas pleurer"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_marinette",
+     "participants": [
+      "marinette"
+     ],
+     "messages": [
+      {
+       "id": "m12_marinette_01",
+       "from": "marinette",
+       "at": "2027-11-20 08:00",
+       "text": "One of my ewes is missing. If you see her, she's called Dalida"
+      },
+      {
+       "id": "m12_marinette_02",
+       "from": "me",
+       "at": "2027-11-20 08:12",
+       "text": "How will I recognize her?"
+      },
+      {
+       "id": "m12_marinette_03",
+       "from": "marinette",
+       "at": "2027-11-20 08:13",
+       "text": "She screams like a woman"
+      },
+      {
+       "id": "m12_dalida",
+       "from": "marinette",
+       "at": "2027-11-27 08:55",
+       "text": "We found Dalida by the stream, alive. She's the one who was screaming last night. I'm sorry, sweetheart. I'm so sorry",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_aita",
+     "participants": [
+      "aita"
+     ],
+     "messages": [
+      {
+       "id": "m12_aita_01",
+       "from": "aita",
+       "at": "2027-11-23 18:00",
+       "text": "It's raining here. How about up there?"
+      },
+      {
+       "id": "m12_aita_02",
+       "from": "me",
+       "at": "2027-11-23 18:20",
+       "text": "It's snowing, Aita."
+      },
+      {
+       "id": "m12_aita_03",
+       "from": "aita",
+       "at": "2027-11-23 18:21",
+       "text": "That's just rain with a degree."
+      },
+      {
+       "id": "m12_soeur_app",
+       "from": "aita",
+       "at": "2027-11-27 09:50",
+       "text": "Son. I fed the goat. She's asking for you",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c12_federation",
+     "participants": [
+      "federation"
+     ],
+     "messages": [
+      {
+       "id": "m12_federation_01",
+       "from": "federation",
+       "at": "2027-11-12 11:00",
+       "text": "Hello Gaspard, your contract as keeper has been renewed for three years. Congratulations!"
+      },
+      {
+       "id": "m12_federation_02",
+       "from": "me",
+       "at": "2027-11-12 11:30",
+       "text": "Thank you. There's someone I need to tell before word gets out."
+      },
+      {
+       "id": "m12_lundi",
+       "from": "federation",
+       "at": "2027-11-25 09:00",
+       "text": "Meeting confirmed for Monday the 29th at 10:00, with the race jury. Bring the track."
+      }
+     ]
+    },
+    {
+     "id": "c12_meteo",
+     "participants": [
+      "meteo12"
+     ],
+     "messages": [
+      {
+       "id": "m12_meteo_01",
+       "from": "meteo12",
+       "at": "2027-11-26 07:00",
+       "text": "ORANGE ALERT: snow and wind, 17:00 to 05:00. Gusts of 110 km/h above 2,000 m."
+      },
+      {
+       "id": "m12_meteo_02",
+       "from": "meteo12",
+       "at": "2027-11-26 18:00",
+       "text": "Storm in progress. Stay indoors."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k12_05",
+     "contact": "federation",
+     "direction": "incoming",
+     "at": "2027-11-12 10:50",
+     "durationSeconds": 410
+    },
+    {
+     "id": "k12_04",
+     "contact": "bastien12",
+     "direction": "missed",
+     "at": "2027-11-14 19:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12_02",
+     "contact": "ambre",
+     "direction": "incoming",
+     "at": "2027-11-18 20:47",
+     "durationSeconds": 1320
+    },
+    {
+     "id": "k12_03",
+     "contact": "helico",
+     "direction": "outgoing",
+     "at": "2027-11-19 08:30",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k12_08",
+     "contact": "marinette",
+     "direction": "incoming",
+     "at": "2027-11-20 08:15",
+     "durationSeconds": 70
+    },
+    {
+     "id": "k12_01",
+     "contact": "maite",
+     "direction": "incoming",
+     "at": "2027-11-22 12:20",
+     "durationSeconds": 640
+    },
+    {
+     "id": "k12_07",
+     "contact": "aita",
+     "direction": "incoming",
+     "at": "2027-11-23 18:25",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k12_06",
+     "contact": "victor12",
+     "direction": "incoming",
+     "at": "2027-11-24 21:35",
+     "durationSeconds": 260
+    },
+    {
+     "id": "k12_09",
+     "contact": "bastien12",
+     "direction": "outgoing",
+     "at": "2027-11-26 19:11",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12_10",
+     "contact": "nadege12",
+     "direction": "outgoing",
+     "at": "2027-11-26 19:13",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12_11",
+     "contact": "victor12",
+     "direction": "outgoing",
+     "at": "2027-11-26 19:14",
+     "durationSeconds": 22
+    },
+    {
+     "id": "k12_12",
+     "contact": "peio",
+     "direction": "outgoing",
+     "at": "2027-11-26 19:20",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12_13",
+     "contact": "ambre",
+     "direction": "missed",
+     "at": "2027-11-26 20:48",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12_14",
+     "contact": "peio",
+     "direction": "missed",
+     "at": "2027-11-26 21:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k12_15",
+     "contact": "maite",
+     "direction": "missed",
+     "at": "2027-11-26 21:22",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl12_refuge",
+     "name": "Palombe Refuge",
+     "kind": "home",
+     "x": 0.2,
+     "y": 0.84,
+     "latitude": 42.73,
+     "longitude": 0.56,
+     "about": "At 2,120 meters. Eight beds, a stove, a goat"
+    },
+    {
+     "id": "pl12_torrent",
+     "name": "The Glère stream",
+     "kind": "park",
+     "x": 0.28,
+     "y": 0.88,
+     "latitude": 42.7265,
+     "longitude": 0.564,
+     "about": "Fifteen minutes from the refuge, down the slope",
+     "revealedBy": [
+      "message:m12_cri",
+      "message:m12_dalida"
+     ]
+    },
+    {
+     "id": "pl12_crete",
+     "name": "Isards Ridge",
+     "kind": "road",
+     "x": 0.12,
+     "y": 0.8,
+     "latitude": 42.733,
+     "longitude": 0.5555,
+     "about": "Just above the refuge. On the left, a two-hundred-meter drop"
+    },
+    {
+     "id": "pl12_col",
+     "name": "Shuttle Pass",
+     "kind": "road",
+     "x": 0.39,
+     "y": 0.66,
+     "latitude": 42.745,
+     "longitude": 0.57,
+     "about": "In summer, a shuttle runs there every hour",
+     "revealedBy": [
+      "message:m12_41"
+     ]
+    },
+    {
+     "id": "pl12_cabinet",
+     "name": "Ambre's office, Luchon",
+     "kind": "work",
+     "x": 0.81,
+     "y": 0.12,
+     "latitude": 42.7905,
+     "longitude": 0.5925,
+     "about": "A two-hour hike and a twenty-minute drive away"
+    },
+    {
+     "id": "pl12_maite",
+     "name": "Maïté's place, Luchon",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.15,
+     "latitude": 42.788,
+     "longitude": 0.596,
+     "about": "Where Gaspard sleeps when he comes down"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t12_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t12_me_1",
+       "at": "2027-11-26 14:00",
+       "place": "pl12_refuge"
+      },
+      {
+       "id": "tp_t12_me_2",
+       "at": "2027-11-26 18:33",
+       "place": "pl12_refuge",
+       "note": "Goes out"
+      },
+      {
+       "id": "tp_t12_me_3",
+       "at": "2027-11-26 18:49",
+       "place": "pl12_torrent",
+       "note": "8-minute stop"
+      },
+      {
+       "id": "tp_t12_me_4",
+       "at": "2027-11-26 19:15",
+       "place": "pl12_crete",
+       "note": "Walks in circles for 40 min"
+      },
+      {
+       "id": "tp_t12_me_5",
+       "at": "2027-11-26 19:55",
+       "place": "pl12_refuge",
+       "note": "100 m from the door. Hasn't moved since"
+      }
+     ]
+    },
+    {
+     "id": "t12_ambre",
+     "contact": "ambre",
+     "points": [
+      {
+       "id": "tp_t12_ambre_1",
+       "at": "2027-11-26 08:50",
+       "place": "pl12_cabinet"
+      },
+      {
+       "id": "tp_t12_ambre_2",
+       "at": "2027-11-26 21:30",
+       "place": "pl12_cabinet",
+       "note": "Stayed there all day"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p12_quatre",
+     "takenAt": "2027-11-26 16:01",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot from Victor: his home screen.",
+     "details": "Top right, a red battery.",
+     "from": "victor12",
+     "receivedAt": "2027-11-26 16:02",
+     "style": "screenshot",
+     "lines": [
+      "16:01",
+      "Signal: 1 bar",
+      "Battery: 4 %"
+     ],
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p12_quarante",
+     "takenAt": "2027-11-26 19:19",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot of a post by Victor.",
+     "details": "At the very top of the screen, in small print next to the time: 41 %, and a lightning bolt. The bolt means the phone is plugged in.",
+     "from": "maite",
+     "receivedAt": "2027-11-27 08:10",
+     "style": "screenshot",
+     "lines": [
+      "VICTOR LANUSSE",
+      "\"Storm at the refuge. We're insane.\"",
+      "Video posted — 1,204 views"
+     ],
+     "device": "iPhone 16 Pro"
+    },
+    {
+     "id": "p12_deux",
+     "takenAt": "2027-11-26 17:54",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot from Bastien: an online card game.",
+     "details": "He's losing by 300 points.",
+     "from": "bastien12",
+     "receivedAt": "2027-11-26 17:55",
+     "style": "screenshot",
+     "lines": [
+      "17:54",
+      "Battery: 2 %",
+      "Signal: none"
+     ],
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p12_reunion",
+     "takenAt": "2027-11-26 19:21",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot from Nadège: a video meeting.",
+     "details": "Nine little squares, all black. Her camera is off.",
+     "from": "nadege12",
+     "receivedAt": "2027-11-27 09:12",
+     "style": "screenshot",
+     "lines": [
+      "MEETING IN PROGRESS — 51 min",
+      "Participants: 9",
+      "Battery: 58 %",
+      "\"Nadège, we can barely hear you, it's windy\""
+     ],
+     "device": "Pixel 9 Pro"
+    },
+    {
+     "id": "p12_affiche",
+     "takenAt": "2027-11-26 15:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The sign above the entrance outlet.",
+     "details": "Written in red marker. The tape is brand new.",
+     "style": "document",
+     "lines": [
+      "STORM MODE",
+      "THIS OUTLET = THE ROOF LAMP",
+      "Someone may be outside",
+      "NEVER UNPLUG"
+     ],
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_montre",
+     "takenAt": "2027-11-24 21:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the track from the September race.",
+     "details": "A red line on a map. It follows the shuttle road.",
+     "style": "screenshot",
+     "lines": [
+      "V. LANUSSE — 1st, 1 h 52",
+      "07:52 — 41 km/h",
+      "07:58 — 39 km/h",
+      "08:01 — 9 km/h"
+     ],
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_lampe",
+     "takenAt": "2027-11-24 18:05",
+     "source": "camera",
+     "scene": "snow",
+     "caption": "The refuge in the snow, the lamp lit on the roof.",
+     "details": "A very strong yellow light. Its reflection on the snow reaches all the way to the ridge.",
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_chevre",
+     "takenAt": "2027-11-22 08:10",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A white goat in a kitchen.",
+     "details": "She's eating a dish towel. Behind her, a bowl with a label.",
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_soupe",
+     "takenAt": "2027-11-26 17:30",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A big wooden table, a stove, four bowls.",
+     "details": "One bowl is already empty. A book about cows lies open.",
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_luge",
+     "takenAt": "2027-11-19 07:20",
+     "source": "received",
+     "scene": "snow",
+     "caption": "An old wooden sled, patched up.",
+     "details": "In the distance, a broken hedge in the shape of the sled.",
+     "from": "bastien12",
+     "receivedAt": "2027-11-19 07:22",
+     "place": "Palombe Refuge",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p12_chasse",
+     "takenAt": "2027-11-26 17:32",
+     "source": "received",
+     "scene": "street_night",
+     "caption": "A yellow snowplow stopped in a street.",
+     "details": "The snow is falling sideways. A hand holds a mug out the window.",
+     "from": "ambre",
+     "receivedAt": "2027-11-26 17:40",
+     "place": "Luchon",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p12_crete",
+     "takenAt": "2027-11-21 09:45",
+     "source": "camera",
+     "scene": "mountain",
+     "caption": "A snowy ridge in the sunshine.",
+     "details": "Chamois tracks. The roof of the refuge, tiny, below.",
+     "place": "Isards Ridge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_d1",
+     "takenAt": "2027-11-19 09:12",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The helicopter supply order.",
+     "details": "The word \"wine\" is crossed out.",
+     "style": "document",
+     "lines": [
+      "Flour 25 kg",
+      "Lentils 10 kg",
+      "Batteries",
+      "Cheese (hide it)"
+     ],
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_d2",
+     "takenAt": "2027-11-26 14:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The guest book.",
+     "details": "Three very different handwritings.",
+     "style": "document",
+     "lines": [
+      "November 26",
+      "N. Carrère — top bunk",
+      "V. Lanusse — \"Best refuge ever\"",
+      "B. Loubet — \"here\""
+     ],
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_d3",
+     "takenAt": "2027-11-15 20:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A child's note, pinned to the wall.",
+     "details": "With a drawing of a five-legged goat.",
+     "style": "document",
+     "lines": [
+      "\"Thank you for the pancakes",
+      "and for the lamp",
+      "I was scared\"",
+      "Lou, age 7"
+     ],
+     "place": "Palombe Refuge",
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_d4",
+     "takenAt": "2027-11-08 10:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the cable car project.",
+     "details": "Gaspard drew a mustache on the cabin.",
+     "style": "screenshot",
+     "lines": [
+      "LUCHON GRAND CABLE CAR",
+      "Opening 2030",
+      "Top station: La Palombe",
+      "\"The mountain, effortless\""
+     ],
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_d5",
+     "takenAt": "2027-11-23 07:50",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a pancake recipe.",
+     "details": "Serves forty.",
+     "style": "screenshot",
+     "lines": [
+      "Milk 5 L",
+      "Eggs 30",
+      "Rum: \"by eye\"",
+      "Let it rest"
+     ],
+     "device": "Terrain X4"
+    },
+    {
+     "id": "p12_d6",
+     "takenAt": "2027-11-17 16:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Ambre's prescription.",
+     "details": "A little mountain drawn in the margin.",
+     "style": "document",
+     "lines": [
+      "Syrup: 3 times a day",
+      "Rest",
+      "\"REST, Gaspard\"",
+      "Dr. A. Sallaberry"
+     ],
+     "place": "Luchon",
+     "device": "Terrain X4"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal12_helico",
+     "start": "2027-11-19 08:30",
+     "title": "Helicopter: supplies",
+     "location": "Palombe Refuge",
+     "notes": "Bring the goat in FIRST"
+    },
+    {
+     "id": "cal12_arrivees",
+     "start": "2027-11-26 14:00",
+     "title": "3 people for the night",
+     "location": "Palombe Refuge"
+    },
+    {
+     "id": "cal12_soupe",
+     "start": "2027-11-26 19:00",
+     "title": "Soup",
+     "notes": "Talk to Bastien. Talk to Victor. In that order"
+    },
+    {
+     "id": "cal12_jury",
+     "start": "2027-11-29 10:00",
+     "end": "2027-11-29 11:00",
+     "title": "Federation: the September race",
+     "location": "Luchon",
+     "notes": "Bring the printed track"
+    },
+    {
+     "id": "cal12_noel",
+     "start": "2027-12-24 18:00",
+     "title": "Christmas at Maïté's",
+     "location": "Luchon",
+     "notes": "With the goat"
+    },
+    {
+     "id": "cal12_ambre",
+     "start": "2027-12-04 12:30",
+     "title": "Lunch with Ambre (?)",
+     "location": "Luchon"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n12_tempete",
+     "title": "Storm mode",
+     "createdAt": "2027-10-04 10:00",
+     "modifiedAt": "2027-11-26 15:25",
+     "body": "Entrance outlet = lamp. Nothing else.\nIf it's unplugged, the roof goes dark right away.\nFrom the ridge, without the lamp, you can't tell the snow from the drop."
+    },
+    {
+     "id": "n12_bastien",
+     "title": "For Bastien",
+     "createdAt": "2027-11-13 22:00",
+     "modifiedAt": "2027-11-26 11:05",
+     "body": "There'll be two of us as keepers. Same pay, same key. The federation said yes this morning.\nTell him over soup. Pretend it's bad news."
+    },
+    {
+     "id": "n12_chevre",
+     "title": "What the goat has eaten",
+     "createdAt": "2027-09-02 19:00",
+     "modifiedAt": "2027-11-20 07:30",
+     "body": "Two dish towels. A hat. The 1998 map.\nA page of the guest book (the best one)."
+    },
+    {
+     "id": "n12_trace",
+     "title": "September race",
+     "createdAt": "2027-11-24 21:05",
+     "modifiedAt": "2027-11-24 21:40",
+     "body": "The shuttle goes over the pass at 7:50.\n41 km/h. Even me, downhill, falling, I don't do 41."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e12_crr",
+     "folder": "inbox",
+     "fromName": "Grand Téléporté",
+     "fromAddress": "reunions@grand-teleporte.fr",
+     "to": "gaspard@refuge-palombe.fr",
+     "at": "2027-11-26 20:40",
+     "subject": "Minutes of the meeting of the 26th",
+     "body": "Online public meeting, 18:30 to 20:15. Participants: 9.\n\nMs. Carrère, online from the refuge, presented her measurements from 18:40 to 19:55. The connection was poor, but it held.\n\nYou are receiving this as an opponent of the project."
+    },
+    {
+     "id": "e12_course",
+     "folder": "inbox",
+     "fromName": "Chrono-Crêtes",
+     "fromAddress": "jury@chrono-cretes.fr",
+     "to": "gaspard@refuge-palombe.fr",
+     "at": "2027-11-25 10:30",
+     "subject": "September race: your message",
+     "body": "Dear Sir,\n\nIf this track is correct, the win will be withdrawn, along with the 30,000 € contract that came with it. The jury is waiting to hear from you on Monday. Without you, there is no case.\n\nThe jury"
+    },
+    {
+     "id": "e12_fede",
+     "folder": "inbox",
+     "fromName": "Refuge Federation",
+     "fromAddress": "contact@refuges-federes.fr",
+     "to": "gaspard@refuge-palombe.fr",
+     "at": "2027-11-26 10:55",
+     "subject": "Two keepers: it's a yes",
+     "body": "Hello Gaspard,\n\nWe agree to a shared position with Mr. Loubet from January. Will you tell him yourself?"
+    },
+    {
+     "id": "e12_lampe",
+     "folder": "inbox",
+     "fromName": "Lumens & Cie",
+     "fromAddress": "sav@lumens-cie.fr",
+     "to": "gaspard@refuge-palombe.fr",
+     "at": "2027-10-12 09:00",
+     "subject": "Your roof lamp",
+     "body": "Hello,\n\nThe lamp has a ten-year warranty. It only goes out if it is unplugged."
+    },
+    {
+     "id": "e12_assoc",
+     "folder": "inbox",
+     "fromName": "Marinette Pujol",
+     "fromAddress": "marinette.pujol@laposte.net",
+     "to": "gaspard@refuge-palombe.fr",
+     "at": "2027-11-16 07:00",
+     "subject": "Cheese",
+     "body": "I'm bringing you two on Saturday. One for you, one to hide."
+    },
+    {
+     "id": "e12_out",
+     "folder": "sent",
+     "fromName": "Gaspard Etcheverry",
+     "fromAddress": "gaspard@refuge-palombe.fr",
+     "to": "jury@chrono-cretes.fr",
+     "at": "2027-11-24 21:50",
+     "subject": "A track at 41 km/h",
+     "body": "Hello,\n\nHere is the winner's track. I don't want to get anyone in trouble, but there's a runner-up who actually ran.\n\nG. Etcheverry"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b12_01",
+     "at": "2027-11-14 20:30",
+     "kind": "search",
+     "text": "how to make good news sound like bad news"
+    },
+    {
+     "id": "b12_02",
+     "at": "2027-11-20 07:35",
+     "kind": "search",
+     "text": "goat eating paper toxic"
+    },
+    {
+     "id": "b12_03",
+     "at": "2027-11-20 08:20",
+     "kind": "search",
+     "text": "ewe scream sounds like woman"
+    },
+    {
+     "id": "b12_04",
+     "at": "2027-11-24 20:55",
+     "kind": "search",
+     "text": "mountain shuttle speed"
+    },
+    {
+     "id": "b12_05",
+     "at": "2027-11-24 21:12",
+     "kind": "search",
+     "text": "top speed runner ridge"
+    },
+    {
+     "id": "b12_06",
+     "at": "2027-11-25 19:50",
+     "kind": "search",
+     "text": "christmas gift ex who is a doctor"
+    },
+    {
+     "id": "b12_07",
+     "at": "2027-11-26 07:05",
+     "kind": "search",
+     "text": "wind 110 km/h roof"
+    },
+    {
+     "id": "b12_08",
+     "at": "2027-11-19 20:10",
+     "kind": "search",
+     "text": "fix a hedge"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv12_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Bastien Loubet",
+     "body": "i only got it charged this morning. i read all your messages at once. all of them. i can't read them again",
+     "level": "normal",
+     "conversation": "c12_bastien",
+     "message": {
+      "id": "m_lv12_1",
+      "from": "bastien12",
+      "at": "2027-11-27 11:30",
+      "text": "i only got it charged this morning. i read all your messages at once. all of them. i can't read them again"
+     },
+     "opens": "message:m_lv12_1"
+    },
+    {
+     "id": "lv12_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Aita",
+     "level": "normal",
+     "call": {
+      "id": "k_lv12_2",
+      "contact": "aita",
+      "direction": "missed",
+      "at": "2027-11-27 11:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv12_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv12_3",
+     "afterSeconds": 180,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Ambre Sallaberry",
+     "body": "",
+     "level": "normal",
+     "conversation": "c12_ambre",
+     "from": "ambre",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv12_4",
+     "afterSeconds": 255,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Nadège Carrère",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c12_nadege",
+     "deletesMessage": "m12_eteindre"
+    },
+    {
+     "id": "lv12_5",
+     "afterSeconds": 380,
+     "kind": "message",
+     "app": "messages",
+     "title": "Maïté Etcheverry",
+     "body": "He moved his fingers. He's feeling for something on the blanket. I think he's looking for the light switch.",
+     "level": "urgent",
+     "conversation": "c12_maite",
+     "message": {
+      "id": "m_lv12_5",
+      "from": "maite",
+      "at": "2027-11-27 11:36",
+      "text": "He moved his fingers. He's feeling for something on the blanket. I think he's looking for the light switch."
+     },
+     "opens": "message:m_lv12_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_bastien",
+   "contact": "bastien12",
+   "role": "Assistant keeper",
+   "age": 34,
+   "address": "Palombe Refuge",
+   "statement": "\"I heard screaming, so I said so. My phone died at six. By the time I noticed how dark it was outside, it was too late.\"",
+   "verdict": "Bastien Loubet really did hear screaming: it was a ewe. And his phone, at 2 %, really was dead.",
+   "alibi": "2 % at 17:54, no signal, and no outlet. He's telling the truth.",
+   "alibiEvidence": "e12_mort",
+   "trap": "\"One day you'll find yourself all alone up there, and don't bother calling me.\""
+  },
+  {
+   "id": "s_nadege",
+   "contact": "nadege12",
+   "role": "Cable car engineer",
+   "age": 45,
+   "address": "Toulouse",
+   "statement": "\"I was presenting my figures in the storeroom. I talked to nine black squares for an hour and a quarter. I heard nothing.\"",
+   "verdict": "Nadège Carrère wants to replace the refuge with a cable car station. But from 18:40 to 19:55, she was talking to nine people, on her own battery.",
+   "alibi": "The minutes and her screenshot put her in a meeting for the whole blackout.",
+   "alibiEvidence": "e12_reunion",
+   "trap": "\"Someday somebody will have to turn that lamp of yours off.\""
+  },
+  {
+   "id": "s_ambre",
+   "contact": "ambre",
+   "role": "Doctor, ex-partner",
+   "age": 41,
+   "address": "Luchon",
+   "statement": "\"I told him not to count on me anymore. And I spent the evening staring at my phone. I'm the one who called for help.\"",
+   "verdict": "Ambre Sallaberry never left Luchon. Without her call at 21:06, no one would have been ready to climb at dawn.",
+   "alibi": "She was at her office, in town, snowed in. Her location shows it.",
+   "alibiEvidence": "e12_cabinet",
+   "trap": "\"Don't count on me anymore.\" The day before."
+  },
+  {
+   "id": "s_victor",
+   "contact": "victor12",
+   "role": "Mountain runner",
+   "age": 29,
+   "address": "Toulouse",
+   "statement": "\"My phone had been dead since 16:00. I slept like a baby. If I'd known, I'd have run out to get him, obviously.\"",
+   "verdict": "Victor Lanusse wanted to post a video. He unplugged the lamp. Then he read the messages, and he was scared people would find out."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e12_quatre",
+   "title": "\"Dead since 16:00\"",
+   "importance": "key",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "message:m12_quatre",
+    "message:m12_mort"
+   ],
+   "meaning": "At 16:01 he has 4 % left. He swears his phone was never used after that."
+  },
+  {
+   "id": "e12_quarante",
+   "title": "41 %, and a lightning bolt",
+   "importance": "key",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "photoInfo:p12_quarante"
+   ],
+   "meaning": "At 19:19, the lamp is off, and Victor's phone is plugged in."
+  },
+  {
+   "id": "e12_prise",
+   "title": "Only one outlet",
+   "importance": "key",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "photo:p12_affiche",
+    "photoInfo:p12_affiche",
+    "message:m12_regle",
+    "note:n12_tempete"
+   ],
+   "meaning": "In storm mode, charging a phone means turning off the lamp. Everyone knew that.",
+   "anyOf": true
+  },
+  {
+   "id": "e12_station",
+   "title": "A charger, for an hour",
+   "importance": "key",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "message:m12_station1",
+    "message:m12_station2"
+   ],
+   "meaning": "The control box logged it all: the lamp unplugged at 18:52, a charger in its place, removed at 19:58."
+  },
+  {
+   "id": "e12_montre",
+   "title": "41 km/h on the ridge",
+   "importance": "key",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "photo:p12_montre",
+    "photoInfo:p12_montre",
+    "message:m12_41",
+    "mail:e12_course"
+   ],
+   "meaning": "On Monday, Gaspard was going to get his win annulled. \"Without you, there is no case.\"",
+   "anyOf": true
+  },
+  {
+   "id": "e12_efface",
+   "title": "\"wait ill plug it b\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "message:m12_efface"
+   ],
+   "meaning": "He read Gaspard's plea. He started to answer, then deleted it."
+  },
+  {
+   "id": "e12_decroche",
+   "title": "Twenty-two seconds",
+   "importance": "supporting",
+   "suspects": [
+    "s_victor"
+   ],
+   "refs": [
+    "call:k12_11"
+   ],
+   "meaning": "At 19:14, Gaspard calls Victor. Someone picks up. A dead phone doesn't pick up."
+  },
+  {
+   "id": "e12_mort",
+   "title": "2 %, no signal",
+   "importance": "supporting",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "photo:p12_deux",
+    "photoInfo:p12_deux",
+    "message:m12_deux"
+   ],
+   "meaning": "Bastien's phone really was dead, before Gaspard even went out.",
+   "anyOf": true
+  },
+  {
+   "id": "e12_reunion",
+   "title": "Nine black squares",
+   "importance": "supporting",
+   "suspects": [
+    "s_nadege"
+   ],
+   "refs": [
+    "photo:p12_reunion",
+    "photoInfo:p12_reunion",
+    "mail:e12_crr"
+   ],
+   "meaning": "She was talking to nine people, on her own battery.",
+   "anyOf": true
+  },
+  {
+   "id": "e12_cabinet",
+   "title": "Six coffees",
+   "importance": "supporting",
+   "suspects": [
+    "s_ambre"
+   ],
+   "refs": [
+    "track:t12_ambre",
+    "photo:p12_chasse",
+    "photoInfo:p12_chasse",
+    "message:m12_chasse",
+    "message:m12_secours"
+   ],
+   "meaning": "She was in town, stuck in the snow. And she raised the alarm.",
+   "anyOf": true
+  },
+  {
+   "id": "f12_bastien",
+   "title": "A promised job",
+   "importance": "falseLead",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "message:m12_place",
+    "message:m12_neige",
+    "message:m12_cri"
+   ],
+   "meaning": "He was hurt, and he said so. The scream was real, it was Dalida.",
+   "anyOf": true
+  },
+  {
+   "id": "f12_nadege",
+   "title": "\"Somebody will have to turn it off\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_nadege"
+   ],
+   "refs": [
+    "message:m12_eteindre",
+    "photo:p12_d4",
+    "photoInfo:p12_d4"
+   ],
+   "meaning": "A remark about the refuge's future. She wanted a cable car, not a death.",
+   "anyOf": true
+  },
+  {
+   "id": "f12_ambre",
+   "title": "\"Don't count on me anymore\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_ambre"
+   ],
+   "refs": [
+    "message:m12_compte"
+   ],
+   "meaning": "She's been saying it for three years. She keeps the stitches in her car.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "A screenshot also shows the battery. Note the time and the number for each person.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Only one outlet worked in that refuge. See what's written above it, and what the station logged at 18:52.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "One battery went up while the lamp was off. Analyze the screenshot Maïté sent this morning.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e12_quatre",
+  "e12_quarante",
+  "e12_prise",
+  "e12_station",
+  "e12_montre"
+ ],
+ "solution": {
+  "culprit": "s_victor",
+  "headline": "Victor Lanusse turned off the lamp to charge his phone.",
+  "summary": "He hadn't planned to hurt anyone. He had a choice at 19:09, at 19:14 and at 19:18. He chose three times.",
+  "reveal": [
+   {
+    "at": "2027-11-24 21:15",
+    "text": "Gaspard has figured it out: 41 km/h is the shuttle",
+    "evidence": "e12_montre"
+   },
+   {
+    "at": "2027-11-26 16:02",
+    "text": "Victor is down to 4 %",
+    "evidence": "e12_quatre"
+   },
+   {
+    "at": "2027-11-26 18:52",
+    "text": "The lamp is unplugged, a charger takes its place",
+    "evidence": "e12_station"
+   },
+   {
+    "at": "2027-11-26 19:09",
+    "text": "\"Turn the lamp back on please\"",
+    "evidence": "e12_prise"
+   },
+   {
+    "at": "2027-11-26 19:14",
+    "text": "Gaspard calls him. He picks up, and says nothing",
+    "evidence": "e12_decroche"
+   },
+   {
+    "at": "2027-11-26 19:18",
+    "text": "He writes, then deletes",
+    "evidence": "e12_efface"
+   },
+   {
+    "at": "2027-11-26 19:19",
+    "text": "His video is posted. 41 %, charging",
+    "evidence": "e12_quarante"
+   }
+  ],
+  "story": [
+   "Victor Lanusse had 41,000 followers, a 30,000-euro contract, and 4 % battery. He waited until everyone was busy, and he took the entrance outlet.",
+   "He didn't know Gaspard was outside. He found out at 19:09, when the message came in.",
+   "At 19:14, his phone rang. He picked up. He heard the wind, and a voice saying \"the lamp.\" He hung up.",
+   "Plugging it back in meant confessing. And without Gaspard, on Monday, there was no case. He told himself a keeper knows the way. He watched his views go up.",
+   "Bastien found the empty outlet before dawn. He plugged the lamp back in and ran out in his socks.",
+   "Gaspard kept all his toes. He and Bastien are both keepers now. Above the outlet, they've added a line: \"Someone WAS outside.\""
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_bastien",
+   "opening": {
+    "gesture": "He has both feet in a basin of warm water.",
+    "text": "I ran out in my socks. I wasn't thinking. He's alive, for sure? Say it again."
+   },
+   "statements": [
+    {
+     "id": "s_bastien_1",
+     "statement": {
+      "gesture": "He stirs the water with his toes.",
+      "text": "It's simple between Gaspard and me. He gives orders, I grumble, we eat. There's never been a problem."
+     },
+     "pieces": [
+      "message:m12_place",
+      "message:m12_neige",
+      "call:k12_04",
+      "mail:e12_fede",
+      "note:n12_bastien"
+     ],
+     "reaction": {
+      "gesture": "The water goes still.",
+      "text": "I wrote that he'd find himself all alone. And he found himself all alone. Do you know what it's like to reread that?"
+     },
+     "otherwise": {
+      "gesture": "He sniffs.",
+      "text": "Just squabbles. We're like brothers."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the basin.",
+      "text": "The goat likes me better anyway."
+     }
+    },
+    {
+     "id": "s_bastien_2",
+     "statement": {
+      "gesture": "He lifts his shoulders.",
+      "text": "I should have seen his messages. I didn't. Say what you like, everyone's giving me dirty looks."
+     },
+     "pieces": [
+      "photo:p12_deux",
+      "photoInfo:p12_deux",
+      "message:m12_deux",
+      "photo:p12_affiche",
+      "photoInfo:p12_affiche",
+      "message:m12_station1",
+      "photo:p12_quarante",
+      "photoInfo:p12_quarante"
+     ],
+     "reaction": {
+      "gesture": "He sits up, water spills over.",
+      "text": "2 %! At five to six! My phone was dead, I couldn't see a thing. So I'm not a monster. I was just out of battery."
+     },
+     "otherwise": {
+      "gesture": "He slumps.",
+      "text": "See, another dirty look."
+     },
+     "unchallenged": {
+      "gesture": "He wipes his nose.",
+      "text": "I lost at cards, too. By 300."
+     }
+    },
+    {
+     "id": "s_bastien_3",
+     "statement": {
+      "gesture": "He talks very fast.",
+      "text": "I heard screaming. Twice. I know nobody believes me, but I didn't make it up."
+     },
+     "pieces": [
+      "message:m12_dalida",
+      "browser:b12_03",
+      "message:m12_cri",
+      "message:m12_station3"
+     ],
+     "reaction": {
+      "gesture": "His mouth hangs open.",
+      "text": "Dalida... Marinette's ewe. I sent my best friend out in a storm for Dalida. He'll bring it up until the day I die. I hope he brings it up."
+     },
+     "otherwise": {
+      "gesture": "He clenches his fists.",
+      "text": "Twice. A woman's voice."
+     },
+     "unchallenged": {
+      "gesture": "He closes his eyes.",
+      "text": "I still hear it at night."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He takes one foot out of the basin.",
+    "text": "Marinette has a nephew who's a lawyer. He mostly defends sheep. He'll do."
+   },
+   "closing": {
+    "gesture": "He leaves a puddle all the way to the door.",
+    "text": "When he wakes up, don't tell him about the socks."
+   },
+   "afterwards": {
+    "full": "Bastien Loubet told everything, feet in the water. The next day, he found Gaspard's note: \"There'll be two of us as keepers.\"",
+    "partial": "Bastien Loubet talked about the scream, not the argument. He asked if anyone was feeding the goat.",
+    "silent": "Bastien Loubet said nothing more. The water in the basin went cold."
+   }
+  },
+  {
+   "suspect": "s_nadege",
+   "opening": {
+    "gesture": "She's holding a book about cows to her chest.",
+    "text": "I took it by accident. I'll give it back. I'd like to help you, I don't know where to start."
+   },
+   "statements": [
+    {
+     "id": "s_nadege_1",
+     "statement": {
+      "gesture": "She opens the book and closes it.",
+      "text": "I've always respected Mr. Etcheverry and his refuge. Our exchanges were cordial."
+     },
+     "pieces": [
+      "message:m12_eteindre",
+      "photo:p12_d4",
+      "photoInfo:p12_d4"
+     ],
+     "reaction": {
+      "gesture": "She clutches the book.",
+      "text": "I wrote that someone would have to turn off his lamp. I was proud of that line. I deleted it this morning. You can't delete a line like that."
+     },
+     "otherwise": {
+      "gesture": "She smooths the cover.",
+      "text": "Cordial. He gave me the top bunk."
+     },
+     "unchallenged": {
+      "gesture": "She looks at a picture of a cow.",
+      "text": "This one's called an Aubrac. He told me that."
+     }
+    },
+    {
+     "id": "s_nadege_2",
+     "statement": {
+      "gesture": "She speaks in a low voice.",
+      "text": "I was in the storeroom, and I heard nothing. I know that's convenient. Everyone says it."
+     },
+     "pieces": [
+      "photo:p12_reunion",
+      "photoInfo:p12_reunion",
+      "message:m12_reunion",
+      "mail:e12_crr"
+     ],
+     "reaction": {
+      "gesture": "She finally breathes out.",
+      "text": "Nine people. They kept their cameras off, but at least they heard me. An hour and a quarter of statistics. I even heard them yawn."
+     },
+     "otherwise": {
+      "gesture": "She looks down.",
+      "text": "You see. It's convenient."
+     },
+     "unchallenged": {
+      "gesture": "She puts her glasses back on.",
+      "text": "The storeroom smells of cheese. I found the hiding place."
+     }
+    },
+    {
+     "id": "s_nadege_3",
+     "statement": {
+      "gesture": "She raises her chin.",
+      "text": "Equipment that old breaks down. That's exactly what my reports say."
+     },
+     "pieces": [
+      "photo:p12_affiche",
+      "photoInfo:p12_affiche",
+      "message:m12_regle",
+      "message:m12_station1",
+      "message:m12_station2",
+      "photo:p12_quarante",
+      "photoInfo:p12_quarante",
+      "photo:p12_quatre",
+      "photoInfo:p12_quatre",
+      "note:n12_tempete"
+     ],
+     "reaction": {
+      "gesture": "She frowns, calculating.",
+      "text": "Forty-five watts. That's not a breakdown, it's a fast charger. Mine's a twenty. Bastien's has been broken since summer. I can count to three."
+     },
+     "otherwise": {
+      "gesture": "She shakes her head.",
+      "text": "A breakdown. I'd warned everyone."
+     },
+     "unchallenged": {
+      "gesture": "She strokes the book.",
+      "text": "Still. It gave good light."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up, the book under her arm.",
+    "text": "The company has lawyers. For once, they'll be of use to somebody."
+   },
+   "closing": {
+    "gesture": "She stops at the window.",
+    "text": "I redid my calculations last night. A station up there won't work. Tell him."
+   },
+   "afterwards": {
+    "full": "Nadège Carrère owned up to her line. The project was moved to the other side of the valley. She kept the book.",
+    "partial": "Nadège Carrère talked about watts and cows. About Gaspard, she said he made good soup.",
+    "silent": "Nadège Carrère fell silent, the book open on her lap, always at the same page."
+   }
+  },
+  {
+   "suspect": "s_ambre",
+   "opening": {
+    "gesture": "She's still wearing her white coat, and snow boots.",
+    "text": "He's at 34.8 °C. He was at 28 this morning. You have ten minutes, then I'm going back up to him."
+   },
+   "statements": [
+    {
+     "id": "s_ambre_1",
+     "statement": {
+      "gesture": "She looks at the clock.",
+      "text": "We've been separated for three years. His mountain business is no concern of mine."
+     },
+     "pieces": [
+      "message:m12_compte",
+      "call:k12_02"
+     ],
+     "reaction": {
+      "gesture": "She takes her eyes off the clock.",
+      "text": "\"Don't count on me anymore.\" I say it every winter. And every winter, I sleep with my boots by the bed. There. Write that down."
+     },
+     "otherwise": {
+      "gesture": "She caps a pen.",
+      "text": "Three years. It's ancient history."
+     },
+     "unchallenged": {
+      "gesture": "She straightens the clock.",
+      "text": "He has a cough, you know. He doesn't tell anyone."
+     }
+    },
+    {
+     "id": "s_ambre_2",
+     "statement": {
+      "gesture": "She folds her arms.",
+      "text": "Where was I on Friday evening? Working. Or sleeping. Ask my secretary."
+     },
+     "pieces": [
+      "track:t12_ambre",
+      "photo:p12_chasse",
+      "photoInfo:p12_chasse",
+      "message:m12_chasse",
+      "message:m12_secours",
+      "call:k12_13"
+     ],
+     "reaction": {
+      "gesture": "She unfolds her arms.",
+      "text": "I was staring at my phone. There was a snowplow under my window, and a driver drinking my coffee. And that idiot wasn't answering."
+     },
+     "otherwise": {
+      "gesture": "She shrugs.",
+      "text": "A winter evening. They're all the same."
+     },
+     "unchallenged": {
+      "gesture": "She counts her buttons.",
+      "text": "Six coffees, he had. He'll never sleep again."
+     }
+    },
+    {
+     "id": "s_ambre_3",
+     "statement": {
+      "gesture": "She talks as if dictating a report.",
+      "text": "Hypothermia. Falling temperature, loss of bearings. A mountain accident. I see twelve a year."
+     },
+     "pieces": [
+      "message:m12_appel1",
+      "message:m12_appel2",
+      "message:m12_station1",
+      "photo:p12_quarante",
+      "photoInfo:p12_quarante",
+      "message:m12_efface",
+      "photo:p12_affiche",
+      "photoInfo:p12_affiche"
+     ],
+     "reaction": {
+      "gesture": "Her voice cracks.",
+      "text": "He asked for the lamp. Three times he asked. That man never asks for anything. And somebody read it."
+     },
+     "otherwise": {
+      "gesture": "She puts her pen away.",
+      "text": "An accident. I sign those every winter."
+     },
+     "unchallenged": {
+      "gesture": "She looks at her boots.",
+      "text": "The mountain doesn't do it on purpose."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She checks the clock one last time.",
+    "text": "Ten minutes. For the rest, talk to a lawyer. I have a patient."
+   },
+   "closing": {
+    "gesture": "She climbs the stairs two at a time.",
+    "text": "Thirty-four point nine. It's going up. It's going up."
+   },
+   "afterwards": {
+    "full": "Ambre Sallaberry told everything in nine minutes. The lunch on December 4 took place in the hospital, on two trays.",
+    "partial": "Ambre Sallaberry talked about temperatures. As for the rest, she had a patient.",
+    "silent": "Ambre Sallaberry left after ten minutes, as announced."
+   }
+  },
+  {
+   "suspect": "s_victor",
+   "opening": {
+    "gesture": "He puts his phone on the table, face down.",
+    "text": "I'm devastated. I posted a message for him, everyone's sharing it. It's crazy how people in the mountains stick together."
+   },
+   "statements": [
+    {
+     "id": "s_victor_1",
+     "statement": {
+      "gesture": "He taps the phone case.",
+      "text": "Dead at sixteen hundred, that phone. You saw the screenshot, 4 %. After that, nothing, pitch black."
+     },
+     "pieces": [
+      "photo:p12_quarante",
+      "photoInfo:p12_quarante",
+      "message:m12_quatre",
+      "photo:p12_quatre",
+      "photoInfo:p12_quatre",
+      "call:k12_11",
+      "message:m12_efface"
+     ],
+     "reaction": {
+      "gesture": "He flips the phone over, then flips it again.",
+      "text": "41... There's a little bolt, yes. I must have... I plugged it in for five minutes. Just to send the video. Five minutes."
+     },
+     "otherwise": {
+      "gesture": "He shows his palms.",
+      "text": "Dead. Like everyone else's."
+     },
+     "unchallenged": {
+      "gesture": "He smiles at the black screen.",
+      "text": "It did me good to unplug for a while."
+     }
+    },
+    {
+     "id": "s_victor_2",
+     "statement": {
+      "gesture": "He scratches the back of his neck.",
+      "text": "The lamp, I don't even know where it is. I was at the back, in my sleeping bag."
+     },
+     "pieces": [
+      "message:m12_station1",
+      "message:m12_station2",
+      "photo:p12_affiche",
+      "photoInfo:p12_affiche",
+      "message:m12_regle",
+      "note:n12_tempete",
+      "mail:e12_lampe"
+     ],
+     "reaction": {
+      "gesture": "He reads the sign, slowly.",
+      "text": "\"Someone may be outside.\" I read it afterwards. I swear, I read it afterwards."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "At the back, in the dark. A good sleeping bag."
+     },
+     "unchallenged": {
+      "gesture": "He zips up his jacket.",
+      "text": "That stuff's old."
+     }
+    },
+    {
+     "id": "s_victor_3",
+     "statement": {
+      "gesture": "He puts his hand on his heart.",
+      "text": "Gaspard's a brother to me. Nothing but respect between us. I'd have crossed the mountain for him."
+     },
+     "pieces": [
+      "message:m12_41",
+      "message:m12_montre",
+      "photo:p12_montre",
+      "photoInfo:p12_montre",
+      "mail:e12_course",
+      "message:m12_lundi",
+      "message:m12_appel1",
+      "message:m12_appel2",
+      "note:n12_trace",
+      "mail:e12_out"
+     ],
+     "reaction": {
+      "gesture": "His hand drops.",
+      "text": "He was going to take everything from me on Monday. I read \"turn it on,\" and I thought about Monday. For one second. Then the second was gone, and it was too late to explain it."
+     },
+     "otherwise": {
+      "gesture": "He nods, eyes shining.",
+      "text": "A brother. Put that in your report."
+     },
+     "unchallenged": {
+      "gesture": "He glances at the door.",
+      "text": "He's a good runner, for his age."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He grabs his phone.",
+    "text": "I have an agency, and it has a lawyer. And none of this gets posted, OK?"
+   },
+   "closing": {
+    "gesture": "His phone buzzes. He doesn't look at it.",
+    "text": "Did he hear my voice when he called? He said my name."
+   },
+   "afterwards": {
+    "full": "After the verdict, Victor described the twenty-two seconds. He gave his medal to the runner-up, with no camera.",
+    "partial": "After the verdict, Victor admitted the outlet, not the messages. The station had logged everything.",
+    "silent": "Victor said nothing. His last video passed a million views. The comments are all about a lamp."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Gaspard Etcheverry",
+    "text": "Thank you. I have all ten toes. The goat ate the bandage off the eleventh, just kidding."
+   },
+   {
+    "kind": "press",
+    "from": "La Dépêche des Cimes",
+    "title": "September winner stripped of his title",
+    "text": "The runner-up received his medal at the refuge, under the lamp. He hiked up."
+   },
+   {
+    "kind": "message",
+    "from": "Bastien Loubet",
+    "text": "Keeper. Me. With a key. I cried in the lentils."
+   },
+   {
+    "kind": "message",
+    "from": "Maïté Etcheverry",
+    "text": "He gave me back my sock. Washed. A true miracle."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "La Dépêche des Cimes",
+    "title": "Palombe refuge: the outlet talked",
+    "text": "The runner charged in the case explained nothing. The refuge's control box had kept every minute."
+   },
+   {
+    "kind": "message",
+    "from": "Ambre Sallaberry",
+    "text": "37.2 °C. He's asking for rum. I gave him broth and my hand."
+   },
+   {
+    "kind": "message",
+    "from": "Marinette Pujol",
+    "text": "Dalida's fine. I put a bell on her. A big one."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "La Dépêche des Cimes",
+    "title": "Refuge: wrong person held for questioning",
+    "text": "Rescuers are asking police to look \"at the time, then the outlet, then the time again.\""
+   },
+   {
+    "kind": "message",
+    "from": "Maïté Etcheverry",
+    "text": "You got the wrong person. Somebody's sleeping soundly tonight, with a charged phone."
+   },
+   {
+    "kind": "message",
+    "from": "Peio Harriet",
+    "text": "Praline won't leave the room. She growls when we turn off the light."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Luchon police",
+    "text": "The phone's at 11 %. We've put it on to charge. In an outlet of our own."
+   },
+   {
+    "kind": "message",
+    "from": "Maïté Etcheverry",
+    "text": "He's asleep. I left the light on. There are things you just don't do anymore."
+   },
+   {
+    "kind": "press",
+    "from": "La Dépêche des Cimes",
+    "title": "A lamp out for eleven hours",
+    "text": "No one at the refuge will say they touched it."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_012_ok",
+   "text": "It's Lacaze. He's back down. On his own two feet. He gave me a cheese. I've been told to hide it."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_012_ko",
+   "text": "It's Lacaze. The lamp's back on, and we still can't see a thing. My legs hurt. Shall we go over the numbers again?"
+  }
+ }
+}

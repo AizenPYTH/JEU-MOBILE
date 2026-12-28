@@ -1,0 +1,2289 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "DISPARITION",
+  "city": "Auxerre",
+  "place": "Écluse des Saules",
+  "subject": "Achille Vauquelin",
+  "subjectLabel": "DISPARU",
+  "subjectAge": 67,
+  "subjectContact": "me",
+  "lastContact": "2027-09-16 18:41",
+  "latitude": 47.785,
+  "longitude": 3.59
+ },
+ "schemaVersion": 1,
+ "id": "case_013",
+ "number": 13,
+ "title": "QUATRE HORIZONTAL",
+ "tagline": "Il n'accusait personne. Il posait des définitions.",
+ "synopsis": [
+  "Depuis trente ans, Achille Vauquelin, 67 ans, écrit les mots croisés du journal d'Auxerre. Jeudi 16 septembre au soir, il est parti à vélo. Il n'est pas rentré.",
+  "Ce samedi matin, un pêcheur a trouvé le vélo contre un saule, près de l'écluse. Le téléphone était dans la sacoche, avec une gomme et un sandwich.",
+  "Pourtant, vendredi, sa grille est bien arrivée au journal. À l'heure. Quelqu'un l'a envoyée à sa place."
+ ],
+ "objective": "Découvrir qui a fait disparaître Achille.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_013_lacaze",
+  "text": "C'est Lacaze. Sa grille, je la fais tous les matins, au café. Jamais finie. Cette semaine, le quatre horizontal m'a paru bizarre, quatre jours de suite. Ce monsieur ne fait jamais rien par hasard. Je crois qu'il parlait à quelqu'un."
+ },
+ "opening": {
+  "message": "m13_eugenie_app"
+ },
+ "relative": {
+  "name": "Elouan Meyer",
+  "relation": "Élève d'Achille",
+  "contact": "elouan",
+  "afterSeconds": 45,
+  "intro": "bonjour c'est elouan. j'ai 17 ans et une jambe en métal. monsieur vauquelin me répond toujours, même pour dire non. là il répond pas",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "si on lit tous les 4 horizontal de la semaine à la suite, ça fait quoi ? moi j'ai que mercredi",
+    "accepts": [
+     "message:m13_lundi",
+     "message:m13_mardi",
+     "message:m13_mercredi",
+     "message:m13_jeudi",
+     "photo:p13_d1",
+     "photoInfo:p13_d1"
+    ],
+    "reaction": "samedi. saules. verte. rétro. c'est ma nuit à moi, ça. c'est mon accident",
+    "otherwise": "non, les 4 horizontal. c'est philippine qui les relit"
+   },
+   {
+    "id": "rq2",
+    "text": "celle de vendredi, elle était nulle. c'est vraiment lui qui l'a faite ?",
+    "accepts": [
+     "mail:e13_vendredi",
+     "message:m13_cordialement",
+     "message:m13_facile",
+     "photo:p13_brouillon",
+     "photoInfo:p13_brouillon",
+     "message:m13_lumiere",
+     "message:m13_robert_lune"
+    ],
+    "reaction": "« cordialement ». quelqu'un a pris sa place à son bureau. ça me donne froid",
+    "otherwise": "je parle de vendredi. LUNE. comparez avec son brouillon"
+   },
+   {
+    "id": "rq3",
+    "text": "sa fille est là, elle pleure dans le couloir. elle avait la voiture verte ce soir-là. c'est elle ?",
+    "accepts": [
+     "photo:p13_retro_adele",
+     "photoInfo:p13_retro_adele",
+     "message:m13_rayee",
+     "photo:p13_d3",
+     "photo:p13_d3",
+     "photoInfo:p13_d3",
+     "photo:p13_coque",
+     "photoInfo:p13_coque",
+     "mail:e13_garage"
+    ],
+    "reaction": "pas le même côté. ouf. elle m'a apporté des chouquettes",
+    "otherwise": "regardez les rétros. lequel est cassé, sur sa voiture ?"
+   },
+   {
+    "id": "rq4",
+    "text": "« il joue toujours les blancs ». c'est du foot ?",
+    "accepts": [
+     "message:m13_blancs",
+     "photo:p13_echecs",
+     "photoInfo:p13_echecs",
+     "photo:p13_d10",
+     "photoInfo:p13_d10",
+     "photo:p13_brouillon",
+     "photoInfo:p13_brouillon"
+    ],
+    "reaction": "les échecs. le jeudi. non. attendez. pas lui",
+    "otherwise": "cherchez quelqu'un qui prend toujours les blancs. à quoi, je sais pas"
+   },
+   {
+    "id": "rq5",
+    "text": "il allait où, à vélo, avec un sandwich ?",
+    "accepts": [
+     "message:m13_cabane",
+     "track:t13_me",
+     "calendar:cal13_echecs"
+    ],
+    "reaction": "la cabane. il m'y a emmené pêcher, le docteur, pour mes seize ans",
+    "otherwise": "jeudi soir. il a forcément dit à quelqu'un où il allait"
+   }
+  ],
+  "closing": "ils l'ont trouvé. il a demandé si j'avais fini la grille. j'ai dit oui. j'ai mis le nom. six lettres. j'ai pleuré sur les cases"
+ },
+ "firstLead": "Philippine relit les grilles. Notez les « 4 horizontal » de la semaine, dans l'ordre.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-09-18 09:40",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_achille",
+   "label": "Téléphone d'Achille",
+   "model": "Nokia G62",
+   "wallpaper": "shore",
+   "batteryPercent": 53,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Achille Vauquelin",
+     "phone": "+33 6 34 38 88 88",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "achille.vauquelin@laposte.net",
+     "birthday": "08/03/1960",
+     "isOwner": true
+    },
+    {
+     "id": "adele",
+     "name": "Adèle Vauquelin",
+     "phone": "+33 6 24 84 30 86",
+     "relation": "Ma fille, à Dijon",
+     "avatarHue": 0.92,
+     "birthday": "12/10/1991"
+    },
+    {
+     "id": "lucien",
+     "name": "Lucien Brossard",
+     "phone": "+33 6 19 29 83 94",
+     "relation": "Médecin. Mon ami, les échecs du jeudi",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "philippine",
+     "name": "Philippine Auger",
+     "phone": "+33 6 24 17 10 69",
+     "relation": "Relectrice au journal",
+     "avatarHue": 0.78,
+     "email": "p.auger@courrier-auxerre.fr"
+    },
+    {
+     "id": "gonzague",
+     "name": "Gonzague Marchais",
+     "phone": "+33 6 28 96 38 04",
+     "relation": "Le patron du journal",
+     "avatarHue": 0.08,
+     "email": "g.marchais@courrier-auxerre.fr"
+    },
+    {
+     "id": "elouan",
+     "name": "Elouan Meyer",
+     "phone": "+33 6 56 17 88 78",
+     "relation": "17 ans. Mon élève en mots croisés",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "eugenie",
+     "name": "Eugénie Vauquelin",
+     "phone": "+33 6 02 36 19 11",
+     "relation": "Ma sœur",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "sylvette",
+     "name": "Sylvette Meyer",
+     "phone": "+33 6 34 58 96 56",
+     "relation": "Mère d'Elouan",
+     "avatarHue": 0.88
+    },
+    {
+     "id": "centre13",
+     "name": "Centre de rééducation des Coteaux",
+     "phone": "+33 6 18 33 46 30",
+     "relation": "",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "garage13",
+     "name": "Garage de l'Yonne",
+     "phone": "+33 6 63 97 71 73",
+     "relation": "",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "biblio",
+     "name": "Bibliothèque de quartier",
+     "phone": "+33 6 55 86 47 56",
+     "relation": "",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "voisine13",
+     "name": "Ginette Pardon",
+     "phone": "+33 6 82 41 84 16",
+     "relation": "Voisine",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "lecteur",
+     "name": "Un lecteur fidèle (M. Robert)",
+     "phone": "+33 6 45 77 82 34",
+     "relation": "Abonné depuis 1981",
+     "avatarHue": 0.55
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c13_philippine",
+     "participants": [
+      "philippine"
+     ],
+     "messages": [
+      {
+       "id": "m13_philippine_01",
+       "from": "philippine",
+       "at": "2027-09-06 17:45",
+       "text": "Bon pour demain. Le 12 vertical m'a fait rire toute seule dans le bus"
+      },
+      {
+       "id": "m13_philippine_02",
+       "from": "me",
+       "at": "2027-09-06 17:52",
+       "text": "Alors j'ai bien travaillé. À vos gommes."
+      },
+      {
+       "id": "m13_lundi",
+       "from": "philippine",
+       "at": "2027-09-12 17:50",
+       "text": "Bon pour lundi. Vous avez changé le 4 horizontal à la dernière minute : SAMEDI. D'habitude vous ne touchez plus à rien !"
+      },
+      {
+       "id": "m13_philippine_04",
+       "from": "me",
+       "at": "2027-09-12 17:58",
+       "text": "Une envie. À vos gommes."
+      },
+      {
+       "id": "m13_mardi",
+       "from": "philippine",
+       "at": "2027-09-13 17:48",
+       "text": "Bon pour mardi. Le 4 horizontal a encore changé : SAULES. Avant, c'était PORTE. Ça va, vous ?"
+      },
+      {
+       "id": "m13_philippine_06",
+       "from": "me",
+       "at": "2027-09-13 18:03",
+       "text": "Très bien. Je jardine."
+      },
+      {
+       "id": "m13_mercredi",
+       "from": "philippine",
+       "at": "2027-09-14 17:51",
+       "text": "Bon pour mercredi. 4 horizontal : VERTE. Votre définition, « Celle du coupable, d'après moi », on dirait un roman."
+      },
+      {
+       "id": "m13_philippine_08",
+       "from": "me",
+       "at": "2027-09-14 18:10",
+       "text": "J'ai toujours voulu en écrire un."
+      },
+      {
+       "id": "m13_jeudi",
+       "from": "philippine",
+       "at": "2027-09-15 17:47",
+       "text": "Bon pour jeudi. 4 horizontal : RÉTRO. « Il en manque un bout. » Achille, à qui vous parlez, là ?"
+      },
+      {
+       "id": "m13_philippine_10",
+       "from": "me",
+       "at": "2027-09-15 18:20",
+       "text": "À quelqu'un qui fait ma grille tous les matins."
+      },
+      {
+       "id": "m13_bouclage",
+       "from": "philippine",
+       "at": "2027-09-17 00:04",
+       "text": "J'ai reçu votre grille de vendredi, il est minuit, je suis encore au bouclage avec quatre collègues et une pizza. Vous ne travaillez jamais si tard ?"
+      },
+      {
+       "id": "m13_cordialement",
+       "from": "philippine",
+       "at": "2027-09-17 09:12",
+       "text": "Vous avez écrit « Cordialement ». Vous n'avez jamais écrit « Cordialement » de votre vie. Achille ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_lucien",
+     "participants": [
+      "lucien"
+     ],
+     "messages": [
+      {
+       "id": "m13_lucien_01",
+       "from": "lucien",
+       "at": "2027-08-26 21:40",
+       "text": "Échec et mat, et tu n'as rien vu venir. Tu vieillis, petit."
+      },
+      {
+       "id": "m13_lucien_02",
+       "from": "me",
+       "at": "2027-08-26 21:44",
+       "text": "C'est toi qui as trois mois de plus."
+      },
+      {
+       "id": "m13_sanglier",
+       "from": "lucien",
+       "at": "2027-08-30 08:15",
+       "text": "Je suis à pied pour la semaine. Un sanglier m'a arraché un rétroviseur, samedi soir, en rentrant. La pauvre vieille Volvo."
+      },
+      {
+       "id": "m13_lucien_04",
+       "from": "me",
+       "at": "2027-08-30 08:22",
+       "text": "Et le sanglier ?"
+      },
+      {
+       "id": "m13_lucien_05",
+       "from": "lucien",
+       "at": "2027-08-30 08:41",
+       "text": "Je ne sais pas. J'y pense tout le temps."
+      },
+      {
+       "id": "m13_lucien_06",
+       "from": "lucien",
+       "at": "2027-09-02 18:30",
+       "text": "Pas d'échecs ce soir, je reste à l'hôpital avec le petit Meyer. Il a une bonne tête, ce gosse."
+      },
+      {
+       "id": "m13_lucien_07",
+       "from": "me",
+       "at": "2027-09-02 18:36",
+       "text": "Tu es son médecin ?"
+      },
+      {
+       "id": "m13_lucien_08",
+       "from": "lucien",
+       "at": "2027-09-02 18:52",
+       "text": "J'étais de garde. Je l'ai pris en arrivant, et je ne l'ai plus lâché."
+      },
+      {
+       "id": "m13_blancs",
+       "from": "lucien",
+       "at": "2027-09-09 17:05",
+       "text": "Ce soir 18h30. Je prends les blancs, comme depuis 1994. Inutile de discuter."
+      },
+      {
+       "id": "m13_lucien_10",
+       "from": "me",
+       "at": "2027-09-09 17:12",
+       "text": "Un jour je te les prendrai."
+      },
+      {
+       "id": "m13_lucien_11",
+       "from": "lucien",
+       "at": "2027-09-09 23:10",
+       "text": "Tu n'as pas dit un mot de la soirée. Tu couves quelque chose ?"
+      },
+      {
+       "id": "m13_lucien_12",
+       "from": "me",
+       "at": "2027-09-09 23:18",
+       "text": "Une définition."
+      },
+      {
+       "id": "m13_reponse",
+       "from": "lucien",
+       "at": "2027-09-16 08:02",
+       "text": "RÉTRO. J'ai mis longtemps, ce matin."
+      },
+      {
+       "id": "m13_lucien_14",
+       "from": "me",
+       "at": "2027-09-16 08:20",
+       "text": "Je sais."
+      },
+      {
+       "id": "m13_cabane",
+       "from": "lucien",
+       "at": "2027-09-16 17:20",
+       "text": "Viens plutôt à ma cabane, ce soir. Après l'écluse, le ponton bleu. On sera tranquilles. J'ai mis l'échiquier. On parlera du 4 horizontal."
+      },
+      {
+       "id": "m13_lucien_16",
+       "from": "me",
+       "at": "2027-09-16 17:31",
+       "text": "J'apporte le sandwich."
+      }
+     ]
+    },
+    {
+     "id": "c13_adele",
+     "participants": [
+      "adele"
+     ],
+     "messages": [
+      {
+       "id": "m13_adele_01",
+       "from": "adele",
+       "at": "2027-08-24 19:10",
+       "text": "Papa, la résidence des Tilleuls a une chambre en octobre. Avec un jardin. Regarde au moins la photo"
+      },
+      {
+       "id": "m13_adele_02",
+       "from": "me",
+       "at": "2027-08-24 19:32",
+       "text": "La photo a été prise de très près."
+      },
+      {
+       "id": "m13_adele_03",
+       "from": "adele",
+       "at": "2027-08-28 10:15",
+       "text": "Je te prends la verte pour le week-end, la mienne est en panne. Bisous"
+      },
+      {
+       "id": "m13_rayee",
+       "from": "adele",
+       "at": "2027-08-29 11:20",
+       "text": "J'ai abîmé la verte, pardon pardon pardon. Le rétro DROIT, contre un pilier de parking, à Dijon. Je paie",
+       "photo": "p13_retro_adele"
+      },
+      {
+       "id": "m13_adele_05",
+       "from": "me",
+       "at": "2027-08-29 11:41",
+       "text": "Le pilier va bien ?"
+      },
+      {
+       "id": "m13_choix",
+       "from": "adele",
+       "at": "2027-09-07 20:15",
+       "text": "Tu laisses le gaz allumé et tu parles à tes définitions. Si tu ne choisis pas, je choisirai pour toi."
+      },
+      {
+       "id": "m13_adele_07",
+       "from": "me",
+       "at": "2027-09-07 20:40",
+       "text": "Les définitions répondent, elles."
+      },
+      {
+       "id": "m13_dur",
+       "from": "adele",
+       "at": "2027-09-07 20:42",
+       "text": "C'est dur, papa. Pour moi aussi"
+      },
+      {
+       "id": "m13_adele_09",
+       "from": "adele",
+       "at": "2027-09-16 19:40",
+       "text": "Les petits ont eu leur médaille de natation. Ils demandent si « crawl » passe en mots croisés"
+      },
+      {
+       "id": "m13_adele_10",
+       "from": "adele",
+       "at": "2027-09-17 13:05",
+       "text": "Papa, Philippine m'a appelée. Tu es où ?",
+       "unread": true
+      },
+      {
+       "id": "m13_adele_11",
+       "from": "adele",
+       "at": "2027-09-17 18:30",
+       "text": "Je prends la route. Je ne parlerai plus jamais de la résidence. Réponds.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_gonzague",
+     "participants": [
+      "gonzague"
+     ],
+     "messages": [
+      {
+       "id": "m13_gonzague_01",
+       "from": "gonzague",
+       "at": "2027-09-01 11:00",
+       "text": "Trente ans de grilles ! On fait une page spéciale le 3 octobre. Trouvez une photo où vous souriez"
+      },
+      {
+       "id": "m13_gonzague_02",
+       "from": "me",
+       "at": "2027-09-01 11:20",
+       "text": "Il n'y en a pas."
+      },
+      {
+       "id": "m13_menace",
+       "from": "gonzague",
+       "at": "2027-09-15 09:35",
+       "text": "Deux abonnés ont appelé pour votre 4 horizontal. « Le coupable » ?? Ce journal n'est pas votre journal intime. Vous arrêtez ça, ou c'est moi qui vous arrête."
+      },
+      {
+       "id": "m13_gonzague_04",
+       "from": "me",
+       "at": "2027-09-15 09:50",
+       "text": "Vous voulez dire la grille."
+      },
+      {
+       "id": "m13_comprend",
+       "from": "gonzague",
+       "at": "2027-09-15 09:51",
+       "text": "Vous m'avez très bien compris"
+      },
+      {
+       "id": "m13_gonzague_06",
+       "from": "gonzague",
+       "at": "2027-09-16 12:10",
+       "text": "Ce soir je suis à la fête du vin, à Chablis. Je m'occupe des blancs, comme chaque année. Ne me changez RIEN dans la grille."
+      }
+     ]
+    },
+    {
+     "id": "c13_elouan",
+     "participants": [
+      "elouan"
+     ],
+     "messages": [
+      {
+       "id": "m13_elouan_01",
+       "from": "elouan",
+       "at": "2027-07-02 16:40",
+       "text": "monsieur vauquelin c'est quoi un mot de 3 lettres pour « cours d'eau »"
+      },
+      {
+       "id": "m13_elouan_02",
+       "from": "me",
+       "at": "2027-07-02 16:52",
+       "text": "Cherche. C'est tout l'intérêt."
+      },
+      {
+       "id": "m13_elouan_03",
+       "from": "elouan",
+       "at": "2027-07-02 17:30",
+       "text": "RU. non c'est 2. je vous déteste"
+      },
+      {
+       "id": "m13_elouan_04",
+       "from": "elouan",
+       "at": "2027-08-28 21:55",
+       "text": "je rentre à vélo de chez Tim, je vous montre ma première grille demain !!"
+      },
+      {
+       "id": "m13_elouan_05",
+       "from": "elouan",
+       "at": "2027-09-04 15:20",
+       "text": "ils disent 2 mois avant de remarcher. le doc Brossard dit moins. il vient tous les jours, il apporte des BD"
+      },
+      {
+       "id": "m13_elouan_06",
+       "from": "me",
+       "at": "2027-09-04 15:34",
+       "text": "Tu te souviens de quelque chose ?"
+      },
+      {
+       "id": "m13_respire",
+       "from": "elouan",
+       "at": "2027-09-04 15:41",
+       "text": "juste d'un monsieur qui disait « respire, petit, respire ». après plus rien"
+      },
+      {
+       "id": "m13_voix",
+       "from": "elouan",
+       "at": "2027-09-15 14:10",
+       "text": "Monsieur Vauquelin, c'est Elouan. J'ai trouvé le quatre horizontal ! C'est « verte ». J'ai mis deux heures, l'infirmier voulait éteindre. Dites, pourquoi vous parlez de la nuit où je suis tombé ?",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_013_elouan",
+        "tone": "un ado fatigué, mais fier"
+       }
+      },
+      {
+       "id": "m13_elouan_09",
+       "from": "me",
+       "at": "2027-09-15 14:32",
+       "text": "Parce que quelqu'un doit la finir, cette grille."
+      },
+      {
+       "id": "m13_facile",
+       "from": "elouan",
+       "at": "2027-09-17 08:15",
+       "text": "aujourd'hui le 4 horizontal c'était LUNE. trop facile. vous êtes malade ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_eugenie",
+     "participants": [
+      "eugenie"
+     ],
+     "messages": [
+      {
+       "id": "m13_eugenie_01",
+       "from": "eugenie",
+       "at": "2027-09-05 11:00",
+       "text": "J'ai fini ta grille en 14 minutes. Tu baisses."
+      },
+      {
+       "id": "m13_eugenie_02",
+       "from": "me",
+       "at": "2027-09-05 11:12",
+       "text": "Tu as demandé au voisin."
+      },
+      {
+       "id": "m13_eugenie_03",
+       "from": "eugenie",
+       "at": "2027-09-05 11:13",
+       "text": "Un seul mot."
+      },
+      {
+       "id": "m13_eugenie_app",
+       "from": "eugenie",
+       "at": "2027-09-18 08:20",
+       "text": "Achille. J'ai laissé le 7 vertical vide exprès. Il faut que tu rentres me le dire.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_sylvette",
+     "participants": [
+      "sylvette"
+     ],
+     "messages": [
+      {
+       "id": "m13_sylvette_01",
+       "from": "sylvette",
+       "at": "2027-08-29 06:50",
+       "text": "Elouan a eu un accident cette nuit, à l'écluse. Une voiture. Elle ne s'est pas arrêtée. Il est au bloc."
+      },
+      {
+       "id": "m13_sylvette_02",
+       "from": "me",
+       "at": "2027-08-29 06:58",
+       "text": "J'arrive. J'apporte du café."
+      },
+      {
+       "id": "m13_sylvette_03",
+       "from": "sylvette",
+       "at": "2027-09-03 12:15",
+       "text": "La police dit qu'il n'y a pas de témoin. Quelqu'un a appelé l'ambulance sans donner son nom."
+      },
+      {
+       "id": "m13_promesse",
+       "from": "me",
+       "at": "2027-09-03 12:40",
+       "text": "Quelqu'un sait, Sylvette. Je vais lui laisser le temps de le dire."
+      }
+     ]
+    },
+    {
+     "id": "c13_robert",
+     "participants": [
+      "lecteur"
+     ],
+     "messages": [
+      {
+       "id": "m13_robert_01",
+       "from": "lecteur",
+       "at": "2027-09-08 07:30",
+       "text": "Monsieur, au 9 vertical, « ornithorynque » ne prend qu'un h."
+      },
+      {
+       "id": "m13_robert_02",
+       "from": "me",
+       "at": "2027-09-08 08:00",
+       "text": "Je le salue pour vous."
+      },
+      {
+       "id": "m13_robert_03",
+       "from": "lecteur",
+       "at": "2027-09-14 07:45",
+       "text": "« SAULES » ! Je n'ai pas dormi."
+      },
+      {
+       "id": "m13_robert_lune",
+       "from": "lecteur",
+       "at": "2027-09-17 07:40",
+       "text": "« LUNE » : « Elle brille la nuit. » Monsieur, est-ce une plaisanterie ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_garage",
+     "participants": [
+      "garage13"
+     ],
+     "messages": [
+      {
+       "id": "m13_garage_01",
+       "from": "garage13",
+       "at": "2027-09-10 10:00",
+       "text": "Votre 4L verte est prête. Rétro droit changé."
+      },
+      {
+       "id": "m13_garage_02",
+       "from": "me",
+       "at": "2027-09-10 10:15",
+       "text": "Vous en changez beaucoup, des rétros verts ?"
+      },
+      {
+       "id": "m13_garage_03",
+       "from": "garage13",
+       "at": "2027-09-10 10:22",
+       "text": "Deux ce mois-ci."
+      }
+     ]
+    },
+    {
+     "id": "c13_ginette",
+     "participants": [
+      "voisine13"
+     ],
+     "messages": [
+      {
+       "id": "m13_ginette_01",
+       "from": "voisine13",
+       "at": "2027-09-11 19:00",
+       "text": "Vos tomates me tombent dessus"
+      },
+      {
+       "id": "m13_ginette_02",
+       "from": "me",
+       "at": "2027-09-11 19:06",
+       "text": "Mangez-les."
+      },
+      {
+       "id": "m13_lumiere",
+       "from": "voisine13",
+       "at": "2027-09-17 07:10",
+       "text": "Vous avez allumé votre bureau en pleine nuit, vers minuit moins dix ? J'ai vu quelqu'un, j'ai cru que c'était le docteur qui venait arroser.",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k13_03",
+     "contact": "adele",
+     "direction": "incoming",
+     "at": "2027-08-24 19:35",
+     "durationSeconds": 720
+    },
+    {
+     "id": "k13_02",
+     "contact": "sylvette",
+     "direction": "incoming",
+     "at": "2027-08-29 07:05",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k13_04",
+     "contact": "lucien",
+     "direction": "outgoing",
+     "at": "2027-09-02 18:55",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k13_01",
+     "contact": "eugenie",
+     "direction": "incoming",
+     "at": "2027-09-05 11:15",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k13_10",
+     "contact": "biblio",
+     "direction": "incoming",
+     "at": "2027-09-08 14:20",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k13_07",
+     "contact": "garage13",
+     "direction": "outgoing",
+     "at": "2027-09-10 10:25",
+     "durationSeconds": 330
+    },
+    {
+     "id": "k13_05",
+     "contact": "philippine",
+     "direction": "incoming",
+     "at": "2027-09-13 18:06",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k13_06",
+     "contact": "gonzague",
+     "direction": "incoming",
+     "at": "2027-09-15 09:55",
+     "durationSeconds": 65
+    },
+    {
+     "id": "k13_08",
+     "contact": "centre13",
+     "direction": "outgoing",
+     "at": "2027-09-15 14:35",
+     "durationSeconds": 410
+    },
+    {
+     "id": "k13_09",
+     "contact": "elouan",
+     "direction": "incoming",
+     "at": "2027-09-15 14:40",
+     "durationSeconds": 660
+    },
+    {
+     "id": "k13_11",
+     "contact": "philippine",
+     "direction": "missed",
+     "at": "2027-09-17 09:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k13_12",
+     "contact": "adele",
+     "direction": "missed",
+     "at": "2027-09-17 13:07",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k13_13",
+     "contact": "eugenie",
+     "direction": "missed",
+     "at": "2027-09-17 19:30",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl13_achille",
+     "name": "Chez Achille",
+     "kind": "home",
+     "x": 0.15,
+     "y": 0.49,
+     "latitude": 47.798,
+     "longitude": 3.57,
+     "about": "Une maison étroite, un bureau à l'étage, des tomates"
+    },
+    {
+     "id": "pl13_ecluse",
+     "name": "L'écluse des Saules",
+     "kind": "park",
+     "x": 0.22,
+     "y": 0.8,
+     "latitude": 47.785,
+     "longitude": 3.59,
+     "about": "Où Elouan a été renversé, le 28 août"
+    },
+    {
+     "id": "pl13_cabane",
+     "name": "La cabane au ponton bleu",
+     "kind": "home",
+     "x": 0.23,
+     "y": 0.88,
+     "latitude": 47.7815,
+     "longitude": 3.594,
+     "about": "À quatre cents mètres après l'écluse. Elle est à Lucien",
+     "revealedBy": [
+      "message:m13_cabane"
+     ]
+    },
+    {
+     "id": "pl13_journal",
+     "name": "Le Courrier d'Auxerre",
+     "kind": "work",
+     "x": 0.17,
+     "y": 0.54,
+     "latitude": 47.796,
+     "longitude": 3.577,
+     "about": "Le journal. On y boucle les pages jusqu'à minuit"
+    },
+    {
+     "id": "pl13_coteaux",
+     "name": "Centre des Coteaux",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.33,
+     "latitude": 47.805,
+     "longitude": 3.56,
+     "about": "Où Elouan réapprend à marcher"
+    },
+    {
+     "id": "pl13_chablis",
+     "name": "Chablis",
+     "kind": "bar",
+     "x": 0.88,
+     "y": 0.12,
+     "latitude": 47.814,
+     "longitude": 3.798,
+     "about": "À vingt kilomètres. La fête du vin",
+     "revealedBy": [
+      "message:m13_menace",
+      "photo:p13_fete",
+      "photoInfo:p13_fete"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t13_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t13_me_1",
+       "at": "2027-09-15 15:10",
+       "place": "pl13_coteaux",
+       "note": "Arrêt de 1 h"
+      },
+      {
+       "id": "tp_t13_me_2",
+       "at": "2027-09-15 16:30",
+       "place": "pl13_achille"
+      },
+      {
+       "id": "tp_t13_me_3",
+       "at": "2027-09-16 18:12",
+       "place": "pl13_achille",
+       "note": "Part à vélo"
+      },
+      {
+       "id": "tp_t13_me_4",
+       "at": "2027-09-16 18:41",
+       "place": "pl13_ecluse",
+       "note": "N'a plus bougé"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p13_brouillon",
+     "takenAt": "2027-09-16 17:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "La grille de vendredi, au crayon, sur son bureau.",
+     "details": "Le 4 horizontal est resté blanc. Six cases. La gomme est passée plusieurs fois au même endroit.",
+     "style": "document",
+     "lines": [
+      "VENDREDI 17",
+      "4 horizontal : « Il joue toujours les blancs. »",
+      "6 lettres",
+      "(Lui laisser jusqu'à ce soir.)"
+     ],
+     "place": "Chez Achille",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_coque",
+     "takenAt": "2027-09-03 10:35",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "Un morceau de plastique vert dans l'herbe, près de l'eau.",
+     "details": "C'est une coque de rétroviseur, côté gauche. Dessous, une étiquette : « Volvo ».",
+     "place": "L'écluse des Saules",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_retro_adele",
+     "takenAt": "2027-08-29 11:15",
+     "source": "received",
+     "scene": "car",
+     "caption": "Le côté d'une vieille 4L verte.",
+     "details": "Le rétroviseur droit pend au bout d'un fil. Celui de gauche est entier.",
+     "from": "adele",
+     "receivedAt": "2027-08-29 11:20",
+     "place": "Dijon",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p13_velo",
+     "takenAt": "2027-09-12 09:20",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "Un vieux vélo noir avec une sacoche en cuir.",
+     "details": "La sonnette est en forme de lettre A.",
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_echecs",
+     "takenAt": "2027-09-09 19:02",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Un échiquier en bois, une partie en cours.",
+     "details": "Deux verres de vin rouge. Une main pousse un pion blanc.",
+     "place": "Chez Achille",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_fete",
+     "takenAt": "2027-09-16 19:05",
+     "source": "received",
+     "scene": "party",
+     "caption": "Une estrade, des guirlandes, un homme au micro.",
+     "details": "Une centaine de personnes, des verres levés. L'homme au micro a une écharpe de confrérie.",
+     "from": "gonzague",
+     "receivedAt": "2027-09-16 19:12",
+     "place": "Chablis",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p13_tomates",
+     "takenAt": "2027-09-11 08:30",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Des tomates énormes derrière une clôture.",
+     "details": "L'une d'elles a passé la clôture.",
+     "place": "Chez Achille",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_chat",
+     "takenAt": "2027-09-06 21:15",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "Un chat gris couché sur un dictionnaire ouvert.",
+     "details": "On lit encore un mot, entre ses pattes : « patience ».",
+     "place": "Chez Achille",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d1",
+     "takenAt": "2027-09-14 08:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "La grille du mardi, dans le journal.",
+     "details": "Remplie par Eugénie, qui l'a rendue avec une note.",
+     "style": "document",
+     "lines": [
+      "4 horizontal : « Ils pleurent au bord de l'eau. »",
+      "Réponse : SAULES",
+      "Note d'Eugénie : 16/20"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d2",
+     "takenAt": "2027-08-31 16:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un article découpé.",
+     "details": "Souligné au crayon : « une voix d'homme, calme ».",
+     "style": "document",
+     "lines": [
+      "Un cycliste de 17 ans renversé",
+      "Samedi 28 août, vers 23 h, écluse des Saules",
+      "L'ambulance appelée à 23 h 18 par un inconnu, une voix d'homme, calme"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d3",
+     "takenAt": "2027-08-29 13:02",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "Un ticket de péage.",
+     "details": "Adèle les garde tous, pour ses frais.",
+     "from": "adele",
+     "receivedAt": "2027-08-29 13:02",
+     "style": "document",
+     "lines": [
+      "PÉAGE DE DIJON-SUD",
+      "28/08/2027 23:09",
+      "14,20 €",
+      "Bonne route"
+     ],
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p13_d4",
+     "takenAt": "2027-09-01 11:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Sa toute première grille, encadrée.",
+     "details": "Le papier a jauni. Il y a une faute.",
+     "style": "document",
+     "lines": [
+      "3 octobre 1997",
+      "1 horizontal : BONJOUR"
+     ],
+     "place": "Chez Achille",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d5",
+     "takenAt": "2027-07-15 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une liste de mots, d'une écriture d'ado.",
+     "details": "Elouan a dessiné un crâne à côté de « ru ».",
+     "style": "document",
+     "lines": [
+      "Mots de vieux :",
+      "RU, ILOTE, AÏ, ÉPÉE",
+      "« à recaser »"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d6",
+     "takenAt": "2027-08-24 19:15",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Capture : la chambre de la résidence.",
+     "details": "La fenêtre donne sur un mur.",
+     "from": "adele",
+     "receivedAt": "2027-08-24 19:16",
+     "style": "screenshot",
+     "lines": [
+      "RÉSIDENCE DES TILLEULS",
+      "Chambre 12 — « vue dégagée »",
+      "Animations : loto, chant, MOTS CROISÉS"
+     ],
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p13_d7",
+     "takenAt": "2027-09-08 15:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une affiche de bibliothèque.",
+     "details": "Le prénom d'Achille est écrit avec un seul L.",
+     "style": "document",
+     "lines": [
+      "ATELIER MOTS CROISÉS",
+      "avec Achile Vauquelin",
+      "Mardi 28, 15 h",
+      "Gommes fournies"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d8",
+     "takenAt": "2027-09-10 10:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la facture du garage.",
+     "details": "Il y a une tomate dessinée, en remerciement.",
+     "style": "screenshot",
+     "lines": [
+      "Renault 4L — verte",
+      "Rétroviseur droit : 38 €",
+      "Main-d'œuvre : une tomate"
+     ],
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d9",
+     "takenAt": "2027-09-05 10:58",
+     "source": "received",
+     "scene": "document",
+     "caption": "La grille d'Eugénie.",
+     "details": "Un mot est écrit d'une autre main.",
+     "from": "eugenie",
+     "receivedAt": "2027-09-05 10:59",
+     "style": "document",
+     "lines": [
+      "« 14 minutes",
+      "sans tricher »"
+     ],
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p13_d10",
+     "takenAt": "2027-08-26 21:38",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le carnet des parties d'échecs.",
+     "details": "Trente-trois ans de jeudis.",
+     "style": "document",
+     "lines": [
+      "L. : 811 victoires",
+      "A. : 806",
+      "Nulles : 94",
+      "« Revanche jeudi »"
+     ],
+     "place": "Chez Achille",
+     "device": "Nokia G62"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal13_echecs",
+     "start": "2027-09-16 18:30",
+     "title": "Échecs",
+     "location": "Chez Lucien, pour une fois",
+     "notes": "Lui laisser la parole"
+    },
+    {
+     "id": "cal13_elouan",
+     "start": "2027-09-15 15:00",
+     "end": "2027-09-15 16:00",
+     "title": "Voir Elouan",
+     "location": "Centre des Coteaux",
+     "notes": "Lui apporter le dictionnaire des rimes"
+    },
+    {
+     "id": "cal13_biblio",
+     "start": "2027-09-28 15:00",
+     "title": "Atelier à la bibliothèque",
+     "location": "Auxerre"
+    },
+    {
+     "id": "cal13_page",
+     "start": "2027-10-03 09:00",
+     "title": "Page spéciale, 30 ans",
+     "location": "Le Courrier d'Auxerre",
+     "notes": "Trouver un sourire"
+    },
+    {
+     "id": "cal13_sam",
+     "start": "2027-08-28 20:00",
+     "title": "Rien (enfin !)",
+     "location": "Chez Achille"
+    },
+    {
+     "id": "cal13_adele",
+     "start": "2027-09-26 12:00",
+     "title": "Déjeuner avec Adèle et les petits",
+     "location": "Dijon",
+     "notes": "Dire oui pour les vacances, non pour la chambre"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n13_methode",
+     "title": "Pour quelqu'un",
+     "createdAt": "2027-09-04 22:10",
+     "modifiedAt": "2027-09-15 23:30",
+     "body": "Je ne veux accuser personne. Je peux me tromper.\nJe pose la définition. Il la lira, il la lit tous les matins.\nS'il répond, on ira ensemble. S'il ne répond pas, je mettrai son nom vendredi."
+    },
+    {
+     "id": "n13_regles",
+     "title": "Mes règles",
+     "createdAt": "2027-01-04 09:00",
+     "modifiedAt": "2027-09-06 10:00",
+     "body": "Envoyer avant 18 h. Toujours.\nJamais deux mots faciles à la suite.\nFinir par « À vos gommes »."
+    },
+    {
+     "id": "n13_tomates",
+     "title": "Jardin",
+     "createdAt": "2027-05-02 08:00",
+     "modifiedAt": "2027-09-11 19:10",
+     "body": "Lucien a la clé quand je pars.\nIl arrose trop."
+    },
+    {
+     "id": "n13_elouan",
+     "title": "Elouan",
+     "createdAt": "2027-07-20 11:00",
+     "modifiedAt": "2027-08-28 22:00",
+     "body": "Il a le don. Il ne le sait pas.\nDans dix ans, c'est sa grille qu'ils liront."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e13_vendredi",
+     "folder": "sent",
+     "fromName": "Achille Vauquelin",
+     "fromAddress": "achille.vauquelin@laposte.net",
+     "to": "p.auger@courrier-auxerre.fr",
+     "at": "2027-09-16 23:52",
+     "subject": "Grille de vendredi",
+     "body": "Bonjour,\n\nVoici la grille de vendredi. 4 horizontal : LUNE, « Elle brille la nuit ».\n\nCordialement,\n\nAchille Vauquelin"
+    },
+    {
+     "id": "e13_mercredi",
+     "folder": "sent",
+     "fromName": "Achille Vauquelin",
+     "fromAddress": "achille.vauquelin@laposte.net",
+     "to": "p.auger@courrier-auxerre.fr",
+     "at": "2027-09-14 17:44",
+     "subject": "Mercredi",
+     "body": "Voici.\n\nÀ vos gommes.\n\nA. V."
+    },
+    {
+     "id": "e13_auger",
+     "folder": "inbox",
+     "fromName": "Philippine Auger",
+     "fromAddress": "p.auger@courrier-auxerre.fr",
+     "to": "achille.vauquelin@laposte.net",
+     "at": "2027-09-08 19:20",
+     "subject": "Une idée",
+     "body": "Achille,\n\nJe vous l'ai déjà dit : il faudra bien que quelqu'un prenne la suite. J'aimerais que ce soit moi. J'ai montré trois grilles à M. Marchais. Il les trouve « plus modernes ». Ne m'en voulez pas.\n\nPhilippine"
+    },
+    {
+     "id": "e13_reponse",
+     "folder": "sent",
+     "fromName": "Achille Vauquelin",
+     "fromAddress": "achille.vauquelin@laposte.net",
+     "to": "p.auger@courrier-auxerre.fr",
+     "at": "2027-09-08 20:05",
+     "subject": "Re : Une idée",
+     "body": "Votre 6 horizontal est excellent. Je suis jaloux. Continuez.\n\nÀ vos gommes.\n\nA. V."
+    },
+    {
+     "id": "e13_garage",
+     "folder": "inbox",
+     "fromName": "Garage de l'Yonne",
+     "fromAddress": "atelier@garage-yonne.fr",
+     "to": "achille.vauquelin@laposte.net",
+     "at": "2027-09-10 11:05",
+     "subject": "Votre question",
+     "body": "Monsieur,\n\nL'autre rétro vert, c'était un gauche, sur une vieille Volvo. Un sanglier, m'a dit le client. J'en vois, des sangliers. D'habitude, il reste des poils."
+    },
+    {
+     "id": "e13_abonne",
+     "folder": "inbox",
+     "fromName": "Service abonnés",
+     "fromAddress": "abonnes@courrier-auxerre.fr",
+     "to": "achille.vauquelin@laposte.net",
+     "at": "2027-09-14 12:00",
+     "subject": "Courrier des lecteurs",
+     "body": "Trois lettres cette semaine : une pour, une contre, une recette."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b13_01",
+     "at": "2027-09-03 11:20",
+     "kind": "search",
+     "text": "rétroviseur vert volvo ancienne"
+    },
+    {
+     "id": "b13_02",
+     "at": "2027-09-04 16:00",
+     "kind": "search",
+     "text": "réapprendre à marcher combien de temps"
+    },
+    {
+     "id": "b13_03",
+     "at": "2027-09-04 21:50",
+     "kind": "search",
+     "text": "comment laisser quelqu'un avouer"
+    },
+    {
+     "id": "b13_04",
+     "at": "2027-09-06 21:20",
+     "kind": "search",
+     "text": "mot de six lettres patience"
+    },
+    {
+     "id": "b13_05",
+     "at": "2027-09-08 08:05",
+     "kind": "search",
+     "text": "ornithorynque orthographe"
+    },
+    {
+     "id": "b13_06",
+     "at": "2027-09-11 19:12",
+     "kind": "search",
+     "text": "tomate géante record"
+    },
+    {
+     "id": "b13_07",
+     "at": "2027-09-12 10:15",
+     "kind": "search",
+     "text": "sourire photo exercice"
+    },
+    {
+     "id": "b13_08",
+     "at": "2027-09-15 23:40",
+     "kind": "search",
+     "text": "peut-on perdre un ami et avoir raison"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv13_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Adèle Vauquelin",
+     "body": "je suis chez toi. le chat dort sur ton dictionnaire. il y a la terre de tes tomates jusque sur ton clavier",
+     "level": "normal",
+     "conversation": "c13_adele",
+     "message": {
+      "id": "m_lv13_1",
+      "from": "adele",
+      "at": "2027-09-18 09:40",
+      "text": "je suis chez toi. le chat dort sur ton dictionnaire. il y a la terre de tes tomates jusque sur ton clavier"
+     },
+     "opens": "message:m_lv13_1"
+    },
+    {
+     "id": "lv13_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Eugénie Vauquelin",
+     "level": "normal",
+     "call": {
+      "id": "k_lv13_2",
+      "contact": "eugenie",
+      "direction": "missed",
+      "at": "2027-09-18 09:41",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv13_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv13_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Philippine Auger",
+     "body": "",
+     "level": "normal",
+     "conversation": "c13_philippine",
+     "from": "philippine",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv13_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Gonzague Marchais",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c13_gonzague",
+     "deletesMessage": "m13_comprend"
+    },
+    {
+     "id": "lv13_5",
+     "afterSeconds": 385,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ginette Pardon",
+     "body": "La police m'a demandé qui a votre clé. J'ai dit : le docteur, il est si serviable. Ils ont noté quelque chose.",
+     "level": "urgent",
+     "conversation": "c13_ginette",
+     "message": {
+      "id": "m_lv13_5",
+      "from": "voisine13",
+      "at": "2027-09-18 09:46",
+      "text": "La police m'a demandé qui a votre clé. J'ai dit : le docteur, il est si serviable. Ils ont noté quelque chose."
+     },
+     "opens": "message:m_lv13_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_philippine",
+   "contact": "philippine",
+   "role": "Relectrice, elle rêve de sa place",
+   "age": 31,
+   "address": "Auxerre",
+   "statement": "« Je voulais sa grille, pas qu'il disparaisse. Jeudi, j'ai bouclé jusqu'à une heure du matin. C'est moi qui ai donné l'alerte. »",
+   "verdict": "Philippine Auger voulait prendre la suite, et le lui avait dit en face. C'est elle qui a vu, la première, que la grille de vendredi n'était pas de lui.",
+   "alibi": "Jeudi à minuit, elle était au journal avec quatre collègues.",
+   "alibiEvidence": "e13_bouclage",
+   "trap": "« Il faudra bien que quelqu'un prenne la suite. J'aimerais que ce soit moi. »"
+  },
+  {
+   "id": "s_gonzague",
+   "contact": "gonzague",
+   "role": "Patron du journal",
+   "age": 55,
+   "address": "Auxerre",
+   "statement": "« Je lui ai dit d'arrêter ses devinettes, oui. J'ai des abonnés, moi. Jeudi soir, j'étais sur une estrade devant cent personnes. »",
+   "verdict": "Gonzague Marchais s'occupait bien des blancs : ceux qu'on boit. Jeudi à 19 heures, il chantait à Chablis.",
+   "alibi": "À 19h05, il est au micro de la fête du vin, à vingt kilomètres.",
+   "alibiEvidence": "e13_estrade",
+   "trap": "« Vous arrêtez ça, ou c'est moi qui vous arrête. »"
+  },
+  {
+   "id": "s_adele",
+   "contact": "adele",
+   "role": "Fille d'Achille",
+   "age": 35,
+   "address": "Dijon",
+   "statement": "« J'avais sa voiture ce week-end-là, et j'ai cassé un rétro. Je sais de quoi ça a l'air. J'étais à Dijon, dans un parking. »",
+   "verdict": "Adèle Vauquelin avait une voiture verte et un rétro cassé. Mais c'était le droit, et à 23h09, elle passait un péage à cent cinquante kilomètres.",
+   "alibi": "Le ticket de péage de Dijon, le 28 août à 23h09. Et le rétro cassé est du mauvais côté.",
+   "alibiEvidence": "e13_peage",
+   "trap": "« Si tu ne choisis pas, je choisirai pour toi. »"
+  },
+  {
+   "id": "s_lucien",
+   "contact": "lucien",
+   "role": "Médecin, son meilleur ami",
+   "age": 67,
+   "address": "Auxerre",
+   "statement": "« Jeudi, il n'est pas venu. J'ai attendu devant l'échiquier. Je le cherche depuis, comme tout le monde. »",
+   "verdict": "Lucien Brossard a renversé Elouan le 28 août. Il l'a sauvé, puis il s'est tu. Achille l'avait compris, et lui avait laissé quatre jours pour parler."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e13_mots",
+   "title": "Samedi, saules, verte, rétro",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_lundi",
+    "message:m13_mardi",
+    "message:m13_mercredi",
+    "message:m13_jeudi"
+   ],
+   "meaning": "Lus à la suite, les quatre mots racontent l'accident d'Elouan. Achille parlait au conducteur."
+  },
+  {
+   "id": "e13_brouillon",
+   "title": "Le mot de vendredi",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "photoInfo:p13_brouillon",
+    "mail:e13_vendredi"
+   ],
+   "meaning": "Au crayon : « Il joue toujours les blancs », six lettres. À 23h52, quelqu'un l'a remplacé par LUNE."
+  },
+  {
+   "id": "e13_blancs",
+   "title": "« Je prends les blancs »",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_blancs"
+   ],
+   "meaning": "Tous les jeudis depuis 1994, c'est lui. Et son prénom a six lettres."
+  },
+  {
+   "id": "e13_sanglier",
+   "title": "Un sanglier sans poils",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_sanglier",
+    "photoInfo:p13_coque"
+   ],
+   "meaning": "Il a perdu un rétroviseur le soir de l'accident. Achille l'a retrouvé à l'écluse."
+  },
+  {
+   "id": "e13_cabane",
+   "title": "Après l'écluse, le ponton bleu",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_cabane"
+   ],
+   "meaning": "Lucien dit qu'Achille n'est pas venu. Il l'attendait à quatre cents mètres du vélo."
+  },
+  {
+   "id": "e13_cle",
+   "title": "La clé des tomates",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_lumiere",
+    "note:n13_tomates"
+   ],
+   "meaning": "À minuit moins dix, quelqu'un était au bureau d'Achille. Une seule personne a sa clé.",
+   "anyOf": true
+  },
+  {
+   "id": "e13_respire",
+   "title": "« Respire, petit »",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_respire"
+   ],
+   "meaning": "Il appelle tout le monde « petit », même Achille. C'est la dernière chose qu'Elouan a entendue."
+  },
+  {
+   "id": "e13_bouclage",
+   "title": "Une pizza, quatre collègues",
+   "importance": "supporting",
+   "suspects": [
+    "s_philippine"
+   ],
+   "refs": [
+    "message:m13_bouclage",
+    "message:m13_cordialement"
+   ],
+   "meaning": "Elle était au journal à minuit, et elle s'est inquiétée avant tout le monde.",
+   "anyOf": true
+  },
+  {
+   "id": "e13_estrade",
+   "title": "Les blancs de Chablis",
+   "importance": "supporting",
+   "suspects": [
+    "s_gonzague"
+   ],
+   "refs": [
+    "photo:p13_fete",
+    "photoInfo:p13_fete"
+   ],
+   "meaning": "À 19h05, cent personnes l'écoutaient chanter.",
+   "anyOf": true
+  },
+  {
+   "id": "e13_peage",
+   "title": "Le rétro droit",
+   "importance": "supporting",
+   "suspects": [
+    "s_adele"
+   ],
+   "refs": [
+    "photo:p13_d3",
+    "photoInfo:p13_d3",
+    "photoInfo:p13_retro_adele",
+    "mail:e13_garage"
+   ],
+   "meaning": "Celui de l'écluse est un gauche. Et Adèle passait un péage, loin de là.",
+   "anyOf": true
+  },
+  {
+   "id": "f13_philippine",
+   "title": "« Plus modernes »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_philippine"
+   ],
+   "refs": [
+    "mail:e13_auger"
+   ],
+   "meaning": "Elle voulait sa place, et elle le lui a écrit. Il l'a encouragée.",
+   "anyOf": true
+  },
+  {
+   "id": "f13_gonzague",
+   "title": "Deux abonnés fâchés",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gonzague"
+   ],
+   "refs": [
+    "message:m13_menace",
+    "message:m13_comprend"
+   ],
+   "meaning": "Il parlait de la grille. Il n'a jamais compris à qui elle s'adressait.",
+   "anyOf": true
+  },
+  {
+   "id": "f13_adele",
+   "title": "Une voiture verte",
+   "importance": "falseLead",
+   "suspects": [
+    "s_adele"
+   ],
+   "refs": [
+    "message:m13_choix",
+    "message:m13_rayee"
+   ],
+   "meaning": "Un rétro cassé, une dispute pour une chambre. Rien à voir avec l'écluse.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Achille a changé un seul mot par grille, toujours au même endroit. Lisez-les dans l'ordre des jours.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Ces mots racontent un accident. La grille de vendredi devait donner la suite : comparez son brouillon et le courrier envoyé à 23h52.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "« Il joue toujours les blancs. » Six lettres. Cherchez à quel jeu Achille jouait le jeudi.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e13_mots",
+  "e13_brouillon",
+  "e13_blancs",
+  "e13_sanglier",
+  "e13_cabane"
+ ],
+ "solution": {
+  "culprit": "s_lucien",
+  "headline": "Le dernier mot de la grille était « Lucien ».",
+  "summary": "Achille avait compris qui avait renversé Elouan. Il a laissé quatre jours à son meilleur ami pour le dire lui-même.",
+  "reveal": [
+   {
+    "at": "2027-08-28 23:18",
+    "text": "Un inconnu appelle l'ambulance, et s'en va",
+    "evidence": "e13_respire"
+   },
+   {
+    "at": "2027-08-30 08:15",
+    "text": "Lucien raconte une histoire de sanglier",
+    "evidence": "e13_sanglier"
+   },
+   {
+    "at": "2027-09-12 17:50",
+    "text": "Premier mot changé : SAMEDI",
+    "evidence": "e13_mots"
+   },
+   {
+    "at": "2027-09-16 17:05",
+    "text": "« Il joue toujours les blancs. » Achille lui laisse jusqu'au soir",
+    "evidence": "e13_brouillon"
+   },
+   {
+    "at": "2027-09-16 17:20",
+    "text": "Lucien l'invite à la cabane",
+    "evidence": "e13_cabane"
+   },
+   {
+    "at": "2027-09-16 18:41",
+    "text": "Le vélo s'arrête à l'écluse",
+    "evidence": "e13_cabane"
+   },
+   {
+    "at": "2027-09-16 23:52",
+    "text": "La grille part, avec LUNE à la place du nom",
+    "evidence": "e13_brouillon"
+   }
+  ],
+  "story": [
+   "Le 28 août, Lucien Brossard rentrait d'un dîner. Il a vu le vélo trop tard. Il a couru, il a posé ses mains sur Elouan, il a compté, il a parlé. « Respire, petit. » Il l'a sauvé.",
+   "Puis l'ambulance est arrivée, et il est parti par le chemin. Une heure plus tard, il était de garde. C'est lui qui l'a reçu à l'hôpital.",
+   "Achille a trouvé la coque verte, dans l'herbe. Il aurait pu aller à la police. Il a préféré quatre définitions, pour laisser à son ami le temps d'être meilleur.",
+   "Jeudi, sur le ponton, Lucien a dit : « Je leur dirai demain. » Achille a répondu : « Tu l'as dit hier. » Il a voulu partir, Lucien l'a retenu par le bras, et la hanche d'Achille a cassé sur les planches.",
+   "Il l'a soigné. Il l'a couché, il a pris sa clé, il a changé un mot. Encore un jour, se disait-il. Encore un. Il avait remis l'échiquier près du lit.",
+   "On a trouvé Achille à midi, derrière la porte du ponton bleu, avec une attelle parfaite et une partie en cours. Il jouait les blancs."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_philippine",
+   "opening": {
+    "gesture": "Elle a un crayon planté dans son chignon.",
+    "text": "J'ai relu vendredi quarante fois. Il y a zéro faute, et tout est faux. Vous comprenez ça, vous ?"
+   },
+   "statements": [
+    {
+     "id": "s_philippine_1",
+     "statement": {
+      "gesture": "Elle retire le crayon, le remet.",
+      "text": "Sa place ? Je n'y ai jamais pensé. Je corrige, moi. Les virgules, ça me suffit."
+     },
+     "pieces": [
+      "mail:e13_auger",
+      "mail:e13_reponse"
+     ],
+     "reaction": {
+      "gesture": "Elle rougit jusqu'au crayon.",
+      "text": "Bon. J'ai montré mes grilles au patron, dans son dos, et je le lui ai écrit après, parce que j'avais honte. Il m'a répondu qu'il était jaloux. Il est comme ça."
+     },
+     "otherwise": {
+      "gesture": "Elle pince les lèvres.",
+      "text": "Des virgules. Des trémas, à la rigueur."
+     },
+     "unchallenged": {
+      "gesture": "Elle mordille le crayon.",
+      "text": "Son 12 vertical, il me fait rire même la nuit."
+     }
+    },
+    {
+     "id": "s_philippine_2",
+     "statement": {
+      "gesture": "Elle se tord les mains.",
+      "text": "La grille est arrivée tard, je l'ai passée. J'aurais dû voir que quelque chose clochait. Je n'ai rien vu."
+     },
+     "pieces": [
+      "message:m13_bouclage",
+      "call:k13_11",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "mail:e13_vendredi",
+      "message:m13_cordialement"
+     ],
+     "reaction": {
+      "gesture": "Elle pointe le crayon vers vous.",
+      "text": "Mais si ! « Cordialement » ! Je l'ai vu à neuf heures, avec un café, et j'ai appelé tout le monde. Trente ans de « À vos gommes », et d'un coup, « Cordialement »."
+     },
+     "otherwise": {
+      "gesture": "Elle secoue la tête.",
+      "text": "Rien. C'est mon métier de voir, et rien."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde sa montre.",
+      "text": "La pizza était froide, aussi."
+     }
+    },
+    {
+     "id": "s_philippine_3",
+     "statement": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Il change des mots, c'est son humeur. Il n'y a rien à lire là-dedans, croyez-moi."
+     },
+     "pieces": [
+      "message:m13_lundi",
+      "message:m13_mardi",
+      "message:m13_mercredi",
+      "message:m13_jeudi",
+      "photo:p13_d1",
+      "photoInfo:p13_d1",
+      "photo:p13_coque",
+      "photoInfo:p13_coque",
+      "photo:p13_d2",
+      "photoInfo:p13_d2"
+     ],
+     "reaction": {
+      "gesture": "Elle écrit les quatre mots sur sa main.",
+      "text": "Samedi, saules, verte, rétro… Oh. Le petit Meyer. Il écrivait à quelqu'un, et c'est moi qui portais les lettres."
+     },
+     "otherwise": {
+      "gesture": "Elle insiste.",
+      "text": "Des humeurs. Le jeudi, il est poète."
+     },
+     "unchallenged": {
+      "gesture": "Elle essuie une mine cassée.",
+      "text": "J'avais mis PORTE. C'était bien, PORTE."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle plante le crayon dans ses cheveux.",
+    "text": "Je vais demander à un avocat de me relire. Chacun son tour."
+   },
+   "closing": {
+    "gesture": "Elle s'arrête sur le seuil.",
+    "text": "Samedi, la grille est vide dans le journal. J'ai refusé d'en mettre une autre."
+   },
+   "afterwards": {
+    "full": "Philippine Auger a tout dit, avec les dates. Achille lui a cédé les mercredis, puis les vendredis.",
+    "partial": "Philippine Auger a parlé des grilles, moins de ses envies. Elle a corrigé le procès-verbal.",
+    "silent": "Philippine Auger n'a plus rien dit. Elle a laissé son crayon, taillé."
+   }
+  },
+  {
+   "suspect": "s_gonzague",
+   "opening": {
+    "gesture": "Il porte encore l'écharpe jaune de la confrérie.",
+    "text": "J'ai un journal qui sort lundi, et un grand trou en page 11. Achille EST la page 11. Dépêchons-nous."
+   },
+   "statements": [
+    {
+     "id": "s_gonzague_1",
+     "statement": {
+      "gesture": "Il lisse l'écharpe.",
+      "text": "Achille est libre d'écrire ce qu'il veut. Je n'interviens jamais. Jamais. C'est une question de principe."
+     },
+     "pieces": [
+      "message:m13_menace",
+      "message:m13_comprend",
+      "call:k13_06"
+     ],
+     "reaction": {
+      "gesture": "Il retire l'écharpe, gêné.",
+      "text": "« C'est moi qui vous arrête. » On dirait un gangster. J'avais deux abonnés au téléphone, je ne savais pas quoi répondre. J'ai eu peur du ridicule, voilà."
+     },
+     "otherwise": {
+      "gesture": "Il lève un doigt.",
+      "text": "Un principe. La presse est libre."
+     },
+     "unchallenged": {
+      "gesture": "Il soupire.",
+      "text": "Ma femme lit la page 11 avant la mienne."
+     }
+    },
+    {
+     "id": "s_gonzague_2",
+     "statement": {
+      "gesture": "Il cherche dans ses poches.",
+      "text": "Jeudi soir ? J'avais une obligation. Un peu… festive. Je préférerais que ça reste entre nous."
+     },
+     "pieces": [
+      "photo:p13_fete",
+      "photoInfo:p13_fete",
+      "photo:p13_fete"
+     ],
+     "reaction": {
+      "gesture": "Il se tasse sur la chaise.",
+      "text": "Vous avez la photo. J'ai chanté. Trois couplets. En ancien français. Cent personnes peuvent le jurer, et certaines le voudraient bien."
+     },
+     "otherwise": {
+      "gesture": "Il tousse.",
+      "text": "Une obligation professionnelle. Disons ça."
+     },
+     "unchallenged": {
+      "gesture": "Il plie l'écharpe.",
+      "text": "Le chablis était bon, cette année."
+     }
+    },
+    {
+     "id": "s_gonzague_3",
+     "statement": {
+      "gesture": "Il tape sur la table.",
+      "text": "Un vieil homme fatigué qui s'est perdu à vélo. J'ai déjà écrit l'article. Il est très digne."
+     },
+     "pieces": [
+      "message:m13_lundi",
+      "message:m13_mardi",
+      "message:m13_mercredi",
+      "message:m13_jeudi",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "message:m13_blancs",
+      "note:n13_methode",
+      "message:m13_promesse"
+     ],
+     "reaction": {
+      "gesture": "Il reste la main en l'air.",
+      "text": "« Quelqu'un sait. » Il menait une enquête, dans MON journal, et je lui ai dit d'arrêter. Déchirez mon article."
+     },
+     "otherwise": {
+      "gesture": "Il reprend son souffle.",
+      "text": "Très digne. Deux colonnes."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde par la fenêtre.",
+      "text": "J'ai une photo où il sourit presque."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il ajuste sa veste.",
+    "text": "L'avocat du journal est à Chablis aussi. Il chante faux. Laissez-lui la matinée."
+   },
+   "closing": {
+    "gesture": "Il revient sur ses pas.",
+    "text": "Si vous le trouvez, dites-lui que le 4 horizontal est à lui. Tous les jours. Pour toujours."
+   },
+   "afterwards": {
+    "full": "Gonzague Marchais a reconnu sa peur du ridicule. Il a publié la vraie grille de vendredi en première page.",
+    "partial": "Gonzague Marchais a parlé de la liberté de la presse, puis du chablis.",
+    "silent": "Gonzague Marchais s'est tu. La page 11 est restée blanche."
+   }
+  },
+  {
+   "suspect": "s_adele",
+   "opening": {
+    "gesture": "Elle a de la terre de tomates sur les genoux.",
+    "text": "J'ai fouillé tout le jardin. Je ne sais pas ce que je cherchais. Mon père, sous une tomate."
+   },
+   "statements": [
+    {
+     "id": "s_adele_1",
+     "statement": {
+      "gesture": "Elle frotte la terre.",
+      "text": "Avec papa, on ne s'est jamais disputés. On s'aime, c'est tout. Il est un peu tête en l'air."
+     },
+     "pieces": [
+      "message:m13_choix",
+      "message:m13_dur",
+      "photo:p13_d6",
+      "photoInfo:p13_d6"
+     ],
+     "reaction": {
+      "gesture": "Elle regarde ses mains sales.",
+      "text": "J'ai voulu le mettre dans une chambre avec vue sur un mur. J'avais peur qu'il meure tout seul, avec le gaz. Et il a disparu tout seul, à vélo."
+     },
+     "otherwise": {
+      "gesture": "Elle essaie de sourire.",
+      "text": "Jamais. Demandez au chat."
+     },
+     "unchallenged": {
+      "gesture": "Elle ramasse une miette de terre.",
+      "text": "Elles sont énormes, ses tomates. Il leur parle."
+     }
+    },
+    {
+     "id": "s_adele_2",
+     "statement": {
+      "gesture": "Elle se raidit.",
+      "text": "La voiture ? Je l'ai rendue propre. Je ne vois pas le rapport avec un vélo."
+     },
+     "pieces": [
+      "photo:p13_d3",
+      "photoInfo:p13_d3",
+      "photo:p13_retro_adele",
+      "photoInfo:p13_retro_adele",
+      "message:m13_rayee",
+      "photo:p13_coque",
+      "photoInfo:p13_coque",
+      "mail:e13_garage",
+      "photo:p13_d8"
+     ],
+     "reaction": {
+      "gesture": "Elle comprend, et pâlit.",
+      "text": "Le petit… Vous avez cru que c'était moi. Le droit, c'était le droit ! Et j'étais au péage, j'ai le ticket, je garde tout. Merci, mon Dieu, je garde tout."
+     },
+     "otherwise": {
+      "gesture": "Elle serre son sac.",
+      "text": "Une vieille 4L, c'est tout."
+     },
+     "unchallenged": {
+      "gesture": "Elle se mouche.",
+      "text": "Elle sent le chien. On n'a jamais eu de chien."
+     }
+    },
+    {
+     "id": "s_adele_3",
+     "statement": {
+      "gesture": "Elle baisse la voix.",
+      "text": "Il ne voit personne. Son chat, ses mots. Il n'a personne, papa. C'est bien pour ça que je m'inquiète."
+     },
+     "pieces": [
+      "note:n13_tomates",
+      "message:m13_lumiere",
+      "message:m13_blancs",
+      "message:m13_cabane",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "photo:p13_echecs",
+      "photoInfo:p13_echecs",
+      "calendar:cal13_echecs",
+      "photo:p13_d10",
+      "photoInfo:p13_d10"
+     ],
+     "reaction": {
+      "gesture": "Elle s'arrête net.",
+      "text": "Le jeudi. Bien sûr, le jeudi. Il a quelqu'un, le jeudi, depuis que je suis née. Pourquoi il ne m'a pas appelée, lui ?"
+     },
+     "otherwise": {
+      "gesture": "Elle secoue la tête.",
+      "text": "Personne. Moi, le dimanche. Un sur deux."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde la porte.",
+      "text": "J'ai laissé une assiette pour lui."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève, la terre tombe.",
+    "text": "Je vais appeler quelqu'un. Et après, je retourne arroser."
+   },
+   "closing": {
+    "gesture": "Elle se retourne.",
+    "text": "Ce matin, j'ai fermé le gaz. Il l'avait déjà fermé, en partant."
+   },
+   "afterwards": {
+    "full": "Adèle Vauquelin a tout dit, même la chambre 12. Achille vit toujours chez lui. Elle a pris les vendredis.",
+    "partial": "Adèle Vauquelin a parlé de la voiture, pas de la dispute. Elle a planté des carottes en attendant.",
+    "silent": "Adèle Vauquelin est restée muette, de la terre plein les ongles."
+   }
+  },
+  {
+   "suspect": "s_lucien",
+   "opening": {
+    "gesture": "Il pose un roi blanc sur la table, debout.",
+    "text": "Je l'avais dans la poche. Il jouait mal, ces temps-ci. Je mettais ça sur l'âge. Demandez-moi ce que vous voulez, petit."
+   },
+   "statements": [
+    {
+     "id": "s_lucien_1",
+     "statement": {
+      "gesture": "Il fait glisser le roi d'une case.",
+      "text": "Ma voiture ? Un sanglier. Il est sorti du bois, je n'ai rien pu faire. C'est fréquent, à l'automne."
+     },
+     "pieces": [
+      "message:m13_sanglier",
+      "photo:p13_coque",
+      "photoInfo:p13_coque",
+      "mail:e13_garage"
+     ],
+     "reaction": {
+      "gesture": "Il garde la main sur la pièce.",
+      "text": "On était en août, vous avez raison. Il a ramassé ce bout de plastique, et il l'a gardé quinze jours sans me le dire. Il attendait que je bouge."
+     },
+     "otherwise": {
+      "gesture": "Il recentre le roi.",
+      "text": "Un gros. Quatre-vingts kilos."
+     },
+     "unchallenged": {
+      "gesture": "Il souffle une poussière.",
+      "text": "J'y tiens, à cette voiture. Elle freine mal."
+     }
+    },
+    {
+     "id": "s_lucien_2",
+     "statement": {
+      "gesture": "Il regarde les cases vides de la table.",
+      "text": "Jeudi, je l'ai attendu jusqu'à dix heures. J'ai joué contre moi-même. J'ai perdu."
+     },
+     "pieces": [
+      "message:m13_cabane",
+      "track:t13_me",
+      "message:m13_lumiere",
+      "note:n13_tomates",
+      "calendar:cal13_echecs"
+     ],
+     "reaction": {
+      "gesture": "Il couche le roi, tout doucement.",
+      "text": "Il est vivant. Il a une attelle, il a mangé. Je passe toutes les quatre heures. Je voulais seulement encore un jour."
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Il aura crevé un pneu. Il ne sait pas réparer."
+     },
+     "unchallenged": {
+      "gesture": "Il se frotte les yeux.",
+      "text": "La cabane est humide. J'y vais peu."
+     }
+    },
+    {
+     "id": "s_lucien_3",
+     "statement": {
+      "gesture": "Il sourit, fatigué.",
+      "text": "Ses grilles, je les fais au café, comme tout le monde. Cette semaine, je n'ai rien remarqué."
+     },
+     "pieces": [
+      "message:m13_lundi",
+      "message:m13_mardi",
+      "message:m13_mercredi",
+      "message:m13_jeudi",
+      "message:m13_reponse",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "mail:e13_vendredi",
+      "message:m13_respire",
+      "message:m13_blancs",
+      "note:n13_methode",
+      "photo:p13_d2",
+      "photoInfo:p13_d2"
+     ],
+     "reaction": {
+      "gesture": "Il cherche ses mots, un par un.",
+      "text": "Lundi, j'ai cru au hasard. Mardi, j'ai renversé ma tasse. Je soignais ce gosse tous les jours, et tous les matins, mon ami m'écrivait dans le journal."
+     },
+     "otherwise": {
+      "gesture": "Il secoue la tête.",
+      "text": "Plus faciles que d'habitude, peut-être."
+     },
+     "unchallenged": {
+      "gesture": "Il remet le roi dans sa poche.",
+      "text": "Il triche un peu, sur les lettres doubles."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève en s'appuyant sur le dossier.",
+    "text": "Je voudrais que quelqu'un m'assiste. J'ai été courageux dix minutes dans ma vie, et c'est passé."
+   },
+   "closing": {
+    "gesture": "Il laisse le roi blanc sur la table.",
+    "text": "Donnez-le au petit. Il apprendra vite."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Lucien a demandé à voir Elouan. Elouan a dit : « Pas maintenant. Mais dites-lui que je respire. »",
+    "partial": "Après le verdict, Lucien a parlé de la voiture, puis de la cabane. Du silence, il n'a pas su parler.",
+    "silent": "Lucien n'a rien dit. Il a avancé un pion invisible, et il a attendu."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Achille Vauquelin",
+    "text": "Merci. Ma hanche a neuf lettres : douloureuse. Non, onze. Je baisse."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "Un nom en six lettres",
+    "text": "La vraie grille de vendredi est en première page. Quatre cents lecteurs ont écrit. Un seul se plaint."
+   },
+   {
+    "kind": "message",
+    "from": "Elouan Meyer",
+    "text": "j'ai marché douze pas. il a compté tout haut, monsieur vauquelin. le treizième c'était pour lui"
+   },
+   {
+    "kind": "message",
+    "from": "Eugénie Vauquelin",
+    "text": "Il m'a donné le 7 vertical. C'était « frère ». Quel cabotin."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "L'auteur des mots croisés retrouvé vivant",
+    "text": "L'ami mis en cause n'a pas dit un mot. La grille, elle, avait déjà tout dit."
+   },
+   {
+    "kind": "message",
+    "from": "Sylvette Meyer",
+    "text": "Il lui apportait des BD. Tous les jours. Je lui disais merci. Tous les jours."
+   },
+   {
+    "kind": "message",
+    "from": "Achille Vauquelin",
+    "text": "L'échiquier est resté comme il était. C'est à lui de jouer."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "Disparition : une mauvaise réponse",
+    "text": "Le journal laisse la grille de samedi vide, « jusqu'à ce qu'il revienne la remplir »."
+   },
+   {
+    "kind": "message",
+    "from": "Elouan Meyer",
+    "text": "c'est pas le bon nom. ça rentre pas dans les cases. comptez les lettres"
+   },
+   {
+    "kind": "message",
+    "from": "Ginette Pardon",
+    "text": "Les tomates tombent. Personne ne les ramasse. J'ose plus les manger."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Commissariat d'Auxerre",
+    "text": "La sacoche est ici, avec la gomme. On n'a pas touché au sandwich."
+   },
+   {
+    "kind": "message",
+    "from": "Elouan Meyer",
+    "text": "j'ai recopié la grille sur mon plâtre. il me manque un mot. six lettres"
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "Page 11, une grille vide",
+    "text": "Pour la première fois en trente ans, les mots croisés ne paraissent pas."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_013_ok",
+   "text": "C'est Lacaze. Il m'a relu une grille, à l'hôpital. J'avais six fautes. Il m'a dit : à vos gommes."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_013_ko",
+   "text": "C'est Lacaze. La grille n'est pas finie, et on a rempli une mauvaise case. Prenez une gomme. On recommence."
+  }
+ }
+}

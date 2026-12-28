@@ -1,0 +1,2289 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "DISAPPEARANCE",
+  "city": "Auxerre",
+  "place": "Willows Lock",
+  "subject": "Achille Vauquelin",
+  "subjectLabel": "MISSING",
+  "subjectAge": 67,
+  "subjectContact": "me",
+  "lastContact": "2027-09-16 18:41",
+  "latitude": 47.785,
+  "longitude": 3.59
+ },
+ "schemaVersion": 1,
+ "id": "case_013",
+ "number": 13,
+ "title": "FOUR ACROSS",
+ "tagline": "He never accused anyone. He just wrote clues.",
+ "synopsis": [
+  "For thirty years, Achille Vauquelin, 67, has written the crossword for the Auxerre newspaper. On Thursday evening, September 16, he rode off on his bike. He never came home.",
+  "This Saturday morning, a fisherman found the bike leaning against a willow by the lock. The phone was in the saddlebag, with an eraser and a sandwich.",
+  "And yet on Friday, his crossword did reach the paper. On time. Someone sent it for him."
+ ],
+ "objective": "Find out who made Achille disappear.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_013_lacaze",
+  "text": "It's Lacaze. I do his crossword every morning, over coffee. I've never finished one. This week, four across struck me as odd, four days in a row. That man never does anything by chance. I think he was talking to someone."
+ },
+ "opening": {
+  "message": "m13_eugenie_app"
+ },
+ "relative": {
+  "name": "Elouan Meyer",
+  "relation": "Achille's student",
+  "contact": "elouan",
+  "afterSeconds": 45,
+  "intro": "hi it's elouan. i'm 17 and i have a metal leg. mr vauquelin always answers me, even just to say no. he's not answering",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "if you read all of this week's 4 across in a row, what do you get? i only have wednesday",
+    "accepts": [
+     "message:m13_lundi",
+     "message:m13_mardi",
+     "message:m13_mercredi",
+     "message:m13_jeudi",
+     "photo:p13_d1",
+     "photoInfo:p13_d1"
+    ],
+    "reaction": "saturday. willows. green. mirror. that's my night. that's my accident",
+    "otherwise": "no, the 4 across. philippine is the one who checks them"
+   },
+   {
+    "id": "rq2",
+    "text": "friday's was lame. did he really make it?",
+    "accepts": [
+     "mail:e13_vendredi",
+     "message:m13_cordialement",
+     "message:m13_facile",
+     "photo:p13_brouillon",
+     "photoInfo:p13_brouillon",
+     "message:m13_lumiere",
+     "message:m13_robert_lune"
+    ],
+    "reaction": "\"kind regards.\" someone sat down at his desk. that gives me chills",
+    "otherwise": "i mean friday. MOON. compare it with his draft"
+   },
+   {
+    "id": "rq3",
+    "text": "his daughter's here, she's crying in the hallway. she had the green car that night. was it her?",
+    "accepts": [
+     "photo:p13_retro_adele",
+     "photoInfo:p13_retro_adele",
+     "message:m13_rayee",
+     "photo:p13_d3",
+     "photo:p13_d3",
+     "photoInfo:p13_d3",
+     "photo:p13_coque",
+     "photoInfo:p13_coque",
+     "mail:e13_garage"
+    ],
+    "reaction": "not the same side. phew. she brought me pastries",
+    "otherwise": "look at the mirrors. which one's broken on her car?"
+   },
+   {
+    "id": "rq4",
+    "text": "\"he always plays white.\" is that soccer?",
+    "accepts": [
+     "message:m13_blancs",
+     "photo:p13_echecs",
+     "photoInfo:p13_echecs",
+     "photo:p13_d10",
+     "photoInfo:p13_d10",
+     "photo:p13_brouillon",
+     "photoInfo:p13_brouillon"
+    ],
+    "reaction": "chess. on thursdays. no. wait. not him",
+    "otherwise": "look for someone who always takes white. at what, i don't know"
+   },
+   {
+    "id": "rq5",
+    "text": "where was he going, on his bike, with a sandwich?",
+    "accepts": [
+     "message:m13_cabane",
+     "track:t13_me",
+     "calendar:cal13_echecs"
+    ],
+    "reaction": "the cabin. the doctor took me fishing there for my sixteenth birthday",
+    "otherwise": "thursday evening. he must have told someone where he was going"
+   }
+  ],
+  "closing": "they found him. he asked if i'd finished the crossword. i said yes. i put the name in. six letters. i cried all over the squares"
+ },
+ "firstLead": "Philippine proofreads the crosswords. Write down this week's \"4 across\" answers, in order.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-09-18 09:40",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_achille",
+   "label": "Achille's phone",
+   "model": "Nokia G62",
+   "wallpaper": "shore",
+   "batteryPercent": 53,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Achille Vauquelin",
+     "phone": "+33 6 34 38 88 88",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "achille.vauquelin@laposte.net",
+     "birthday": "08/03/1960",
+     "isOwner": true
+    },
+    {
+     "id": "adele",
+     "name": "Adèle Vauquelin",
+     "phone": "+33 6 24 84 30 86",
+     "relation": "My daughter, in Dijon",
+     "avatarHue": 0.92,
+     "birthday": "12/10/1991"
+    },
+    {
+     "id": "lucien",
+     "name": "Lucien Brossard",
+     "phone": "+33 6 19 29 83 94",
+     "relation": "Doctor. My friend, Thursday chess",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "philippine",
+     "name": "Philippine Auger",
+     "phone": "+33 6 24 17 10 69",
+     "relation": "Proofreader at the paper",
+     "avatarHue": 0.78,
+     "email": "p.auger@courrier-auxerre.fr"
+    },
+    {
+     "id": "gonzague",
+     "name": "Gonzague Marchais",
+     "phone": "+33 6 28 96 38 04",
+     "relation": "Editor of the paper",
+     "avatarHue": 0.08,
+     "email": "g.marchais@courrier-auxerre.fr"
+    },
+    {
+     "id": "elouan",
+     "name": "Elouan Meyer",
+     "phone": "+33 6 56 17 88 78",
+     "relation": "17. My crossword student",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "eugenie",
+     "name": "Eugénie Vauquelin",
+     "phone": "+33 6 02 36 19 11",
+     "relation": "My sister",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "sylvette",
+     "name": "Sylvette Meyer",
+     "phone": "+33 6 34 58 96 56",
+     "relation": "Elouan's mother",
+     "avatarHue": 0.88
+    },
+    {
+     "id": "centre13",
+     "name": "Les Coteaux Rehab Center",
+     "phone": "+33 6 18 33 46 30",
+     "relation": "",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "garage13",
+     "name": "Yonne Garage",
+     "phone": "+33 6 63 97 71 73",
+     "relation": "",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "biblio",
+     "name": "Neighborhood Library",
+     "phone": "+33 6 55 86 47 56",
+     "relation": "",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "voisine13",
+     "name": "Ginette Pardon",
+     "phone": "+33 6 82 41 84 16",
+     "relation": "Neighbor",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "lecteur",
+     "name": "A loyal reader (Mr. Robert)",
+     "phone": "+33 6 45 77 82 34",
+     "relation": "Subscriber since 1981",
+     "avatarHue": 0.55
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c13_philippine",
+     "participants": [
+      "philippine"
+     ],
+     "messages": [
+      {
+       "id": "m13_philippine_01",
+       "from": "philippine",
+       "at": "2027-09-06 17:45",
+       "text": "Good for tomorrow. 12 down made me laugh out loud on the bus"
+      },
+      {
+       "id": "m13_philippine_02",
+       "from": "me",
+       "at": "2027-09-06 17:52",
+       "text": "Then I've done my job. Erasers ready."
+      },
+      {
+       "id": "m13_lundi",
+       "from": "philippine",
+       "at": "2027-09-12 17:50",
+       "text": "Good for Monday. You changed 4 across at the last minute: SATURDAY. You never touch anything once it's sent!"
+      },
+      {
+       "id": "m13_philippine_04",
+       "from": "me",
+       "at": "2027-09-12 17:58",
+       "text": "A whim. Erasers ready."
+      },
+      {
+       "id": "m13_mardi",
+       "from": "philippine",
+       "at": "2027-09-13 17:48",
+       "text": "Good for Tuesday. 4 across changed again: WILLOWS. It used to be DOORWAY. Are you all right?"
+      },
+      {
+       "id": "m13_philippine_06",
+       "from": "me",
+       "at": "2027-09-13 18:03",
+       "text": "Very well. I'm gardening."
+      },
+      {
+       "id": "m13_mercredi",
+       "from": "philippine",
+       "at": "2027-09-14 17:51",
+       "text": "Good for Wednesday. 4 across: GREEN. Your clue, \"The culprit's, if you ask me,\" sounds like a novel."
+      },
+      {
+       "id": "m13_philippine_08",
+       "from": "me",
+       "at": "2027-09-14 18:10",
+       "text": "I've always wanted to write one."
+      },
+      {
+       "id": "m13_jeudi",
+       "from": "philippine",
+       "at": "2027-09-15 17:47",
+       "text": "Good for Thursday. 4 across: MIRROR. \"A piece of it is missing.\" Achille, who are you talking to?"
+      },
+      {
+       "id": "m13_philippine_10",
+       "from": "me",
+       "at": "2027-09-15 18:20",
+       "text": "To someone who does my crossword every morning."
+      },
+      {
+       "id": "m13_bouclage",
+       "from": "philippine",
+       "at": "2027-09-17 00:04",
+       "text": "I got your Friday crossword, it's midnight, I'm still at the office closing the paper with four colleagues and a pizza. You never work this late?"
+      },
+      {
+       "id": "m13_cordialement",
+       "from": "philippine",
+       "at": "2027-09-17 09:12",
+       "text": "You wrote \"Kind regards.\" You have never in your life written \"Kind regards.\" Achille?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_lucien",
+     "participants": [
+      "lucien"
+     ],
+     "messages": [
+      {
+       "id": "m13_lucien_01",
+       "from": "lucien",
+       "at": "2027-08-26 21:40",
+       "text": "Checkmate, and you never saw it coming. You're getting old, kid."
+      },
+      {
+       "id": "m13_lucien_02",
+       "from": "me",
+       "at": "2027-08-26 21:44",
+       "text": "You're three months older than me."
+      },
+      {
+       "id": "m13_sanglier",
+       "from": "lucien",
+       "at": "2027-08-30 08:15",
+       "text": "I'm on foot this week. A wild boar tore off one of my mirrors on Saturday night, on the way home. Poor old Volvo."
+      },
+      {
+       "id": "m13_lucien_04",
+       "from": "me",
+       "at": "2027-08-30 08:22",
+       "text": "And the boar?"
+      },
+      {
+       "id": "m13_lucien_05",
+       "from": "lucien",
+       "at": "2027-08-30 08:41",
+       "text": "I don't know. I think about it all the time."
+      },
+      {
+       "id": "m13_lucien_06",
+       "from": "lucien",
+       "at": "2027-09-02 18:30",
+       "text": "No chess tonight, I'm staying at the hospital with the Meyer boy. He's a good kid."
+      },
+      {
+       "id": "m13_lucien_07",
+       "from": "me",
+       "at": "2027-09-02 18:36",
+       "text": "Are you his doctor?"
+      },
+      {
+       "id": "m13_lucien_08",
+       "from": "lucien",
+       "at": "2027-09-02 18:52",
+       "text": "I was on call. I took him on when he came in, and I haven't left him since."
+      },
+      {
+       "id": "m13_blancs",
+       "from": "lucien",
+       "at": "2027-09-09 17:05",
+       "text": "Tonight 18:30. I'm playing white, as I have since 1994. No point arguing."
+      },
+      {
+       "id": "m13_lucien_10",
+       "from": "me",
+       "at": "2027-09-09 17:12",
+       "text": "One day I'll take white from you."
+      },
+      {
+       "id": "m13_lucien_11",
+       "from": "lucien",
+       "at": "2027-09-09 23:10",
+       "text": "You didn't say a word all evening. Coming down with something?"
+      },
+      {
+       "id": "m13_lucien_12",
+       "from": "me",
+       "at": "2027-09-09 23:18",
+       "text": "A clue."
+      },
+      {
+       "id": "m13_reponse",
+       "from": "lucien",
+       "at": "2027-09-16 08:02",
+       "text": "MIRROR. It took me a long time this morning."
+      },
+      {
+       "id": "m13_lucien_14",
+       "from": "me",
+       "at": "2027-09-16 08:20",
+       "text": "I know."
+      },
+      {
+       "id": "m13_cabane",
+       "from": "lucien",
+       "at": "2027-09-16 17:20",
+       "text": "Come to my cabin tonight instead. Past the lock, the blue dock. We'll have some peace. I've set up the board. We'll talk about 4 across."
+      },
+      {
+       "id": "m13_lucien_16",
+       "from": "me",
+       "at": "2027-09-16 17:31",
+       "text": "I'll bring the sandwich."
+      }
+     ]
+    },
+    {
+     "id": "c13_adele",
+     "participants": [
+      "adele"
+     ],
+     "messages": [
+      {
+       "id": "m13_adele_01",
+       "from": "adele",
+       "at": "2027-08-24 19:10",
+       "text": "Dad, the Tilleuls residence has a room in October. With a garden. At least look at the photo"
+      },
+      {
+       "id": "m13_adele_02",
+       "from": "me",
+       "at": "2027-08-24 19:32",
+       "text": "The photo was taken from very close up."
+      },
+      {
+       "id": "m13_adele_03",
+       "from": "adele",
+       "at": "2027-08-28 10:15",
+       "text": "I'm borrowing the green car for the weekend, mine broke down. Kisses"
+      },
+      {
+       "id": "m13_rayee",
+       "from": "adele",
+       "at": "2027-08-29 11:20",
+       "text": "I damaged the green car, sorry sorry sorry. The RIGHT mirror, against a parking garage pillar, in Dijon. I'll pay",
+       "photo": "p13_retro_adele"
+      },
+      {
+       "id": "m13_adele_05",
+       "from": "me",
+       "at": "2027-08-29 11:41",
+       "text": "Is the pillar all right?"
+      },
+      {
+       "id": "m13_choix",
+       "from": "adele",
+       "at": "2027-09-07 20:15",
+       "text": "You leave the gas on and you talk to your crossword clues. If you don't decide, I'll decide for you."
+      },
+      {
+       "id": "m13_adele_07",
+       "from": "me",
+       "at": "2027-09-07 20:40",
+       "text": "At least the clues answer back."
+      },
+      {
+       "id": "m13_dur",
+       "from": "adele",
+       "at": "2027-09-07 20:42",
+       "text": "It's hard, Dad. For me too"
+      },
+      {
+       "id": "m13_adele_09",
+       "from": "adele",
+       "at": "2027-09-16 19:40",
+       "text": "The kids got their swimming medals. They're asking if \"crawl\" works in a crossword"
+      },
+      {
+       "id": "m13_adele_10",
+       "from": "adele",
+       "at": "2027-09-17 13:05",
+       "text": "Dad, Philippine called me. Where are you?",
+       "unread": true
+      },
+      {
+       "id": "m13_adele_11",
+       "from": "adele",
+       "at": "2027-09-17 18:30",
+       "text": "I'm driving over. I'll never mention the residence again. Answer me.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_gonzague",
+     "participants": [
+      "gonzague"
+     ],
+     "messages": [
+      {
+       "id": "m13_gonzague_01",
+       "from": "gonzague",
+       "at": "2027-09-01 11:00",
+       "text": "Thirty years of crosswords! We're running a special page on October 3. Find a photo where you're smiling"
+      },
+      {
+       "id": "m13_gonzague_02",
+       "from": "me",
+       "at": "2027-09-01 11:20",
+       "text": "There isn't one."
+      },
+      {
+       "id": "m13_menace",
+       "from": "gonzague",
+       "at": "2027-09-15 09:35",
+       "text": "Two subscribers called about your 4 across. \"The culprit\"?? This newspaper is not your private diary. Stop it, or I'll stop you."
+      },
+      {
+       "id": "m13_gonzague_04",
+       "from": "me",
+       "at": "2027-09-15 09:50",
+       "text": "You mean the crossword."
+      },
+      {
+       "id": "m13_comprend",
+       "from": "gonzague",
+       "at": "2027-09-15 09:51",
+       "text": "You know perfectly well what I mean"
+      },
+      {
+       "id": "m13_gonzague_06",
+       "from": "gonzague",
+       "at": "2027-09-16 12:10",
+       "text": "I'm at the wine festival in Chablis tonight. I'm in charge of the whites, as every year. Do NOT change ANYTHING in the crossword."
+      }
+     ]
+    },
+    {
+     "id": "c13_elouan",
+     "participants": [
+      "elouan"
+     ],
+     "messages": [
+      {
+       "id": "m13_elouan_01",
+       "from": "elouan",
+       "at": "2027-07-02 16:40",
+       "text": "mr vauquelin what's a 3 letter word for \"stream of water\""
+      },
+      {
+       "id": "m13_elouan_02",
+       "from": "me",
+       "at": "2027-07-02 16:52",
+       "text": "Look for it. That's the whole point."
+      },
+      {
+       "id": "m13_elouan_03",
+       "from": "elouan",
+       "at": "2027-07-02 17:30",
+       "text": "RIO. no that's a city. i hate you"
+      },
+      {
+       "id": "m13_elouan_04",
+       "from": "elouan",
+       "at": "2027-08-28 21:55",
+       "text": "biking home from Tim's, i'll show you my first crossword tomorrow!!"
+      },
+      {
+       "id": "m13_elouan_05",
+       "from": "elouan",
+       "at": "2027-09-04 15:20",
+       "text": "they say 2 months before i can walk again. doc Brossard says less. he comes every day, he brings comics"
+      },
+      {
+       "id": "m13_elouan_06",
+       "from": "me",
+       "at": "2027-09-04 15:34",
+       "text": "Do you remember anything?"
+      },
+      {
+       "id": "m13_respire",
+       "from": "elouan",
+       "at": "2027-09-04 15:41",
+       "text": "just a man saying \"breathe, kid, breathe.\" after that nothing"
+      },
+      {
+       "id": "m13_voix",
+       "from": "elouan",
+       "at": "2027-09-15 14:10",
+       "text": "Mr. Vauquelin, it's Elouan. I got four across! It's \"green.\" It took me two hours, the nurse wanted to turn off the light. Hey, why are you writing about the night I fell?",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_013_elouan",
+        "tone": "un ado fatigué, mais fier"
+       }
+      },
+      {
+       "id": "m13_elouan_09",
+       "from": "me",
+       "at": "2027-09-15 14:32",
+       "text": "Because somebody has to finish that crossword."
+      },
+      {
+       "id": "m13_facile",
+       "from": "elouan",
+       "at": "2027-09-17 08:15",
+       "text": "today 4 across was MOON. way too easy. are you sick?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_eugenie",
+     "participants": [
+      "eugenie"
+     ],
+     "messages": [
+      {
+       "id": "m13_eugenie_01",
+       "from": "eugenie",
+       "at": "2027-09-05 11:00",
+       "text": "I finished your crossword in 14 minutes. You're slipping."
+      },
+      {
+       "id": "m13_eugenie_02",
+       "from": "me",
+       "at": "2027-09-05 11:12",
+       "text": "You asked the neighbor."
+      },
+      {
+       "id": "m13_eugenie_03",
+       "from": "eugenie",
+       "at": "2027-09-05 11:13",
+       "text": "Just one word."
+      },
+      {
+       "id": "m13_eugenie_app",
+       "from": "eugenie",
+       "at": "2027-09-18 08:20",
+       "text": "Achille. I left 7 down blank on purpose. You have to come home and tell me.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_sylvette",
+     "participants": [
+      "sylvette"
+     ],
+     "messages": [
+      {
+       "id": "m13_sylvette_01",
+       "from": "sylvette",
+       "at": "2027-08-29 06:50",
+       "text": "Elouan had an accident last night, by the lock. A car. It didn't stop. He's in surgery."
+      },
+      {
+       "id": "m13_sylvette_02",
+       "from": "me",
+       "at": "2027-08-29 06:58",
+       "text": "I'm on my way. I'll bring coffee."
+      },
+      {
+       "id": "m13_sylvette_03",
+       "from": "sylvette",
+       "at": "2027-09-03 12:15",
+       "text": "The police say there are no witnesses. Someone called the ambulance without giving a name."
+      },
+      {
+       "id": "m13_promesse",
+       "from": "me",
+       "at": "2027-09-03 12:40",
+       "text": "Somebody knows, Sylvette. I'm going to give them time to say it."
+      }
+     ]
+    },
+    {
+     "id": "c13_robert",
+     "participants": [
+      "lecteur"
+     ],
+     "messages": [
+      {
+       "id": "m13_robert_01",
+       "from": "lecteur",
+       "at": "2027-09-08 07:30",
+       "text": "Sir, in 9 down, \"platypus\" has only one p at the front."
+      },
+      {
+       "id": "m13_robert_02",
+       "from": "me",
+       "at": "2027-09-08 08:00",
+       "text": "I'll give it your regards."
+      },
+      {
+       "id": "m13_robert_03",
+       "from": "lecteur",
+       "at": "2027-09-14 07:45",
+       "text": "\"WILLOWS\"! I didn't sleep a wink."
+      },
+      {
+       "id": "m13_robert_lune",
+       "from": "lecteur",
+       "at": "2027-09-17 07:40",
+       "text": "\"MOON\": \"It shines at night.\" Sir, is this a joke?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c13_garage",
+     "participants": [
+      "garage13"
+     ],
+     "messages": [
+      {
+       "id": "m13_garage_01",
+       "from": "garage13",
+       "at": "2027-09-10 10:00",
+       "text": "Your green Renault 4 is ready. Right mirror replaced."
+      },
+      {
+       "id": "m13_garage_02",
+       "from": "me",
+       "at": "2027-09-10 10:15",
+       "text": "Do you replace a lot of green mirrors?"
+      },
+      {
+       "id": "m13_garage_03",
+       "from": "garage13",
+       "at": "2027-09-10 10:22",
+       "text": "Two this month."
+      }
+     ]
+    },
+    {
+     "id": "c13_ginette",
+     "participants": [
+      "voisine13"
+     ],
+     "messages": [
+      {
+       "id": "m13_ginette_01",
+       "from": "voisine13",
+       "at": "2027-09-11 19:00",
+       "text": "Your tomatoes are falling on me"
+      },
+      {
+       "id": "m13_ginette_02",
+       "from": "me",
+       "at": "2027-09-11 19:06",
+       "text": "Eat them."
+      },
+      {
+       "id": "m13_lumiere",
+       "from": "voisine13",
+       "at": "2027-09-17 07:10",
+       "text": "Did you have your study light on in the middle of the night, around ten to midnight? I saw someone, I figured it was the doctor coming to water the plants.",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k13_03",
+     "contact": "adele",
+     "direction": "incoming",
+     "at": "2027-08-24 19:35",
+     "durationSeconds": 720
+    },
+    {
+     "id": "k13_02",
+     "contact": "sylvette",
+     "direction": "incoming",
+     "at": "2027-08-29 07:05",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k13_04",
+     "contact": "lucien",
+     "direction": "outgoing",
+     "at": "2027-09-02 18:55",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k13_01",
+     "contact": "eugenie",
+     "direction": "incoming",
+     "at": "2027-09-05 11:15",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k13_10",
+     "contact": "biblio",
+     "direction": "incoming",
+     "at": "2027-09-08 14:20",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k13_07",
+     "contact": "garage13",
+     "direction": "outgoing",
+     "at": "2027-09-10 10:25",
+     "durationSeconds": 330
+    },
+    {
+     "id": "k13_05",
+     "contact": "philippine",
+     "direction": "incoming",
+     "at": "2027-09-13 18:06",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k13_06",
+     "contact": "gonzague",
+     "direction": "incoming",
+     "at": "2027-09-15 09:55",
+     "durationSeconds": 65
+    },
+    {
+     "id": "k13_08",
+     "contact": "centre13",
+     "direction": "outgoing",
+     "at": "2027-09-15 14:35",
+     "durationSeconds": 410
+    },
+    {
+     "id": "k13_09",
+     "contact": "elouan",
+     "direction": "incoming",
+     "at": "2027-09-15 14:40",
+     "durationSeconds": 660
+    },
+    {
+     "id": "k13_11",
+     "contact": "philippine",
+     "direction": "missed",
+     "at": "2027-09-17 09:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k13_12",
+     "contact": "adele",
+     "direction": "missed",
+     "at": "2027-09-17 13:07",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k13_13",
+     "contact": "eugenie",
+     "direction": "missed",
+     "at": "2027-09-17 19:30",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl13_achille",
+     "name": "Achille's place",
+     "kind": "home",
+     "x": 0.15,
+     "y": 0.49,
+     "latitude": 47.798,
+     "longitude": 3.57,
+     "about": "A narrow house, a study upstairs, tomatoes"
+    },
+    {
+     "id": "pl13_ecluse",
+     "name": "Willows Lock",
+     "kind": "park",
+     "x": 0.22,
+     "y": 0.8,
+     "latitude": 47.785,
+     "longitude": 3.59,
+     "about": "Where Elouan was hit on August 28"
+    },
+    {
+     "id": "pl13_cabane",
+     "name": "The cabin by the blue dock",
+     "kind": "home",
+     "x": 0.23,
+     "y": 0.88,
+     "latitude": 47.7815,
+     "longitude": 3.594,
+     "about": "Four hundred meters past the lock. It belongs to Lucien",
+     "revealedBy": [
+      "message:m13_cabane"
+     ]
+    },
+    {
+     "id": "pl13_journal",
+     "name": "Le Courrier d'Auxerre",
+     "kind": "work",
+     "x": 0.17,
+     "y": 0.54,
+     "latitude": 47.796,
+     "longitude": 3.577,
+     "about": "The newspaper. They close the pages at midnight"
+    },
+    {
+     "id": "pl13_coteaux",
+     "name": "Les Coteaux Center",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.33,
+     "latitude": 47.805,
+     "longitude": 3.56,
+     "about": "Where Elouan is learning to walk again"
+    },
+    {
+     "id": "pl13_chablis",
+     "name": "Chablis",
+     "kind": "bar",
+     "x": 0.88,
+     "y": 0.12,
+     "latitude": 47.814,
+     "longitude": 3.798,
+     "about": "Twenty kilometers away. The wine festival",
+     "revealedBy": [
+      "message:m13_menace",
+      "photo:p13_fete",
+      "photoInfo:p13_fete"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t13_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t13_me_1",
+       "at": "2027-09-15 15:10",
+       "place": "pl13_coteaux",
+       "note": "1-hour stop"
+      },
+      {
+       "id": "tp_t13_me_2",
+       "at": "2027-09-15 16:30",
+       "place": "pl13_achille"
+      },
+      {
+       "id": "tp_t13_me_3",
+       "at": "2027-09-16 18:12",
+       "place": "pl13_achille",
+       "note": "Leaves by bike"
+      },
+      {
+       "id": "tp_t13_me_4",
+       "at": "2027-09-16 18:41",
+       "place": "pl13_ecluse",
+       "note": "Hasn't moved since"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p13_brouillon",
+     "takenAt": "2027-09-16 17:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Friday's crossword, in pencil, on his desk.",
+     "details": "4 across has been left blank. Six squares. The eraser has gone over the same spot several times.",
+     "style": "document",
+     "lines": [
+      "FRIDAY 17",
+      "4 across: \"He always plays white.\"",
+      "6 letters",
+      "(Give him until tonight.)"
+     ],
+     "place": "Achille's place",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_coque",
+     "takenAt": "2027-09-03 10:35",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "A piece of green plastic in the grass, near the water.",
+     "details": "It's a mirror cover, left side. Underneath, a label: \"Volvo.\"",
+     "place": "Willows Lock",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_retro_adele",
+     "takenAt": "2027-08-29 11:15",
+     "source": "received",
+     "scene": "car",
+     "caption": "The side of an old green Renault 4.",
+     "details": "The right mirror is hanging by a wire. The left one is intact.",
+     "from": "adele",
+     "receivedAt": "2027-08-29 11:20",
+     "place": "Dijon",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p13_velo",
+     "takenAt": "2027-09-12 09:20",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "An old black bike with a leather saddlebag.",
+     "details": "The bell is shaped like the letter A.",
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_echecs",
+     "takenAt": "2027-09-09 19:02",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A wooden chessboard, a game in progress.",
+     "details": "Two glasses of red wine. A hand is moving a white pawn.",
+     "place": "Achille's place",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_fete",
+     "takenAt": "2027-09-16 19:05",
+     "source": "received",
+     "scene": "party",
+     "caption": "A stage, string lights, a man at a microphone.",
+     "details": "About a hundred people, glasses raised. The man at the microphone is wearing a wine brotherhood sash.",
+     "from": "gonzague",
+     "receivedAt": "2027-09-16 19:12",
+     "place": "Chablis",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p13_tomates",
+     "takenAt": "2027-09-11 08:30",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Enormous tomatoes behind a fence.",
+     "details": "One of them has made it over the fence.",
+     "place": "Achille's place",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_chat",
+     "takenAt": "2027-09-06 21:15",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A gray cat lying on an open dictionary.",
+     "details": "One word can still be read between its paws: \"patience.\"",
+     "place": "Achille's place",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d1",
+     "takenAt": "2027-09-14 08:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Tuesday's crossword, in the paper.",
+     "details": "Filled in by Eugénie, who handed it back with a grade.",
+     "style": "document",
+     "lines": [
+      "4 across: \"They weep by the water.\"",
+      "Answer: WILLOWS",
+      "Eugénie's grade: 16/20"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d2",
+     "takenAt": "2027-08-31 16:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A newspaper clipping.",
+     "details": "Underlined in pencil: \"a man's voice, calm.\"",
+     "style": "document",
+     "lines": [
+      "Cyclist, 17, hit by car",
+      "Saturday, August 28, around 23:00, Willows Lock",
+      "Ambulance called at 23:18 by an unknown caller, a man's voice, calm"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d3",
+     "takenAt": "2027-08-29 13:02",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "A toll receipt.",
+     "details": "Adèle keeps them all, for her expenses.",
+     "from": "adele",
+     "receivedAt": "2027-08-29 13:02",
+     "style": "document",
+     "lines": [
+      "DIJON-SUD TOLL",
+      "28/08/2027 23:09",
+      "14,20 €",
+      "Drive safely"
+     ],
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p13_d4",
+     "takenAt": "2027-09-01 11:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "His very first crossword, framed.",
+     "details": "The paper has yellowed. There's a mistake in it.",
+     "style": "document",
+     "lines": [
+      "October 3, 1997",
+      "1 across: HELLO"
+     ],
+     "place": "Achille's place",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d5",
+     "takenAt": "2027-07-15 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A list of words, in a teenager's handwriting.",
+     "details": "Elouan drew a skull next to \"rio.\"",
+     "style": "document",
+     "lines": [
+      "Old people words:",
+      "RIO, HELOT, AI, EPEE",
+      "\"use these again\""
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d6",
+     "takenAt": "2027-08-24 19:15",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot: the room at the residence.",
+     "details": "The window looks out on a wall.",
+     "from": "adele",
+     "receivedAt": "2027-08-24 19:16",
+     "style": "screenshot",
+     "lines": [
+      "TILLEULS RESIDENCE",
+      "Room 12 — \"open view\"",
+      "Activities: bingo, singing, CROSSWORDS"
+     ],
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p13_d7",
+     "takenAt": "2027-09-08 15:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A library poster.",
+     "details": "Achille's first name is spelled with only one L.",
+     "style": "document",
+     "lines": [
+      "CROSSWORD WORKSHOP",
+      "with Achile Vauquelin",
+      "Tuesday 28, 15:00",
+      "Erasers provided"
+     ],
+     "place": "Auxerre",
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d8",
+     "takenAt": "2027-09-10 10:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the garage bill.",
+     "details": "Someone has drawn a tomato on it, as a thank-you.",
+     "style": "screenshot",
+     "lines": [
+      "Renault 4 — green",
+      "Right mirror: 38 €",
+      "Labor: one tomato"
+     ],
+     "device": "Nokia G62"
+    },
+    {
+     "id": "p13_d9",
+     "takenAt": "2027-09-05 10:58",
+     "source": "received",
+     "scene": "document",
+     "caption": "Eugénie's finished crossword.",
+     "details": "One word is in someone else's handwriting.",
+     "from": "eugenie",
+     "receivedAt": "2027-09-05 10:59",
+     "style": "document",
+     "lines": [
+      "\"14 minutes",
+      "no cheating\""
+     ],
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p13_d10",
+     "takenAt": "2027-08-26 21:38",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The chess scorebook.",
+     "details": "Thirty-three years of Thursdays.",
+     "style": "document",
+     "lines": [
+      "L.: 811 wins",
+      "A.: 806",
+      "Draws: 94",
+      "\"Rematch Thursday\""
+     ],
+     "place": "Achille's place",
+     "device": "Nokia G62"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal13_echecs",
+     "start": "2027-09-16 18:30",
+     "title": "Chess",
+     "location": "At Lucien's, for once",
+     "notes": "Let him speak first"
+    },
+    {
+     "id": "cal13_elouan",
+     "start": "2027-09-15 15:00",
+     "end": "2027-09-15 16:00",
+     "title": "See Elouan",
+     "location": "Les Coteaux Center",
+     "notes": "Bring him the rhyming dictionary"
+    },
+    {
+     "id": "cal13_biblio",
+     "start": "2027-09-28 15:00",
+     "title": "Workshop at the library",
+     "location": "Auxerre"
+    },
+    {
+     "id": "cal13_page",
+     "start": "2027-10-03 09:00",
+     "title": "Special page, 30 years",
+     "location": "Le Courrier d'Auxerre",
+     "notes": "Find a smile"
+    },
+    {
+     "id": "cal13_sam",
+     "start": "2027-08-28 20:00",
+     "title": "Nothing (at last!)",
+     "location": "Achille's place"
+    },
+    {
+     "id": "cal13_adele",
+     "start": "2027-09-26 12:00",
+     "title": "Lunch with Adèle and the kids",
+     "location": "Dijon",
+     "notes": "Say yes to the vacation, no to the room"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n13_methode",
+     "title": "For someone",
+     "createdAt": "2027-09-04 22:10",
+     "modifiedAt": "2027-09-15 23:30",
+     "body": "I don't want to accuse anyone. I could be wrong.\nI'll write the clue. He'll read it, he reads it every morning.\nIf he answers, we'll go together. If he doesn't, I'll put his name in on Friday."
+    },
+    {
+     "id": "n13_regles",
+     "title": "My rules",
+     "createdAt": "2027-01-04 09:00",
+     "modifiedAt": "2027-09-06 10:00",
+     "body": "Send before 18:00. Always.\nNever two easy words in a row.\nEnd with \"Erasers ready.\""
+    },
+    {
+     "id": "n13_tomates",
+     "title": "Garden",
+     "createdAt": "2027-05-02 08:00",
+     "modifiedAt": "2027-09-11 19:10",
+     "body": "Lucien has the key when I'm away.\nHe overwaters."
+    },
+    {
+     "id": "n13_elouan",
+     "title": "Elouan",
+     "createdAt": "2027-07-20 11:00",
+     "modifiedAt": "2027-08-28 22:00",
+     "body": "He has the gift. He doesn't know it.\nTen years from now, it's his crossword they'll be doing."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e13_vendredi",
+     "folder": "sent",
+     "fromName": "Achille Vauquelin",
+     "fromAddress": "achille.vauquelin@laposte.net",
+     "to": "p.auger@courrier-auxerre.fr",
+     "at": "2027-09-16 23:52",
+     "subject": "Friday's crossword",
+     "body": "Hello,\n\nHere is Friday's crossword. 4 across: MOON, \"It shines at night.\"\n\nKind regards,\n\nAchille Vauquelin"
+    },
+    {
+     "id": "e13_mercredi",
+     "folder": "sent",
+     "fromName": "Achille Vauquelin",
+     "fromAddress": "achille.vauquelin@laposte.net",
+     "to": "p.auger@courrier-auxerre.fr",
+     "at": "2027-09-14 17:44",
+     "subject": "Wednesday",
+     "body": "Here it is.\n\nErasers ready.\n\nA. V."
+    },
+    {
+     "id": "e13_auger",
+     "folder": "inbox",
+     "fromName": "Philippine Auger",
+     "fromAddress": "p.auger@courrier-auxerre.fr",
+     "to": "achille.vauquelin@laposte.net",
+     "at": "2027-09-08 19:20",
+     "subject": "An idea",
+     "body": "Achille,\n\nI've told you before: someone will have to take over one day. I'd like it to be me. I showed three crosswords to Mr. Marchais. He finds them \"more modern.\" Don't be angry with me.\n\nPhilippine"
+    },
+    {
+     "id": "e13_reponse",
+     "folder": "sent",
+     "fromName": "Achille Vauquelin",
+     "fromAddress": "achille.vauquelin@laposte.net",
+     "to": "p.auger@courrier-auxerre.fr",
+     "at": "2027-09-08 20:05",
+     "subject": "Re: An idea",
+     "body": "Your 6 across is excellent. I'm jealous. Keep going.\n\nErasers ready.\n\nA. V."
+    },
+    {
+     "id": "e13_garage",
+     "folder": "inbox",
+     "fromName": "Yonne Garage",
+     "fromAddress": "atelier@garage-yonne.fr",
+     "to": "achille.vauquelin@laposte.net",
+     "at": "2027-09-10 11:05",
+     "subject": "Your question",
+     "body": "Dear Sir,\n\nThe other green mirror was a left one, on an old Volvo. A wild boar, the customer said. I see plenty of wild boars. Usually there's hair left behind."
+    },
+    {
+     "id": "e13_abonne",
+     "folder": "inbox",
+     "fromName": "Subscriber Services",
+     "fromAddress": "abonnes@courrier-auxerre.fr",
+     "to": "achille.vauquelin@laposte.net",
+     "at": "2027-09-14 12:00",
+     "subject": "Letters from readers",
+     "body": "Three letters this week: one for, one against, one recipe."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b13_01",
+     "at": "2027-09-03 11:20",
+     "kind": "search",
+     "text": "green mirror vintage volvo"
+    },
+    {
+     "id": "b13_02",
+     "at": "2027-09-04 16:00",
+     "kind": "search",
+     "text": "how long to learn to walk again"
+    },
+    {
+     "id": "b13_03",
+     "at": "2027-09-04 21:50",
+     "kind": "search",
+     "text": "how to let someone confess"
+    },
+    {
+     "id": "b13_04",
+     "at": "2027-09-06 21:20",
+     "kind": "search",
+     "text": "six letter word for patience"
+    },
+    {
+     "id": "b13_05",
+     "at": "2027-09-08 08:05",
+     "kind": "search",
+     "text": "platypus spelling"
+    },
+    {
+     "id": "b13_06",
+     "at": "2027-09-11 19:12",
+     "kind": "search",
+     "text": "giant tomato record"
+    },
+    {
+     "id": "b13_07",
+     "at": "2027-09-12 10:15",
+     "kind": "search",
+     "text": "smiling for photos exercise"
+    },
+    {
+     "id": "b13_08",
+     "at": "2027-09-15 23:40",
+     "kind": "search",
+     "text": "can you lose a friend and be right"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv13_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Adèle Vauquelin",
+     "body": "i'm at your place. the cat's asleep on your dictionary. there's soil from your tomatoes all over your keyboard",
+     "level": "normal",
+     "conversation": "c13_adele",
+     "message": {
+      "id": "m_lv13_1",
+      "from": "adele",
+      "at": "2027-09-18 09:40",
+      "text": "i'm at your place. the cat's asleep on your dictionary. there's soil from your tomatoes all over your keyboard"
+     },
+     "opens": "message:m_lv13_1"
+    },
+    {
+     "id": "lv13_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Eugénie Vauquelin",
+     "level": "normal",
+     "call": {
+      "id": "k_lv13_2",
+      "contact": "eugenie",
+      "direction": "missed",
+      "at": "2027-09-18 09:41",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv13_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv13_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Philippine Auger",
+     "body": "",
+     "level": "normal",
+     "conversation": "c13_philippine",
+     "from": "philippine",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv13_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Gonzague Marchais",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c13_gonzague",
+     "deletesMessage": "m13_comprend"
+    },
+    {
+     "id": "lv13_5",
+     "afterSeconds": 385,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ginette Pardon",
+     "body": "The police asked me who has your key. I said: the doctor, he's so helpful. They wrote something down.",
+     "level": "urgent",
+     "conversation": "c13_ginette",
+     "message": {
+      "id": "m_lv13_5",
+      "from": "voisine13",
+      "at": "2027-09-18 09:46",
+      "text": "The police asked me who has your key. I said: the doctor, he's so helpful. They wrote something down."
+     },
+     "opens": "message:m_lv13_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_philippine",
+   "contact": "philippine",
+   "role": "Proofreader, wants his job",
+   "age": 31,
+   "address": "Auxerre",
+   "statement": "\"I wanted his crossword, not for him to vanish. On Thursday I was at the office until one in the morning. I'm the one who raised the alarm.\"",
+   "verdict": "Philippine Auger wanted to take over, and had told him so to his face. She was the first to see that Friday's crossword wasn't his.",
+   "alibi": "On Thursday at midnight, she was at the paper with four colleagues.",
+   "alibiEvidence": "e13_bouclage",
+   "trap": "\"Someone will have to take over one day. I'd like it to be me.\""
+  },
+  {
+   "id": "s_gonzague",
+   "contact": "gonzague",
+   "role": "Editor of the paper",
+   "age": 55,
+   "address": "Auxerre",
+   "statement": "\"I told him to quit his riddles, yes. I have subscribers to think of. On Thursday night, I was on a stage in front of a hundred people.\"",
+   "verdict": "Gonzague Marchais was indeed in charge of the whites: the kind you drink. On Thursday at 19:00, he was singing in Chablis.",
+   "alibi": "At 19:05, he's at the microphone at the wine festival, twenty kilometers away.",
+   "alibiEvidence": "e13_estrade",
+   "trap": "\"Stop it, or I'll stop you.\""
+  },
+  {
+   "id": "s_adele",
+   "contact": "adele",
+   "role": "Achille's daughter",
+   "age": 35,
+   "address": "Dijon",
+   "statement": "\"I had his car that weekend, and I broke a mirror. I know what it looks like. I was in Dijon, in a parking garage.\"",
+   "verdict": "Adèle Vauquelin had a green car and a broken mirror. But it was the right one, and at 23:09 she was going through a toll a hundred and fifty kilometers away.",
+   "alibi": "The Dijon toll receipt, August 28 at 23:09. And the broken mirror is on the wrong side.",
+   "alibiEvidence": "e13_peage",
+   "trap": "\"If you don't decide, I'll decide for you.\""
+  },
+  {
+   "id": "s_lucien",
+   "contact": "lucien",
+   "role": "Doctor, his best friend",
+   "age": 67,
+   "address": "Auxerre",
+   "statement": "\"He never came on Thursday. I waited at the board. I've been looking for him ever since, like everyone else.\"",
+   "verdict": "Lucien Brossard hit Elouan on August 28. He saved him, then kept quiet. Achille had worked it out, and had given him four days to speak up."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e13_mots",
+   "title": "Saturday, willows, green, mirror",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_lundi",
+    "message:m13_mardi",
+    "message:m13_mercredi",
+    "message:m13_jeudi"
+   ],
+   "meaning": "Read in a row, the four words tell the story of Elouan's accident. Achille was talking to the driver."
+  },
+  {
+   "id": "e13_brouillon",
+   "title": "Friday's word",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "photoInfo:p13_brouillon",
+    "mail:e13_vendredi"
+   ],
+   "meaning": "In pencil: \"He always plays white,\" six letters. At 23:52, someone replaced it with MOON."
+  },
+  {
+   "id": "e13_blancs",
+   "title": "\"I'm playing white\"",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_blancs"
+   ],
+   "meaning": "Every Thursday since 1994, it's been him. And his first name has six letters."
+  },
+  {
+   "id": "e13_sanglier",
+   "title": "A boar with no hair",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_sanglier",
+    "photoInfo:p13_coque"
+   ],
+   "meaning": "He lost a mirror on the night of the accident. Achille found it by the lock."
+  },
+  {
+   "id": "e13_cabane",
+   "title": "Past the lock, the blue dock",
+   "importance": "key",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_cabane"
+   ],
+   "meaning": "Lucien says Achille never came. He was waiting for him four hundred meters from the bike."
+  },
+  {
+   "id": "e13_cle",
+   "title": "The key for the tomatoes",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_lumiere",
+    "note:n13_tomates"
+   ],
+   "meaning": "At ten to midnight, someone was at Achille's desk. Only one person has his key.",
+   "anyOf": true
+  },
+  {
+   "id": "e13_respire",
+   "title": "\"Breathe, kid\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_lucien"
+   ],
+   "refs": [
+    "message:m13_respire"
+   ],
+   "meaning": "He calls everyone \"kid,\" even Achille. It's the last thing Elouan heard."
+  },
+  {
+   "id": "e13_bouclage",
+   "title": "One pizza, four colleagues",
+   "importance": "supporting",
+   "suspects": [
+    "s_philippine"
+   ],
+   "refs": [
+    "message:m13_bouclage",
+    "message:m13_cordialement"
+   ],
+   "meaning": "She was at the paper at midnight, and she was worried before anyone else.",
+   "anyOf": true
+  },
+  {
+   "id": "e13_estrade",
+   "title": "The Chablis whites",
+   "importance": "supporting",
+   "suspects": [
+    "s_gonzague"
+   ],
+   "refs": [
+    "photo:p13_fete",
+    "photoInfo:p13_fete"
+   ],
+   "meaning": "At 19:05, a hundred people were listening to him sing.",
+   "anyOf": true
+  },
+  {
+   "id": "e13_peage",
+   "title": "The right mirror",
+   "importance": "supporting",
+   "suspects": [
+    "s_adele"
+   ],
+   "refs": [
+    "photo:p13_d3",
+    "photoInfo:p13_d3",
+    "photoInfo:p13_retro_adele",
+    "mail:e13_garage"
+   ],
+   "meaning": "The one from the lock is a left one. And Adèle was going through a toll, far away.",
+   "anyOf": true
+  },
+  {
+   "id": "f13_philippine",
+   "title": "\"More modern\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_philippine"
+   ],
+   "refs": [
+    "mail:e13_auger"
+   ],
+   "meaning": "She wanted his job, and she told him so in writing. He encouraged her.",
+   "anyOf": true
+  },
+  {
+   "id": "f13_gonzague",
+   "title": "Two angry subscribers",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gonzague"
+   ],
+   "refs": [
+    "message:m13_menace",
+    "message:m13_comprend"
+   ],
+   "meaning": "He was talking about the crossword. He never understood who it was meant for.",
+   "anyOf": true
+  },
+  {
+   "id": "f13_adele",
+   "title": "A green car",
+   "importance": "falseLead",
+   "suspects": [
+    "s_adele"
+   ],
+   "refs": [
+    "message:m13_choix",
+    "message:m13_rayee"
+   ],
+   "meaning": "A broken mirror, an argument about a room. Nothing to do with the lock.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Achille changed just one word per crossword, always in the same spot. Read them in order, day by day.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Those words describe an accident. Friday's crossword was going to finish the story: compare his draft with the email sent at 23:52.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "\"He always plays white.\" Six letters. Find out what game Achille played on Thursdays.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e13_mots",
+  "e13_brouillon",
+  "e13_blancs",
+  "e13_sanglier",
+  "e13_cabane"
+ ],
+ "solution": {
+  "culprit": "s_lucien",
+  "headline": "The last word in the crossword was \"Lucien.\"",
+  "summary": "Achille had worked out who hit Elouan. He gave his best friend four days to say it himself.",
+  "reveal": [
+   {
+    "at": "2027-08-28 23:18",
+    "text": "A stranger calls the ambulance, then leaves",
+    "evidence": "e13_respire"
+   },
+   {
+    "at": "2027-08-30 08:15",
+    "text": "Lucien tells a story about a wild boar",
+    "evidence": "e13_sanglier"
+   },
+   {
+    "at": "2027-09-12 17:50",
+    "text": "First changed word: SATURDAY",
+    "evidence": "e13_mots"
+   },
+   {
+    "at": "2027-09-16 17:05",
+    "text": "\"He always plays white.\" Achille gives him until that evening",
+    "evidence": "e13_brouillon"
+   },
+   {
+    "at": "2027-09-16 17:20",
+    "text": "Lucien invites him to the cabin",
+    "evidence": "e13_cabane"
+   },
+   {
+    "at": "2027-09-16 18:41",
+    "text": "The bike stops at the lock",
+    "evidence": "e13_cabane"
+   },
+   {
+    "at": "2027-09-16 23:52",
+    "text": "The crossword is sent, with MOON in place of the name",
+    "evidence": "e13_brouillon"
+   }
+  ],
+  "story": [
+   "On August 28, Lucien Brossard was driving home from a dinner. He saw the bike too late. He ran, he put his hands on Elouan, he counted, he talked. \"Breathe, kid.\" He saved him.",
+   "Then the ambulance came, and he slipped away down the path. An hour later, he was on call. He was the one who received him at the hospital.",
+   "Achille found the green mirror cover in the grass. He could have gone to the police. He chose four clues instead, to give his friend time to be a better man.",
+   "On Thursday, on the dock, Lucien said, \"I'll tell them tomorrow.\" Achille replied, \"You said that yesterday.\" He tried to leave, Lucien grabbed his arm, and Achille's hip broke on the planks.",
+   "He treated him. He put him to bed, took the key, changed one word. One more day, he told himself. Just one more. He had put the chessboard next to the bed.",
+   "They found Achille at noon, behind the door by the blue dock, with a perfect splint and a game in progress. He was playing white."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_philippine",
+   "opening": {
+    "gesture": "She has a pencil stuck in her bun.",
+    "text": "I've proofread Friday's forty times. There isn't a single error, and all of it is wrong. Do you understand that?"
+   },
+   "statements": [
+    {
+     "id": "s_philippine_1",
+     "statement": {
+      "gesture": "She takes the pencil out and puts it back.",
+      "text": "His job? It never crossed my mind. I proofread. Commas are enough for me."
+     },
+     "pieces": [
+      "mail:e13_auger",
+      "mail:e13_reponse"
+     ],
+     "reaction": {
+      "gesture": "She blushes right up to the pencil.",
+      "text": "All right. I showed my crosswords to the boss behind his back, and wrote to him afterwards because I was ashamed. He said he was jealous. That's what he's like."
+     },
+     "otherwise": {
+      "gesture": "She purses her lips.",
+      "text": "Commas. Accents, at a stretch."
+     },
+     "unchallenged": {
+      "gesture": "She chews the pencil.",
+      "text": "His 12 down makes me laugh even at night."
+     }
+    },
+    {
+     "id": "s_philippine_2",
+     "statement": {
+      "gesture": "She wrings her hands.",
+      "text": "The crossword came in late, and I ran it. I should have seen something was off. I saw nothing."
+     },
+     "pieces": [
+      "message:m13_bouclage",
+      "call:k13_11",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "mail:e13_vendredi",
+      "message:m13_cordialement"
+     ],
+     "reaction": {
+      "gesture": "She points the pencil at you.",
+      "text": "But I did! \"Kind regards\"! I noticed at nine, over coffee, and I called everybody. Thirty years of \"Erasers ready,\" and suddenly, \"Kind regards.\""
+     },
+     "otherwise": {
+      "gesture": "She shakes her head.",
+      "text": "Nothing. Seeing things is my job, and nothing."
+     },
+     "unchallenged": {
+      "gesture": "She looks at her watch.",
+      "text": "The pizza was cold, too."
+     }
+    },
+    {
+     "id": "s_philippine_3",
+     "statement": {
+      "gesture": "She shrugs.",
+      "text": "He changes words, that's his mood. There's nothing to read into it, believe me."
+     },
+     "pieces": [
+      "message:m13_lundi",
+      "message:m13_mardi",
+      "message:m13_mercredi",
+      "message:m13_jeudi",
+      "photo:p13_d1",
+      "photoInfo:p13_d1",
+      "photo:p13_coque",
+      "photoInfo:p13_coque",
+      "photo:p13_d2",
+      "photoInfo:p13_d2"
+     ],
+     "reaction": {
+      "gesture": "She writes the four words on her hand.",
+      "text": "Saturday, willows, green, mirror... Oh. The Meyer boy. He was writing to someone, and I was the one delivering the letters."
+     },
+     "otherwise": {
+      "gesture": "She insists.",
+      "text": "Moods. On Thursdays, he's a poet."
+     },
+     "unchallenged": {
+      "gesture": "She wipes off a broken pencil tip.",
+      "text": "I'd have kept DOORWAY. DOORWAY was good."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She sticks the pencil in her hair.",
+    "text": "I'm going to ask a lawyer to proofread me. It's my turn."
+   },
+   "closing": {
+    "gesture": "She stops in the doorway.",
+    "text": "The crossword's blank in today's paper. I refused to run another one."
+   },
+   "afterwards": {
+    "full": "Philippine Auger told everything, with dates. Achille gave her Wednesdays, then Fridays.",
+    "partial": "Philippine Auger talked about the crosswords, less about her ambitions. She corrected the police report.",
+    "silent": "Philippine Auger said nothing more. She left her pencil behind, sharpened."
+   }
+  },
+  {
+   "suspect": "s_gonzague",
+   "opening": {
+    "gesture": "He's still wearing the brotherhood's yellow sash.",
+    "text": "I've got a paper coming out on Monday, and a big hole on page 11. Achille IS page 11. Let's be quick."
+   },
+   "statements": [
+    {
+     "id": "s_gonzague_1",
+     "statement": {
+      "gesture": "He smooths the sash.",
+      "text": "Achille is free to write whatever he likes. I never interfere. Never. It's a matter of principle."
+     },
+     "pieces": [
+      "message:m13_menace",
+      "message:m13_comprend",
+      "call:k13_06"
+     ],
+     "reaction": {
+      "gesture": "He takes off the sash, embarrassed.",
+      "text": "\"Or I'll stop you.\" I sound like a gangster. I had two subscribers on the phone and didn't know what to say. I was afraid of looking silly, that's all."
+     },
+     "otherwise": {
+      "gesture": "He raises a finger.",
+      "text": "A principle. The press is free."
+     },
+     "unchallenged": {
+      "gesture": "He sighs.",
+      "text": "My wife reads page 11 before mine."
+     }
+    },
+    {
+     "id": "s_gonzague_2",
+     "statement": {
+      "gesture": "He searches his pockets.",
+      "text": "Thursday evening? I had an obligation. A rather... festive one. I'd rather it stayed between us."
+     },
+     "pieces": [
+      "photo:p13_fete",
+      "photoInfo:p13_fete",
+      "photo:p13_fete"
+     ],
+     "reaction": {
+      "gesture": "He shrinks in his chair.",
+      "text": "You have the photo. I sang. Three verses. In Old French. A hundred people can swear to it, and some would love to."
+     },
+     "otherwise": {
+      "gesture": "He coughs.",
+      "text": "A professional obligation. Let's leave it at that."
+     },
+     "unchallenged": {
+      "gesture": "He folds the sash.",
+      "text": "The Chablis was good this year."
+     }
+    },
+    {
+     "id": "s_gonzague_3",
+     "statement": {
+      "gesture": "He slaps the table.",
+      "text": "A tired old man who got lost on his bike. I've already written the piece. It's very dignified."
+     },
+     "pieces": [
+      "message:m13_lundi",
+      "message:m13_mardi",
+      "message:m13_mercredi",
+      "message:m13_jeudi",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "message:m13_blancs",
+      "note:n13_methode",
+      "message:m13_promesse"
+     ],
+     "reaction": {
+      "gesture": "His hand stays in midair.",
+      "text": "\"Somebody knows.\" He was running an investigation, in MY paper, and I told him to stop. Tear up my article."
+     },
+     "otherwise": {
+      "gesture": "He catches his breath.",
+      "text": "Very dignified. Two columns."
+     },
+     "unchallenged": {
+      "gesture": "He looks out the window.",
+      "text": "I have a photo where he's almost smiling."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He adjusts his jacket.",
+    "text": "The paper's lawyer is in Chablis too. He sings off-key. Give him the morning."
+   },
+   "closing": {
+    "gesture": "He turns back.",
+    "text": "If you find him, tell him 4 across is his. Every day. Forever."
+   },
+   "afterwards": {
+    "full": "Gonzague Marchais admitted he was afraid of looking silly. He printed the real Friday crossword on the front page.",
+    "partial": "Gonzague Marchais talked about freedom of the press, then about Chablis.",
+    "silent": "Gonzague Marchais fell silent. Page 11 stayed blank."
+   }
+  },
+  {
+   "suspect": "s_adele",
+   "opening": {
+    "gesture": "She has tomato soil on her knees.",
+    "text": "I searched the whole garden. I don't know what I was looking for. My father, under a tomato."
+   },
+   "statements": [
+    {
+     "id": "s_adele_1",
+     "statement": {
+      "gesture": "She rubs at the soil.",
+      "text": "Dad and I have never argued. We love each other, that's all. He's a bit absent-minded."
+     },
+     "pieces": [
+      "message:m13_choix",
+      "message:m13_dur",
+      "photo:p13_d6",
+      "photoInfo:p13_d6"
+     ],
+     "reaction": {
+      "gesture": "She looks at her dirty hands.",
+      "text": "I wanted to put him in a room with a view of a wall. I was scared he'd die alone, with the gas on. And he vanished alone, on a bike."
+     },
+     "otherwise": {
+      "gesture": "She tries to smile.",
+      "text": "Never. Ask the cat."
+     },
+     "unchallenged": {
+      "gesture": "She picks up a crumb of soil.",
+      "text": "His tomatoes are enormous. He talks to them."
+     }
+    },
+    {
+     "id": "s_adele_2",
+     "statement": {
+      "gesture": "She stiffens.",
+      "text": "The car? I brought it back clean. I don't see what it has to do with a bike."
+     },
+     "pieces": [
+      "photo:p13_d3",
+      "photoInfo:p13_d3",
+      "photo:p13_retro_adele",
+      "photoInfo:p13_retro_adele",
+      "message:m13_rayee",
+      "photo:p13_coque",
+      "photoInfo:p13_coque",
+      "mail:e13_garage",
+      "photo:p13_d8"
+     ],
+     "reaction": {
+      "gesture": "She understands, and turns pale.",
+      "text": "The boy... You thought it was me. The right one, it was the right one! And I was at the toll, I have the receipt, I keep everything. Thank God I keep everything."
+     },
+     "otherwise": {
+      "gesture": "She clutches her bag.",
+      "text": "It's just an old Renault."
+     },
+     "unchallenged": {
+      "gesture": "She blows her nose.",
+      "text": "It smells of dog. We never had a dog."
+     }
+    },
+    {
+     "id": "s_adele_3",
+     "statement": {
+      "gesture": "She lowers her voice.",
+      "text": "He never sees anyone. His cat, his words. Dad has no one. That's exactly why I worry."
+     },
+     "pieces": [
+      "note:n13_tomates",
+      "message:m13_lumiere",
+      "message:m13_blancs",
+      "message:m13_cabane",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "photo:p13_echecs",
+      "photoInfo:p13_echecs",
+      "calendar:cal13_echecs",
+      "photo:p13_d10",
+      "photoInfo:p13_d10"
+     ],
+     "reaction": {
+      "gesture": "She stops short.",
+      "text": "Thursdays. Of course, Thursdays. He's had someone on Thursdays since I was born. Why hasn't he called me?"
+     },
+     "otherwise": {
+      "gesture": "She shakes her head.",
+      "text": "No one. Me, on Sundays. Every other one."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the door.",
+      "text": "I left a plate out for him."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up, the soil falls off.",
+    "text": "I'm going to call someone. And then I'm going back to water the garden."
+   },
+   "closing": {
+    "gesture": "She turns around.",
+    "text": "This morning I went to turn off the gas. He'd already turned it off before he left."
+   },
+   "afterwards": {
+    "full": "Adèle Vauquelin told everything, even about room 12. Achille still lives at home. She has taken Fridays.",
+    "partial": "Adèle Vauquelin talked about the car, not the argument. She planted carrots while she waited.",
+    "silent": "Adèle Vauquelin stayed silent, soil under her fingernails."
+   }
+  },
+  {
+   "suspect": "s_lucien",
+   "opening": {
+    "gesture": "He sets a white king on the table, upright.",
+    "text": "It was in my pocket. He'd been playing badly lately. I put it down to age. Ask me whatever you like, kid."
+   },
+   "statements": [
+    {
+     "id": "s_lucien_1",
+     "statement": {
+      "gesture": "He slides the king one square.",
+      "text": "My car? A wild boar. It came out of the woods, there was nothing I could do. It happens a lot in autumn."
+     },
+     "pieces": [
+      "message:m13_sanglier",
+      "photo:p13_coque",
+      "photoInfo:p13_coque",
+      "mail:e13_garage"
+     ],
+     "reaction": {
+      "gesture": "He keeps his hand on the piece.",
+      "text": "It was August, you're right. He picked up that bit of plastic and kept it for two weeks without telling me. He was waiting for me to make a move."
+     },
+     "otherwise": {
+      "gesture": "He centers the king.",
+      "text": "A big one. Eighty kilos."
+     },
+     "unchallenged": {
+      "gesture": "He blows off a speck of dust.",
+      "text": "I'm fond of that car. The brakes are poor."
+     }
+    },
+    {
+     "id": "s_lucien_2",
+     "statement": {
+      "gesture": "He looks at the empty table as if it were a board.",
+      "text": "I waited for him until ten on Thursday. I played against myself. I lost."
+     },
+     "pieces": [
+      "message:m13_cabane",
+      "track:t13_me",
+      "message:m13_lumiere",
+      "note:n13_tomates",
+      "calendar:cal13_echecs"
+     ],
+     "reaction": {
+      "gesture": "He lays the king down, very gently.",
+      "text": "He's alive. He has a splint, he's eaten. I check on him every four hours. I only wanted one more day."
+     },
+     "otherwise": {
+      "gesture": "He shrugs.",
+      "text": "He must have had a flat. He can't fix one."
+     },
+     "unchallenged": {
+      "gesture": "He rubs his eyes.",
+      "text": "The cabin's damp. I don't go there much."
+     }
+    },
+    {
+     "id": "s_lucien_3",
+     "statement": {
+      "gesture": "He smiles, tired.",
+      "text": "I do his crosswords over coffee, like everyone else. I didn't notice anything this week."
+     },
+     "pieces": [
+      "message:m13_lundi",
+      "message:m13_mardi",
+      "message:m13_mercredi",
+      "message:m13_jeudi",
+      "message:m13_reponse",
+      "photo:p13_brouillon",
+      "photoInfo:p13_brouillon",
+      "mail:e13_vendredi",
+      "message:m13_respire",
+      "message:m13_blancs",
+      "note:n13_methode",
+      "photo:p13_d2",
+      "photoInfo:p13_d2"
+     ],
+     "reaction": {
+      "gesture": "He searches for his words, one by one.",
+      "text": "On Monday, I thought it was chance. On Tuesday, I spilled my coffee. I was treating that boy every day, and every morning, my friend was writing to me in the newspaper."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head.",
+      "text": "Easier than usual, maybe."
+     },
+     "unchallenged": {
+      "gesture": "He puts the king back in his pocket.",
+      "text": "He cheats a little, on double letters."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, leaning on the chair.",
+    "text": "I'd like someone to assist me. I was brave for ten minutes in my life, and that's over."
+   },
+   "closing": {
+    "gesture": "He leaves the white king on the table.",
+    "text": "Give it to the boy. He'll learn fast."
+   },
+   "afterwards": {
+    "full": "After the verdict, Lucien asked to see Elouan. Elouan said, \"Not now. But tell him I'm breathing.\"",
+    "partial": "After the verdict, Lucien talked about the car, then about the cabin. He couldn't find words for the silence.",
+    "silent": "Lucien said nothing. He moved an invisible pawn, and waited."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Achille Vauquelin",
+    "text": "Thank you. My hip in nine letters: agonizing. Or is that ten? No, nine. I've still got it."
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "A name in six letters",
+    "text": "Friday's real crossword is on the front page. Four hundred readers wrote in. Only one complained."
+   },
+   {
+    "kind": "message",
+    "from": "Elouan Meyer",
+    "text": "i walked twelve steps. mr vauquelin counted out loud. the thirteenth was for him"
+   },
+   {
+    "kind": "message",
+    "from": "Eugénie Vauquelin",
+    "text": "He gave me 7 down. It was \"brother.\" What a ham."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "Crossword author found alive",
+    "text": "The friend charged in the case didn't say a word. The crossword had already said it all."
+   },
+   {
+    "kind": "message",
+    "from": "Sylvette Meyer",
+    "text": "He used to bring him comics. Every day. I used to thank him. Every day."
+   },
+   {
+    "kind": "message",
+    "from": "Achille Vauquelin",
+    "text": "The chessboard is just as we left it. It's his move."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "Disappearance: a wrong answer",
+    "text": "The paper is leaving Saturday's crossword blank \"until he comes back to fill it in.\""
+   },
+   {
+    "kind": "message",
+    "from": "Elouan Meyer",
+    "text": "that's not the right name. it doesn't fit the squares. count the letters"
+   },
+   {
+    "kind": "message",
+    "from": "Ginette Pardon",
+    "text": "The tomatoes are falling. No one picks them up. I don't dare eat them anymore."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Auxerre police station",
+    "text": "The saddlebag is here, with the eraser. We haven't touched the sandwich."
+   },
+   {
+    "kind": "message",
+    "from": "Elouan Meyer",
+    "text": "i copied the crossword onto my cast. i'm missing one word. six letters"
+   },
+   {
+    "kind": "press",
+    "from": "Le Courrier d'Auxerre",
+    "title": "Page 11, an empty crossword",
+    "text": "For the first time in thirty years, the crossword does not appear."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_013_ok",
+   "text": "It's Lacaze. He went over my crossword, at the hospital. I had six mistakes. He said: erasers ready."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_013_ko",
+   "text": "It's Lacaze. The crossword isn't finished, and we filled in the wrong square. Get an eraser. We start again."
+  }
+ }
+}

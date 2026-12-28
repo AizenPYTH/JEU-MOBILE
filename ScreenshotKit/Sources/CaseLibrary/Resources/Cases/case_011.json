@@ -1,0 +1,2470 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "EMPOISONNEMENT",
+  "city": "Uzès",
+  "place": "Domaine des Micocouliers",
+  "subject": "Barnabé Vialat",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 44,
+  "subjectContact": "me",
+  "lastContact": "2027-07-10 21:09",
+  "latitude": 44.012,
+  "longitude": 4.419
+ },
+ "schemaVersion": 1,
+ "id": "case_011",
+ "number": 11,
+ "title": "LE PLAN DE TABLE",
+ "tagline": "Cent deux invités. Un seul verre.",
+ "synopsis": [
+  "Samedi 10 juillet, près d'Uzès. Romane épouse Tiago. À 20h15, la table d'honneur lève son petit verre de verveine. À 21h10, Barnabé Vialat, 44 ans, le frère de la mariée, s'écroule au vestiaire.",
+  "L'hôpital a trouvé des gouttes pour dormir. Dix fois la dose. Il a le cœur fragile, et il ne se réveille pas.",
+  "Barnabé avait tout organisé : la table, les cartons, les brouilles à éviter. Tout le monde s'était disputé avec lui. Sa sœur vous a confié son téléphone, encore en robe."
+ ],
+ "objective": "Découvrir qui a versé les gouttes dans le verre.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_011_lacaze",
+  "text": "C'est Lacaze. Cent deux invités, un orchestre, une pièce montée. Et au milieu, un petit verre que personne n'a vu. Je déteste les mariages. Tout le monde s'embrasse, et personne ne regarde la table. Regardez-la pour moi."
+ },
+ "opening": {
+  "message": "m11_tonton_app"
+ },
+ "relative": {
+  "name": "Romane Vialat",
+  "relation": "Sœur de Barnabé, la mariée",
+  "contact": "romane",
+  "afterSeconds": 45,
+  "intro": "C'est Romane. Je suis en robe dans une salle d'attente, un monsieur m'a félicitée. Aidez-moi. Il s'est disputé avec tout le monde, mais tout le monde l'aime.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Ils ont demandé à Tiago de rester. Mon mari. Depuis neuf heures. Il était où, avant le dîner ?",
+    "accepts": [
+     "message:m11_dit",
+     "photo:p11_riviere",
+     "photoInfo:p11_riviere",
+     "message:m11_riviere",
+     "mail:e11_photos"
+    ],
+    "reaction": "Dans la rivière. Avec moi. J'ai encore de la vase dans les collants.",
+    "otherwise": "Non, avant le dîner. Vers six heures et quart."
+   },
+   {
+    "id": "rq2",
+    "text": "Le verre. Il a été touché quand ? Pendant qu'on mangeait, il y avait cent personnes !",
+    "accepts": [
+     "photo:p11_table",
+     "photoInfo:p11_table"
+    ],
+    "reaction": "18h41. On n'était pas encore entrés. La salle était vide.",
+    "otherwise": "Il me faut l'heure. Barnabé photographie tout, même les fourchettes."
+   },
+   {
+    "id": "rq3",
+    "text": "Attendez. À la mairie, le plan affiché, c'était pas Barnabé au 5. Si ?",
+    "accepts": [
+     "message:m11_echange",
+     "message:m11_annonce"
+    ],
+    "reaction": "Il a échangé après. Il a pris sa chaise. Oh non. Et il a pris son verre.",
+    "otherwise": "Le 5. Qui devait s'asseoir au 5 ?"
+   },
+   {
+    "id": "rq4",
+    "text": "Des gouttes pour dormir, ça s'achète pas comme ça. Elles viennent d'où ?",
+    "accepts": [
+     "message:m11_flacon",
+     "message:m11_maman",
+     "photo:p11_maman",
+     "photoInfo:p11_maman"
+    ],
+    "reaction": "De la table de nuit de maman. Quelqu'un a pris ça à maman.",
+    "otherwise": "Maman en prend, le soir. Vous avez regardé de ce côté ?"
+   },
+   {
+    "id": "rq5",
+    "text": "Constance n'a pas un ennemi. Pas un. Elle devait juste lire quelque chose à 22 heures.",
+    "accepts": [
+     "photo:p11_lettre",
+     "photoInfo:p11_lettre",
+     "mail:e11_discours",
+     "message:m11_papier",
+     "note:n11_papa"
+    ],
+    "reaction": "La lettre de papa. Quelqu'un préférait que je danse.",
+    "otherwise": "Je parle de son discours. De ce qu'elle avait dans son sac."
+   }
+  ],
+  "closing": "Il a ouvert un œil. Il a demandé si Guy avait parlé. J'ai dit non. Il s'est rendormi, mais normalement, cette fois."
+ },
+ "firstLead": "Tout s'est joué sur la table 1, avant le dîner. Cherchez une photo de cette table, et l'heure.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-07-11 00:40",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_barnabe",
+   "label": "Téléphone de Barnabé",
+   "model": "Pixel 9a",
+   "wallpaper": "dusk",
+   "batteryPercent": 37,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Barnabé Vialat",
+     "phone": "+33 6 58 72 60 58",
+     "relation": "Moi",
+     "avatarHue": 0.62,
+     "email": "barnabe.vialat@posteo.fr",
+     "birthday": "17/09/1982",
+     "isOwner": true
+    },
+    {
+     "id": "romane",
+     "name": "Romane Vialat",
+     "phone": "+33 6 66 76 25 24",
+     "relation": "Ma petite sœur. La mariée",
+     "avatarHue": 0.92,
+     "birthday": "02/04/1994"
+    },
+    {
+     "id": "constance",
+     "name": "Constance Vialat",
+     "phone": "+33 6 66 61 81 79",
+     "relation": "Ma sœur, 41 ans",
+     "avatarHue": 0.3,
+     "email": "constance.vialat@posteo.fr",
+     "birthday": "21/11/1985"
+    },
+    {
+     "id": "herve",
+     "name": "Hervé Montel",
+     "phone": "+33 6 24 13 58 39",
+     "relation": "Ami de papa, parrain de Constance",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "tiago",
+     "name": "Tiago Moreira",
+     "phone": "+33 6 19 12 69 89",
+     "relation": "Le marié",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "estelle",
+     "name": "Estelle Simonet",
+     "phone": "+33 6 82 06 77 51",
+     "relation": "Mon ex-femme. Fleuriste",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "remi",
+     "name": "Rémi Castang",
+     "phone": "+33 6 58 84 95 79",
+     "relation": "Propriétaire du domaine",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "maman",
+     "name": "Maman",
+     "phone": "+33 6 84 21 80 02",
+     "relation": "Ma mère, résidence Les Oliviers",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "oliviers",
+     "name": "Résidence Les Oliviers",
+     "phone": "+33 6 68 09 08 05",
+     "relation": "Infirmière : Sandrine",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "gabin",
+     "name": "Gabin Vialat",
+     "phone": "+33 6 25 31 77 04",
+     "relation": "Mon fils, 13 ans",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "photographe",
+     "name": "Lucile Arnoux",
+     "phone": "+33 6 60 42 57 76",
+     "relation": "Photographe",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "orchestre",
+     "name": "Les Mouettes Rieuses",
+     "phone": "+33 6 26 67 30 82",
+     "relation": "Orchestre",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "tonton",
+     "name": "Tonton Guy",
+     "phone": "+33 6 38 64 01 85",
+     "relation": "Frère de maman",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "traiteur11",
+     "name": "Garrigue Traiteur",
+     "phone": "+33 6 11 59 84 36",
+     "relation": "",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "collegue11",
+     "name": "Fatima Ziani",
+     "phone": "+33 6 53 71 11 91",
+     "relation": "Prof de maths, collège",
+     "avatarHue": 0.78
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c11_table1",
+     "participants": [
+      "romane",
+      "tiago",
+      "constance",
+      "estelle"
+     ],
+     "title": "Table 1 👑",
+     "messages": [
+      {
+       "id": "m11_table1_01",
+       "from": "romane",
+       "at": "2027-07-01 18:20",
+       "text": "Groupe de la table d'honneur ! Hervé n'est pas dedans, il dit que les groupes font du bruit"
+      },
+      {
+       "id": "m11_table1_02",
+       "from": "me",
+       "at": "2027-07-01 18:24",
+       "text": "Règle numéro 1 : Tonton Guy ne parle pas au micro."
+      },
+      {
+       "id": "m11_table1_03",
+       "from": "constance",
+       "at": "2027-07-01 18:25",
+       "text": "Règle numéro 2 : personne ne lui dit qu'il y a une règle numéro 1"
+      },
+      {
+       "id": "m11_table1_04",
+       "from": "romane",
+       "at": "2027-07-08 21:02",
+       "text": "Demain il fait 34. La robe a six couches. SIX"
+      },
+      {
+       "id": "m11_table1_05",
+       "from": "tiago",
+       "at": "2027-07-08 21:05",
+       "text": "Je t'éventerai"
+      },
+      {
+       "id": "m11_table1_06",
+       "from": "romane",
+       "at": "2027-07-08 21:06",
+       "text": "Avec quoi, le menu ? Il est en trois langues"
+      },
+      {
+       "id": "m11_annonce",
+       "from": "me",
+       "at": "2027-07-10 18:55",
+       "text": "Petit changement : Constance passe au 1, près de la porte, pour la poussette. Moi je prends le 5."
+      },
+      {
+       "id": "m11_table1_08",
+       "from": "constance",
+       "at": "2027-07-10 18:56",
+       "text": "Merci. Le petit hurle en trois langues lui aussi"
+      },
+      {
+       "id": "m11_table1_09",
+       "from": "estelle",
+       "at": "2027-07-10 18:58",
+       "text": "Vu. Les pivoines ne bougent pas, elles."
+      },
+      {
+       "id": "m11_table1_10",
+       "from": "romane",
+       "at": "2027-07-10 18:59",
+       "text": "Je m'en fiche tant que je mange. J'ai pas mangé depuis MERCREDI"
+      }
+     ]
+    },
+    {
+     "id": "c11_constance",
+     "participants": [
+      "constance"
+     ],
+     "messages": [
+      {
+       "id": "m11_grenier",
+       "from": "constance",
+       "at": "2027-07-05 20:41",
+       "text": "J'ai trouvé ça dans le grenier, dans sa boîte à hameçons. Lis. Assieds-toi avant.",
+       "photo": "p11_lettre"
+      },
+      {
+       "id": "m11_constance_02",
+       "from": "me",
+       "at": "2027-07-05 21:15",
+       "text": "Vingt-huit ans. Il nous a rien dit pendant vingt-huit ans."
+      },
+      {
+       "id": "m11_constance_03",
+       "from": "constance",
+       "at": "2027-07-05 21:18",
+       "text": "Les gens changeaient de trottoir, Barnabé. Et lui, il disait bonjour quand même."
+      },
+      {
+       "id": "m11_constance_04",
+       "from": "constance",
+       "at": "2027-07-08 13:12",
+       "text": "Tu te souviens, quand papa brûlait les merguez exprès pour qu'on ait des frites ?"
+      },
+      {
+       "id": "m11_constance_05",
+       "from": "me",
+       "at": "2027-07-08 13:20",
+       "text": "Il les brûlait pas exprès."
+      },
+      {
+       "id": "m11_constance_06",
+       "from": "constance",
+       "at": "2027-07-08 13:21",
+       "text": "Laisse-moi ça."
+      },
+      {
+       "id": "m11_constance_07",
+       "from": "constance",
+       "at": "2027-07-10 16:48",
+       "text": "J'ai la lettre dans mon sac. Je l'ai relue neuf fois, je pleure toujours au même mot"
+      },
+      {
+       "id": "m11_echange",
+       "from": "me",
+       "at": "2027-07-10 18:52",
+       "text": "Tu es trop loin de la porte avec la poussette. J'ai échangé nos deux cartons : tu prends ma place au 1, je prends la tienne."
+      },
+      {
+       "id": "m11_constance_09",
+       "from": "constance",
+       "at": "2027-07-10 18:54",
+       "text": "T'es un ange. Un ange avec une cravate affreuse"
+      },
+      {
+       "id": "m11_constance_10",
+       "from": "me",
+       "at": "2027-07-10 21:06",
+       "text": "constance je vois double c'est pas le vin jai rien bu"
+      },
+      {
+       "id": "m11_constance_11",
+       "from": "me",
+       "at": "2027-07-10 21:09",
+       "text": "jsui au vestaire"
+      },
+      {
+       "id": "m11_constance_12",
+       "from": "constance",
+       "at": "2027-07-10 21:14",
+       "text": "Où ça ? Le petit s'est endormi, j'arrive",
+       "unread": true
+      },
+      {
+       "id": "m11_constance_13",
+       "from": "constance",
+       "at": "2027-07-10 21:16",
+       "text": "BARNABÉ OUVRE",
+       "unread": true
+      },
+      {
+       "id": "m11_sac",
+       "from": "constance",
+       "at": "2027-07-10 22:05",
+       "text": "Je suis dans la voiture derrière l'ambulance. J'ai même pas mon sac. Il était sur ma chaise, il y est plus",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_herve",
+     "participants": [
+      "herve"
+     ],
+     "messages": [
+      {
+       "id": "m11_herve_01",
+       "from": "herve",
+       "at": "2027-06-20 10:15",
+       "text": "Bonjour mon grand. Je mets un nœud papillon ou une cravate ? Ton père mettait un nœud."
+      },
+      {
+       "id": "m11_herve_02",
+       "from": "me",
+       "at": "2027-06-20 10:30",
+       "text": "Un nœud. Papa serait content."
+      },
+      {
+       "id": "m11_herve_03",
+       "from": "herve",
+       "at": "2027-06-20 10:42",
+       "text": "Oui."
+      },
+      {
+       "id": "m11_papier",
+       "from": "herve",
+       "at": "2027-07-07 19:05",
+       "text": "Constance veut lire un papier de votre père, au dessert. Tu crois que c'est le moment ? Un mariage, on danse."
+      },
+      {
+       "id": "m11_herve_05",
+       "from": "me",
+       "at": "2027-07-07 19:20",
+       "text": "C'est sa soirée aussi. Laisse-la faire, ça lui tient à cœur."
+      },
+      {
+       "id": "m11_herve_06",
+       "from": "herve",
+       "at": "2027-07-07 19:48",
+       "text": "Bien sûr. Bien sûr."
+      },
+      {
+       "id": "m11_service",
+       "from": "herve",
+       "at": "2027-07-10 17:50",
+       "text": "Je m'occupe de la verveine de Solange, comme à chaque fête. Table 1 seulement. Ne laisse personne s'en mêler, ils en renversent."
+      },
+      {
+       "id": "m11_servi",
+       "from": "herve",
+       "at": "2027-07-10 18:14",
+       "text": "Voilà, c'est servi. Neuf petits verres, chacun devant son carton. L'orangerie est vide, on dirait une église."
+      },
+      {
+       "id": "m11_herve_09",
+       "from": "me",
+       "at": "2027-07-10 18:20",
+       "text": "Merci Hervé. Heureusement que tu es là."
+      },
+      {
+       "id": "m11_fatiguee",
+       "from": "herve",
+       "at": "2027-07-10 20:34",
+       "text": "Ta sœur a l'air fatiguée, non ? Si Constance s'endort à table, ne t'inquiète pas. Je la ramène, et je prends ses affaires."
+      },
+      {
+       "id": "m11_herve_11",
+       "from": "me",
+       "at": "2027-07-10 20:36",
+       "text": "Constance ? Elle danse avec la poussette."
+      },
+      {
+       "id": "m11_nouvelles",
+       "from": "herve",
+       "at": "2027-07-10 23:20",
+       "text": "Dis-moi que tu vas bien, mon grand. Je t'en prie. Pas toi.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_romane",
+     "participants": [
+      "romane"
+     ],
+     "messages": [
+      {
+       "id": "m11_romane_01",
+       "from": "romane",
+       "at": "2027-06-28 09:12",
+       "text": "J'ai rêvé que le gâteau partait avec le DJ"
+      },
+      {
+       "id": "m11_romane_02",
+       "from": "me",
+       "at": "2027-06-28 09:15",
+       "text": "On n'a pas de DJ."
+      },
+      {
+       "id": "m11_romane_03",
+       "from": "romane",
+       "at": "2027-06-28 09:15",
+       "text": "VOILÀ POURQUOI"
+      },
+      {
+       "id": "m11_romane_04",
+       "from": "romane",
+       "at": "2027-07-04 12:40",
+       "text": "C'est moi qui paie la robe, donc c'est moi qui transpire dedans"
+      },
+      {
+       "id": "m11_voix",
+       "from": "romane",
+       "at": "2027-07-10 22:31",
+       "text": "Barnabé, c'est Romane. J'ai encore la traîne coincée dans la porte de l'ambulance. Tu m'as fait un plan de table en couleurs, t'as pas le droit de pas voir le gâteau. Réveille-toi.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_011_romane",
+        "tone": "en larmes, elle essaie de rire"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_tiago",
+     "participants": [
+      "tiago"
+     ],
+     "messages": [
+      {
+       "id": "m11_ultimatum",
+       "from": "me",
+       "at": "2027-06-30 22:10",
+       "text": "Tu as perdu ton travail en avril et Romane croit que tu pars au bureau tous les matins. Dis-lui avant samedi, ou c'est moi qui lui dis."
+      },
+      {
+       "id": "m11_mele",
+       "from": "tiago",
+       "at": "2027-06-30 22:31",
+       "text": "De quoi tu te mêles ? Tu vas tout gâcher"
+      },
+      {
+       "id": "m11_tiago_03",
+       "from": "me",
+       "at": "2027-06-30 22:40",
+       "text": "Je l'aime plus longtemps que toi."
+      },
+      {
+       "id": "m11_dit",
+       "from": "tiago",
+       "at": "2027-07-09 23:52",
+       "text": "Je lui ai dit. Elle a pleuré, puis elle a ri. Elle le savait depuis mai. Merci, et je te déteste un peu"
+      },
+      {
+       "id": "m11_riviere",
+       "from": "tiago",
+       "at": "2027-07-10 18:36",
+       "text": "Lucile nous fait marcher dans l'eau en chaussures de cérémonie. Ça fait une demi-heure. Envoie des renforts",
+       "photo": "p11_riviere"
+      },
+      {
+       "id": "m11_tiago_06",
+       "from": "me",
+       "at": "2027-07-10 18:39",
+       "text": "Souris."
+      }
+     ]
+    },
+    {
+     "id": "c11_estelle",
+     "participants": [
+      "estelle"
+     ],
+     "messages": [
+      {
+       "id": "m11_payer",
+       "from": "estelle",
+       "at": "2027-06-12 08:10",
+       "text": "Tu gardes Gabin tout l'été sans me demander ? Tu vas me le payer, Barnabé."
+      },
+      {
+       "id": "m11_estelle_02",
+       "from": "me",
+       "at": "2027-06-12 08:31",
+       "text": "C'est lui qui a demandé."
+      },
+      {
+       "id": "m11_colere",
+       "from": "estelle",
+       "at": "2027-06-12 08:33",
+       "text": "C'est bien ça le pire"
+      },
+      {
+       "id": "m11_estelle_04",
+       "from": "estelle",
+       "at": "2027-07-02 14:20",
+       "text": "Pivoines blanches, 180 tiges. Prix d'ami. D'ex-ami."
+      },
+      {
+       "id": "m11_estelle_05",
+       "from": "me",
+       "at": "2027-07-02 14:25",
+       "text": "Merci. Vraiment."
+      },
+      {
+       "id": "m11_panne",
+       "from": "estelle",
+       "at": "2027-07-10 17:26",
+       "text": "Le camion chauffe. Je suis arrêtée à Remoulins avec 180 pivoines et un litre d'eau. Elles ou lui ?"
+      },
+      {
+       "id": "m11_estelle_07",
+       "from": "me",
+       "at": "2027-07-10 17:30",
+       "text": "Les pivoines. Toujours."
+      },
+      {
+       "id": "m11_arrivee",
+       "from": "estelle",
+       "at": "2027-07-10 18:47",
+       "text": "Je me gare. 18h47, un miracle. Où est-ce que je pose tout ça ?"
+      },
+      {
+       "id": "m11_estelle_09",
+       "from": "estelle",
+       "at": "2027-07-10 23:48",
+       "text": "Gabin est avec moi. Il dort dans le camion, avec les fleurs. Ne nous fais pas ça.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_remi",
+     "participants": [
+      "remi"
+     ],
+     "messages": [
+      {
+       "id": "m11_remi_01",
+       "from": "remi",
+       "at": "2027-07-03 11:05",
+       "text": "Le solde de 3 800 € était dû le 1er."
+      },
+      {
+       "id": "m11_remi_02",
+       "from": "me",
+       "at": "2027-07-03 11:20",
+       "text": "La piscine est verte, Rémi. Verte. Je paierai quand on verra le fond."
+      },
+      {
+       "id": "m11_facon",
+       "from": "remi",
+       "at": "2027-07-03 11:26",
+       "text": "Vous paierez, d'une façon ou d'une autre. Je connais du monde ici."
+      },
+      {
+       "id": "m11_remi_04",
+       "from": "remi",
+       "at": "2027-07-09 17:40",
+       "text": "On voit le fond. Il y avait une chaise."
+      },
+      {
+       "id": "m11_remi_05",
+       "from": "remi",
+       "at": "2027-07-10 18:02",
+       "text": "Plus un glaçon. Je file en ville, je reviens dans trois quarts d'heure."
+      },
+      {
+       "id": "m11_glace",
+       "from": "remi",
+       "at": "2027-07-10 18:27",
+       "text": "Quarante kilos. La caissière m'a demandé si c'était pour un ours.",
+       "photo": "p11_ticket"
+      },
+      {
+       "id": "m11_remi_07",
+       "from": "me",
+       "at": "2027-07-10 18:30",
+       "text": "Prenez aussi des olives."
+      }
+     ]
+    },
+    {
+     "id": "c11_oliviers",
+     "participants": [
+      "oliviers"
+     ],
+     "messages": [
+      {
+       "id": "m11_oliviers_01",
+       "from": "oliviers",
+       "at": "2027-06-24 10:00",
+       "text": "Bonjour, votre maman a gagné au loto de la résidence. Un jambon. Elle demande qu'on le mette à son nom."
+      },
+      {
+       "id": "m11_oliviers_02",
+       "from": "me",
+       "at": "2027-06-24 10:22",
+       "text": "Donnez-lui tout ce qu'elle veut."
+      },
+      {
+       "id": "m11_flacon",
+       "from": "oliviers",
+       "at": "2027-07-08 17:20",
+       "text": "Bonjour, Sandrine, l'infirmière. Le flacon de gouttes du soir de votre maman a disparu de sa chambre cet après-midi. Un neuf, plein. Est-ce que l'un de vous l'a pris par erreur ?"
+      },
+      {
+       "id": "m11_oliviers_04",
+       "from": "me",
+       "at": "2027-07-08 17:41",
+       "text": "Pas moi, je n'ai pas pu passer aujourd'hui. Constance et Romane non plus."
+      },
+      {
+       "id": "m11_oliviers_05",
+       "from": "oliviers",
+       "at": "2027-07-08 17:44",
+       "text": "On regarde sous le lit."
+      }
+     ]
+    },
+    {
+     "id": "c11_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m11_maman",
+       "from": "maman",
+       "at": "2027-07-08 16:32",
+       "text": "Barnabé, c'est maman. Hervé est venu cet après-midi, il m'a porté des abricots. Il a rangé ma table de nuit, il est gentil. Il pleurait un peu. Je crois que c'est le mariage.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_011_maman",
+        "tone": "âgée, douce, un peu perdue"
+       }
+      },
+      {
+       "id": "m11_maman_02",
+       "from": "me",
+       "at": "2027-07-08 18:03",
+       "text": "Garde-moi un abricot. Je viens te chercher samedi à 15 h."
+      },
+      {
+       "id": "m11_maman_03",
+       "from": "maman",
+       "at": "2027-07-08 18:40",
+       "text": "Je les ai mangés"
+      }
+     ]
+    },
+    {
+     "id": "c11_gabin",
+     "participants": [
+      "gabin"
+     ],
+     "messages": [
+      {
+       "id": "m11_gabin_01",
+       "from": "gabin",
+       "at": "2027-07-10 17:12",
+       "text": "Je peux enlever la cravate"
+      },
+      {
+       "id": "m11_gabin_02",
+       "from": "me",
+       "at": "2027-07-10 17:13",
+       "text": "Non."
+      },
+      {
+       "id": "m11_gabin_03",
+       "from": "gabin",
+       "at": "2027-07-10 17:13",
+       "text": "Et la chemise"
+      },
+      {
+       "id": "m11_gabin_04",
+       "from": "gabin",
+       "at": "2027-07-10 19:20",
+       "text": "Tonton Guy cherche le micro"
+      },
+      {
+       "id": "m11_gabin_05",
+       "from": "me",
+       "at": "2027-07-10 19:21",
+       "text": "COURS"
+      },
+      {
+       "id": "m11_gabin_06",
+       "from": "gabin",
+       "at": "2027-07-10 20:02",
+       "text": "je l'ai mis dans la piscine"
+      },
+      {
+       "id": "m11_gabin_07",
+       "from": "gabin",
+       "at": "2027-07-10 21:20",
+       "text": "? maman veut pas me dire",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_guy",
+     "participants": [
+      "tonton"
+     ],
+     "messages": [
+      {
+       "id": "m11_guy_01",
+       "from": "tonton",
+       "at": "2027-07-09 08:15",
+       "text": "J'ai préparé onze minutes de discours, avec une chanson"
+      },
+      {
+       "id": "m11_guy_02",
+       "from": "me",
+       "at": "2027-07-09 08:40",
+       "text": "Le micro est en réparation, tonton."
+      },
+      {
+       "id": "m11_guy_03",
+       "from": "tonton",
+       "at": "2027-07-09 08:42",
+       "text": "Je parle fort"
+      },
+      {
+       "id": "m11_tonton_app",
+       "from": "tonton",
+       "at": "2027-07-10 23:55",
+       "text": "Fils, je suis assis dans le couloir. Je dirai pas mon discours. Je te le garde.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_orchestre",
+     "participants": [
+      "orchestre"
+     ],
+     "messages": [
+      {
+       "id": "m11_orchestre_01",
+       "from": "orchestre",
+       "at": "2027-07-06 14:12",
+       "text": "On nous demande « La Danse des canards ». Vous confirmez ?"
+      },
+      {
+       "id": "m11_orchestre_02",
+       "from": "me",
+       "at": "2027-07-06 14:15",
+       "text": "Qui a demandé ?"
+      },
+      {
+       "id": "m11_orchestre_03",
+       "from": "orchestre",
+       "at": "2027-07-06 14:16",
+       "text": "Un monsieur Guy."
+      },
+      {
+       "id": "m11_orchestre_04",
+       "from": "me",
+       "at": "2027-07-06 14:16",
+       "text": "Je ne confirme pas."
+      }
+     ]
+    },
+    {
+     "id": "c11_fatima",
+     "participants": [
+      "collegue11"
+     ],
+     "messages": [
+      {
+       "id": "m11_fatima_01",
+       "from": "collegue11",
+       "at": "2027-07-07 12:30",
+       "text": "Le conseil a voté : tu refais les emplois du temps en septembre. Tu es trop bon avec les tableaux"
+      },
+      {
+       "id": "m11_fatima_02",
+       "from": "me",
+       "at": "2027-07-07 12:44",
+       "text": "Un plan de table, c'est plus dur. Les profs, au moins, ne divorcent pas entre eux."
+      },
+      {
+       "id": "m11_fatima_03",
+       "from": "collegue11",
+       "at": "2027-07-07 12:45",
+       "text": "Tu n'es pas venu à la fête de fin d'année"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k11_02",
+     "contact": "estelle",
+     "direction": "outgoing",
+     "at": "2027-06-12 08:35",
+     "durationSeconds": 65
+    },
+    {
+     "id": "k11_01",
+     "contact": "romane",
+     "direction": "incoming",
+     "at": "2027-06-28 09:16",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k11_03",
+     "contact": "tiago",
+     "direction": "missed",
+     "at": "2027-06-30 22:45",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_04",
+     "contact": "remi",
+     "direction": "incoming",
+     "at": "2027-07-03 11:30",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k11_06",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2027-07-04 18:00",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k11_05",
+     "contact": "constance",
+     "direction": "outgoing",
+     "at": "2027-07-05 21:20",
+     "durationSeconds": 2640
+    },
+    {
+     "id": "k11_07",
+     "contact": "traiteur11",
+     "direction": "incoming",
+     "at": "2027-07-06 09:10",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k11_08",
+     "contact": "herve",
+     "direction": "missed",
+     "at": "2027-07-07 19:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_09",
+     "contact": "photographe",
+     "direction": "incoming",
+     "at": "2027-07-09 10:05",
+     "durationSeconds": 130
+    },
+    {
+     "id": "k11_12",
+     "contact": "tonton",
+     "direction": "incoming",
+     "at": "2027-07-10 09:02",
+     "durationSeconds": 660
+    },
+    {
+     "id": "k11_10",
+     "contact": "orchestre",
+     "direction": "incoming",
+     "at": "2027-07-10 11:15",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k11_11",
+     "contact": "estelle",
+     "direction": "incoming",
+     "at": "2027-07-10 17:22",
+     "durationSeconds": 88
+    },
+    {
+     "id": "k11_13",
+     "contact": "constance",
+     "direction": "missed",
+     "at": "2027-07-10 21:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_14",
+     "contact": "constance",
+     "direction": "missed",
+     "at": "2027-07-10 21:17",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_15",
+     "contact": "herve",
+     "direction": "missed",
+     "at": "2027-07-10 23:18",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl11_domaine",
+     "name": "Domaine des Micocouliers",
+     "kind": "district",
+     "x": 0.21,
+     "y": 0.13,
+     "latitude": 44.029,
+     "longitude": 4.426,
+     "about": "Le lieu du mariage : une cour, une piscine, une orangerie"
+    },
+    {
+     "id": "pl11_orangerie",
+     "name": "L'orangerie",
+     "kind": "bar",
+     "x": 0.21,
+     "y": 0.12,
+     "latitude": 44.0296,
+     "longitude": 4.4268,
+     "about": "La salle du dîner. Vide de 18h à 19h, avant le repas"
+    },
+    {
+     "id": "pl11_riviere",
+     "name": "Bord de l'Alzon",
+     "kind": "park",
+     "x": 0.24,
+     "y": 0.18,
+     "latitude": 44.023,
+     "longitude": 4.433,
+     "about": "À 800 mètres du domaine. Les photos des mariés",
+     "revealedBy": [
+      "message:m11_riviere",
+      "photo:p11_riviere",
+      "photoInfo:p11_riviere"
+     ]
+    },
+    {
+     "id": "pl11_oliviers",
+     "name": "Résidence Les Oliviers, Uzès",
+     "kind": "home",
+     "x": 0.17,
+     "y": 0.27,
+     "latitude": 44.0125,
+     "longitude": 4.419,
+     "about": "La maison de retraite de Solange"
+    },
+    {
+     "id": "pl11_barnabe",
+     "name": "Chez Barnabé",
+     "kind": "home",
+     "x": 0.15,
+     "y": 0.3,
+     "latitude": 44.008,
+     "longitude": 4.415,
+     "about": "Où habitent Barnabé et Gabin"
+    },
+    {
+     "id": "pl11_herve",
+     "name": "Chez Hervé",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.23,
+     "latitude": 44.017,
+     "longitude": 4.409,
+     "about": "À deux rues de l'ancienne menuiserie des Vialat"
+    },
+    {
+     "id": "pl11_remoulins",
+     "name": "Remoulins",
+     "kind": "road",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 43.94,
+     "longitude": 4.561,
+     "about": "À vingt kilomètres. Où le camion d'Estelle a chauffé",
+     "revealedBy": [
+      "message:m11_panne"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t11_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t11_me_1",
+       "at": "2027-07-10 08:30",
+       "place": "pl11_domaine"
+      },
+      {
+       "id": "tp_t11_me_2",
+       "at": "2027-07-10 15:05",
+       "place": "pl11_oliviers",
+       "note": "Arrêt de 10 min"
+      },
+      {
+       "id": "tp_t11_me_3",
+       "at": "2027-07-10 15:30",
+       "place": "pl11_domaine"
+      },
+      {
+       "id": "tp_t11_me_4",
+       "at": "2027-07-10 18:40",
+       "place": "pl11_orangerie",
+       "note": "Arrêt de 15 min"
+      },
+      {
+       "id": "tp_t11_me_5",
+       "at": "2027-07-10 19:30",
+       "place": "pl11_orangerie",
+       "note": "Dîner"
+      },
+      {
+       "id": "tp_t11_me_6",
+       "at": "2027-07-10 21:08",
+       "place": "pl11_domaine",
+       "note": "Vestiaire"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p11_table",
+     "takenAt": "2027-07-10 18:41",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "La table 1, dressée, avant l'arrivée des invités.",
+     "details": "Neuf petits verres déjà pleins. Dans huit, la verveine est claire. Dans celui du 5, elle est trouble. Le carton du 5 dit : « Constance ».",
+     "place": "L'orangerie",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_plan",
+     "takenAt": "2027-07-06 22:14",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le plan de la table 1, avec des couleurs.",
+     "details": "Des ratures, du ruban adhésif. Une note : « Ne pas mettre Guy près de quelque chose qui s'allume. »",
+     "style": "document",
+     "lines": [
+      "TABLE 1",
+      "1 Barnabé (porte) — 2 Estelle — 3 Tiago",
+      "4 Romane — 5 Constance — 6 Hervé",
+      "7 Solange — 8 Guy — 9 Gabin",
+      "Affiché dans la cour, samedi 10 h"
+     ],
+     "place": "Chez Barnabé",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_lettre",
+     "takenAt": "2027-07-05 20:35",
+     "source": "received",
+     "scene": "document",
+     "caption": "Une lettre sur du papier quadrillé, écrite à la main.",
+     "details": "L'encre a bavé. Sur l'enveloppe : « Pour mes enfants, quand je serai plus là. »",
+     "from": "constance",
+     "receivedAt": "2027-07-05 20:41",
+     "style": "document",
+     "lines": [
+      "3 mars 2018",
+      "La menuiserie, en 1999, c'était pas ma cigarette.",
+      "C'était celle du parrain de Constance.",
+      "Il avait déjà fait de la prison, il avait peur.",
+      "J'ai dit que c'était moi. Il n'a jamais rien dit.",
+      "Ne lui en voulez pas. Papa"
+     ],
+     "place": "Le grenier",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p11_riviere",
+     "takenAt": "2027-07-10 18:17",
+     "source": "received",
+     "scene": "group",
+     "caption": "Les mariés, les pieds dans la rivière.",
+     "details": "Tiago porte ses chaussures à la main. Romane rit, la robe remontée sur les genoux. L'eau est verte.",
+     "from": "tiago",
+     "receivedAt": "2027-07-10 18:36",
+     "place": "Bord de l'Alzon",
+     "device": "Canon R6"
+    },
+    {
+     "id": "p11_pivoines",
+     "takenAt": "2027-07-10 18:50",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Des seaux de pivoines blanches à l'arrière d'un camion.",
+     "details": "Un ventilateur de poche est attaché au premier seau.",
+     "place": "Domaine des Micocouliers",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_cravate",
+     "takenAt": "2027-07-10 13:40",
+     "source": "camera",
+     "scene": "mirror",
+     "caption": "Une cravate jaune à motifs, dans un miroir.",
+     "details": "On ne voit pas le visage. Les motifs sont des petits canards.",
+     "style": "quick",
+     "place": "Chez Barnabé",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_piscine",
+     "takenAt": "2027-07-03 10:52",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Une piscine à l'eau verte.",
+     "details": "Une chaise de jardin dépasse, au fond.",
+     "place": "Domaine des Micocouliers",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_maman",
+     "takenAt": "2027-07-10 15:12",
+     "source": "camera",
+     "scene": "bed",
+     "caption": "Une chambre claire, un chapeau à fleurs sur le lit.",
+     "details": "Des noyaux d'abricots dans une soucoupe. La table de nuit est vide et bien rangée.",
+     "place": "Résidence Les Oliviers, Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_ticket",
+     "takenAt": "2027-07-10 18:24",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "Un ticket de caisse, sur un sac de glace.",
+     "details": "Le ticket est trempé.",
+     "from": "remi",
+     "receivedAt": "2027-07-10 18:27",
+     "style": "document",
+     "lines": [
+      "SUPÉRETTE DU DUCHÉ — Uzès",
+      "10/07/2027 18:22",
+      "Glaçons 20 kg × 2",
+      "Olives 1 kg",
+      "Merci, à bientôt"
+     ],
+     "place": "Uzès",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p11_d1",
+     "takenAt": "2027-07-01 21:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : les allergies des invités.",
+     "details": "Un tableau de 102 lignes.",
+     "style": "screenshot",
+     "lines": [
+      "Gluten : 6",
+      "Noix : 3",
+      "Fruits de mer : 4",
+      "Tonton Guy : « les discours des autres »"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d2",
+     "takenAt": "2027-07-10 19:28",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le menu, posé sur une assiette.",
+     "details": "Trois langues, une faute dans chacune.",
+     "style": "document",
+     "lines": [
+      "Melon, jambon, figues",
+      "Épaule d'agneau, thym",
+      "Pièce montée",
+      "20h15 : la verveine de Solange"
+     ],
+     "place": "L'orangerie",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d3",
+     "takenAt": "2027-07-09 22:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "La liste du samedi, au feutre.",
+     "details": "Presque tout est coché.",
+     "style": "document",
+     "lines": [
+      "Alliances (Gabin)",
+      "Rallonge électrique",
+      "Mouchoirs × 200",
+      "Cacher le micro"
+     ],
+     "place": "Chez Barnabé",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d4",
+     "takenAt": "2027-07-02 09:14",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la météo de samedi.",
+     "details": "Envoyée à personne.",
+     "style": "screenshot",
+     "lines": [
+      "Uzès — samedi 10",
+      "34 °C",
+      "Vent : 5 km/h",
+      "Orages : 0 %"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d5",
+     "takenAt": "2027-06-15 17:02",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un bulletin de notes.",
+     "details": "Aimanté sur un frigo.",
+     "style": "document",
+     "lines": [
+      "Gabin Vialat, 4e B",
+      "Français : 11",
+      "Sport : 18",
+      "« Rend les copies des autres, pas la sienne »"
+     ],
+     "place": "Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d6",
+     "takenAt": "2027-06-30 21:58",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : une petite annonce d'emploi.",
+     "details": "Barnabé l'a gardée, sans l'envoyer.",
+     "style": "screenshot",
+     "lines": [
+      "Menuisier en CDI — Alès",
+      "Débutant accepté",
+      "« Ambiance familiale »"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d7",
+     "takenAt": "2027-07-08 08:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une carte de visite d'orchestre.",
+     "details": "Une tache de café en forme de cœur.",
+     "style": "document",
+     "lines": [
+      "LES MOUETTES RIEUSES",
+      "Bals, noces, baptêmes",
+      "« On ne joue pas les canards »"
+     ],
+     "place": "Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d8",
+     "takenAt": "2027-05-22 11:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une vieille coupure de journal, encadrée.",
+     "details": "Chez maman, dans le couloir. Le verre est fendu.",
+     "style": "document",
+     "lines": [
+      "Mai 1999 — La menuiserie Vialat brûle",
+      "Une cigarette mal éteinte",
+      "Le patron « présente ses excuses au quartier »"
+     ],
+     "place": "Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d9",
+     "takenAt": "2027-07-05 10:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : un nœud papillon, mode d'emploi.",
+     "details": "Étape 4 : « Recommencer. »",
+     "style": "screenshot",
+     "lines": [
+      "1. Croiser",
+      "2. Passer dessous",
+      "3. Tirer",
+      "4. Recommencer"
+     ],
+     "device": "Pixel 9a"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal11_essai",
+     "start": "2027-07-06 18:00",
+     "end": "2027-07-06 19:00",
+     "title": "Plan de table, version 14",
+     "location": "Chez Barnabé",
+     "notes": "Version DÉFINITIVE"
+    },
+    {
+     "id": "cal11_visite",
+     "start": "2027-07-08 15:00",
+     "title": "Voir maman (ANNULÉ, conseil de classe)",
+     "location": "Résidence Les Oliviers, Uzès"
+    },
+    {
+     "id": "cal11_mairie",
+     "start": "2027-07-10 14:30",
+     "title": "Mairie",
+     "location": "Uzès",
+     "notes": "Tiago doit dire oui"
+    },
+    {
+     "id": "cal11_cocktail",
+     "start": "2027-07-10 17:30",
+     "end": "2027-07-10 19:15",
+     "title": "Cocktail dans la cour",
+     "location": "Domaine des Micocouliers"
+    },
+    {
+     "id": "cal11_diner",
+     "start": "2027-07-10 19:30",
+     "end": "2027-07-11 04:00",
+     "title": "Dîner, puis danse",
+     "location": "L'orangerie",
+     "notes": "20h15 verveine. 22h discours de Constance"
+    },
+    {
+     "id": "cal11_cardio",
+     "start": "2027-07-20 10:00",
+     "title": "Cardiologue",
+     "location": "Nîmes",
+     "notes": "Il va encore parler du saucisson"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n11_regles",
+     "title": "Qui à côté de qui",
+     "createdAt": "2027-06-25 22:00",
+     "modifiedAt": "2027-07-09 23:10",
+     "body": "Estelle loin de moi : 1 mètre minimum.\nTiago loin de moi aussi, il fait la tête.\nHervé près de Constance, elle l'adore.\nGuy près de personne."
+    },
+    {
+     "id": "n11_temoin",
+     "title": "Mon petit mot pour Romane",
+     "createdAt": "2027-07-01 07:40",
+     "modifiedAt": "2027-07-10 08:15",
+     "body": "Tu avais quatre ans, tu te mariais avec le chat. Il a dit non.\nTiago a dit oui. C'est déjà mieux."
+    },
+    {
+     "id": "n11_remi",
+     "title": "Domaine",
+     "createdAt": "2027-07-03 11:35",
+     "modifiedAt": "2027-07-03 11:40",
+     "body": "Payer Rémi quand l'eau est bleue.\nBleu clair, pas bleu-vert."
+    },
+    {
+     "id": "n11_papa",
+     "title": "Papa",
+     "createdAt": "2027-07-06 00:20",
+     "modifiedAt": "2027-07-06 00:41",
+     "body": "On lui en a voulu, nous aussi. J'avais seize ans, j'avais honte.\nConstance a raison : il faut le dire tout haut, devant tout le monde."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e11_discours",
+     "folder": "inbox",
+     "fromName": "Constance Vialat",
+     "fromAddress": "constance.vialat@posteo.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-06 23:12",
+     "subject": "Mon discours de samedi",
+     "body": "Je lirai la lettre de papa à 22 h, en entier. Tout Uzès sera là, ceux qui changeaient de trottoir aussi.\n\nJ'ai prévenu mon parrain ce soir, pour ne pas le prendre par surprise. Il est resté longtemps sans parler. Il m'a demandé si j'avais une copie. Je lui ai dit que non, juste l'original, dans mon sac.\n\nJe crois qu'il était ému."
+    },
+    {
+     "id": "e11_devis",
+     "folder": "inbox",
+     "fromName": "Rémi Castang",
+     "fromAddress": "contact@micocouliers.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-01 09:00",
+     "subject": "Solde à régler",
+     "body": "Monsieur,\n\nLe solde de 3 800 € est dû ce jour. La piscine n'est pas verte, elle est « couleur locale ».\n\nR. Castang"
+    },
+    {
+     "id": "e11_paye",
+     "folder": "sent",
+     "fromName": "Barnabé Vialat",
+     "fromAddress": "barnabe.vialat@posteo.fr",
+     "to": "contact@micocouliers.fr",
+     "at": "2027-07-09 18:02",
+     "subject": "Virement fait",
+     "body": "Rémi,\n\nJ'ai vu le fond. Et la chaise. Je viens de vous virer les 3 800 €. On se serre la main demain ?\n\nBarnabé"
+    },
+    {
+     "id": "e11_photos",
+     "folder": "inbox",
+     "fromName": "Lucile Arnoux",
+     "fromAddress": "bonjour@lucilearnoux.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-08 12:15",
+     "subject": "Horaires des photos",
+     "body": "18h05 à 18h50 : les mariés à la rivière. Personne d'autre, s'il vous plaît, surtout pas l'oncle.\n\nLucile"
+    },
+    {
+     "id": "e11_college",
+     "folder": "inbox",
+     "fromName": "Collège Racine",
+     "fromAddress": "vie.scolaire@college-racine.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-07 16:40",
+     "subject": "Emplois du temps",
+     "body": "Bonjour,\n\nVous avez été élu à l'unanimité, en votre absence. Félicitations."
+    },
+    {
+     "id": "e11_loc",
+     "folder": "inbox",
+     "fromName": "Nappes & Cie",
+     "fromAddress": "commandes@nappes-et-cie.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-05 09:30",
+     "subject": "Vos cent deux serviettes",
+     "body": "Bonjour,\n\nVos serviettes sont prêtes. Pliage « cygne » non inclus."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b11_01",
+     "at": "2027-06-26 21:40",
+     "kind": "search",
+     "text": "plan de table famille fâchée modèle"
+    },
+    {
+     "id": "b11_02",
+     "at": "2027-07-02 23:05",
+     "kind": "search",
+     "text": "mariage champagne combien par personne"
+    },
+    {
+     "id": "b11_03",
+     "at": "2027-07-03 20:12",
+     "kind": "search",
+     "text": "piscine verte danger"
+    },
+    {
+     "id": "b11_04",
+     "at": "2027-07-06 00:50",
+     "kind": "search",
+     "text": "réhabiliter quelqu'un après sa mort"
+    },
+    {
+     "id": "b11_05",
+     "at": "2027-07-08 07:50",
+     "kind": "search",
+     "text": "cacher un micro"
+    },
+    {
+     "id": "b11_06",
+     "at": "2027-07-09 23:30",
+     "kind": "search",
+     "text": "discours frère de la mariée drôle court"
+    },
+    {
+     "id": "b11_07",
+     "at": "2027-07-10 08:02",
+     "kind": "search",
+     "text": "crème anti moustique 102 personnes"
+    },
+    {
+     "id": "b11_08",
+     "at": "2027-07-05 22:10",
+     "kind": "visit",
+     "text": "Archives : la menuiserie Vialat, 1999",
+     "url": "archives-duche.fr",
+     "summary": "Un article de mai 1999. L'enquête a duré deux jours. Le patron a tout pris sur lui."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv11_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Gabin Vialat",
+     "body": "papa je dors pas. maman ronfle. y a une pivoine sur mon nez",
+     "level": "normal",
+     "conversation": "c11_gabin",
+     "message": {
+      "id": "m_lv11_1",
+      "from": "gabin",
+      "at": "2027-07-11 00:40",
+      "text": "papa je dors pas. maman ronfle. y a une pivoine sur mon nez"
+     },
+     "opens": "message:m_lv11_1"
+    },
+    {
+     "id": "lv11_2",
+     "afterSeconds": 120,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Tonton Guy",
+     "level": "normal",
+     "call": {
+      "id": "k_lv11_2",
+      "contact": "tonton",
+      "direction": "missed",
+      "at": "2027-07-11 00:42",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv11_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv11_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Tiago Moreira",
+     "body": "",
+     "level": "normal",
+     "conversation": "c11_tiago",
+     "from": "tiago",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv11_4",
+     "afterSeconds": 265,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Estelle Simonet",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c11_estelle",
+     "deletesMessage": "m11_colere"
+    },
+    {
+     "id": "lv11_5",
+     "afterSeconds": 390,
+     "kind": "message",
+     "app": "messages",
+     "title": "Constance Vialat",
+     "body": "On a retrouvé mon sac, dans la haie derrière le parking. Il y a tout. Sauf l'enveloppe de papa.",
+     "level": "urgent",
+     "conversation": "c11_constance",
+     "message": {
+      "id": "m_lv11_5",
+      "from": "constance",
+      "at": "2027-07-11 00:46",
+      "text": "On a retrouvé mon sac, dans la haie derrière le parking. Il y a tout. Sauf l'enveloppe de papa."
+     },
+     "opens": "message:m_lv11_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_tiago",
+   "contact": "tiago",
+   "role": "Le marié",
+   "age": 35,
+   "address": "Uzès",
+   "statement": "« Barnabé m'a mis au pied du mur, oui. J'ai parlé à Romane vendredi soir. Il avait raison, et ça m'énerve encore. »",
+   "verdict": "Tiago Moreira avait une bonne raison d'en vouloir à Barnabé, et les pieds dans la rivière. Le verre était déjà trouble quand il est revenu.",
+   "alibi": "De 18h05 à 18h50, il se fait photographier dans l'Alzon, à 800 mètres de la table.",
+   "alibiEvidence": "e11_riviere",
+   "trap": "« De quoi tu te mêles ? Tu vas tout gâcher. » Dix jours avant la noce."
+  },
+  {
+   "id": "s_estelle",
+   "contact": "estelle",
+   "role": "Ex-femme de Barnabé, fleuriste",
+   "age": 42,
+   "address": "Nîmes",
+   "statement": "« On s'est fâchés pour Gabin, on se fâche depuis onze ans. J'ai quand même livré 180 pivoines dans un camion qui fumait. »",
+   "verdict": "Estelle Simonet crie, écrit, regrette. À 18h47, elle garait son camion. La table était servie depuis une demi-heure.",
+   "alibi": "Elle est tombée en panne à Remoulins, et elle n'est arrivée qu'à 18h47.",
+   "alibiEvidence": "e11_camion",
+   "trap": "« Tu vas me le payer, Barnabé. »"
+  },
+  {
+   "id": "s_remi",
+   "contact": "remi",
+   "role": "Propriétaire du domaine",
+   "age": 47,
+   "address": "Uzès",
+   "statement": "« Pour la piscine, on s'est dit des mots. Il m'a payé vendredi. Samedi, j'ai couru après des glaçons toute la soirée. »",
+   "verdict": "Rémi Castang a la menace facile et la piscine verte. Mais il était payé, et à 18h22, il était à la caisse avec quarante kilos de glace.",
+   "alibi": "Le ticket de caisse, à Uzès, est de 18h22. Et le solde était réglé depuis la veille.",
+   "alibiEvidence": "e11_glace",
+   "trap": "« Vous paierez, d'une façon ou d'une autre. »"
+  },
+  {
+   "id": "s_herve",
+   "contact": "herve",
+   "role": "Vieil ami de la famille",
+   "age": 68,
+   "address": "Uzès",
+   "statement": "« J'ai servi la verveine, comme je le fais pour toutes les fêtes. Barnabé, je l'ai porté sur mes épaules. Pourquoi je lui ferais du mal ? »",
+   "verdict": "Hervé Montel n'a jamais voulu de mal à Barnabé. Le verre n'était pas pour lui. Il était pour Constance, et pour une lettre."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e11_table",
+   "title": "Le verre du 5",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "photoInfo:p11_table"
+   ],
+   "meaning": "À 18h41, le verre est déjà trouble, et le carton porte encore le nom de Constance. Les gouttes étaient pour elle."
+  },
+  {
+   "id": "e11_echange",
+   "title": "« Si Constance s'endort »",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_echange",
+    "message:m11_fatiguee"
+   ],
+   "meaning": "Barnabé échange les cartons à 18h52 et prévient la table. Hervé n'est pas dans le groupe. À 20h34, il attend toujours que Constance s'endorme."
+  },
+  {
+   "id": "e11_verveine",
+   "title": "Neuf petits verres",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_service",
+    "message:m11_servi"
+   ],
+   "meaning": "Il a servi seul, à 18h14, dans une salle vide, chaque verre devant son carton."
+  },
+  {
+   "id": "e11_gouttes",
+   "title": "Des abricots",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_flacon",
+    "message:m11_maman"
+   ],
+   "meaning": "Le flacon disparaît le jeudi. Ce jour-là, Solange n'a eu qu'une visite, et il a « rangé la table de nuit »."
+  },
+  {
+   "id": "e11_lettre",
+   "title": "La lettre du père",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "photo:p11_lettre",
+    "photoInfo:p11_lettre",
+    "mail:e11_discours"
+   ],
+   "meaning": "Vingt-huit ans qu'un autre portait sa faute. À 22 heures, tout Uzès allait le savoir."
+  },
+  {
+   "id": "e11_papier",
+   "title": "« Un mariage, on danse »",
+   "importance": "supporting",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_papier"
+   ],
+   "meaning": "Trois jours avant, il essayait déjà d'empêcher la lecture. Gentiment."
+  },
+  {
+   "id": "e11_sacvole",
+   "title": "Le sac de Constance",
+   "importance": "supporting",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_sac"
+   ],
+   "meaning": "Il a disparu pendant que tout le monde courait vers le vestiaire. Il n'y avait qu'une chose à y prendre."
+  },
+  {
+   "id": "e11_riviere",
+   "title": "Les pieds dans l'eau",
+   "importance": "supporting",
+   "suspects": [
+    "s_tiago"
+   ],
+   "refs": [
+    "photo:p11_riviere",
+    "photoInfo:p11_riviere",
+    "message:m11_riviere",
+    "mail:e11_photos"
+   ],
+   "meaning": "Pendant que le verre était servi, Tiago était dans la rivière.",
+   "anyOf": true
+  },
+  {
+   "id": "e11_camion",
+   "title": "18h47, un miracle",
+   "importance": "supporting",
+   "suspects": [
+    "s_estelle"
+   ],
+   "refs": [
+    "message:m11_panne",
+    "message:m11_arrivee"
+   ],
+   "meaning": "Le camion était en panne à vingt kilomètres quand la table a été servie.",
+   "anyOf": true
+  },
+  {
+   "id": "e11_glace",
+   "title": "Quarante kilos de glace",
+   "importance": "supporting",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "photo:p11_ticket",
+    "photoInfo:p11_ticket",
+    "message:m11_glace"
+   ],
+   "meaning": "À 18h22, Rémi était à la caisse d'une supérette, en ville.",
+   "anyOf": true
+  },
+  {
+   "id": "f11_tiago",
+   "title": "Avant samedi",
+   "importance": "falseLead",
+   "suspects": [
+    "s_tiago"
+   ],
+   "refs": [
+    "message:m11_ultimatum",
+    "message:m11_mele"
+   ],
+   "meaning": "Un secret, un ultimatum. Mais il avait parlé à Romane la veille, et elle savait déjà.",
+   "anyOf": true
+  },
+  {
+   "id": "f11_estelle",
+   "title": "« Tu vas me le payer »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_estelle"
+   ],
+   "refs": [
+    "message:m11_payer",
+    "message:m11_colere"
+   ],
+   "meaning": "Onze ans de disputes, et des pivoines au prix d'ami.",
+   "anyOf": true
+  },
+  {
+   "id": "f11_remi",
+   "title": "Une piscine verte",
+   "importance": "falseLead",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m11_facon",
+    "mail:e11_devis"
+   ],
+   "meaning": "Il réclamait 3 800 euros. Il les avait depuis vendredi soir.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Regardez la photo de la table 1, dans la galerie. L'heure compte autant que le verre.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Barnabé a changé de place après cette photo. Demandez-vous à qui le verre était destiné.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Constance devait lire une lettre à 22 heures. Cherchez qui y perdait tout, et qui a servi les verres.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e11_table",
+  "e11_echange",
+  "e11_verveine",
+  "e11_gouttes",
+  "e11_lettre"
+ ],
+ "solution": {
+  "culprit": "s_herve",
+  "headline": "Le verre n'était pas pour Barnabé. Il était sur sa chaise.",
+  "summary": "Tout le monde en voulait à Barnabé. Personne n'a pensé que les gouttes visaient sa sœur, parce qu'il avait échangé les cartons.",
+  "reveal": [
+   {
+    "at": "2027-07-05 20:41",
+    "text": "Constance trouve la lettre de son père",
+    "evidence": "e11_lettre"
+   },
+   {
+    "at": "2027-07-06 23:12",
+    "text": "Elle a prévenu son parrain : samedi, elle lira tout",
+    "evidence": "e11_lettre"
+   },
+   {
+    "at": "2027-07-08 16:32",
+    "text": "Hervé apporte des abricots, et range la table de nuit",
+    "evidence": "e11_gouttes"
+   },
+   {
+    "at": "2027-07-10 18:14",
+    "text": "Il sert neuf petits verres dans une salle vide",
+    "evidence": "e11_verveine"
+   },
+   {
+    "at": "2027-07-10 18:41",
+    "text": "Au 5, le verre est trouble, le carton dit « Constance »",
+    "evidence": "e11_table"
+   },
+   {
+    "at": "2027-07-10 18:52",
+    "text": "Barnabé échange les deux cartons",
+    "evidence": "e11_echange"
+   },
+   {
+    "at": "2027-07-10 20:34",
+    "text": "Hervé attend encore que Constance s'endorme",
+    "evidence": "e11_echange"
+   },
+   {
+    "at": "2027-07-10 22:05",
+    "text": "Le sac a disparu",
+    "evidence": "e11_sacvole"
+   }
+  ],
+  "story": [
+   "En 1999, la menuiserie des Vialat a brûlé à cause d'une cigarette. Le père a dit que c'était la sienne. Il a tout perdu, et le quartier ne l'a plus jamais salué.",
+   "C'était celle d'Hervé, son meilleur ami, qui sortait de prison. Il a laissé faire. Pendant vingt-huit ans, il est venu à toutes les fêtes, avec des cadeaux trop chers.",
+   "Quand Constance lui annonce qu'elle lira la lettre devant tout Uzès, il ne crie pas. Il demande seulement s'il existe une copie.",
+   "Le samedi, il verse les gouttes de Solange dans le verre de Constance. Il voulait qu'elle dorme, prendre l'enveloppe, et la border sur un canapé. Il l'avait fait cent fois, quand elle était petite.",
+   "Puis Barnabé a pris la chaise près de la fenêtre, à cause d'une poussette. Et il a le cœur fragile.",
+   "Barnabé s'est réveillé le dimanche soir. Constance connaissait la lettre par cœur. Elle l'a dite dans la chambre d'hôpital, devant toute la table 1. Il manquait quelqu'un, et tout le monde regardait la chaise."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_tiago",
+   "opening": {
+    "gesture": "Il est pieds nus dans ses chaussures vernies.",
+    "text": "Mes chaussettes sèchent sur le radiateur de la salle d'attente. Je suis marié depuis onze heures. Posez vos questions."
+   },
+   "statements": [
+    {
+     "id": "s_tiago_1",
+     "statement": {
+      "gesture": "Il fait tourner son alliance.",
+      "text": "Barnabé et moi, tout va bien. On a eu un petit truc fin juin, une broutille. J'ai oublié."
+     },
+     "pieces": [
+      "message:m11_ultimatum",
+      "message:m11_mele",
+      "message:m11_dit",
+      "photo:p11_d6",
+      "photoInfo:p11_d6"
+     ],
+     "reaction": {
+      "gesture": "L'alliance s'arrête.",
+      "text": "J'ai perdu mon boulot, et je partais tous les matins avec un sandwich. Il m'a dit de parler. Romane le savait. Elle me mettait deux sandwichs."
+     },
+     "otherwise": {
+      "gesture": "Il hausse une épaule.",
+      "text": "Une histoire de beaux-frères. Ça passe."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde l'alliance.",
+      "text": "Elle est un peu grande. On m'a dit que ça se règle."
+     }
+    },
+    {
+     "id": "s_tiago_2",
+     "statement": {
+      "gesture": "Il frotte une tache verte sur son pantalon.",
+      "text": "Avant le dîner, je serrais des mains. Cent deux. Je ne sais plus à quelle heure, ni lesquelles."
+     },
+     "pieces": [
+      "photo:p11_riviere",
+      "photoInfo:p11_riviere",
+      "message:m11_riviere",
+      "mail:e11_photos"
+     ],
+     "reaction": {
+      "gesture": "Il montre la tache, presque fier.",
+      "text": "Mais oui ! L'Alzon ! Trois quarts d'heure à marcher sur des cailloux. Quand on est revenus, tout le monde s'asseyait."
+     },
+     "otherwise": {
+      "gesture": "Il soupire.",
+      "text": "Des mains, je vous dis. Des mains moites."
+     },
+     "unchallenged": {
+      "gesture": "Il souffle sur ses doigts.",
+      "text": "J'ai aussi embrassé un serveur. Par erreur."
+     }
+    },
+    {
+     "id": "s_tiago_3",
+     "statement": {
+      "gesture": "Il baisse la voix.",
+      "text": "Quelqu'un voulait sa peau, à Barnabé. Avec son caractère, la liste est longue. Vous l'avez, la liste ?"
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_echange",
+      "message:m11_annonce",
+      "message:m11_fatiguee",
+      "photo:p11_plan",
+      "photoInfo:p11_plan",
+      "photo:p11_lettre",
+      "photoInfo:p11_lettre"
+     ],
+     "reaction": {
+      "gesture": "Il relit deux fois.",
+      "text": "C'était la place de Constance… Mais personne n'en veut à Constance. Elle pleure devant les publicités."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Commencez par la lettre A. Vous en avez pour l'été."
+     },
+     "unchallenged": {
+      "gesture": "Il se tait un moment.",
+      "text": "Je l'aime bien, ce type. Ne lui dites pas."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève, une chaussure à la main.",
+    "text": "Le mari de la photographe est avocat. Il était table 7. Je vais le réveiller."
+   },
+   "closing": {
+    "gesture": "Il se retourne à la porte.",
+    "text": "S'il se réveille, dites-lui que j'ai trouvé un entretien. Menuisier. Lundi."
+   },
+   "afterwards": {
+    "full": "Tiago Moreira a raconté toute l'histoire des sandwichs. Il a eu la place de menuisier. Barnabé lui a offert une règle.",
+    "partial": "Tiago Moreira a parlé à moitié, puis il est allé tenir la main de sa femme.",
+    "silent": "Tiago Moreira n'a plus rien dit. Ses chaussettes sont toujours sur le radiateur."
+   }
+  },
+  {
+   "suspect": "s_estelle",
+   "opening": {
+    "gesture": "Elle a un pétale collé dans les cheveux.",
+    "text": "Mon fils dort dans un camion au milieu des fleurs. On dirait une chapelle. Alors faites vite, s'il vous plaît."
+   },
+   "statements": [
+    {
+     "id": "s_estelle_1",
+     "statement": {
+      "gesture": "Elle retire le pétale, le pose sur la table.",
+      "text": "Barnabé et moi, on s'entend très bien. Pour des divorcés, on est même un modèle."
+     },
+     "pieces": [
+      "message:m11_payer",
+      "message:m11_colere",
+      "call:k11_02"
+     ],
+     "reaction": {
+      "gesture": "Elle écrase le pétale sous son doigt.",
+      "text": "Bon. On se hurle dessus par écrit. À l'oral, on se dit bonjour. Gabin voulait son père cet été, et ça m'a fait mal, voilà."
+     },
+     "otherwise": {
+      "gesture": "Elle arrange son col.",
+      "text": "Un modèle, je vous dis. On nous copie."
+     },
+     "unchallenged": {
+      "gesture": "Elle souffle sur le pétale.",
+      "text": "Onze ans qu'on se rend nos moules à gâteau."
+     }
+    },
+    {
+     "id": "s_estelle_2",
+     "statement": {
+      "gesture": "Elle tapote sa montre.",
+      "text": "J'étais sur place tôt. Une fleuriste, ça arrive tôt. Je ne sais plus l'heure exacte."
+     },
+     "pieces": [
+      "message:m11_panne",
+      "message:m11_arrivee",
+      "call:k11_11",
+      "photo:p11_pivoines"
+     ],
+     "reaction": {
+      "gesture": "Elle lève les yeux au ciel.",
+      "text": "D'accord, j'étais en retard. Le camion fumait. J'avais honte de le dire, tiens. 180 pivoines, et je les ai toutes sauvées."
+     },
+     "otherwise": {
+      "gesture": "Elle insiste.",
+      "text": "Tôt. Je suis quelqu'un de très ponctuel."
+     },
+     "unchallenged": {
+      "gesture": "Elle remonte sa manche tachée de vert.",
+      "text": "De toute façon, à table, on ne regarde jamais les fleurs."
+     }
+    },
+    {
+     "id": "s_estelle_3",
+     "statement": {
+      "gesture": "Elle croise les jambes.",
+      "text": "Je n'ai rien vu à cette table. J'étais au 2, j'ai mangé mon melon."
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_annonce",
+      "message:m11_echange",
+      "photo:p11_plan",
+      "photoInfo:p11_plan",
+      "message:m11_service",
+      "message:m11_servi"
+     ],
+     "reaction": {
+      "gesture": "Elle ferme les yeux, elle cherche.",
+      "text": "Quand j'ai posé les vases, les petits verres étaient déjà pleins. J'ai même râlé, ça sentait la verveine sur mes pivoines."
+     },
+     "otherwise": {
+      "gesture": "Elle hausse les sourcils.",
+      "text": "Du melon. Un peu dur."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde l'heure.",
+      "text": "On m'avait mise à un mètre de lui. Il a dû mesurer."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève.",
+    "text": "J'ai un avocat depuis onze ans. Il connaît Barnabé mieux que moi. Je l'appelle."
+   },
+   "closing": {
+    "gesture": "Elle laisse le pétale sur la table.",
+    "text": "Son traitement pour le cœur est dans la boîte à gants. Il oublie toujours. Je le garde en double."
+   },
+   "afterwards": {
+    "full": "Estelle Simonet a tout reconnu, même le melon. Gabin a passé l'été entre les deux maisons. À vélo.",
+    "partial": "Estelle Simonet a parlé des fleurs, et un peu du reste. Elle devait réveiller son fils.",
+    "silent": "Estelle Simonet s'est tue. Elle a laissé un pétale écrasé."
+   }
+  },
+  {
+   "suspect": "s_remi",
+   "opening": {
+    "gesture": "Il pose un trousseau de clés énorme devant lui.",
+    "text": "J'ai encore quatre-vingts personnes qui dorment dans mon jardin, dont un oncle avec un discours. Je vous écoute."
+   },
+   "statements": [
+    {
+     "id": "s_remi_1",
+     "statement": {
+      "gesture": "Il fait tinter les clés.",
+      "text": "Des histoires d'argent ? Non. Monsieur Vialat est un client charmant. Charmant."
+     },
+     "pieces": [
+      "message:m11_facon",
+      "mail:e11_devis",
+      "note:n11_remi",
+      "mail:e11_paye"
+     ],
+     "reaction": {
+      "gesture": "Les clés se taisent.",
+      "text": "Oui, bon. J'ai dit « d'une façon ou d'une autre ». C'est ce que je dis à tout le monde, même au facteur. Il m'a payé vendredi, j'ai repêché la chaise."
+     },
+     "otherwise": {
+      "gesture": "Il sourit de travers.",
+      "text": "Charmant. Un peu regardant sur les piscines."
+     },
+     "unchallenged": {
+      "gesture": "Il range une clé.",
+      "text": "L'eau est bleue, maintenant. Vous pouvez aller voir."
+     }
+    },
+    {
+     "id": "s_remi_2",
+     "statement": {
+      "gesture": "Il regarde ses mains rouges.",
+      "text": "Samedi soir, je courais partout. Je ne peux pas vous dire où j'étais à quelle heure."
+     },
+     "pieces": [
+      "photo:p11_ticket",
+      "photoInfo:p11_ticket",
+      "message:m11_glace",
+      "photo:p11_ticket"
+     ],
+     "reaction": {
+      "gesture": "Il tape sur la table.",
+      "text": "La glace ! Vous voyez mes mains ? Quarante kilos, sans gants. La caissière se souviendra de moi. Demandez-lui, pour l'ours."
+     },
+     "otherwise": {
+      "gesture": "Il écarte les bras.",
+      "text": "Partout. Un mariage, c'est un marathon."
+     },
+     "unchallenged": {
+      "gesture": "Il souffle dans ses paumes.",
+      "text": "Ma femme dit que je devrais élever des chèvres."
+     }
+    },
+    {
+     "id": "s_remi_3",
+     "statement": {
+      "gesture": "Il se penche en avant.",
+      "text": "Chez moi, la salle reste ouverte. N'importe qui peut entrer avant le dîner. Cherchez n'importe qui."
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_servi",
+      "message:m11_service",
+      "photo:p11_plan",
+      "photoInfo:p11_plan",
+      "message:m11_echange",
+      "message:m11_maman",
+      "message:m11_flacon"
+     ],
+     "reaction": {
+      "gesture": "Il cherche une clé, la lève.",
+      "text": "Tiens, non. Je l'avais fermée, pour les guêpes. Quelqu'un m'a demandé la clé. Quelqu'un qui savait où était le tire-bouchon."
+     },
+     "otherwise": {
+      "gesture": "Il secoue la tête.",
+      "text": "Cent deux personnes. Bon courage."
+     },
+     "unchallenged": {
+      "gesture": "Il se frotte la nuque.",
+      "text": "Les guêpes aussi entraient."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il ramasse ses clés.",
+    "text": "Je connais du monde ici. Dont un avocat. Il a nagé dans ma piscine."
+   },
+   "closing": {
+    "gesture": "Il hésite, la main sur la porte.",
+    "text": "Dites à la petite que je ne compte pas la soirée. On la refera."
+   },
+   "afterwards": {
+    "full": "Rémi Castang a parlé de la clé, de l'ours et des guêpes. Le mariage a été refait en septembre, gratuitement. L'eau était bleue.",
+    "partial": "Rémi Castang a reconnu ses mots, puis il est reparti compter ses chaises. Il en manquait une.",
+    "silent": "Rémi Castang s'est levé sans répondre. On a entendu ses clés jusqu'au parking."
+   }
+  },
+  {
+   "suspect": "s_herve",
+   "opening": {
+    "gesture": "Il a défait son nœud papillon et l'a plié en quatre.",
+    "text": "Je peux vous aider, je connais tout le monde. J'ai vu naître les trois petits. Comment va-t-il ? On ne me dit rien."
+   },
+   "statements": [
+    {
+     "id": "s_herve_1",
+     "statement": {
+      "gesture": "Il lisse le tissu du pouce.",
+      "text": "Solange, je la vois le dimanche. Rarement en semaine. À mon âge, on ne se déplace plus beaucoup."
+     },
+     "pieces": [
+      "message:m11_maman",
+      "message:m11_flacon",
+      "photo:p11_maman",
+      "photoInfo:p11_maman"
+     ],
+     "reaction": {
+      "gesture": "Son pouce s'arrête.",
+      "text": "Elle vous a parlé des abricots… Elle oublie tout, et elle n'a pas oublié ça. C'était jeudi, oui. J'étais venu lui demander pardon. Elle a cru que c'était pour les abricots."
+     },
+     "otherwise": {
+      "gesture": "Il hoche doucement la tête.",
+      "text": "Le dimanche. On fait une réussite. Elle triche."
+     },
+     "unchallenged": {
+      "gesture": "Il repose le nœud.",
+      "text": "Elle m'appelle Étienne, parfois. C'était son mari."
+     }
+    },
+    {
+     "id": "s_herve_2",
+     "statement": {
+      "gesture": "Il joint les mains.",
+      "text": "J'ai servi neuf verres, tous pareils, de la même bouteille. Qui s'assoit où, vous savez, je n'y ai pas fait attention."
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_servi",
+      "message:m11_service",
+      "message:m11_echange",
+      "message:m11_annonce"
+     ],
+     "reaction": {
+      "gesture": "Il cherche ses mots.",
+      "text": "Il a échangé… Il ne me l'a pas dit. Personne ne me l'a dit. J'ai levé mon verre, je regardais Constance, et c'est lui qui a bu."
+     },
+     "otherwise": {
+      "gesture": "Il sourit tristement.",
+      "text": "Neuf verres, tous pareils. Solange y tient."
+     },
+     "unchallenged": {
+      "gesture": "Il se frotte les paupières.",
+      "text": "Il fallait quelqu'un qui ne tremble pas."
+     }
+    },
+    {
+     "id": "s_herve_3",
+     "statement": {
+      "gesture": "Il regarde la fenêtre.",
+      "text": "Leur père était mon meilleur ami. Je n'ai rien à cacher à ces enfants. Rien du tout."
+     },
+     "pieces": [
+      "photo:p11_lettre",
+      "photoInfo:p11_lettre",
+      "mail:e11_discours",
+      "message:m11_papier",
+      "message:m11_fatiguee",
+      "note:n11_papa",
+      "photo:p11_d8",
+      "photoInfo:p11_d8",
+      "message:m11_sac",
+      "message:m11_grenier"
+     ],
+     "reaction": {
+      "gesture": "Il pose le papier à plat, très doucement.",
+      "text": "Vingt-huit ans, il m'a servi à boire sans un mot. Je voulais juste qu'elle dorme. Je l'aurais couverte avec ma veste. Le lendemain, elle aurait cru l'avoir perdue."
+     },
+     "otherwise": {
+      "gesture": "Il parle au carreau.",
+      "text": "Rien. Étienne était un brave homme."
+     },
+     "unchallenged": {
+      "gesture": "Il ne bouge plus.",
+      "text": "On ne parle pas des morts à un mariage."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève avec peine.",
+    "text": "Je préfère que quelqu'un parle à ma place. J'ai l'habitude, vous me direz."
+   },
+   "closing": {
+    "gesture": "Il laisse le nœud papillon sur la table.",
+    "text": "Rendez-le à Barnabé. C'était celui de son père."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Hervé a rendu l'enveloppe. Il l'avait gardée contre lui, sans réussir à la brûler. Il a demandé à la lire lui-même, devant tout le monde.",
+    "partial": "Après le verdict, Hervé a dit où étaient les gouttes, mais pas où était la lettre. Constance lui a répondu qu'elle la savait par cœur.",
+    "silent": "Hervé n'a rien dit. Encore une fois."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Constance Vialat",
+    "text": "Je me suis assise à côté de lui toute la nuit. Place 5. Il ronfle comme papa."
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "Uzès rend son nom à un menuisier",
+    "text": "Vingt-huit ans après l'incendie, une plaque a été posée rue des Bourgades. Le maire a changé de trottoir, dans le bon sens."
+   },
+   {
+    "kind": "message",
+    "from": "Tonton Guy",
+    "text": "J'ai fait mon discours à l'hôpital. Onze minutes. Une infirmière a pleuré. Ou alors elle bâillait."
+   },
+   {
+    "kind": "message",
+    "from": "Romane Vialat",
+    "text": "On refait la fête en septembre. Barnabé a commencé le plan. Version 1. Aidez-nous."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "Le verre du mariage : un ami de la famille mis en cause",
+    "text": "Il n'a donné aucune explication. L'enveloppe a été retrouvée sous sa chemise, froissée, entière."
+   },
+   {
+    "kind": "message",
+    "from": "Constance Vialat",
+    "text": "Il m'a appris à faire du vélo. Je ne sais pas quoi faire de ça."
+   },
+   {
+    "kind": "message",
+    "from": "Barnabé Vialat",
+    "text": "J'ai dormi vingt heures. Meilleure nuit depuis le collège. Ne le dites pas à Romane."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "Mariage d'Uzès : la mauvaise personne a passé la nuit au poste",
+    "text": "« Tout le monde était fâché avec la victime, cela ne veut rien dire », soupire un proche."
+   },
+   {
+    "kind": "message",
+    "from": "Romane Vialat",
+    "text": "Non. Pas cette personne. Vous n'avez regardé que Barnabé. Regardez la chaise."
+   },
+   {
+    "kind": "message",
+    "from": "Gabin Vialat",
+    "text": "papa dort encore. je lui ai mis sa cravate canards"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Commissariat d'Uzès",
+    "text": "On garde la table 1 sous clé, avec les neuf verres. Revenez la voir quand vous voulez."
+   },
+   {
+    "kind": "message",
+    "from": "Romane Vialat",
+    "text": "J'ai enlevé la robe. J'ai gardé le voile. Je ne sais pas pourquoi."
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "Un toast, et le silence",
+    "text": "Cent deux personnes ont trinqué samedi soir. Aucune n'a rien vu."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_011_ok",
+   "text": "C'est Lacaze. Il est réveillé. Il a demandé qui avait changé son plan de table. Je lui ai dit : vous."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_011_ko",
+   "text": "C'est Lacaze. Cent deux invités, et on s'est trompés de chaise. Je reprends du café. On recommence par la table ?"
+  }
+ }
+}

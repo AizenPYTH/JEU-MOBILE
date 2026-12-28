@@ -1,0 +1,2470 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "POISONING",
+  "city": "Uzès",
+  "place": "Domaine des Micocouliers",
+  "subject": "Barnabé Vialat",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 44,
+  "subjectContact": "me",
+  "lastContact": "2027-07-10 21:09",
+  "latitude": 44.012,
+  "longitude": 4.419
+ },
+ "schemaVersion": 1,
+ "id": "case_011",
+ "number": 11,
+ "title": "THE SEATING PLAN",
+ "tagline": "A hundred and two guests. One glass.",
+ "synopsis": [
+  "Saturday, July 10, near Uzès. Romane is marrying Tiago. At 20:15, the head table raises its little glasses of verbena liqueur. At 21:10, Barnabé Vialat, 44, the bride's brother, collapses in the coatroom.",
+  "The hospital found sleeping drops. Ten times the dose. He has a weak heart, and he isn't waking up.",
+  "Barnabé had organized everything: the table, the place cards, the feuds to avoid. Everyone had fallen out with him. His sister gave you his phone, still in her wedding dress."
+ ],
+ "objective": "Find out who put the drops in the glass.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_011_lacaze",
+  "text": "It's Lacaze. A hundred and two guests, a band, a wedding cake. And in the middle, one little glass nobody noticed. I hate weddings. Everybody hugs, and nobody looks at the table. Look at it for me."
+ },
+ "opening": {
+  "message": "m11_tonton_app"
+ },
+ "relative": {
+  "name": "Romane Vialat",
+  "relation": "Barnabé's sister, the bride",
+  "contact": "romane",
+  "afterSeconds": 45,
+  "intro": "It's Romane. I'm in a waiting room in my wedding dress, a man congratulated me. Help me. He fights with everybody, but everybody loves him.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "They've asked Tiago to stay. My husband. For nine hours now. Where was he before dinner?",
+    "accepts": [
+     "message:m11_dit",
+     "photo:p11_riviere",
+     "photoInfo:p11_riviere",
+     "message:m11_riviere",
+     "mail:e11_photos"
+    ],
+    "reaction": "In the river. With me. I still have mud in my tights.",
+    "otherwise": "No, before dinner. Around a quarter past six."
+   },
+   {
+    "id": "rq2",
+    "text": "The glass. When did someone tamper with it? While we were eating there were a hundred people around!",
+    "accepts": [
+     "photo:p11_table",
+     "photoInfo:p11_table"
+    ],
+    "reaction": "18:41. We hadn't even gone in yet. The room was empty.",
+    "otherwise": "I need the time. Barnabé takes pictures of everything, even forks."
+   },
+   {
+    "id": "rq3",
+    "text": "Wait. On the plan on display, it wasn't Barnabé at seat 5. Was it?",
+    "accepts": [
+     "message:m11_echange",
+     "message:m11_annonce"
+    ],
+    "reaction": "He switched afterwards. He took her chair. Oh no. And he took her glass.",
+    "otherwise": "Seat 5. Who was supposed to sit at seat 5?"
+   },
+   {
+    "id": "rq4",
+    "text": "You can't just buy sleeping drops. Where did they come from?",
+    "accepts": [
+     "message:m11_flacon",
+     "message:m11_maman",
+     "photo:p11_maman",
+     "photoInfo:p11_maman"
+    ],
+    "reaction": "From Mom's nightstand. Someone took that from Mom.",
+    "otherwise": "Mom takes some at night. Have you looked there?"
+   },
+   {
+    "id": "rq5",
+    "text": "Constance doesn't have an enemy in the world. Not one. She was just going to read something at 22:00.",
+    "accepts": [
+     "photo:p11_lettre",
+     "photoInfo:p11_lettre",
+     "mail:e11_discours",
+     "message:m11_papier",
+     "note:n11_papa"
+    ],
+    "reaction": "Dad's letter. Somebody would rather I danced.",
+    "otherwise": "I mean her speech. What she had in her bag."
+   }
+  ],
+  "closing": "He opened one eye. He asked if Guy gave his speech. I said no. He went back to sleep, but the normal kind this time."
+ },
+ "firstLead": "It all happened at table 1, before dinner. Look for a photo of that table, and the time.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-07-11 00:40",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_barnabe",
+   "label": "Barnabé's phone",
+   "model": "Pixel 9a",
+   "wallpaper": "dusk",
+   "batteryPercent": 37,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Barnabé Vialat",
+     "phone": "+33 6 58 72 60 58",
+     "relation": "Me",
+     "avatarHue": 0.62,
+     "email": "barnabe.vialat@posteo.fr",
+     "birthday": "17/09/1982",
+     "isOwner": true
+    },
+    {
+     "id": "romane",
+     "name": "Romane Vialat",
+     "phone": "+33 6 66 76 25 24",
+     "relation": "My little sister. The bride",
+     "avatarHue": 0.92,
+     "birthday": "02/04/1994"
+    },
+    {
+     "id": "constance",
+     "name": "Constance Vialat",
+     "phone": "+33 6 66 61 81 79",
+     "relation": "My sister, 41",
+     "avatarHue": 0.3,
+     "email": "constance.vialat@posteo.fr",
+     "birthday": "21/11/1985"
+    },
+    {
+     "id": "herve",
+     "name": "Hervé Montel",
+     "phone": "+33 6 24 13 58 39",
+     "relation": "Dad's friend, Constance's godfather",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "tiago",
+     "name": "Tiago Moreira",
+     "phone": "+33 6 19 12 69 89",
+     "relation": "The groom",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "estelle",
+     "name": "Estelle Simonet",
+     "phone": "+33 6 82 06 77 51",
+     "relation": "My ex-wife. Florist",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "remi",
+     "name": "Rémi Castang",
+     "phone": "+33 6 58 84 95 79",
+     "relation": "Owner of the estate",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "maman",
+     "name": "Mom",
+     "phone": "+33 6 84 21 80 02",
+     "relation": "My mother, Les Oliviers care home",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "oliviers",
+     "name": "Les Oliviers Care Home",
+     "phone": "+33 6 68 09 08 05",
+     "relation": "Nurse: Sandrine",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "gabin",
+     "name": "Gabin Vialat",
+     "phone": "+33 6 25 31 77 04",
+     "relation": "My son, 13",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "photographe",
+     "name": "Lucile Arnoux",
+     "phone": "+33 6 60 42 57 76",
+     "relation": "Photographer",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "orchestre",
+     "name": "The Laughing Gulls",
+     "phone": "+33 6 26 67 30 82",
+     "relation": "Band",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "tonton",
+     "name": "Uncle Guy",
+     "phone": "+33 6 38 64 01 85",
+     "relation": "Mom's brother",
+     "avatarHue": 0.25
+    },
+    {
+     "id": "traiteur11",
+     "name": "Garrigue Catering",
+     "phone": "+33 6 11 59 84 36",
+     "relation": "",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "collegue11",
+     "name": "Fatima Ziani",
+     "phone": "+33 6 53 71 11 91",
+     "relation": "Math teacher, middle school",
+     "avatarHue": 0.78
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c11_table1",
+     "participants": [
+      "romane",
+      "tiago",
+      "constance",
+      "estelle"
+     ],
+     "title": "Table 1 👑",
+     "messages": [
+      {
+       "id": "m11_table1_01",
+       "from": "romane",
+       "at": "2027-07-01 18:20",
+       "text": "Head table group! Hervé isn't in it, he says groups are noisy"
+      },
+      {
+       "id": "m11_table1_02",
+       "from": "me",
+       "at": "2027-07-01 18:24",
+       "text": "Rule number 1: Uncle Guy does not get the microphone."
+      },
+      {
+       "id": "m11_table1_03",
+       "from": "constance",
+       "at": "2027-07-01 18:25",
+       "text": "Rule number 2: nobody tells him about rule number 1"
+      },
+      {
+       "id": "m11_table1_04",
+       "from": "romane",
+       "at": "2027-07-08 21:02",
+       "text": "It'll be 34 °C tomorrow. The dress has six layers. SIX"
+      },
+      {
+       "id": "m11_table1_05",
+       "from": "tiago",
+       "at": "2027-07-08 21:05",
+       "text": "I'll fan you"
+      },
+      {
+       "id": "m11_table1_06",
+       "from": "romane",
+       "at": "2027-07-08 21:06",
+       "text": "With what, the menu? It's in three languages"
+      },
+      {
+       "id": "m11_annonce",
+       "from": "me",
+       "at": "2027-07-10 18:55",
+       "text": "Small change: Constance moves to seat 1, by the door, because of the stroller. I'll take seat 5."
+      },
+      {
+       "id": "m11_table1_08",
+       "from": "constance",
+       "at": "2027-07-10 18:56",
+       "text": "Thank you. The baby is screaming in three languages too"
+      },
+      {
+       "id": "m11_table1_09",
+       "from": "estelle",
+       "at": "2027-07-10 18:58",
+       "text": "Noted. The peonies are staying put, though."
+      },
+      {
+       "id": "m11_table1_10",
+       "from": "romane",
+       "at": "2027-07-10 18:59",
+       "text": "I don't care as long as I get to eat. I haven't eaten since WEDNESDAY"
+      }
+     ]
+    },
+    {
+     "id": "c11_constance",
+     "participants": [
+      "constance"
+     ],
+     "messages": [
+      {
+       "id": "m11_grenier",
+       "from": "constance",
+       "at": "2027-07-05 20:41",
+       "text": "I found this in the attic, in his fishhook box. Read it. Sit down first.",
+       "photo": "p11_lettre"
+      },
+      {
+       "id": "m11_constance_02",
+       "from": "me",
+       "at": "2027-07-05 21:15",
+       "text": "Twenty-eight years. He never told us, for twenty-eight years."
+      },
+      {
+       "id": "m11_constance_03",
+       "from": "constance",
+       "at": "2027-07-05 21:18",
+       "text": "People used to cross the street, Barnabé. And he still said hello to them."
+      },
+      {
+       "id": "m11_constance_04",
+       "from": "constance",
+       "at": "2027-07-08 13:12",
+       "text": "Remember when Dad burned the sausages on purpose so we'd get fries?"
+      },
+      {
+       "id": "m11_constance_05",
+       "from": "me",
+       "at": "2027-07-08 13:20",
+       "text": "It wasn't on purpose."
+      },
+      {
+       "id": "m11_constance_06",
+       "from": "constance",
+       "at": "2027-07-08 13:21",
+       "text": "Let me have this one."
+      },
+      {
+       "id": "m11_constance_07",
+       "from": "constance",
+       "at": "2027-07-10 16:48",
+       "text": "The letter's in my bag. I've reread it nine times, I always cry at the same word"
+      },
+      {
+       "id": "m11_echange",
+       "from": "me",
+       "at": "2027-07-10 18:52",
+       "text": "You're too far from the door with the stroller. I've switched our two cards: you take my seat at 1, I'll take yours."
+      },
+      {
+       "id": "m11_constance_09",
+       "from": "constance",
+       "at": "2027-07-10 18:54",
+       "text": "You're an angel. An angel with a hideous tie"
+      },
+      {
+       "id": "m11_constance_10",
+       "from": "me",
+       "at": "2027-07-10 21:06",
+       "text": "constance im seeing double its not the wine i didnt drink"
+      },
+      {
+       "id": "m11_constance_11",
+       "from": "me",
+       "at": "2027-07-10 21:09",
+       "text": "im in the coatrom"
+      },
+      {
+       "id": "m11_constance_12",
+       "from": "constance",
+       "at": "2027-07-10 21:14",
+       "text": "Where? The baby's asleep, I'm coming",
+       "unread": true
+      },
+      {
+       "id": "m11_constance_13",
+       "from": "constance",
+       "at": "2027-07-10 21:16",
+       "text": "BARNABÉ OPEN UP",
+       "unread": true
+      },
+      {
+       "id": "m11_sac",
+       "from": "constance",
+       "at": "2027-07-10 22:05",
+       "text": "I'm in the car behind the ambulance. I don't even have my bag. It was on my chair, and now it isn't",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_herve",
+     "participants": [
+      "herve"
+     ],
+     "messages": [
+      {
+       "id": "m11_herve_01",
+       "from": "herve",
+       "at": "2027-06-20 10:15",
+       "text": "Hello, my boy. Bow tie or necktie? Your father wore a bow tie."
+      },
+      {
+       "id": "m11_herve_02",
+       "from": "me",
+       "at": "2027-06-20 10:30",
+       "text": "Bow tie. Dad would like that."
+      },
+      {
+       "id": "m11_herve_03",
+       "from": "herve",
+       "at": "2027-06-20 10:42",
+       "text": "Yes."
+      },
+      {
+       "id": "m11_papier",
+       "from": "herve",
+       "at": "2027-07-07 19:05",
+       "text": "Constance wants to read some paper of your father's, at dessert. Do you think it's the right time? At a wedding, people dance."
+      },
+      {
+       "id": "m11_herve_05",
+       "from": "me",
+       "at": "2027-07-07 19:20",
+       "text": "It's her evening too. Let her, it means a lot to her."
+      },
+      {
+       "id": "m11_herve_06",
+       "from": "herve",
+       "at": "2027-07-07 19:48",
+       "text": "Of course. Of course."
+      },
+      {
+       "id": "m11_service",
+       "from": "herve",
+       "at": "2027-07-10 17:50",
+       "text": "I'll see to Solange's verbena liqueur, as I do at every party. Table 1 only. Don't let anyone meddle, they always spill it."
+      },
+      {
+       "id": "m11_servi",
+       "from": "herve",
+       "at": "2027-07-10 18:14",
+       "text": "There, all poured. Nine little glasses, each in front of its card. The orangery is empty, it's like a church."
+      },
+      {
+       "id": "m11_herve_09",
+       "from": "me",
+       "at": "2027-07-10 18:20",
+       "text": "Thanks Hervé. Thank goodness you're here."
+      },
+      {
+       "id": "m11_fatiguee",
+       "from": "herve",
+       "at": "2027-07-10 20:34",
+       "text": "Your sister looks tired, doesn't she? If Constance falls asleep at the table, don't worry. I'll take her home, and bring her things."
+      },
+      {
+       "id": "m11_herve_11",
+       "from": "me",
+       "at": "2027-07-10 20:36",
+       "text": "Constance? She's dancing with the stroller."
+      },
+      {
+       "id": "m11_nouvelles",
+       "from": "herve",
+       "at": "2027-07-10 23:20",
+       "text": "Tell me you're all right, my boy. Please. Not you.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_romane",
+     "participants": [
+      "romane"
+     ],
+     "messages": [
+      {
+       "id": "m11_romane_01",
+       "from": "romane",
+       "at": "2027-06-28 09:12",
+       "text": "I dreamed the cake ran off with the DJ"
+      },
+      {
+       "id": "m11_romane_02",
+       "from": "me",
+       "at": "2027-06-28 09:15",
+       "text": "We don't have a DJ."
+      },
+      {
+       "id": "m11_romane_03",
+       "from": "romane",
+       "at": "2027-06-28 09:15",
+       "text": "THAT'S WHY"
+      },
+      {
+       "id": "m11_romane_04",
+       "from": "romane",
+       "at": "2027-07-04 12:40",
+       "text": "I'm paying for the dress, so I'm the one who gets to sweat in it"
+      },
+      {
+       "id": "m11_voix",
+       "from": "romane",
+       "at": "2027-07-10 22:31",
+       "text": "Barnabé, it's Romane. My train is still stuck in the ambulance door. You made me a color-coded seating plan, you're not allowed to miss the cake. Wake up.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_011_romane",
+        "tone": "en larmes, elle essaie de rire"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_tiago",
+     "participants": [
+      "tiago"
+     ],
+     "messages": [
+      {
+       "id": "m11_ultimatum",
+       "from": "me",
+       "at": "2027-06-30 22:10",
+       "text": "You lost your job in April and Romane thinks you go to the office every morning. Tell her before Saturday, or I will."
+      },
+      {
+       "id": "m11_mele",
+       "from": "tiago",
+       "at": "2027-06-30 22:31",
+       "text": "Mind your own business. You're going to ruin everything"
+      },
+      {
+       "id": "m11_tiago_03",
+       "from": "me",
+       "at": "2027-06-30 22:40",
+       "text": "I've loved her longer than you have."
+      },
+      {
+       "id": "m11_dit",
+       "from": "tiago",
+       "at": "2027-07-09 23:52",
+       "text": "I told her. She cried, then she laughed. She'd known since May. Thank you, and I hate you a little"
+      },
+      {
+       "id": "m11_riviere",
+       "from": "tiago",
+       "at": "2027-07-10 18:36",
+       "text": "Lucile has us walking in the water in our wedding shoes. It's been half an hour. Send backup",
+       "photo": "p11_riviere"
+      },
+      {
+       "id": "m11_tiago_06",
+       "from": "me",
+       "at": "2027-07-10 18:39",
+       "text": "Smile."
+      }
+     ]
+    },
+    {
+     "id": "c11_estelle",
+     "participants": [
+      "estelle"
+     ],
+     "messages": [
+      {
+       "id": "m11_payer",
+       "from": "estelle",
+       "at": "2027-06-12 08:10",
+       "text": "You're keeping Gabin all summer without asking me? You'll pay for this, Barnabé."
+      },
+      {
+       "id": "m11_estelle_02",
+       "from": "me",
+       "at": "2027-06-12 08:31",
+       "text": "He's the one who asked."
+      },
+      {
+       "id": "m11_colere",
+       "from": "estelle",
+       "at": "2027-06-12 08:33",
+       "text": "That's the worst part"
+      },
+      {
+       "id": "m11_estelle_04",
+       "from": "estelle",
+       "at": "2027-07-02 14:20",
+       "text": "White peonies, 180 stems. Friend price. Ex-friend price."
+      },
+      {
+       "id": "m11_estelle_05",
+       "from": "me",
+       "at": "2027-07-02 14:25",
+       "text": "Thank you. Really."
+      },
+      {
+       "id": "m11_panne",
+       "from": "estelle",
+       "at": "2027-07-10 17:26",
+       "text": "The van's overheating. I'm stuck in Remoulins with 180 peonies and a liter of water. Them or the engine?"
+      },
+      {
+       "id": "m11_estelle_07",
+       "from": "me",
+       "at": "2027-07-10 17:30",
+       "text": "The peonies. Always."
+      },
+      {
+       "id": "m11_arrivee",
+       "from": "estelle",
+       "at": "2027-07-10 18:47",
+       "text": "I'm parking. 18:47, a miracle. Where do I put all this?"
+      },
+      {
+       "id": "m11_estelle_09",
+       "from": "estelle",
+       "at": "2027-07-10 23:48",
+       "text": "Gabin's with me. He's asleep in the van, with the flowers. Don't do this to us.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_remi",
+     "participants": [
+      "remi"
+     ],
+     "messages": [
+      {
+       "id": "m11_remi_01",
+       "from": "remi",
+       "at": "2027-07-03 11:05",
+       "text": "The balance of 3,800 € was due on the 1st."
+      },
+      {
+       "id": "m11_remi_02",
+       "from": "me",
+       "at": "2027-07-03 11:20",
+       "text": "The pool is green, Rémi. Green. I'll pay when we can see the bottom."
+      },
+      {
+       "id": "m11_facon",
+       "from": "remi",
+       "at": "2027-07-03 11:26",
+       "text": "You'll pay, one way or another. I know people around here."
+      },
+      {
+       "id": "m11_remi_04",
+       "from": "remi",
+       "at": "2027-07-09 17:40",
+       "text": "You can see the bottom. There was a chair."
+      },
+      {
+       "id": "m11_remi_05",
+       "from": "remi",
+       "at": "2027-07-10 18:02",
+       "text": "Not one ice cube left. I'm running into town, back in forty-five minutes."
+      },
+      {
+       "id": "m11_glace",
+       "from": "remi",
+       "at": "2027-07-10 18:27",
+       "text": "Forty kilos. The cashier asked if it was for a bear.",
+       "photo": "p11_ticket"
+      },
+      {
+       "id": "m11_remi_07",
+       "from": "me",
+       "at": "2027-07-10 18:30",
+       "text": "Get some olives too."
+      }
+     ]
+    },
+    {
+     "id": "c11_oliviers",
+     "participants": [
+      "oliviers"
+     ],
+     "messages": [
+      {
+       "id": "m11_oliviers_01",
+       "from": "oliviers",
+       "at": "2027-06-24 10:00",
+       "text": "Hello, your mother won the residence raffle. A ham. She asks that it be put in her name."
+      },
+      {
+       "id": "m11_oliviers_02",
+       "from": "me",
+       "at": "2027-06-24 10:22",
+       "text": "Give her whatever she wants."
+      },
+      {
+       "id": "m11_flacon",
+       "from": "oliviers",
+       "at": "2027-07-08 17:20",
+       "text": "Hello, this is Sandrine, the nurse. Your mother's bottle of night drops went missing from her room this afternoon. A new one, full. Did one of you take it by mistake?"
+      },
+      {
+       "id": "m11_oliviers_04",
+       "from": "me",
+       "at": "2027-07-08 17:41",
+       "text": "Not me, I couldn't come today. Neither could Constance or Romane."
+      },
+      {
+       "id": "m11_oliviers_05",
+       "from": "oliviers",
+       "at": "2027-07-08 17:44",
+       "text": "We'll look under the bed."
+      }
+     ]
+    },
+    {
+     "id": "c11_maman",
+     "participants": [
+      "maman"
+     ],
+     "messages": [
+      {
+       "id": "m11_maman",
+       "from": "maman",
+       "at": "2027-07-08 16:32",
+       "text": "Barnabé, it's Mom. Hervé came by this afternoon, he brought me apricots. He tidied my nightstand, he's so kind. He was crying a little. I think it's the wedding.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_011_maman",
+        "tone": "âgée, douce, un peu perdue"
+       }
+      },
+      {
+       "id": "m11_maman_02",
+       "from": "me",
+       "at": "2027-07-08 18:03",
+       "text": "Save me an apricot. I'll pick you up Saturday at 15:00."
+      },
+      {
+       "id": "m11_maman_03",
+       "from": "maman",
+       "at": "2027-07-08 18:40",
+       "text": "I ate them"
+      }
+     ]
+    },
+    {
+     "id": "c11_gabin",
+     "participants": [
+      "gabin"
+     ],
+     "messages": [
+      {
+       "id": "m11_gabin_01",
+       "from": "gabin",
+       "at": "2027-07-10 17:12",
+       "text": "Can I take the tie off"
+      },
+      {
+       "id": "m11_gabin_02",
+       "from": "me",
+       "at": "2027-07-10 17:13",
+       "text": "No."
+      },
+      {
+       "id": "m11_gabin_03",
+       "from": "gabin",
+       "at": "2027-07-10 17:13",
+       "text": "And the shirt"
+      },
+      {
+       "id": "m11_gabin_04",
+       "from": "gabin",
+       "at": "2027-07-10 19:20",
+       "text": "Uncle Guy is looking for the microphone"
+      },
+      {
+       "id": "m11_gabin_05",
+       "from": "me",
+       "at": "2027-07-10 19:21",
+       "text": "RUN"
+      },
+      {
+       "id": "m11_gabin_06",
+       "from": "gabin",
+       "at": "2027-07-10 20:02",
+       "text": "i put it in the pool"
+      },
+      {
+       "id": "m11_gabin_07",
+       "from": "gabin",
+       "at": "2027-07-10 21:20",
+       "text": "dad? mom won't tell me",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_guy",
+     "participants": [
+      "tonton"
+     ],
+     "messages": [
+      {
+       "id": "m11_guy_01",
+       "from": "tonton",
+       "at": "2027-07-09 08:15",
+       "text": "I've prepared an eleven-minute speech, with a song"
+      },
+      {
+       "id": "m11_guy_02",
+       "from": "me",
+       "at": "2027-07-09 08:40",
+       "text": "The microphone's being repaired, Uncle."
+      },
+      {
+       "id": "m11_guy_03",
+       "from": "tonton",
+       "at": "2027-07-09 08:42",
+       "text": "I have a loud voice"
+      },
+      {
+       "id": "m11_tonton_app",
+       "from": "tonton",
+       "at": "2027-07-10 23:55",
+       "text": "Son, I'm sitting in the corridor. I won't give my speech. I'm saving it for you.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c11_orchestre",
+     "participants": [
+      "orchestre"
+     ],
+     "messages": [
+      {
+       "id": "m11_orchestre_01",
+       "from": "orchestre",
+       "at": "2027-07-06 14:12",
+       "text": "Someone has requested the \"Chicken Dance.\" Can you confirm?"
+      },
+      {
+       "id": "m11_orchestre_02",
+       "from": "me",
+       "at": "2027-07-06 14:15",
+       "text": "Who requested it?"
+      },
+      {
+       "id": "m11_orchestre_03",
+       "from": "orchestre",
+       "at": "2027-07-06 14:16",
+       "text": "A Mr. Guy."
+      },
+      {
+       "id": "m11_orchestre_04",
+       "from": "me",
+       "at": "2027-07-06 14:16",
+       "text": "I do not confirm."
+      }
+     ]
+    },
+    {
+     "id": "c11_fatima",
+     "participants": [
+      "collegue11"
+     ],
+     "messages": [
+      {
+       "id": "m11_fatima_01",
+       "from": "collegue11",
+       "at": "2027-07-07 12:30",
+       "text": "The staff voted: you're doing the timetables again in September. You're too good with charts"
+      },
+      {
+       "id": "m11_fatima_02",
+       "from": "me",
+       "at": "2027-07-07 12:44",
+       "text": "A seating plan is harder. At least teachers don't divorce each other."
+      },
+      {
+       "id": "m11_fatima_03",
+       "from": "collegue11",
+       "at": "2027-07-07 12:45",
+       "text": "You missed the end-of-year party"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k11_02",
+     "contact": "estelle",
+     "direction": "outgoing",
+     "at": "2027-06-12 08:35",
+     "durationSeconds": 65
+    },
+    {
+     "id": "k11_01",
+     "contact": "romane",
+     "direction": "incoming",
+     "at": "2027-06-28 09:16",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k11_03",
+     "contact": "tiago",
+     "direction": "missed",
+     "at": "2027-06-30 22:45",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_04",
+     "contact": "remi",
+     "direction": "incoming",
+     "at": "2027-07-03 11:30",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k11_06",
+     "contact": "maman",
+     "direction": "outgoing",
+     "at": "2027-07-04 18:00",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k11_05",
+     "contact": "constance",
+     "direction": "outgoing",
+     "at": "2027-07-05 21:20",
+     "durationSeconds": 2640
+    },
+    {
+     "id": "k11_07",
+     "contact": "traiteur11",
+     "direction": "incoming",
+     "at": "2027-07-06 09:10",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k11_08",
+     "contact": "herve",
+     "direction": "missed",
+     "at": "2027-07-07 19:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_09",
+     "contact": "photographe",
+     "direction": "incoming",
+     "at": "2027-07-09 10:05",
+     "durationSeconds": 130
+    },
+    {
+     "id": "k11_12",
+     "contact": "tonton",
+     "direction": "incoming",
+     "at": "2027-07-10 09:02",
+     "durationSeconds": 660
+    },
+    {
+     "id": "k11_10",
+     "contact": "orchestre",
+     "direction": "incoming",
+     "at": "2027-07-10 11:15",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k11_11",
+     "contact": "estelle",
+     "direction": "incoming",
+     "at": "2027-07-10 17:22",
+     "durationSeconds": 88
+    },
+    {
+     "id": "k11_13",
+     "contact": "constance",
+     "direction": "missed",
+     "at": "2027-07-10 21:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_14",
+     "contact": "constance",
+     "direction": "missed",
+     "at": "2027-07-10 21:17",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k11_15",
+     "contact": "herve",
+     "direction": "missed",
+     "at": "2027-07-10 23:18",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl11_domaine",
+     "name": "Domaine des Micocouliers",
+     "kind": "district",
+     "x": 0.21,
+     "y": 0.13,
+     "latitude": 44.029,
+     "longitude": 4.426,
+     "about": "The wedding venue: a courtyard, a pool, an orangery"
+    },
+    {
+     "id": "pl11_orangerie",
+     "name": "The orangery",
+     "kind": "bar",
+     "x": 0.21,
+     "y": 0.12,
+     "latitude": 44.0296,
+     "longitude": 4.4268,
+     "about": "The dining room. Empty from 18:00 to 19:00, before the meal"
+    },
+    {
+     "id": "pl11_riviere",
+     "name": "The banks of the Alzon",
+     "kind": "park",
+     "x": 0.24,
+     "y": 0.18,
+     "latitude": 44.023,
+     "longitude": 4.433,
+     "about": "800 meters from the estate. The couple's photos",
+     "revealedBy": [
+      "message:m11_riviere",
+      "photo:p11_riviere",
+      "photoInfo:p11_riviere"
+     ]
+    },
+    {
+     "id": "pl11_oliviers",
+     "name": "Les Oliviers, Uzès",
+     "kind": "home",
+     "x": 0.17,
+     "y": 0.27,
+     "latitude": 44.0125,
+     "longitude": 4.419,
+     "about": "Solange's care home"
+    },
+    {
+     "id": "pl11_barnabe",
+     "name": "Barnabé's place",
+     "kind": "home",
+     "x": 0.15,
+     "y": 0.3,
+     "latitude": 44.008,
+     "longitude": 4.415,
+     "about": "Where Barnabé and Gabin live"
+    },
+    {
+     "id": "pl11_herve",
+     "name": "Hervé's place",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.23,
+     "latitude": 44.017,
+     "longitude": 4.409,
+     "about": "Two streets from the Vialats' old carpentry shop"
+    },
+    {
+     "id": "pl11_remoulins",
+     "name": "Remoulins",
+     "kind": "road",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 43.94,
+     "longitude": 4.561,
+     "about": "Twenty kilometers away. Where Estelle's van overheated",
+     "revealedBy": [
+      "message:m11_panne"
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t11_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t11_me_1",
+       "at": "2027-07-10 08:30",
+       "place": "pl11_domaine"
+      },
+      {
+       "id": "tp_t11_me_2",
+       "at": "2027-07-10 15:05",
+       "place": "pl11_oliviers",
+       "note": "10-minute stop"
+      },
+      {
+       "id": "tp_t11_me_3",
+       "at": "2027-07-10 15:30",
+       "place": "pl11_domaine"
+      },
+      {
+       "id": "tp_t11_me_4",
+       "at": "2027-07-10 18:40",
+       "place": "pl11_orangerie",
+       "note": "15-minute stop"
+      },
+      {
+       "id": "tp_t11_me_5",
+       "at": "2027-07-10 19:30",
+       "place": "pl11_orangerie",
+       "note": "Dinner"
+      },
+      {
+       "id": "tp_t11_me_6",
+       "at": "2027-07-10 21:08",
+       "place": "pl11_domaine",
+       "note": "Coatroom"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p11_table",
+     "takenAt": "2027-07-10 18:41",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Table 1, all set, before the guests come in.",
+     "details": "Nine little glasses, already full. In eight of them, the liqueur is clear. In the one at seat 5, it's cloudy. The card at seat 5 reads: \"Constance.\"",
+     "place": "The orangery",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_plan",
+     "takenAt": "2027-07-06 22:14",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The plan for table 1, color-coded.",
+     "details": "Crossed-out names, sticky tape. A note: \"Do not seat Guy near anything with an on switch.\"",
+     "style": "document",
+     "lines": [
+      "TABLE 1",
+      "1 Barnabé (door) — 2 Estelle — 3 Tiago",
+      "4 Romane — 5 Constance — 6 Hervé",
+      "7 Solange — 8 Guy — 9 Gabin",
+      "On display in the courtyard, Saturday 10:00"
+     ],
+     "place": "Barnabé's place",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_lettre",
+     "takenAt": "2027-07-05 20:35",
+     "source": "received",
+     "scene": "document",
+     "caption": "A handwritten letter on squared paper.",
+     "details": "The ink has run. On the envelope: \"For my children, when I'm gone.\"",
+     "from": "constance",
+     "receivedAt": "2027-07-05 20:41",
+     "style": "document",
+     "lines": [
+      "March 3, 2018",
+      "The workshop, in 1999, it wasn't my cigarette.",
+      "It was Constance's godfather's.",
+      "He'd already been to prison, he was scared.",
+      "I said it was me. He never said a word.",
+      "Don't hold it against him. Dad"
+     ],
+     "place": "The attic",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p11_riviere",
+     "takenAt": "2027-07-10 18:17",
+     "source": "received",
+     "scene": "group",
+     "caption": "The newlyweds, standing in the river.",
+     "details": "Tiago is carrying his shoes. Romane is laughing, her dress pulled up to her knees. The water is green.",
+     "from": "tiago",
+     "receivedAt": "2027-07-10 18:36",
+     "place": "The banks of the Alzon",
+     "device": "Canon R6"
+    },
+    {
+     "id": "p11_pivoines",
+     "takenAt": "2027-07-10 18:50",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Buckets of white peonies in the back of a van.",
+     "details": "A small hand fan is tied to the first bucket.",
+     "place": "Domaine des Micocouliers",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_cravate",
+     "takenAt": "2027-07-10 13:40",
+     "source": "camera",
+     "scene": "mirror",
+     "caption": "A yellow patterned tie, in a mirror.",
+     "details": "The face can't be seen. The pattern is little ducks.",
+     "style": "quick",
+     "place": "Barnabé's place",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_piscine",
+     "takenAt": "2027-07-03 10:52",
+     "source": "camera",
+     "scene": "view",
+     "caption": "A swimming pool full of green water.",
+     "details": "A garden chair can be made out at the bottom.",
+     "place": "Domaine des Micocouliers",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_maman",
+     "takenAt": "2027-07-10 15:12",
+     "source": "camera",
+     "scene": "bed",
+     "caption": "A bright room, a flowered hat on the bed.",
+     "details": "Apricot pits in a saucer. The nightstand is empty and tidy.",
+     "place": "Les Oliviers, Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_ticket",
+     "takenAt": "2027-07-10 18:24",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "A receipt, on a bag of ice.",
+     "details": "The receipt is soaked.",
+     "from": "remi",
+     "receivedAt": "2027-07-10 18:27",
+     "style": "document",
+     "lines": [
+      "SUPÉRETTE DU DUCHÉ — Uzès",
+      "10/07/2027 18:22",
+      "Ice cubes 20 kg × 2",
+      "Olives 1 kg",
+      "Thank you, see you soon"
+     ],
+     "place": "Uzès",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p11_d1",
+     "takenAt": "2027-07-01 21:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: guests' allergies.",
+     "details": "A table with 102 rows.",
+     "style": "screenshot",
+     "lines": [
+      "Gluten: 6",
+      "Nuts: 3",
+      "Seafood: 4",
+      "Uncle Guy: \"other people's speeches\""
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d2",
+     "takenAt": "2027-07-10 19:28",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The menu, on a plate.",
+     "details": "Three languages, a mistake in each.",
+     "style": "document",
+     "lines": [
+      "Melon, ham, figs",
+      "Shoulder of lamb, thyme",
+      "Wedding cake",
+      "20:15: Solange's verbena liqueur"
+     ],
+     "place": "The orangery",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d3",
+     "takenAt": "2027-07-09 22:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Saturday's list, in marker.",
+     "details": "Nearly everything is ticked.",
+     "style": "document",
+     "lines": [
+      "Rings (Gabin)",
+      "Extension cord",
+      "Tissues × 200",
+      "Hide the microphone"
+     ],
+     "place": "Barnabé's place",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d4",
+     "takenAt": "2027-07-02 09:14",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: Saturday's weather.",
+     "details": "Not sent to anyone.",
+     "style": "screenshot",
+     "lines": [
+      "Uzès — Saturday 10",
+      "34 °C",
+      "Wind: 5 km/h",
+      "Storms: 0 %"
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d5",
+     "takenAt": "2027-06-15 17:02",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A school report card.",
+     "details": "Stuck on a fridge with a magnet.",
+     "style": "document",
+     "lines": [
+      "Gabin Vialat, 8th grade",
+      "French: 11",
+      "P.E.: 18",
+      "\"Hands in everyone's homework but his own\""
+     ],
+     "place": "Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d6",
+     "takenAt": "2027-06-30 21:58",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a job ad.",
+     "details": "Barnabé kept it, without sending it.",
+     "style": "screenshot",
+     "lines": [
+      "Full-time carpenter — Alès",
+      "Beginners welcome",
+      "\"Family atmosphere\""
+     ],
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d7",
+     "takenAt": "2027-07-08 08:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A band's business card.",
+     "details": "A heart-shaped coffee stain.",
+     "style": "document",
+     "lines": [
+      "THE LAUGHING GULLS",
+      "Dances, weddings, christenings",
+      "\"We don't do the Chicken Dance\""
+     ],
+     "place": "Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d8",
+     "takenAt": "2027-05-22 11:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An old newspaper clipping, framed.",
+     "details": "At Mom's, in the hallway. The glass is cracked.",
+     "style": "document",
+     "lines": [
+      "May 1999 — Vialat carpentry shop burns down",
+      "A cigarette not put out",
+      "The owner \"apologizes to the neighborhood\""
+     ],
+     "place": "Uzès",
+     "device": "Pixel 9a"
+    },
+    {
+     "id": "p11_d9",
+     "takenAt": "2027-07-05 10:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: how to tie a bow tie.",
+     "details": "Step 4: \"Start again.\"",
+     "style": "screenshot",
+     "lines": [
+      "1. Cross over",
+      "2. Pass underneath",
+      "3. Pull",
+      "4. Start again"
+     ],
+     "device": "Pixel 9a"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal11_essai",
+     "start": "2027-07-06 18:00",
+     "end": "2027-07-06 19:00",
+     "title": "Seating plan, version 14",
+     "location": "Barnabé's place",
+     "notes": "FINAL version"
+    },
+    {
+     "id": "cal11_visite",
+     "start": "2027-07-08 15:00",
+     "title": "Visit Mom (CANCELED, staff meeting)",
+     "location": "Les Oliviers, Uzès"
+    },
+    {
+     "id": "cal11_mairie",
+     "start": "2027-07-10 14:30",
+     "title": "Town hall",
+     "location": "Uzès",
+     "notes": "Tiago has to say yes"
+    },
+    {
+     "id": "cal11_cocktail",
+     "start": "2027-07-10 17:30",
+     "end": "2027-07-10 19:15",
+     "title": "Cocktails in the courtyard",
+     "location": "Domaine des Micocouliers"
+    },
+    {
+     "id": "cal11_diner",
+     "start": "2027-07-10 19:30",
+     "end": "2027-07-11 04:00",
+     "title": "Dinner, then dancing",
+     "location": "The orangery",
+     "notes": "20:15 verbena. 22:00 Constance's speech"
+    },
+    {
+     "id": "cal11_cardio",
+     "start": "2027-07-20 10:00",
+     "title": "Cardiologist",
+     "location": "Nîmes",
+     "notes": "He'll bring up the salami again"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n11_regles",
+     "title": "Who sits next to whom",
+     "createdAt": "2027-06-25 22:00",
+     "modifiedAt": "2027-07-09 23:10",
+     "body": "Estelle away from me: at least 1 meter.\nTiago away from me too, he's sulking.\nHervé next to Constance, she adores him.\nGuy next to no one."
+    },
+    {
+     "id": "n11_temoin",
+     "title": "My few words for Romane",
+     "createdAt": "2027-07-01 07:40",
+     "modifiedAt": "2027-07-10 08:15",
+     "body": "You were four, you were marrying the cat. He said no.\nTiago said yes. That's an improvement."
+    },
+    {
+     "id": "n11_remi",
+     "title": "The estate",
+     "createdAt": "2027-07-03 11:35",
+     "modifiedAt": "2027-07-03 11:40",
+     "body": "Pay Rémi when the water is blue.\nLight blue, not blue-green."
+    },
+    {
+     "id": "n11_papa",
+     "title": "Dad",
+     "createdAt": "2027-07-06 00:20",
+     "modifiedAt": "2027-07-06 00:41",
+     "body": "We held it against him too. I was sixteen, I was ashamed.\nConstance is right: it has to be said out loud, in front of everyone."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e11_discours",
+     "folder": "inbox",
+     "fromName": "Constance Vialat",
+     "fromAddress": "constance.vialat@posteo.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-06 23:12",
+     "subject": "My speech on Saturday",
+     "body": "I'll read Dad's letter at 22:00, all of it. The whole town will be there, including the ones who used to cross the street.\n\nI told my godfather tonight, so it wouldn't catch him off guard. He didn't speak for a long time. He asked if I had a copy. I said no, just the original, in my bag.\n\nI think he was moved."
+    },
+    {
+     "id": "e11_devis",
+     "folder": "inbox",
+     "fromName": "Rémi Castang",
+     "fromAddress": "contact@micocouliers.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-01 09:00",
+     "subject": "Balance due",
+     "body": "Dear Sir,\n\nThe balance of 3,800 € is due today. The pool is not green, it is \"local color.\"\n\nR. Castang"
+    },
+    {
+     "id": "e11_paye",
+     "folder": "sent",
+     "fromName": "Barnabé Vialat",
+     "fromAddress": "barnabe.vialat@posteo.fr",
+     "to": "contact@micocouliers.fr",
+     "at": "2027-07-09 18:02",
+     "subject": "Transfer made",
+     "body": "Rémi,\n\nI've seen the bottom. And the chair. I've just transferred the 3,800 €. Shall we shake hands tomorrow?\n\nBarnabé"
+    },
+    {
+     "id": "e11_photos",
+     "folder": "inbox",
+     "fromName": "Lucile Arnoux",
+     "fromAddress": "bonjour@lucilearnoux.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-08 12:15",
+     "subject": "Photo schedule",
+     "body": "18:05 to 18:50: the couple by the river. Nobody else please, especially not the uncle.\n\nLucile"
+    },
+    {
+     "id": "e11_college",
+     "folder": "inbox",
+     "fromName": "Collège Racine",
+     "fromAddress": "vie.scolaire@college-racine.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-07 16:40",
+     "subject": "Timetables",
+     "body": "Hello,\n\nYou were elected unanimously, in your absence. Congratulations."
+    },
+    {
+     "id": "e11_loc",
+     "folder": "inbox",
+     "fromName": "Nappes & Cie",
+     "fromAddress": "commandes@nappes-et-cie.fr",
+     "to": "barnabe.vialat@posteo.fr",
+     "at": "2027-07-05 09:30",
+     "subject": "Your hundred and two napkins",
+     "body": "Hello,\n\nYour napkins are ready. \"Swan\" folding not included."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b11_01",
+     "at": "2027-06-26 21:40",
+     "kind": "search",
+     "text": "seating plan feuding family template"
+    },
+    {
+     "id": "b11_02",
+     "at": "2027-07-02 23:05",
+     "kind": "search",
+     "text": "wedding champagne how much per person"
+    },
+    {
+     "id": "b11_03",
+     "at": "2027-07-03 20:12",
+     "kind": "search",
+     "text": "green pool dangerous"
+    },
+    {
+     "id": "b11_04",
+     "at": "2027-07-06 00:50",
+     "kind": "search",
+     "text": "clear someone's name after their death"
+    },
+    {
+     "id": "b11_05",
+     "at": "2027-07-08 07:50",
+     "kind": "search",
+     "text": "how to hide a microphone"
+    },
+    {
+     "id": "b11_06",
+     "at": "2027-07-09 23:30",
+     "kind": "search",
+     "text": "brother of the bride speech funny short"
+    },
+    {
+     "id": "b11_07",
+     "at": "2027-07-10 08:02",
+     "kind": "search",
+     "text": "mosquito repellent 102 people"
+    },
+    {
+     "id": "b11_08",
+     "at": "2027-07-05 22:10",
+     "kind": "visit",
+     "text": "Archives: the Vialat workshop, 1999",
+     "url": "archives-duche.fr",
+     "summary": "An article from May 1999. The inquiry lasted two days. The owner took all the blame."
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv11_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Gabin Vialat",
+     "body": "dad i'm not asleep. mom's snoring. there's a peony on my nose",
+     "level": "normal",
+     "conversation": "c11_gabin",
+     "message": {
+      "id": "m_lv11_1",
+      "from": "gabin",
+      "at": "2027-07-11 00:40",
+      "text": "dad i'm not asleep. mom's snoring. there's a peony on my nose"
+     },
+     "opens": "message:m_lv11_1"
+    },
+    {
+     "id": "lv11_2",
+     "afterSeconds": 120,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Uncle Guy",
+     "level": "normal",
+     "call": {
+      "id": "k_lv11_2",
+      "contact": "tonton",
+      "direction": "missed",
+      "at": "2027-07-11 00:42",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv11_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv11_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Tiago Moreira",
+     "body": "",
+     "level": "normal",
+     "conversation": "c11_tiago",
+     "from": "tiago",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv11_4",
+     "afterSeconds": 265,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Estelle Simonet",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c11_estelle",
+     "deletesMessage": "m11_colere"
+    },
+    {
+     "id": "lv11_5",
+     "afterSeconds": 390,
+     "kind": "message",
+     "app": "messages",
+     "title": "Constance Vialat",
+     "body": "They found my bag, in the hedge behind the parking lot. Everything's there. Except Dad's envelope.",
+     "level": "urgent",
+     "conversation": "c11_constance",
+     "message": {
+      "id": "m_lv11_5",
+      "from": "constance",
+      "at": "2027-07-11 00:46",
+      "text": "They found my bag, in the hedge behind the parking lot. Everything's there. Except Dad's envelope."
+     },
+     "opens": "message:m_lv11_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_tiago",
+   "contact": "tiago",
+   "role": "The groom",
+   "age": 35,
+   "address": "Uzès",
+   "statement": "\"Barnabé backed me into a corner, yes. I talked to Romane on Friday night. He was right, and it still annoys me.\"",
+   "verdict": "Tiago Moreira had good reason to be angry with Barnabé, and his feet in the river. The glass was already cloudy when he came back.",
+   "alibi": "From 18:05 to 18:50, he's being photographed in the Alzon, 800 meters from the table.",
+   "alibiEvidence": "e11_riviere",
+   "trap": "\"Mind your own business. You're going to ruin everything.\" Ten days before the wedding."
+  },
+  {
+   "id": "s_estelle",
+   "contact": "estelle",
+   "role": "Barnabé's ex-wife, a florist",
+   "age": 42,
+   "address": "Nîmes",
+   "statement": "\"We fought over Gabin, we've been fighting for eleven years. I still delivered 180 peonies in a smoking van.\"",
+   "verdict": "Estelle Simonet shouts, texts, regrets. At 18:47 she was parking her van. The table had been set for half an hour.",
+   "alibi": "She broke down in Remoulins, and only arrived at 18:47.",
+   "alibiEvidence": "e11_camion",
+   "trap": "\"You'll pay for this, Barnabé.\""
+  },
+  {
+   "id": "s_remi",
+   "contact": "remi",
+   "role": "Owner of the estate",
+   "age": 47,
+   "address": "Uzès",
+   "statement": "\"We had words about the pool. He paid me on Friday. On Saturday, I spent the evening chasing ice cubes.\"",
+   "verdict": "Rémi Castang is quick to threaten and slow to clean a pool. But he'd been paid, and at 18:22 he was at the checkout with forty kilos of ice.",
+   "alibi": "The receipt, in Uzès, says 18:22. And the balance had been paid the day before.",
+   "alibiEvidence": "e11_glace",
+   "trap": "\"You'll pay, one way or another.\""
+  },
+  {
+   "id": "s_herve",
+   "contact": "herve",
+   "role": "Old friend of the family",
+   "age": 68,
+   "address": "Uzès",
+   "statement": "\"I poured the liqueur, as I do at every party. I carried Barnabé on my shoulders. Why would I hurt him?\"",
+   "verdict": "Hervé Montel never wished Barnabé any harm. The glass wasn't for him. It was for Constance, and for a letter."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e11_table",
+   "title": "The glass at seat 5",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "photoInfo:p11_table"
+   ],
+   "meaning": "At 18:41, the glass is already cloudy, and the card still says Constance. The drops were meant for her."
+  },
+  {
+   "id": "e11_echange",
+   "title": "\"If Constance falls asleep\"",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_echange",
+    "message:m11_fatiguee"
+   ],
+   "meaning": "Barnabé switches the cards at 18:52 and tells the table. Hervé isn't in the group. At 20:34, he's still waiting for Constance to fall asleep."
+  },
+  {
+   "id": "e11_verveine",
+   "title": "Nine little glasses",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_service",
+    "message:m11_servi"
+   ],
+   "meaning": "He poured alone, at 18:14, in an empty room, each glass in front of its card."
+  },
+  {
+   "id": "e11_gouttes",
+   "title": "Apricots",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_flacon",
+    "message:m11_maman"
+   ],
+   "meaning": "The bottle went missing on Thursday. Solange had only one visitor that day, and he \"tidied the nightstand.\""
+  },
+  {
+   "id": "e11_lettre",
+   "title": "The father's letter",
+   "importance": "key",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "photo:p11_lettre",
+    "photoInfo:p11_lettre",
+    "mail:e11_discours"
+   ],
+   "meaning": "For twenty-eight years, another man had carried his blame. At 22:00, the whole town was going to know."
+  },
+  {
+   "id": "e11_papier",
+   "title": "\"At a wedding, people dance\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_papier"
+   ],
+   "meaning": "Three days earlier, he was already trying to stop the reading. Gently."
+  },
+  {
+   "id": "e11_sacvole",
+   "title": "Constance's bag",
+   "importance": "supporting",
+   "suspects": [
+    "s_herve"
+   ],
+   "refs": [
+    "message:m11_sac"
+   ],
+   "meaning": "It vanished while everyone was running to the coatroom. There was only one thing in it worth taking."
+  },
+  {
+   "id": "e11_riviere",
+   "title": "Standing in the water",
+   "importance": "supporting",
+   "suspects": [
+    "s_tiago"
+   ],
+   "refs": [
+    "photo:p11_riviere",
+    "photoInfo:p11_riviere",
+    "message:m11_riviere",
+    "mail:e11_photos"
+   ],
+   "meaning": "While the glass was being poured, Tiago was in the river.",
+   "anyOf": true
+  },
+  {
+   "id": "e11_camion",
+   "title": "18:47, a miracle",
+   "importance": "supporting",
+   "suspects": [
+    "s_estelle"
+   ],
+   "refs": [
+    "message:m11_panne",
+    "message:m11_arrivee"
+   ],
+   "meaning": "The van was broken down twenty kilometers away when the table was served.",
+   "anyOf": true
+  },
+  {
+   "id": "e11_glace",
+   "title": "Forty kilos of ice",
+   "importance": "supporting",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "photo:p11_ticket",
+    "photoInfo:p11_ticket",
+    "message:m11_glace"
+   ],
+   "meaning": "At 18:22, Rémi was at a store checkout, in town.",
+   "anyOf": true
+  },
+  {
+   "id": "f11_tiago",
+   "title": "Before Saturday",
+   "importance": "falseLead",
+   "suspects": [
+    "s_tiago"
+   ],
+   "refs": [
+    "message:m11_ultimatum",
+    "message:m11_mele"
+   ],
+   "meaning": "A secret, an ultimatum. But he had talked to Romane the night before, and she already knew.",
+   "anyOf": true
+  },
+  {
+   "id": "f11_estelle",
+   "title": "\"You'll pay for this\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_estelle"
+   ],
+   "refs": [
+    "message:m11_payer",
+    "message:m11_colere"
+   ],
+   "meaning": "Eleven years of fights, and peonies at a friend's price.",
+   "anyOf": true
+  },
+  {
+   "id": "f11_remi",
+   "title": "A green pool",
+   "importance": "falseLead",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m11_facon",
+    "mail:e11_devis"
+   ],
+   "meaning": "He was demanding 3,800 euros. He'd had them since Friday evening.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Look at the photo of table 1 in the gallery. The time matters as much as the glass.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Barnabé changed seats after that photo. Ask yourself who the glass was meant for.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Constance was going to read a letter at 22:00. Find out who stood to lose everything, and who poured the glasses.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e11_table",
+  "e11_echange",
+  "e11_verveine",
+  "e11_gouttes",
+  "e11_lettre"
+ ],
+ "solution": {
+  "culprit": "s_herve",
+  "headline": "The glass wasn't meant for Barnabé. It was at his seat.",
+  "summary": "Everyone was angry with Barnabé. No one thought the drops were meant for his sister, because he had switched the cards.",
+  "reveal": [
+   {
+    "at": "2027-07-05 20:41",
+    "text": "Constance finds her father's letter",
+    "evidence": "e11_lettre"
+   },
+   {
+    "at": "2027-07-06 23:12",
+    "text": "She has told her godfather: on Saturday she'll read it all",
+    "evidence": "e11_lettre"
+   },
+   {
+    "at": "2027-07-08 16:32",
+    "text": "Hervé brings apricots, and tidies the nightstand",
+    "evidence": "e11_gouttes"
+   },
+   {
+    "at": "2027-07-10 18:14",
+    "text": "He pours nine little glasses in an empty room",
+    "evidence": "e11_verveine"
+   },
+   {
+    "at": "2027-07-10 18:41",
+    "text": "At seat 5, the glass is cloudy, the card says \"Constance\"",
+    "evidence": "e11_table"
+   },
+   {
+    "at": "2027-07-10 18:52",
+    "text": "Barnabé switches the two cards",
+    "evidence": "e11_echange"
+   },
+   {
+    "at": "2027-07-10 20:34",
+    "text": "Hervé is still waiting for Constance to fall asleep",
+    "evidence": "e11_echange"
+   },
+   {
+    "at": "2027-07-10 22:05",
+    "text": "The bag is gone",
+    "evidence": "e11_sacvole"
+   }
+  ],
+  "story": [
+   "In 1999, the Vialats' carpentry shop burned down because of a cigarette. The father said it was his. He lost everything, and the neighborhood never greeted him again.",
+   "It was Hervé's, his best friend, just out of prison. He let it happen. For twenty-eight years, he came to every party, with gifts that were too expensive.",
+   "When Constance tells him she'll read the letter in front of the whole town, he doesn't shout. He only asks if there's a copy.",
+   "On Saturday, he puts Solange's drops in Constance's glass. He wanted her to sleep, to take the envelope, and to tuck her in on a couch. He'd done it a hundred times when she was little.",
+   "Then Barnabé took the chair by the window, because of a stroller. And he has a weak heart.",
+   "Barnabé woke up on Sunday evening. Constance knew the letter by heart. She recited it in the hospital room, in front of all of table 1. Someone was missing, and everyone kept looking at the chair."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_tiago",
+   "opening": {
+    "gesture": "He's barefoot in his patent shoes.",
+    "text": "My socks are drying on the waiting room radiator. I've been married for eleven hours. Ask your questions."
+   },
+   "statements": [
+    {
+     "id": "s_tiago_1",
+     "statement": {
+      "gesture": "He turns his wedding ring.",
+      "text": "Barnabé and I are fine. There was some little thing in late June, nothing much. I've forgotten."
+     },
+     "pieces": [
+      "message:m11_ultimatum",
+      "message:m11_mele",
+      "message:m11_dit",
+      "photo:p11_d6",
+      "photoInfo:p11_d6"
+     ],
+     "reaction": {
+      "gesture": "The ring stops turning.",
+      "text": "I lost my job, and I still left every morning with a sandwich. He told me to come clean. Romane knew. She was packing me two sandwiches."
+     },
+     "otherwise": {
+      "gesture": "He shrugs one shoulder.",
+      "text": "In-law stuff. It blows over."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the ring.",
+      "text": "It's a bit big. They said it can be adjusted."
+     }
+    },
+    {
+     "id": "s_tiago_2",
+     "statement": {
+      "gesture": "He rubs a green stain on his pants.",
+      "text": "Before dinner I was shaking hands. A hundred and two. I don't know when, or whose."
+     },
+     "pieces": [
+      "photo:p11_riviere",
+      "photoInfo:p11_riviere",
+      "message:m11_riviere",
+      "mail:e11_photos"
+     ],
+     "reaction": {
+      "gesture": "He points at the stain, almost proud.",
+      "text": "Of course! The Alzon! Forty-five minutes walking on pebbles. When we got back, everyone was sitting down."
+     },
+     "otherwise": {
+      "gesture": "He sighs.",
+      "text": "Hands, I'm telling you. Sweaty hands."
+     },
+     "unchallenged": {
+      "gesture": "He blows on his fingers.",
+      "text": "I also hugged a waiter. By mistake."
+     }
+    },
+    {
+     "id": "s_tiago_3",
+     "statement": {
+      "gesture": "He lowers his voice.",
+      "text": "Somebody had it in for Barnabé. With his temper, it's a long list. Do you have the list?"
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_echange",
+      "message:m11_annonce",
+      "message:m11_fatiguee",
+      "photo:p11_plan",
+      "photoInfo:p11_plan",
+      "photo:p11_lettre",
+      "photoInfo:p11_lettre"
+     ],
+     "reaction": {
+      "gesture": "He reads it twice.",
+      "text": "That was Constance's seat... But nobody has anything against Constance. She cries at commercials."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Start with the letter A. It'll take you all summer."
+     },
+     "unchallenged": {
+      "gesture": "He's quiet for a moment.",
+      "text": "I like the guy. Don't tell him."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up, a shoe in his hand.",
+    "text": "The photographer's husband is a lawyer. He was at table 7. I'll go wake him up."
+   },
+   "closing": {
+    "gesture": "He turns around at the door.",
+    "text": "If he wakes up, tell him I've got an interview. Carpenter. Monday."
+   },
+   "afterwards": {
+    "full": "Tiago Moreira told the whole sandwich story. He got the carpenter's job. Barnabé gave him a ruler.",
+    "partial": "Tiago Moreira told half of it, then went to hold his wife's hand.",
+    "silent": "Tiago Moreira said nothing more. His socks are still on the radiator."
+   }
+  },
+  {
+   "suspect": "s_estelle",
+   "opening": {
+    "gesture": "There's a petal stuck in her hair.",
+    "text": "My son is asleep in a van full of flowers. It looks like a chapel. So please be quick."
+   },
+   "statements": [
+    {
+     "id": "s_estelle_1",
+     "statement": {
+      "gesture": "She takes out the petal and puts it on the table.",
+      "text": "Barnabé and I get along very well. For a divorced couple, we're practically a model."
+     },
+     "pieces": [
+      "message:m11_payer",
+      "message:m11_colere",
+      "call:k11_02"
+     ],
+     "reaction": {
+      "gesture": "She crushes the petal under her finger.",
+      "text": "Fine. We scream at each other in writing. In person, we say hello. Gabin wanted his father this summer, and it hurt, all right?"
+     },
+     "otherwise": {
+      "gesture": "She adjusts her collar.",
+      "text": "A model, I'm telling you. People copy us."
+     },
+     "unchallenged": {
+      "gesture": "She blows on the petal.",
+      "text": "Eleven years we've been returning each other's cake pans."
+     }
+    },
+    {
+     "id": "s_estelle_2",
+     "statement": {
+      "gesture": "She taps her watch.",
+      "text": "I was there early. Florists come early. I don't remember the exact time."
+     },
+     "pieces": [
+      "message:m11_panne",
+      "message:m11_arrivee",
+      "call:k11_11",
+      "photo:p11_pivoines"
+     ],
+     "reaction": {
+      "gesture": "She rolls her eyes.",
+      "text": "All right, I was late. The van was smoking. I was ashamed to say so. 180 peonies, and I saved every one of them."
+     },
+     "otherwise": {
+      "gesture": "She insists.",
+      "text": "Early. I'm a very punctual person."
+     },
+     "unchallenged": {
+      "gesture": "She pushes up a sleeve stained with green.",
+      "text": "Nobody ever looks at the flowers at the table anyway."
+     }
+    },
+    {
+     "id": "s_estelle_3",
+     "statement": {
+      "gesture": "She crosses her legs.",
+      "text": "I didn't see anything at that table. I was at seat 2, I ate my melon."
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_annonce",
+      "message:m11_echange",
+      "photo:p11_plan",
+      "photoInfo:p11_plan",
+      "message:m11_service",
+      "message:m11_servi"
+     ],
+     "reaction": {
+      "gesture": "She closes her eyes, trying to remember.",
+      "text": "When I put the vases down, the little glasses were already full. I even complained, my peonies smelled of verbena."
+     },
+     "otherwise": {
+      "gesture": "She raises her eyebrows.",
+      "text": "Melon. A bit hard."
+     },
+     "unchallenged": {
+      "gesture": "She checks the time.",
+      "text": "They'd put me one meter away from him. He must have measured."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up.",
+    "text": "I've had a lawyer for eleven years. He knows Barnabé better than I do. I'll call him."
+   },
+   "closing": {
+    "gesture": "She leaves the petal on the table.",
+    "text": "His heart medication is in the glove box. He always forgets it. I keep a spare."
+   },
+   "afterwards": {
+    "full": "Estelle Simonet admitted everything, even the melon. Gabin spent the summer between the two houses. By bike.",
+    "partial": "Estelle Simonet talked about the flowers, and a little about the rest. She had to wake her son.",
+    "silent": "Estelle Simonet fell silent. She left behind a crushed petal."
+   }
+  },
+  {
+   "suspect": "s_remi",
+   "opening": {
+    "gesture": "He drops an enormous bunch of keys in front of him.",
+    "text": "I've still got eighty people sleeping in my garden, including an uncle with a speech. I'm listening."
+   },
+   "statements": [
+    {
+     "id": "s_remi_1",
+     "statement": {
+      "gesture": "He jingles the keys.",
+      "text": "Money trouble? No. Mr. Vialat is a charming client. Charming."
+     },
+     "pieces": [
+      "message:m11_facon",
+      "mail:e11_devis",
+      "note:n11_remi",
+      "mail:e11_paye"
+     ],
+     "reaction": {
+      "gesture": "The keys go quiet.",
+      "text": "Yes, all right. I said \"one way or another.\" I say that to everyone, even the mailman. He paid me on Friday, I fished out the chair."
+     },
+     "otherwise": {
+      "gesture": "He gives a crooked smile.",
+      "text": "Charming. A bit picky about pools."
+     },
+     "unchallenged": {
+      "gesture": "He puts one key away.",
+      "text": "The water's blue now. Go and see for yourself."
+     }
+    },
+    {
+     "id": "s_remi_2",
+     "statement": {
+      "gesture": "He looks at his red hands.",
+      "text": "On Saturday evening I was running around everywhere. I couldn't tell you where I was at what time."
+     },
+     "pieces": [
+      "photo:p11_ticket",
+      "photoInfo:p11_ticket",
+      "message:m11_glace",
+      "photo:p11_ticket"
+     ],
+     "reaction": {
+      "gesture": "He slaps the table.",
+      "text": "The ice! See my hands? Forty kilos, no gloves. The cashier will remember me. Ask her about the bear."
+     },
+     "otherwise": {
+      "gesture": "He spreads his arms.",
+      "text": "Everywhere. A wedding is a marathon."
+     },
+     "unchallenged": {
+      "gesture": "He blows into his palms.",
+      "text": "My wife says I should raise goats."
+     }
+    },
+    {
+     "id": "s_remi_3",
+     "statement": {
+      "gesture": "He leans forward.",
+      "text": "At my place, the room stays open. Anyone can walk in before dinner. So look for anyone."
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_servi",
+      "message:m11_service",
+      "photo:p11_plan",
+      "photoInfo:p11_plan",
+      "message:m11_echange",
+      "message:m11_maman",
+      "message:m11_flacon"
+     ],
+     "reaction": {
+      "gesture": "He looks for a key and holds it up.",
+      "text": "Hold on, no. I'd locked it, because of the wasps. Someone asked me for the key. Someone who knew where the corkscrew was."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head.",
+      "text": "A hundred and two people. Good luck."
+     },
+     "unchallenged": {
+      "gesture": "He rubs the back of his neck.",
+      "text": "The wasps came in too."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He picks up his keys.",
+    "text": "I know people around here. Including a lawyer. He's swum in my pool."
+   },
+   "closing": {
+    "gesture": "He hesitates, hand on the door.",
+    "text": "Tell the bride I won't charge for the evening. We'll do it again."
+   },
+   "afterwards": {
+    "full": "Rémi Castang talked about the key, the bear and the wasps. The wedding was held again in September, free of charge. The water was blue.",
+    "partial": "Rémi Castang owned up to his words, then went back to count his chairs. One was missing.",
+    "silent": "Rémi Castang stood up without answering. You could hear his keys all the way to the parking lot."
+   }
+  },
+  {
+   "suspect": "s_herve",
+   "opening": {
+    "gesture": "He has undone his bow tie and folded it in four.",
+    "text": "I can help you, I know everyone. I saw all three of those children born. How is he? Nobody tells me anything."
+   },
+   "statements": [
+    {
+     "id": "s_herve_1",
+     "statement": {
+      "gesture": "He smooths the fabric with his thumb.",
+      "text": "I see Solange on Sundays. Hardly ever during the week. At my age, you don't get around much."
+     },
+     "pieces": [
+      "message:m11_maman",
+      "message:m11_flacon",
+      "photo:p11_maman",
+      "photoInfo:p11_maman"
+     ],
+     "reaction": {
+      "gesture": "His thumb stops.",
+      "text": "She told you about the apricots... She forgets everything, and she didn't forget that. It was Thursday, yes. I'd come to ask her forgiveness. She thought it was about the apricots."
+     },
+     "otherwise": {
+      "gesture": "He nods gently.",
+      "text": "On Sundays. We play solitaire. She cheats."
+     },
+     "unchallenged": {
+      "gesture": "He puts the bow tie down.",
+      "text": "Sometimes she calls me Étienne. That was her husband."
+     }
+    },
+    {
+     "id": "s_herve_2",
+     "statement": {
+      "gesture": "He folds his hands.",
+      "text": "I poured nine glasses, all alike, from the same bottle. Who sat where, you know, I paid no attention."
+     },
+     "pieces": [
+      "photo:p11_table",
+      "photoInfo:p11_table",
+      "message:m11_servi",
+      "message:m11_service",
+      "message:m11_echange",
+      "message:m11_annonce"
+     ],
+     "reaction": {
+      "gesture": "He searches for words.",
+      "text": "He switched... He didn't tell me. Nobody told me. I raised my glass, I was looking at Constance, and he was the one who drank."
+     },
+     "otherwise": {
+      "gesture": "He smiles sadly.",
+      "text": "Nine glasses, all alike. Solange insists on it."
+     },
+     "unchallenged": {
+      "gesture": "He rubs his eyelids.",
+      "text": "They needed someone with a steady hand."
+     }
+    },
+    {
+     "id": "s_herve_3",
+     "statement": {
+      "gesture": "He looks at the window.",
+      "text": "Their father was my best friend. I have nothing to hide from those children. Nothing at all."
+     },
+     "pieces": [
+      "photo:p11_lettre",
+      "photoInfo:p11_lettre",
+      "mail:e11_discours",
+      "message:m11_papier",
+      "message:m11_fatiguee",
+      "note:n11_papa",
+      "photo:p11_d8",
+      "photoInfo:p11_d8",
+      "message:m11_sac",
+      "message:m11_grenier"
+     ],
+     "reaction": {
+      "gesture": "He lays the paper flat, very gently.",
+      "text": "For twenty-eight years he poured me drinks without a word. I only wanted her to sleep. I'd have covered her with my jacket. The next day, she'd have thought she'd lost it."
+     },
+     "otherwise": {
+      "gesture": "He speaks to the windowpane.",
+      "text": "Nothing. Étienne was a good man."
+     },
+     "unchallenged": {
+      "gesture": "He doesn't move.",
+      "text": "You don't talk about the dead at a wedding."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He gets up with difficulty.",
+    "text": "I'd rather someone else spoke for me. I'm used to that, you might say."
+   },
+   "closing": {
+    "gesture": "He leaves the bow tie on the table.",
+    "text": "Give it to Barnabé. It was his father's."
+   },
+   "afterwards": {
+    "full": "After the verdict, Hervé gave back the envelope. He'd kept it close to him, unable to burn it. He asked to read it out himself, in front of everyone.",
+    "partial": "After the verdict, Hervé said where the drops were, but not where the letter was. Constance told him she knew it by heart.",
+    "silent": "Hervé said nothing. Once again."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Constance Vialat",
+    "text": "I sat next to him all night. Seat 5. He snores just like Dad."
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "Uzès clears a carpenter's name",
+    "text": "Twenty-eight years after the fire, a plaque has been put up on rue des Bourgades. The mayor crossed the street, in the right direction this time."
+   },
+   {
+    "kind": "message",
+    "from": "Uncle Guy",
+    "text": "I gave my speech at the hospital. Eleven minutes. A nurse cried. Or maybe she was yawning."
+   },
+   {
+    "kind": "message",
+    "from": "Romane Vialat",
+    "text": "We're redoing the party in September. Barnabé has started on the plan. Version 1. Help us."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "The wedding glass: a family friend charged",
+    "text": "He gave no explanation. The envelope was found under his shirt, crumpled, in one piece."
+   },
+   {
+    "kind": "message",
+    "from": "Constance Vialat",
+    "text": "He taught me to ride a bike. I don't know what to do with that."
+   },
+   {
+    "kind": "message",
+    "from": "Barnabé Vialat",
+    "text": "I slept for twenty hours. Best night since middle school. Don't tell Romane."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "Uzès wedding: wrong person spends the night at the station",
+    "text": "\"Everyone was angry with the victim, it doesn't mean a thing,\" sighs a relative."
+   },
+   {
+    "kind": "message",
+    "from": "Romane Vialat",
+    "text": "No. Not that person. You only looked at Barnabé. Look at the chair."
+   },
+   {
+    "kind": "message",
+    "from": "Gabin Vialat",
+    "text": "dad's still asleep. i put his duck tie on him"
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Uzès police station",
+    "text": "We're keeping table 1 locked up, with the nine glasses. Come back and see it whenever you like."
+   },
+   {
+    "kind": "message",
+    "from": "Romane Vialat",
+    "text": "I took off the dress. I kept the veil. I don't know why."
+   },
+   {
+    "kind": "press",
+    "from": "Le Petit Duché",
+    "title": "A toast, then silence",
+    "text": "A hundred and two people raised a glass on Saturday night. Not one of them saw a thing."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_011_ok",
+   "text": "It's Lacaze. He's awake. He asked who changed his seating plan. I told him: you did."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_011_ko",
+   "text": "It's Lacaze. A hundred and two guests, and we got the wrong chair. I'm getting more coffee. Shall we start with the table again?"
+  }
+ }
+}

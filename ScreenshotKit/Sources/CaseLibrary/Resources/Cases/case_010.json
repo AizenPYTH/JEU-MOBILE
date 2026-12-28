@@ -1,0 +1,2574 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "ESCROQUERIE",
+  "city": "Annecy",
+  "place": "Quai des Tilleuls",
+  "subject": "Monique Perrault",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 76,
+  "subjectContact": "me",
+  "lastContact": "2027-06-12 15:16",
+  "latitude": 45.898,
+  "longitude": 6.127
+ },
+ "schemaVersion": 1,
+ "id": "case_010",
+ "number": 10,
+ "title": "C'EST MOI, MAMIE",
+ "tagline": "Il a dit tous ces mots. Jamais dans cet ordre.",
+ "synopsis": [
+  "Samedi 12 juin, à Annecy. À 14h06, Monique Perrault, 76 ans, reçoit un message vocal de son petit-fils Nino : il a eu un accident, il faut donner l'enveloppe au monsieur.",
+  "À 14h41, elle remet 9 400 euros à un coursier. À 15h12, Nino l'appelle. Il est sur le lac, il va très bien, et il n'a rien envoyé. Le cœur de Monique n'a pas aimé.",
+  "Elle est à l'hôpital, elle parle peu. Elle répète seulement : « C'était sa voix. Je connais sa voix. » Nino vous a confié le téléphone."
+ ],
+ "objective": "Découvrir qui a fabriqué le message vocal de Nino.",
+ "briefing": {
+  "seconds": 17,
+  "audio": "brief_010_lacaze",
+  "text": "C'est Lacaze. Neuf mille quatre cents euros dans une enveloppe à fleurs. Elle a reconnu la voix, et elle a eu raison : c'est bien la sienne. Sauf qu'il n'a jamais dit ça. Écoutez tout, même les bêtises. Surtout les bêtises."
+ },
+ "opening": {
+  "message": "m10_colette_app"
+ },
+ "relative": {
+  "name": "Nino Perrault",
+  "relation": "Petit-fils de Monique",
+  "contact": "nino",
+  "afterSeconds": 45,
+  "intro": "Bonjour. C'est moi, Nino. Le vrai. Je viens d'écouter ce truc et j'ai eu envie de vomir. C'est ma voix. J'ai jamais dit ça.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "« J'ai eu un accident »… je l'ai déjà dit, ça, mais pour rire. C'était où ?",
+    "accepts": [
+     "message:m10_v1",
+     "message:m10_v3",
+     "message:m10_v2",
+     "message:m10_faux"
+    ],
+    "reaction": "Voilà. Quelqu'un a découpé mes bêtises et les a recollées. Même la tarte. Il a même pris la tarte.",
+    "otherwise": "Non. Cherchez dans mes vocaux. J'en envoie tout le temps."
+   },
+   {
+    "id": "rq2",
+    "text": "Le vocal de la tarte, je l'ai envoyé à mamie et à personne d'autre. Il est sorti comment de son téléphone ?",
+    "accepts": [
+     "message:m10_transfert",
+     "message:m10_v3",
+     "message:m10_syl_seule"
+    ],
+    "reaction": "Elle était si fière d'avoir su l'envoyer. Une seule fois, à une seule personne.",
+    "otherwise": "Je parle de la tarte. Qui l'a entendu, à part mamie ?"
+   },
+   {
+    "id": "rq3",
+    "text": "La police regarde beaucoup mon père. À cause du frigo. Dites-moi que c'est pas lui.",
+    "accepts": [
+     "message:m10_tiroir",
+     "message:m10_regret",
+     "message:m10_sans_franck",
+     "message:m10_v2",
+     "mail:e10_resto"
+    ],
+    "reaction": "Il était pas dans le groupe des ballons. Il a jamais entendu ce vocal-là. OK. OK. Je respire.",
+    "otherwise": "Et mon père, dans tout ça ?"
+   },
+   {
+    "id": "rq4",
+    "text": "L'enveloppe, elle est partie où ? Un coursier, ça va bien quelque part.",
+    "accepts": [
+     "message:m10_colis",
+     "message:m10_local",
+     "photo:p10_atelier",
+     "photoInfo:p10_atelier"
+    ],
+    "reaction": "Passage des Clercs ? Mamie y va tous les jeudis. Elle met du parfum pour y aller.",
+    "otherwise": "Le coursier a dû laisser une trace. Un texto, un reçu."
+   },
+   {
+    "id": "rq5",
+    "text": "9 400 euros. Pourquoi pile cette somme ? Qui avait besoin de ça, ce jour-là ?",
+    "accepts": [
+     "mail:e10_relance",
+     "mail:e10_recu",
+     "message:m10_marcel",
+     "message:m10_banque",
+     "mail:e10_comptes"
+    ],
+    "reaction": "Pour un voyage en car. Mamie a failli mourir pour un voyage en car.",
+    "otherwise": "Ça, c'est l'argent de ma voiture. Je demande qui d'autre le cherchait."
+   }
+  ],
+  "closing": "Merci. Mamie s'est réveillée. Elle m'a demandé si j'avais mangé. J'ai dit que c'était grave. Elle a ri."
+ },
+ "firstLead": "Le vocal de 14h06 est fait avec la vraie voix de Nino. Cherchez où il a déjà dit ces phrases.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-06-13 10:20",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_monique",
+   "label": "Téléphone de Monique",
+   "model": "Galaxy A16",
+   "wallpaper": "gold",
+   "batteryPercent": 64,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Monique Perrault",
+     "phone": "+33 6 74 05 55 62",
+     "relation": "Moi",
+     "avatarHue": 0.08,
+     "email": "monique.perrault@laposte.net",
+     "birthday": "03/02/1951",
+     "isOwner": true
+    },
+    {
+     "id": "nino",
+     "name": "Nino 🐣",
+     "phone": "+33 6 74 02 27 60",
+     "relation": "Mon petit-fils",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "franck",
+     "name": "Franck Perrault",
+     "phone": "+33 6 63 36 84 21",
+     "relation": "Mon fils",
+     "avatarHue": 0.62,
+     "email": "franck@auchaudronbleu.fr",
+     "birthday": "29/05/1977"
+    },
+    {
+     "id": "sylvie",
+     "name": "Sylvie Perrault",
+     "phone": "+33 6 05 67 63 42",
+     "relation": "Ma fille",
+     "avatarHue": 0.92,
+     "email": "sylvie.perrault@posteo.fr",
+     "birthday": "14/10/1979"
+    },
+    {
+     "id": "brigitte",
+     "name": "Brigitte Caillat",
+     "phone": "+33 6 10 32 96 47",
+     "relation": "Club — ateliers numériques",
+     "avatarHue": 0.78,
+     "email": "b.caillat@soleil-automne.fr"
+    },
+    {
+     "id": "ludo",
+     "name": "Ludo Zanetti",
+     "phone": "+33 6 06 54 18 78",
+     "relation": "Le copain de Nino",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "inconnu10",
+     "name": "+33 7 56 48 90 13",
+     "phone": "+33 7 56 48 90 13",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "huguette",
+     "name": "Huguette Perrin",
+     "phone": "+33 6 46 49 54 37",
+     "relation": "Ma sœur, à Thônes",
+     "avatarHue": 0.12
+    },
+    {
+     "id": "colette10",
+     "name": "Colette Bouvard",
+     "phone": "+33 6 87 34 59 23",
+     "relation": "Voisine du 2e",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "marcel10",
+     "name": "Marcel Duvernay",
+     "phone": "+33 6 88 39 85 47",
+     "relation": "Club — président",
+     "avatarHue": 0.68
+    },
+    {
+     "id": "josiane",
+     "name": "Josiane Tissot",
+     "phone": "+33 6 18 59 31 57",
+     "relation": "Club — belote",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "livrapide",
+     "name": "LIVRAPIDE",
+     "phone": "+33 6 79 49 06 75",
+     "relation": "Coursiers",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "pharma10",
+     "name": "Pharmacie des Tilleuls",
+     "phone": "+33 6 01 31 18 25",
+     "relation": "",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "kine10",
+     "name": "Cabinet de kiné",
+     "phone": "+33 6 39 69 47 31",
+     "relation": "",
+     "avatarHue": 0.58
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c10_nino",
+     "participants": [
+      "nino"
+     ],
+     "messages": [
+      {
+       "id": "m10_nino_01",
+       "from": "nino",
+       "at": "2027-04-11 12:02",
+       "text": "Mamie t'as mis un pouce en l'air sur la photo de mon bras cassé"
+      },
+      {
+       "id": "m10_nino_02",
+       "from": "me",
+       "at": "2027-04-11 12:30",
+       "text": "C'était pour dire bravo pour le plâtre."
+      },
+      {
+       "id": "m10_nino_03",
+       "from": "nino",
+       "at": "2027-04-25 18:14",
+       "text": "J'ai eu 14 en maths. Quatorze. Moi"
+      },
+      {
+       "id": "m10_nino_04",
+       "from": "me",
+       "at": "2027-04-25 18:20",
+       "text": "Je l'ai dit à toute la boulangerie."
+      },
+      {
+       "id": "m10_v3",
+       "from": "nino",
+       "at": "2027-06-05 21:12",
+       "text": "Mamie, c'est grave. T'as mis quoi dans cette tarte ? J'en ai mangé six parts, je suis couché. Je t'en supplie, refais la même dimanche.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_010_tarte",
+        "tone": "il gémit pour rire"
+       }
+      },
+      {
+       "id": "m10_nino_06",
+       "from": "me",
+       "at": "2027-06-05 21:30",
+       "text": "Des myrtilles, et du beurre. Beaucoup de beurre."
+      },
+      {
+       "id": "m10_nino_07",
+       "from": "nino",
+       "at": "2027-06-06 11:40",
+       "text": "Le vocal c'est juste pour toi hein, papa croit que je mange des légumes"
+      },
+      {
+       "id": "m10_nino_08",
+       "from": "nino",
+       "at": "2027-06-10 19:02",
+       "text": "Samedi on va sur le lac avec Ludo ! Je capte pas trop sur l'eau, je t'appelle après"
+      },
+      {
+       "id": "m10_nino_09",
+       "from": "me",
+       "at": "2027-06-10 19:10",
+       "text": "Mets de la crème. Et un gilet. Et Ludo aussi."
+      },
+      {
+       "id": "m10_pedalo",
+       "from": "nino",
+       "at": "2027-06-12 14:02",
+       "text": "Il rame depuis 40 min, on a fait 12 mètres",
+       "photo": "p10_pedalo"
+      },
+      {
+       "id": "m10_nino_11",
+       "from": "nino",
+       "at": "2027-06-12 15:20",
+       "text": "Mamie ? Ça a coupé. Pourquoi tu m'as demandé si j'avais mal ??",
+       "unread": true
+      },
+      {
+       "id": "m10_nino_12",
+       "from": "nino",
+       "at": "2027-06-12 15:24",
+       "text": "J'ai rien envoyé moi",
+       "unread": true
+      },
+      {
+       "id": "m10_nino_13",
+       "from": "nino",
+       "at": "2027-06-12 15:25",
+       "text": "Mamie décroche",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c10_famille",
+     "participants": [
+      "franck",
+      "sylvie",
+      "nino",
+      "brigitte"
+     ],
+     "title": "Famille Perrault 🧀",
+     "messages": [
+      {
+       "id": "m10_bri_famille",
+       "from": "brigitte",
+       "at": "2027-03-14 10:05",
+       "text": "Et voilà Monique, votre groupe de famille est créé ! Je me fais toute petite 😊"
+      },
+      {
+       "id": "m10_famille_02",
+       "from": "franck",
+       "at": "2027-03-14 10:20",
+       "text": "Bienvenue maman en 2015"
+      },
+      {
+       "id": "m10_famille_03",
+       "from": "me",
+       "at": "2027-03-14 10:22",
+       "text": "J'envoie un message. Est-ce que tout le monde m'entend ?"
+      },
+      {
+       "id": "m10_famille_04",
+       "from": "sylvie",
+       "at": "2027-04-04 19:11",
+       "text": "Mme Caillat est toujours dans le groupe ?"
+      },
+      {
+       "id": "m10_enlever",
+       "from": "me",
+       "at": "2027-04-04 19:40",
+       "text": "Oui, je ne sais pas comment on enlève les gens. Et ce ne serait pas poli."
+      },
+      {
+       "id": "m10_v1",
+       "from": "nino",
+       "at": "2027-05-02 20:47",
+       "text": "Salut la famille, c'est moi. J'ai eu un accident. De raclette. Le poêlon est mort, le tapis aussi. Je vous aime, venez pas ce soir.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_010_raclette",
+        "tone": "il rit, il joue le drame"
+       }
+      },
+      {
+       "id": "m10_famille_07",
+       "from": "franck",
+       "at": "2027-05-02 20:50",
+       "text": "Le tapis de MA mère ?"
+      },
+      {
+       "id": "m10_famille_08",
+       "from": "nino",
+       "at": "2027-05-02 20:51",
+       "text": "Il sent très bon maintenant"
+      },
+      {
+       "id": "m10_famille_09",
+       "from": "sylvie",
+       "at": "2027-05-02 20:58",
+       "text": "Il vit seul depuis neuf jours. Neuf."
+      },
+      {
+       "id": "m10_famille_10",
+       "from": "franck",
+       "at": "2027-05-23 12:15",
+       "text": "Rappel, je suis de service samedi 29, donc PAS d'anniversaire. Je suis sérieux."
+      },
+      {
+       "id": "m10_famille_11",
+       "from": "sylvie",
+       "at": "2027-05-23 12:18",
+       "text": "Bien sûr Franck."
+      },
+      {
+       "id": "m10_famille_12",
+       "from": "nino",
+       "at": "2027-05-23 12:18",
+       "text": "Bien sûr papa"
+      },
+      {
+       "id": "m10_famille_13",
+       "from": "me",
+       "at": "2027-05-23 12:25",
+       "text": "Bien sûr. De quoi parle-t-on ?"
+      },
+      {
+       "id": "m10_famille_14",
+       "from": "sylvie",
+       "at": "2027-06-08 18:32",
+       "text": "Qui a pris le plat à gratin en fonte ? Je le demande calmement."
+      },
+      {
+       "id": "m10_famille_15",
+       "from": "franck",
+       "at": "2027-06-08 18:47",
+       "text": "Il est au restaurant. Il est heureux."
+      }
+     ]
+    },
+    {
+     "id": "c10_surprise",
+     "participants": [
+      "sylvie",
+      "nino",
+      "brigitte",
+      "ludo"
+     ],
+     "title": "50 ans de F. 🤫",
+     "messages": [
+      {
+       "id": "m10_bri_surprise",
+       "from": "brigitte",
+       "at": "2027-05-19 18:02",
+       "text": "Groupe créé, à la demande de Monique ! Je reste pour l'aide technique 😉"
+      },
+      {
+       "id": "m10_sans_franck",
+       "from": "sylvie",
+       "at": "2027-05-19 18:05",
+       "text": "ATTENTION. Franck n'est PAS dans ce groupe. Maman, vérifie toujours où tu écris."
+      },
+      {
+       "id": "m10_surprise_03",
+       "from": "me",
+       "at": "2027-05-19 18:09",
+       "text": "Franck, tu n'es pas dans ce groupe."
+      },
+      {
+       "id": "m10_surprise_04",
+       "from": "ludo",
+       "at": "2027-05-19 18:10",
+       "text": "mdr"
+      },
+      {
+       "id": "m10_v2",
+       "from": "nino",
+       "at": "2027-05-24 19:05",
+       "text": "Bon, pour samedi : dis rien à papa. Mamie, je te connais. Tu donnes l'enveloppe au monsieur, il va passer vers deux heures, et il gonfle les ballons. Voilà.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_010_ballons",
+        "tone": "pressé, dans un couloir"
+       }
+      },
+      {
+       "id": "m10_surprise_06",
+       "from": "me",
+       "at": "2027-05-24 19:12",
+       "text": "Combien dans l'enveloppe ?"
+      },
+      {
+       "id": "m10_surprise_07",
+       "from": "nino",
+       "at": "2027-05-24 19:14",
+       "text": "60 euros. Et une part de tarte s'il est sympa"
+      },
+      {
+       "id": "m10_surprise_08",
+       "from": "sylvie",
+       "at": "2027-05-24 19:20",
+       "text": "Et pas de sifflet dans le lot. Je me souviens des 40 ans."
+      },
+      {
+       "id": "m10_surprise_09",
+       "from": "ludo",
+       "at": "2027-05-28 21:44",
+       "text": "j'ai répété mon imitation de Franck. sa propre sœur va se tromper"
+      },
+      {
+       "id": "m10_surprise_10",
+       "from": "nino",
+       "at": "2027-05-29 23:58",
+       "text": "Il a pleuré !!! Il dit que c'était la fumée"
+      },
+      {
+       "id": "m10_surprise_11",
+       "from": "brigitte",
+       "at": "2027-05-30 09:10",
+       "text": "Quelle belle famille. Merci de m'avoir gardé du gâteau."
+      }
+     ]
+    },
+    {
+     "id": "c10_brigitte",
+     "participants": [
+      "brigitte"
+     ],
+     "messages": [
+      {
+       "id": "m10_brigitte_01",
+       "from": "brigitte",
+       "at": "2027-02-10 09:30",
+       "text": "Bonjour Monique, c'est Brigitte, de l'atelier. Voilà, vous savez lire un message !"
+      },
+      {
+       "id": "m10_brigitte_02",
+       "from": "me",
+       "at": "2027-02-10 09:58",
+       "text": "Bonjour Brigitte, merci. J'ai mis vingt minutes pour le point."
+      },
+      {
+       "id": "m10_brigitte_03",
+       "from": "brigitte",
+       "at": "2027-04-21 14:10",
+       "text": "Je vous ai mis les vocaux en « gros boutons ». Vous n'aurez plus qu'à appuyer."
+      },
+      {
+       "id": "m10_local",
+       "from": "brigitte",
+       "at": "2027-05-22 15:02",
+       "text": "Je suis au local tous les samedis après-midi, 12 passage des Clercs. Toute seule, je fais les comptes. Passez si vous avez un souci !"
+      },
+      {
+       "id": "m10_transfert",
+       "from": "me",
+       "at": "2027-06-06 10:15",
+       "text": "Message vocal transféré, de Nino : « Mamie, c'est grave. T'as mis quoi dans cette tarte ? » Écoutez-le, il est impayable. Je l'ai fait toute seule, avec votre fiche !"
+      },
+      {
+       "id": "m10_brigitte_06",
+       "from": "brigitte",
+       "at": "2027-06-06 10:31",
+       "text": "Bravo !! Et quel comédien. On dirait qu'il est à côté."
+      },
+      {
+       "id": "m10_brigitte_07",
+       "from": "me",
+       "at": "2027-06-08 11:20",
+       "text": "J'ai retiré l'argent pour la voiture de Nino. 9 400 euros, ça tient dans une enveloppe à fleurs."
+      },
+      {
+       "id": "m10_brigitte_08",
+       "from": "brigitte",
+       "at": "2027-06-08 11:26",
+       "text": "Oh ! Rangez-la bien. Et n'en parlez à personne, Monique."
+      },
+      {
+       "id": "m10_brigitte_09",
+       "from": "me",
+       "at": "2027-06-08 11:31",
+       "text": "Je ne l'ai dit qu'à la famille, au club et à la boulangère."
+      },
+      {
+       "id": "m10_bri_soir",
+       "from": "brigitte",
+       "at": "2027-06-12 18:20",
+       "text": "Monique, on m'apprend la nouvelle, je suis bouleversée. Ces gens n'ont pas de cœur. Je vous garde votre place dans le car.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c10_franck",
+     "participants": [
+      "franck"
+     ],
+     "messages": [
+      {
+       "id": "m10_franck_01",
+       "from": "franck",
+       "at": "2027-05-11 08:12",
+       "text": "Maman, le frigo du restaurant est mort. 6 200 €. Je sais pas comment je vais faire"
+      },
+      {
+       "id": "m10_franck_02",
+       "from": "me",
+       "at": "2027-05-11 08:40",
+       "text": "Viens dîner."
+      },
+      {
+       "id": "m10_franck_03",
+       "from": "franck",
+       "at": "2027-05-11 08:41",
+       "text": "C'est pas une réponse maman"
+      },
+      {
+       "id": "m10_franck_04",
+       "from": "me",
+       "at": "2027-05-11 08:44",
+       "text": "Il y a du gratin."
+      },
+      {
+       "id": "m10_tiroir",
+       "from": "franck",
+       "at": "2027-06-08 19:20",
+       "text": "9 400 € dans un tiroir ??? Pour une voiture à un gamin qui brûle des poêlons ? Prête-les-moi, et on en parle plus"
+      },
+      {
+       "id": "m10_franck_06",
+       "from": "me",
+       "at": "2027-06-08 19:42",
+       "text": "Non, mon grand. C'est promis à Nino."
+      },
+      {
+       "id": "m10_regret",
+       "from": "franck",
+       "at": "2027-06-08 19:43",
+       "text": "Très bien. Tu regretteras de pas l'avoir donné à la bonne personne"
+      },
+      {
+       "id": "m10_franck_08",
+       "from": "franck",
+       "at": "2027-06-09 07:30",
+       "text": "Pardon pour hier. Service de merde. Je t'embrasse"
+      },
+      {
+       "id": "m10_franck_09",
+       "from": "franck",
+       "at": "2027-06-12 13:20",
+       "text": "74 couverts ce midi et le plongeur a démissionné par SMS"
+      },
+      {
+       "id": "m10_franck_10",
+       "from": "me",
+       "at": "2027-06-12 13:41",
+       "text": "Tu veux que je vienne ?"
+      },
+      {
+       "id": "m10_franck_11",
+       "from": "franck",
+       "at": "2027-06-12 13:42",
+       "text": "Non maman"
+      }
+     ]
+    },
+    {
+     "id": "c10_sylvie",
+     "participants": [
+      "sylvie"
+     ],
+     "messages": [
+      {
+       "id": "m10_sylvie_01",
+       "from": "sylvie",
+       "at": "2027-05-06 20:15",
+       "text": "Tu as pris tes comprimés ?"
+      },
+      {
+       "id": "m10_sylvie_02",
+       "from": "me",
+       "at": "2027-05-06 20:21",
+       "text": "Oui. Avec un petit verre. D'eau."
+      },
+      {
+       "id": "m10_syl_ecoute",
+       "from": "sylvie",
+       "at": "2027-06-07 12:30",
+       "text": "Nino me parle d'un vocal sur ta tarte. Il paraît qu'il est à mourir de rire. Tu me le fais écouter dimanche ?"
+      },
+      {
+       "id": "m10_syl_seule",
+       "from": "me",
+       "at": "2027-06-07 12:52",
+       "text": "Avec plaisir. Je ne l'ai envoyé qu'une fois, je ne me risque pas à recommencer."
+      },
+      {
+       "id": "m10_parapluie",
+       "from": "sylvie",
+       "at": "2027-06-08 20:05",
+       "text": "Une VOITURE ? À 19 ans, moi, j'ai eu un parapluie."
+      },
+      {
+       "id": "m10_sylvie_06",
+       "from": "me",
+       "at": "2027-06-08 20:12",
+       "text": "Un très beau parapluie."
+      },
+      {
+       "id": "m10_compris",
+       "from": "sylvie",
+       "at": "2027-06-08 20:14",
+       "text": "C'est toujours pour Nino. Un jour il va t'arriver un truc et tu comprendras qui s'occupe de toi"
+      },
+      {
+       "id": "m10_sylvie_08",
+       "from": "sylvie",
+       "at": "2027-06-11 18:20",
+       "text": "Je passe demain vers 17h avec les courses. J'ai pris ta marque de biscottes."
+      },
+      {
+       "id": "m10_sylvie_09",
+       "from": "sylvie",
+       "at": "2027-06-12 16:02",
+       "text": "Maman je suis en bas avec les pompiers. J'arrive. Pardon pour le parapluie.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c10_inconnu",
+     "participants": [
+      "inconnu10"
+     ],
+     "messages": [
+      {
+       "id": "m10_faux",
+       "from": "inconnu10",
+       "at": "2027-06-12 14:06",
+       "text": "Mamie, c'est grave. J'ai eu un accident. Dis rien à papa. Tu donnes l'enveloppe au monsieur, il va passer. Je t'en supplie.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_010_faux",
+        "tone": "la voix de Nino, par morceaux"
+       }
+      },
+      {
+       "id": "m10_inconnu_02",
+       "from": "inconnu10",
+       "at": "2027-06-12 14:09",
+       "text": "Mon téléphone est cassé, c'est celui de l'hôpital. Le monsieur passe à 14h40. L'enveloppe pour la voiture."
+      },
+      {
+       "id": "m10_inconnu_03",
+       "from": "me",
+       "at": "2027-06-12 14:12",
+       "text": "Mon petit. Tu as mal ?"
+      },
+      {
+       "id": "m10_inconnu_04",
+       "from": "inconnu10",
+       "at": "2027-06-12 14:13",
+       "text": "Ça va aller. Fais vite."
+      },
+      {
+       "id": "m10_inconnu_05",
+       "from": "me",
+       "at": "2027-06-12 14:43",
+       "text": "C'est fait. J'ai mis aussi un gilet."
+      },
+      {
+       "id": "m10_inconnu_06",
+       "from": "me",
+       "at": "2027-06-12 14:51",
+       "text": "Tu peux me rappeler ?"
+      }
+     ]
+    },
+    {
+     "id": "c10_livrapide",
+     "participants": [
+      "livrapide"
+     ],
+     "messages": [
+      {
+       "id": "m10_livrapide_01",
+       "from": "livrapide",
+       "at": "2027-06-12 14:41",
+       "text": "LIVRAPIDE : votre pli a été retiré au 8 quai des Tilleuls."
+      },
+      {
+       "id": "m10_colis",
+       "from": "livrapide",
+       "at": "2027-06-12 14:58",
+       "text": "LIVRAPIDE : votre pli est livré, 12 passage des Clercs, remis en main propre. Notez votre coursier !"
+      }
+     ]
+    },
+    {
+     "id": "c10_ludo",
+     "participants": [
+      "ludo"
+     ],
+     "messages": [
+      {
+       "id": "m10_ludo_01",
+       "from": "ludo",
+       "at": "2027-05-20 17:40",
+       "text": "bonjour madame Perrault c'est Ludo. vous pouvez dire à Nino d'ouvrir la porte"
+      },
+      {
+       "id": "m10_ludo_02",
+       "from": "me",
+       "at": "2027-05-20 17:52",
+       "text": "Il ne répond pas ? Il doit dormir. Avez-vous mangé ?"
+      },
+      {
+       "id": "m10_ludo_03",
+       "from": "ludo",
+       "at": "2027-05-20 17:53",
+       "text": "non"
+      },
+      {
+       "id": "m10_ludo_04",
+       "from": "me",
+       "at": "2027-05-20 17:54",
+       "text": "Montez, j'habite à côté."
+      },
+      {
+       "id": "m10_imite",
+       "from": "ludo",
+       "at": "2027-06-02 21:16",
+       "text": "écoutez ça : je fais Nino au téléphone, sa propre prof y a cru. je peux faire toute la famille si vous voulez"
+      },
+      {
+       "id": "m10_ludo_06",
+       "from": "me",
+       "at": "2027-06-02 21:25",
+       "text": "Faites-moi quand j'étais jeune."
+      },
+      {
+       "id": "m10_600",
+       "from": "ludo",
+       "at": "2027-06-09 12:05",
+       "text": "dites à Nino que je veux mes 600 euros avant l'été. sinon je me sers haha"
+      }
+     ]
+    },
+    {
+     "id": "c10_club",
+     "participants": [
+      "brigitte",
+      "marcel10",
+      "josiane"
+     ],
+     "title": "Bureau du club ☀️",
+     "messages": [
+      {
+       "id": "m10_club_01",
+       "from": "marcel10",
+       "at": "2027-05-18 10:00",
+       "text": "Le voyage à Venise affiche complet. 47 inscrits, dont 3 qui croient que c'est Vesoul."
+      },
+      {
+       "id": "m10_club_02",
+       "from": "josiane",
+       "at": "2027-05-18 10:12",
+       "text": "Le car a des toilettes ?"
+      },
+      {
+       "id": "m10_club_03",
+       "from": "marcel10",
+       "at": "2027-05-18 10:13",
+       "text": "Oui Josiane."
+      },
+      {
+       "id": "m10_club_04",
+       "from": "josiane",
+       "at": "2027-05-18 10:14",
+       "text": "Alors je viens."
+      },
+      {
+       "id": "m10_marcel",
+       "from": "marcel10",
+       "at": "2027-06-04 11:05",
+       "text": "Brigitte, l'agence me dit que l'acompte n'est pas arrivé ?"
+      },
+      {
+       "id": "m10_banque",
+       "from": "brigitte",
+       "at": "2027-06-04 11:21",
+       "text": "Un souci de la banque, Marcel. C'est réglé avant le 14, promis."
+      },
+      {
+       "id": "m10_club_07",
+       "from": "josiane",
+       "at": "2027-06-04 11:22",
+       "text": "J'ai déjà acheté le chapeau."
+      },
+      {
+       "id": "m10_club_08",
+       "from": "marcel10",
+       "at": "2027-06-11 16:30",
+       "text": "Belote lundi. Josiane, on ne regarde pas le jeu des autres dans la vitre."
+      }
+     ]
+    },
+    {
+     "id": "c10_huguette",
+     "participants": [
+      "huguette"
+     ],
+     "messages": [
+      {
+       "id": "m10_huguette_01",
+       "from": "huguette",
+       "at": "2027-05-16 09:20",
+       "text": "Il neige à Thônes. Le 16 mai."
+      },
+      {
+       "id": "m10_huguette_02",
+       "from": "me",
+       "at": "2027-05-16 09:45",
+       "text": "Ici on mange dehors."
+      },
+      {
+       "id": "m10_huguette_03",
+       "from": "huguette",
+       "at": "2027-05-16 09:46",
+       "text": "Tu as toujours été comme ça."
+      },
+      {
+       "id": "m10_huguette_04",
+       "from": "huguette",
+       "at": "2027-06-09 18:10",
+       "text": "Fais attention avec cet argent. Madame Rey a donné sa carte bleue à un faux plombier."
+      },
+      {
+       "id": "m10_huguette_05",
+       "from": "me",
+       "at": "2027-06-09 18:31",
+       "text": "Je ne suis pas madame Rey. Moi, je reconnais les voix."
+      }
+     ]
+    },
+    {
+     "id": "c10_colette",
+     "participants": [
+      "colette10"
+     ],
+     "messages": [
+      {
+       "id": "m10_colette_01",
+       "from": "colette10",
+       "at": "2027-06-03 08:15",
+       "text": "Vous avez encore arrosé mon balcon"
+      },
+      {
+       "id": "m10_colette_02",
+       "from": "me",
+       "at": "2027-06-03 08:30",
+       "text": "Vos géraniums avaient soif."
+      },
+      {
+       "id": "m10_colette_03",
+       "from": "colette10",
+       "at": "2027-06-03 08:31",
+       "text": "Ils sont en plastique"
+      },
+      {
+       "id": "m10_colette_04",
+       "from": "colette10",
+       "at": "2027-06-12 15:38",
+       "text": "Monique ? J'ai entendu tomber quelque chose. J'ai votre clé, je descends",
+       "unread": true
+      },
+      {
+       "id": "m10_colette_app",
+       "from": "colette10",
+       "at": "2027-06-13 08:04",
+       "text": "Reposez-vous. J'ai mis vos courses au frais. J'ai aussi arrosé les miens, au cas où",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c10_pharma",
+     "participants": [
+      "pharma10"
+     ],
+     "messages": [
+      {
+       "id": "m10_pharma_01",
+       "from": "pharma10",
+       "at": "2027-06-01 10:00",
+       "text": "Votre traitement est prêt. Pharmacie des Tilleuls"
+      },
+      {
+       "id": "m10_pharma_02",
+       "from": "me",
+       "at": "2027-06-01 10:22",
+       "text": "Merci. Et la crème pour les pieds de Josiane ?"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k10_01",
+     "contact": "nino",
+     "direction": "incoming",
+     "at": "2027-04-25 18:22",
+     "durationSeconds": 540
+    },
+    {
+     "id": "k10_02",
+     "contact": "huguette",
+     "direction": "outgoing",
+     "at": "2027-05-02 10:10",
+     "durationSeconds": 1820
+    },
+    {
+     "id": "k10_03",
+     "contact": "sylvie",
+     "direction": "incoming",
+     "at": "2027-05-06 20:25",
+     "durationSeconds": 310
+    },
+    {
+     "id": "k10_04",
+     "contact": "franck",
+     "direction": "incoming",
+     "at": "2027-05-11 12:40",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k10_07",
+     "contact": "brigitte",
+     "direction": "incoming",
+     "at": "2027-05-19 17:40",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k10_06",
+     "contact": "ludo",
+     "direction": "incoming",
+     "at": "2027-05-20 17:38",
+     "durationSeconds": 42
+    },
+    {
+     "id": "k10_05",
+     "contact": "kine10",
+     "direction": "incoming",
+     "at": "2027-05-25 09:15",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k10_11",
+     "contact": "pharma10",
+     "direction": "outgoing",
+     "at": "2027-06-01 10:30",
+     "durationSeconds": 120
+    },
+    {
+     "id": "k10_08",
+     "contact": "marcel10",
+     "direction": "incoming",
+     "at": "2027-06-04 11:40",
+     "durationSeconds": 260
+    },
+    {
+     "id": "k10_banque",
+     "contact": "brigitte",
+     "direction": "incoming",
+     "at": "2027-06-08 11:35",
+     "durationSeconds": 505
+    },
+    {
+     "id": "k10_09",
+     "contact": "franck",
+     "direction": "missed",
+     "at": "2027-06-08 19:25",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k10_10",
+     "contact": "huguette",
+     "direction": "incoming",
+     "at": "2027-06-09 18:35",
+     "durationSeconds": 1460
+    },
+    {
+     "id": "k10_faux1",
+     "contact": "inconnu10",
+     "direction": "outgoing",
+     "at": "2027-06-12 14:47",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k10_faux2",
+     "contact": "inconnu10",
+     "direction": "outgoing",
+     "at": "2027-06-12 14:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k10_vrai",
+     "contact": "nino",
+     "direction": "incoming",
+     "at": "2027-06-12 15:12",
+     "durationSeconds": 246
+    },
+    {
+     "id": "k10_13",
+     "contact": "nino",
+     "direction": "missed",
+     "at": "2027-06-12 15:26",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k10_12",
+     "contact": "sylvie",
+     "direction": "missed",
+     "at": "2027-06-12 15:31",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl10_monique",
+     "name": "8 quai des Tilleuls",
+     "kind": "home",
+     "x": 0.53,
+     "y": 0.72,
+     "latitude": 45.8985,
+     "longitude": 6.133,
+     "about": "Où habite Monique, au premier étage"
+    },
+    {
+     "id": "pl10_club",
+     "name": "Club Soleil d'Automne",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.65,
+     "latitude": 45.901,
+     "longitude": 6.1215,
+     "about": "Le local du club, 12 passage des Clercs. Fermé le samedi",
+     "revealedBy": [
+      "message:m10_local",
+      "message:m10_colis",
+      "photoInfo:p10_atelier"
+     ]
+    },
+    {
+     "id": "pl10_lac",
+     "name": "Base des pédalos",
+     "kind": "park",
+     "x": 0.79,
+     "y": 0.88,
+     "latitude": 45.8935,
+     "longitude": 6.1405,
+     "about": "Où Nino et Ludo étaient samedi"
+    },
+    {
+     "id": "pl10_resto",
+     "name": "Au Chaudron Bleu",
+     "kind": "bar",
+     "x": 0.26,
+     "y": 0.69,
+     "latitude": 45.8995,
+     "longitude": 6.1255,
+     "about": "Le restaurant de Franck"
+    },
+    {
+     "id": "pl10_banque",
+     "name": "Banque du Semnoz",
+     "kind": "shop",
+     "x": 0.39,
+     "y": 0.61,
+     "latitude": 45.9022,
+     "longitude": 6.129,
+     "about": "Où Monique a retiré l'argent, mardi"
+    },
+    {
+     "id": "pl10_nino",
+     "name": "Studio de Nino",
+     "kind": "home",
+     "x": 0.6,
+     "y": 0.75,
+     "latitude": 45.8978,
+     "longitude": 6.1352,
+     "about": "Où habite Nino depuis avril"
+    },
+    {
+     "id": "pl10_sylvie",
+     "name": "Chez Sylvie",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.12,
+     "latitude": 45.918,
+     "longitude": 6.143,
+     "about": "Où habite Sylvie, à Annecy-le-Vieux"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t10_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t10_me_1",
+       "at": "2027-06-08 10:40",
+       "place": "pl10_banque",
+       "note": "Arrêt de 25 min"
+      },
+      {
+       "id": "tp_t10_me_2",
+       "at": "2027-06-08 11:18",
+       "place": "pl10_monique"
+      },
+      {
+       "id": "tp_t10_me_3",
+       "at": "2027-06-10 14:05",
+       "place": "pl10_club",
+       "note": "Arrêt de 1 h 50"
+      },
+      {
+       "id": "tp_t10_me_4",
+       "at": "2027-06-10 16:20",
+       "place": "pl10_monique"
+      },
+      {
+       "id": "tp_t10_me_5",
+       "at": "2027-06-12 09:30",
+       "place": "pl10_monique",
+       "note": "N'a plus bougé"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p10_pedalo",
+     "takenAt": "2027-06-12 14:01",
+     "source": "received",
+     "scene": "beach",
+     "caption": "Nino et Ludo sur un pédalo jaune.",
+     "details": "Les deux garçons sont au milieu du lac. Ludo pédale, il a l'air épuisé. Aucun des deux ne tient d'autre téléphone.",
+     "from": "nino",
+     "receivedAt": "2027-06-12 14:02",
+     "style": "selfie",
+     "place": "Lac d'Annecy",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p10_atelier",
+     "takenAt": "2027-06-10 14:22",
+     "source": "camera",
+     "scene": "document",
+     "caption": "L'affiche des ateliers du jeudi, au club.",
+     "details": "Une affiche avec une fleur. L'atelier du 3 juin montre comment découper un son et recoller les morceaux.",
+     "style": "document",
+     "lines": [
+      "ATELIERS NUMÉRIQUES",
+      "Animatrice : Brigitte C.",
+      "27 mai : envoyer un vocal",
+      "3 juin : couper et coller un son",
+      "(pour nos diaporamas)",
+      "10 juin : les mots de passe"
+     ],
+     "place": "Club Soleil d'Automne",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_tarte",
+     "takenAt": "2027-06-05 16:40",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Une tarte aux myrtilles sur une toile cirée.",
+     "details": "Il manque déjà une part. Un couteau, une assiette vide.",
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_enveloppe",
+     "takenAt": "2027-06-08 11:15",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Une grande enveloppe à fleurs dans un tiroir.",
+     "details": "Le tiroir du buffet. Des piles, une loupe, un jeu de cartes.",
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_geranium",
+     "takenAt": "2027-06-03 08:10",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Des géraniums rouges sur le balcon du dessus.",
+     "details": "De l'eau goutte sous les pots. Les feuilles brillent beaucoup.",
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_anniv",
+     "takenAt": "2027-05-29 21:32",
+     "source": "received",
+     "scene": "party",
+     "caption": "Une table de fête, des ballons bleus, un gâteau.",
+     "details": "Une salle de restaurant, des bougies fumantes. Une quinzaine de personnes, floues.",
+     "from": "nino",
+     "receivedAt": "2027-05-29 23:50",
+     "place": "Au Chaudron Bleu",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p10_lac",
+     "takenAt": "2027-05-30 18:12",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Le lac et les montagnes, depuis le quai.",
+     "details": "Un doigt cache le coin gauche.",
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_tapis",
+     "takenAt": "2027-05-03 10:20",
+     "source": "received",
+     "scene": "bed",
+     "caption": "Un tapis avec une grosse tache jaune.",
+     "details": "Du fromage fondu, un poêlon noir retourné.",
+     "from": "nino",
+     "receivedAt": "2027-05-03 10:24",
+     "place": "Studio de Nino",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p10_d1",
+     "takenAt": "2027-06-08 10:52",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Le reçu de la banque.",
+     "details": "Plié en quatre.",
+     "style": "document",
+     "lines": [
+      "BANQUE DU SEMNOZ",
+      "Retrait au guichet",
+      "9 400,00 €",
+      "Mardi 8 juin 2027"
+     ],
+     "place": "Banque du Semnoz",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d2",
+     "takenAt": "2027-04-21 14:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une fiche plastifiée, en gros caractères.",
+     "details": "Une fiche pour ne pas oublier.",
+     "style": "document",
+     "lines": [
+      "TRANSFÉRER UN MESSAGE",
+      "1. Je reste appuyé",
+      "2. Je touche la flèche",
+      "3. Je choisis la personne",
+      "4. Je respire"
+     ],
+     "place": "Club Soleil d'Automne",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d3",
+     "takenAt": "2027-06-01 09:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "La liste des courses.",
+     "details": "Au dos d'une enveloppe.",
+     "style": "document",
+     "lines": [
+      "myrtilles",
+      "BEURRE (2)",
+      "biscottes",
+      "piles",
+      "myrtilles encore"
+     ],
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d4",
+     "takenAt": "2027-05-18 11:02",
+     "source": "received",
+     "scene": "document",
+     "caption": "Le programme du voyage à Venise.",
+     "details": "Une page, un dessin de gondole.",
+     "from": "marcel10",
+     "receivedAt": "2027-05-18 11:05",
+     "style": "document",
+     "lines": [
+      "VENISE — 3 au 6 juillet",
+      "Départ 5 h, parking du club",
+      "Un seul bagage",
+      "Prévoir un chapeau"
+     ],
+     "place": "Annecy",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p10_d5",
+     "takenAt": "2027-06-07 08:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la météo.",
+     "details": "Prise sans le faire exprès.",
+     "style": "screenshot",
+     "lines": [
+      "Annecy — samedi",
+      "27 °C, grand soleil",
+      "Vent faible",
+      "Lac : 21 °C"
+     ],
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d6",
+     "takenAt": "2027-05-12 19:03",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : l'écran d'accueil.",
+     "details": "La quatrième de la journée.",
+     "style": "screenshot",
+     "lines": [
+      "19:03",
+      "Mercredi 12 mai",
+      "Volume : maximum"
+     ],
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d7",
+     "takenAt": "2027-06-07 09:15",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Capture : une annonce de voiture.",
+     "details": "Envoyée avec onze cœurs.",
+     "from": "nino",
+     "receivedAt": "2027-06-07 09:16",
+     "style": "screenshot",
+     "lines": [
+      "CITADINE ROUGE 2019",
+      "71 000 km",
+      "9 400 €",
+      "« Première main, sent un peu le chien »"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p10_d8",
+     "takenAt": "2027-05-25 10:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "L'ordonnance du médecin.",
+     "details": "Recopiée au feutre, plus gros.",
+     "style": "document",
+     "lines": [
+      "CŒUR : 1 le matin",
+      "TENSION : 1 le soir",
+      "Pas de sel",
+      "(un peu)"
+     ],
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d9",
+     "takenAt": "2027-05-08 17:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un score de belote.",
+     "details": "Deux colonnes, des ratures.",
+     "style": "document",
+     "lines": [
+      "NOUS 1 010",
+      "EUX 870",
+      "Josiane a regardé"
+     ],
+     "place": "Annecy",
+     "device": "Galaxy A16"
+    },
+    {
+     "id": "p10_d10",
+     "takenAt": "2027-05-19 17:20",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : le nom du groupe.",
+     "details": "Pour montrer à l'atelier.",
+     "style": "screenshot",
+     "lines": [
+      "NOUVEAU GROUPE",
+      "50 ans de F. 🤫",
+      "5 membres"
+     ],
+     "device": "Galaxy A16"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal10_club",
+     "start": "2027-06-10 14:00",
+     "end": "2027-06-10 16:00",
+     "title": "Atelier : mots de passe",
+     "location": "Club Soleil d'Automne",
+     "notes": "Emporter le téléphone CHARGÉ"
+    },
+    {
+     "id": "cal10_syl",
+     "start": "2027-06-12 17:00",
+     "title": "Sylvie (courses)"
+    },
+    {
+     "id": "cal10_nino",
+     "start": "2027-06-13 12:00",
+     "title": "Nino déjeune. Tarte. Voiture !!!",
+     "location": "À la maison"
+    },
+    {
+     "id": "cal10_belote",
+     "start": "2027-06-14 14:30",
+     "title": "Belote",
+     "location": "Club Soleil d'Automne"
+    },
+    {
+     "id": "cal10_venise",
+     "start": "2027-07-03 05:00",
+     "end": "2027-07-06 22:00",
+     "title": "Venise",
+     "notes": "Le chapeau de Josiane ne rentre pas dans le car"
+    },
+    {
+     "id": "cal10_cardio",
+     "start": "2027-06-22 09:45",
+     "title": "Docteur Chavanne (cœur)"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n10_code",
+     "title": "NE PAS OUBLIER",
+     "createdAt": "2027-02-10 10:10",
+     "modifiedAt": "2027-02-10 10:15",
+     "body": "Le code du téléphone, c'est l'année de Franck.\nBrigitte l'a aussi, si je me trompe."
+    },
+    {
+     "id": "n10_tarte",
+     "title": "Tarte de maman",
+     "createdAt": "2027-03-20 16:00",
+     "modifiedAt": "2027-06-05 15:30",
+     "body": "500 g de myrtilles\n180 g de beurre (le docteur croit 80)\nNe rien dire au docteur"
+    },
+    {
+     "id": "n10_voiture",
+     "title": "Voiture de Nino",
+     "createdAt": "2027-06-07 20:00",
+     "modifiedAt": "2027-06-08 12:02",
+     "body": "Dimanche, au dessert : poser l'enveloppe sous son assiette.\nIl va croire que c'est la note de téléphone."
+    },
+    {
+     "id": "n10_mots",
+     "title": "Mots de Nino",
+     "createdAt": "2027-05-04 09:00",
+     "modifiedAt": "2027-06-02 09:30",
+     "body": "« Je suis dead » : il va bien.\n« C'est mort » : il va bien aussi.\n« C'est grave » : il a mangé."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e10_relance",
+     "folder": "inbox",
+     "fromName": "Voyages Lémanic",
+     "fromAddress": "groupes@voyages-lemanic.fr",
+     "to": "monique.perrault@laposte.net",
+     "at": "2027-06-03 09:15",
+     "subject": "Venise : troisième relance",
+     "body": "Bonjour,\n\nL'acompte de votre club, 9 400 €, ne nous est jamais parvenu. Sans règlement avant le lundi 14 juin, nous annulons le voyage des 47 inscrits.\n\nCopie : la trésorière, la secrétaire."
+    },
+    {
+     "id": "e10_recu",
+     "folder": "inbox",
+     "fromName": "Voyages Lémanic",
+     "fromAddress": "groupes@voyages-lemanic.fr",
+     "to": "monique.perrault@laposte.net",
+     "at": "2027-06-12 17:35",
+     "subject": "Venise : acompte reçu",
+     "body": "Bonjour,\n\nNous avons bien reçu l'acompte du club : 9 400 €, en espèces, ce samedi à 16h50. Merci à votre trésorière d'être passée. Le voyage est confirmé !\n\nCopie : la trésorière, la secrétaire."
+    },
+    {
+     "id": "e10_comptes",
+     "folder": "inbox",
+     "fromName": "Brigitte Caillat",
+     "fromAddress": "b.caillat@soleil-automne.fr",
+     "to": "monique.perrault@laposte.net",
+     "at": "2027-05-14 21:40",
+     "subject": "Comptes du club",
+     "body": "Bonsoir Monique,\n\nPas la peine de relire les comptes ce mois-ci, tout est bon. Signez en bas, je m'occupe du reste.\n\nBrigitte, votre trésorière préférée"
+    },
+    {
+     "id": "e10_assurance",
+     "folder": "inbox",
+     "fromName": "Mutuelle des Alpages",
+     "fromAddress": "contact@mutuelle-alpages.fr",
+     "to": "monique.perrault@laposte.net",
+     "at": "2027-05-27 08:00",
+     "subject": "Votre carte 2027",
+     "body": "Madame,\n\nVotre nouvelle carte est arrivée. Elle est identique à l'ancienne."
+    },
+    {
+     "id": "e10_resto",
+     "folder": "inbox",
+     "fromName": "Franck Perrault",
+     "fromAddress": "franck@auchaudronbleu.fr",
+     "to": "monique.perrault@laposte.net",
+     "at": "2027-05-20 23:58",
+     "subject": "Le frigo",
+     "body": "Maman,\n\nLa banque dit non. Je trouve une solution. Ne t'inquiète pas, et ne m'envoie pas de gratin par le facteur.\n\nFranck"
+    },
+    {
+     "id": "e10_out",
+     "folder": "sent",
+     "fromName": "Monique Perrault",
+     "fromAddress": "monique.perrault@laposte.net",
+     "to": "contact@citadine-occasion.fr",
+     "at": "2027-06-08 14:10",
+     "subject": "La voiture rouge",
+     "body": "Bonjour Monsieur,\n\nJe prends la voiture rouge. Je paierai en billets, lundi. Est-ce que le chien est compris ?\n\nMme Perrault"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b10_01",
+     "at": "2027-05-04 09:05",
+     "kind": "search",
+     "text": "je suis dead sens"
+    },
+    {
+     "id": "b10_02",
+     "at": "2027-05-24 19:30",
+     "kind": "search",
+     "text": "combien donner au monsieur des ballons"
+    },
+    {
+     "id": "b10_03",
+     "at": "2027-06-01 11:00",
+     "kind": "search",
+     "text": "josiane pieds secs crème"
+    },
+    {
+     "id": "b10_04",
+     "at": "2027-06-05 22:10",
+     "kind": "search",
+     "text": "trop de myrtilles danger"
+    },
+    {
+     "id": "b10_05",
+     "at": "2027-06-07 10:12",
+     "kind": "search",
+     "text": "citadine rouge occasion avis"
+    },
+    {
+     "id": "b10_06",
+     "at": "2027-06-08 21:00",
+     "kind": "search",
+     "text": "offrir un parapluie malheur"
+    },
+    {
+     "id": "b10_07",
+     "at": "2027-06-09 18:50",
+     "kind": "search",
+     "text": "faux plombier comment reconnaître"
+    },
+    {
+     "id": "b10_08",
+     "at": "2027-06-12 14:20",
+     "kind": "search",
+     "text": "hôpital annecy urgences numéro"
+    },
+    {
+     "id": "b10_09",
+     "at": "2027-06-11 09:20",
+     "kind": "search",
+     "text": "venise gondole mal de mer"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv10_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Nino 🐣",
+     "body": "elle dort. l'infirmière dit que c'est bien. je lui ai promis de plus jamais dire « c'est grave »",
+     "level": "normal",
+     "conversation": "c10_nino",
+     "message": {
+      "id": "m_lv10_1",
+      "from": "nino",
+      "at": "2027-06-13 10:20",
+      "text": "elle dort. l'infirmière dit que c'est bien. je lui ai promis de plus jamais dire « c'est grave »"
+     },
+     "opens": "message:m_lv10_1"
+    },
+    {
+     "id": "lv10_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Josiane Tissot",
+     "level": "normal",
+     "call": {
+      "id": "k_lv10_2",
+      "contact": "josiane",
+      "direction": "missed",
+      "at": "2027-06-13 10:21",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv10_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv10_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Ludo Zanetti",
+     "body": "",
+     "level": "normal",
+     "conversation": "c10_ludo",
+     "from": "ludo",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv10_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Franck Perrault",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c10_franck",
+     "deletesMessage": "m10_regret"
+    },
+    {
+     "id": "lv10_5",
+     "afterSeconds": 385,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marcel Duvernay",
+     "body": "L'agence m'a félicité pour l'acompte. En billets, dans une enveloppe à fleurs. C'est nouveau, la banque fait des enveloppes à fleurs ?",
+     "level": "urgent",
+     "conversation": "c10_club",
+     "message": {
+      "id": "m_lv10_5",
+      "from": "marcel10",
+      "at": "2027-06-13 10:26",
+      "text": "L'agence m'a félicité pour l'acompte. En billets, dans une enveloppe à fleurs. C'est nouveau, la banque fait des enveloppes à fleurs ?"
+     },
+     "opens": "message:m_lv10_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_franck",
+   "contact": "franck",
+   "role": "Fils de Monique, restaurateur",
+   "age": 50,
+   "address": "Annecy",
+   "statement": "« Je lui ai demandé de me prêter cet argent, oui. Elle a dit non. Samedi, j'avais 74 couverts et plus de plongeur. »",
+   "verdict": "Franck Perrault avait un frigo mort et une grande gueule. Mais il n'a jamais reçu le vocal des ballons : la surprise, c'était pour lui.",
+   "alibi": "Il n'était pas dans le groupe des 50 ans. Le morceau « dis rien à papa » lui a toujours échappé.",
+   "alibiEvidence": "e10_surprise",
+   "trap": "« Tu regretteras de pas l'avoir donné à la bonne personne. » Quatre jours plus tard, l'argent partait."
+  },
+  {
+   "id": "s_sylvie",
+   "contact": "sylvie",
+   "role": "Fille de Monique, infirmière scolaire",
+   "age": 47,
+   "address": "Annecy-le-Vieux",
+   "statement": "« La voiture, je l'ai mal prise. Mais je fais les courses de maman tous les samedis. Demandez-lui qui achète ses biscottes. »",
+   "verdict": "Sylvie Perrault en avait gros sur le cœur, et depuis longtemps. Mais elle n'a jamais entendu le vocal de la tarte : elle voulait l'écouter dimanche.",
+   "alibi": "Le 7 juin, elle demande encore à écouter ce vocal. Monique ne l'a envoyé qu'une fois, la veille.",
+   "alibiEvidence": "e10_ecouter",
+   "trap": "« Un jour il va t'arriver un truc et tu comprendras. »"
+  },
+  {
+   "id": "s_ludo",
+   "contact": "ludo",
+   "role": "Ami de Nino, imitateur du dimanche",
+   "age": 20,
+   "address": "Annecy",
+   "statement": "« J'imite Nino, d'accord, j'imite tout le monde. Mais j'étais avec lui sur l'eau. C'est moi qui pédalais. »",
+   "verdict": "Ludo Zanetti imite très bien Nino. Mais ce vocal n'est pas une imitation. Et il n'était pas dans le groupe de la famille : la raclette, il l'a ratée.",
+   "alibi": "À 14h01, il est au milieu du lac, les deux mains sur le guidon.",
+   "alibiEvidence": "e10_lac",
+   "trap": "« Je fais Nino au téléphone, sa propre prof y a cru. »"
+  },
+  {
+   "id": "s_brigitte",
+   "contact": "brigitte",
+   "role": "Trésorière du club, anime les ateliers",
+   "age": 61,
+   "address": "Annecy",
+   "statement": "« Monique est ma meilleure élève. Samedi, j'étais au local, comme toujours, avec mes comptes. Je n'ai vu personne. »",
+   "verdict": "Brigitte Caillat n'a imité personne. Elle a pris trois vocaux d'un garçon qui aime sa grand-mère, et elle a coupé où il fallait."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e10_colle",
+   "title": "Trois vocaux dans un seul",
+   "importance": "key",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "message:m10_faux",
+    "message:m10_v1",
+    "message:m10_v2",
+    "message:m10_v3"
+   ],
+   "meaning": "« C'est grave » vient de la tarte, « j'ai eu un accident » de la raclette, « dis rien à papa » des ballons. Il fallait avoir les trois."
+  },
+  {
+   "id": "e10_transfert",
+   "title": "« Je l'ai fait toute seule »",
+   "importance": "key",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "message:m10_transfert"
+   ],
+   "meaning": "Le vocal de la tarte n'est sorti du téléphone de Monique qu'une fois. Vers Brigitte."
+  },
+  {
+   "id": "e10_atelier",
+   "title": "Couper et coller un son",
+   "importance": "key",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "photoInfo:p10_atelier"
+   ],
+   "meaning": "Neuf jours avant, Brigitte apprenait à toute une classe comment recoller des morceaux de voix."
+  },
+  {
+   "id": "e10_acompte",
+   "title": "9 400 euros, en espèces",
+   "importance": "key",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "mail:e10_relance",
+    "mail:e10_recu"
+   ],
+   "meaning": "Il manquait 9 400 euros au club. Deux heures après le coursier, sa trésorière les pose sur le comptoir de l'agence."
+  },
+  {
+   "id": "e10_colis",
+   "title": "12 passage des Clercs",
+   "importance": "key",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "message:m10_colis",
+    "message:m10_local"
+   ],
+   "meaning": "Le coursier a livré au local du club, un samedi, jour où une seule personne s'y trouve."
+  },
+  {
+   "id": "e10_groupes",
+   "title": "« Je me fais toute petite »",
+   "importance": "supporting",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "message:m10_bri_famille",
+    "message:m10_bri_surprise"
+   ],
+   "meaning": "Elle a créé les deux groupes, et personne n'a osé l'enlever. Elle recevait tout."
+  },
+  {
+   "id": "e10_signe",
+   "title": "« Pas la peine de relire »",
+   "importance": "supporting",
+   "suspects": [
+    "s_brigitte"
+   ],
+   "refs": [
+    "mail:e10_comptes",
+    "message:m10_banque"
+   ],
+   "meaning": "Elle demandait à Monique de signer sans regarder. Le trou était dans ces pages-là.",
+   "anyOf": true
+  },
+  {
+   "id": "e10_surprise",
+   "title": "Franck n'est pas dans ce groupe",
+   "importance": "supporting",
+   "suspects": [
+    "s_franck"
+   ],
+   "refs": [
+    "message:m10_sans_franck"
+   ],
+   "meaning": "La fête était pour lui. Il n'a jamais reçu le vocal des ballons."
+  },
+  {
+   "id": "e10_ecouter",
+   "title": "« Tu me le fais écouter dimanche ? »",
+   "importance": "supporting",
+   "suspects": [
+    "s_sylvie"
+   ],
+   "refs": [
+    "message:m10_syl_ecoute",
+    "message:m10_syl_seule"
+   ],
+   "meaning": "Sylvie n'avait pas le vocal de la tarte. Elle attendait dimanche.",
+   "anyOf": true
+  },
+  {
+   "id": "e10_lac",
+   "title": "Douze mètres en quarante minutes",
+   "importance": "supporting",
+   "suspects": [
+    "s_ludo"
+   ],
+   "refs": [
+    "photo:p10_pedalo",
+    "photoInfo:p10_pedalo",
+    "message:m10_pedalo"
+   ],
+   "meaning": "Ludo pédalait à côté de Nino. Et il n'a jamais été dans le groupe de la famille.",
+   "anyOf": true
+  },
+  {
+   "id": "f10_franck",
+   "title": "Un frigo à 6 200 euros",
+   "importance": "falseLead",
+   "suspects": [
+    "s_franck"
+   ],
+   "refs": [
+    "message:m10_tiroir",
+    "message:m10_regret",
+    "mail:e10_resto"
+   ],
+   "meaning": "Il était à bout, et il l'a mal dit. Il s'est excusé le lendemain matin.",
+   "anyOf": true
+  },
+  {
+   "id": "f10_sylvie",
+   "title": "Le parapluie",
+   "importance": "falseLead",
+   "suspects": [
+    "s_sylvie"
+   ],
+   "refs": [
+    "message:m10_parapluie",
+    "message:m10_compris"
+   ],
+   "meaning": "Une vieille blessure. Elle a crié, puis elle a acheté les biscottes.",
+   "anyOf": true
+  },
+  {
+   "id": "f10_ludo",
+   "title": "« Je fais Nino au téléphone »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_ludo"
+   ],
+   "refs": [
+    "message:m10_imite",
+    "message:m10_600"
+   ],
+   "meaning": "Il l'imite pour rire. Et les 600 euros, Nino les lui a rendus en pédalo.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Lisez le vocal de 14h06 mot par mot. Puis ouvrez les autres vocaux de Nino : la tarte, la raclette, les ballons.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Chaque vocal a été reçu par des gens différents. Faites la liste, et gardez ceux qui ont reçu les trois.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Une seule personne a tout reçu. Regardez où le coursier est allé, et qui devait exactement cette somme avant lundi.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e10_colle",
+  "e10_transfert",
+  "e10_atelier",
+  "e10_acompte",
+  "e10_colis"
+ ],
+ "solution": {
+  "culprit": "s_brigitte",
+  "headline": "Brigitte Caillat a volé 9 400 euros avec des mots gentils.",
+  "summary": "Trois vocaux affectueux, coupés, recollés. Une seule personne les avait tous reçus : celle qui avait installé le téléphone.",
+  "reveal": [
+   {
+    "at": "2027-05-02 20:47",
+    "text": "« J'ai eu un accident. De raclette. »",
+    "evidence": "e10_colle"
+   },
+   {
+    "at": "2027-05-24 19:05",
+    "text": "« Dis rien à papa. » Franck n'est pas dans le groupe",
+    "evidence": "e10_surprise"
+   },
+   {
+    "at": "2027-06-03 09:15",
+    "text": "L'agence réclame 9 400 euros au club",
+    "evidence": "e10_acompte"
+   },
+   {
+    "at": "2027-06-03 14:00",
+    "text": "Atelier du jeudi : couper et coller un son",
+    "evidence": "e10_atelier"
+   },
+   {
+    "at": "2027-06-06 10:15",
+    "text": "Monique transfère le vocal de la tarte, une seule fois",
+    "evidence": "e10_transfert"
+   },
+   {
+    "at": "2027-06-12 14:06",
+    "text": "Le faux vocal arrive",
+    "evidence": "e10_colle"
+   },
+   {
+    "at": "2027-06-12 14:58",
+    "text": "L'enveloppe est livrée passage des Clercs",
+    "evidence": "e10_colis"
+   },
+   {
+    "at": "2027-06-12 17:35",
+    "text": "L'agence remercie la trésorière",
+    "evidence": "e10_acompte"
+   }
+  ],
+  "story": [
+   "Depuis un an, Brigitte Caillat se servait un peu dans la caisse du club. Dix euros, puis cent. En juin, il manquait l'acompte de Venise, et 47 personnes avaient acheté un chapeau.",
+   "Le 6 juin, Monique lui transfère un vocal de Nino. Elle est fière, c'est la première fois qu'elle y arrive toute seule. Le 8, elle lui dit la somme exacte.",
+   "Brigitte a déjà les autres vocaux : c'est elle qui a créé les groupes, et personne n'a osé l'enlever. Elle coupe, elle recolle. Elle l'avait appris à dix personnes le jeudi d'avant.",
+   "Le coursier lui apporte l'enveloppe au local. Elle a donné le numéro de Monique pour la course, par habitude. Le reçu est arrivé dans le mauvais téléphone.",
+   "Elle pensait que Monique perdrait de l'argent, pas connaissance. Le soir même, elle lui gardait sa place dans le car.",
+   "Monique est rentrée chez elle le mercredi. Elle garde tous les vocaux de Nino. Elle a juste demandé qu'il en refasse un, un vrai, avec un mot de passe : « myrtille »."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_franck",
+   "opening": {
+    "gesture": "Il a encore son tablier sous sa veste.",
+    "text": "J'ai fermé le restaurant. Première fois en onze ans. Dites-moi ce que vous voulez savoir, je retourne la voir après."
+   },
+   "statements": [
+    {
+     "id": "s_franck_1",
+     "statement": {
+      "gesture": "Il tire sur la ficelle du tablier.",
+      "text": "L'argent de ma mère, je m'en suis jamais mêlé. C'est son argent, elle en fait ce qu'elle veut."
+     },
+     "pieces": [
+      "message:m10_tiroir",
+      "message:m10_regret",
+      "mail:e10_resto",
+      "call:k10_09"
+     ],
+     "reaction": {
+      "gesture": "Il s'assoit lourdement.",
+      "text": "Je lui ai demandé, et je lui ai parlé comme un sale gosse. J'ai relu ce message cent fois, cette nuit. Je voulais pas dire ça."
+     },
+     "otherwise": {
+      "gesture": "Il secoue la tête.",
+      "text": "Je m'en suis pas mêlé, je vous dis."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses mains.",
+      "text": "Elle m'aurait donné sa maison si j'avais demandé un samedi."
+     }
+    },
+    {
+     "id": "s_franck_2",
+     "statement": {
+      "gesture": "Il fronce les sourcils.",
+      "text": "« Dis rien à papa. » Il a dit ça, mon fils ? Quand ? J'ai jamais entendu ça de ma vie."
+     },
+     "pieces": [
+      "message:m10_sans_franck",
+      "message:m10_v2",
+      "message:m10_bri_surprise",
+      "photo:p10_anniv",
+      "photoInfo:p10_anniv",
+      "photo:p10_d10"
+     ],
+     "reaction": {
+      "gesture": "Il se frotte les yeux avec sa manche.",
+      "text": "C'était pour mes ballons. Pour ma surprise. Ils ont pris ça, et ils l'ont mis là-dedans… Il faut être quoi, pour faire ça ?"
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Jamais entendu. On me dit rien, dans cette famille."
+     },
+     "unchallenged": {
+      "gesture": "Il refait le nœud du tablier.",
+      "text": "Faut croire qu'on me cache des choses."
+     }
+    },
+    {
+     "id": "s_franck_3",
+     "statement": {
+      "gesture": "Il tape du doigt sur la table.",
+      "text": "C'est ce Ludo. Il fait mon fils mieux que mon fils. Vous l'avez entendu ?"
+     },
+     "pieces": [
+      "message:m10_faux",
+      "message:m10_v1",
+      "message:m10_v3",
+      "message:m10_transfert",
+      "message:m10_imite",
+      "photo:p10_atelier",
+      "photoInfo:p10_atelier",
+      "message:m10_bri_famille",
+      "message:m10_enlever"
+     ],
+     "reaction": {
+      "gesture": "Son doigt s'arrête.",
+      "text": "« J'ai eu un accident. » La raclette… C'est sa vraie voix. Personne l'imite, là. Quelqu'un l'a gardée."
+     },
+     "otherwise": {
+      "gesture": "Il insiste.",
+      "text": "Un gamin qui fait des voix. Cherchez pas plus loin."
+     },
+     "unchallenged": {
+      "gesture": "Il soupire.",
+      "text": "Il m'a fait, moi, à mon anniversaire. J'ai rien reconnu."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève.",
+    "text": "Je connais un avocat. Il me doit deux couscous et une blanquette. Je l'appelle."
+   },
+   "closing": {
+    "gesture": "Il s'arrête à la porte.",
+    "text": "Elle voulait qu'on mange tous ensemble, dimanche. Je vais lui faire le gratin. À l'hôpital, tant pis."
+   },
+   "afterwards": {
+    "full": "Franck Perrault a reconnu chaque mot de ses messages. Il a rouvert le restaurant le jeudi, avec un nouveau plat : le gratin de Monique.",
+    "partial": "Franck Perrault a fini par parler du frigo. Pour le reste, il a demandé qu'on arrête de lui cacher des choses.",
+    "silent": "Franck Perrault n'a plus rien dit. Il a laissé son tablier plié sur la chaise."
+   }
+  },
+  {
+   "suspect": "s_sylvie",
+   "opening": {
+    "gesture": "Elle pose un sac de courses à ses pieds.",
+    "text": "Je n'ai pas lâché ce sac depuis hier. Il y a ses biscottes dedans. Allez-y, je vous écoute."
+   },
+   "statements": [
+    {
+     "id": "s_sylvie_1",
+     "statement": {
+      "gesture": "Elle lisse le sac du plat de la main.",
+      "text": "Cette voiture, je trouvais ça très bien. Nino la mérite. Je n'ai rien dit contre."
+     },
+     "pieces": [
+      "message:m10_parapluie",
+      "message:m10_compris",
+      "browser:b10_06"
+     ],
+     "reaction": {
+      "gesture": "Elle remonte le sac sur ses genoux.",
+      "text": "J'ai écrit une horreur. « Il va t'arriver un truc. » Quatre jours après, je montais l'escalier derrière les pompiers."
+     },
+     "otherwise": {
+      "gesture": "Elle redresse le dos.",
+      "text": "Pas un mot. J'étais contente pour lui."
+     },
+     "unchallenged": {
+      "gesture": "Elle sourit à moitié.",
+      "text": "Il pleut souvent, à Annecy. Un parapluie, ça sert."
+     }
+    },
+    {
+     "id": "s_sylvie_2",
+     "statement": {
+      "gesture": "Elle croise les bras.",
+      "text": "Moi, dans cette famille, je suis toujours la dernière au courant. Même pour une tarte."
+     },
+     "pieces": [
+      "message:m10_syl_ecoute",
+      "message:m10_syl_seule",
+      "message:m10_v3",
+      "message:m10_transfert",
+      "note:n10_mots",
+      "photo:p10_tarte"
+     ],
+     "reaction": {
+      "gesture": "Elle relève la tête.",
+      "text": "Je devais l'écouter aujourd'hui, ce vocal ! Maman ne savait pas le renvoyer. Elle l'avait fait une fois. Une seule. À qui ?"
+     },
+     "otherwise": {
+      "gesture": "Elle souffle par le nez.",
+      "text": "La dernière. Demandez à Franck."
+     },
+     "unchallenged": {
+      "gesture": "Elle range une mèche.",
+      "text": "Six parts, il en a mangé. Moi, j'ai eu le moule à laver."
+     }
+    },
+    {
+     "id": "s_sylvie_3",
+     "statement": {
+      "gesture": "Elle hausse le ton.",
+      "text": "Des escrocs, il y en a partout. Un inconnu qui appelle au hasard. Ça arrive tous les jours, à l'école on fait même une affiche."
+     },
+     "pieces": [
+      "message:m10_faux",
+      "message:m10_v1",
+      "message:m10_v2",
+      "message:m10_bri_famille",
+      "message:m10_bri_surprise",
+      "message:m10_enlever",
+      "message:m10_local",
+      "message:m10_colis",
+      "photo:p10_atelier",
+      "photoInfo:p10_atelier"
+     ],
+     "reaction": {
+      "gesture": "Elle se tait, puis elle compte sur ses doigts.",
+      "text": "La raclette, c'était le groupe de famille. Les ballons, c'était l'autre groupe. Un inconnu n'est pas dans nos groupes. Alors qui y est ?"
+     },
+     "otherwise": {
+      "gesture": "Elle montre la porte.",
+      "text": "N'importe qui, je vous dis. Des gens sans cœur."
+     },
+     "unchallenged": {
+      "gesture": "Elle baisse les yeux.",
+      "text": "Je lui avais dit de ne pas répondre aux inconnus."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle ramasse son sac.",
+    "text": "Je vais prendre quelqu'un pour m'aider. Pour une fois que c'est moi qu'on aide."
+   },
+   "closing": {
+    "gesture": "Elle s'arrête, le sac contre elle.",
+    "text": "Le parapluie, je l'ai toujours. Il est rouge. Il est magnifique, en vrai."
+   },
+   "afterwards": {
+    "full": "Sylvie Perrault a tout relu à voix haute, sans se chercher d'excuse. Monique lui a offert un deuxième parapluie. Elles en ont ri.",
+    "partial": "Sylvie Perrault a reconnu sa colère. Elle est repartie avant la fin, l'heure des visites commençait.",
+    "silent": "Sylvie Perrault n'a plus répondu. Elle a oublié les biscottes sur la table."
+   }
+  },
+  {
+   "suspect": "s_ludo",
+   "opening": {
+    "gesture": "Il a le nez brûlé par le soleil et un gilet de sauvetage à la main.",
+    "text": "Je l'ai gardé sur moi, je sais pas pourquoi. Elle nous avait dit d'en mettre un. Elle va s'en sortir ?"
+   },
+   "statements": [
+    {
+     "id": "s_ludo_1",
+     "statement": {
+      "gesture": "Il pose le gilet sur la table.",
+      "text": "Avec sa grand-mère, on parle surtout de bouffe. J'ai jamais rien demandé, moi. Jamais d'argent."
+     },
+     "pieces": [
+      "message:m10_imite",
+      "message:m10_600"
+     ],
+     "reaction": {
+      "gesture": "Il rougit sous le coup de soleil.",
+      "text": "Les 600 balles, c'était une blague. À moitié. Il me les a rendues sur le pédalo, en billets mouillés. Je les fais sécher."
+     },
+     "otherwise": {
+      "gesture": "Il lève les deux mains.",
+      "text": "Juste de la bouffe. Elle me fait des doggy bags."
+     },
+     "unchallenged": {
+      "gesture": "Il sourit un peu.",
+      "text": "Son gratin, je pourrais l'imiter aussi."
+     }
+    },
+    {
+     "id": "s_ludo_2",
+     "statement": {
+      "gesture": "Il se tord les doigts.",
+      "text": "Samedi à deux heures ? Je dormais, je crois. Non, attendez. Je sais plus. Le stress, là."
+     },
+     "pieces": [
+      "photo:p10_pedalo",
+      "photoInfo:p10_pedalo",
+      "message:m10_pedalo",
+      "track:t10_me",
+      "call:k10_vrai"
+     ],
+     "reaction": {
+      "gesture": "Il se redresse d'un coup.",
+      "text": "Mais oui ! Le pédalo ! Douze mètres en quarante minutes. J'ai encore les cuisses en feu. Regardez la photo, regardez mes mains."
+     },
+     "otherwise": {
+      "gesture": "Il se gratte la tête.",
+      "text": "Je vous jure, je sais plus."
+     },
+     "unchallenged": {
+      "gesture": "Il joue avec la boucle du gilet.",
+      "text": "Le samedi, normalement, je me lève à trois heures."
+     }
+    },
+    {
+     "id": "s_ludo_3",
+     "statement": {
+      "gesture": "Il parle tout bas.",
+      "text": "Tout le monde me regarde, au quartier. Ils disent que c'est moi qui ai fait la voix. J'ai arrêté les imitations."
+     },
+     "pieces": [
+      "message:m10_faux",
+      "message:m10_v1",
+      "message:m10_v2",
+      "message:m10_v3",
+      "message:m10_transfert",
+      "photo:p10_atelier",
+      "photoInfo:p10_atelier",
+      "message:m10_bri_famille",
+      "message:m10_bri_surprise"
+     ],
+     "reaction": {
+      "gesture": "Il écoute, les yeux fermés, puis il lève un doigt.",
+      "text": "Là, il respire pas entre les phrases. Nino respire tout le temps. C'est lui, mais en morceaux. Moi je sais pas faire ça, découper quelqu'un."
+     },
+     "otherwise": {
+      "gesture": "Il baisse la tête.",
+      "text": "Voilà. Vous aussi, vous le pensez."
+     },
+     "unchallenged": {
+      "gesture": "Il pousse le gilet du bout du doigt.",
+      "text": "Je faisais bien le facteur, aussi. C'est fini."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève, tout pâle.",
+    "text": "Il faut un avocat pour de vrai, là ? Je peux appeler ma mère d'abord ?"
+   },
+   "closing": {
+    "gesture": "Il reprend le gilet, hésite, le laisse.",
+    "text": "Donnez-le-lui. Dites-lui que Ludo en a mis un."
+   },
+   "afterwards": {
+    "full": "Ludo Zanetti a fini par faire rire tout le couloir de l'hôpital, avec la voix du médecin. Monique a demandé un rappel.",
+    "partial": "Ludo Zanetti a parlé du pédalo pendant vingt minutes. Des 600 euros, beaucoup moins.",
+    "silent": "Ludo Zanetti s'est tu. C'était la première fois, a dit Nino."
+   }
+  },
+  {
+   "suspect": "s_brigitte",
+   "opening": {
+    "gesture": "Elle sort un mouchoir brodé, et le pose devant elle.",
+    "text": "Monique, je lui ai tout appris. Le point, la virgule, les petits cœurs. Alors vous pensez si je veux vous aider."
+   },
+   "statements": [
+    {
+     "id": "s_brigitte_1",
+     "statement": {
+      "gesture": "Elle penche la tête.",
+      "text": "Les histoires de la famille, je n'y mets pas le nez. Je règle le volume, et je m'en vais."
+     },
+     "pieces": [
+      "message:m10_transfert",
+      "message:m10_v3",
+      "message:m10_bri_famille",
+      "message:m10_bri_surprise",
+      "message:m10_enlever"
+     ],
+     "reaction": {
+      "gesture": "Elle déplie le mouchoir.",
+      "text": "Elle me l'a envoyé elle-même, ce vocal. Elle était si contente. Je ne l'ai pas demandé. On m'envoie tout, vous savez. Tout le monde m'envoie tout."
+     },
+     "otherwise": {
+      "gesture": "Elle sourit gentiment.",
+      "text": "Le volume, et les gros boutons. Rien d'autre."
+     },
+     "unchallenged": {
+      "gesture": "Elle replie un coin du mouchoir.",
+      "text": "C'est une belle famille. Bruyante, mais belle."
+     }
+    },
+    {
+     "id": "s_brigitte_2",
+     "statement": {
+      "gesture": "Elle ouvre de grands yeux.",
+      "text": "Fabriquer une voix ? Mon Dieu. Il faut des ordinateurs, des ingénieurs. Moi, j'apprends aux gens à dire bonjour."
+     },
+     "pieces": [
+      "photo:p10_atelier",
+      "photoInfo:p10_atelier",
+      "message:m10_faux",
+      "message:m10_v1",
+      "message:m10_v2",
+      "photo:p10_d2"
+     ],
+     "reaction": {
+      "gesture": "Elle pose un doigt sur l'affiche, puis le retire.",
+      "text": "C'était pour les diaporamas. Des oiseaux, un peu de musique. Une fois qu'on sait couper, on coupe… On coupe ce qu'on veut."
+     },
+     "otherwise": {
+      "gesture": "Elle a un petit rire.",
+      "text": "Des ingénieurs, vraiment. C'est effrayant, ce monde."
+     },
+     "unchallenged": {
+      "gesture": "Elle s'évente avec le mouchoir.",
+      "text": "Il fait chaud, chez vous."
+     }
+    },
+    {
+     "id": "s_brigitte_3",
+     "statement": {
+      "gesture": "Elle range son mouchoir dans sa manche.",
+      "text": "Samedi, j'étais au local. Seule, avec ma calculette. Personne n'est venu, et les comptes sont justes."
+     },
+     "pieces": [
+      "mail:e10_relance",
+      "mail:e10_recu",
+      "message:m10_marcel",
+      "message:m10_banque",
+      "mail:e10_comptes",
+      "message:m10_colis",
+      "message:m10_local"
+     ],
+     "reaction": {
+      "gesture": "Le mouchoir retombe, elle ne le ramasse pas.",
+      "text": "Quarante-sept personnes avaient préparé leur valise. Je ne pouvais pas leur dire. Vous ne savez pas ce que c'est, d'être celle à qui on fait confiance."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête, patiente.",
+      "text": "Ils sont justes. Monique a signé, d'ailleurs."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde sa montre.",
+      "text": "Le lundi, c'est belote. Je fais le café."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève en s'appuyant sur la table.",
+    "text": "Je ne me sens pas très bien. Je vais demander à quelqu'un de parler pour moi."
+   },
+   "closing": {
+    "gesture": "Elle se retourne sur le seuil.",
+    "text": "Son téléphone, chargez-le la nuit, pas le jour. Elle oublie toujours."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Brigitte a tout reconnu, et montré ses découpes, une par une. Elle les avait gardées, bien rangées, avec des noms de fleurs.",
+    "partial": "Après le verdict, Brigitte a reconnu le trou dans la caisse. Pour la voix, elle dit que « le téléphone a dû faire ça tout seul ».",
+    "silent": "Brigitte n'a rien dit. Elle a seulement demandé qui ferait le café, lundi."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Nino Perrault",
+    "text": "Elle a gardé le faux vocal. Elle dit que même en morceaux, c'est moi."
+   },
+   {
+    "kind": "press",
+    "from": "Les Nouvelles du Lac",
+    "title": "Annecy : la trésorière du club volait ses adhérents",
+    "text": "L'argent a été rendu à sa propriétaire, avec l'enveloppe à fleurs. Le club cherche un trésorier « qui ne sait pas couper »."
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Duvernay",
+    "text": "Venise est maintenue. L'agence a eu pitié. Josiane a changé de chapeau, il est plus grand."
+   },
+   {
+    "kind": "message",
+    "from": "Monique Perrault",
+    "text": "Bonjour. J'ai eu la voiture. Nino conduit. Priez pour nous. Point."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Les Nouvelles du Lac",
+    "title": "Faux vocal d'Annecy : la suspecte se tait",
+    "text": "Elle n'a répondu à aucune question. Dans son ordinateur, quarante-deux petits fichiers portent des noms de fleurs."
+   },
+   {
+    "kind": "message",
+    "from": "Josiane Tissot",
+    "text": "Le café était mauvais lundi. Personne n'a rien dit. On a tous pensé pareil."
+   },
+   {
+    "kind": "message",
+    "from": "Nino Perrault",
+    "text": "Mamie veut lui écrire. Elle met vingt minutes par phrase. Ça va être une longue lettre."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Les Nouvelles du Lac",
+    "title": "Faux vocal : la personne interrogée est ressortie libre",
+    "text": "La famille demande que l'on cherche « plus près, et plus gentil »."
+   },
+   {
+    "kind": "message",
+    "from": "Nino Perrault",
+    "text": "C'était pas la bonne personne. Et l'autre a toujours ma voix dans son téléphone."
+   },
+   {
+    "kind": "message",
+    "from": "Huguette Perrin",
+    "text": "Monique ne répond plus au téléphone. Elle dit qu'elle ne reconnaît plus personne."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Commissariat d'Annecy",
+    "text": "On vous a gardé le téléphone au chaud. Il reste un vocal que personne n'a su expliquer."
+   },
+   {
+    "kind": "message",
+    "from": "Nino Perrault",
+    "text": "Elle demande si j'ai mangé. Toutes les heures. J'ai pris quatre kilos en une nuit."
+   },
+   {
+    "kind": "press",
+    "from": "Les Nouvelles du Lac",
+    "title": "« C'était sa voix » : le mystère du quai des Tilleuls",
+    "text": "Une grand-mère, un vocal, 9 400 euros. Et un garçon qui n'a rien dit."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 8,
+   "audio": "end_010_ok",
+   "text": "C'est Lacaze. Elle est rentrée chez elle. Elle a exigé de payer le taxi en tarte. J'ai pris deux parts."
+  },
+  "lacazeFailed": {
+   "seconds": 8,
+   "audio": "end_010_ko",
+   "text": "C'est Lacaze. On a une voix, et toujours pas de main. Le petit me demande des nouvelles. On réécoute tout ?"
+  }
+ }
+}
