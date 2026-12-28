@@ -18,3 +18,5 @@ Après 10 jours : comparer les types et les accroches (chiffres de `etat`), adap
 **« 31_appel » (« Ne décroche pas », 33 s)** : `dire7.py` + `appel.py`, images réelles du jeu, publiée sur TikTok le 27/12 à 11 h 56.
 
 **« 32_telephone » (« Ce téléphone, c'est pas le mien », 21,6 s)** : homme créé par IA (`homme3/` : image de départ puis une seule prise parlée), montage `film_h3.py`. Envoyée sur TikTok le 27/12 à la demande de l'utilisateur, qui la met en pub lui-même. La prise est en 480p agrandie : le solde fal.ai était vide et l'utilisateur a jugé l'image suffisante.
+
+**« 33_mains » (« Attends, regarde ce message », 26,3 s, 28/12)** : filmée du point de vue du joueur, dans sa cuisine. Dossier `mains/` : photos créées par IA (`s1` à `s4`, 1,02 $ d'images OpenAI), découpées en couches (pièce, téléphone et main gauche, main droite) ; mouvement, incrustation du vrai jeu et reflets calculés par `scene.py` ; voix `voix.py` puis `voix2.py` (1 398 crédits ElevenLabs) ; montage `rendu.py`. Pas encore publiée. Le doigt ne s'arrête jamais sur un portrait, sauf Karim quand il l'accuse.

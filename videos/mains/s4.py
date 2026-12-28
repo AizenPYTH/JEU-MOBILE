@@ -1,0 +1,2 @@
+import oai
+oai.gen("Reproduce this exact photo identically, at higher resolution: same right hand with extended index finger pointing up left, same position, same size in the frame, same skin with visible pores, fine hairs, knuckle creases and uneven short nail, same dark grey cotton hoodie sleeve going out of the frame at the right and bottom. Real unedited phone camera look, no retouching. The background stays perfectly flat uniform pure chroma green #00FF00 with clean sharp edges.",'main',refs=['armc.png'],n=1,size='2048x2048')
