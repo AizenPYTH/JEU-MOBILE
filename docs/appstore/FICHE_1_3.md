@@ -1,7 +1,7 @@
 # Textes de la fiche, français et anglais (écrits pour la 1.3, tenus à jour)
 
 **1.4.0** (accord du porteur de projet, 28 décembre 2026) : cinq enquêtes, #010 à #014, le bouton « Mise à jour disponible » et la page « Quoi de neuf ».
-Build : 1.4.0 (48.1), sortie automatique. Elle prend la place de la 1.3.1, retirée de la validation le 28/12/2026 si Apple n'a pas commencé à l'examiner. Les textes ci-dessous sont ceux de la 1.4.
+Build : 1.4.0 (48.1), envoyé à la validation le 28/12/2026, sortie automatique. Elle prend la place de la 1.3.1, retirée de la validation le même jour avant l'examen d'Apple. Les textes ci-dessous sont ceux de la 1.4.
 
 **La 1.3 remplace la 1.2 à la validation d'Apple** (décision du porteur de projet, 27 décembre 2026 : la 1.2, encore en attente, est retirée). Les joueurs
 passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique. En ligne depuis le 27/12/2026 (vers 18 h).
