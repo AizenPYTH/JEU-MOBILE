@@ -1735,6 +1735,7 @@ final class MainFlowTests: XCTestCase {
 
     /// Bureau → ALIBI → « Le dîner » → the phone → file a call → Carnet (« Contredit », no suspect
     /// to pick) → « Son alibi est-il fiable ? » → hold « Alibi contredit » → verification → report.
+    /// First of the series: a cold Mac can time out on this launch (« background assertion »); played alone, it tells.
     func testAlibiModeFirstCheck() {
         app.launch()
         let card = wait(element("mode.alibi"), 20, "Bureau (ALIBI)")
