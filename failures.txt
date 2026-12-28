@@ -1,0 +1,46 @@
+Test Case '-[ScreenshotUITests.MainFlowTests testNewsAfterAnUpdate]' passed (53.835 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer]' started.
+    t =     0.00s Start Test at 2026-12-28 18:42:02.057
+    t =     0.05s Set Up
+    t =     0.05s Open com.aizenpyth.screenshot
+    t =     0.05s     Launch com.aizenpyth.screenshot
+    t =     0.06s         Terminate com.aizenpyth.screenshot:66601
+2026-12-28 18:42:03.175 xcodebuild[16788:51319] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 18:42:03.175 xcodebuild[16788:51319] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.76s         Setting up automation session
+    t =     4.24s         Wait for com.aizenpyth.screenshot to idle
+    t =     6.12s Waiting 20.0s for "mode.investigations" Any to exist
+    t =     7.16s     Checking `Expect predicate `existsNoRetry == 1` for object "mode.investigations" Any`
+    t =     7.16s         Checking existence of `"mode.investigations" Any`
+    t =     7.34s         Capturing element debug description
+    t =     8.14s     Checking `Expect predicate `existsNoRetry == 1` for object "mode.investigations" Any`
+    t =     8.15s         Checking existence of `"mode.investigations" Any`
+    t =     8.89s Waiting 8.0s for Alert (First Match) to exist
+    t =     9.96s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =     9.96s         Checking existence of `Alert (First Match)`
+    t =    10.09s         Capturing element debug description
+    t =    10.91s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    10.92s         Checking existence of `Alert (First Match)`
+    t =    10.99s         Capturing element debug description
+    t =    11.91s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.91s         Checking existence of `Alert (First Match)`
+    t =    11.97s         Capturing element debug description
+    t =    12.90s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    12.91s         Checking existence of `Alert (First Match)`
+    t =    12.96s         Capturing element debug description
+    t =    13.96s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    13.96s         Checking existence of `Alert (First Match)`
+    t =    14.02s         Capturing element debug description
+    t =    14.96s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    14.96s         Checking existence of `Alert (First Match)`
+    t =    15.03s         Capturing element debug description
+    t =    15.96s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    15.96s         Checking existence of `Alert (First Match)`
+    t =    15.99s         Capturing element debug description
+    t =    16.90s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    16.90s         Checking existence of `Alert (First Match)`
+    t =    16.96s         Capturing element debug description
+    t =    16.96s     Checking existence of `Alert (First Match)`
+    t =    17.02s Collecting debug information to assist test failure triage
+    t =    17.02s     Requesting snapshot of accessibility hierarchy for app with pid 4180
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:1058: error: -[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer] : XCTAssertTrue failed - iOS demande l'autorisation dès la première

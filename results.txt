@@ -1,0 +1,11 @@
+objc[21025]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1067c0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1065dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone]' passed (1159.693 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testNewsAfterAnUpdate]' passed (53.835 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:1058: error: -[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer] : XCTAssertTrue failed - iOS demande l'autorisation dès la première entrée
+Test Case '-[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer]' failed (18.274 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryWithACaseAlreadySolved]' passed (103.256 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testVoiceMessageAndRelative]' passed (129.544 seconds).
+	 Executed 5 tests, with 1 failure (0 unexpected) in 1464.601 (1464.611) seconds
+	 Executed 5 tests, with 1 failure (0 unexpected) in 1464.601 (1464.612) seconds
+	 Executed 5 tests, with 1 failure (0 unexpected) in 1464.601 (1464.614) seconds
+commit 73a492dfc695fab3db2a0a7313ad1911e4a2c3db
