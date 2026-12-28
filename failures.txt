@@ -1,0 +1,46 @@
+    t =   436.99s Added attachment named 'B34-case_005-carte'
+    t =   437.01s Checking existence of `"banner.open" Button`
+    t =   437.66s Tap "phone.home" Any
+    t =   437.69s     Wait for com.aizenpyth.screenshot to idle
+    t =   437.85s     Find the "phone.home" Any
+    t =   438.07s     Check for interrupting elements affecting "phone.home" Button
+    t =   438.27s     Synthesize event
+    t =   438.61s     Wait for com.aizenpyth.screenshot to idle
+    t =   439.76s Waiting 5.0s for "app.photos" Any to exist
+    t =   440.81s     Checking `Expect predicate `existsNoRetry == 1` for object "app.photos" Any`
+    t =   440.81s         Checking existence of `"app.photos" Any`
+    t =   441.80s Tap "app.photos" Any
+    t =   441.80s     Wait for com.aizenpyth.screenshot to idle
+    t =   441.85s     Find the "app.photos" Any
+    t =   442.39s     Check for interrupting elements affecting "app.photos" Button
+    t =   442.67s     Synthesize event
+    t =   442.75s         Scroll element to visible
+    t =   442.77s         Find the "app.photos" Button
+    t =   443.30s         Computed hit point {-1, -1} after scrolling to visible
+    t =   443.76s     Wait for com.aizenpyth.screenshot to idle
+    t =   443.82s Waiting 8.0s for "app.title" Any to exist
+    t =   444.86s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   444.86s         Checking existence of `"app.title" Any`
+    t =   445.79s         Capturing element debug description
+    t =   445.88s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   445.88s         Checking existence of `"app.title" Any`
+    t =   446.99s         Capturing element debug description
+    t =   447.86s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   447.86s         Checking existence of `"app.title" Any`
+    t =   448.63s         Capturing element debug description
+    t =   448.82s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   448.82s         Checking existence of `"app.title" Any`
+    t =   449.64s         Capturing element debug description
+    t =   449.82s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   449.83s         Checking existence of `"app.title" Any`
+    t =   450.61s         Capturing element debug description
+    t =   450.82s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   450.83s         Checking existence of `"app.title" Any`
+    t =   451.80s         Capturing element debug description
+    t =   451.82s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =   451.83s         Checking existence of `"app.title" Any`
+    t =   452.13s         Capturing element debug description
+    t =   452.13s     Checking existence of `"app.title" Any`
+    t =   453.38s Collecting debug information to assist test failure triage
+    t =   453.38s     Requesting snapshot of accessibility hierarchy for app with pid 29397
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone] : XCTAssertTrue failed - Missing: Photos de case_005

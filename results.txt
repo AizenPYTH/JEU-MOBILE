@@ -1,0 +1,8 @@
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone] : XCTAssertTrue failed - Missing: Photos de case_005
+Test Case '-[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone]' failed (456.092 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testNewsAfterAnUpdate]' passed (66.926 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testUpdateAvailable]' passed (38.786 seconds).
+	 Executed 3 tests, with 1 failure (0 unexpected) in 561.803 (561.812) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 561.803 (561.815) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 561.803 (561.817) seconds
+commit 0df0c18050c9f1e152177dbdb4dca162d3603190
