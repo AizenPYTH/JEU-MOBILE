@@ -1117,7 +1117,7 @@
      "source": "received",
      "scene": "concert",
      "caption": "Une petite scène, vue des coulisses.",
-     "details": "Une affiche au mur : « Ce soir, 19 h ». Une trompette posée sur un ampli.",
+     "details": "Une trompette posée sur un ampli. Au fond, le public attend, debout.",
      "from": "sofiane",
      "receivedAt": "2027-11-20 19:06",
      "place": "Dole",
@@ -2306,7 +2306,7 @@
    {
     "kind": "message",
     "from": "Bernard Jacquot",
-    "text": "Le mur est étayé. Dix-huit mois et trois jours. J'ai fait encadrer l'accusé de réception."
+    "text": "Le mur est étayé. Dix-huit mois et dix jours. J'ai fait encadrer l'accusé de réception."
    }
   ],
   "wrong": [

@@ -1117,7 +1117,7 @@
      "source": "received",
      "scene": "concert",
      "caption": "A small stage, seen from the wings.",
-     "details": "A poster on the wall: \"Tonight, 19:00.\" A trumpet resting on an amp.",
+     "details": "A trumpet resting on an amp. In the background, the audience is standing, waiting.",
      "from": "sofiane",
      "receivedAt": "2027-11-20 19:06",
      "place": "Dole",
@@ -2306,7 +2306,7 @@
    {
     "kind": "message",
     "from": "Bernard Jacquot",
-    "text": "The wall's been shored up. Eighteen months and three days. I framed the receipt."
+    "text": "The wall's been shored up. Eighteen months and ten days. I framed the receipt."
    }
   ],
   "wrong": [

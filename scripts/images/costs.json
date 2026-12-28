@@ -1,6 +1,6 @@
 {
   "budget_usd": 20,
-  "total_usd": 2.9225,
+  "total_usd": 3.22153,
   "calls": [
     {
       "case": "test",
@@ -1900,6 +1900,213 @@
       "output_tokens": 408,
       "input_tokens": 136,
       "usd": 0.01333
+    },
+    {
+      "case": "case_013",
+      "id": "p13_tomates",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 145,
+      "usd": 0.0134
+    },
+    {
+      "case": "case_013",
+      "id": "p13_chat",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 152,
+      "usd": 0.01346
+    },
+    {
+      "case": "case_013",
+      "id": "portrait_philippine",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 129,
+      "usd": 0.01237
+    },
+    {
+      "case": "case_013",
+      "id": "portrait_gonzague",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 123,
+      "usd": 0.01232
+    },
+    {
+      "case": "case_013",
+      "id": "portrait_adele",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 127,
+      "usd": 0.01236
+    },
+    {
+      "case": "case_013",
+      "id": "portrait_lucien",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 134,
+      "usd": 0.01241
+    },
+    {
+      "case": "case_013",
+      "id": "p13_retro_adele",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 138,
+      "usd": 0.01334
+    },
+    {
+      "case": "case_013",
+      "id": "portrait_me",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 129,
+      "usd": 0.01237
+    },
+    {
+      "case": "case_014",
+      "id": "p14_mandarines",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 156,
+      "usd": 0.01349
+    },
+    {
+      "case": "case_014",
+      "id": "p14_concert",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 135,
+      "usd": 0.01332
+    },
+    {
+      "case": "case_014",
+      "id": "p14_boites",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 167,
+      "usd": 0.01358
+    },
+    {
+      "case": "case_014",
+      "id": "p14_plateau",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 130,
+      "usd": 0.01328
+    },
+    {
+      "case": "case_014",
+      "id": "p14_fissure",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 158,
+      "usd": 0.0135
+    },
+    {
+      "case": "case_014",
+      "id": "p14_pigeon",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 156,
+      "usd": 0.01349
+    },
+    {
+      "case": "case_014",
+      "id": "portrait_sidonie",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 133,
+      "usd": 0.0124
+    },
+    {
+      "case": "case_014",
+      "id": "portrait_sofiane",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 125,
+      "usd": 0.01234
+    },
+    {
+      "case": "case_014",
+      "id": "portrait_arnaud",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 125,
+      "usd": 0.01234
+    },
+    {
+      "case": "case_014",
+      "id": "portrait_laurence",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 131,
+      "usd": 0.01239
+    },
+    {
+      "case": "case_014",
+      "id": "portrait_me",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 128,
+      "usd": 0.01236
+    },
+    {
+      "case": "case_011",
+      "id": "p11_table",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 304,
+      "usd": 0.01467
+    },
+    {
+      "case": "case_013",
+      "id": "p13_coque",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 188,
+      "usd": 0.01374
+    },
+    {
+      "case": "case_013",
+      "id": "p13_echecs",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 408,
+      "input_tokens": 182,
+      "usd": 0.0137
+    },
+    {
+      "case": "case_014",
+      "id": "portrait_sofiane",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 133,
+      "usd": 0.0124
     }
   ]
 }
