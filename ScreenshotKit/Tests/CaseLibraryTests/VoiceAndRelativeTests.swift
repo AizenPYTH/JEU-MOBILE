@@ -16,10 +16,11 @@ struct VoiceAndRelativeTests {
         file.devices.flatMap(\.conversations).flatMap(\.messages).filter { $0.voice != nil }
     }
 
-    @Test func everyInvestigationHasARelativeAndOneOrTwoVoices() throws {
+    @Test func everyInvestigationHasARelativeAndVoices() throws {
         for file in try CaseLibrary.loadCases() where !file.isAlibi {
             #expect(file.relative != nil, "\(file.id)")
-            #expect((1...2).contains(Self.voices(file).count), "\(file.id)")
+            // Four at most: case #010 needs three real messages and the one made from them.
+            #expect((1...4).contains(Self.voices(file).count), "\(file.id)")
         }
     }
 
@@ -93,6 +94,19 @@ struct VoiceAndRelativeTests {
             let shown = written[voice.case + "/" + voice.message]
             #expect(shown?.text == spoken, "\(voice.id)")
             #expect(shown?.id == voice.id, "\(voice.id)")
+        }
+    }
+
+    /// #010: every sentence of the made-up message was really said, in one of the three others.
+    @Test(arguments: [false, true]) func theFakeMessageIsMadeOfRealOnes(english: Bool) throws {
+        let file = try #require(try CaseLibrary.loadCases(english: english).first { $0.id == "case_010" })
+        let voices = Self.voices(file)
+        let fake = try #require(voices.first { $0.id == "m10_faux" }?.text)
+        let real = voices.filter { $0.id != "m10_faux" }.compactMap { $0.text?.lowercased() }
+        #expect(real.count == 3)
+        for sentence in fake.split(separator: ".") {
+            let words = sentence.trimmingCharacters(in: .whitespaces).lowercased()
+            #expect(real.contains { $0.contains(words) }, "« \(words) »")
         }
     }
 

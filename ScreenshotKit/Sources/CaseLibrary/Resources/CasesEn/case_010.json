@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who made Nino's voice message.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 18,
   "audio": "brief_010_lacaze",
   "text": "It's Lacaze. Nine thousand four hundred euros in a flowery envelope. She recognized the voice, and she was right: it is his. Except he never said that. Listen to everything, even the silly stuff. Especially the silly stuff."
  },
@@ -264,7 +264,7 @@
        "at": "2027-06-05 21:12",
        "text": "Grandma, it's serious. What did you put in that pie? I ate six slices, I can't get up. I'm begging you, make the same one on Sunday.",
        "voice": {
-        "seconds": 13,
+        "seconds": 11,
         "audio": "vm_010_tarte",
         "tone": "il gémit pour rire"
        }
@@ -369,7 +369,7 @@
        "at": "2027-05-02 20:47",
        "text": "Hey family, it's me. I had an accident. With the raclette. The pan is dead, so is the rug. I love you, don't come over tonight.",
        "voice": {
-        "seconds": 12,
+        "seconds": 10,
         "audio": "vm_010_raclette",
         "tone": "il rit, il joue le drame"
        }
@@ -470,7 +470,7 @@
        "at": "2027-05-24 19:05",
        "text": "Okay, about Saturday: don't tell Dad. Grandma, I know you. You give the envelope to the man, he's coming by around two, and he blows up the balloons. That's it.",
        "voice": {
-        "seconds": 13,
+        "seconds": 10,
         "audio": "vm_010_ballons",
         "tone": "pressé, dans un couloir"
        }
@@ -571,7 +571,7 @@
        "id": "m10_brigitte_09",
        "from": "me",
        "at": "2027-06-08 11:31",
-       "text": "I've only told the family, the club and the baker."
+       "text": "I've only told the family, the club and the pharmacy."
       },
       {
        "id": "m10_bri_soir",
@@ -731,7 +731,7 @@
        "at": "2027-06-12 14:06",
        "text": "Grandma, it's serious. I had an accident. Don't tell Dad. You give the envelope to the man, he's coming by. I'm begging you.",
        "voice": {
-        "seconds": 12,
+        "seconds": 8,
         "audio": "vm_010_faux",
         "tone": "la voix de Nino, par morceaux"
        }
@@ -2566,7 +2566,7 @@
    "text": "It's Lacaze. She's back home. She insisted on paying the cab in pie. I had two slices."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_010_ko",
    "text": "It's Lacaze. We have a voice, and still no hand. The kid keeps asking me for news. Shall we listen again?"
   }

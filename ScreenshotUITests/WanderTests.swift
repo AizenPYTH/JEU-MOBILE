@@ -139,7 +139,7 @@ final class WanderTests: XCTestCase {
 
     func testWanderAllSolved() {
         start(["-UITestFirstLaunch", "skip", "-UITestDuration", "60", "-UITestSolved",
-               "case_001,case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009"])
+               "case_001,case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009,case_010,case_011,case_012,case_013,case_014"])
         wander(seed: 37, seconds: 330, "tout-resolu")
     }
 

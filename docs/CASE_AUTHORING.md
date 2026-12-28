@@ -90,6 +90,7 @@ python3 scripts/images/gen_images.py --case case_006 --install                  
 - `opening` : `{ "message": "<id>" }` (un message de l'affaire) ou une accroche écrite. Jamais une pièce clé (testé).
 - `relative` : `name`, `relation`, `contact`, `afterSeconds`, `intro`, `questions` (4 à 6 : `id`, `text`, `accepts` = refs
   acceptées, réactions). Sans effet sur la note ; aucune réaction ne nomme le coupable.
+- 1 à 4 vocaux par enquête (4 seulement pour #010, dont le faux est fait avec les trois autres).
 - `voice` sur un message : `seconds`, `audio` (fichier de `Resources/Voices`, facultatif), `tone`. `text` = la
   transcription, sans balise de jeu.
 

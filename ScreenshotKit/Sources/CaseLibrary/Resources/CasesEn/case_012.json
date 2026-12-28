@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who turned off the lamp.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 18,
   "audio": "brief_012_lacaze",
   "text": "It's Lacaze. I climbed up to the refuge. A two-hour hike, I thought I'd die three times. Up there, they all have the same line: dead battery. Funny thing, a battery. It can't lie. Look at the numbers."
  },
@@ -392,7 +392,7 @@
        "id": "m12_victor_07",
        "from": "me",
        "at": "2027-11-24 21:30",
-       "text": "The guy who came second cried in my kitchen. I'm seeing the federation on Monday."
+       "text": "The guy who came second cried at my table. I'm seeing the federation on Monday."
       },
       {
        "id": "m12_victor_08",
@@ -1171,7 +1171,7 @@
      "takenAt": "2027-11-22 08:10",
      "source": "camera",
      "scene": "cat",
-     "caption": "A white goat in a kitchen.",
+     "caption": "A white goat in front of a sink.",
      "details": "She's eating a dish towel. Behind her, a bowl with a label.",
      "place": "Palombe Refuge",
      "device": "Terrain X4"
@@ -1292,7 +1292,7 @@
      "takenAt": "2027-11-23 07:50",
      "source": "screenshot",
      "scene": "screenshot",
-     "caption": "Screenshot: a pancake recipe.",
+     "caption": "Screenshot: how to make pancakes.",
      "details": "Serves forty.",
      "style": "screenshot",
      "lines": [
@@ -1765,8 +1765,6 @@
    ],
    "refs": [
     "track:t12_ambre",
-    "photo:p12_chasse",
-    "photoInfo:p12_chasse",
     "message:m12_chasse",
     "message:m12_secours"
    ],
@@ -1797,8 +1795,7 @@
    ],
    "refs": [
     "message:m12_eteindre",
-    "photo:p12_d4",
-    "photoInfo:p12_d4"
+    "mail:e12_crr"
    ],
    "meaning": "A remark about the refuge's future. She wanted a cable car, not a death.",
    "anyOf": true
@@ -2387,12 +2384,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 7,
    "audio": "end_012_ok",
    "text": "It's Lacaze. He's back down. On his own two feet. He gave me a cheese. I've been told to hide it."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_012_ko",
    "text": "It's Lacaze. The lamp's back on, and we still can't see a thing. My legs hurt. Shall we go over the numbers again?"
   }

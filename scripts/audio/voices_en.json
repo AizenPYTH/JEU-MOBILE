@@ -508,6 +508,358 @@
         "stability": 0.3,
         "similarity_boost": 0.8
       }
+    },
+    {
+      "id": "vm_010_raclette",
+      "case": "case_010",
+      "message": "m10_v1",
+      "character": "Nino (petit-fils de Monique)",
+      "tone": "il rit, il joue le drame",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "text": "[dramatic] Hey family, it's me. I had an accident. [laughs] With the raclette. The pan is dead, so is the rug. [amused] I love you, don't come over tonight.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "align": true
+    },
+    {
+      "id": "vm_010_ballons",
+      "case": "case_010",
+      "message": "m10_v2",
+      "character": "Nino (petit-fils de Monique)",
+      "tone": "pressé, dans un couloir",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "text": "[quickly] Okay, about Saturday: don't tell Dad. [amused] Grandma, I know you. You give the envelope to the man, he's coming by around two, and he blows up the balloons. That's it.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "align": true
+    },
+    {
+      "id": "vm_010_tarte",
+      "case": "case_010",
+      "message": "m10_v3",
+      "character": "Nino (petit-fils de Monique)",
+      "tone": "il gémit pour rire",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "text": "[groaning] Grandma, it's serious. What did you put in that pie? I ate six slices, I can't get up. [pleading] I'm begging you, make the same one on Sunday.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "align": true
+    },
+    {
+      "id": "vm_010_faux",
+      "case": "case_010",
+      "message": "m10_faux",
+      "character": "Nino, en morceaux",
+      "tone": "la voix de Nino, par morceaux",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "text": "Grandma, it's serious. I had an accident. Don't tell Dad. You give the envelope to the man, he's coming by. I'm begging you.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pieces": [
+        [
+          "vm_010_tarte",
+          "Grandma, it's serious."
+        ],
+        [
+          "vm_010_raclette",
+          "I had an accident."
+        ],
+        [
+          "vm_010_ballons",
+          "don't tell Dad."
+        ],
+        [
+          "vm_010_ballons",
+          "You give the envelope to the man, he's coming by"
+        ],
+        [
+          "vm_010_tarte",
+          "I'm begging you"
+        ]
+      ]
+    },
+    {
+      "id": "brief_010_lacaze",
+      "case": "case_010",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. Nine thousand four hundred euros in a flowery envelope. She recognized the voice, and she was right: it is his. [softly] Except he never said that. Listen to everything, even the silly stuff. [quietly] Especially the silly stuff.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_010_ok",
+      "case": "case_010",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. She's back home. She insisted on paying the cab in pie. [warmly] I had two slices.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_010_ko",
+      "case": "case_010",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. We have a voice, and still no hand. The kid keeps asking me for news. [softly] Shall we listen again?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_011_romane",
+      "case": "case_011",
+      "message": "m11_voix",
+      "character": "Romane (sœur de Barnabé)",
+      "tone": "en larmes, elle essaie de rire",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "text": "[crying] Barnabé, it's Romane. My train is still stuck in the ambulance door. [forced laugh] You made me a color-coded seating plan, you're not allowed to miss the cake. [voice breaking] Wake up.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_011_maman",
+      "case": "case_011",
+      "message": "m11_maman",
+      "character": "Solange (mère de Barnabé)",
+      "tone": "âgée, douce, un peu perdue",
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "text": "[softly] Barnabé, it's Mom. Hervé came by this afternoon, he brought me apricots. He tidied my nightstand, he's so kind. [hesitates] He was crying a little. I think it's the wedding.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": -0.8
+    },
+    {
+      "id": "brief_011_lacaze",
+      "case": "case_011",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. A hundred and two guests, a band, a wedding cake. And in the middle, one little glass nobody noticed. [exhales] I hate weddings. Everybody hugs, and nobody looks at the table. [softly] Look at it for me.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_011_ok",
+      "case": "case_011",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. He's awake. He asked who changed his seating plan. [warmly] I told him: you did.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_011_ko",
+      "case": "case_011",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. A hundred and two guests, and we got the wrong chair. I'm getting more coffee. [softly] Shall we start with the table again?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_012_maite",
+      "case": "case_012",
+      "message": "m12_voix",
+      "character": "Maïté (sœur de Gaspard)",
+      "tone": "elle parle fort pour ne pas pleurer",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "text": "[loudly, out of breath] Gaspard, it's Maïté. I'm in the helicopter with you, they're letting me hold your foot. [voice trembling] It's freezing, your foot. I put my sock on it. You'll give it back, right? [softly] You'll give it back.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_012_lacaze",
+      "case": "case_012",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. I climbed up to the refuge. A two-hour hike, I thought I'd die three times. [exhales] Up there, they all have the same line: dead battery. Funny thing, a battery. It can't lie. [softly] Look at the numbers.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_012_ok",
+      "case": "case_012",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. He's back down. On his own two feet. He gave me a cheese. [warmly] I've been told to hide it.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_012_ko",
+      "case": "case_012",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. The lamp's back on, and we still can't see a thing. My legs hurt. [softly] Shall we go over the numbers again?",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_013_elouan",
+      "case": "case_013",
+      "message": "m13_voix",
+      "character": "Elouan (élève d'Achille, 17 ans)",
+      "tone": "un ado fatigué, mais fier",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "text": "[tired] Mr. Vauquelin, it's Elouan. [proud] I got four across! It's \"green.\" It took me two hours, the nurse wanted to turn off the light. [softly] Hey, why are you writing about the night I fell?",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_013_lacaze",
+      "case": "case_013",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. I do his crossword every morning, over coffee. I've never finished one. This week, four across struck me as odd, four days in a row. [thoughtful] That man never does anything by chance. [softly] I think he was talking to someone.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_013_ok",
+      "case": "case_013",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. He went over my crossword, at the hospital. I had six mistakes. [warmly] He said: erasers ready.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_013_ko",
+      "case": "case_013",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. The crossword isn't finished, and we filled in the wrong square. Get an eraser. [softly] We start again.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_014_marion",
+      "case": "case_014",
+      "message": "m14_voix_mar",
+      "character": "Marion (voisine du 3e)",
+      "tone": "douce, elle hésite",
+      "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "[hesitates] Félicien, it's Marion. You know, that letter, the one that said people could hear me crying. I taped it back together. I kept it. [softly] Without it, nobody would have knocked. So. That's all. [warmly] There's cake left.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_014_sidonie",
+      "case": "case_014",
+      "message": "m14_voix_sid",
+      "character": "Sidonie Grandjean (voisine du 2e)",
+      "tone": "autoritaire, puis plus du tout",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "[stern] Félicien, it's Sidonie. I'm on the fourth floor, orthopedics. You're on the second, they told me. [bossy] Don't move, I'm coming down to see you. [softly] As soon as they give me back my leg.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": -1.2
+    },
+    {
+      "id": "brief_014_lacaze",
+      "case": "case_014",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. One building, one Poison Pen, and twelve neighbors who heard nothing. They've all found their culprit already: whoever writes the letters. [thoughtful] Me, I get suspicious when everybody agrees. [softly] Reread the letters. All of them. Out loud, if you have to.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_014_ok",
+      "case": "case_014",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. I got a letter this morning. \"It is twenty degrees in the police station.\" [warmly] I had it framed.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_014_ko",
+      "case": "case_014",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. The whole building's giving me dirty looks. We must have skipped a line. Shall we reread? [softly] Slowly.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

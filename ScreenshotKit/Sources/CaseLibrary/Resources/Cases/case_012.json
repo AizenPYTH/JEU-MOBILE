@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui a éteint la lampe.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 15,
   "audio": "brief_012_lacaze",
   "text": "C'est Lacaze. Je suis monté au refuge. Deux heures de marche, j'ai cru mourir trois fois. Là-haut, ils ont tous la même phrase : plus de batterie. C'est drôle, la batterie. Ça ne sait pas mentir. Regardez les chiffres."
  },
@@ -392,7 +392,7 @@
        "id": "m12_victor_07",
        "from": "me",
        "at": "2027-11-24 21:30",
-       "text": "Le gars arrivé deuxième, il a pleuré dans ma cuisine. Je verrai la fédération lundi."
+       "text": "Le gars arrivé deuxième, il a pleuré à ma table. Je verrai la fédération lundi."
       },
       {
        "id": "m12_victor_08",
@@ -461,7 +461,7 @@
        "id": "m12_bastien_07",
        "from": "me",
        "at": "2027-11-26 18:24",
-       "text": "J'y vais. Toi tu gardes la soupe et les clients."
+       "text": "J'y vais. Toi tu gardes la soupe et les autres."
       }
      ]
     },
@@ -702,7 +702,7 @@
        "at": "2027-11-27 07:20",
        "text": "Gaspard, c'est Maïté. Je suis dans l'hélico avec toi, ils me laissent te tenir le pied. Il est glacé, ton pied. J'ai mis ma chaussette dessus. Tu me la rendras, hein ? Tu me la rendras.",
        "voice": {
-        "seconds": 12,
+        "seconds": 11,
         "audio": "vm_012_maite",
         "tone": "elle parle fort pour ne pas pleurer"
        },
@@ -1171,7 +1171,7 @@
      "takenAt": "2027-11-22 08:10",
      "source": "camera",
      "scene": "cat",
-     "caption": "Une chèvre blanche dans une cuisine.",
+     "caption": "Une chèvre blanche devant un évier.",
      "details": "Elle mange un torchon. Derrière elle, un bol avec une étiquette.",
      "place": "Refuge de la Palombe",
      "device": "Terrain X4"
@@ -1292,7 +1292,7 @@
      "takenAt": "2027-11-23 07:50",
      "source": "screenshot",
      "scene": "screenshot",
-     "caption": "Capture : une recette de crêpes.",
+     "caption": "Capture : comment faire des crêpes.",
      "details": "Pour quarante personnes.",
      "style": "screenshot",
      "lines": [
@@ -1765,8 +1765,6 @@
    ],
    "refs": [
     "track:t12_ambre",
-    "photo:p12_chasse",
-    "photoInfo:p12_chasse",
     "message:m12_chasse",
     "message:m12_secours"
    ],
@@ -1797,8 +1795,7 @@
    ],
    "refs": [
     "message:m12_eteindre",
-    "photo:p12_d4",
-    "photoInfo:p12_d4"
+    "mail:e12_crr"
    ],
    "meaning": "Une phrase sur l'avenir du refuge. Elle voulait un téléphérique, pas un mort.",
    "anyOf": true
@@ -2387,7 +2384,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 6,
    "audio": "end_012_ok",
    "text": "C'est Lacaze. Il est redescendu. Sur ses pieds. Il m'a offert un fromage. On me demande de le cacher."
   },

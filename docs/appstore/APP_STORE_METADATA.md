@@ -1,4 +1,4 @@
-# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.3
+# App Store Connect — fiche de CONCLUDE : ENQUÊTES 1.4
 
 Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décembre 2026 ; la 1.0.0 ne sort pas).
 
@@ -12,7 +12,7 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 | Sous-titre (30 max) | `Détective, crime et suspects` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 1.3.1 |
+| Version | 1.4.0 |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
@@ -31,7 +31,7 @@ mystère,criminelle,policier,téléphone,indices,alibi,polar,énigme,meurtre,aff
 ## Texte promotionnel (170 max)
 
 ```
-Fouillez un téléphone, affrontez votre suspect. 9 enquêtes, 3 alibis, un mode Histoire et un défi d'une minute chaque jour. Sans pub, sans achat intégré, sans compte.
+Fouillez un téléphone, affrontez votre suspect. 14 enquêtes, 3 alibis, un mode Histoire et un défi d'une minute chaque jour. Sans pub, sans achat intégré, sans compte.
 ```
 
 ## Description (4000 max)
@@ -49,7 +49,7 @@ LE JEU NE CONCLUT JAMAIS À VOTRE PLACE
 Versez au dossier ce qui vous semble important, reliez les pièces aux suspects, puis concluez. Si vous vous trompez, le rapport vous dit ce que vous aviez vu juste et ce que vous avez manqué. La solution n'est montrée que si vous la demandez.
 
 DANS LE JEU
-• 9 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
+• 14 enquêtes, de très accessible à exigeante, avec trois niveaux de temps
 • LA CONFRONTATION : face à votre suspect, avec les pièces que vous avez trouvées
 • L'AFFAIRE DU JOUR : un défi d'une minute, le même pour tout le monde
 • 3 vérifications ALIBI : une personne, une déclaration, vraie ou fausse ?
@@ -58,7 +58,7 @@ DANS LE JEU
 • Un mode TRANQUILLE, sans chrono, pour jouer à votre rythme
 
 SANS PUB, SANS ACHAT INTÉGRÉ, SANS COMPTE
-Tout le contenu est accessible. Le jeu fonctionne hors connexion (seul le fond de carte vient d'Apple Plans) et ne collecte aucune donnée.
+Tout le contenu est accessible. Le jeu fonctionne hors connexion (seuls le fond de carte et le numéro de la dernière version viennent d'Apple) et ne collecte aucune donnée.
 
 Le jeu existe en français et en anglais. Les personnes, les conversations et les situations sont fictives. Les images et les voix ont été créées pour le jeu avec une IA : aucune ne montre ni n'imite une vraie personne.
 ```
@@ -66,16 +66,15 @@ Le jeu existe en français et en anglais. Les personnes, les conversations et le
 ## Nouveautés de la version
 
 ```
-Petites corrections. Et si vous arrivez de la version 1.1 :
+CINQ NOUVELLES ENQUÊTES, avec leurs photos et leurs voix :
 
-• NOUVELLE ENQUÊTE : UNE HEURE DE TROP. Une route que la mer recouvre deux fois par jour. Une voiture noyée. Et une phrase : « On m'a dit qu'il me restait une heure. »
-• TRANQUILLE OU DÉFI : jouez sans chrono, à votre rythme, ou contre la montre. Le jeu retient votre choix.
-• DÉFIEZ UN AMI : envoyez-lui votre résultat, sans jamais dévoiler la solution.
-• UN DÉFI MANQUÉ ? Rattrapez ceux des derniers jours.
-• LE LIEU TOUJOURS SOUS LES YEUX, et une carte plus claire.
-• LE MODE HISTOIRE PARLE : Lacaze, Inès, Aubrac et Colette ont maintenant une voix.
-• LE JEU EXISTE AUSSI EN ANGLAIS, textes et voix.
-• Corrigé : un écran noir en revenant en arrière dans l'Histoire.
+• C'EST MOI, MAMIE. Un petit-fils appelle au secours. C'est bien sa voix. Il n'a jamais dit ça.
+• LE PLAN DE TABLE. Un mariage, neuf petits verres, et quelqu'un à la mauvaise place.
+• MODE TEMPÊTE. Un refuge, une seule prise, et une lampe éteinte au pire moment.
+• QUATRE HORIZONTAL. Un auteur de mots croisés disparaît. Relisez ses grilles.
+• CHERS VOISINS. Un immeuble, des lettres anonymes, et une lettre de trop.
+
+Et aussi : le Bureau vous prévient quand une mise à jour est disponible.
 ```
 
 ## Notes pour l'équipe de validation Apple (anglais)

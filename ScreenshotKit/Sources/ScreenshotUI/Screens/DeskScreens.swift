@@ -381,6 +381,8 @@ struct BureauView: View {
     /// The challenges of the last week still to play.
     var missedDaily: [DailyToday] = []
     var onDaily: (DailyToday) -> Void = { _ in }
+    /// A newer version is on the App Store.
+    var update: AppVersion? = nil
     let onOpen: (CaseFile) -> Void
     let onResume: () -> Void
     let onReport: (CaseFile) -> Void
@@ -405,6 +407,7 @@ struct BureauView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     header
+                    if let update { UpdateSlip(version: update) }
                     VStack(alignment: .leading, spacing: 0) {
                         FolderTabs(tabs: modeTabs, selection: $mode, activeColor: mode.folderColor, small: modeTabs.count > 3)
                         modeFolder

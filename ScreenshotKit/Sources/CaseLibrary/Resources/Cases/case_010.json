@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui a fabriqué le message vocal de Nino.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 14,
   "audio": "brief_010_lacaze",
   "text": "C'est Lacaze. Neuf mille quatre cents euros dans une enveloppe à fleurs. Elle a reconnu la voix, et elle a eu raison : c'est bien la sienne. Sauf qu'il n'a jamais dit ça. Écoutez tout, même les bêtises. Surtout les bêtises."
  },
@@ -264,7 +264,7 @@
        "at": "2027-06-05 21:12",
        "text": "Mamie, c'est grave. T'as mis quoi dans cette tarte ? J'en ai mangé six parts, je suis couché. Je t'en supplie, refais la même dimanche.",
        "voice": {
-        "seconds": 13,
+        "seconds": 10,
         "audio": "vm_010_tarte",
         "tone": "il gémit pour rire"
        }
@@ -369,7 +369,7 @@
        "at": "2027-05-02 20:47",
        "text": "Salut la famille, c'est moi. J'ai eu un accident. De raclette. Le poêlon est mort, le tapis aussi. Je vous aime, venez pas ce soir.",
        "voice": {
-        "seconds": 12,
+        "seconds": 10,
         "audio": "vm_010_raclette",
         "tone": "il rit, il joue le drame"
        }
@@ -426,7 +426,7 @@
        "id": "m10_famille_15",
        "from": "franck",
        "at": "2027-06-08 18:47",
-       "text": "Il est au restaurant. Il est heureux."
+       "text": "Il est à la brasserie. Il est heureux."
       }
      ]
     },
@@ -470,7 +470,7 @@
        "at": "2027-05-24 19:05",
        "text": "Bon, pour samedi : dis rien à papa. Mamie, je te connais. Tu donnes l'enveloppe au monsieur, il va passer vers deux heures, et il gonfle les ballons. Voilà.",
        "voice": {
-        "seconds": 13,
+        "seconds": 8,
         "audio": "vm_010_ballons",
         "tone": "pressé, dans un couloir"
        }
@@ -571,7 +571,7 @@
        "id": "m10_brigitte_09",
        "from": "me",
        "at": "2027-06-08 11:31",
-       "text": "Je ne l'ai dit qu'à la famille, au club et à la boulangère."
+       "text": "Je ne l'ai dit qu'à la famille, au club et à la pharmacie."
       },
       {
        "id": "m10_bri_soir",
@@ -592,7 +592,7 @@
        "id": "m10_franck_01",
        "from": "franck",
        "at": "2027-05-11 08:12",
-       "text": "Maman, le frigo du restaurant est mort. 6 200 €. Je sais pas comment je vais faire"
+       "text": "Maman, le frigo de la brasserie est mort. 6 200 €. Je sais pas comment je vais faire"
       },
       {
        "id": "m10_franck_02",
@@ -731,7 +731,7 @@
        "at": "2027-06-12 14:06",
        "text": "Mamie, c'est grave. J'ai eu un accident. Dis rien à papa. Tu donnes l'enveloppe au monsieur, il va passer. Je t'en supplie.",
        "voice": {
-        "seconds": 12,
+        "seconds": 8,
         "audio": "vm_010_faux",
         "tone": "la voix de Nino, par morceaux"
        }
@@ -1161,7 +1161,7 @@
      "y": 0.69,
      "latitude": 45.8995,
      "longitude": 6.1255,
-     "about": "Le restaurant de Franck"
+     "about": "La brasserie de Franck"
     },
     {
      "id": "pl10_banque",
@@ -1299,7 +1299,7 @@
      "source": "received",
      "scene": "party",
      "caption": "Une table de fête, des ballons bleus, un gâteau.",
-     "details": "Une salle de restaurant, des bougies fumantes. Une quinzaine de personnes, floues.",
+     "details": "Une salle de brasserie, des bougies fumantes. Une quinzaine de personnes, floues.",
      "from": "nino",
      "receivedAt": "2027-05-29 23:50",
      "place": "Au Chaudron Bleu",
@@ -1767,7 +1767,7 @@
   {
    "id": "s_franck",
    "contact": "franck",
-   "role": "Fils de Monique, restaurateur",
+   "role": "Fils de Monique, patron de brasserie",
    "age": 50,
    "address": "Annecy",
    "statement": "« Je lui ai demandé de me prêter cet argent, oui. Elle a dit non. Samedi, j'avais 74 couverts et plus de plongeur. »",
@@ -2073,7 +2073,7 @@
    "suspect": "s_franck",
    "opening": {
     "gesture": "Il a encore son tablier sous sa veste.",
-    "text": "J'ai fermé le restaurant. Première fois en onze ans. Dites-moi ce que vous voulez savoir, je retourne la voir après."
+    "text": "J'ai fermé la brasserie. Première fois en onze ans. Dites-moi ce que vous voulez savoir, je retourne la voir après."
    },
    "statements": [
     {
@@ -2168,7 +2168,7 @@
     "text": "Elle voulait qu'on mange tous ensemble, dimanche. Je vais lui faire le gratin. À l'hôpital, tant pis."
    },
    "afterwards": {
-    "full": "Franck Perrault a reconnu chaque mot de ses messages. Il a rouvert le restaurant le jeudi, avec un nouveau plat : le gratin de Monique.",
+    "full": "Franck Perrault a reconnu chaque mot de ses messages. Il a rouvert la brasserie le jeudi, avec un nouveau plat : le gratin de Monique.",
     "partial": "Franck Perrault a fini par parler du frigo. Pour le reste, il a demandé qu'on arrête de lui cacher des choses.",
     "silent": "Franck Perrault n'a plus rien dit. Il a laissé son tablier plié sur la chaise."
    }
@@ -2561,7 +2561,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 6,
    "audio": "end_010_ok",
    "text": "C'est Lacaze. Elle est rentrée chez elle. Elle a exigé de payer le taxi en tarte. J'ai pris deux parts."
   },

@@ -1,4 +1,7 @@
-# Textes de la 1.3.0 (français et anglais)
+# Textes de la fiche, français et anglais (écrits pour la 1.3, tenus à jour)
+
+**1.4.0** (accord du porteur de projet, 28 décembre 2026) : cinq enquêtes, #010 à #014, le bouton « Mise à jour disponible » et la page « Quoi de neuf ».
+Elle prend la place de la 1.3.1 si celle-ci attend encore sa validation. Les textes ci-dessous sont ceux de la 1.4.
 
 **La 1.3 remplace la 1.2 à la validation d'Apple** (décision du porteur de projet, 27 décembre 2026 : la 1.2, encore en attente, est retirée). Les joueurs
 passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique. En ligne depuis le 27/12/2026 (vers 18 h).
@@ -19,30 +22,29 @@ Relevé du 27/12/2026 (recherche publique d'Apple, France, version 1.1.0, 0 note
 ## Nouveautés (français)
 
 ```
-Petites corrections. Et si vous arrivez de la version 1.1 :
+CINQ NOUVELLES ENQUÊTES, avec leurs photos et leurs voix :
 
-• NOUVELLE ENQUÊTE : UNE HEURE DE TROP. Une route que la mer recouvre deux fois par jour. Une voiture noyée. Et une phrase : « On m'a dit qu'il me restait une heure. »
-• TRANQUILLE OU DÉFI : jouez sans chrono, à votre rythme, ou contre la montre. Le jeu retient votre choix.
-• DÉFIEZ UN AMI : envoyez-lui votre résultat, sans jamais dévoiler la solution.
-• UN DÉFI MANQUÉ ? Rattrapez ceux des derniers jours.
-• LE LIEU TOUJOURS SOUS LES YEUX, et une carte plus claire.
-• LE MODE HISTOIRE PARLE : Lacaze, Inès, Aubrac et Colette ont maintenant une voix.
-• LE JEU EXISTE AUSSI EN ANGLAIS, textes et voix.
-• Corrigé : un écran noir en revenant en arrière dans l'Histoire.
+• C'EST MOI, MAMIE. Un petit-fils appelle au secours. C'est bien sa voix. Il n'a jamais dit ça.
+• LE PLAN DE TABLE. Un mariage, neuf petits verres, et quelqu'un à la mauvaise place.
+• MODE TEMPÊTE. Un refuge, une seule prise, et une lampe éteinte au pire moment.
+• QUATRE HORIZONTAL. Un auteur de mots croisés disparaît. Relisez ses grilles.
+• CHERS VOISINS. Un immeuble, des lettres anonymes, et une lettre de trop.
+
+Et aussi : le Bureau vous prévient quand une mise à jour est disponible.
 ```
 
 ## What's New (English)
 
 ```
-Small fixes. And if you come from version 1.1: the whole game is now in English, every case, every message, the Story mode, the case of the day, and the voices.
+FIVE NEW CASES, with their photos and voices:
 
-• NEW CASE: ONE HOUR TOO MANY. A road the sea covers twice a day. A drowned car. And one sentence: "They told me I had an hour left."
-• CALM OR CHALLENGE: play with no timer, at your own pace, or against the clock. The game remembers your choice.
-• CHALLENGE A FRIEND: send them your result, without ever giving away the solution.
-• MISSED A DAILY CASE? Catch up on the last few days.
-• THE PLACE, ALWAYS IN SIGHT, and a clearer map.
-• THE STORY MODE SPEAKS: Lacaze, Inès, Aubrac and Colette now have a voice.
-• Fixed: a black screen when going back in the Story mode.
+• IT'S ME, GRANDMA. A grandson calls for help. It really is his voice. He never said that.
+• THE SEATING PLAN. A wedding, nine little glasses, and someone in the wrong seat.
+• STORM MODE. A mountain refuge, a single outlet, and a lamp that goes out at the worst moment.
+• FOUR ACROSS. A crossword setter vanishes. Reread his grids.
+• DEAR NEIGHBORS. One building, anonymous letters, and one letter too many.
+
+Also: the Bureau tells you when an update is available.
 ```
 
 ## English page
@@ -63,7 +65,7 @@ mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,thriller,case,noir
 ## Promotional text (170)
 
 ```
-Search a phone, face your suspect. 9 cases, 3 alibis, a Story mode and a one-minute case every day. No ads, no in-app purchases, no account.
+Search a phone, face your suspect. 14 cases, 3 alibis, a Story mode and a one-minute case every day. No ads, no in-app purchases, no account.
 ```
 
 ## Description
@@ -81,7 +83,7 @@ THE GAME NEVER CONCLUDES FOR YOU
 File what looks important, link the evidence to the suspects, then conclude. If you're wrong, the report tells you what you got right and what you missed. The solution is only shown if you ask for it.
 
 IN THE GAME
-• 9 cases, from very accessible to demanding, with three time levels
+• 14 cases, from very accessible to demanding, with three time levels
 • THE CONFRONTATION: face to face with your suspect, with the evidence you found
 • THE CASE OF THE DAY: a one-minute puzzle, the same for everyone
 • 3 ALIBI checks: one person, one statement, true or false?
@@ -90,7 +92,7 @@ IN THE GAME
 • A CALM mode with no timer, to play at your own pace
 
 NO ADS, NO IN-APP PURCHASES, NO ACCOUNT
-Everything is open. The game works offline (only the map background comes from Apple Maps) and collects no data.
+Everything is open. The game works offline (only the map background and the latest version number come from Apple) and collects no data.
 
 The stories take place in France. The people, conversations and situations are fictional. Images and voices were made for the game with AI: none shows or imitates a real person.
 ```

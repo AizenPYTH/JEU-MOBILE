@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who pushed Félicien down the stairs.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 18,
   "audio": "brief_014_lacaze",
   "text": "It's Lacaze. One building, one Poison Pen, and twelve neighbors who heard nothing. They've all found their culprit already: whoever writes the letters. Me, I get suspicious when everybody agrees. Reread the letters. All of them. Out loud, if you have to."
  },
@@ -404,7 +404,7 @@
        "id": "m14_andre_12",
        "from": "andre",
        "at": "2027-11-20 21:40",
-       "text": "Call me back, old man. I'm standing in my kitchen",
+       "text": "Call me back, old man. I'm standing in my hallway",
        "unread": true
       }
      ]
@@ -590,7 +590,7 @@
        "id": "m14_arnaud_01",
        "from": "me",
        "at": "2027-10-05 19:20",
-       "text": "Your kitchen wall, Arnaud. Are you sure it wasn't holding anything up?"
+       "text": "Your living room wall, Arnaud. Are you sure it wasn't holding anything up?"
       },
       {
        "id": "m14_malfinir",
@@ -654,7 +654,7 @@
        "at": "2027-11-17 20:44",
        "text": "Félicien, it's Marion. You know, that letter, the one that said people could hear me crying. I taped it back together. I kept it. Without it, nobody would have knocked. So. That's all. There's cake left.",
        "voice": {
-        "seconds": 13,
+        "seconds": 16,
         "audio": "vm_014_marion",
         "tone": "douce, elle hésite"
        }
@@ -1096,7 +1096,7 @@
      "takenAt": "2027-09-22 20:07",
      "source": "camera",
      "scene": "interior_warm",
-     "caption": "A crate of tangerines in a small kitchen.",
+     "caption": "A crate of tangerines on a small table.",
      "details": "The receipt is underneath. They were bought that very day.",
      "place": "Félicien's place",
      "device": "Galaxy A17"
@@ -1226,7 +1226,7 @@
      "style": "document",
      "lines": [
       "CERTIFICATE",
-      "Kitchen wall, ground floor",
+      "Living room wall, ground floor",
       "\"Not load-bearing\""
      ],
      "device": "Pixel 8a"
@@ -2083,7 +2083,7 @@
      },
      "unchallenged": {
       "gesture": "He looks at the plaster dust.",
-      "text": "I picked a blue for the kitchen. He liked it."
+      "text": "I picked a blue for the living room. He liked it."
      }
     },
     {
@@ -2351,7 +2351,7 @@
    "text": "It's Lacaze. I got a letter this morning. \"It is twenty degrees in the police station.\" I had it framed."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_014_ko",
    "text": "It's Lacaze. The whole building's giving me dirty looks. We must have skipped a line. Shall we reread? Slowly."
   }

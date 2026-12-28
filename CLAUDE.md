@@ -154,6 +154,16 @@ arrêtée. La fiche App Store se met à jour depuis `release/1.1`. Pas de musiqu
 - **Enquête #009 « UNE HEURE DE TROP »** (fr + en) : l'arme est un calcul d'horaire de marée. Solution : docs/game_design/case_009.md.
 - Traductions : `scripts/translate.py list|merge|build|check` ; textes de la version : docs/appstore/FICHE_1_3.md.
 
+## La 1.4 (branche `release/1.4`)
+
+- **Enquêtes #010 à #014** (fr + en), une mécanique neuve chacune : une voix faite de vrais vocaux, une chaise visée et non une personne, des
+  batteries, une grille de mots croisés, un style d'écriture. Solutions : docs/game_design/case_010.md à case_014.md.
+  Le faux vocal de #010 est monté par `gen_voices.py` (`align`, `pieces`) ; `pitch` = la même voix, plus vieille ou plus jeune.
+- **« Mise à jour disponible »** (`UpdateNotice`, `StoreVersion.swift`, `UpdateSlip`) : la **seule** connexion ouverte par le jeu. Elle demande à Apple le numéro de
+  la version en ligne, une fois par jour au plus, n'envoie rien, et se tait sans réseau. Test : `theOnlyConnectionAsksAppleForTheVersion`.
+- **« Quoi de neuf »** (`WhatsNew`, `WhatsNewView`) : une fois après une mise à jour, jamais à un nouveau joueur. `News` est à réécrire à chaque version qui
+  apporte quelque chose. Tests : `-UITestStoreVersion <n>`, `-UITestNews YES`.
+
 ## Architecture — règles
 
 1. **CaseEngine et StoryEngine n'importent jamais SwiftUI/UIKit/SceneKit.** Foundation uniquement.

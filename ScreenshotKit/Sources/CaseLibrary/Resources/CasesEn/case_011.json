@@ -732,7 +732,7 @@
        "at": "2027-07-08 16:32",
        "text": "Barnabé, it's Mom. Hervé came by this afternoon, he brought me apricots. He tidied my nightstand, he's so kind. He was crying a little. I think it's the wedding.",
        "voice": {
-        "seconds": 13,
+        "seconds": 12,
         "audio": "vm_011_maman",
         "tone": "âgée, douce, un peu perdue"
        }
@@ -2181,7 +2181,7 @@
      "id": "s_remi_1",
      "statement": {
       "gesture": "He jingles the keys.",
-      "text": "Money trouble? No. Mr. Vialat is a charming client. Charming."
+      "text": "Money trouble? No. Mr. Vialat is a charming man. Charming."
      },
      "pieces": [
       "message:m11_facon",
@@ -2457,12 +2457,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 7,
    "audio": "end_011_ok",
    "text": "It's Lacaze. He's awake. He asked who changed his seating plan. I told him: you did."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 10,
    "audio": "end_011_ko",
    "text": "It's Lacaze. A hundred and two guests, and we got the wrong chair. I'm getting more coffee. Shall we start with the table again?"
   }

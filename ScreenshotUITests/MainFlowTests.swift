@@ -711,7 +711,7 @@ final class MainFlowTests: XCTestCase {
     // MARK: - The last investigation solved: thanks, share, review
 
     func testThanksAfterTheLastInvestigation() {
-        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009"]
+        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009,case_010,case_011,case_012,case_013,case_014"]
         startCase()
         concludeFromCarnet()
         choose(element("accuse.suspect.s_emma"))
@@ -728,6 +728,53 @@ final class MainFlowTests: XCTestCase {
         element("thanks.desk").tap()
         bureau(10, "retour au Bureau")
         snap("T3-bureau-tout-classe")
+    }
+
+    // MARK: - A new version
+
+    /// « Mise à jour disponible » under the greeting, and only when the App Store is ahead.
+    func testUpdateAvailable() {
+        app.launchArguments += ["-UITestStoreVersion", "99.0"]
+        app.launch()
+        bureau(20, "Bureau")
+        let slip = wait(element("home.update"), 5, "« Mise à jour disponible »")
+        XCTAssertTrue(slip.label.contains("99.0"), "Le numéro de la version : \(slip.label)")
+        XCTAssertTrue(slip.isHittable, "Le bouton se touche")
+        sleep(1)
+        snap("U1-mise-a-jour")
+        app.terminate()
+
+        app.launchArguments += ["-UITestStoreVersion", "1.0"]
+        app.launch()
+        bureau(20, "Bureau")
+        sleep(2)
+        XCTAssertFalse(element("home.update").exists, "Rien à proposer : l'App Store est en retard")
+    }
+
+    /// « Quoi de neuf »: once after the update, never to a new player.
+    func testNewsAfterAnUpdate() {
+        app.launchArguments += ["-UITestNews", "YES"]
+        app.launch()
+        wait(element("news.view"), 20, "« Quoi de neuf »")
+        sleep(1)
+        snap("U2-quoi-de-neuf")
+        element("news.close").tap()
+        bureau(10, "Bureau")
+
+        // The next launch says nothing more.
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestNews", "YES"]
+        app.launch()
+        bureau(20, "Bureau")
+        sleep(3)
+        XCTAssertFalse(element("news.view").exists, "Une seule fois")
+        app.terminate()
+
+        // A brand-new player has nothing to catch up on.
+        app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show", "-UITestNews", "YES"]
+        app.launch()
+        bureau(20, "Bureau")
+        sleep(3)
+        XCTAssertFalse(element("news.view").exists, "Rien pour un nouveau joueur")
     }
 
     // MARK: - Phone-wide search
@@ -1062,7 +1109,7 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(element("map.pin.pl_quai9").exists, "Le trajet passe par le Quai 9 : il apparaît sur la carte")
     }
 
-    // MARK: - Cases #002–#009: the opening (lock screen) and each case's own phone
+    // MARK: - Cases #002–#014: the opening (lock screen) and each case's own phone
 
     /// A conversation that only exists in that case's phone, and the case's title.
     private let newCases: [(id: String, title: String, conversation: String)] = [
@@ -1074,6 +1121,11 @@ final class MainFlowTests: XCTestCase {
         ("case_007", "LE DEUXIÈME STYLO", "c_choeur"),
         ("case_008", "SOUS LE MAQUILLAGE", "c_nageurs"),
         ("case_009", "UNE HEURE DE TROP", "c9_cabinet"),
+        ("case_010", "C'EST MOI, MAMIE", "c10_colette"),
+        ("case_011", "LE PLAN DE TABLE", "c11_guy"),
+        ("case_012", "MODE TEMPÊTE", "c12_aita"),
+        ("case_013", "QUATRE HORIZONTAL", "c13_eugenie"),
+        ("case_014", "CHERS VOISINS", "c14_immeuble"),
     ]
 
     func testEveryNewCaseOpensItsOwnPhone() {

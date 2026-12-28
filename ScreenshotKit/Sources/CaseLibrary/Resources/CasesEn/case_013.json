@@ -590,7 +590,7 @@
        "at": "2027-09-15 14:10",
        "text": "Mr. Vauquelin, it's Elouan. I got four across! It's \"green.\" It took me two hours, the nurse wanted to turn off the light. Hey, why are you writing about the night I fell?",
        "voice": {
-        "seconds": 13,
+        "seconds": 12,
         "audio": "vm_013_elouan",
         "tone": "un ado fatigué, mais fier"
        }
@@ -1334,7 +1334,7 @@
      "to": "achille.vauquelin@laposte.net",
      "at": "2027-09-10 11:05",
      "subject": "Your question",
-     "body": "Dear Sir,\n\nThe other green mirror was a left one, on an old Volvo. A wild boar, the customer said. I see plenty of wild boars. Usually there's hair left behind."
+     "body": "Dear Sir,\n\nThe other green mirror was a left one, on an old Volvo. A wild boar, the gentleman said. I see plenty of wild boars. Usually there's hair left behind."
     },
     {
      "id": "e13_abonne",
@@ -1344,7 +1344,7 @@
      "to": "achille.vauquelin@laposte.net",
      "at": "2027-09-14 12:00",
      "subject": "Letters from readers",
-     "body": "Three letters this week: one for, one against, one recipe."
+     "body": "Three letters this week: one for, one against, one poem."
     }
    ],
    "browser": [
@@ -2281,7 +2281,7 @@
    "text": "It's Lacaze. He went over my crossword, at the hospital. I had six mistakes. He said: erasers ready."
   },
   "lacazeFailed": {
-   "seconds": 8,
+   "seconds": 9,
    "audio": "end_013_ko",
    "text": "It's Lacaze. The crossword isn't finished, and we filled in the wrong square. Get an eraser. We start again."
   }

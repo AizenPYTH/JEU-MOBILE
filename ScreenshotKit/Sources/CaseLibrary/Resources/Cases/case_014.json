@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui a poussé Félicien dans l'escalier.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 16,
   "audio": "brief_014_lacaze",
   "text": "C'est Lacaze. Un immeuble, un corbeau, et douze voisins qui n'ont rien entendu. Ils l'ont déjà tous trouvé, leur coupable : celui qui écrit. Moi, je me méfie quand tout le monde est d'accord. Relisez les lettres. Toutes. À voix haute, s'il le faut."
  },
@@ -186,7 +186,7 @@
      "id": "jacquot",
      "name": "Bernard Jacquot",
      "phone": "+33 6 71 86 85 36",
-     "relation": "Ingénieur à la retraite, mon ancien client",
+     "relation": "Ingénieur à la retraite, il était sur ma tournée",
      "avatarHue": 0.25,
      "email": "b.jacquot@posteo.fr"
     },
@@ -404,7 +404,7 @@
        "id": "m14_andre_12",
        "from": "andre",
        "at": "2027-11-20 21:40",
-       "text": "Rappelle-moi vieux. Je suis debout dans ma cuisine",
+       "text": "Rappelle-moi vieux. Je suis debout dans mon couloir",
        "unread": true
       }
      ]
@@ -520,7 +520,7 @@
        "at": "2027-11-21 08:05",
        "text": "Félicien, c'est Sidonie. Je suis au quatrième, orthopédie. Vous êtes au deuxième, on me l'a dit. Ne bougez pas, je descends vous voir. Dès qu'on me rend ma jambe.",
        "voice": {
-        "seconds": 11,
+        "seconds": 10,
         "audio": "vm_014_sidonie",
         "tone": "autoritaire, puis plus du tout"
        },
@@ -590,7 +590,7 @@
        "id": "m14_arnaud_01",
        "from": "me",
        "at": "2027-10-05 19:20",
-       "text": "Votre mur de la cuisine, Arnaud. Vous êtes sûr qu'il ne portait rien ?"
+       "text": "Votre mur du salon, Arnaud. Vous êtes sûr qu'il ne portait rien ?"
       },
       {
        "id": "m14_malfinir",
@@ -654,7 +654,7 @@
        "at": "2027-11-17 20:44",
        "text": "Félicien, c'est Marion. Vous savez, la lettre, celle qui disait qu'on m'entendait pleurer. Je l'ai recollée. Je l'ai gardée. Sans elle, personne n'aurait sonné. Bon. Voilà. Il reste du gâteau.",
        "voice": {
-        "seconds": 13,
+        "seconds": 14,
         "audio": "vm_014_marion",
         "tone": "douce, elle hésite"
        }
@@ -1096,7 +1096,7 @@
      "takenAt": "2027-09-22 20:07",
      "source": "camera",
      "scene": "interior_warm",
-     "caption": "Un cageot de mandarines dans une petite cuisine.",
+     "caption": "Un cageot de mandarines sur une petite table.",
      "details": "Le ticket de caisse est dessous. Elles ont été achetées le jour même.",
      "place": "Chez Félicien",
      "device": "Galaxy A17"
@@ -1226,7 +1226,7 @@
      "style": "document",
      "lines": [
       "ATTESTATION",
-      "Mur de la cuisine, rez-de-chaussée",
+      "Mur du salon, rez-de-chaussée",
       "« Ne porte rien »"
      ],
      "device": "Pixel 8a"
@@ -2083,7 +2083,7 @@
      },
      "unchallenged": {
       "gesture": "Il regarde son plâtre.",
-      "text": "J'ai choisi un bleu, pour la cuisine. Il l'aimait bien."
+      "text": "J'ai choisi un bleu, pour le salon. Il l'aimait bien."
      }
     },
     {
@@ -2346,7 +2346,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 6,
    "audio": "end_014_ok",
    "text": "C'est Lacaze. J'ai reçu une lettre, ce matin. « Il fait vingt degrés dans le commissariat. » Je l'ai encadrée."
   },

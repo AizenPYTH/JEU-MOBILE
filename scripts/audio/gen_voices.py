@@ -16,6 +16,7 @@ cost is printed before anything is sent. An error of the API stops the script wi
 API: POST /v1/text-to-speech/{voice_id} (https://api.elevenlabs.io/openapi.json).
 """
 import argparse
+import base64
 import json
 import os
 import re
@@ -55,10 +56,46 @@ def request(path, key, body=None):
         sys.exit(f"API injoignable : {error.reason}")
 
 
-def phone_version(raw, target):
+def speak(entry, config, take, key, raw):
+    """One generation. With "align", the time of every character is kept beside it (for the pieces of #010)."""
+    query = urllib.parse.urlencode({"output_format": OUTPUT_FORMAT})
+    body = {"text": entry["text"], "model_id": config["model"], "language_code": config["language"],
+            "voice_settings": entry["settings"], "seed": take}
+    if entry.get("align"):
+        answer = json.loads(request(f"/v1/text-to-speech/{entry['voice_id']}/with-timestamps?{query}", key, body))
+        raw.with_suffix(".json").write_text(json.dumps(answer["alignment"], ensure_ascii=False), encoding="utf-8")
+        raw.write_bytes(base64.b64decode(answer["audio_base64"]))
+    else:
+        raw.write_bytes(request(f"/v1/text-to-speech/{entry['voice_id']}?{query}", key, body))
+
+
+def paste(entry, take, suffix, raw):
+    """#010: the made-up message is really cut out of the three others. Costs nothing."""
+    parts, graph = [], []
+    for number, (source, words) in enumerate(entry["pieces"]):
+        file = OUT / f"{source}{suffix}_take{take}_raw.mp3"
+        times = json.loads(file.with_suffix(".json").read_text(encoding="utf-8"))
+        text = "".join(times["characters"]).lower()
+        first = text.index(words.lower())
+        last = first + len(words.rstrip(".,")) - 1
+        start = max(0, times["character_start_times_seconds"][first] - 0.03)
+        end = times["character_end_times_seconds"][last] + 0.05
+        parts += ["-i", str(file)]
+        graph.append(f"[{number}:a]atrim={start:.3f}:{end:.3f},asetpts=PTS-STARTPTS,"
+                     f"loudnorm=I=-18:TP=-2:LRA=9,aresample=44100,apad=pad_dur=0.28[p{number}]")
+    joined = "".join(f"[p{i}]" for i in range(len(entry["pieces"])))
+    graph.append(f"{joined}concat=n={len(entry['pieces'])}:v=0:a=1[out]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *parts, "-filter_complex", ";".join(graph), "-map", "[out]",
+                    "-b:a", "128k", str(raw)], check=True)
+
+
+def phone_version(raw, target, pitch=0):
     """Like a voice message recorded on a phone: mono, 250-3 600 Hz, compressed, faint room noise."""
+    # A few semitones, at the same speed: the same voice, older or younger.
+    ratio = 2 ** (pitch / 12)
+    shift = f"aresample=44100,asetrate={44100 * ratio:.0f},aresample=44100,atempo={1 / ratio:.5f}," if pitch else ""
     graph = (
-        "[0:a]aformat=channel_layouts=mono,highpass=f=250,lowpass=f=3600,"
+        f"[0:a]{shift}aformat=channel_layouts=mono,highpass=f=250,lowpass=f=3600,"
         "acompressor=threshold=-22dB:ratio=3:attack=8:release=160,loudnorm=I=-18:TP=-2:LRA=9,"
         "aresample=16000[voice];"
         "anoisesrc=color=pink:sample_rate=16000:amplitude=0.012:seed=7,highpass=f=180,lowpass=f=3000[room];"
@@ -106,7 +143,8 @@ def main():
     for entry, take, _ in jobs:
         print(f"+ {entry['id']} prise {take} · {entry['character']} · {len(entry['text'])} caractères")
         print(f"  transcription : {transcript(entry['text'])}")
-    characters = sum(len(entry["text"]) for entry, _, _ in jobs)
+    jobs.sort(key=lambda job: bool(job[0].get("pieces")))
+    characters = sum(len(entry["text"]) for entry, _, _ in jobs if not entry.get("pieces"))
     print(f"Coût estimé : {len(jobs)} génération(s), {characters} caractères, "
           f"≈ {characters * CREDITS_PER_CHARACTER:.0f} crédits (≈ {characters * DOLLARS_PER_1000 / 1000:.3f} $)")
     if args.dry_run or not jobs:
@@ -116,18 +154,13 @@ def main():
     if not key:
         sys.exit("La variable d'environnement ELEVENLABS_API_KEY n'est pas définie.")
     OUT.mkdir(exist_ok=True)
-    query = urllib.parse.urlencode({"output_format": OUTPUT_FORMAT})
     for entry, take, raw in jobs:
-        audio = request(f"/v1/text-to-speech/{entry['voice_id']}?{query}", key, {
-            "text": entry["text"],
-            "model_id": config["model"],
-            "language_code": config["language"],
-            "voice_settings": entry["settings"],
-            "seed": take,
-        })
-        raw.write_bytes(audio)
+        if entry.get("pieces"):
+            paste(entry, take, suffix, raw)
+        else:
+            speak(entry, config, take, key, raw)
         phone = raw.with_name(raw.name.replace("_raw.mp3", "_phone.m4a"))
-        phone_version(raw, phone)
+        phone_version(raw, phone, entry.get("pitch", 0))
         print(f"✓ {raw.name} et {phone.name} · {seconds(raw):.1f} s")
 
 

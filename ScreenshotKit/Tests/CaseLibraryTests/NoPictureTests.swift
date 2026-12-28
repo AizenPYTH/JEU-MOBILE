@@ -24,12 +24,19 @@ struct NoPictureTests {
         #expect(scanned > 50)
     }
 
-    /// Offline: the game has no server and never opens a connection of its own.
-    @Test func theGameOpensNoConnection() throws {
+    /// The game has no server. One connection only: the App Store's version number, asked to Apple.
+    @Test func theOnlyConnectionAsksAppleForTheVersion() throws {
         let walker = FileManager.default.enumerator(at: Self.sources, includingPropertiesForKeys: nil)
         while let url = walker?.nextObject() as? URL {
             guard url.pathExtension == "swift" else { continue }
-            #expect(!(try String(contentsOf: url, encoding: .utf8)).contains("URLSession"), "\(url.lastPathComponent)")
+            let text = try String(contentsOf: url, encoding: .utf8)
+            if url.lastPathComponent == "StoreVersion.swift" {
+                let addresses = text.matches(of: /https?:\/\/[^\/"]+/).map { String($0.output) }
+                #expect(addresses == ["https://itunes.apple.com"])
+                #expect(!text.contains("httpBody") && !text.contains("httpMethod"), "nothing is sent")
+            } else {
+                #expect(!text.contains("URLSession"), "\(url.lastPathComponent)")
+            }
         }
     }
 

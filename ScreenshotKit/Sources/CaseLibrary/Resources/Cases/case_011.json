@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui a versé les gouttes dans le verre.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 16,
   "audio": "brief_011_lacaze",
   "text": "C'est Lacaze. Cent deux invités, un orchestre, une pièce montée. Et au milieu, un petit verre que personne n'a vu. Je déteste les mariages. Tout le monde s'embrasse, et personne ne regarde la table. Regardez-la pour moi."
  },
@@ -732,7 +732,7 @@
        "at": "2027-07-08 16:32",
        "text": "Barnabé, c'est maman. Hervé est venu cet après-midi, il m'a porté des abricots. Il a rangé ma table de nuit, il est gentil. Il pleurait un peu. Je crois que c'est le mariage.",
        "voice": {
-        "seconds": 13,
+        "seconds": 12,
         "audio": "vm_011_maman",
         "tone": "âgée, douce, un peu perdue"
        }
@@ -2181,7 +2181,7 @@
      "id": "s_remi_1",
      "statement": {
       "gesture": "Il fait tinter les clés.",
-      "text": "Des histoires d'argent ? Non. Monsieur Vialat est un client charmant. Charmant."
+      "text": "Des histoires d'argent ? Non. Monsieur Vialat est un homme charmant. Charmant."
      },
      "pieces": [
       "message:m11_facon",
@@ -2457,7 +2457,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 6,
    "audio": "end_011_ok",
    "text": "C'est Lacaze. Il est réveillé. Il a demandé qui avait changé son plan de table. Je lui ai dit : vous."
   },

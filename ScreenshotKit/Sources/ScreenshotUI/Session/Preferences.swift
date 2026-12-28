@@ -26,6 +26,13 @@ enum Preferences {
     /// The thank-you screen (every investigation solved) was shown.
     static let thanksShownKey = "conclude.thanksShown"
 
+    /// The version whose news was shown, or the one first installed (« Quoi de neuf »).
+    static let newsSeenKey = "conclude.newsSeen"
+    /// The App Store's version: when it was last asked, its number, the iOS it needs.
+    static let storeAskedKey = "conclude.store.asked"
+    static let storeVersionKey = "conclude.store.version"
+    static let storeSystemKey = "conclude.store.system"
+
     static var sounds: Bool {
         UserDefaults.standard.object(forKey: soundsKey) as? Bool ?? true
     }

@@ -16,6 +16,11 @@ chemin, textes que seule une image impossible pouvait montrer.
 | #007 LE DEUXIÈME STYLO (1.1) | — → 3,5 | intermédiaire + | e_warning, e_lamp, e_pen, e_motive (4) | 151 s |
 | #008 SOUS LE MAQUILLAGE (1.1) | — → 4 | la plus retorse | e_swap, e_tattoo_lie, e_call, e_motive (4) | 96 s |
 | #009 UNE HEURE DE TROP (1.3) | — → 4 | exigeante, un calcul à refaire | e9_panneau, e9_uneheure, e9_savait, e9_phoque, e9_signe (5) | 171 s |
+| #010 C'EST MOI, MAMIE (1.4) | — → 3 | exigeante, des voix à réécouter | e10_colle, e10_transfert, e10_atelier, e10_acompte, e10_colis (5) | 217 s |
+| #011 LE PLAN DE TABLE (1.4) | — → 3 | exigeante, une place à table | e11_table, e11_echange, e11_verveine, e11_gouttes, e11_lettre (5) | 216 s |
+| #012 MODE TEMPÊTE (1.4) | — → 4 | très exigeante, une batterie qui parle | e12_quatre, e12_quarante, e12_prise, e12_station, e12_montre (5) | 140 s |
+| #013 QUATRE HORIZONTAL (1.4) | — → 4 | très exigeante, un message caché | e13_mots, e13_brouillon, e13_blancs, e13_sanglier, e13_cabane (5) | 213 s |
+| #014 CHERS VOISINS (1.4) | — → 5 | la plus retorse, une affaire de style | e14_tic, e14_escalierb, e14_rapport, e14_cle, e14_code (5) | 175 s |
 
 \* estimation de `CaseAnalysis.minimalPathSeconds` (coûts en temps + lecture), niveau Détective (8 min). Les tests
 exigent que l'essentiel soit visible en moins de la moitié du temps, et que #001 demande le moins de pièces.
@@ -34,5 +39,5 @@ Ce qui a changé partout :
   l'appareil et ce qu'on remarque. Un indice visuel est toujours écrit, de façon neutre.
 
 Le détail par affaire (audit, chemin minimal : essentiels / secondaires / ambiance / fausses pistes / inutiles, liste
-des changements, adaptations photo, risques) : `case_001.md` … `case_009.md`. Solutions, coupables et logique
+des changements, adaptations photo, risques) : `case_001.md` … `case_014.md`. Solutions, coupables et logique
 centrale : inchangés.

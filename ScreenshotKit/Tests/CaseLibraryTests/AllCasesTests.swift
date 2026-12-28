@@ -46,6 +46,7 @@ struct AllCasesTests {
                 }
             }
             game.markSeen(ref)
+            game.listen(to: ref.id) // a voice message counts once heard; nothing for the others
         case .draft, .call:
             game.openApp(ref.kind == .call ? .phone : .messages)
             game.markSeen(ref)

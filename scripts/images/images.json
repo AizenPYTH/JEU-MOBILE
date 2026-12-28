@@ -20,7 +20,12 @@
       "case_006": "The two phones of this case are ordinary: casual, hurried family shots, slightly crooked.",
       "case_007": "This phone's owner is a beekeeper in the Cévennes: practical, quick shots, natural light, a bit of dirt on the lens.",
       "case_008": "This phone's owner is a lifeguard from Dunkirk: cheerful, spontaneous shots, grey northern light.",
-      "case_009": "This phone's owner is a car loss adjuster in Vendée, on the Atlantic coast: practical, well-exposed evidence shots at work, warm casual ones at home."
+      "case_009": "This phone's owner is a car loss adjuster in Vendée, on the Atlantic coast: practical, well-exposed evidence shots at work, warm casual ones at home.",
+      "case_010": "This phone's owner is a grandmother of 76 in Annecy learning to use her first smartphone: slightly tilted, a bit too close or too far, warm home light. Pictures she received from her grandson are quick, cheerful phone shots.",
+      "case_011": "This phone's owner is an obsessive wedding organiser near Uzès, in the south of France: tidy, level, checking-that-everything-is-in-place shots, golden July light.",
+      "case_012": "This phone's owner is the keeper of a mountain refuge in the Pyrenees: practical shots with a rugged phone, cold blue snow light outside, warm wood inside.",
+      "case_013": "This phone's owner is a crossword setter of 67 with a cheap phone: careful, centred, slightly soft shots, quiet provincial light.",
+      "case_014": "This phone's owner is a retired mailman of 68 in an old apartment building in Besançon: frontal, tidy, slightly dim indoor shots taken standing."
     }
   },
   "images": [
@@ -1625,6 +1630,644 @@
       "kind": "portrait",
       "format": "id",
       "prompt": "A French woman of 34, a car loss adjuster, long dark brown hair in a messy braid, freckles, hazel eyes, a gap between her front teeth, laughing. On a windy harbour, taken by a friend, head and shoulders only. Green parka.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_pedalo",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A selfie at arm's length by a cheerful 19-year-old boy with messy brown curls and a green T-shirt, on a bright yellow pedal boat in the middle of a large turquoise alpine lake; next to him another young man of 20, with short black hair and an open Hawaiian shirt, is pedalling with an exhausted grimace, both hands on the seat. Neither holds another phone. Mountains behind, June sun.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_tarte",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A homemade blueberry tart on a table with an old checked oilcloth, one slice already cut out, a kitchen knife with blue juice, an empty dessert plate with crumbs, afternoon light from a window.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_enveloppe",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Looking down into an open wooden sideboard drawer: a large thick closed envelope printed with colourful flowers, some loose batteries, a magnifying glass, a worn deck of playing cards, an old key ring.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_anniv",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A birthday party table in the back room of a small French brasserie in the evening: a big cake with candles that have just been blown out and are still smoking, blue balloons, glasses, about fifteen guests of all ages behind the table, blurred by movement and low light.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_lac",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The lake of Annecy and its mountains seen from a quay in the early evening, a swan, calm water; the photographer's blurry pink fingertip covers the left corner of the picture.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_tapis",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A student's tiny studio floor: a grey rug with a big yellow stain of melted raclette cheese, a small black non-stick raclette pan upside down on it, a sock, a plastic plate, morning light.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "p10_geranium",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "Red geraniums in long pots on the balcony of the floor above, seen from below on a balcony, water dripping from under the pots, very shiny dark green leaves, bright June morning.",
+      "take": 1
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "portrait_franck",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 50, brasserie owner, broad face, tired blue eyes with bags under them, short greying brown hair, two-day stubble, a warm half-smile. Behind a zinc bar with bottles out of focus. Dark shirt with rolled sleeves and a black apron.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "portrait_sylvie",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 47, school nurse, light brown hair tied up quickly, light eyes, freckled skin, a worried line between her eyebrows, small smile. In a car park in daylight, taken by her brother. Mustard yellow scarf and denim jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "portrait_ludo",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French young man of 20 of Italian descent, short black hair, thick eyebrows, big mischievous grin, small gap in his teeth, a trace of moustache. On the shore of a lake. Open Hawaiian shirt over a white T-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "portrait_brigitte",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 61, club volunteer, neat short blond-grey hair with a side parting, round pale pink glasses, soft face, attentive friendly smile. In a community room with folding tables behind her. Lilac cardigan with a small brooch.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_010",
+      "number": "010",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 76, white wavy short hair, lively dark eyes, deep laughter lines, pink cheeks, amused smile. On a balcony with red geraniums, taken by her grandson. Blue flowered blouse and reading glasses on a cord.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "p11_table",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A straight frontal view, from one side of a long wedding table in an old stone orangery with big glass doors behind it, white tablecloth, golden evening light, no guests. On the table, a single straight horizontal row of exactly NINE identical small stemmed liqueur glasses, evenly spaced from the left edge to the right edge of the picture, all full. Counting from the left: glasses 1, 2, 3 and 4 hold perfectly clear, transparent bright green liqueur; glass 5, exactly in the centre of the picture, holds a visibly cloudy, milky, opaque pale green liquid; glasses 6, 7, 8 and 9 are clear bright green again. So four clear glasses on each side of the single cloudy one. Behind each glass, a small folded blank white place card. All nine glasses in focus, taken from 1.5 metres.",
+      "take": 2
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "p11_riviere",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A bride and a groom standing barefoot in a shallow green river under trees in southern France, golden evening light: he, 35, dark curly hair, beige suit with rolled-up trousers, holds his shoes in his hand; she, about 30, laughs with her wedding dress lifted up to her knees.",
+      "take": 1
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "p11_pivoines",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Buckets full of white peonies packed in the back of an open old delivery van, a small battery-powered pocket fan tied with string to the first bucket, late afternoon sun, gravel.",
+      "take": 1
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "p11_piscine",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A country house swimming pool in the south of France whose water has turned completely opaque green, the back of a white plastic garden chair just showing under the surface, dry lawn, plane trees, morning.",
+      "take": 1
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "p11_maman",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A bright, tidy bedroom in a retirement home: a straw hat decorated with fabric flowers lies on the made bed, a saucer with a few apricot stones on the window sill, a completely empty tidy nightstand with a lamp. Nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "p11_cravate",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A mirror picture, framed from the chin down to the waist so that no face is visible: a man in a white shirt is tying a bright yellow necktie printed with small ducks, one hand holding the phone, a plain bedroom behind him.",
+      "take": 1
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "portrait_tiago",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Portuguese-French man of 35, dark curly hair, short well-kept beard, warm brown eyes, slightly embarrassed smile. In a sunny garden under a plane tree. White linen shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "portrait_estelle",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 42, florist, long auburn hair in a loose bun, green eyes, sun-freckled skin, an ironic smile, a pencil behind her ear. In front of flower buckets. Dark green apron over a grey T-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "portrait_remi",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 47, owner of a country estate, tanned, thinning sandy hair, blue eyes, reddish nose, friendly but stressed look. In front of an old stone wall with ivy. Pale blue polo shirt with no logo and a straw hat pushed back.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "portrait_herve",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 68, elegant, slicked-back silver hair, thin white moustache, brown eyes, courteous smile. On a terrace at a family party. Cream linen jacket and a navy bow tie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_011",
+      "number": "011",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 44, meticulous, short neat brown hair, rectangular glasses, clean-shaven, a proud slightly tense smile. In front of a stone wall in the evening sun. White shirt and a yellow tie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "p12_lampe",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A small stone mountain refuge in deep snow at nightfall, a very strong warm yellow lamp burning on a short mast on its roof, the light spilling over the snow all the way up to a ridge, dark blue sky, nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "p12_soupe",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A big rustic wooden table inside a mountain refuge, a wood-burning stove glowing behind it, four bowls of soup, one of them already empty, and an open picture book showing a photo of a cow. Late afternoon, snow at the window, nobody.",
+      "take": 1
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "p12_luge",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A very old wooden sled repaired with rope and mismatched planks standing in the snow in front of a refuge; far behind it, a snowy hedge with a broken gap in it the size of the sled. Early morning, blue light.",
+      "take": 1
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "p12_chasse",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A yellow snowplow truck stopped across a narrow street of a small Pyrenean town at dusk in a snowstorm, snow falling sideways in the headlights, a gloved hand holding a steaming mug out of the driver's window.",
+      "take": 1
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "p12_crete",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A snowy mountain ridge in the Pyrenees in bright sunshine under a deep blue sky, a line of small hoof tracks in the snow, and far below, tiny, the roof of a stone refuge.",
+      "take": 1
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "p12_chevre",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A white goat with a yellow tag-free collar standing indoors in front of an old stone sink in a mountain refuge, a checked tea towel hanging half eaten from its mouth, a metal bowl on the floor behind it, the goat looks straight at the camera.",
+      "take": 1
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "portrait_bastien12",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 34, mountain refuge helper, long blond hair in a messy bun, chapped red cheeks, scruffy beard, big blue eyes, sheepish smile. In front of a woodpile in the snow. Thick orange knitted jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "portrait_nadege12",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 45, engineer of Caribbean origin, brown skin, short natural black hair, fine glasses, confident look, slight smile. In a mountain village street in winter. Grey technical jacket with no logo and a turquoise scarf.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "portrait_ambre",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 41, country doctor, straight dark chin-length hair, dark circles, brown eyes, thoughtful look, sad half-smile. In front of a stone house, taken outdoors in autumn. Long dark coat and a red scarf.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "portrait_victor12",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 29, mountain runner, lean angular face, very short dark hair, sunburnt cheekbones with the pale mark of ski goggles, white teeth, winning smile. On a snowy path in bright sun. Tight blue running jacket with no logo and a headband.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_012",
+      "number": "012",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 38, mountain refuge keeper, thick dark beard, brown woolly hair under a grey beanie, light brown eyes with crow's feet, calm smile. In front of a stone refuge in the snow. Old green fleece.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_coque",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Close view from above of a dark metallic GREEN plastic car wing-mirror cover, only the empty painted shell, cracked on one side, lying in long wet grass near the edge of a canal lock, a bit of dark water and stone kerb visible at the top of the picture, grey September morning.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_retro_adele",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The right-hand side of an old green Renault 4 parked in an underground car park, seen from the front right corner: its right wing mirror hangs down from its bracket by an electric wire; on the far side, the left wing mirror is intact and in place. Neon light.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_velo",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An old black gentleman's bicycle with a worn brown leather saddlebag leaning against a limestone wall in a quiet street of a small Burgundy town, morning light.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_echecs",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A wooden chessboard with a game in progress on a small table, two glasses of red wine, the hand of an elderly man pushing a white pawn, bookshelves, lamp light in the evening.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_fete",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An outdoor wine festival at dusk in a village square in Burgundy: a small wooden stage with string lights, a stout man of 55 with a red and gold ceremonial wine brotherhood sash speaking into a microphone, seen from the crowd, about a hundred people raising their glasses.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_tomates",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Enormous ripe red tomatoes growing behind a low wire garden fence, one of the plants leans over the fence with a huge tomato hanging on this side, early morning sun.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "p13_chat",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A grey cat lying asleep across the pages of a big old open dictionary on a desk, the printed text too small and blurred to read, a pencil and an eraser beside it, warm desk lamp at night.",
+      "take": 1
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "portrait_philippine",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 31, proofreader, black bob with a fringe, very pale skin, big round tortoiseshell glasses, ink on her fingers near her chin, a sharp little smile. In an old newspaper office with shelves. Burgundy jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "portrait_gonzague",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 55, local newspaper boss, stout, red face, wavy grey hair combed back, small eyes, satisfied smile. In front of a vineyard. Tweed jacket and a loosened mustard tie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "portrait_adele",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 35, long chestnut hair, hazel eyes, dimples, light freckles, slightly guilty smile. In a street of Dijon with half-timbered houses out of focus. Khaki raincoat and a striped jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "portrait_lucien",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 67, country doctor, bald on top with short white hair at the sides, tired kind grey eyes, deep lines, white short beard, gentle smile. In a book-lined living room in the evening. Brown corduroy jacket and dark turtleneck.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_013",
+      "number": "013",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 67, crossword setter, tall forehead, unruly white hair, bushy grey eyebrows, thin metal glasses low on his nose, mischievous look. At a desk covered with papers. Grey cardigan with a pencil in the pocket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "p14_mandarines",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A wooden crate full of tangerines with a few leaves on a small table in an old, very tidy little French kitchen, a crumpled receipt sticking out from under the crate, evening ceiling light.",
+      "take": 1
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "p14_concert",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "View from the wings of a small concert hall stage in the evening: a trumpet resting on top of a guitar amplifier, cables, a microphone stand, red and blue stage lights, the dark silhouettes of a small audience beyond, a blank torn poster on the side wall.",
+      "take": 1
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "p14_boites",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A row of old metal mailboxes on the wall of the entrance hall of a modest French apartment building, each with a small new cream-coloured label with illegible handwriting, four brass thumbtacks on an empty cork board next to them, worn tiled floor.",
+      "take": 1
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "p14_plateau",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A hospital bed seen by the person lying in it: a meal tray with a half-eaten bread roll on the bed table, legs under a white blanket, and on the window sill a line of breadcrumbs carefully set out, grey November light.",
+      "take": 1
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "p14_fissure",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A long, wide diagonal crack in the old plaster wall of a narrow spiral service staircase, and an old postcard with a mountain landscape stuck upright into the crack, holding by itself, bare light bulb, worn stone steps.",
+      "take": 1
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "p14_pigeon",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A very fat grey pigeon standing on the railing of a small balcony, staring straight into the camera with one orange eye, flower pots and a bowl of seed, tiled roofs of Besançon behind, morning.",
+      "take": 1
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "portrait_sidonie",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 74, very upright, silver hair in a tight high bun, sharp pale eyes, thin lips, pearl earrings, haughty look with a hint of amusement. On a balcony with a pigeon out of focus. Violet woollen cardigan with a brooch.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "portrait_sofiane",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 33 of North African descent, trumpet player, short curly black hair, trimmed beard, bright brown eyes, wide warm smile. On a rooftop terrace in the evening. Rust-coloured shirt over a black T-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "portrait_arnaud",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 39, home renovator, square jaw, short dusty light brown hair, plaster dust on his cheek and eyebrows, green eyes, tired grin. In a room under renovation with bare walls. Grey work T-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "portrait_laurence",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 52, property manager, straight ash-blond hair cut at the shoulders, neat fringe, light blue eyes, discreet make-up, polite closed smile. In a small office with binders out of focus. Navy blazer and a cream silk scarf.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_014",
+      "number": "014",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 68, retired mailman, weathered friendly face, grey crew cut, big ears, white moustache, clear blue eyes, calm smile. In front of an apartment building door. Navy blue wool cardigan over a checked shirt.",
       "take": 1,
       "face": [
         180,

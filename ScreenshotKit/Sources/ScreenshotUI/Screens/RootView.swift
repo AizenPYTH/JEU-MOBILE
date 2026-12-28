@@ -126,6 +126,8 @@ struct GameRoot: View {
     @Environment(\.requestReview) private var requestReview
     /// An investigation was just solved: Apple's review request waits for the Bureau.
     @State private var reviewOwed = false
+    /// « Quoi de neuf », once after an update.
+    @State private var showsNews = false
     private let cases: [CaseFile]
     private let rules: GameRules?
     private let loadError: String?
@@ -161,7 +163,20 @@ struct GameRoot: View {
         .onAppear(perform: refreshDaily)
         .onChange(of: scenePhase) { _, phase in
             // Back after midnight: a new day.
-            if phase == .active { refreshDaily() }
+            if phase == .active {
+                refreshDaily()
+                Task { await StoreVersion.shared.refresh() }
+            }
+        }
+        .task {
+            showNewsIfDue()
+            await StoreVersion.shared.refresh()
+        }
+        .sheet(isPresented: $showsNews) {
+            WhatsNewView(cases: mainCases.filter { News.cases.contains($0.id) }, onClose: { showsNews = false })
+                .presentationDetents([.large])
+                .presentationCornerRadius(Trace.Radius.sheet)
+                .presentationBackground(Trace.Colors.paper)
         }
         .animation(noMotion ? .easeInOut(duration: 0.2) : Trace.Motion.paper, value: stageKey)
         .onChange(of: stageKey) { _, key in
@@ -206,6 +221,17 @@ struct GameRoot: View {
         }
     }
 
+    /// Once after an update, on the Bureau, for someone who already played. The version is noted either way.
+    private func showNewsIfDue() {
+        guard loadError == nil, case .home = stage, UITestHooks.showsNews else { return }
+        let defaults = UserDefaults.standard
+        let due = WhatsNew.isDue(installed: StoreVersion.installed, news: News.version,
+                                 lastSeen: defaults.string(forKey: Preferences.newsSeenKey),
+                                 returning: assigned || !attempts.isEmpty || savedGame != nil)
+        defaults.set(StoreVersion.installed, forKey: Preferences.newsSeenKey)
+        showsNews = due
+    }
+
     private func refreshDaily() {
         daily = DailyStore.today()
         missedDaily = DailyStore.missed()
@@ -247,6 +273,7 @@ struct GameRoot: View {
                            daily: daily,
                            missedDaily: missedDaily,
                            onDaily: { stage = .daily($0) },
+                           update: StoreVersion.shared.offered,
                            onOpen: { stage = .intro($0) },
                            onResume: resumeSaved,
                            onReport: openReport,
@@ -857,6 +884,7 @@ struct DamagedFileView: View {
 /// `-UITestSolved <ids>` starts with these cases already solved (comma-separated),
 /// `-UITestFirstLaunch skip|show`: `skip` = a returning, assigned player (Élise A, tutorial seen);
 /// `show` = a brand-new player (tutorial bubbles, who investigates after the first case),
+/// `-UITestNews YES` lets « Quoi de neuf » appear, `-UITestStoreVersion <number>` plays the App Store's answer,
 /// `-UITestReminders YES` lets iOS ask about reminders on the first entry. The
 /// reset also clears the story's save and the Bureau's remembered mode, and makes the story's lines
 /// appear at once.
@@ -881,6 +909,20 @@ enum UITestHooks {
         !isTesting || UserDefaults.standard.bool(forKey: "UITestReview")
     }
 
+    /// « Quoi de neuf »: same rule, `-UITestNews YES` lets it appear.
+    static var showsNews: Bool {
+        !isTesting || UserDefaults.standard.bool(forKey: "UITestNews")
+    }
+
+    /// `-UITestStoreVersion <number>`: the App Store's version, without asking Apple.
+    static var storeVersion: String? {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "UITestStoreVersion")
+        #else
+        nil
+        #endif
+    }
+
     static func applyAtLaunch() {
         #if DEBUG
         let defaults = UserDefaults.standard
@@ -898,6 +940,7 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.deskModeKey)
             defaults.removeObject(forKey: Preferences.thanksShownKey)
             defaults.removeObject(forKey: Preferences.reviewAskedKey)
+            defaults.removeObject(forKey: Preferences.newsSeenKey)
             DailyStore.reset()
             defaults.removeObject(forKey: Preferences.remindersKey)
             for id in (defaults.string(forKey: "UITestSolved") ?? "").split(separator: ",") {

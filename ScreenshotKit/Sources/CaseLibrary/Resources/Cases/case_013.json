@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui a fait disparaître Achille.",
  "briefing": {
-  "seconds": 17,
+  "seconds": 16,
   "audio": "brief_013_lacaze",
   "text": "C'est Lacaze. Sa grille, je la fais tous les matins, au café. Jamais finie. Cette semaine, le quatre horizontal m'a paru bizarre, quatre jours de suite. Ce monsieur ne fait jamais rien par hasard. Je crois qu'il parlait à quelqu'un."
  },
@@ -590,7 +590,7 @@
        "at": "2027-09-15 14:10",
        "text": "Monsieur Vauquelin, c'est Elouan. J'ai trouvé le quatre horizontal ! C'est « verte ». J'ai mis deux heures, l'infirmier voulait éteindre. Dites, pourquoi vous parlez de la nuit où je suis tombé ?",
        "voice": {
-        "seconds": 13,
+        "seconds": 11,
         "audio": "vm_013_elouan",
         "tone": "un ado fatigué, mais fier"
        }
@@ -1334,7 +1334,7 @@
      "to": "achille.vauquelin@laposte.net",
      "at": "2027-09-10 11:05",
      "subject": "Votre question",
-     "body": "Monsieur,\n\nL'autre rétro vert, c'était un gauche, sur une vieille Volvo. Un sanglier, m'a dit le client. J'en vois, des sangliers. D'habitude, il reste des poils."
+     "body": "Monsieur,\n\nL'autre rétro vert, c'était un gauche, sur une vieille Volvo. Un sanglier, m'a dit le monsieur. J'en vois, des sangliers. D'habitude, il reste des poils."
     },
     {
      "id": "e13_abonne",
@@ -1344,7 +1344,7 @@
      "to": "achille.vauquelin@laposte.net",
      "at": "2027-09-14 12:00",
      "subject": "Courrier des lecteurs",
-     "body": "Trois lettres cette semaine : une pour, une contre, une recette."
+     "body": "Trois lettres cette semaine : une pour, une contre, un poème."
     }
    ],
    "browser": [
@@ -2276,7 +2276,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 8,
+   "seconds": 7,
    "audio": "end_013_ok",
    "text": "C'est Lacaze. Il m'a relu une grille, à l'hôpital. J'avais six fautes. Il m'a dit : à vos gommes."
   },
