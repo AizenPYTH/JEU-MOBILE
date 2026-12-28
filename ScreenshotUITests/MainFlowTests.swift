@@ -175,7 +175,11 @@ final class MainFlowTests: XCTestCase {
 
     private func openApp(_ id: String) {
         goHome()
-        wait(element("app.\(id)"), 5, "app tile \(id)").tap()
+        let tile = wait(element("app.\(id)"), 5, "app tile \(id)")
+        // On a slow Mac the home screen may still be sliding in, or a banner passing over the tile.
+        let deadline = Date().addingTimeInterval(6)
+        while !tile.isHittable, Date() < deadline { usleep(300_000) }
+        tile.tap()
     }
 
     /// Opens an app from the home screen and checks it announces itself in its header.
