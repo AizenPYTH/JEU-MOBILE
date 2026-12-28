@@ -1,0 +1,33 @@
+objc[20110]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1083ec310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108480398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testAlibiModeFirstCheck]' passed (116.818 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testCalmInvestigationThenShare]' passed (222.319 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testChallengeLevelsAndReplay]' passed (291.958 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testConfrontation]' passed (222.584 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testDailyChallenge]' passed (128.869 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testEnglish]' passed (155.605 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testEveryNewCaseOpensItsOwnPhone]' passed (615.146 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testFirstLaunchToTheBureau]' passed (260.178 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testGlobalSearchAcrossApps]' passed (68.525 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testInteractiveMap]' passed (52.296 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testLivingPhone] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[ScreenshotUITests.MainFlowTests testLivingPhone]' failed (216.147 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testLockedNotesCode]' passed (79.797 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly]' passed (316.998 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPicturesOfTheFirstCase]' passed (118.242 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' passed (73.592 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testQuitAndResume]' passed (114.456 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer]' passed (68.997 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testResumeAfterQuittingTheApp]' passed (178.150 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testReviewAfterTheFirstCaseSolved]' passed (133.189 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testScrollStartsOnItems]' passed (78.660 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testSettingsRelaxedTime]' passed (105.960 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryFirstChapter]' passed (278.971 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryWithACaseAlreadySolved]' passed (94.267 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testThanksAfterTheLastInvestigation]' passed (105.107 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTimeUpWrongConclusionThenRetry]' passed (278.733 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTwoPhones]' passed (41.468 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testVoiceMessageAndRelative]' passed (100.679 seconds).
+	 Executed 27 tests, with 1 failure (0 unexpected) in 4517.711 (4517.749) seconds
+	 Executed 27 tests, with 1 failure (0 unexpected) in 4517.711 (4517.751) seconds
+	 Executed 27 tests, with 1 failure (0 unexpected) in 4517.711 (4517.760) seconds
+commit b24cd6f8b6d8aabf783aadb59d9cff40c2a2b291

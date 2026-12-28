@@ -1,0 +1,46 @@
+    t =   126.02s         Capturing element debug description
+    t =   126.33s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   126.33s         Checking existence of `"live.new" Any`
+    t =   130.93s         Capturing element debug description
+    t =   131.34s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   131.34s         Checking existence of `"live.new" Any`
+    t =   136.29s         Capturing element debug description
+    t =   136.39s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   136.39s         Checking existence of `"live.new" Any`
+    t =   140.24s         Capturing element debug description
+    t =   140.35s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   140.35s         Checking existence of `"live.new" Any`
+    t =   143.94s         Capturing element debug description
+    t =   144.34s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   144.34s         Checking existence of `"live.new" Any`
+    t =   146.48s         Capturing element debug description
+    t =   147.34s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   147.34s         Checking existence of `"live.new" Any`
+    t =   149.71s         Capturing element debug description
+    t =   150.35s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   150.35s         Checking existence of `"live.new" Any`
+    t =   155.38s         Capturing element debug description
+    t =   156.34s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   156.34s         Checking existence of `"live.new" Any`
+    t =   163.27s         Capturing element debug description
+    t =   163.37s     Checking `Expect predicate `existsNoRetry == 1` for object "live.new" Any`
+    t =   163.37s         Checking existence of `"live.new" Any`
+    t =   165.57s Find the "message.m_c_group_038" Other
+    t =   170.28s Checking existence of `"message.m_lv03" Any`
+    t =   175.26s Added attachment named '81-nouveau-message'
+    t =   175.26s Tap "live.new" Any
+    t =   175.26s     Wait for com.aizenpyth.screenshot to idle
+    t =   175.27s     Find the "live.new" Any
+    t =   176.17s     Check for interrupting elements affecting "live.new" Button
+    t =   176.54s     Synthesize event
+    t =   177.03s     Wait for com.aizenpyth.screenshot to idle
+    t =   178.07s Waiting 6.0s for "message.m_lv03" Any to exist
+    t =   179.12s     Checking `Expect predicate `existsNoRetry == 1` for object "message.m_lv03" Any`
+    t =   179.13s         Checking existence of `"message.m_lv03" Any`
+    t =   181.52s Added attachment named '81b-message-arrive'
+    t =   181.53s Find the "message.m_lv03" Any
+    t =   182.87s Find the "phone.home" Any
+    t =   182.97s Waiting 120.0s for "phone.signal" Any to exist
+    t =   184.02s     Checking `Expect predicate `existsNoRetry == 1` for object "phone.signal" Any`
+    t =   184.02s         Checking existence of `"phone.signal" Any`
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testLivingPhone] : Failed to get matching snapshots: Timed out while evaluating UI query.
