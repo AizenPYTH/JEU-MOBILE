@@ -41,7 +41,7 @@ struct WhatsNewView: View {
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Button(L10n.t("news.close"), action: onClose)
-                .buttonStyle(CTAButtonStyle())
+                .buttonStyle(CTAButtonStyle(onPaper: true))
                 .accessibilityIdentifier("news.close")
                 .padding(.horizontal, Trace.Spacing.l)
                 .padding(.vertical, Trace.Spacing.m)

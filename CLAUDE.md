@@ -289,6 +289,8 @@ L'interface (ScreenshotUI) ne compile qu'avec Xcode : c'est `ios-build.yml` (mac
   Options de lancement Debug pour les tests : `-UITestReset YES`, `-UITestDuration <s>`,
   `-UITestReminders YES` + `-UITestReminderDelay <s>` (rappels),
   `-UITestFirstLaunch skip|show` (skip = joueur déjà affecté, tutoriel vu ; show = tout premier lancement).
+  La série complète est jouée en 4 parties à la fois (`scripts/ci/ui_part.py`), captures sur `ci/ui-<branche>-1` à `-4` ;
+  `[only testNom]` dans le message n'en joue que quelques-uns, captures sur `ci/ui-<branche>`.
 - `tests-linux.yml` : `swift test` + `CaseLint` (image Docker `swift:6.0-noble`), à chaque push.
 - `ios-testflight.yml` : macOS, manuel ou PR vers `main`. Tests, archive signée, export, envoi
   TestFlight via clé API. Build = `<run_number + BUILD_NUMBER_OFFSET>.<attempt>`. Sans secrets :

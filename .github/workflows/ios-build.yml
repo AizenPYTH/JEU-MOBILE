@@ -25,7 +25,12 @@ concurrency:
 jobs:
   compile:
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
-    timeout-minutes: 130
+    timeout-minutes: 90
+    # The whole series is played in four parts at the same time; « [only testName] » needs one Mac.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[only ') && '[0]' || '[1, 2, 3, 4]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,16 +84,24 @@ jobs:
           # Boot it now and wait until it is fully up: a cold boot during the test times out the launch.
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
+          # A first launch before the tests: on a slow Mac the very first one can take more than a minute.
+          APP=$(ls -d ~/Library/Developer/Xcode/DerivedData/Screenshot-*/Build/Products/Debug-iphonesimulator/Screenshot.app | head -1)
+          xcrun simctl install "$UDID" "$APP" && xcrun simctl launch "$UDID" com.aizenpyth.screenshot && sleep 20 || true
+          xcrun simctl uninstall "$UDID" com.aizenpyth.screenshot || true
 
       # « [only testName] » in the commit message, once or more, plays those tests alone (the whole series otherwise).
       # The very first launch can time out on a slow Mac: name another test that comes before.
       - name: UI tests on the simulator (main path)
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          PART: ${{ matrix.part }}
         run: |
           set +e
           ONLY=$(printf '%s' "$MESSAGE" | grep -oE '\[only test[A-Za-z0-9]*\]' | sed 's/\[only //; s/\]//' || true)
           SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests -skip-testing:ScreenshotUITests/WanderTests"
+          if [ -z "$ONLY" ] && [ "$PART" != 0 ]; then
+            ONLY=$(python3 scripts/ci/ui_part.py "$PART")
+          fi
           if [ -n "$ONLY" ]; then
             SCOPE=""
             for T in $ONLY; do
@@ -143,6 +156,7 @@ jobs:
           echo "commit ${{ github.sha }}" >> "$OUT/results.txt"
           cd "$OUT"
           SHOTS="ci/ui-${GITHUB_REF_NAME//\//-}"
+          if [ "${{ matrix.part }}" != 0 ]; then SHOTS="$SHOTS-${{ matrix.part }}"; fi
           git init -q -b "$SHOTS"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
@@ -154,7 +168,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ui-screenshots
+          name: ui-screenshots-${{ matrix.part }}
           path: ${{ runner.temp }}/screenshots
           retention-days: 14
 
@@ -162,7 +176,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ui-test-results
+          name: ui-test-results-${{ matrix.part }}
           path: |
             ${{ runner.temp }}/uitests.log
             ${{ runner.temp }}/UITests.xcresult
@@ -172,7 +186,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ios-build-log
+          name: ios-build-log-${{ matrix.part }}
           path: ${{ runner.temp }}/build.log
           retention-days: 7
 
