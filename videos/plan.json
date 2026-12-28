@@ -133,7 +133,10 @@
   "texte": "Ce téléphone, c'est pas le mien. 📱\nIl est à Alex, disparu samedi. Quelqu'un dans ses contacts ment : tu accuses qui ?",
   "tags": "#enigme #detective",
   "image": 0.6,
-  "fichier": "out_h3.mp4"
+  "fichier": "out_h3.mp4",
+  "sauf": [
+   "youtube"
+  ]
  },
  {
   "id": "31_appel",
