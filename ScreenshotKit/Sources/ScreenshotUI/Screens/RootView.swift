@@ -124,6 +124,8 @@ struct GameRoot: View {
     @AppStorage(Preferences.reduceMotionKey) private var reduceMotion = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.requestReview) private var requestReview
+    /// An investigation was just solved: Apple's review request waits for the Bureau.
+    @State private var reviewOwed = false
     private let cases: [CaseFile]
     private let rules: GameRules?
     private let loadError: String?
@@ -455,6 +457,7 @@ struct GameRoot: View {
         savedGame = SavedInvestigationStore.load()
         refreshStory()
         stage = .home
+        askForReviewIfOwed()
     }
 
     // MARK: Reminders
@@ -741,6 +744,7 @@ struct GameRoot: View {
     /// [Classer le dossier] / « Classer quand même »: the assignment (once, after the first case), then the
     /// Bureau — where a solved case's card receives the RÉSOLU stamp.
     private func fileAway(_ play: Play, anyway: Bool) {
+        reviewOwed = false
         if play.session.slot == .story {
             // T-SIG-2: back to the BEN.
             let file = play.session.caseFile
@@ -770,7 +774,10 @@ struct GameRoot: View {
             stage = .thanks
             return
         }
-        askForReviewIfDue(justSolved: play.verdict.isCorrect)
+        reviewOwed = ReviewPrompt.isDue(
+            solvedCases: mainCases.filter { progress[$0.id]?.solved == true }.count,
+            justSolved: play.verdict.isCorrect,
+            alreadyAsked: UserDefaults.standard.bool(forKey: Preferences.reviewAskedKey))
         if PlayerStore.assignmentDue(attempts: attempts, caseIDs: Set(mainCases.map(\.id)), filedAnyway: filedAnyway) {
             let solved = play.verdict.isCorrect
             stage = PlayerStore.hasChosen ? .assignment(solved: solved) : .whoInvestigates(solved: solved)
@@ -779,15 +786,14 @@ struct GameRoot: View {
         }
     }
 
-    /// Apple's review request, once, after the first investigation solved, when the Bureau has settled.
-    private func askForReviewIfDue(justSolved: Bool) {
-        let solved = mainCases.filter { progress[$0.id]?.solved == true }.count
-        guard ReviewPrompt.isDue(solvedCases: solved, justSolved: justSolved,
-                                 alreadyAsked: UserDefaults.standard.bool(forKey: Preferences.reviewAskedKey)),
-              !UITestHooks.isTesting else { return }
+    /// Apple's review request, once, after the first investigation solved, when the Bureau has settled. The
+    /// first case solved goes through « Qui enquête ? » and the assignment: the request waits for the Bureau.
+    private func askForReviewIfOwed() {
+        guard reviewOwed, UITestHooks.asksForReview else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))
-            guard case .home = stage else { return }
+            guard case .home = stage, reviewOwed else { return }
+            reviewOwed = false
             UserDefaults.standard.set(true, forKey: Preferences.reviewAskedKey)
             requestReview()
         }
@@ -870,6 +876,11 @@ enum UITestHooks {
         !isTesting || UserDefaults.standard.bool(forKey: "UITestReminders")
     }
 
+    /// Apple's review request: same rule, `-UITestReview YES` lets it appear.
+    static var asksForReview: Bool {
+        !isTesting || UserDefaults.standard.bool(forKey: "UITestReview")
+    }
+
     static func applyAtLaunch() {
         #if DEBUG
         let defaults = UserDefaults.standard
@@ -886,6 +897,7 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.reduceMotionKey)
             defaults.removeObject(forKey: Preferences.deskModeKey)
             defaults.removeObject(forKey: Preferences.thanksShownKey)
+            defaults.removeObject(forKey: Preferences.reviewAskedKey)
             DailyStore.reset()
             defaults.removeObject(forKey: Preferences.remindersKey)
             for id in (defaults.string(forKey: "UITestSolved") ?? "").split(separator: ",") {

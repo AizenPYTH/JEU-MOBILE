@@ -556,6 +556,36 @@ final class MainFlowTests: XCTestCase {
         XCTAssertFalse(element("title.start").exists, "Pas d'écran titre après l'affectation")
     }
 
+    /// A new player's first case solved: « Qui enquête ? », the assignment, the Bureau, then Apple's request.
+    func testReviewAfterTheFirstCaseSolved() {
+        app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show", "-UITestReview", "YES"]
+        app.launch()
+        tap(wait(element("home.start"), 20, "Bureau"), "Ouvrir le dossier", expecting: element("intro.start"))
+        tap(element("intro.start"), "Examiner le téléphone", expecting: element("pace.detective"))
+        tapWhenReady(element("pace.detective"), "Défi")
+        wait(element("phone.timer"), 15, "le téléphone de l'enquête")
+        concludeFromCarnet()
+        choose(element("accuse.suspect.s_emma"))
+        holdToConclude()
+        readReport("V1-rapport")
+        let fileIt = element("result.file")
+        scrollTo(fileIt)
+        tap(fileIt, "Classer le dossier", expecting: element("who.continue"), timeout: 10)
+        sleep(4) // longer than the request's delay: it must not be lost on these screens
+        tap(element("who.continue"), "Continuer", expecting: element("assignment.desk"), timeout: 10)
+        sleep(3)
+        snap("V2-affectation")
+        element("assignment.desk").tap()
+        // Apple's sheet: its element tree differs between iOS versions, the picture is the proof.
+        sleep(5)
+        snap("V3-demande-d-avis")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let later = NSPredicate(format: "label IN {'Plus tard', 'Not Now', 'Pas maintenant'}")
+        XCTAssertTrue(app.buttons.matching(later).firstMatch.waitForExistence(timeout: 5)
+                      || springboard.buttons.matching(later).firstMatch.waitForExistence(timeout: 5),
+                      "La demande d'avis d'Apple s'affiche au Bureau")
+    }
+
     // MARK: - The phone, the pieces, the Carnet, the hints, concluding early
 
     func testMainPathSolvedEarly() {
