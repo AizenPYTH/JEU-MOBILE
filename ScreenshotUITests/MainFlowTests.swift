@@ -766,7 +766,7 @@ final class MainFlowTests: XCTestCase {
         bureau(10, "Bureau")
 
         // The next launch says nothing more.
-        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestNews", "YES"]
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReminders", "NO", "-UITestNews", "YES"]
         app.launch()
         bureau(20, "Bureau")
         sleep(3)
