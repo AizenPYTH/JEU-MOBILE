@@ -576,14 +576,15 @@ final class MainFlowTests: XCTestCase {
         sleep(3)
         snap("V2-affectation")
         element("assignment.desk").tap()
-        // Apple's sheet: its element tree differs between iOS versions, the picture is the proof.
-        sleep(5)
-        snap("V3-demande-d-avis")
+        wait(element("mode.investigations"), 10, "le Bureau")
+        // Apple's sheet belongs to the app or to the system, depending on the iOS version.
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let later = NSPredicate(format: "label IN {'Plus tard', 'Not Now', 'Pas maintenant'}")
-        XCTAssertTrue(app.buttons.matching(later).firstMatch.waitForExistence(timeout: 5)
-                      || springboard.buttons.matching(later).firstMatch.waitForExistence(timeout: 5),
-                      "La demande d'avis d'Apple s'affiche au Bureau")
+        let inApp = app.buttons.matching(later).firstMatch, inSystem = springboard.buttons.matching(later).firstMatch
+        let shown = inApp.waitForExistence(timeout: 20) || inSystem.waitForExistence(timeout: 5)
+        sleep(2)
+        snap("V3-demande-d-avis")
+        XCTAssertTrue(shown, "La demande d'avis d'Apple s'affiche au Bureau")
     }
 
     // MARK: - The phone, the pieces, the Carnet, the hints, concluding early
