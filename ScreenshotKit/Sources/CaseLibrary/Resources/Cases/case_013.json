@@ -264,7 +264,7 @@
        "id": "m13_mardi",
        "from": "philippine",
        "at": "2027-09-13 17:48",
-       "text": "Bon pour mardi. Le 4 horizontal a encore changé : SAULES. Avant, c'était PORTE. Ça va, vous ?"
+       "text": "Bon pour mardi. Le 4 horizontal a encore changé : SAULES. Avant, c'était CHAISE. Ça va, vous ?"
       },
       {
        "id": "m13_philippine_06",
@@ -1862,7 +1862,7 @@
      },
      "unchallenged": {
       "gesture": "Elle essuie une mine cassée.",
-      "text": "J'avais mis PORTE. C'était bien, PORTE."
+      "text": "J'avais mis CHAISE. C'était bien, CHAISE."
      }
     }
    ],
