@@ -128,6 +128,15 @@
   "v": " v2"
  },
  {
+  "id": "33_mains",
+  "titre": "« Sinon je passe chez toi. »",
+  "texte": "« Samedi, dernier délai. Sinon je passe chez toi. » Et le samedi, il disparaît. 📱\nTu as son téléphone, et quatre proches. Toi, tu accuses qui ?",
+  "tags": "#enigme #detective",
+  "image": 1.4,
+  "fichier": "out_mains.mp4",
+  "tu": true
+ },
+ {
   "id": "32_telephone",
   "titre": "Ce téléphone, c'est pas le mien.",
   "texte": "Ce téléphone, c'est pas le mien. 📱\nIl est à Alex, disparu samedi. Quelqu'un dans ses contacts ment : tu accuses qui ?",
