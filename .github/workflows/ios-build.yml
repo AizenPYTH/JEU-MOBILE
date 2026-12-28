@@ -85,8 +85,9 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           # A first launch before the tests: on a slow Mac the very first one can take more than a minute.
+          # « -UITestReminders NO »: iOS asks its question about reminders once only, and a test waits for it.
           APP=$(ls -d ~/Library/Developer/Xcode/DerivedData/Screenshot-*/Build/Products/Debug-iphonesimulator/Screenshot.app | head -1)
-          xcrun simctl install "$UDID" "$APP" && xcrun simctl launch "$UDID" com.aizenpyth.screenshot && sleep 20 || true
+          xcrun simctl install "$UDID" "$APP" && xcrun simctl launch "$UDID" com.aizenpyth.screenshot -UITestReminders NO && sleep 20 || true
           xcrun simctl uninstall "$UDID" com.aizenpyth.screenshot || true
 
       # « [only testName] » in the commit message, once or more, plays those tests alone (the whole series otherwise).
