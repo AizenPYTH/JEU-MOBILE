@@ -1,0 +1,13 @@
+objc[20112]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107098310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106444398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testAlibiModeFirstCheck]' passed (109.542 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testCalmInvestigationThenShare]' passed (184.866 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testConfrontation]' passed (240.560 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testGlobalSearchAcrossApps]' passed (79.231 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly]' passed (328.048 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPicturesOfTheFirstCase]' passed (115.079 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testReviewAfterTheFirstCaseSolved]' passed (131.928 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testThanksAfterTheLastInvestigation]' passed (107.979 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1297.232 (1297.244) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1297.232 (1297.246) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1297.232 (1297.248) seconds
+commit 73a492dfc695fab3db2a0a7313ad1911e4a2c3db
