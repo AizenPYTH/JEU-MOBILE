@@ -149,7 +149,8 @@ arrêtée. La fiche App Store se met à jour depuis `release/1.1`. Pas de musiqu
   Paramètres. Tranquille = aucun chrono, les actions ne coûtent rien à l'écran (`isTimed`) ; tout le reste est identique.
 - **Défier un ami** (`ShareCard.swift`) : image + lien App Store ; jamais le responsable ni la réponse.
 - **Rattraper un défi** (`DailyCatchUp`, `DailyStore.missed`) : les jours ratés récents ; un rattrapage ne compte pas dans les jours de suite.
-- Demande d'avis d'Apple dès la **1re** enquête résolue (au lieu de la 2e), jamais après un échec.
+- Demande d'avis d'Apple dès la **1re** enquête résolue (au lieu de la 2e), jamais après un échec. Depuis la 1.3.1 elle attend le Bureau (`reviewOwed`) :
+  la première affaire passe par « Qui enquête ? » et l'affectation (`testReviewAfterTheFirstCaseSolved`).
 - **Enquête #009 « UNE HEURE DE TROP »** (fr + en) : l'arme est un calcul d'horaire de marée. Solution : docs/game_design/case_009.md.
 - Traductions : `scripts/translate.py list|merge|build|check` ; textes de la version : docs/appstore/FICHE_1_3.md.
 

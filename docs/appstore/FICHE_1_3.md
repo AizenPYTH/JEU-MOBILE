@@ -3,6 +3,9 @@
 **La 1.3 remplace la 1.2 à la validation d'Apple** (décision du porteur de projet, 27 décembre 2026 : la 1.2, encore en attente, est retirée). Les joueurs
 passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique. En ligne depuis le 27/12/2026 (vers 18 h).
 
+**1.3.1** (accord du porteur de projet, 28 décembre 2026) : une seule correction, la demande d'avis d'Apple attend le retour au Bureau après la première
+enquête résolue (elle se perdait pendant « Qui enquête ? » et l'affectation). La fiche ne change pas, sauf les nouveautés.
+
 La fiche française est dans `APP_STORE_METADATA.md`. Âge, confidentialité et pays : les mêmes.
 
 ## Nom, sous-titre et mots-clés français (accord du porteur de projet, 27 décembre 2026)
@@ -16,7 +19,7 @@ Relevé du 27/12/2026 (recherche publique d'Apple, France, version 1.1.0, 0 note
 ## Nouveautés (français)
 
 ```
-On vous a écoutés.
+Petites corrections. Et si vous arrivez de la version 1.1 :
 
 • NOUVELLE ENQUÊTE : UNE HEURE DE TROP. Une route que la mer recouvre deux fois par jour. Une voiture noyée. Et une phrase : « On m'a dit qu'il me restait une heure. »
 • TRANQUILLE OU DÉFI : jouez sans chrono, à votre rythme, ou contre la montre. Le jeu retient votre choix.
@@ -31,7 +34,7 @@ On vous a écoutés.
 ## What's New (English)
 
 ```
-The whole game is now in English: every case, every message, the Story mode, the case of the day, and the voices.
+Small fixes. And if you come from version 1.1: the whole game is now in English, every case, every message, the Story mode, the case of the day, and the voices.
 
 • NEW CASE: ONE HOUR TOO MANY. A road the sea covers twice a day. A drowned car. And one sentence: "They told me I had an hour left."
 • CALM OR CHALLENGE: play with no timer, at your own pace, or against the clock. The game remembers your choice.

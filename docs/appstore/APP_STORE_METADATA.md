@@ -12,7 +12,7 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 | Sous-titre (30 max) | `Détective, crime et suspects` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 1.3.0 |
+| Version | 1.3.1 |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
@@ -66,7 +66,7 @@ Le jeu existe en français et en anglais. Les personnes, les conversations et le
 ## Nouveautés de la version
 
 ```
-On vous a écoutés.
+Petites corrections. Et si vous arrivez de la version 1.1 :
 
 • NOUVELLE ENQUÊTE : UNE HEURE DE TROP. Une route que la mer recouvre deux fois par jour. Une voiture noyée. Et une phrase : « On m'a dit qu'il me restait une heure. »
 • TRANQUILLE OU DÉFI : jouez sans chrono, à votre rythme, ou contre la montre. Le jeu retient votre choix.
