@@ -74,6 +74,17 @@
   "v": " v2"
  },
  {
+  "id": "34_cinq",
+  "titre": "C'était sa voix. Il n'a jamais dit ça.",
+  "texte": "C'était bien la voix de son petit-fils. Sauf qu'il n'a jamais dit ça. Cinq nouvelles enquêtes viennent d'arriver dans le jeu. Vous commencez par laquelle ?",
+  "tags": "#enquete #detective #mystere #jeumobile #enigme",
+  "image": 3.6,
+  "fichier": "out_34_cinq.mp4",
+  "sauf": [
+   "tiktok"
+  ]
+ },
+ {
   "id": "07_glacons",
   "titre": "Ce verre d'eau prouve tout",
   "texte": "Elle a la seule clé. Personne n'est entré. Alors qu'est-ce qui cloche dans ce verre ?",
