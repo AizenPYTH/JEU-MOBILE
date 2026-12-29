@@ -1,6 +1,8 @@
 "use strict";
 {
 const H = HISTOIRE, scene = document.getElementById("scene"), avis = document.getElementById("avis");
+// Sur un site de jeux (itch.io…), la page est dans un cadre : liens dans un nouvel onglet, pas de lien à prénoms.
+const PORTAIL = window.PORTAIL, ONGLET = PORTAIL ? ' target="_blank" rel="noopener"' : "";
 const STORE = "https://apps.apple.com/app/id6815301974";
 
 /* ---------- Les prénoms : ceux de l'histoire, ou ceux du lien ---------- */
@@ -93,7 +95,7 @@ function arrive(id) {
 }
 
 /* ---------- Le début ---------- */
-const tete = () => `<div class="tete"><a href="../index.html"><img src="../logo.jpg" alt="" width="30" height="30">CONCLUDE</a><span>Mini-enquête · 4 min</span></div>`;
+const tete = () => `<div class="tete">${PORTAIL ? "<span>" : '<a href="../index.html">'}<img src="../logo.jpg" alt="" width="30" height="30">CONCLUDE</${PORTAIL ? "span" : "a"}><span>Mini-enquête · 4 min</span></div>`;
 function intro() {
   scene.innerHTML = `<div class="page intro">${tete()}
   <section class="feuille">
@@ -322,10 +324,10 @@ function gagne(trouve) {
     <div class="marque"><img src="../logo.jpg" alt="" width="68" height="68"><div><b>${tx("CONCLUDE : Jeu d'enquête")}</b><span class="petit">Un téléphone à fouiller, mais avec des affaires complètes.</span></div></div>
     <p>${tx("Quatre suspects, huit minutes, des appels qui tombent pendant que tu cherches. Et cette fois, quelqu'un a vraiment quelque chose à cacher.")}</p>
     <div class="captures"><img src="img/appli2.jpg" alt="Le dossier d'une affaire"><img src="img/appli3.jpg" alt="Le téléphone à fouiller"><img src="img/appli5.jpg" alt="Une conversation"></div>
-    <a class="btn" id="store" href="${STORE}">Télécharger sur l'App Store</a>
+    <a class="btn" id="store" href="${STORE}"${ONGLET}>Télécharger sur l'App Store</a>
     <p class="petit">${tx("Gratuit. Sans pub, sans achat, sans compte. Uniquement sur iPhone, iOS 17 ou plus.")}<span id="pasios"></span></p>
     <div class="qr"><img src="img/qr.svg" alt="Code à scanner pour ouvrir l'App Store"><p class="petit">Tu es sur un ordinateur ? Scanne ce code avec l'appareil photo de ton iPhone.</p></div></div></section>
-  <section class="feuille"><h2>Mets tes potes dedans.</h2><div class="corps"><p>La même enquête, avec vos prénoms. Tu choisis qui ment. Eux doivent le découvrir.</p>
+  ${PORTAIL ? "" : `<section class="feuille"><h2>Mets tes potes dedans.</h2><div class="corps"><p>La même enquête, avec vos prénoms. Tu choisis qui ment. Eux doivent le découvrir.</p>
     <form class="champs" id="potes" autocomplete="off" novalidate>
       <label for="p_moi">Ton prénom<input id="p_moi" maxlength="14" placeholder="Le téléphone sera le tien"></label>
       <label for="p_a">Qui a menti ?<input id="p_a" maxlength="14"></label>
@@ -334,16 +336,16 @@ function gagne(trouve) {
       <p class="faute" id="faute" role="alert" hidden></p>
       <button class="btn">Créer le lien</button></form>
     <div id="pret" class="pile" hidden></div>
-    <p class="petit">Les prénoms restent dans le lien. Rien n'est enregistré.</p></div></section>
-  <div class="pile"><button class="btn clair" id="defier">Envoyer ce défi à quelqu'un</button><button class="btn filet" id="rejouer">Rejouer</button></div>
+    <p class="petit">Les prénoms restent dans le lien. Rien n'est enregistré.</p></div></section>`}
+  <div class="pile">${PORTAIL && !PORTAIL.lien ? "" : `<button class="btn clair" id="defier">Envoyer ce défi à quelqu'un</button>`}<button class="btn filet" id="rejouer">Rejouer</button></div>
   <section class="feuille"><h2>Comment on pouvait le savoir</h2><ul class="preuves">${Object.entries(H.indices).map(([k, t]) => `<li><span class="${G.vus.has(k) ? "vu" : "rate"}">${G.vus.has(k) ? ico.oui : ico.non}</span><span>${tx(t)}<small>${G.vus.has(k) ? "Tu l'as vu" : "Pas vu"}</small></span></li>`).join("")}</ul>
     <p>${tx("Il ne reste que {a}, qui disait dormir jusqu'à 9 h.")}</p></section>
-  <footer>© 2026 Akaito Games · Histoire inventée, images et voix créées avec une IA · <a href="../confidentialite.html">Confidentialité</a></footer></div>`;
+  <footer>© 2026 Akaito Games · Histoire inventée, images et voix créées avec une IA · <a href="${PORTAIL ? "https://aizenpyth.github.io/JEU-MOBILE/confidentialite.html" : "../confidentialite.html"}"${ONGLET}>Confidentialité</a></footer></div>`;
   if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && /Android/.test(navigator.userAgent)) el("#pasios").textContent = " Tu es sur Android ? Envoie-la à un pote qui a un iPhone.";
   el(".appli .lecteur").onclick = e => jouer(e.currentTarget, "lacaze", 11);
   el("#rejouer").onclick = () => { taire(); intro(); scrollTo(0, 0); };
-  el("#defier").onclick = () => partager(defi, location.origin + location.pathname + (recu ? location.hash : ""));
-  el("#potes").onsubmit = e => {
+  if (el("#defier")) el("#defier").onclick = () => partager(defi, PORTAIL ? PORTAIL.lien : location.origin + location.pathname + (recu ? location.hash : ""));
+  if (el("#potes")) el("#potes").onsubmit = e => {
     e.preventDefault();
     const p = Object.fromEntries(["moi", "a", "b", "c"].map(k => [k, propre(el("#p_" + k).value)])), f = el("#faute");
     const manque = ["moi", "a", "b", "c"].find(k => !p[k]), double = new Set(Object.values(p).map(x => x.toLowerCase())).size < 4;
