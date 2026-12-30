@@ -1,23 +1,18 @@
 name: App Store – Listing
 
-# Puts docs/appstore/screenshots on the App Store page being prepared and prints what the page still
-# lacks. Never sends a build; submits to review only when the commit message asks for it.
+# On this branch only: reads the sales reports. Changes nothing on App Store Connect, prints no figure
+# in clear (public logs): the reports are encrypted, see scripts/ci/ventes.py.
+# (Same file name as on the release branches, so that it can be started by hand.)
 on:
   workflow_dispatch:
-  push:
-    branches: [release/1.4]
-    paths:
-      - "docs/appstore/**"
-      - "scripts/ci/asc_listing.py"
-      - ".github/workflows/appstore-listing.yml"
 
 permissions:
   contents: read
 
 jobs:
-  listing:
+  sales:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 10
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -31,65 +26,10 @@ jobs:
           python3 scripts/ci/asc.py normalize-key "$RUNNER_TEMP/raw.txt" "$RUNNER_TEMP/key.p8"
           rm -f "$RUNNER_TEMP/raw.txt"
           echo "ASC_KEY_FILE=$RUNNER_TEMP/key.p8" >> "$GITHUB_ENV"
-      # « [withdraw] »: takes the version back from Apple's review.
-      - name: Take back from review
-        if: contains(github.event.head_commit.message, '[withdraw]')
-        run: python3 scripts/ci/asc_listing.py withdraw 6815301974
-      # « [create version] »: opens this branch's version once the last one is on sale.
-      - name: Open the version
-        if: contains(github.event.head_commit.message, '[create version]')
-        run: python3 scripts/ci/asc_listing.py create 6815301974
-      - name: Screenshots
-        id: shots
-        continue-on-error: true
-        # « [replace screenshots] »: those of the folder take the place of the ones on the page.
+      - name: Sales reports (encrypted)
         env:
-          MODE: ${{ contains(github.event.head_commit.message, '[replace screenshots]') && 'replace' || '' }}
-        run: python3 scripts/ci/asc_listing.py screenshots 6815301974 fr-FR docs/appstore/screenshots/fr-FR $MODE
-      # « [set version] »: the version being prepared takes the number of this branch.
-      - name: Number of the version
-        if: contains(github.event.head_commit.message, '[set version]')
-        run: python3 scripts/ci/asc_listing.py version 6815301974
-      # Only when asked for (« [fill listing] » in the commit message): it replaces the texts of the page.
-      - name: Texts, categories, age answers
-        id: texts
-        if: contains(github.event.head_commit.message, '[fill listing]')
-        continue-on-error: true
-        run: python3 scripts/ci/asc_listing.py fill 6815301974 fr-FR docs/appstore/APP_STORE_METADATA.md
-      - name: English page
-        id: english
-        if: contains(github.event.head_commit.message, '[fill listing]')
-        continue-on-error: true
-        run: |
-          python3 scripts/ci/asc_listing.py page 6815301974 en-US docs/appstore/FICHE_1_3.md
-          python3 scripts/ci/asc_listing.py screenshots 6815301974 en-US docs/appstore/screenshots/en-US replace
-      # « [choose build 37.1] » in the commit message.
-      - name: Choose the build
-        if: contains(github.event.head_commit.message, '[choose build ')
-        env:
-          MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          NUMBER=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[choose build \([0-9.]*\)\].*/\1/p' | head -1)
-          python3 scripts/ci/asc_listing.py build 6815301974 "$NUMBER" 40
-      - name: Manual release
-        if: contains(github.event.head_commit.message, '[manual release]')
-        run: python3 scripts/ci/asc_listing.py manual 6815301974
-      - name: Automatic release
-        if: contains(github.event.head_commit.message, '[automatic release]')
-        run: python3 scripts/ci/asc_listing.py automatic 6815301974
-      # « [submit build 42.1] »: only when the developer has asked for it.
-      - name: Submit to review
-        if: contains(github.event.head_commit.message, '[submit build ')
-        env:
-          MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          NUMBER=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[submit build \([0-9.]*\)\].*/\1/p' | head -1)
-          python3 scripts/ci/asc_listing.py submit 6815301974 "$NUMBER"
-      - name: What the page holds
-        run: python3 scripts/ci/asc_listing.py status 6815301974
-      - name: Result
-        if: steps.shots.outcome == 'failure' || steps.texts.outcome == 'failure' || steps.english.outcome == 'failure'
-        run: exit 1
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+        run: python3 scripts/ci/ventes.py
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/key.p8"
