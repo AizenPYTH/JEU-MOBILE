@@ -27,4 +27,6 @@ Publiée le 28/12 vers 19 h 38 sur TikTok et Instagram à la demande de l'utilis
 
 **« 34_cinq » (annonce des 5 enquêtes)** : envoyée sur TikTok le 29/12/2026 vers 19 h 07 à la demande de l'utilisateur (une fois, à la main ; la publication automatique sur TikTok reste arrêtée). Ne jamais la reprogrammer là-bas (`sauf` dans plan.json).
 
+**« 33_mains » publiée à la main sur YouTube le 30/12 à 8 h 57** (youtube.com/shorts/_OrtB6YSk6w), donc jamais à reprogrammer là-bas ; « 34_cinq » : à publier par lui le 30/12 au soir.
+
 **YouTube bloqué dans Buffer depuis le 29/12/2026** : « 33_mains » a échoué à 19 h 37, limite passée à « 0 posts per 24 hours » sur l'offre gratuite. Les 8 vidéos YouTube encore programmées (30/12 au 6/01) échoueront sans doute aussi. L'utilisateur publie sur YouTube à la main. Avant de lui donner une vidéo encore programmée sur YouTube, retirer d'abord cette programmation dans Buffer pour ne jamais publier deux fois.

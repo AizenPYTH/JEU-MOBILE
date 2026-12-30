@@ -145,7 +145,7 @@
   "texte": "« Samedi, dernier délai. Sinon je passe chez toi. » Et le samedi, il disparaît. 📱\nTu as son téléphone, et quatre proches. Toi, tu accuses qui ?",
   "tags": "#enigme #detective",
   "image": 1.4,
-  "fichier": "out_mains.mp4",
+  "fichier": "out_mains.mp4", "sauf": ["youtube"],
   "tu": true
  },
  {
