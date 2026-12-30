@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reads the sales reports of App Store Connect (read only) and prints them ENCRYPTED.
+"""Reads the sales reports of App Store Connect and prints them ENCRYPTED. The only thing it creates
+there is the request for the analytics reports.
 
 The repository and its logs are public: no figure is ever printed in clear. The reports are encrypted
 for scripts/ci/rapports.crt, whose private key is not in the repository.
@@ -31,6 +32,25 @@ def get(path: str, params: dict, accept: str = "application/json") -> tuple[int,
         return error.code, error.read()
 
 
+def ask_analytics() -> None:
+    """Asks Apple once for the analytics reports (sources, page views). Nothing of the app changes."""
+    for kind in ("ONGOING", "ONE_TIME_SNAPSHOT"):
+        status, body = get("apps/6815301974/analyticsReportRequests", {"filter[accessType]": kind})
+        if status == 200 and json.loads(body).get("data"):
+            print(f"analytics {kind}: already asked")
+            continue
+        order = {"data": {"type": "analyticsReportRequests", "attributes": {"accessType": kind},
+                          "relationships": {"app": {"data": {"type": "apps", "id": "6815301974"}}}}}
+        request = urllib.request.Request(f"{BASE}/analyticsReportRequests", json.dumps(order).encode(),
+                                         {"Authorization": f"Bearer {asc.token()}",
+                                          "Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=60) as answer:
+                print(f"analytics {kind}: asked, HTTP {answer.status}")
+        except urllib.error.HTTPError as error:
+            print(f"analytics {kind}: HTTP {error.code} {codes(error.read())}")
+
+
 def codes(body: bytes) -> list[str]:
     try:
         return [e.get("code", "?") for e in json.loads(body).get("errors", [])]
@@ -50,6 +70,7 @@ def main(days: int) -> None:
     status, body = get("apps/6815301974/analyticsReportRequests", {"limit": 5})
     count = len(json.loads(body).get("data", [])) if status == 200 else 0
     print(f"analytics: HTTP {status} {codes(body)}, requests: {count}")
+    ask_analytics()
     if not VENDOR:
         status, body = day(today - datetime.timedelta(days=2))
         print(f"sales, no vendor number yet: HTTP {status} {codes(body)}")

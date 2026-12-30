@@ -1,6 +1,6 @@
 name: App Store – Listing
 
-# On this branch only: reads the sales reports. Changes nothing on App Store Connect, prints no figure
+# On this branch only: reads the sales reports and asks for the analytics ones. Prints no figure
 # in clear (public logs): the reports are encrypted, see scripts/ci/ventes.py.
 # (Same file name as on the release branches, so that it can be started by hand.)
 on:
