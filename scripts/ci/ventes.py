@@ -21,9 +21,9 @@ VENDOR = os.environ.get("ASC_VENDOR_NUMBER", "").strip()
 BASE = "https://api.appstoreconnect.apple.com/v1"
 
 
-def get(path: str, params: dict) -> tuple[int, bytes]:
+def get(path: str, params: dict, accept: str = "application/json") -> tuple[int, bytes]:
     request = urllib.request.Request(f"{BASE}/{path}?{urllib.parse.urlencode(params)}",
-                                     headers={"Authorization": f"Bearer {asc.token()}"})
+                                     headers={"Authorization": f"Bearer {asc.token()}", "Accept": accept})
     try:
         with urllib.request.urlopen(request, timeout=60) as answer:
             return answer.status, answer.read()
@@ -41,7 +41,8 @@ def codes(body: bytes) -> list[str]:
 def day(date: datetime.date) -> tuple[int, bytes]:
     return get("salesReports", {
         "filter[frequency]": "DAILY", "filter[reportType]": "SALES", "filter[reportSubType]": "SUMMARY",
-        "filter[reportDate]": date.isoformat(), "filter[vendorNumber]": VENDOR or "80000000"})
+        "filter[reportDate]": date.isoformat(), "filter[vendorNumber]": VENDOR or "80000000"},
+        "application/a-gzip, application/json")
 
 
 def main(days: int) -> None:
