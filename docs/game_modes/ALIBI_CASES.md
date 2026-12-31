@@ -1,4 +1,4 @@
-# Mode ALIBI — les trois affaires de lancement
+# Mode ALIBI — les dix vérifications
 
 > **VÉRIFIER. CROISER. CONCLURE.**
 > Une personne affirme avoir été à un endroit précis à une heure précise. Le joueur reçoit un mini-dossier, fouille
@@ -99,6 +99,135 @@ Chaque photo a une image, une légende, une date, une source, et ce que l'analys
 - **Pourquoi c'est juste** : deux sources indépendantes le placent à Neudorf pendant le créneau (reçu de
   stationnement et photo géolocalisée), et une troisième montre que le rendez-vous avancé comme alibi n'existait
   plus. Le rappel en direct (« RDV prêt — reporté ») et le message de sa mère relancent la piste sans conclure.
+
+<!-- 004-010: scripts/docs_cases.py -->
+
+## ALIBI #004 — « LE CONCERT » · 2/5 · **ALIBI CONTREDIT**
+
+- **Personne** : Jade Ferrand, 27 ans, Déclarante — ancienne bibliothécaire.
+- **Déclaration** : « J'étais au concert des Marmottes, de 20h30 à 23h. J'ai des photos, regardez. » (Salle du Grand Canal, Toulouse, 20:30 → 23:00).
+- **Parcours minimal** : `e104_revente`, `e104_recues`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e104_revente` Le billet vendu | clé | À 18h12, son billet ne marche plus. Elle ne pouvait pas entrer. |
+| `e104_recues` Prises par Inès | clé | Les photos du concert viennent d'un autre téléphone, et ont été reçues. |
+| `e104_malade` « Vas-y sans moi » | clé | À 18h20, elle écrit elle-même qu'elle ne viendra pas. |
+| `e104_plan` Commencer par les moustaches | complémentaire | Un plan, une heure, une couleur. |
+| `f104_agenda` L'agenda dit « concert » | fausse piste | C'était prévu. Ça ne prouve pas qu'elle y était. |
+
+- **Ce qui s'est passé** : Jade n'a jamais mis les pieds au concert. Elle a revendu son billet à 18h12. Les photos de la scène viennent du téléphone d'Inès. Pendant ce temps, elle peignait des moustaches.
+- **Le piège** : Il y a un billet, un rendez-vous dans l'agenda et deux photos de la scène dans sa galerie. Mais une photo dans un téléphone n'a pas toujours été prise par ce téléphone.
+
+## ALIBI #005 — « ENTRE DEUX ÉTAGES » · 2/5 · **ALIBI CONFIRMÉ**
+
+- **Personne** : Bastien Lacour, 33 ans, Déclarant — livreur.
+- **Déclaration** : « De 17h40 à 19h10, j'étais coincé dans l'ascenseur de la tour des Émailleurs, avec un ficus. Je vous jure. » (Tour des Émailleurs, entre le 6e et le 7e, 17:40 → 19:10).
+- **Parcours minimal** : `e105_appel`, `e105_technicien`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e105_appel` Quatorze minutes d'urgence | clé | À 17h46, il appelle le dépannage d'ascenseurs. On ne fait pas ça pour s'amuser. |
+| `e105_technicien` Une personne et une plante | clé | La société confirme : libéré à 19h06, tour des Émailleurs. |
+| `e105_ficus` Assis à 18h22 | clé | Une paroi en métal, un ficus, une casquette. À l'heure exacte du vol. |
+| `e105_syndic` Les excuses du syndic | complémentaire | Panne de 17h41 à 19h06. |
+| `f105_position` La position place du Présidial | fausse piste | C'est écrit : « dernière position connue ». Après, le téléphone ne capte plus. |
+| `f105_colere` « Vous allez le regretter » | fausse piste | Il parlait d'un avis à une étoile. |
+
+- **Ce qui s'est passé** : Tout est vrai, même le ficus. Il a appelé les urgences de l'ascenseur à 17h46. Le technicien l'a libéré à 19h06.
+- **Le piège** : Pendant deux heures, le téléphone affiche la place de la fleuriste. C'est la dernière position connue : dans un ascenseur, il n'y a plus de signal.
+
+## ALIBI #006 — « LE TROISIÈME RANG » · 2/5 · **ALIBI CONFIRMÉ**
+
+- **Personne** : Aimé Lantier, 72 ans, Déclarant — voisin, ténor.
+- **Déclaration** : « Je chantais à la cathédrale, au troisième rang, de 15h30 à 18h. J'ai même raté une note. » (Cathédrale de Reims, 15:30 → 18:00).
+- **Parcours minimal** : `e106_photo`, `e106_sonne`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e106_photo` Le troisième rang, à 16h32 | clé | Un monsieur à moustache fait coucou. C'est lui, à trois kilomètres de la piscine. |
+| `e106_sonne` Un téléphone dans le couloir | clé | À 15h12, sa femme l'entend sonner. Il est parti sans lui. |
+| `e106_oriol` « Votre fa était un sol » | clé | Celle qui dirige l'a entendu. Tout le monde l'a entendu. |
+| `e106_frein` Le frein cassé | complémentaire | Une tondeuse sans frein, un jardin en pente, une piscine en bas. |
+| `f106_position` Toute la journée à la maison | fausse piste | C'est la journée du téléphone. Pas celle d'Aimé. |
+| `f106_piscine` « Dans votre piscine » | fausse piste | Une menace, une semaine avant. Une drôle de coïncidence. |
+
+- **Ce qui s'est passé** : Son téléphone était à la maison, mais pas lui. À 16h32, il est sur la photo du concert, au troisième rang. La tondeuse, elle, avait le frein cassé, dans un jardin en pente.
+- **Le piège** : La position ne ment pas : le téléphone n'a pas bougé. Mais un téléphone n'est pas une personne.
+
+## ALIBI #007 — « CAMÉRA ALLUMÉE » · 3/5 · **ALIBI CONTREDIT**
+
+- **Personne** : Yanis Kaddour, 30 ans, Déclarant — agent immobilier.
+- **Déclaration** : « J'étais en réunion vidéo de 18h à 19h30, chez moi. Huit personnes m'ont vu. Demandez-leur. » (Chez lui, à Metz, 18:00 → 19:30).
+- **Parcours minimal** : `e107_rapport`, `e107_photo`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e107_rapport` Dix-huit fois la même séquence | clé | Le résumé de la réunion parle d'un fichier importé. Ce n'était pas une caméra. |
+| `e107_photo` 18h58, place d'Armes | clé | Prise avec son téléphone, en pleine réunion, à côté d'une échelle. |
+| `e107_boucle` « Il tourne en boucle » | clé | Il a préparé son film à midi. Son frère apportait l'échelle. |
+| `e107_maman` Un panneau dans les bras | complémentaire | On ne ment pas à sa mère. Pas à 18h52. |
+| `f107_agenda` La réunion est dans l'agenda | fausse piste | Elle a bien eu lieu. Sans lui. |
+| `f107_concentre` « Très concentré ! » | fausse piste | Il répond une minute après la fin. Il n'a rien écouté. |
+
+- **Ce qui s'est passé** : Huit personnes ont regardé un film de cinq minutes, dix-huit fois de suite. Pendant ce temps, Yanis mettait la cathédrale en vente.
+- **Le piège** : Huit témoins sincères, une caméra allumée, un agenda. Mais ils ont vu son image, pas lui.
+
+## ALIBI #008 — « L'HEURE D'HIVER » · 3/5 · **ALIBI CONFIRMÉ**
+
+- **Personne** : Samia Le Guen, 38 ans, Déclarante — ambulancière.
+- **Déclaration** : « À 2h50, j'étais aux urgences avec une patiente. Les deux fois. » (Hôpital de la Cavale, Brest, 02:00 → 03:00).
+- **Parcours minimal** : `e108_heure`, `e108_mission`, `e108_photo`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e108_heure` 2h50 a existé deux fois | clé | À 3h, on revient à 2h. Il faut donc un alibi pour chaque 2h50. |
+| `e108_mission` Une heure 34 sur place | clé | De 2h31 (été) à 3h05 (hiver), elle n'a pas quitté l'hôpital. |
+| `e108_photo` Le premier 2h48 | clé | La patiente, l'horloge, l'affiche. |
+| `e108_cafe` Le deuxième 2h49 | complémentaire | Un café, marqué « H ». |
+| `e108_double` Le double était prêté | complémentaire | Quelqu'un d'autre avait les clés. Et du zouk. |
+| `f108_messages` 2h55, puis 2h10 | fausse piste | Les heures semblent à l'envers. Elles sont justes. |
+| `f108_cles` « Un jour je partirai avec » | fausse piste | Une blague entre gens de mer. |
+
+- **Ce qui s'est passé** : Cette nuit-là, 2h50 a existé deux fois. Samia était à l'hôpital les deux fois : elle y arrive à 2h31, heure d'été, et en repart à 3h05, heure d'hiver.
+- **Le piège** : Un message de 2h55, puis un autre de 2h10 : on croit à un mensonge. C'est l'heure qui a reculé.
+
+## ALIBI #009 — « MARÉE HAUTE » · 3/5 · **ALIBI CONTREDIT**
+
+- **Personne** : Gildas Morvan, 44 ans, Déclarant — deuxième du concours.
+- **Déclaration** : « De 14h à 17h, j'étais coincé sur l'îlot du Guet. Marée haute. On ne marche pas sur l'eau. » (Îlot du Guet, 14:00 → 17:00).
+- **Parcours minimal** : `e109_marees`, `e109_gue`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e109_marees` Passage ouvert | clé | De 13h20 à 17h40, on pouvait repartir à pied. Il a reçu l'alerte le matin. |
+| `e109_gue` Une poussette sur le sable | clé | Sa propre photo, à 14h35 : pas une goutte d'eau. |
+| `e109_secours` Personne à secourir | clé | Il a demandé une attestation. On lui a répondu gentiment. |
+| `e109_pieds` Les pieds secs | complémentaire | Annick regarde par la fenêtre. |
+| `f109_position` Bien sur l'îlot, à 13h48 | fausse piste | Il y était. Puis il a éteint son téléphone, et il est revenu. |
+
+- **Ce qui s'est passé** : Entre 13h20 et 17h40, l'îlot n'était pas une île. On y allait à pied, avec une poussette. Gildas a confondu deux lignes du tableau des marées.
+- **Le piège** : Il est vraiment allé sur l'îlot, et le téléphone le montre. Mais être quelque part et ne pas pouvoir en partir, ce n'est pas pareil.
+
+## ALIBI #010 — « LE MÊME VISAGE » · 3/5 · **ALIBI CONFIRMÉ**
+
+- **Personne** : Rémi Aubertin, 36 ans, Déclarant — facteur, papa depuis hier.
+- **Déclaration** : « Je n'ai pas bougé de la maternité, de 18h à 21h. Ma fille est née à 19h12. Regardez mes mains, elles tremblent encore. » (Maternité du Bocage, Dijon, 18:00 → 21:00).
+- **Parcours minimal** : `e110_naissance`, `e110_jumeau`, `e110_parking`.
+
+| Preuve | Importance | Ce qu'elle montre |
+|---|---|---|
+| `e110_naissance` Née à 19h12 | clé | Le père est noté présent. Allongé, mais présent. |
+| `e110_jumeau` Deux fois le même visage | clé | Rémi a un jumeau. Le gâteau porte deux prénoms. |
+| `e110_parking` De 17h56 à 21h44 | clé | Sa voiture n'a pas quitté la maternité. |
+| `e110_bebe` Un homme pâle en blouse verte | complémentaire | Trois minutes après la naissance. |
+| `e110_boutique` « Je suis parti en courant » | complémentaire | Robin raconte tout, sans le savoir. |
+| `f110_video` C'est sa tête | fausse piste | C'est un visage. Mais la montre est à droite. |
+
+- **Ce qui s'est passé** : À 19h12, Rémi était allongé par terre, à la maternité. L'homme de la vidéo a le même visage, mais pas la même montre : c'est Robin, son jumeau.
+- **Le piège** : Une vidéo, un visage, tout le quartier qui le reconnaît. On oublie de demander s'il y en a deux.
+
+<!-- /004-010 -->
 
 ---
 

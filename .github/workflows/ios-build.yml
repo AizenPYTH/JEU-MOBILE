@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   compile:
+    if: ${{ !contains(github.event.head_commit.message, '[captures') && !contains(github.event.head_commit.message, '[update') }}
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
     timeout-minutes: 90
     # The whole series is played in four parts at the same time; « [only testName] » needs one Mac.
@@ -99,7 +100,7 @@ jobs:
         run: |
           set +e
           ONLY=$(printf '%s' "$MESSAGE" | grep -oE '\[only test[A-Za-z0-9]*\]' | sed 's/\[only //; s/\]//' || true)
-          SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests -skip-testing:ScreenshotUITests/WanderTests"
+          SCOPE="-skip-testing:ScreenshotUITests/AppStoreScreensTests -skip-testing:ScreenshotUITests/UpdateTests -skip-testing:ScreenshotUITests/WanderTests"
           if [ -z "$ONLY" ] && [ "$PART" != 0 ]; then
             ONLY=$(python3 scripts/ci/ui_part.py "$PART")
           fi
@@ -191,18 +192,48 @@ jobs:
           path: ${{ runner.temp }}/build.log
           retention-days: 7
 
-  # « [captures] » in the commit message: the App Store captures (6.9 inches) and the smallest iPhone,
-  # both also with large text. Published on the ci/captures-<device> branches.
+  # « [captures] » in the commit message: every screen on every size of iPhone, from the smallest to the
+  # largest, on the oldest iOS available and on the newest; « [captures zoom] » plays one line of the list alone.
+  # A text or a button cut by an edge fails the test (`audit`). Pictures: the ci/11-captures-<name> branches.
+  plan:
+    if: contains(github.event.head_commit.message, '[captures')
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, re
+          A = "AppStoreScreensTests/"
+          every = ["testEveryScreen", "testOtherScreens"]
+          lines = [
+              dict(name="appstore", runner="macos-26", ios="", types="iPhone 17 Pro Max|iPhone 16 Pro Max",
+                   tests=["testAppStoreScreens", "testAppStoreScreensEnglish", "testNewScreens"] + every),
+              dict(name="small", runner="macos-26", ios="", types="iPhone SE (3rd generation)",
+                   tests=["testLargeText", "testNewScreensLargeText", "testEveryScreenLargeText"] + every),
+              # 375 × 812: the size of the iPhone X, XS, 11 Pro, 12 mini and 13 mini.
+              dict(name="mini", runner="macos-26", ios="", types="iPhone 13 mini|iPhone 12 mini", tests=["testAppStoreScreens", "testNewScreens"] + every),
+              dict(name="zoom", runner="macos-26", ios="", types="iPhone 13 mini|iPhone 12 mini", tests=["testEveryScreenZoomed", "testOtherScreensZoomed"]),
+              dict(name="iphone11", runner="macos-15", ios="18", types="iPhone 11", tests=["testAppStoreScreens"] + every),
+              dict(name="iphonexs", runner="macos-14", ios="17", types="iPhone XS", tests=["testAppStoreScreens"] + every),
+          ]
+          asked = re.findall(r"\[captures ([a-z0-9 ]+)\]", os.environ["MESSAGE"])
+          names = " ".join(asked).split()
+          picked = [l for l in lines if not names or l["name"] in names]
+          for l in picked: l["tests"] = " ".join("-only-testing:ScreenshotUITests/" + A + t for t in l["tests"])
+          print("matrix=" + json.dumps({"include": picked}))
+          PY
+
   captures:
-    if: contains(github.event.head_commit.message, '[captures]')
-    runs-on: ${{ vars.MACOS_RUNNER || 'macos-26' }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { name: appstore, types: "iPhone 17 Pro Max|iPhone 16 Pro Max" }
-          - { name: small, types: "iPhone SE (3rd generation)" }
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
@@ -212,11 +243,15 @@ jobs:
       - name: Tour on ${{ matrix.name }}
         env:
           TYPES: ${{ matrix.types }}
+          IOS: ${{ matrix.ios }}
+          TESTS: ${{ matrix.tests }}
         run: |
           UDID=$(python3 - <<'PY'
-          import json, os, subprocess
+          import json, os, subprocess, sys
           def sim(*a): return subprocess.run(["xcrun", "simctl", *a], capture_output=True, text=True).stdout
           runtimes = [r for r in json.loads(sim("list", "runtimes", "-j"))["runtimes"] if r.get("isAvailable") and "iOS" in r["identifier"]]
+          print([r["version"] for r in runtimes], file=sys.stderr)
+          runtimes = [r for r in runtimes if not os.environ["IOS"] or r["version"].split(".")[0] == os.environ["IOS"]]
           runtime = max(runtimes, key=lambda r: [int(x) for x in r["version"].split(".")])
           types = {t["name"]: t["identifier"] for t in json.loads(sim("list", "devicetypes", "-j"))["devicetypes"]}
           for name in os.environ["TYPES"].split("|"):
@@ -230,7 +265,7 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           set +e
           xcodebuild test -project Screenshot.xcodeproj -scheme Screenshot -configuration Debug -destination "id=$UDID" \
-            -only-testing:ScreenshotUITests/AppStoreScreensTests -resultBundlePath "$RUNNER_TEMP/R.xcresult" \
+            $TESTS -resultBundlePath "$RUNNER_TEMP/R.xcresult" \
             -skipPackagePluginValidation > "$RUNNER_TEMP/tour.log" 2>&1
           status=$?
           set -e
@@ -247,6 +282,7 @@ jobs:
                       shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(out, f"{prefix}--{name}.png"))
           PY
           grep -E "Test Case .*(passed|failed)|error:|Missing:|Hors" "$RUNNER_TEMP/tour.log" > "$OUT/results.txt" || true
+          tail -30 "$RUNNER_TEMP/tour.log"
           cat "$OUT/results.txt"
           cd "$OUT" && git init -q -b "ci/11-captures-${{ matrix.name }}"
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
@@ -263,3 +299,50 @@ jobs:
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/tour.log
           retention-days: 3
+
+  # « [update] » in the commit message: the version of the App Store is built from its own commit and played,
+  # then this one is installed over it on the same iPhone: everything the player had must still be there.
+  update:
+    if: contains(github.event.head_commit.message, '[update')
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      STORE_COMMIT: 788ddd4   # 1.4.0 (48.1)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The version of the App Store, then this one over it
+        run: |
+          git worktree add ../store "$STORE_COMMIT"
+          cp ScreenshotUITests/UpdateTests.swift ../store/ScreenshotUITests/
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc|release_candidate' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone 1')][-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          OUT="$RUNNER_TEMP/publish"; mkdir -p "$OUT"; status=0
+          play() {
+            (cd "$1" && xcodebuild test -project Screenshot.xcodeproj -scheme Screenshot -configuration Debug -destination "id=$UDID" \
+              -only-testing:ScreenshotUITests/UpdateTests/$2 -derivedDataPath "$RUNNER_TEMP/dd-$2" -resultBundlePath "$RUNNER_TEMP/$2.xcresult" \
+              -skipPackagePluginValidation > "$RUNNER_TEMP/$2.log" 2>&1) || status=1
+            grep -E "Test Case .*(passed|failed)|error:|Missing:" "$RUNNER_TEMP/$2.log" | tee -a "$OUT/results.txt" || true
+            tail -5 "$RUNNER_TEMP/$2.log"
+            echo "installed: $(xcrun simctl appinfo "$UDID" com.aizenpyth.screenshot | grep -i ShortVersion || true) $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$(xcrun simctl get_app_container "$UDID" com.aizenpyth.screenshot app)/Info.plist")" | tee -a "$OUT/results.txt"
+            xcrun simctl get_app_container "$UDID" com.aizenpyth.screenshot data | tee -a "$OUT/results.txt"
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$2.xcresult" --output-path "$RUNNER_TEMP/shots-$2" || true
+            python3 - "$RUNNER_TEMP/shots-$2" "$OUT" <<'PY'
+          import json, os, shutil, sys
+          src, out = sys.argv[1], sys.argv[2]
+          for test in json.load(open(os.path.join(src, "manifest.json"))):
+              for a in test["attachments"]:
+                  name = a["suggestedHumanReadableName"].split("_0_")[0]
+                  if a["exportedFileName"].endswith(".png"): shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(out, name + ".png"))
+          PY
+          }
+          play ../store testBeforeTheUpdate
+          play . testAfterTheUpdate
+          cd "$OUT"
+          git init -q; git checkout -q -b "ci/12-update"; git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Update from the App Store version ($GITHUB_SHA) [skip ci]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/12-update
+          exit $status

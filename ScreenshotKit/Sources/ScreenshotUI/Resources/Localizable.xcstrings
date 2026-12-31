@@ -858,6 +858,40 @@
         }
       }
     },
+    "alibi.record": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your checks"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos vérifications"
+          }
+        }
+      }
+    },
+    "alibi.record.done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alibis settled"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alibis élucidés"
+          }
+        }
+      }
+    },
     "alibi.report": {
       "extractionState": "manual",
       "localizations": {

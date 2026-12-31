@@ -21,6 +21,16 @@ chemin, textes que seule une image impossible pouvait montrer.
 | #012 MODE TEMPÊTE (1.4) | — → 4 | très exigeante, une batterie qui parle | e12_quatre, e12_quarante, e12_prise, e12_station, e12_montre (5) | 140 s |
 | #013 QUATRE HORIZONTAL (1.4) | — → 4 | très exigeante, un message caché | e13_mots, e13_brouillon, e13_blancs, e13_sanglier, e13_cabane (5) | 213 s |
 | #014 CHERS VOISINS (1.4) | — → 5 | la plus retorse, une affaire de style | e14_tic, e14_escalierb, e14_rapport, e14_cle, e14_code (5) | 175 s |
+| #015 RETOUR AU NID (2.0) | — → 2 | accessible, une horloge qui note tout | e15_horloge, e15_tournee, e15_dix, e15_papier, e15_carreaux (5) | 147 s |
+| #016 LA CLÉ N° 2 (2.0) | — → 3 | exigeante, une voiture qui se souvient | e16_siege, e16_arena, e16_ticket, e16_permis, e16_bus (5) | 145 s |
+| #017 LA FEMME COUPÉE EN DEUX (2.0) | — → 3 | exigeante, un tour à démonter | e17_cheville, e17_montre, e17_trappe, e17_console, e17_camera (5) | 123 s |
+| #018 EN LÉGER DIFFÉRÉ (2.0) | — → 4 | très exigeante, des secondes d'avance | e18_delai, e18_chat, e18_contrat, e18_sonnette, e18_billet (5) | 137 s |
+| #019 TRENTE-HUIT MÈTRES (2.0) | — → 3 | exigeante, une carte d'eau | e19_ecluses, e19_niveau, e19_plan, e19_sabots, e19_dechirer (5) | 123 s |
+| #020 LA VIRGULE (2.0) | — → 4 | très exigeante, quatre copies à comparer | e20_piege, e20_photo, e20_registre, e20_badge, e20_fils (5) | 151 s |
+| #021 L'OMBRE DES FEUILLES (2.0) | — → 4 | très exigeante, une ombre qui donne l'heure | e21_heure, e21_croissant, e21_ronds, e21_labo, e21_lunettes (5) | 131 s |
+| #022 RUE DES LILAS (2.0) | — → 4 | très exigeante, un faux trop facile | e22_testament, e22_rue, e22_logo, e22_indigne, e22_lettres (5) | 141 s |
+| #023 NEUF HEURES, DEUX FOIS (2.0) | — → 4 | très exigeante, un son à écouter | e23_cloche, e23_village, e23_maison, e23_mer, e23_contrat (5) | 133 s |
+| #024 LE DOSSIER BLEU (2.0) | — → 5 | la dernière, le téléphone de Lacaze | e24_badge, e24_registre, e24_machine, e24_numeriser, e24_carte (5) | 169 s |
 
 \* estimation de `CaseAnalysis.minimalPathSeconds` (coûts en temps + lecture), niveau Détective (8 min). Les tests
 exigent que l'essentiel soit visible en moins de la moitié du temps, et que #001 demande le moins de pièces.
@@ -39,5 +49,5 @@ Ce qui a changé partout :
   l'appareil et ce qu'on remarque. Un indice visuel est toujours écrit, de façon neutre.
 
 Le détail par affaire (audit, chemin minimal : essentiels / secondaires / ambiance / fausses pistes / inutiles, liste
-des changements, adaptations photo, risques) : `case_001.md` … `case_014.md`. Solutions, coupables et logique
+des changements, adaptations photo, risques) : `case_001.md` … `case_024.md`. Solutions, coupables et logique
 centrale : inchangés.

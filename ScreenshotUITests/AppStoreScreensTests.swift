@@ -25,6 +25,38 @@ final class AppStoreScreensTests: XCTestCase {
         attachment.name = prefix + name
         attachment.lifetime = .keepAlways
         add(attachment)
+        audit(prefix + name)
+    }
+
+    /// What a picture does not say: a text or a button cut by an edge of the screen, or under the bottom
+    /// edge of a page that does not scroll. The place of everything on screen is read and measured.
+    private func audit(_ name: String) {
+        guard let root = try? app.snapshot() else { return }
+        var screen = root.frame
+        if let i = app.launchArguments.firstIndex(of: "-UITestWindow") {
+            let size = app.launchArguments[i + 1].split(separator: "x").compactMap { Double($0) }
+            screen = CGRect(x: 0, y: 0, width: size[0], height: size[1])
+        }
+        var problems: [String] = []
+        func visit(_ node: any XCUIElementSnapshot, scrolls: Int, sideways: Bool) {
+            let f = node.frame
+            if [.statusBar, .keyboard, .map].contains(node.elementType) { return }
+            var (scrolls, sideways) = (scrolls, sideways)
+            if [.scrollView, .table, .collectionView].contains(node.elementType) {
+                scrolls += 1
+                // A strip of chips scrolls sideways: its last ones are cut on purpose.
+                if f.height < 200 { sideways = true }
+            }
+            let speaks = [.staticText, .button, .textField, .switch].contains(node.elementType) && !node.label.isEmpty
+            if speaks, f.width > 6, f.height > 6, f.intersects(screen) {
+                let what = "\(node.identifier.isEmpty ? String(node.label.prefix(40)) : node.identifier) \(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))×\(Int(f.height))"
+                if !sideways, f.minX < screen.minX - 2 || f.maxX > screen.maxX + 2 { problems.append("largeur " + what) }
+                if scrolls == 0, f.maxY > screen.maxY + 2 || f.minY < screen.minY - 2 { problems.append("hauteur " + what) }
+            }
+            for child in node.children { visit(child, scrolls: scrolls, sideways: sideways) }
+        }
+        visit(root, scrolls: 0, sideways: false)
+        if !problems.isEmpty { XCTFail("Hors cadre « \(name) » : \(Array(Set(problems)).sorted().prefix(6).joined(separator: " · "))") }
     }
 
     private func tap(_ id: String) {
@@ -273,5 +305,174 @@ final class AppStoreScreensTests: XCTestCase {
     func testNewScreensLargeText() {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM"]
         newScreens()
+    }
+
+    // MARK: - Every other page of the 2.0
+
+    /// Down a page, one picture per screen, until it stops moving.
+    private func pages(_ name: String, _ count: Int) {
+        for n in 1...count {
+            snap("\(name)-\(n)")
+            if n < count { app.swipeUp(velocity: .slow) }
+        }
+        for _ in 1..<count { app.swipeDown(velocity: .fast) }
+    }
+
+    private func everyScreen() {
+        app.launchArguments += ["-UITestSolved", "case_001,case_002,case_003,case_004,case_005,case_006", "-UITestSearches", "5", "-UITestDay", "7"]
+        app.launch()
+        see("home.duty", 25)
+        pages("E01-bureau", 5)
+        tap("home.news")
+        see("news.view")
+        pages("E02-quoi-de-neuf", 3)
+        tap("news.close")
+        sleep(1)
+        for _ in 0..<5 { app.swipeDown(velocity: .fast) }
+
+        tap("mode.search")
+        see("search.start")
+        pages("E03-disparus", 3)
+        tap("search.start")
+        see("search.name")
+        pages("E04-avis", 3)
+        let place = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'search.place.'")).firstMatch
+        for _ in 0..<4 where !place.isHittable { app.swipeDown(velocity: .slow) }
+        place.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        see("search.placeNote")
+        snap("E05-un-lieu")
+        tap("search.send")
+        see("search.confirm")
+        snap("E06-envoyer")
+        tap("search.confirm")
+        sleep(1)
+        snap("E07-apres-envoi")
+        tap("search.back")
+        see("search.start")
+        let express = element("search.express")
+        for _ in 0..<8 where express.frame.maxY > app.frame.maxY * 0.82 { app.swipeUp(velocity: .slow) }
+        tap("search.express")
+        see("express.start")
+        snap("E08-alerte-regles")
+        tap("express.start")
+        see("express.round")
+        pages("E09-alerte", 2)
+        tap("express.back")
+        see("mode.search")
+
+        for _ in 0..<5 { app.swipeDown(velocity: .fast) }
+        tap("mode.daily")
+        see("daily.open")
+        pages("E10-defi", 3)
+        tap("daily.open")
+        see("daily.title")
+        pages("E11-affaire-du-jour", 2)
+        tap("daily.back")
+        see("mode.alibi")
+        tap("mode.alibi")
+        see("alibi.title")
+        pages("E12-alibi", 3)
+        tap("alibi.start")
+        see("alibi.claim")
+        pages("E13-alibi-dossier", 2)
+        tap("alibi.briefingStart")
+        see("phone.timer", 15)
+        tap("phone.carnet")
+        see("notebook.goal")
+        snap("E14-alibi-carnet")
+        tap("notebook.accuse")
+        if element("notebook.concludeAnyway").waitForExistence(timeout: 2) { snap("E15-conclure-quand-meme"); tap("notebook.concludeAnyway") }
+        see("alibi.question")
+        pages("E16-alibi-verdict", 2)
+        tap("alibi.answer.contradicted")
+        element("accuse.hold").press(forDuration: 2.2)
+        see("result.read", 15)
+        tap("result.read")
+        sleep(3)
+        pages("E17-alibi-rapport", 4)
+        for _ in 0..<12 where !(element("result.file").exists && element("result.file").isHittable) { app.swipeUp(velocity: .slow) }
+        tap("result.file")
+        see("alibi.title", 10)
+
+        tap("tab.investigator")
+        see("profile.view")
+        pages("E18-enqueteur", 6)
+        for _ in 0..<12 where !(element("profile.allDistinctions").exists && element("profile.allDistinctions").isHittable) { app.swipeUp(velocity: .slow) }
+        tap("profile.allDistinctions")
+        sleep(1)
+        pages("E19-distinctions", 3)
+        app.terminate()
+    }
+
+    /// The settings, the choice of the investigator, the story: from a second launch.
+    private func otherScreens() {
+        app.launch()
+        see("tab.investigator", 25)
+        tap("tab.investigator")
+        see("profile.view")
+        tap("profile.changeIdentity")
+        see("who.continue")
+        pages("E20-qui-enquete", 2)
+        tap("who.continue")
+        see("tab.investigator")
+        tap("tab.investigator")
+        for _ in 0..<12 where !(element("menu.settings").exists && element("menu.settings").isHittable) { app.swipeUp(velocity: .slow) }
+        tap("menu.settings")
+        see("settings.reminders")
+        pages("E21-parametres", 4)
+        app.terminate()
+
+        app.launch()
+        see("mode.story", 25)
+        tap("mode.story")
+        see("story.open")
+        snap("E22-histoire")
+        tap("story.open")
+        see("creator.firstName")
+        pages("E23-creation", 2)
+        tap("creator.template.vincent")
+        tap("creator.next")
+        see("creator.confirm")
+        pages("E24-dossier-enqueteur", 2)
+        element("creator.confirm").press(forDuration: 2.2)
+        see("story.scene", 15)
+        sleep(2)
+        snap("E25-scene")
+        app.terminate()
+
+        // A new case, a report with its long epilogue: the time runs out by itself.
+        app.launchArguments += ["-UITestDuration", "20"]
+        app.launch()
+        see("mode.investigations", 25)
+        tap("case.case_024")
+        see("intro.start")
+        pages("E26-dossier-024", 4)
+        tap("intro.start")
+        see("phone.timer", 15)
+        snap("E27-telephone-024")
+        see("accuse.timeUp", 45)
+        pages("E28-temps-ecoule", 2)
+    }
+
+    func testEveryScreen() { everyScreen() }
+    func testOtherScreens() { otherScreens() }
+
+    func testEveryScreenLargeText() {
+        prefix = "GT-"
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM"]
+        everyScreen()
+    }
+
+    /// « Affichage agrandi » (iOS' zoomed display) on a small iPhone: 320 points wide. Many parents play like this.
+    func testEveryScreenZoomed() {
+        prefix = "ZOOM-"
+        app.launchArguments += ["-UITestWindow", "320x690"]
+        everyScreen()
+    }
+
+    func testOtherScreensZoomed() {
+        prefix = "ZOOM-"
+        app.launchArguments += ["-UITestWindow", "320x690"]
+        otherScreens()
     }
 }

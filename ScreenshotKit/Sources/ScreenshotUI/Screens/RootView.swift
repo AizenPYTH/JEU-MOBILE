@@ -26,6 +26,7 @@ public struct RootView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .onAppear { UITestHooks.shrinkWindow() }
     }
 
     /// « Réessayer » on the loading error card: the launch work runs again (saves are untouched).
@@ -1054,6 +1055,17 @@ enum UITestHooks {
         UserDefaults.standard.string(forKey: "UITestStoreVersion")
         #else
         nil
+        #endif
+    }
+
+    /// `-UITestWindow 320x690`: the game in the space of a zoomed display, on a simulator that cannot zoom.
+    static func shrinkWindow() {
+        #if DEBUG
+        let size = (UserDefaults.standard.string(forKey: "UITestWindow") ?? "").split(separator: "x").compactMap { Double($0) }
+        guard size.count == 2 else { return }
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows { window.frame = CGRect(x: 0, y: 0, width: size[0], height: size[1]) }
+        }
         #endif
     }
 

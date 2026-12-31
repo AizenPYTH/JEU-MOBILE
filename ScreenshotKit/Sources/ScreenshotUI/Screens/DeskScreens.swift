@@ -546,7 +546,7 @@ struct BureauView: View {
                 SearchFolder(catalog: search.catalog, progress: search.progress, onOpen: onSearch, onExpress: onExpress)
             }
         case .alibi:
-            AlibiFolder(cases: alibiCases, progress: progress, inProgressID: alibiInProgressID,
+            AlibiFolder(cases: alibiCases, career: career, progress: progress, inProgressID: alibiInProgressID,
                         onOpen: onAlibi, onResume: onResume)
         case .story:
             StoryFolder(summary: story, onOpen: onStory)
@@ -1039,6 +1039,7 @@ struct FolderStub: View {
 /// as stubs. Same choice of check as before the redesign.
 private struct AlibiFolder: View {
     let cases: [CaseFile]
+    let career: Career
     let progress: [String: CaseProgress]
     let inProgressID: String?
     let onOpen: (CaseFile) -> Void
@@ -1052,6 +1053,21 @@ private struct AlibiFolder: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             folder
+            if let rate = career.successRate(.alibi) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(L10n.t("alibi.record"))
+                        .fieldLabel(Trace.Colors.ink2)
+                        .padding(.bottom, 6)
+                        .accessibilityAddTraits(.isHeader)
+                    LeaderLine(label: L10n.t("alibi.record.done"), value: "\(career.solved(.alibi))/\(cases.count)")
+                    LeaderLine(label: L10n.t("daily.rate"), value: "\(rate) %")
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .paper(Trace.Colors.paperCard)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("alibi.record")
+            }
             let others = cases.filter { $0.id != next?.id }
             if !others.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
