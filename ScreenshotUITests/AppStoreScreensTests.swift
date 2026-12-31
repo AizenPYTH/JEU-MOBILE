@@ -69,7 +69,10 @@ final class AppStoreScreensTests: XCTestCase {
             return
         }
         // Lists are lazy: a row further down does not exist until it is scrolled to.
-        if !target.waitForExistence(timeout: 6) || !target.isHittable {
+        _ = target.waitForExistence(timeout: 6)
+        // A page that is still sliding in: a moment before scrolling.
+        for _ in 0..<3 where target.exists && !target.isHittable { sleep(1) }
+        if !target.exists || !target.isHittable {
             for _ in 0..<10 where !(target.exists && target.isHittable) { app.swipeUp(velocity: .slow) }
         }
         // A row at the very bottom counts as reachable while its centre is under the bar of the investigation.
