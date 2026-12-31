@@ -249,7 +249,17 @@ jobs:
           TESTS: ${{ matrix.tests }}
         run: |
           # The oldest iOS the game accepts is not on GitHub's Macs: Apple gives its simulator.
-          if [ "$IOS" = 17 ]; then xcodebuild -downloadPlatform iOS -buildVersion 17.5 | tail -2; fi
+          # When it cannot be had, the phone runs the oldest one there (iOS 18), and the log says so.
+          if [ "$IOS" = 17 ]; then
+            sudo xcodebuild -runFirstLaunch || true
+            xcrun simctl list runtimes || true
+            for v in 17.5 17.5 17.4 17.2; do
+              xcodebuild -downloadPlatform iOS -buildVersion $v 2>&1 | tr '\r' '\n' | tail -4
+              if xcrun simctl list runtimes | grep -q "iOS 17"; then break; fi
+              sleep 10
+            done
+            if ! xcrun simctl list runtimes | grep -q "iOS 17"; then echo "::warning::No iOS 17 simulator: iOS 18 used"; IOS=18; fi
+          fi
           UDID=$(python3 - <<'PY'
           import json, os, subprocess, sys
           def sim(*a): return subprocess.run(["xcrun", "simctl", *a], capture_output=True, text=True).stdout
