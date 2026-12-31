@@ -1,6 +1,7 @@
 # TestFlight : « Éléments à tester »
 
 Écrits sur le build par `asc_listing.py testflight` (« [test notes 49.1] » dans le message de commit).
+Premier build de la 2.0 : 49.1 (31 décembre 2026).
 
 ## fr-FR
 
