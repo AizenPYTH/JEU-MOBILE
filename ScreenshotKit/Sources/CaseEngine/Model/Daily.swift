@@ -1,7 +1,7 @@
 import Foundation
 
 /// « L'affaire du jour »: a one-minute challenge, the same for everyone on a given local date. Offline,
-/// no account, no server. The 60 challenges are data (`Resources/Daily/daily.json`, written by
+/// no account, no server. The 120 challenges are data (`Resources/Daily/daily.json`, written by
 /// scripts/daily/gen_daily.py); after the last one, back to the first.
 public struct DailyChallenge: Codable, Sendable, Identifiable, Hashable {
     public enum Format: String, Codable, Sendable, CaseIterable {
@@ -76,19 +76,30 @@ public struct DailyCatalog: Codable, Sendable {
     public var schema: Int
     public var challenges: [DailyChallenge]
 
+    /// The first series (60 challenges, versions 1.1 to 1.4) was dealt from the first day; the second one
+    /// starts on Monday 11 January 2027. Before that day nothing moves: what was played stays what it was.
+    static let firstSeries = 60
+    static let secondSeriesStart = 7
+
+    private func place(_ index: Int) -> Int {
+        guard challenges.count > Self.firstSeries else { return DayStamp.mod(index, challenges.count) }
+        guard index >= Self.secondSeriesStart else { return DayStamp.mod(index, Self.firstSeries) }
+        return DayStamp.mod(Self.firstSeries + index - Self.secondSeriesStart, challenges.count)
+    }
+
     /// The challenge of a day. The list is dealt seven by seven to the weeks; inside a week, the
     /// hardest come last (Saturday, Sunday).
     public func challenge(on day: DayStamp) -> DailyChallenge {
         let monday = day.index - day.weekday
-        let week = (0..<7).map { DayStamp.mod(monday + $0, challenges.count) }
+        let week = (0..<7).map { place(monday + $0) }
         let sorted = week.enumerated().sorted {
             (challenges[$0.element].level, $0.offset) < (challenges[$1.element].level, $1.offset)
         }
         return challenges[sorted[day.weekday].element]
     }
 
-    /// « N° 12 »: 1 to 60, then 1 again.
-    public func number(on day: DayStamp) -> Int { DayStamp.mod(day.index, challenges.count) + 1 }
+    /// « N° 12 »: 1 to 120, then 1 again.
+    public func number(on day: DayStamp) -> Int { place(day.index) + 1 }
 }
 
 /// The player's attempt at one day's challenge: two tries, then the explanation.

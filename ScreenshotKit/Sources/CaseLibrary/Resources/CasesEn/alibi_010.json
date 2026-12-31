@@ -1,0 +1,669 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_010",
+ "number": 110,
+ "mode": "alibi",
+ "title": "THE SAME FACE",
+ "tagline": "The camera filmed him. He was in the maternity ward.",
+ "synopsis": [
+  "On Friday, December 3, in Dijon, at 19:12, a man walks out of Carat Jewelers with a small silver bracelet. Without paying. The camera filmed his face, straight on.",
+  "It's Rémi Aubertin, 36, a mail carrier. The whole neighborhood recognized him.",
+  "Rémi says he was in the maternity ward, and that at 19:12, he became a father."
+ ],
+ "objective": "Check Rémi's alibi: was he in the maternity ward between 18:00 and 21:00?",
+ "opening": {
+  "message": "m110_robin_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 360,
+ "challengeDurations": {
+  "investigator": 648,
+  "detective": 360,
+  "expert": 252
+ },
+ "phoneStartTime": "2027-12-04 09:00",
+ "claim": {
+  "person": "me",
+  "statement": "\"I didn't leave the maternity ward from 18:00 to 21:00. My daughter was born at 19:12. Look at my hands, they're still shaking.\"",
+  "place": "Bocage Maternity Ward, Dijon",
+  "from": "2027-12-03 18:00",
+  "to": "2027-12-03 21:00"
+ },
+ "minimalPath": [
+  "e110_naissance",
+  "e110_jumeau",
+  "e110_parking"
+ ],
+ "dossier": {
+  "city": "Dijon",
+  "place": "Carat Jewelers, Rue de la Liberté",
+  "subject": "Rémi Aubertin",
+  "subjectAge": 36,
+  "rating": 4,
+  "latitude": 47.3225,
+  "longitude": 5.038,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_remi",
+   "label": "Rémi's phone",
+   "model": "iPhone 12",
+   "wallpaper": "night",
+   "batteryPercent": 19,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Rémi Aubertin",
+     "phone": "+33 6 50 77 32 53",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "remi.aubertin@mailo.fr",
+     "birthday": "11/09/1991",
+     "isOwner": true
+    },
+    {
+     "id": "clara110",
+     "name": "Clara",
+     "phone": "+33 6 62 92 36 82",
+     "relation": "My wife",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "robin110",
+     "name": "Robin",
+     "phone": "+33 6 70 89 10 70",
+     "relation": "My brother",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "maman110",
+     "name": "Mom",
+     "phone": "+33 6 54 65 41 96",
+     "relation": "Our mother",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "sage110",
+     "name": "Midwife, Bocage Maternity Ward",
+     "phone": "+33 6 06 15 66 11",
+     "relation": "",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "tournee110",
+     "name": "Josiane, mail route",
+     "phone": "+33 6 20 57 81 02",
+     "relation": "Coworker",
+     "avatarHue": 0.15
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c110_clara",
+     "participants": [
+      "clara110"
+     ],
+     "messages": [
+      {
+       "id": "m110_clara_01",
+       "from": "clara110",
+       "at": "2027-12-03 17:32",
+       "text": "It's now"
+      },
+      {
+       "id": "m110_clara_02",
+       "from": "clara110",
+       "at": "2027-12-03 17:32",
+       "text": "RÉMI"
+      },
+      {
+       "id": "m110_clara_03",
+       "from": "me",
+       "at": "2027-12-03 17:33",
+       "text": "ON MY WAY I'M PUTTING DOWN THE MAIL"
+      },
+      {
+       "id": "m110_clara_04",
+       "from": "clara110",
+       "at": "2027-12-03 23:10",
+       "text": "You're asleep in the chair with your mouth open. So is she"
+      }
+     ]
+    },
+    {
+     "id": "c110_robin",
+     "participants": [
+      "robin110"
+     ],
+     "messages": [
+      {
+       "id": "m110_robin_01",
+       "from": "robin110",
+       "at": "2027-12-03 18:20",
+       "text": "So???"
+      },
+      {
+       "id": "m110_robin_02",
+       "from": "me",
+       "at": "2027-12-03 18:41",
+       "text": "It's coming along. I've forgotten how to breathe"
+      },
+      {
+       "id": "m110_elle",
+       "from": "me",
+       "at": "2027-12-03 19:14",
+       "text": "SHE'S HERE. 7 pounds. She's got our nose"
+      },
+      {
+       "id": "m110_boutique",
+       "from": "robin110",
+       "at": "2027-12-03 19:16",
+       "text": "I'M AN UNCLE. I'm crying in the street. I found her a present, I ran out"
+      },
+      {
+       "id": "m110_robin_app",
+       "from": "robin110",
+       "at": "2027-12-04 08:15",
+       "text": "why are the police at your place? what did you do?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c110_maman",
+     "participants": [
+      "maman110",
+      "robin110"
+     ],
+     "title": "The Aubertins 👶",
+     "messages": [
+      {
+       "id": "m110_poussin",
+       "from": "maman110",
+       "at": "2027-11-28 12:00",
+       "text": "For the christening, please dress differently. I still can't tell you two apart from behind"
+      },
+      {
+       "id": "m110_maman_02",
+       "from": "robin110",
+       "at": "2027-11-28 12:05",
+       "text": "And from the front"
+      },
+      {
+       "id": "m110_maman_03",
+       "from": "maman110",
+       "at": "2027-11-28 12:06",
+       "text": "Yes, all right"
+      },
+      {
+       "id": "m110_maman_04",
+       "from": "maman110",
+       "at": "2027-12-03 19:30",
+       "text": "A GIRL!!"
+      }
+     ]
+    },
+    {
+     "id": "c110_sage",
+     "participants": [
+      "sage110"
+     ],
+     "messages": [
+      {
+       "id": "m110_sage",
+       "from": "sage110",
+       "at": "2027-12-03 20:05",
+       "text": "Here's the first photo, taken at 19:15. That's Dad behind her. He's feeling better.",
+       "photo": "p110_bebe"
+      }
+     ]
+    },
+    {
+     "id": "c110_josiane",
+     "participants": [
+      "tournee110"
+     ],
+     "messages": [
+      {
+       "id": "m110_josiane_01",
+       "from": "tournee110",
+       "at": "2027-12-03 17:40",
+       "text": "You left your bike in the middle of the street. With the mail."
+      },
+      {
+       "id": "m110_josiane_02",
+       "from": "tournee110",
+       "at": "2027-12-03 17:41",
+       "text": "I'll take care of it. Go."
+      },
+      {
+       "id": "m110_video",
+       "from": "tournee110",
+       "at": "2027-12-04 08:00",
+       "text": "You're all anyone's talking about: \"The mailman stole a bracelet.\" I've seen the video. It's your face, Rémi."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k110_1",
+     "contact": "clara110",
+     "direction": "incoming",
+     "at": "2027-12-03 17:31",
+     "durationSeconds": 12
+    },
+    {
+     "id": "k110_3",
+     "contact": "robin110",
+     "direction": "missed",
+     "at": "2027-12-03 18:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k110_4",
+     "contact": "robin110",
+     "direction": "outgoing",
+     "at": "2027-12-03 19:18",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k110_2",
+     "contact": "maman110",
+     "direction": "outgoing",
+     "at": "2027-12-03 19:22",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k110_5",
+     "contact": "tournee110",
+     "direction": "missed",
+     "at": "2027-12-04 07:55",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl110_mat",
+     "name": "Bocage Maternity Ward",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.85,
+     "latitude": 47.323,
+     "longitude": 5.069,
+     "about": "Where their daughter was born"
+    },
+    {
+     "id": "pl110_bijou",
+     "name": "Carat Jewelers",
+     "kind": "district",
+     "x": 0.32,
+     "y": 0.88,
+     "latitude": 47.3225,
+     "longitude": 5.038,
+     "about": "Where the bracelet went missing"
+    },
+    {
+     "id": "pl110_home",
+     "name": "Rémi and Clara's place",
+     "kind": "home",
+     "x": 0.45,
+     "y": 0.12,
+     "latitude": 47.334,
+     "longitude": 5.045,
+     "about": "Where Rémi lives"
+    },
+    {
+     "id": "pl110_poste",
+     "name": "Sorting office",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.45,
+     "latitude": 47.329,
+     "longitude": 5.027,
+     "about": "Where Rémi works"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t110_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t110_me_1",
+       "at": "2027-12-03 08:00",
+       "place": "pl110_poste"
+      },
+      {
+       "id": "tp_t110_me_2",
+       "at": "2027-12-03 17:58",
+       "place": "pl110_mat"
+      },
+      {
+       "id": "tp_t110_me_3",
+       "at": "2027-12-03 19:12",
+       "place": "pl110_mat"
+      },
+      {
+       "id": "tp_t110_me_4",
+       "at": "2027-12-03 23:30",
+       "place": "pl110_mat"
+      },
+      {
+       "id": "tp_t110_me_5",
+       "at": "2027-12-04 07:40",
+       "place": "pl110_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p110_bebe",
+     "takenAt": "2027-12-03 19:15",
+     "source": "received",
+     "scene": "bed",
+     "caption": "A newborn in a yellow hat.",
+     "details": "Taken at 19:15. Behind, a man in a green gown is sitting on the floor, very pale.",
+     "from": "sage110",
+     "receivedAt": "2027-12-03 20:05",
+     "place": "Bocage Maternity Ward",
+     "device": "Ward tablet"
+    },
+    {
+     "id": "p110_freres",
+     "takenAt": "2027-08-14 13:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Two men with exactly the same face, a cake.",
+     "details": "There are two names on the cake: \"Rémi and Robin, 36.\"",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_video",
+     "takenAt": "2027-12-04 08:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the camera footage.",
+     "details": "The man's wearing his watch on his right arm.",
+     "style": "screenshot",
+     "lines": [
+      "CARAT JEWELERS",
+      "03/12 — 19:12",
+      "\"Do you recognize this man?\""
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_parking",
+     "takenAt": "2027-12-03 21:46",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A parking ticket.",
+     "details": "He's kept it for the photo album.",
+     "style": "document",
+     "lines": [
+      "In: 12/03 — 17:56",
+      "Out: 12/03 — 21:44",
+      "\"Congratulations!\""
+     ],
+     "place": "Bocage Maternity Ward",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_valise",
+     "takenAt": "2027-11-20 18:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A list for the maternity ward.",
+     "details": "Rémi has crossed out \"stay calm.\"",
+     "style": "document",
+     "lines": [
+      "Yellow hat",
+      "Cookies (for Rémi)",
+      "Stay calm"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_velo",
+     "takenAt": "2027-11-12 08:30",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "A yellow bike loaded with mail.",
+     "details": "A postcard's sticking out. He didn't read it. Well, a little.",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_montre",
+     "takenAt": "2027-11-04 12:00",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Rémi wearing his mail carrier's helmet.",
+     "details": "His watch is on his left arm.",
+     "style": "selfie",
+     "device": "iPhone 12"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal110_terme",
+     "start": "2027-12-06 08:00",
+     "title": "DUE DATE 👶",
+     "location": "Bocage Maternity Ward",
+     "notes": "Don't panic"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n110_prenom",
+     "title": "Names",
+     "createdAt": "2027-10-01 21:00",
+     "modifiedAt": "2027-12-03 20:30",
+     "body": "Philomène\nRobine (Robin's idea)\nLise. It's Lise."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml110_bijou",
+     "folder": "inbox",
+     "fromName": "Carat Jewelers",
+     "fromAddress": "bonjour@carat.example",
+     "to": "remi.aubertin@mailo.fr",
+     "at": "2027-12-04 08:30",
+     "subject": "Birth bracelet",
+     "body": "Sir,\n\nYesterday, a man who looks like you had \"Lise\" engraved on a bracelet. At 19:12, he looked at his watch, shouted \"She's coming!\", and ran out. He left his coat behind."
+    },
+    {
+     "id": "ml110_mairie",
+     "folder": "inbox",
+     "fromName": "Bocage Maternity Ward",
+     "fromAddress": "naissances@bocage.example",
+     "to": "remi.aubertin@mailo.fr",
+     "at": "2027-12-03 22:00",
+     "subject": "Birth record",
+     "body": "Lise Aubertin, born on December 3 at 19:12.\n\nPresent: the mother, a midwife, and the father (lying down)."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b110_1",
+     "at": "2027-12-02 23:00",
+     "kind": "search",
+     "text": "breathing during birth father"
+    },
+    {
+     "id": "b110_2",
+     "at": "2027-12-03 18:44",
+     "kind": "search",
+     "text": "is it bad to faint"
+    },
+    {
+     "id": "b110_3",
+     "at": "2027-12-04 08:20",
+     "kind": "search",
+     "text": "can the police get the wrong face"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv110_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Robin",
+     "body": "Wait. The bracelet. Did I PAY for the bracelet?",
+     "level": "normal",
+     "conversation": "c110_robin",
+     "message": {
+      "id": "m_lv110_1",
+      "from": "robin110",
+      "at": "2027-12-04 09:01",
+      "text": "Wait. The bracelet. Did I PAY for the bracelet?"
+     },
+     "opens": "message:m_lv110_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_remi",
+   "contact": "me",
+   "role": "Declarant — mail carrier, a dad since yesterday",
+   "age": 36,
+   "address": "Dijon",
+   "statement": "\"I didn't leave the maternity ward from 18:00 to 21:00. My daughter was born at 19:12. Look at my hands, they're still shaking.\"",
+   "verdict": "At 19:12, Rémi was lying on the floor in the maternity ward. The man in the video has the same face, but not the same watch: it's Robin, his twin.",
+   "trap": "A video, a face, a whole neighborhood that recognizes him. Nobody thinks to ask if there are two of them."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e110_naissance",
+   "title": "Born at 19:12",
+   "importance": "key",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "mail:ml110_mairie"
+   ],
+   "meaning": "The father's listed as present. Lying down, but present."
+  },
+  {
+   "id": "e110_jumeau",
+   "title": "The same face, twice",
+   "importance": "key",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "photoInfo:p110_freres"
+   ],
+   "meaning": "Rémi has a twin. There are two names on the cake."
+  },
+  {
+   "id": "e110_parking",
+   "title": "From 17:56 to 21:44",
+   "importance": "key",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "photoInfo:p110_parking"
+   ],
+   "meaning": "His car never left the maternity ward."
+  },
+  {
+   "id": "e110_bebe",
+   "title": "A pale man in a green gown",
+   "importance": "supporting",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m110_sage"
+   ],
+   "meaning": "Three minutes after the birth."
+  },
+  {
+   "id": "e110_boutique",
+   "title": "\"I ran out\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m110_boutique"
+   ],
+   "meaning": "Robin tells the whole story, without realizing."
+  },
+  {
+   "id": "f110_video",
+   "title": "It's his face",
+   "importance": "falseLead",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m110_video"
+   ],
+   "meaning": "It's a face. But the watch is on the right arm."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "The video shows a face. See if anyone else has it too, in the photos from last summer.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_remi",
+  "alibiHolds": true,
+  "headline": "Rémi was in the maternity ward.",
+  "summary": "The man in the video is his twin. And he forgot to pay.",
+  "reveal": [
+   {
+    "at": "2027-12-03 17:56",
+    "text": "Rémi parks at the maternity ward",
+    "evidence": "e110_parking"
+   },
+   {
+    "at": "2027-12-03 19:12",
+    "text": "Lise is born. Rémi keels over",
+    "evidence": "e110_naissance"
+   },
+   {
+    "at": "2027-12-03 19:12",
+    "text": "A man runs out of the jewelry store",
+    "evidence": "f110_video"
+   },
+   {
+    "at": "2027-12-03 19:16",
+    "text": "\"I ran out\"",
+    "evidence": "e110_boutique"
+   }
+  ],
+  "story": [
+   "A camera recognizes a face. It doesn't recognize a person.",
+   "Robin was having his niece's name engraved. At 19:12, he felt that this was it. Twins often say that. He left without his coat, without a receipt, and without paying.",
+   "He came back the next day at 9:00, in tears, with his credit card. The jeweler took a photo of them both. It took her a while to work out which was which."
+  ]
+ }
+}

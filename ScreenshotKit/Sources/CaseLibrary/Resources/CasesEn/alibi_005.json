@@ -1,0 +1,643 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_005",
+ "number": 105,
+ "mode": "alibi",
+ "title": "BETWEEN TWO FLOORS",
+ "tagline": "He says he was stuck in an elevator. His phone places him elsewhere.",
+ "synopsis": [
+  "On Thursday, November 18, in Limoges, around 18:30, someone emptied the florist's cash register, on Présidial Square.",
+  "Bastien Lacour, 33, a delivery driver, had just argued with her over a bill. He says he was stuck in an elevator for an hour and a half, all alone, with a ficus.",
+  "Nobody believes him. The florist's neighbor even saw \"a guy in a cap.\""
+ ],
+ "objective": "Check Bastien's alibi: was he stuck in the elevator between 17:40 and 19:10?",
+ "opening": {
+  "message": "m105_mina_app"
+ },
+ "difficulty": 2,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2027-11-19 09:30",
+ "claim": {
+  "person": "me",
+  "statement": "\"From 17:40 to 19:10, I was stuck in the elevator at Enamelers' Tower, with a ficus. I swear.\"",
+  "place": "Enamelers' Tower, between the 6th and 7th floors",
+  "from": "2027-11-18 17:40",
+  "to": "2027-11-18 19:10"
+ },
+ "minimalPath": [
+  "e105_appel",
+  "e105_technicien"
+ ],
+ "dossier": {
+  "city": "Limoges",
+  "place": "Présidial Square",
+  "subject": "Bastien Lacour",
+  "subjectAge": 33,
+  "rating": 2,
+  "latitude": 45.829,
+  "longitude": 1.264,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_bastien",
+   "label": "Bastien's phone",
+   "model": "Galaxy A35",
+   "wallpaper": "dusk",
+   "batteryPercent": 7,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Bastien Lacour",
+     "phone": "+33 6 76 45 75 14",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "bastien.lacour@mailo.fr",
+     "birthday": "21/08/1994",
+     "isOwner": true
+    },
+    {
+     "id": "mina105",
+     "name": "Mina",
+     "phone": "+33 6 01 40 68 74",
+     "relation": "My wife",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "fleurs105",
+     "name": "Solange's Flowers",
+     "phone": "+33 6 43 38 21 45",
+     "relation": "Florist. Angry",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "depot105",
+     "name": "The depot",
+     "phone": "+33 6 22 97 19 13",
+     "relation": "Work",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "asc105",
+     "name": "Duval Elevators, emergencies",
+     "phone": "+33 6 85 51 45 22",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "kad105",
+     "name": "Kader",
+     "phone": "+33 6 56 79 50 59",
+     "relation": "Coworker, same cap",
+     "avatarHue": 0.7
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c105_mina",
+     "participants": [
+      "mina105"
+     ],
+     "messages": [
+      {
+       "id": "m105_mina_01",
+       "from": "mina105",
+       "at": "2027-11-18 12:00",
+       "text": "What time will you be home? It's Léon's show at 19:30"
+      },
+      {
+       "id": "m105_mina_02",
+       "from": "me",
+       "at": "2027-11-18 12:05",
+       "text": "18:30 at the latest"
+      },
+      {
+       "id": "m105_libre",
+       "from": "me",
+       "at": "2027-11-18 19:12",
+       "text": "I'M FREE. Save me a seat. I've got a ficus"
+      },
+      {
+       "id": "m105_crois",
+       "from": "mina105",
+       "at": "2027-11-18 19:14",
+       "text": "An elevator. Of course."
+      },
+      {
+       "id": "m105_mina_app",
+       "from": "mina105",
+       "at": "2027-11-19 08:50",
+       "text": "they said you were lying. tell me it really was an elevator",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c105_fleurs",
+     "participants": [
+      "fleurs105"
+     ],
+     "messages": [
+      {
+       "id": "m105_facture",
+       "from": "fleurs105",
+       "at": "2027-11-18 17:05",
+       "text": "You owe me €84 for broken pots. You're not getting away with it."
+      },
+      {
+       "id": "m105_colere",
+       "from": "me",
+       "at": "2027-11-18 17:12",
+       "text": "You're the one who packed them badly. You won't get a cent, and you'll be sorry."
+      },
+      {
+       "id": "m105_fleurs_03",
+       "from": "fleurs105",
+       "at": "2027-11-18 19:20",
+       "text": "Someone's stolen my cash!! Was it you?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c105_depot",
+     "participants": [
+      "depot105"
+     ],
+     "messages": [
+      {
+       "id": "m105_depot_01",
+       "from": "depot105",
+       "at": "2027-11-18 16:50",
+       "text": "Last delivery: a ficus, Enamelers' Tower, 9th floor. It's a big one"
+      },
+      {
+       "id": "m105_depot_02",
+       "from": "me",
+       "at": "2027-11-18 16:52",
+       "text": "How big"
+      },
+      {
+       "id": "m105_depot_03",
+       "from": "depot105",
+       "at": "2027-11-18 16:53",
+       "text": "Big"
+      },
+      {
+       "id": "m105_depot_04",
+       "from": "depot105",
+       "at": "2027-11-18 18:40",
+       "text": "Where are you? The ficus hasn't arrived",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c105_ascenseur",
+     "participants": [
+      "asc105"
+     ],
+     "messages": [
+      {
+       "id": "m105_technicien",
+       "from": "asc105",
+       "at": "2027-11-18 19:06",
+       "text": "Job completed at 19:06, Enamelers' Tower. One person and one plant freed. Thank you for your patience."
+      },
+      {
+       "id": "m105_ascenseur_02",
+       "from": "asc105",
+       "at": "2027-11-19 09:00",
+       "text": "We value your feedback! Rate your elevator from 1 to 5."
+      }
+     ]
+    },
+    {
+     "id": "c105_kader",
+     "participants": [
+      "kad105"
+     ],
+     "messages": [
+      {
+       "id": "m105_kader_01",
+       "from": "kad105",
+       "at": "2027-11-17 18:00",
+       "text": "Are we finishing early tomorrow?"
+      },
+      {
+       "id": "m105_kader_02",
+       "from": "me",
+       "at": "2027-11-17 18:02",
+       "text": "I hope so. It's just the ficus"
+      },
+      {
+       "id": "m105_kader_03",
+       "from": "kad105",
+       "at": "2027-11-18 19:15",
+       "text": "The florist's neighbor is looking for a guy in a cap. There are 200,000 of us"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k105_2",
+     "contact": "fleurs105",
+     "direction": "incoming",
+     "at": "2027-11-18 17:08",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k105_asc",
+     "contact": "asc105",
+     "direction": "outgoing",
+     "at": "2027-11-18 17:46",
+     "durationSeconds": 840
+    },
+    {
+     "id": "k105_3",
+     "contact": "mina105",
+     "direction": "missed",
+     "at": "2027-11-18 18:35",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k105_5",
+     "contact": "depot105",
+     "direction": "missed",
+     "at": "2027-11-18 18:41",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k105_4",
+     "contact": "mina105",
+     "direction": "missed",
+     "at": "2027-11-18 18:50",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k105_6",
+     "contact": "mina105",
+     "direction": "outgoing",
+     "at": "2027-11-18 19:11",
+     "durationSeconds": 50
+    }
+   ],
+   "places": [
+    {
+     "id": "pl105_fleurs",
+     "name": "Solange's Flowers, Présidial Square",
+     "kind": "district",
+     "x": 0.6,
+     "y": 0.72,
+     "latitude": 45.829,
+     "longitude": 1.264,
+     "about": "Where the cash was stolen"
+    },
+    {
+     "id": "pl105_tour",
+     "name": "Enamelers' Tower",
+     "kind": "work",
+     "x": 0.34,
+     "y": 0.41,
+     "latitude": 45.845,
+     "longitude": 1.249,
+     "about": "Twelve floors, one elevator"
+    },
+    {
+     "id": "pl105_home",
+     "name": "Bastien and Mina's place",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.88,
+     "latitude": 45.821,
+     "longitude": 1.236,
+     "about": "Where Bastien lives"
+    },
+    {
+     "id": "pl105_depot",
+     "name": "The depot",
+     "kind": "industrial",
+     "x": 0.88,
+     "y": 0.12,
+     "latitude": 45.86,
+     "longitude": 1.28,
+     "about": "Where the vans sleep"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t105_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t105_me_1",
+       "at": "2027-11-18 16:45",
+       "place": "pl105_depot"
+      },
+      {
+       "id": "tp_t105_me_2",
+       "at": "2027-11-18 17:04",
+       "place": "pl105_fleurs",
+       "note": "Last known position"
+      },
+      {
+       "id": "tp_t105_me_3",
+       "at": "2027-11-18 19:09",
+       "place": "pl105_tour",
+       "note": "Signal back"
+      },
+      {
+       "id": "tp_t105_me_4",
+       "at": "2027-11-18 19:41",
+       "place": "pl105_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p105_panneau",
+     "takenAt": "2027-11-18 17:43",
+     "source": "camera",
+     "scene": "metro",
+     "caption": "Elevator buttons, a red light on.",
+     "details": "Taken at 17:43. No signal, so no location. A ficus leaf is poking in from the left.",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_ficus",
+     "takenAt": "2027-11-18 18:22",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "A man sitting on the floor against a metal wall, next to a potted tree.",
+     "details": "Taken at 18:22. He's smiling a little. The ficus isn't.",
+     "style": "selfie",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_leon",
+     "takenAt": "2027-11-06 15:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "A little boy dressed as a carrot.",
+     "details": "It's his costume for the show.",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_pots",
+     "takenAt": "2027-11-18 16:58",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Three broken pots in a box.",
+     "details": "There's no padding in the box.",
+     "place": "Solange's Flowers, Présidial Square",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_bon",
+     "takenAt": "2027-11-18 16:55",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A delivery slip.",
+     "details": "The signature's blank.",
+     "style": "document",
+     "lines": [
+      "1 ficus, 2.10 m",
+      "Enamelers' Tower, 9th floor",
+      "Before 18:00"
+     ],
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_programme",
+     "takenAt": "2027-11-15 08:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A school show program.",
+     "details": "Someone has circled \"Carrot.\"",
+     "style": "document",
+     "lines": [
+      "THE BIG VEGETABLE GARDEN",
+      "Thursday, November 18, 19:30",
+      "Carrot No. 2: Léon"
+     ],
+     "device": "Galaxy A35"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal105_leon",
+     "start": "2027-11-18 19:30",
+     "title": "Léon's show 🥕",
+     "location": "White Lilac School",
+     "notes": "Do NOT be late"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n105_asc",
+     "title": "If they find me",
+     "createdAt": "2027-11-18 18:05",
+     "modifiedAt": "2027-11-18 18:31",
+     "body": "1. Tell Léon he's the best carrot.\n2. The ficus is called Gérard.\n3. I ate his label."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml105_syndic",
+     "folder": "inbox",
+     "fromName": "Enamelers' Building Management",
+     "fromAddress": "contact@emailleurs.example",
+     "to": "bastien.lacour@mailo.fr",
+     "at": "2027-11-19 08:15",
+     "subject": "Our apologies",
+     "body": "Sir,\n\nThe elevator broke down yesterday from 17:41 to 19:06. You shouldn't have been in it. We're sorry, to you and to the plant."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b105_1",
+     "at": "2027-11-18 19:20",
+     "kind": "search",
+     "text": "how long does air last in an elevator"
+    },
+    {
+     "id": "b105_2",
+     "at": "2027-11-18 19:22",
+     "kind": "search",
+     "text": "signs a ficus is thirsty"
+    },
+    {
+     "id": "b105_3",
+     "at": "2027-11-19 08:20",
+     "kind": "search",
+     "text": "sue an elevator"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv105_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "The depot",
+     "body": "The gentleman on the 9th floor wants to know why the ficus is missing its label.",
+     "level": "normal",
+     "conversation": "c105_depot",
+     "message": {
+      "id": "m_lv105_1",
+      "from": "depot105",
+      "at": "2027-11-19 09:31",
+      "text": "The gentleman on the 9th floor wants to know why the ficus is missing its label."
+     },
+     "opens": "message:m_lv105_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_bastien",
+   "contact": "me",
+   "role": "Declarant — delivery driver",
+   "age": 33,
+   "address": "Limoges",
+   "statement": "\"From 17:40 to 19:10, I was stuck in the elevator at Enamelers' Tower, with a ficus. I swear.\"",
+   "verdict": "It's all true, even the ficus. He called the elevator emergency line at 17:46. The engineer freed him at 19:06.",
+   "trap": "For two hours, the phone shows the florist's square. That's the last known position: there's no signal in an elevator."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e105_appel",
+   "title": "Fourteen minutes of emergency",
+   "importance": "key",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "call:k105_asc"
+   ],
+   "meaning": "At 17:46, he calls the elevator emergency line. Nobody does that for fun."
+  },
+  {
+   "id": "e105_technicien",
+   "title": "One person and one plant",
+   "importance": "key",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "message:m105_technicien"
+   ],
+   "meaning": "The company confirms it: freed at 19:06, Enamelers' Tower."
+  },
+  {
+   "id": "e105_ficus",
+   "title": "Sitting there at 18:22",
+   "importance": "key",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "photoInfo:p105_ficus"
+   ],
+   "meaning": "A metal wall, a ficus, a cap. Right around the time of the theft."
+  },
+  {
+   "id": "e105_syndic",
+   "title": "The building's apology",
+   "importance": "supporting",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "mail:ml105_syndic"
+   ],
+   "meaning": "Broken down from 17:41 to 19:06."
+  },
+  {
+   "id": "f105_position",
+   "title": "The location on Présidial Square",
+   "importance": "falseLead",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "track:t105_me"
+   ],
+   "meaning": "It says so: \"last known position.\" After that, the phone has no signal."
+  },
+  {
+   "id": "f105_colere",
+   "title": "\"You'll be sorry\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "message:m105_colere"
+   ],
+   "meaning": "He was talking about a one-star review."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "The phone didn't move for two hours. Ask yourself why, then look at the calls around 17:46.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_bastien",
+  "alibiHolds": true,
+  "headline": "Bastien really was in the elevator.",
+  "summary": "With a ficus called Gérard, from 17:41 to 19:06.",
+  "reveal": [
+   {
+    "at": "2027-11-18 17:04",
+    "text": "Last known position: the florist's",
+    "evidence": "f105_position"
+   },
+   {
+    "at": "2027-11-18 17:46",
+    "text": "He calls the emergency line",
+    "evidence": "e105_appel"
+   },
+   {
+    "at": "2027-11-18 18:22",
+    "text": "He takes a photo with the ficus",
+    "evidence": "e105_ficus"
+   },
+   {
+    "at": "2027-11-18 19:06",
+    "text": "The engineer opens the door",
+    "evidence": "e105_technicien"
+   }
+  ],
+  "story": [
+   "A silly story isn't necessarily a lie. People usually make up better ones.",
+   "The thief was wearing a cap too. He left it in the shop, with his name inside.",
+   "Bastien got to the show at 19:52. Carrot No. 2 hadn't sung yet."
+  ]
+ }
+}

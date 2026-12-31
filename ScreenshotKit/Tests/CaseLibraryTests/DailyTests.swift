@@ -6,11 +6,11 @@ import CaseLibrary
 @Suite struct DailyTests {
     private let catalog = try! CaseLibrary.loadDaily()
 
-    @Test func sixtyValidChallenges() {
+    @Test func everyChallengeIsValid() {
         #expect(DailyValidator.validate(catalog) == [])
         let formats = Dictionary(grouping: catalog.challenges, by: \.format).mapValues(\.count)
-        #expect(formats == [.lie: 30, .order: 15, .code: 15])
-        #expect(Set(catalog.challenges.map(\.title)).count == 60)
+        #expect(formats == [.lie: 60, .order: 30, .code: 30])
+        #expect(Set(catalog.challenges.map(\.title)).count == 120)
     }
 
     /// Solved from the texts alone (`gen_daily.py --blind`), without the answers. A challenge whose
@@ -25,6 +25,14 @@ import CaseLibrary
             "d41": "b", "d42": "eadcb", "d43": "b", "d44": "2240", "d45": "a", "d46": "ecbda", "d47": "c", "d48": "2323",
             "d49": "c", "d50": "dabec", "d51": "a", "d52": "3010", "d53": "d", "d54": "ebacd", "d55": "e", "d56": "2004",
             "d57": "e", "d58": "dcbea", "d59": "c", "d60": "1908",
+            "d61": "c", "d62": "bcdae", "d63": "e", "d64": "4820", "d65": "d", "d66": "eadbc", "d67": "a", "d68": "0745",
+            "d69": "c", "d70": "ebdac", "d71": "d", "d72": "4280", "d73": "c", "d74": "dceba", "d75": "c", "d76": "3121",
+            "d77": "c", "d78": "edbca", "d79": "e", "d80": "0603", "d81": "c", "d82": "badec", "d83": "d", "d84": "1771",
+            "d85": "e", "d86": "badce", "d87": "a", "d88": "3142", "d89": "a", "d90": "cabed", "d91": "a", "d92": "2714",
+            "d93": "b", "d94": "beadc", "d95": "a", "d96": "7531", "d97": "d", "d98": "cdabe", "d99": "a", "d100": "2830",
+            "d101": "e", "d102": "bceda", "d103": "a", "d104": "1630", "d105": "b", "d106": "ecabd", "d107": "b", "d108": "1951",
+            "d109": "b", "d110": "dcaeb", "d111": "b", "d112": "0645", "d113": "d", "d114": "eabcd", "d115": "a", "d116": "1308",
+            "d117": "b", "d118": "dceba", "d119": "d", "d120": "3186",
         ]
         #expect(catalog.challenges.filter { solved[$0.id] != $0.answer.joined() }.map(\.id) == [])
     }
@@ -32,21 +40,35 @@ import CaseLibrary
     /// The right piece is not always in the same place.
     @Test func answersAreSpread() {
         let places = Dictionary(grouping: catalog.challenges.filter { $0.format == .lie }, by: { $0.answer[0] }).mapValues(\.count)
-        #expect(places.count == 5 && places.values.allSatisfy { $0 <= 10 }, "\(places)")
+        #expect(places.count == 5 && places.values.allSatisfy { (8...16).contains($0) }, "\(places)")
     }
 
-    /// Sixty days from a Monday show the sixty challenges, once each; each week ends on its hardest.
+    /// Every week ends on its hardest and never repeats a challenge; the whole list is shown before the first repeat.
     @Test func everyChallengeInTurnHarderTowardsTheWeekend() {
-        let days = (0..<420).map { DayStamp(index: $0 - 70) }
-        for week in stride(from: 0, to: days.count, by: 7) {
-            let levels = days[week..<week + 7].map { catalog.challenge(on: $0).level }
-            #expect(levels == levels.sorted())
-            #expect(Set(days[week..<week + 7].map { catalog.challenge(on: $0).id }).count == 7)
+        for monday in stride(from: -70, to: 1400, by: 7) {
+            let week = (0..<7).map { catalog.challenge(on: DayStamp(index: monday + $0)) }
+            #expect(week.map(\.level) == week.map(\.level).sorted())
+            #expect(Set(week.map(\.id)).count == 7)
         }
-        // 420 days = 7 times the list.
+        // From the start of the second series, 840 days = 7 times the list.
+        let days = (7..<847).map { DayStamp(index: $0) }
         let counts = Dictionary(grouping: days, by: { catalog.challenge(on: $0).id }).mapValues(\.count)
-        #expect(counts.count == 60 && counts.values.allSatisfy { $0 == 7 })
-        #expect(catalog.number(on: DayStamp(index: 0)) == 1 && catalog.number(on: DayStamp(index: 60)) == 1)
+        #expect(counts.count == 120 && counts.values.allSatisfy { $0 == 7 })
+    }
+
+    /// Up to Sunday 10 January 2027, the day's challenge is the one of versions 1.1 to 1.4: what was played
+    /// before the update is still shown with its own challenge. Then sixty new ones in a row.
+    @Test func theSecondSeriesDoesNotMoveThePast() {
+        var old = catalog
+        old.challenges = Array(catalog.challenges.prefix(60))
+        for index in -60..<7 {
+            #expect(catalog.challenge(on: DayStamp(index: index)) == old.challenge(on: DayStamp(index: index)))
+            #expect(catalog.number(on: DayStamp(index: index)) == old.number(on: DayStamp(index: index)))
+        }
+        #expect(catalog.number(on: DayStamp(index: 7)) == 61 && catalog.number(on: DayStamp(index: 66)) == 120)
+        #expect(catalog.number(on: DayStamp(index: 67)) == 1)
+        let fresh = Set((7..<63).map { catalog.challenge(on: DayStamp(index: $0)).id })
+        #expect(fresh.count == 56 && fresh.allSatisfy { Int($0.dropFirst())! > 60 })
     }
 
     @Test func theDayIsTheLocalDate() throws {

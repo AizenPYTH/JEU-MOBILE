@@ -1,0 +1,624 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_008",
+ "number": 108,
+ "mode": "alibi",
+ "title": "WINTER TIME",
+ "tagline": "Her timeline is impossible. Except on that night.",
+ "synopsis": [
+  "The night of Saturday, October 30, in Brest. At around 2:50, someone took the harbor launch and ran it onto a sandbank, engine running, radio blaring.",
+  "Samia Le Guen, 38, a paramedic, has the keys to the harbor. She says that at 2:50, she was at the hospital.",
+  "But her messages don't add up: she texts at 2:55, then at 2:10. She must be lying. Unless..."
+ ],
+ "objective": "Check Samia's alibi: was she at the hospital around 2:50?",
+ "opening": {
+  "message": "m108_port_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 360,
+ "challengeDurations": {
+  "investigator": 648,
+  "detective": 360,
+  "expert": 252
+ },
+ "phoneStartTime": "2027-10-31 09:30",
+ "claim": {
+  "person": "me",
+  "statement": "\"At 2:50 I was in the ER with a patient. Both times.\"",
+  "place": "La Cavale Hospital, Brest",
+  "from": "2027-10-31 02:00",
+  "to": "2027-10-31 03:00"
+ },
+ "minimalPath": [
+  "e108_heure",
+  "e108_mission",
+  "e108_photo"
+ ],
+ "dossier": {
+  "city": "Brest",
+  "place": "Moulin-Blanc Harbor",
+  "subject": "Samia Le Guen",
+  "subjectAge": 38,
+  "rating": 4,
+  "latitude": 48.393,
+  "longitude": -4.432,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_samia",
+   "label": "Samia's phone",
+   "model": "iPhone 14",
+   "wallpaper": "storm",
+   "batteryPercent": 28,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Samia Le Guen",
+     "phone": "+33 6 17 92 11 85",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "samia.leguen@mailo.fr",
+     "birthday": "17/02/1989",
+     "isOwner": true
+    },
+    {
+     "id": "regul108",
+     "name": "Dispatch",
+     "phone": "+33 6 50 94 36 49",
+     "relation": "Work, at night",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "yann108",
+     "name": "Yann",
+     "phone": "+33 6 26 11 39 28",
+     "relation": "My partner. Snores",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "port108",
+     "name": "Harbor Office",
+     "phone": "+33 6 24 26 92 41",
+     "relation": "I volunteer there",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "soeur108",
+     "name": "Nour",
+     "phone": "+33 6 25 15 25 11",
+     "relation": "My sister, in Canada",
+     "avatarHue": 0.85
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c108_regul",
+     "participants": [
+      "regul108"
+     ],
+     "messages": [
+      {
+       "id": "m108_regul_01",
+       "from": "regul108",
+       "at": "2027-10-31 01:40",
+       "text": "Mission 4412: Mrs. Kermarrec, 91, Rue de Siam. She says it's not urgent"
+      },
+      {
+       "id": "m108_mission",
+       "from": "regul108",
+       "at": "2027-10-31 02:31",
+       "text": "Mission 4412: arrival at hospital logged at 02:31 (SUMMER TIME)."
+      },
+      {
+       "id": "m108_fin",
+       "from": "regul108",
+       "at": "2027-10-31 03:05",
+       "text": "Mission 4412: departure from hospital logged at 03:05 (WINTER TIME). Time on site: 1 h 34."
+      }
+     ]
+    },
+    {
+     "id": "c108_yann",
+     "participants": [
+      "yann108"
+     ],
+     "messages": [
+      {
+       "id": "m108_yann_01",
+       "from": "yann108",
+       "at": "2027-10-30 22:00",
+       "text": "Ready for the longest night?"
+      },
+      {
+       "id": "m108_longue",
+       "from": "me",
+       "at": "2027-10-30 22:02",
+       "text": "Do we get paid for the extra hour?"
+      },
+      {
+       "id": "m108_yann_03",
+       "from": "yann108",
+       "at": "2027-10-30 22:03",
+       "text": "We get a coffee"
+      },
+      {
+       "id": "m108_255",
+       "from": "me",
+       "at": "2027-10-31 02:55",
+       "text": "I'm staying with her, we're waiting for the X-ray. Go to sleep"
+      },
+      {
+       "id": "m108_yann_05",
+       "from": "yann108",
+       "at": "2027-10-31 08:10",
+       "text": "I slept 40 minutes. Or an hour and 40. I don't know anymore"
+      }
+     ]
+    },
+    {
+     "id": "c108_port",
+     "participants": [
+      "port108"
+     ],
+     "messages": [
+      {
+       "id": "m108_port_01",
+       "from": "port108",
+       "at": "2027-10-29 18:00",
+       "text": "Samia, do you still have the spare keys to the launch?"
+      },
+      {
+       "id": "m108_cles",
+       "from": "me",
+       "at": "2027-10-29 18:20",
+       "text": "Yes, in my pocket. One day I'll take off with it!"
+      },
+      {
+       "id": "m108_port_app",
+       "from": "port108",
+       "at": "2027-10-31 08:45",
+       "text": "the launch is on the sand. the radio was still playing zouk. tell me it wasn't you",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c108_nour",
+     "participants": [
+      "soeur108"
+     ],
+     "messages": [
+      {
+       "id": "m108_210",
+       "from": "me",
+       "at": "2027-10-31 02:10",
+       "text": "I'm still in the ER. 91-year-old granny. She wants to adopt me"
+      },
+      {
+       "id": "m108_nour_02",
+       "from": "soeur108",
+       "at": "2027-10-31 02:12",
+       "text": "Isn't it earlier than before?? You called me at 2:50 a while ago"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k108_4",
+     "contact": "yann108",
+     "direction": "incoming",
+     "at": "2027-10-30 21:50",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k108_2",
+     "contact": "regul108",
+     "direction": "incoming",
+     "at": "2027-10-31 01:41",
+     "durationSeconds": 30
+    },
+    {
+     "id": "k108_1",
+     "contact": "soeur108",
+     "direction": "outgoing",
+     "at": "2027-10-31 02:50",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k108_3",
+     "contact": "port108",
+     "direction": "missed",
+     "at": "2027-10-31 08:40",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl108_hop",
+     "name": "La Cavale Hospital",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.33,
+     "latitude": 48.404,
+     "longitude": -4.52,
+     "about": "Where Samia says she waited"
+    },
+    {
+     "id": "pl108_port",
+     "name": "Moulin-Blanc Harbor",
+     "kind": "district",
+     "x": 0.88,
+     "y": 0.67,
+     "latitude": 48.393,
+     "longitude": -4.432,
+     "about": "Where the launch was taken"
+    },
+    {
+     "id": "pl108_siam",
+     "name": "Rue de Siam",
+     "kind": "district",
+     "x": 0.4,
+     "y": 0.88,
+     "latitude": 48.386,
+     "longitude": -4.488,
+     "about": "Where the patient lives"
+    },
+    {
+     "id": "pl108_home",
+     "name": "Samia's place",
+     "kind": "home",
+     "x": 0.55,
+     "y": 0.12,
+     "latitude": 48.411,
+     "longitude": -4.47,
+     "about": "Where Samia lives"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t108_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t108_me_1",
+       "at": "2027-10-30 22:10",
+       "place": "pl108_home"
+      },
+      {
+       "id": "tp_t108_me_2",
+       "at": "2027-10-31 01:52",
+       "place": "pl108_siam"
+      },
+      {
+       "id": "tp_t108_me_3",
+       "at": "2027-10-31 02:31",
+       "place": "pl108_hop",
+       "note": "Summer time"
+      },
+      {
+       "id": "tp_t108_me_4",
+       "at": "2027-10-31 03:05",
+       "place": "pl108_hop",
+       "note": "Winter time"
+      },
+      {
+       "id": "tp_t108_me_5",
+       "at": "2027-10-31 07:50",
+       "place": "pl108_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p108_mamie",
+     "takenAt": "2027-10-31 02:48",
+     "source": "camera",
+     "scene": "bed",
+     "caption": "A very old lady in a bed, giving a thumbs-up.",
+     "details": "Taken at 02:48, the first time. On the wall, a clock and a sign: \"Tonight, at 3:00, it's 2:00.\"",
+     "style": "night",
+     "place": "La Cavale Hospital",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_machine",
+     "takenAt": "2027-10-31 02:49",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A coffee machine receipt.",
+     "details": "Taken at 02:49, the second time.",
+     "style": "document",
+     "lines": [
+      "Long coffee — 0.60",
+      "10/31 — 02:49 W",
+      "(W = winter time)"
+     ],
+     "place": "La Cavale Hospital",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_vedette",
+     "takenAt": "2027-10-24 10:00",
+     "source": "camera",
+     "scene": "boat",
+     "caption": "A small orange launch at the dock.",
+     "details": "Samia's at the helm. She's pretending to gaze at the horizon.",
+     "place": "Moulin-Blanc Harbor",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_cles",
+     "takenAt": "2027-10-29 18:19",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A bunch of keys with a cork float.",
+     "details": "One's missing: the spare had been lent out.",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_planning",
+     "takenAt": "2027-10-28 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A night schedule.",
+     "details": "Someone has drawn a sad little clock.",
+     "style": "document",
+     "lines": [
+      "Saturday 30: Le Guen / Yann",
+      "22:00 – 7:00",
+      "= 10 hours (not 9)"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_garde",
+     "takenAt": "2027-10-30 22:15",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A sheet taped to a vending machine.",
+     "details": "Yann's handwriting.",
+     "style": "document",
+     "lines": [
+      "WHO TOOK MY COOKIES?",
+      "(I know it was you, Samia)"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_mer",
+     "takenAt": "2027-10-17 19:00",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "The bay at sunset.",
+     "details": "Nothing. It's just beautiful.",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal108_nuit",
+     "start": "2027-10-30 22:00",
+     "end": "2027-10-31 07:00",
+     "title": "Night shift (10 h!)",
+     "location": "Bay Ambulances"
+    },
+    {
+     "id": "cal108_heure",
+     "start": "2027-10-31 03:00",
+     "title": "At 3:00, it's 2:00"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n108_cles",
+     "title": "Harbor",
+     "createdAt": "2027-10-29 21:00",
+     "modifiedAt": "2027-10-29 21:02",
+     "body": "Lent the launch's spare key to Loïg so he can repaint the cabin. Get it back on Monday.\n(He put zouk on.)"
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml108_hopital",
+     "folder": "inbox",
+     "fromName": "La Cavale Hospital",
+     "fromAddress": "cadres@cavale.example",
+     "to": "samia.leguen@mailo.fr",
+     "at": "2027-10-31 07:30",
+     "subject": "Clock change",
+     "body": "Hello everyone,\n\nReminder: last night, the hour from 2:00 to 3:00 happened twice. Please write S (summer) or W (winter) next to your times."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b108_1",
+     "at": "2027-10-30 21:30",
+     "kind": "search",
+     "text": "do we gain or lose an hour"
+    },
+    {
+     "id": "b108_2",
+     "at": "2027-10-31 08:50",
+     "kind": "search",
+     "text": "launch aground brest"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv108_1",
+     "afterSeconds": 55,
+     "kind": "message",
+     "app": "messages",
+     "title": "Yann",
+     "body": "Mrs. Kermarrec wants to know if the paramedic who smells of coffee is back tonight.",
+     "level": "normal",
+     "conversation": "c108_yann",
+     "message": {
+      "id": "m_lv108_1",
+      "from": "yann108",
+      "at": "2027-10-31 09:30",
+      "text": "Mrs. Kermarrec wants to know if the paramedic who smells of coffee is back tonight."
+     },
+     "opens": "message:m_lv108_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_samia",
+   "contact": "me",
+   "role": "Declarant — paramedic",
+   "age": 38,
+   "address": "Brest",
+   "statement": "\"At 2:50 I was in the ER with a patient. Both times.\"",
+   "verdict": "On that night, 2:50 happened twice. Samia was at the hospital both times: she got there at 2:31, summer time, and left at 3:05, winter time.",
+   "trap": "A message at 2:55, then another at 2:10: it looks like a lie. It's the clock that went back."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e108_heure",
+   "title": "2:50 happened twice",
+   "importance": "key",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "mail:ml108_hopital",
+    "calendar:cal108_heure"
+   ],
+   "anyOf": true,
+   "meaning": "At 3:00, it goes back to 2:00. So each 2:50 needs its own alibi."
+  },
+  {
+   "id": "e108_mission",
+   "title": "One hour 34 on site",
+   "importance": "key",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "message:m108_mission",
+    "message:m108_fin"
+   ],
+   "meaning": "From 2:31 (summer) to 3:05 (winter), she never left the hospital."
+  },
+  {
+   "id": "e108_photo",
+   "title": "The first 2:48",
+   "importance": "key",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "photoInfo:p108_mamie"
+   ],
+   "meaning": "The patient, the clock, the sign."
+  },
+  {
+   "id": "e108_cafe",
+   "title": "The second 2:49",
+   "importance": "supporting",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "photoInfo:p108_machine"
+   ],
+   "meaning": "A coffee, marked \"W.\""
+  },
+  {
+   "id": "e108_double",
+   "title": "The spare had been lent out",
+   "importance": "supporting",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "note:n108_cles"
+   ],
+   "meaning": "Someone else had the keys. And zouk."
+  },
+  {
+   "id": "f108_messages",
+   "title": "2:55, then 2:10",
+   "importance": "falseLead",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "message:m108_210"
+   ],
+   "meaning": "The times look backwards. They're right."
+  },
+  {
+   "id": "f108_cles",
+   "title": "\"One day I'll take off with it\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "message:m108_cles"
+   ],
+   "meaning": "A joke between sea folk."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what she claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Something special happened that night, at 3 in the morning. Look at the calendar.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_samia",
+  "alibiHolds": true,
+  "headline": "Samia was at the hospital. Both times.",
+  "summary": "At 3 in the morning, it was 2:00 again. That explains everything.",
+  "reveal": [
+   {
+    "at": "2027-10-31 02:31",
+    "text": "Arrival at the hospital (summer time)",
+    "evidence": "e108_mission"
+   },
+   {
+    "at": "2027-10-31 02:48",
+    "text": "Photo of Mrs. Kermarrec, the first 2:48",
+    "evidence": "e108_photo"
+   },
+   {
+    "at": "2027-10-31 02:49",
+    "text": "A coffee, the second 2:49",
+    "evidence": "e108_cafe"
+   },
+   {
+    "at": "2027-10-31 03:05",
+    "text": "Departure (winter time)",
+    "evidence": "e108_mission"
+   }
+  ],
+  "story": [
+   "Once a year, an hour repeats itself. Every liar should make use of it. Honest people just end up looking guilty.",
+   "Loïg had the spare keys. He wanted to listen to the sea. He fell asleep at the helm.",
+   "Mrs. Kermarrec's doing fine. She asked for a third 2:50."
+  ]
+ }
+}

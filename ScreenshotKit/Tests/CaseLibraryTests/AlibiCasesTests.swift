@@ -9,13 +9,14 @@ import CaseLibrary
 struct AlibiCasesTests {
     static func alibis() throws -> [CaseFile] { try CaseLibrary.loadCases().filter(\.isAlibi) }
 
-    @Test func threeChecksAtLaunch() throws {
+    @Test func tenChecks() throws {
         let files = try Self.alibis()
-        #expect(files.map(\.id) == ["alibi_001", "alibi_002", "alibi_003"])
-        #expect(files.map(\.number) == [101, 102, 103])
+        #expect(files.map(\.id) == (1...10).map { $0 < 10 ? "alibi_00\($0)" : "alibi_0\($0)" })
+        #expect(files.map(\.number) == Array(101...110))
         // Never « always contradicted »: both answers exist.
         let answers = Set(files.compactMap(\.solution.alibiHolds))
         #expect(answers == [true, false])
+        #expect((4...6).contains(files.filter { $0.solution.alibiHolds == true }.count))
         // They get harder: the first is the simplest.
         #expect(files.map(\.difficulty) == files.map(\.difficulty).sorted())
     }

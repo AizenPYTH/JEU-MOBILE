@@ -13,7 +13,7 @@
      "id": "biblio",
      "name": "Bibliothèque des Tilleuls",
      "kind": "culture",
-     "note": "Ouverte jusqu'à 19 h. Des tables, du chauffage.",
+     "note": "Ouverte jusqu'à 19 h. Des tables, du chauffage.",
      "x": 0.28,
      "y": 0.24
     },
@@ -64,7 +64,7 @@
     {
      "id": "tick",
      "kind": "ticket",
-     "source": "Boulangerie, ticket de 16 h 47",
+     "source": "Boulangerie, ticket de 16 h 47",
      "text": "Un pain au chocolat, à emporter.",
      "rulesOut": [
       "pain"
@@ -74,7 +74,7 @@
     {
      "id": "cam",
      "kind": "camera",
-     "source": "Caméra de l'école, 16 h 38",
+     "source": "Caméra de l'école, 16 h 38",
      "text": "Zoé s'éloigne seule, parapluie ouvert.",
      "rulesOut": [],
      "why": "Elle part, mais on ne voit pas vers où."
@@ -82,7 +82,7 @@
     {
      "id": "msg",
      "kind": "message",
-     "source": "Message de Zoé, 17 h 10",
+     "source": "Message de Zoé, 17 h 10",
      "text": "« Je suis assise au chaud, à une table. Tu viens quand tu peux. »",
      "rulesOut": [
       "square",
@@ -102,8 +102,8 @@
      "why": "La piscine était fermée ce jour-là."
     }
    ],
-   "lastSeen": "Mardi, 16 h 35, devant l'école des Tilleuls. Bottes jaunes, il pleut.",
-   "story": "Personne n'est venu la chercher : chacun croyait que c'était le tour de l'autre. Sa mère appelle à 17 h 30, la voix blanche.",
+   "lastSeen": "Mardi, 16 h 35, devant l'école des Tilleuls. Bottes jaunes, il pleut.",
+   "story": "Personne n'est venu la chercher : chacun croyait que c'était le tour de l'autre. Sa mère appelle à 17 h 30, la voix blanche.",
    "ending": "Zoé était à la bibliothèque, au rayon des dinosaures, avec les miettes d'un pain au chocolat interdit. « J'ai attendu là où il y a de la lumière », a-t-elle expliqué."
   },
   {
@@ -118,7 +118,7 @@
      "id": "marche",
      "name": "Halles du marché",
      "kind": "shop",
-     "note": "Sur la place. Les étals ferment à 15 h.",
+     "note": "Sur la place. Les étals ferment à 15 h.",
      "x": 0.5,
      "y": 0.22
     },
@@ -159,7 +159,7 @@
     {
      "id": "ant",
      "kind": "antenna",
-     "source": "Son téléphone, 13 h 40",
+     "source": "Son téléphone, 13 h 40",
      "text": "Il capte l'antenne du centre.",
      "rulesOut": [
       "gare",
@@ -197,7 +197,7 @@
      "id": "banq",
      "kind": "badge",
      "source": "Porte de la banque",
-     "text": "Verrouillée à 12 h 30, plus personne à l'intérieur.",
+     "text": "Verrouillée à 12 h 30, plus personne à l'intérieur.",
      "rulesOut": [
       "banque"
      ],
@@ -212,8 +212,8 @@
      "why": "Un cabas, on l'emmène partout."
     }
    ],
-   "lastSeen": "Samedi, 9 h 15, en bas de chez lui. Béret, cabas à roulettes.",
-   "story": "Albert oublie un peu les heures, jamais les visages. Son fils l'attend pour déjeuner. À 14 h, l'assiette est froide.",
+   "lastSeen": "Samedi, 9 h 15, en bas de chez lui. Béret, cabas à roulettes.",
+   "story": "Albert oublie un peu les heures, jamais les visages. Son fils l'attend pour déjeuner. À 14 h, l'assiette est froide.",
    "ending": "Albert était assis derrière l'étal du fromager, un tablier autour du cou. Il aidait depuis dix heures. « On m'a demandé si j'avais cinq minutes. »"
   },
   {
@@ -260,7 +260,7 @@
      "id": "amie",
      "name": "Chez son amie Lou",
      "kind": "home",
-     "note": "Lou est en cours jusqu'à 17 h.",
+     "note": "Lou est en cours jusqu'à 17 h.",
      "x": 0.74,
      "y": 0.76
     }
@@ -269,7 +269,7 @@
     {
      "id": "web",
      "kind": "web",
-     "source": "Ses recherches, 12 h 58",
+     "source": "Ses recherches, 12 h 58",
      "text": "« comment ne plus avoir peur de parler devant un jury »",
      "rulesOut": [],
      "why": "Cela dit pourquoi elle est partie, pas où."
@@ -297,7 +297,7 @@
     {
      "id": "photo",
      "kind": "photo",
-     "source": "Photo envoyée à Lou, 14 h 20",
+     "source": "Photo envoyée à Lou, 14 h 20",
      "text": "Son manteau, plié à côté d'elle. L'objectif est couvert de buée.",
      "rulesOut": [
       "lac"
@@ -307,7 +307,7 @@
     {
      "id": "tel",
      "kind": "call",
-     "source": "Son téléphone, 14 h 45",
+     "source": "Son téléphone, 14 h 45",
      "text": "On décroche par erreur : des gouttes d'eau, un oiseau, personne d'autre.",
      "rulesOut": [
       "cine",
@@ -316,8 +316,8 @@
      "why": "Au cinéma, il serait éteint ; à la salle d'escalade, on entendrait du monde."
     }
    ],
-   "lastSeen": "Mercredi, 13 h 05, à la sortie du lycée. Sac à dos vert.",
-   "story": "Inès devait passer un oral de rattrapage à 15 h. Elle n'y est pas allée. Son téléphone sonne, et personne ne répond.",
+   "lastSeen": "Mercredi, 13 h 05, à la sortie du lycée. Sac à dos vert.",
+   "story": "Inès devait passer un oral de rattrapage à 15 h. Elle n'y est pas allée. Son téléphone sonne, et personne ne répond.",
    "ending": "Inès récitait son oral à un bananier. Elle avait oublié l'heure, pas le texte. Le jury l'a reçue le lendemain. Elle a eu 17."
   },
   {
@@ -340,7 +340,7 @@
      "id": "jouets",
      "name": "Magasin de jouets",
      "kind": "shop",
-     "note": "Ferme à 19 h.",
+     "note": "Ferme à 19 h.",
      "x": 0.6,
      "y": 0.24
     },
@@ -374,7 +374,7 @@
      "id": "pas",
      "kind": "web",
      "source": "Sa montre, étages montés",
-     "text": "Depuis 18 h : zéro étage.",
+     "text": "Depuis 18 h : zéro étage.",
      "rulesOut": [
       "frere",
       "bureau"
@@ -385,7 +385,7 @@
      "id": "bad",
      "kind": "badge",
      "source": "Badge du bureau",
-     "text": "Sorti à 17 h 02, pas revenu.",
+     "text": "Sorti à 17 h 02, pas revenu.",
      "rulesOut": [
       "bureau"
      ],
@@ -394,8 +394,8 @@
     {
      "id": "jou",
      "kind": "ticket",
-     "source": "Magasin de jouets, ticket de 18 h 32",
-     "text": "Deux petites roues, une sonnette. Le rideau est tombé à 19 h.",
+     "source": "Magasin de jouets, ticket de 18 h 32",
+     "text": "Deux petites roues, une sonnette. Le rideau est tombé à 19 h.",
      "rulesOut": [
       "jouets"
      ],
@@ -404,7 +404,7 @@
     {
      "id": "net",
      "kind": "antenna",
-     "source": "Son téléphone, 20 h 05",
+     "source": "Son téléphone, 20 h 05",
      "text": "Allumé, plein réseau. Il ne décroche pas.",
      "rulesOut": [
       "parking"
@@ -420,9 +420,9 @@
      "why": "Vingt minutes, à pied, tout le quartier est possible."
     }
    ],
-   "lastSeen": "Jeudi, 18 h 10, devant son immeuble. Il portait un carton.",
-   "story": "Ce soir, on fête l'anniversaire de sa fille. À 20 h, les bougies sont prêtes. Pas lui.",
-   "ending": "Malik soudait les petites roues d'un vélo rouge, un casque sur les oreilles. Il est arrivé à 20 h 40, les mains noires. Le vélo a eu plus de succès que le gâteau."
+   "lastSeen": "Jeudi, 18 h 10, devant son immeuble. Il portait un carton.",
+   "story": "Ce soir, on fête l'anniversaire de sa fille. À 20 h, les bougies sont prêtes. Pas lui.",
+   "ending": "Malik soudait les petites roues d'un vélo rouge, un casque sur les oreilles. Il est arrivé à 20 h 40, les mains noires. Le vélo a eu plus de succès que le gâteau."
   },
   {
    "id": "s105",
@@ -460,7 +460,7 @@
      "id": "eglise",
      "name": "Église Saint-Jean",
      "kind": "worship",
-     "note": "Rive sud. La messe commence à 10 h.",
+     "note": "Rive sud. La messe commence à 10 h.",
      "x": 0.32,
      "y": 0.8
     },
@@ -498,7 +498,7 @@
     {
      "id": "pont",
      "kind": "camera",
-     "source": "Caméra du pont, 8 h à 11 h",
+     "source": "Caméra du pont, 8 h à 11 h",
      "text": "Personne n'a traversé vers le sud.",
      "rulesOut": [
       "eglise",
@@ -525,8 +525,8 @@
      "why": "Un trousseau manque, mais on ne sait pas lequel."
     }
    ],
-   "lastSeen": "Dimanche, 7 h 50, sur le chemin du canal. Manteau gris.",
-   "story": "Elle dirige la chorale depuis quarante ans et n'a jamais manqué une répétition. À 11 h, trente voix l'attendent en silence.",
+   "lastSeen": "Dimanche, 7 h 50, sur le chemin du canal. Manteau gris.",
+   "story": "Elle dirige la chorale depuis quarante ans et n'a jamais manqué une répétition. À 11 h, trente voix l'attendent en silence.",
    "river": [
     {
      "x": 0.0,
@@ -559,7 +559,7 @@
      "id": "quai",
      "name": "Petite gare de Saint-Clair",
      "kind": "station",
-     "note": "Au bord de la voie. Le dernier train est à 21 h 40.",
+     "note": "Au bord de la voie. Le dernier train est à 21 h 40.",
      "x": 0.66,
      "y": 0.2
     },
@@ -618,7 +618,7 @@
     {
      "id": "voc",
      "kind": "call",
-     "source": "Message vocal, 20 h 50",
+     "source": "Message vocal, 20 h 50",
      "text": "« Tout va bien, papa… » Derrière lui, un train passe, tout près.",
      "rulesOut": [
       "stade",
@@ -647,8 +647,8 @@
      "why": "Le stade est fermé et noir."
     }
    ],
-   "lastSeen": "Vendredi, 17 h 15, à l'arrêt « République ». Casquette rouge, sac de sport.",
-   "story": "Tom a dit à son père qu'il dormait chez sa mère. Il a dit à sa mère qu'il dormait chez son père. À 21 h, ses parents se parlent enfin.",
+   "lastSeen": "Vendredi, 17 h 15, à l'arrêt « République ». Casquette rouge, sac de sport.",
+   "story": "Tom a dit à son père qu'il dormait chez sa mère. Il a dit à sa mère qu'il dormait chez son père. À 21 h, ses parents se parlent enfin.",
    "rail": [
     {
      "x": 0.62,
@@ -697,7 +697,7 @@
      "id": "marche",
      "name": "Marché couvert",
      "kind": "shop",
-     "note": "Rive nord. Ferme à 13 h.",
+     "note": "Rive nord. Ferme à 13 h.",
      "x": 0.8,
      "y": 0.28
     },
@@ -713,7 +713,7 @@
      "id": "chateau",
      "name": "Château",
      "kind": "culture",
-     "note": "Rive sud. Visite guidée à 15 h, 9 €.",
+     "note": "Rive sud. Visite guidée à 15 h, 9 €.",
      "x": 0.54,
      "y": 0.78
     },
@@ -721,7 +721,7 @@
      "id": "parcs",
      "name": "Parc aux daims",
      "kind": "park",
-     "note": "Rive sud. Portes closes à 18 h.",
+     "note": "Rive sud. Portes closes à 18 h.",
      "x": 0.82,
      "y": 0.74
     }
@@ -731,7 +731,7 @@
      "id": "carte",
      "kind": "card",
      "source": "Sa carte bancaire",
-     "text": "Dernier paiement : un café à 13 h 20. Rien depuis.",
+     "text": "Dernier paiement : un café à 13 h 20. Rien depuis.",
      "rulesOut": [
       "tour",
       "chateau",
@@ -742,7 +742,7 @@
     {
      "id": "soeur",
      "kind": "message",
-     "source": "Message à sa sœur, 13 h 50",
+     "source": "Message à sa sœur, 13 h 50",
      "text": "« Cette ville sonne toutes les cinq minutes, je l'adore. »",
      "rulesOut": [],
      "why": "Une ville entière qui sonne : cela ne dit pas où."
@@ -751,7 +751,7 @@
      "id": "hall",
      "kind": "badge",
      "source": "Marché couvert, rideaux",
-     "text": "Baissés à 13 h 05.",
+     "text": "Baissés à 13 h 05.",
      "rulesOut": [
       "marche"
      ],
@@ -761,7 +761,7 @@
      "id": "pont",
      "kind": "camera",
      "source": "Caméra du pont",
-     "text": "De 14 h à 19 h, aucun passage avec sa veste jaune.",
+     "text": "De 14 h à 19 h, aucun passage avec sa veste jaune.",
      "rulesOut": [
       "thermes",
       "chateau",
@@ -772,7 +772,7 @@
     {
      "id": "net",
      "kind": "antenna",
-     "source": "Son téléphone, 17 h 30",
+     "source": "Son téléphone, 17 h 30",
      "text": "Aucun réseau. Dernière position : inconnue.",
      "rulesOut": [
       "tour",
@@ -790,8 +790,8 @@
      "why": "Quatre choses entourées, sur six."
     }
    ],
-   "lastSeen": "Samedi, 14 h, à l'office de tourisme. Elle a demandé un plan.",
-   "story": "Chiara voyage seule. Son car repart à 19 h, avec sa valise dans la soute. Son siège est vide.",
+   "lastSeen": "Samedi, 14 h, à l'office de tourisme. Elle a demandé un plan.",
+   "story": "Chiara voyage seule. Son car repart à 19 h, avec sa valise dans la soute. Son siège est vide.",
    "river": [
     {
      "x": 0.0,
@@ -840,7 +840,7 @@
      "id": "bar",
      "name": "Bar Le Central",
      "kind": "night",
-     "note": "Bruyant. Ferme à 1 h.",
+     "note": "Bruyant. Ferme à 1 h.",
      "x": 0.82,
      "y": 0.28
     },
@@ -856,7 +856,7 @@
      "id": "golf",
      "name": "Club de golf",
      "kind": "sport",
-     "note": "Fermé depuis 18 h.",
+     "note": "Fermé depuis 18 h.",
      "x": 0.5,
      "y": 0.6
     },
@@ -902,8 +902,8 @@
     {
      "id": "montre",
      "kind": "web",
-     "source": "Sa montre, 22 h",
-     "text": "Pouls : 52. Immobile depuis 19 h 45.",
+     "source": "Sa montre, 22 h",
+     "text": "Pouls : 52. Immobile depuis 19 h 45.",
      "rulesOut": [
       "bar"
      ],
@@ -931,7 +931,7 @@
      "why": "Ni chambre, ni verre."
     }
    ],
-   "lastSeen": "Lundi, 19 h 20, au parking de l'hôpital. Il a oublié ses clés sur le toit de sa voiture.",
+   "lastSeen": "Lundi, 19 h 20, au parking de l'hôpital. Il a oublié ses clés sur le toit de sa voiture.",
    "story": "Chirurgien, trois nuits de garde d'affilée. Il devait rentrer dormir. Sa femme appelle à minuit.",
    "ending": "Il s'était assis cinq minutes sur le canapé du laboratoire. Il y a dormi neuf heures. On a posé une couverture sur lui et une pancarte sur la porte."
   },
@@ -1014,7 +1014,7 @@
     {
      "id": "photo",
      "kind": "photo",
-     "source": "Photo publiée à 23 h 45",
+     "source": "Photo publiée à 23 h 45",
      "text": "Un mur noir, éclairé par une seule lampe de poche.",
      "rulesOut": [
       "gare"
@@ -1024,7 +1024,7 @@
     {
      "id": "vig",
      "kind": "camera",
-     "source": "Zone commerciale, 23 h",
+     "source": "Zone commerciale, 23 h",
      "text": "Le chien fait sa ronde. Rien.",
      "rulesOut": [
       "zone"
@@ -1045,7 +1045,7 @@
     {
      "id": "ant",
      "kind": "antenna",
-     "source": "Son téléphone, 23 h 30",
+     "source": "Son téléphone, 23 h 30",
      "text": "Il capte l'antenne nord.",
      "rulesOut": [
       "viaduc",
@@ -1055,7 +1055,7 @@
      "why": "L'antenne nord s'arrête à la voie ferrée."
     }
    ],
-   "lastSeen": "Samedi, 22 h 10, à l'arrêt du tram. Bombe de peinture dans la poche.",
+   "lastSeen": "Samedi, 22 h 10, à l'arrêt du tram. Bombe de peinture dans la poche.",
    "story": "Son colocataire a trouvé un mot : « Ne m'attends pas, ce soir c'est le grand. » Naël a peur du vide.",
    "rail": [
     {
@@ -1138,7 +1138,7 @@
     {
      "id": "fumee",
      "kind": "camera",
-     "source": "Webcam de la vallée, 14 h 50",
+     "source": "Webcam de la vallée, 14 h 50",
      "text": "Entre deux nuages, une mince fumée, tout là-haut.",
      "rulesOut": [
       "lac",
@@ -1160,7 +1160,7 @@
      "id": "vent",
      "kind": "web",
      "source": "Météo de montagne",
-     "text": "Crête : rafales à 110 km/h depuis 10 h.",
+     "text": "Crête : rafales à 110 km/h depuis 10 h.",
      "rulesOut": [
       "crete"
      ],
@@ -1187,7 +1187,7 @@
     {
      "id": "alti",
      "kind": "web",
-     "source": "Sa montre, altitude à 11 h",
+     "source": "Sa montre, altitude à 11 h",
      "text": "1 830 mètres, puis plus de batterie.",
      "rulesOut": [
       "bergerie",
@@ -1197,8 +1197,8 @@
      "why": "À 1 830 m, et avec ce brouillard, elle n'est pas redescendue sous les 1 200 m."
     }
    ],
-   "lastSeen": "Dimanche, 8 h 30, au départ du sentier. Bonnet orange.",
-   "story": "Une marche de trois heures, qu'elle connaît par cœur. À 15 h, sa voiture est encore là. Le brouillard aussi.",
+   "lastSeen": "Dimanche, 8 h 30, au départ du sentier. Bonnet orange.",
+   "story": "Une marche de trois heures, qu'elle connaît par cœur. À 15 h, sa voiture est encore là. Le brouillard aussi.",
    "ending": "Elle avait allumé le poêle et rangé le bois par taille. « On ne marche pas dans le coton », a-t-elle dit. C'est la phrase que les secouristes ont affichée au mur."
   },
   {
@@ -1263,7 +1263,7 @@
      "id": "cam",
      "kind": "camera",
      "source": "Caméra de la sortie des artistes",
-     "text": "17 h 02 : il fume. 17 h 06 : il rentre. Il ne ressort plus.",
+     "text": "17 h 02 : il fume. 17 h 06 : il rentre. Il ne ressort plus.",
      "rulesOut": [
       "quai",
       "gare",
@@ -1314,16 +1314,16 @@
      "id": "cles",
      "kind": "badge",
      "source": "Hôtel, chambre 12",
-     "text": "Ouverte à 9 h 14 pour la dernière fois.",
+     "text": "Ouverte à 9 h 14 pour la dernière fois.",
      "rulesOut": [
       "hotel"
      ],
      "why": "Il n'est pas remonté à l'hôtel."
     }
    ],
-   "lastSeen": "Mercredi, 17 h, à la sortie des artistes. Écharpe rouge.",
+   "lastSeen": "Mercredi, 17 h, à la sortie des artistes. Écharpe rouge.",
    "story": "Dans deux heures, il joue Cyrano pour la dernière fois. Sa loge est ouverte. Le nez en carton est sur la table.",
-   "ending": "Assis au milieu des décors de quarante saisons, il disait adieu à chacun. Il est descendu à 19 h 58. À 20 h, le rideau s'est levé."
+   "ending": "Assis au milieu des décors de quarante saisons, il disait adieu à chacun. Il est descendu à 19 h 58. À 20 h, le rideau s'est levé."
   },
   {
    "id": "s206",
@@ -1404,7 +1404,7 @@
     {
      "id": "radio",
      "kind": "call",
-     "source": "Talkie-walkie de Lila, 17 h 20",
+     "source": "Talkie-walkie de Lila, 17 h 20",
      "text": "« On a le trésor ! Chut, écoute comme c'est calme. »",
      "rulesOut": [
       "moulin"
@@ -1445,8 +1445,8 @@
      "why": "Avec ces oies, personne n'entre sans bruit."
     }
    ],
-   "lastSeen": "Samedi, 15 h, dans le jardin de leurs grands-parents. Une corde et un pot de confiture.",
-   "story": "Des jumeaux, une carte au trésor dessinée au feutre, et un trou dans la haie. À 18 h, la nuit tombe.",
+   "lastSeen": "Samedi, 15 h, dans le jardin de leurs grands-parents. Une corde et un pot de confiture.",
+   "story": "Des jumeaux, une carte au trésor dessinée au feutre, et un trou dans la haie. À 18 h, la nuit tombe.",
    "river": [
     {
      "x": 0.38,
@@ -1503,7 +1503,7 @@
      "id": "gare",
      "name": "Halte de Brame",
      "kind": "station",
-     "note": "Rive sud. Un train par jour, à 7 h.",
+     "note": "Rive sud. Un train par jour, à 7 h.",
      "x": 0.2,
      "y": 0.74
     },
@@ -1511,7 +1511,7 @@
      "id": "mairie",
      "name": "Mairie",
      "kind": "work",
-     "note": "Rive sud. Archives ouvertes jusqu'à 18 h.",
+     "note": "Rive sud. Archives ouvertes jusqu'à 18 h.",
      "x": 0.46,
      "y": 0.8
     },
@@ -1547,7 +1547,7 @@
      "id": "velo",
      "kind": "bike",
      "source": "Traceur de son vélo",
-     "text": "Le pont, vers le nord, 16 h 31. Dernier signal.",
+     "text": "Le pont, vers le nord, 16 h 31. Dernier signal.",
      "rulesOut": [
       "mairie",
       "parents",
@@ -1597,8 +1597,8 @@
      "why": "Le manoir n'a plus de courant."
     }
    ],
-   "lastSeen": "Mardi, 16 h, à la sortie de son étude de notaire. Vélo bleu.",
-   "story": "Jeanne a signé un héritage qu'elle n'attendait pas : la maison d'un inconnu. À 21 h, elle ne répond plus.",
+   "lastSeen": "Mardi, 16 h, à la sortie de son étude de notaire. Vélo bleu.",
+   "story": "Jeanne a signé un héritage qu'elle n'attendait pas : la maison d'un inconnu. À 21 h, elle ne répond plus.",
    "river": [
     {
      "x": 0.0,
@@ -1722,7 +1722,7 @@
      "id": "car",
      "kind": "web",
      "source": "Le compteur de sa voiture",
-     "text": "22 km depuis midi. Moteur coupé à 12 h 40.",
+     "text": "22 km depuis midi. Moteur coupé à 12 h 40.",
      "rulesOut": [
       "fils"
      ],
@@ -1731,7 +1731,7 @@
     {
      "id": "voc",
      "kind": "call",
-     "source": "Message vocal, 18 h 05",
+     "source": "Message vocal, 18 h 05",
      "text": "« Je vais bien. J'ai besoin de silence. » Derrière : rien. Un canard.",
      "rulesOut": [
       "syndicat",
@@ -1745,14 +1745,14 @@
      "id": "tour",
      "kind": "badge",
      "source": "Tourniquets de l'usine",
-     "text": "Dernière sortie : 12 h 11. Aucune entrée ensuite.",
+     "text": "Dernière sortie : 12 h 11. Aucune entrée ensuite.",
      "rulesOut": [
       "usine"
      ],
      "why": "Personne n'est revenu à l'usine."
     }
    ],
-   "lastSeen": "Vendredi, 12 h, à la cantine de l'usine. Il a laissé son plateau plein.",
+   "lastSeen": "Vendredi, 12 h, à la cantine de l'usine. Il a laissé son plateau plein.",
    "story": "Ce matin, l'usine a annoncé sa fermeture. Bruno y travaille depuis trente ans. Il n'a rien dit. Il est sorti.",
    "ending": "Il avait ouvert les volets de la caravane et fait du café pour deux, par habitude. Sa femme s'est assise en face. Ils ont regardé le lac jusqu'à la nuit."
   },
@@ -1784,7 +1784,7 @@
      "id": "cafe",
      "name": "Café des Sports",
      "kind": "snack",
-     "note": "Au nord de la voie. Ouvre à 11 h.",
+     "note": "Au nord de la voie. Ouvre à 11 h.",
      "x": 0.76,
      "y": 0.16
     },
@@ -1800,7 +1800,7 @@
      "id": "medecin",
      "name": "Cabinet médical",
      "kind": "care",
-     "note": "Au sud de la voie. Ouvert dès 8 h.",
+     "note": "Au sud de la voie. Ouvert dès 8 h.",
      "x": 0.54,
      "y": 0.74
     },
@@ -1826,7 +1826,7 @@
      "id": "abri",
      "kind": "camera",
      "source": "Caméra du terminus",
-     "text": "8 h 04 : elle descend. 8 h 06 : elle part à pied, le carton sous le bras.",
+     "text": "8 h 04 : elle descend. 8 h 06 : elle part à pied, le carton sous le bras.",
      "rulesOut": [
       "bus"
      ],
@@ -1867,7 +1867,7 @@
      "id": "bus",
      "kind": "ticket",
      "source": "Bus 12, validations",
-     "text": "Montée à 7 h 38. La ligne finit au nord de la voie. Pas de trajet retour.",
+     "text": "Montée à 7 h 38. La ligne finit au nord de la voie. Pas de trajet retour.",
      "rulesOut": [
       "medecin",
       "appart",
@@ -1880,15 +1880,15 @@
      "id": "app",
      "kind": "badge",
      "source": "Digicode de son immeuble",
-     "text": "Sortie à 7 h 21. Aucun retour.",
+     "text": "Sortie à 7 h 21. Aucun retour.",
      "rulesOut": [
       "appart"
      ],
      "why": "Elle n'est pas rentrée chez elle."
     }
    ],
-   "lastSeen": "Jeudi, 7 h 45, dans le bus 12. Un carton de craies sur les genoux.",
-   "story": "C'était son premier jour d'institutrice remplaçante. À 9 h, vingt-deux enfants sont seuls dans la cour.",
+   "lastSeen": "Jeudi, 7 h 45, dans le bus 12. Un carton de craies sur les genoux.",
+   "story": "C'était son premier jour d'institutrice remplaçante. À 9 h, vingt-deux enfants sont seuls dans la cour.",
    "rail": [
     {
      "x": 0.0,
@@ -1907,7 +1907,7 @@
      "y": 0.4
     }
    ],
-   "ending": "Dans une école vide, Mina avait écrit la date au tableau et attendait ses élèves depuis une heure. Elle est arrivée à la bonne à 10 h. On l'a applaudie."
+   "ending": "Dans une école vide, Mina avait écrit la date au tableau et attendait ses élèves depuis une heure. Elle est arrivée à la bonne à 10 h. On l'a applaudie."
   },
   {
    "id": "s304",
@@ -1945,7 +1945,7 @@
      "id": "bar",
      "name": "Bar L'Escale",
      "kind": "night",
-     "note": "Musique jusqu'à 2 h.",
+     "note": "Musique jusqu'à 2 h.",
      "x": 0.2,
      "y": 0.52
     },
@@ -1953,7 +1953,7 @@
      "id": "aero",
      "name": "Aéroport",
      "kind": "station",
-     "note": "Dernier vol à 20 h 30.",
+     "note": "Dernier vol à 20 h 30.",
      "x": 0.82,
      "y": 0.54
     },
@@ -2001,7 +2001,7 @@
     {
      "id": "taxi",
      "kind": "ticket",
-     "source": "Course de taxi, 21 h 12",
+     "source": "Course de taxi, 21 h 12",
      "text": "Quatre minutes, 6,20 €.",
      "rulesOut": [
       "aero",
@@ -2021,7 +2021,7 @@
      "id": "hot",
      "kind": "badge",
      "source": "Palace, suite 501",
-     "text": "Aucune ouverture depuis 17 h.",
+     "text": "Aucune ouverture depuis 17 h.",
      "rulesOut": [
       "hotel"
      ],
@@ -2030,7 +2030,7 @@
     {
      "id": "mes",
      "kind": "call",
-     "source": "Message vocal, 21 h 50",
+     "source": "Message vocal, 21 h 50",
      "text": "« Je cherche la chanson. » Pas un souffle derrière lui : un silence parfait.",
      "rulesOut": [
       "toit",
@@ -2041,9 +2041,9 @@
      "why": "Ni concert, ni musique, ni chien, ni vent."
     }
    ],
-   "lastSeen": "Samedi, 21 h, dans les coulisses. Il a posé sa guitare et il est sorti.",
+   "lastSeen": "Samedi, 21 h, dans les coulisses. Il a posé sa guitare et il est sorti.",
    "story": "Cinq mille personnes scandent son nom. La lumière est faite. La scène est vide.",
-   "ending": "Il avait la mélodie, il lui manquait la fin. Il est remonté sur scène à 22 h 40, et il l'a jouée. Personne n'a demandé à être remboursé."
+   "ending": "Il avait la mélodie, il lui manquait la fin. Il est remonté sur scène à 22 h 40, et il l'a jouée. Personne n'a demandé à être remboursé."
   },
   {
    "id": "s305",
@@ -2065,7 +2065,7 @@
      "id": "marche",
      "name": "Marché aux fleurs",
      "kind": "shop",
-     "note": "De 5 h à 9 h.",
+     "note": "De 5 h à 9 h.",
      "x": 0.5,
      "y": 0.18
     },
@@ -2081,7 +2081,7 @@
      "id": "banque",
      "name": "Banque",
      "kind": "work",
-     "note": "Ouvre à 9 h.",
+     "note": "Ouvre à 9 h.",
      "x": 0.22,
      "y": 0.58
     },
@@ -2120,7 +2120,7 @@
       "serres",
       "bois"
      ],
-     "why": "La porte ne s'est ouverte qu'une fois, à 6 h 41 : il n'y est jamais entré.",
+     "why": "La porte ne s'est ouverte qu'une fois, à 6 h 41 : il n'y est jamais entré.",
      "mistaken": true
     },
     {
@@ -2170,12 +2170,12 @@
      "id": "por",
      "kind": "meter",
      "source": "Porte automatique des serres",
-     "text": "Ouverte une fois : 6 h 41. En panne depuis.",
+     "text": "Ouverte une fois : 6 h 41. En panne depuis.",
      "rulesOut": [],
      "why": "Une ouverture, une seule personne. L'employé n'a donc rien vérifié."
     }
    ],
-   "lastSeen": "Lundi, 6 h 30, devant sa pépinière. Gants, sécateur.",
+   "lastSeen": "Lundi, 6 h 30, devant sa pépinière. Gants, sécateur.",
    "story": "Odile devait recevoir un prix pour sa rose. Le jury est là, la rose aussi. Il manque Odile.",
    "ending": "Enfermée avec dix mille roses, Odile en avait profité pour les arroser. Sa sœur a ouvert la porte. Le prix a attendu."
   },
@@ -2215,7 +2215,7 @@
      "id": "port",
      "name": "Criée",
      "kind": "work",
-     "note": "À terre. Ouverte dès 4 h, très éclairée.",
+     "note": "À terre. Ouverte dès 4 h, très éclairée.",
      "x": 0.2,
      "y": 0.62
     },
@@ -2223,7 +2223,7 @@
      "id": "bar",
      "name": "Café du Port",
      "kind": "snack",
-     "note": "À terre. Ouvre à 5 h.",
+     "note": "À terre. Ouvre à 5 h.",
      "x": 0.48,
      "y": 0.64
     },
@@ -2273,14 +2273,14 @@
       "bouee",
       "phare"
      ],
-     "why": "À 6 h 30, son café à lui refroidissait à bord. Le patron parle d'hier.",
+     "why": "À 6 h 30, son café à lui refroidissait à bord. Le patron parle d'hier.",
      "mistaken": true
     },
     {
      "id": "mar",
      "kind": "web",
      "source": "Horaires des marées",
-     "text": "Basse mer à 6 h 20. Les îlots sont à sec, l'eau est à 9 degrés.",
+     "text": "Basse mer à 6 h 20. Les îlots sont à sec, l'eau est à 9 degrés.",
      "rulesOut": [
       "bouee"
      ],
@@ -2300,17 +2300,17 @@
      "id": "cafe",
      "kind": "photo",
      "source": "Le café, à bord",
-     "text": "Encore chaud à 6 h 30. Le bateau a mis vingt minutes à rentrer.",
+     "text": "Encore chaud à 6 h 30. Le bateau a mis vingt minutes à rentrer.",
      "rulesOut": [
       "port",
       "bar",
       "frere",
       "hop"
      ],
-     "why": "À 6 h 10, il était à bord, au large : il n'est pas à terre."
+     "why": "À 6 h 10, il était à bord, au large : il n'est pas à terre."
     }
    ],
-   "lastSeen": "Mercredi, 5 h 10, sur le port. Ciré jaune.",
+   "lastSeen": "Mercredi, 5 h 10, sur le port. Ciré jaune.",
    "story": "Le bateau est rentré au moteur, tout droit, bien réglé. À bord : le café, chaud. Pas Yann.",
    "river": [
     {
@@ -2409,7 +2409,7 @@
     {
      "id": "sms",
      "kind": "message",
-     "source": "Message à sa sœur, 0 h 20",
+     "source": "Message à sa sœur, 0 h 20",
      "text": "« J'entends les annonces. Je ne bouge pas avant le jour. »",
      "rulesOut": [
       "hotel",
@@ -2421,7 +2421,7 @@
      "id": "pass",
      "kind": "camera",
      "source": "Passerelle, caméra",
-     "text": "De 23 h 45 à 1 h : personne n'a traversé les voies.",
+     "text": "De 23 h 45 à 1 h : personne n'a traversé les voies.",
      "rulesOut": [
       "trib",
       "planque",
@@ -2444,7 +2444,7 @@
      "id": "bar",
      "kind": "meter",
      "source": "Parking, barrière",
-     "text": "Aucun mouvement entre 23 h et 5 h. Aucun piéton non plus.",
+     "text": "Aucun mouvement entre 23 h et 5 h. Aucun piéton non plus.",
      "rulesOut": [
       "parking"
      ],
@@ -2454,7 +2454,7 @@
      "id": "rid",
      "kind": "web",
      "source": "Bar de nuit, alarme",
-     "text": "Activée à 0 h 02. Aucune présence.",
+     "text": "Activée à 0 h 02. Aucune présence.",
      "rulesOut": [
       "bar"
      ],
@@ -2474,7 +2474,7 @@
      "mistaken": true
     }
    ],
-   "lastSeen": "Dimanche, 23 h 50, sur le quai 3. Valise rouge.",
+   "lastSeen": "Dimanche, 23 h 50, sur le quai 3. Valise rouge.",
    "story": "Témoin dans un procès qui s'ouvre demain. On devait la protéger. L'agent s'est absenté deux minutes.",
    "rail": [
     {
@@ -2494,7 +2494,7 @@
      "y": 0.5
     }
    ],
-   "ending": "Elle avait vu l'agent téléphoner, et compris. Une employée de la consigne lui avait ouvert, sans poser de questions. À 9 h, Nora a témoigné. L'agent aussi, plus tard."
+   "ending": "Elle avait vu l'agent téléphoner, et compris. Une employée de la consigne lui avait ouvert, sans poser de questions. À 9 h, Nora a témoigné. L'agent aussi, plus tard."
   },
   {
    "id": "s402",
@@ -2524,7 +2524,7 @@
      "id": "metro",
      "name": "Métro Arsenal",
      "kind": "station",
-     "note": "Un piano en libre accès. Ferme à 0 h 30.",
+     "note": "Un piano en libre accès. Ferme à 0 h 30.",
      "x": 0.78,
      "y": 0.2
     },
@@ -2548,7 +2548,7 @@
      "id": "hopital",
      "name": "Hôpital",
      "kind": "care",
-     "note": "Visites jusqu'à 20 h.",
+     "note": "Visites jusqu'à 20 h.",
      "x": 0.8,
      "y": 0.52
     },
@@ -2602,7 +2602,7 @@
      "id": "ala",
      "kind": "meter",
      "source": "Alarme du conservatoire",
-     "text": "Active depuis 21 h. Aucun mouvement.",
+     "text": "Active depuis 21 h. Aucun mouvement.",
      "rulesOut": [
       "conserv"
      ],
@@ -2611,7 +2611,7 @@
     {
      "id": "voi",
      "kind": "call",
-     "source": "Un appel muet à sa mère, 23 h 10",
+     "source": "Un appel muet à sa mère, 23 h 10",
      "text": "Personne ne parle. On entend un piano, juste, sans écho de rue.",
      "rulesOut": [
       "eglise",
@@ -2633,7 +2633,7 @@
      "mistaken": true
     }
    ],
-   "lastSeen": "Vendredi, 19 h, à la sortie du conservatoire. Une partition sous le bras.",
+   "lastSeen": "Vendredi, 19 h, à la sortie du conservatoire. Une partition sous le bras.",
    "story": "On vient de lui dire que son professeur ne reviendra pas. Il a dit merci, très poliment. Puis il n'est pas rentré.",
    "ending": "Il jouait le morceau que son professeur n'avait pas eu le temps de lui apprendre, jusqu'à la dernière page. Monsieur Ferrand a rallumé la vitrine et s'est assis."
   },
@@ -2673,7 +2673,7 @@
      "id": "cimet",
      "name": "Cimetière",
      "kind": "park",
-     "note": "Rive nord. Grilles fermées à 18 h.",
+     "note": "Rive nord. Grilles fermées à 18 h.",
      "x": 0.16,
      "y": 0.12
     },
@@ -2714,7 +2714,7 @@
     {
      "id": "art",
      "kind": "web",
-     "source": "Un message sur le site du journal, 23 h 58",
+     "source": "Un message sur le site du journal, 23 h 58",
      "text": "L'article paraît, envoyé depuis un ordinateur branché sur secteur.",
      "rulesOut": [
       "cimet"
@@ -2745,7 +2745,7 @@
      "id": "ponts",
      "kind": "camera",
      "source": "Les trois ponts",
-     "text": "Lecture des visages, 18 h 40 à minuit : aucun passage.",
+     "text": "Lecture des visages, 18 h 40 à minuit : aucun passage.",
      "rulesOut": [
       "gare",
       "avocat",
@@ -2776,8 +2776,8 @@
      "mistaken": true
     }
    ],
-   "lastSeen": "Mardi, 18 h 40, devant le tribunal. Un dossier bleu serré contre elle.",
-   "story": "Journaliste. Elle devait publier ce soir le nom d'un ministre. À 20 h, son téléphone et son nom disparaissent du réseau.",
+   "lastSeen": "Mardi, 18 h 40, devant le tribunal. Un dossier bleu serré contre elle.",
+   "story": "Journaliste. Elle devait publier ce soir le nom d'un ministre. À 20 h, son téléphone et son nom disparaissent du réseau.",
    "river": [
     {
      "x": 0.0,
@@ -2875,7 +2875,7 @@
     {
      "id": "peage",
      "kind": "camera",
-     "source": "Péage, 2 h 41",
+     "source": "Péage, 2 h 41",
      "text": "Le camion prend la sortie nord.",
      "rulesOut": [
       "depot",
@@ -2890,7 +2890,7 @@
      "id": "tel",
      "kind": "antenna",
      "source": "Son téléphone",
-     "text": "Plus aucun réseau depuis 3 h 02.",
+     "text": "Plus aucun réseau depuis 3 h 02.",
      "rulesOut": [
       "motel",
       "tunnel"
@@ -2938,7 +2938,7 @@
      "why": "Il n'est pas passé par le tunnel."
     }
    ],
-   "lastSeen": "Jeudi, 2 h 15, à une station-service. Il conduisait un camion blanc.",
+   "lastSeen": "Jeudi, 2 h 15, à une station-service. Il conduisait un camion blanc.",
    "story": "Il transporte des vaccins. Il reste six heures avant qu'ils soient perdus. Le camion n'est jamais arrivé.",
    "ending": "Un pneu éclaté, la rampe en panne. Ruben avait enfoui les caisses dans la neige, derrière la grange, et montait la garde. Pas un vaccin n'a été perdu."
   },
@@ -2986,7 +2986,7 @@
      "id": "prison",
      "name": "Maison d'arrêt",
      "kind": "work",
-     "note": "Aucune visite après 18 h.",
+     "note": "Aucune visite après 18 h.",
      "x": 0.52,
      "y": 0.52
     },
@@ -3019,7 +3019,7 @@
     {
      "id": "tel",
      "kind": "antenna",
-     "source": "Son téléphone, 22 h",
+     "source": "Son téléphone, 22 h",
      "text": "Aucun réseau. Toute la ville est couverte, sauf sous terre et derrière les murs d'une prison.",
      "rulesOut": [
       "maison",
@@ -3081,7 +3081,7 @@
      "why": "Elle n'est pas entrée à la prison."
     }
    ],
-   "lastSeen": "Lundi, 20 h 30, au commissariat. C'était son dernier jour.",
+   "lastSeen": "Lundi, 20 h 30, au commissariat. C'était son dernier jour.",
    "story": "Le discours est prêt, le gâteau est coupé. Celle qu'on fête n'est pas là. Sur son bureau, un dossier manque : une affaire de 1998.",
    "ending": "Au troisième sous-sol, à genoux dans les cartons, elle tenait une photo mal classée depuis vingt-huit ans. Un visage, une date. L'affaire Morand est rouverte. Elle a raté son gâteau."
   },
@@ -3184,7 +3184,7 @@
      "id": "velo",
      "kind": "photo",
      "source": "La photo mal classée",
-     "text": "Datée du 14 juin 1998, 19 h 20 : un vélo vert contre un mur de la rive nord.",
+     "text": "Datée du 14 juin 1998, 19 h 20 : un vélo vert contre un mur de la rive nord.",
      "rulesOut": [
       "oncle",
       "carr",
@@ -3192,7 +3192,7 @@
       "usine",
       "bar"
      ],
-     "why": "À 19 h 20, il était déjà sur la rive nord."
+     "why": "À 19 h 20, il était déjà sur la rive nord."
     },
     {
      "id": "mere",
@@ -3218,14 +3218,14 @@
      "id": "cir",
      "kind": "ticket",
      "source": "Autorisation du cirque",
-     "text": "Place libérée le 13 juin, à 9 h.",
+     "text": "Place libérée le 13 juin, à 9 h.",
      "rulesOut": [
       "cirque"
      ],
      "why": "Le cirque était parti la veille."
     }
    ],
-   "lastSeen": "14 juin 1998, 18 h, près du Pont des Lavandières. Vélo vert.",
+   "lastSeen": "14 juin 1998, 18 h, près du Pont des Lavandières. Vélo vert.",
    "story": "L'affaire que la commissaire n'a jamais refermée. Aujourd'hui, Lucas aurait trente-sept ans. Rouvrez les cartons : où l'a-t-on emmené ce soir-là ?",
    "river": [
     {

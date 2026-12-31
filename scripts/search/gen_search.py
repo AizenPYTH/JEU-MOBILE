@@ -10,7 +10,7 @@ Nom | âge ; seen, story, river, rail, end
 P lieu | genre | x y | nom | note
 T relevé | genre | lieux exclus | source | texte | pourquoi | zone x y r   (« ! » après le genre : il se trompe)
 """
-import json, sys, random
+import re, json, sys, random
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from levels_1 import LEVELS as A
@@ -20,7 +20,8 @@ RES = Path(__file__).resolve().parents[2] / "ScreenshotKit/Sources/CaseLibrary/R
 
 def side(text, english):
     parts = [p.strip() for p in text.split("¦")]
-    return parts[1] if english and len(parts) > 1 else parts[0]
+    # NBSP: « 16 h 47 » never breaks between two lines.
+    return re.sub(r"(\d) h\b(?: (\d))?", lambda m: f"{m[1]}\u00a0h" + (f"\u00a0{m[2]}" if m[2] else ""), parts[1] if english and len(parts) > 1 else parts[0])
 
 
 def curve(text):

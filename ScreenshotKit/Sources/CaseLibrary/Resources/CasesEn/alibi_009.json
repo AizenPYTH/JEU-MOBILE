@@ -1,0 +1,607 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_009",
+ "number": 109,
+ "mode": "alibi",
+ "title": "HIGH TIDE",
+ "tagline": "Stranded on an island, he says. The sea disagrees.",
+ "synopsis": [
+  "On Saturday, September 11, on the Saint-Malo coast, between 15:00 and 16:00, the winner of the sandcastle contest was trampled. A cathedral. Three days' work.",
+  "Gildas Morvan, 44, runner-up four times, had said that cathedral \"wouldn't last the weekend.\"",
+  "He has a solid alibi: he was stranded on Lookout Islet, surrounded by water."
+ ],
+ "objective": "Check Gildas's alibi: was he stranded on the islet between 14:00 and 17:00?",
+ "opening": {
+  "message": "m109_annick_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 330,
+ "challengeDurations": {
+  "investigator": 594,
+  "detective": 330,
+  "expert": 231
+ },
+ "phoneStartTime": "2027-09-12 10:00",
+ "claim": {
+  "person": "me",
+  "statement": "\"From 14:00 to 17:00, I was stranded on Lookout Islet. High tide. You can't walk on water.\"",
+  "place": "Lookout Islet",
+  "from": "2027-09-11 14:00",
+  "to": "2027-09-11 17:00"
+ },
+ "minimalPath": [
+  "e109_marees",
+  "e109_gue"
+ ],
+ "dossier": {
+  "city": "Saint-Malo",
+  "place": "Contest beach",
+  "subject": "Gildas Morvan",
+  "subjectAge": 44,
+  "rating": 4,
+  "latitude": 48.65,
+  "longitude": -2.03,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_gildas",
+   "label": "Gildas's phone",
+   "model": "Galaxy S22",
+   "wallpaper": "ice",
+   "batteryPercent": 57,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Gildas Morvan",
+     "phone": "+33 6 36 30 59 58",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "gildas.morvan@mailo.fr",
+     "birthday": "30/06/1983",
+     "isOwner": true
+    },
+    {
+     "id": "annick109",
+     "name": "Annick",
+     "phone": "+33 6 71 08 13 30",
+     "relation": "My wife, an architect",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "rivale109",
+     "name": "Maëline Prat",
+     "phone": "+33 6 65 64 39 73",
+     "relation": "First place. Again",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "marees109",
+     "name": "Tide Alert",
+     "phone": "+33 6 67 11 31 58",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "jury109",
+     "name": "Sand Contest",
+     "phone": "+33 6 65 36 55 86",
+     "relation": "The jury",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "fils109",
+     "name": "Titouan",
+     "phone": "+33 6 22 40 94 71",
+     "relation": "My son",
+     "avatarHue": 0.75
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c109_annick",
+     "participants": [
+      "annick109"
+     ],
+     "messages": [
+      {
+       "id": "m109_annick_01",
+       "from": "annick109",
+       "at": "2027-09-11 13:10",
+       "text": "Where are you off to with your binoculars?"
+      },
+      {
+       "id": "m109_annick_02",
+       "from": "me",
+       "at": "2027-09-11 13:12",
+       "text": "To the islet. I need some peace and quiet"
+      },
+      {
+       "id": "m109_coince",
+       "from": "me",
+       "at": "2027-09-11 17:05",
+       "text": "I got cut off by the tide! Three hours! On my way"
+      },
+      {
+       "id": "m109_sec",
+       "from": "annick109",
+       "at": "2027-09-11 17:06",
+       "text": "Your feet are dry. I can see you through the window."
+      },
+      {
+       "id": "m109_annick_app",
+       "from": "annick109",
+       "at": "2027-09-12 09:20",
+       "text": "gildas. look at me. the cathedral, was it you?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c109_maeline",
+     "participants": [
+      "rivale109"
+     ],
+     "messages": [
+      {
+       "id": "m109_maeline_01",
+       "from": "rivale109",
+       "at": "2027-09-10 19:00",
+       "text": "Nice tower. Shame about the staircase 🙂"
+      },
+      {
+       "id": "m109_weekend",
+       "from": "me",
+       "at": "2027-09-10 19:20",
+       "text": "Your cathedral won't last the weekend. The sea decides."
+      },
+      {
+       "id": "m109_maeline_03",
+       "from": "rivale109",
+       "at": "2027-09-11 16:10",
+       "text": "WHO",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c109_marees",
+     "participants": [
+      "marees109"
+     ],
+     "messages": [
+      {
+       "id": "m109_marees",
+       "from": "marees109",
+       "at": "2027-09-11 07:00",
+       "text": "Lookout Islet, Saturday 11: footpath OPEN from 13:20 to 17:40. Low tide at 15:30."
+      },
+      {
+       "id": "m109_marees_02",
+       "from": "marees109",
+       "at": "2027-09-12 07:00",
+       "text": "Lookout Islet, Sunday 12: footpath open from 14:05 to 18:20."
+      }
+     ]
+    },
+    {
+     "id": "c109_jury",
+     "participants": [
+      "jury109"
+     ],
+     "messages": [
+      {
+       "id": "m109_jury_01",
+       "from": "jury109",
+       "at": "2027-09-10 18:30",
+       "text": "Results: 1st Maëline Prat, the Cathedral. 2nd Gildas Morvan, the Tower."
+      },
+      {
+       "id": "m109_jury_02",
+       "from": "jury109",
+       "at": "2027-09-10 18:31",
+       "text": "Well done Gildas, your fourth second place! A record"
+      }
+     ]
+    },
+    {
+     "id": "c109_titouan",
+     "participants": [
+      "fils109"
+     ],
+     "messages": [
+      {
+       "id": "m109_titouan_01",
+       "from": "fils109",
+       "at": "2027-09-11 15:45",
+       "text": "Dad is that you I can see running on the beach with binoculars?"
+      },
+      {
+       "id": "m109_non",
+       "from": "me",
+       "at": "2027-09-11 15:47",
+       "text": "No"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k109_4",
+     "contact": "fils109",
+     "direction": "incoming",
+     "at": "2027-09-09 20:00",
+     "durationSeconds": 200
+    },
+    {
+     "id": "k109_2",
+     "contact": "jury109",
+     "direction": "incoming",
+     "at": "2027-09-10 18:33",
+     "durationSeconds": 120
+    },
+    {
+     "id": "k109_3",
+     "contact": "rivale109",
+     "direction": "missed",
+     "at": "2027-09-11 16:12",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k109_1",
+     "contact": "annick109",
+     "direction": "missed",
+     "at": "2027-09-11 16:20",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl109_home",
+     "name": "Gildas and Annick's place",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 48.644,
+     "longitude": -2.015,
+     "about": "A house overlooking the beach"
+    },
+    {
+     "id": "pl109_ilot",
+     "name": "Lookout Islet",
+     "kind": "park",
+     "x": 0.12,
+     "y": 0.34,
+     "latitude": 48.656,
+     "longitude": -2.042,
+     "about": "You can walk there at low tide"
+    },
+    {
+     "id": "pl109_plage",
+     "name": "Contest beach",
+     "kind": "district",
+     "x": 0.46,
+     "y": 0.61,
+     "latitude": 48.65,
+     "longitude": -2.03,
+     "about": "Where the cathedral was"
+    },
+    {
+     "id": "pl109_phare",
+     "name": "The old lighthouse",
+     "kind": "district",
+     "x": 0.65,
+     "y": 0.12,
+     "latitude": 48.661,
+     "longitude": -2.023,
+     "about": "Closed for years"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t109_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t109_me_1",
+       "at": "2027-09-11 13:05",
+       "place": "pl109_home"
+      },
+      {
+       "id": "tp_t109_me_2",
+       "at": "2027-09-11 13:48",
+       "place": "pl109_ilot"
+      },
+      {
+       "id": "tp_t109_me_3",
+       "at": "2027-09-11 14:40",
+       "place": "pl109_ilot",
+       "note": "Phone turned off"
+      },
+      {
+       "id": "tp_t109_me_4",
+       "at": "2027-09-11 17:02",
+       "place": "pl109_home",
+       "note": "Phone back on"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p109_gue",
+     "takenAt": "2027-09-11 14:35",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "A long stretch of wet sand, with footprints.",
+     "details": "Taken at 14:35 from the islet. There's no water. A lady's walking past with a stroller.",
+     "place": "Lookout Islet",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_tour",
+     "takenAt": "2027-09-10 17:00",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "A sand tower, almost straight.",
+     "details": "He's photographed it fourteen times.",
+     "place": "Contest beach",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_cathedrale",
+     "takenAt": "2027-09-10 17:05",
+     "source": "camera",
+     "scene": "view",
+     "caption": "A magnificent sand cathedral.",
+     "details": "He's photographed it once. Out of focus.",
+     "place": "Contest beach",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_horaires",
+     "takenAt": "2027-09-11 08:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the tide table.",
+     "details": "He read the wrong line: last Sunday.",
+     "style": "screenshot",
+     "lines": [
+      "Sunday 5: high tide 15:30",
+      "Saturday 11: low tide 15:30"
+     ],
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_medaille",
+     "takenAt": "2027-09-10 18:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A silver medal.",
+     "details": "He has three more in a drawer.",
+     "style": "document",
+     "lines": [
+      "SAND CONTEST",
+      "2nd PRIZE"
+     ],
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_plan",
+     "takenAt": "2027-09-08 21:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A plan for a tower.",
+     "details": "In Annick's handwriting: \"the stairs will collapse.\"",
+     "style": "document",
+     "lines": [
+      "Height: 1.90 m",
+      "Staircase: 44 steps",
+      "Sand: fine"
+     ],
+     "device": "Galaxy S22"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal109_remise",
+     "start": "2027-09-12 17:00",
+     "title": "Prize ceremony",
+     "location": "Contest beach",
+     "notes": "Smile"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n109_discours",
+     "title": "Speech if I win",
+     "createdAt": "2027-09-10 23:00",
+     "modifiedAt": "2027-09-10 23:40",
+     "body": "(written in 2023, never read)\nThank you. The sea decides."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml109_sauveteurs",
+     "folder": "inbox",
+     "fromName": "Lifeguard station",
+     "fromAddress": "plage@secours.example",
+     "to": "gildas.morvan@mailo.fr",
+     "at": "2027-09-11 18:30",
+     "subject": "Nobody to rescue",
+     "body": "Sir,\n\nYou've asked us for a certificate. We didn't rescue anyone from Lookout Islet today: people were walking there."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b109_1",
+     "at": "2027-09-11 17:20",
+     "kind": "search",
+     "text": "how long is lookout islet surrounded by water"
+    },
+    {
+     "id": "b109_2",
+     "at": "2027-09-11 17:25",
+     "kind": "search",
+     "text": "stranded by tide certificate template"
+    },
+    {
+     "id": "b109_3",
+     "at": "2027-09-11 21:00",
+     "kind": "search",
+     "text": "sand in binoculars"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv109_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Titouan",
+     "body": "Dad. I kept the photo.",
+     "level": "normal",
+     "conversation": "c109_titouan",
+     "message": {
+      "id": "m_lv109_1",
+      "from": "fils109",
+      "at": "2027-09-12 10:01",
+      "text": "Dad. I kept the photo."
+     },
+     "opens": "message:m_lv109_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_gildas",
+   "contact": "me",
+   "role": "Declarant — contest runner-up",
+   "age": 44,
+   "address": "Saint-Malo",
+   "statement": "\"From 14:00 to 17:00, I was stranded on Lookout Islet. High tide. You can't walk on water.\"",
+   "verdict": "Between 13:20 and 17:40, the islet wasn't an island. You could walk there, with a stroller. Gildas mixed up two lines of the tide table.",
+   "trap": "He really did go to the islet, and the phone shows it. But being somewhere and being unable to leave aren't the same thing."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e109_marees",
+   "title": "Footpath open",
+   "importance": "key",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m109_marees"
+   ],
+   "meaning": "From 13:20 to 17:40, you could walk back. He got the alert that morning."
+  },
+  {
+   "id": "e109_gue",
+   "title": "A stroller on the sand",
+   "importance": "key",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "photoInfo:p109_gue"
+   ],
+   "meaning": "His own photo, at 14:35: not a drop of water."
+  },
+  {
+   "id": "e109_secours",
+   "title": "Nobody to rescue",
+   "importance": "key",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "mail:ml109_sauveteurs"
+   ],
+   "meaning": "He asked for a certificate. They answered kindly."
+  },
+  {
+   "id": "e109_pieds",
+   "title": "Dry feet",
+   "importance": "supporting",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m109_sec"
+   ],
+   "meaning": "Annick's looking out the window."
+  },
+  {
+   "id": "f109_position",
+   "title": "On the islet at 13:48, all right",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "track:t109_me"
+   ],
+   "meaning": "He was there. Then he turned off his phone, and came back."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "He really was on the islet. The real question: could he leave? Read that morning's alert.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_gildas",
+  "alibiHolds": false,
+  "headline": "Gildas wasn't stranded.",
+  "summary": "The sea had gone out. So had he.",
+  "reveal": [
+   {
+    "at": "2027-09-11 07:00",
+    "text": "The alert: footpath open from 13:20 to 17:40",
+    "evidence": "e109_marees"
+   },
+   {
+    "at": "2027-09-11 13:48",
+    "text": "He gets to the islet, on foot",
+    "evidence": "f109_position"
+   },
+   {
+    "at": "2027-09-11 14:35",
+    "text": "He photographs the sand. And a stroller",
+    "evidence": "e109_gue"
+   },
+   {
+    "at": "2027-09-11 14:40",
+    "text": "He turns off his phone"
+   },
+   {
+    "at": "2027-09-11 17:06",
+    "text": "\"Your feet are dry\"",
+    "evidence": "e109_pieds"
+   }
+  ],
+  "story": [
+   "Runner-up four times. He only wanted a closer look. Then he stepped back, and tripped over the nave.",
+   "Afterward, he was ashamed. He made up a sea.",
+   "On Sunday, at the prize ceremony, Maëline handed him a bucket. They rebuilt the cathedral. With a staircase."
+  ]
+ }
+}

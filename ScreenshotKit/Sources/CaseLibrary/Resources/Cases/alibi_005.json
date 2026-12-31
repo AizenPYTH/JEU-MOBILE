@@ -1,0 +1,643 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_005",
+ "number": 105,
+ "mode": "alibi",
+ "title": "ENTRE DEUX ÉTAGES",
+ "tagline": "Il dit qu'il était coincé dans un ascenseur. Son téléphone le place ailleurs.",
+ "synopsis": [
+  "Jeudi 18 novembre, à Limoges, vers 18h30, quelqu'un a vidé la caisse de la fleuriste, place du Présidial.",
+  "Bastien Lacour, 33 ans, livreur, venait de se disputer avec elle pour une facture. Il raconte qu'il est resté bloqué une heure et demie dans un ascenseur, tout seul, avec un ficus.",
+  "Personne ne le croit. Le voisin de la fleuriste a même vu « un type avec une casquette »."
+ ],
+ "objective": "Vérifiez l'alibi de Bastien : était-il coincé dans l'ascenseur entre 17h40 et 19h10 ?",
+ "opening": {
+  "message": "m105_mina_app"
+ },
+ "difficulty": 2,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2027-11-19 09:30",
+ "claim": {
+  "person": "me",
+  "statement": "« De 17h40 à 19h10, j'étais coincé dans l'ascenseur de la tour des Émailleurs, avec un ficus. Je vous jure. »",
+  "place": "Tour des Émailleurs, entre le 6e et le 7e",
+  "from": "2027-11-18 17:40",
+  "to": "2027-11-18 19:10"
+ },
+ "minimalPath": [
+  "e105_appel",
+  "e105_technicien"
+ ],
+ "dossier": {
+  "city": "Limoges",
+  "place": "Place du Présidial",
+  "subject": "Bastien Lacour",
+  "subjectAge": 33,
+  "rating": 2,
+  "latitude": 45.829,
+  "longitude": 1.264,
+  "category": "VÉRIFICATION D'ALIBI",
+  "subjectLabel": "DÉCLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_bastien",
+   "label": "Téléphone de Bastien",
+   "model": "Galaxy A35",
+   "wallpaper": "dusk",
+   "batteryPercent": 7,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Bastien Lacour",
+     "phone": "+33 6 76 45 75 14",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "bastien.lacour@mailo.fr",
+     "birthday": "21/08/1994",
+     "isOwner": true
+    },
+    {
+     "id": "mina105",
+     "name": "Mina",
+     "phone": "+33 6 01 40 68 74",
+     "relation": "Ma femme",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "fleurs105",
+     "name": "Fleurs Solange",
+     "phone": "+33 6 43 38 21 45",
+     "relation": "Fleuriste. Fâchée",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "depot105",
+     "name": "Le dépôt",
+     "phone": "+33 6 22 97 19 13",
+     "relation": "Travail",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "asc105",
+     "name": "Ascenseurs Duval, urgences",
+     "phone": "+33 6 85 51 45 22",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "kad105",
+     "name": "Kader",
+     "phone": "+33 6 56 79 50 59",
+     "relation": "Collègue, même casquette",
+     "avatarHue": 0.7
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c105_mina",
+     "participants": [
+      "mina105"
+     ],
+     "messages": [
+      {
+       "id": "m105_mina_01",
+       "from": "mina105",
+       "at": "2027-11-18 12:00",
+       "text": "Tu rentres à quelle heure ? C'est le spectacle de Léon à 19h30"
+      },
+      {
+       "id": "m105_mina_02",
+       "from": "me",
+       "at": "2027-11-18 12:05",
+       "text": "18h30 max"
+      },
+      {
+       "id": "m105_libre",
+       "from": "me",
+       "at": "2027-11-18 19:12",
+       "text": "JE SUIS LIBRE. Garde-moi une chaise. J'ai un ficus"
+      },
+      {
+       "id": "m105_crois",
+       "from": "mina105",
+       "at": "2027-11-18 19:14",
+       "text": "Un ascenseur. Bien sûr."
+      },
+      {
+       "id": "m105_mina_app",
+       "from": "mina105",
+       "at": "2027-11-19 08:50",
+       "text": "ils ont dit que tu mentais. dis-moi que c'était vraiment un ascenseur",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c105_fleurs",
+     "participants": [
+      "fleurs105"
+     ],
+     "messages": [
+      {
+       "id": "m105_facture",
+       "from": "fleurs105",
+       "at": "2027-11-18 17:05",
+       "text": "Vous me devez 84 € de pots cassés. Vous ne partirez pas comme ça."
+      },
+      {
+       "id": "m105_colere",
+       "from": "me",
+       "at": "2027-11-18 17:12",
+       "text": "C'est vous qui les avez mal emballés. Vous n'aurez pas un centime, et vous allez le regretter."
+      },
+      {
+       "id": "m105_fleurs_03",
+       "from": "fleurs105",
+       "at": "2027-11-18 19:20",
+       "text": "On m'a volé ma caisse !! C'est vous ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c105_depot",
+     "participants": [
+      "depot105"
+     ],
+     "messages": [
+      {
+       "id": "m105_depot_01",
+       "from": "depot105",
+       "at": "2027-11-18 16:50",
+       "text": "Dernière livraison : un ficus, tour des Émailleurs, 9e étage. Il est grand"
+      },
+      {
+       "id": "m105_depot_02",
+       "from": "me",
+       "at": "2027-11-18 16:52",
+       "text": "Grand comment"
+      },
+      {
+       "id": "m105_depot_03",
+       "from": "depot105",
+       "at": "2027-11-18 16:53",
+       "text": "Grand"
+      },
+      {
+       "id": "m105_depot_04",
+       "from": "depot105",
+       "at": "2027-11-18 18:40",
+       "text": "T'es où ? Le ficus n'est pas arrivé",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c105_ascenseur",
+     "participants": [
+      "asc105"
+     ],
+     "messages": [
+      {
+       "id": "m105_technicien",
+       "from": "asc105",
+       "at": "2027-11-18 19:06",
+       "text": "Intervention terminée à 19h06, tour des Émailleurs. Une personne et une plante libérées. Merci de votre patience."
+      },
+      {
+       "id": "m105_ascenseur_02",
+       "from": "asc105",
+       "at": "2027-11-19 09:00",
+       "text": "Votre avis nous intéresse ! Notez votre ascenseur de 1 à 5."
+      }
+     ]
+    },
+    {
+     "id": "c105_kader",
+     "participants": [
+      "kad105"
+     ],
+     "messages": [
+      {
+       "id": "m105_kader_01",
+       "from": "kad105",
+       "at": "2027-11-17 18:00",
+       "text": "On finit tôt demain ?"
+      },
+      {
+       "id": "m105_kader_02",
+       "from": "me",
+       "at": "2027-11-17 18:02",
+       "text": "J'espère. Y a que le ficus"
+      },
+      {
+       "id": "m105_kader_03",
+       "from": "kad105",
+       "at": "2027-11-18 19:15",
+       "text": "Le voisin de la fleuriste cherche un type avec une casquette. On est 200 000"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k105_2",
+     "contact": "fleurs105",
+     "direction": "incoming",
+     "at": "2027-11-18 17:08",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k105_asc",
+     "contact": "asc105",
+     "direction": "outgoing",
+     "at": "2027-11-18 17:46",
+     "durationSeconds": 840
+    },
+    {
+     "id": "k105_3",
+     "contact": "mina105",
+     "direction": "missed",
+     "at": "2027-11-18 18:35",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k105_5",
+     "contact": "depot105",
+     "direction": "missed",
+     "at": "2027-11-18 18:41",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k105_4",
+     "contact": "mina105",
+     "direction": "missed",
+     "at": "2027-11-18 18:50",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k105_6",
+     "contact": "mina105",
+     "direction": "outgoing",
+     "at": "2027-11-18 19:11",
+     "durationSeconds": 50
+    }
+   ],
+   "places": [
+    {
+     "id": "pl105_fleurs",
+     "name": "Fleurs Solange, place du Présidial",
+     "kind": "district",
+     "x": 0.6,
+     "y": 0.72,
+     "latitude": 45.829,
+     "longitude": 1.264,
+     "about": "Où la caisse a été volée"
+    },
+    {
+     "id": "pl105_tour",
+     "name": "Tour des Émailleurs",
+     "kind": "work",
+     "x": 0.34,
+     "y": 0.41,
+     "latitude": 45.845,
+     "longitude": 1.249,
+     "about": "Douze étages, un seul ascenseur"
+    },
+    {
+     "id": "pl105_home",
+     "name": "Chez Bastien et Mina",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.88,
+     "latitude": 45.821,
+     "longitude": 1.236,
+     "about": "Où Bastien habite"
+    },
+    {
+     "id": "pl105_depot",
+     "name": "Le dépôt",
+     "kind": "industrial",
+     "x": 0.88,
+     "y": 0.12,
+     "latitude": 45.86,
+     "longitude": 1.28,
+     "about": "Où dorment les camions"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t105_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t105_me_1",
+       "at": "2027-11-18 16:45",
+       "place": "pl105_depot"
+      },
+      {
+       "id": "tp_t105_me_2",
+       "at": "2027-11-18 17:04",
+       "place": "pl105_fleurs",
+       "note": "Dernière position connue"
+      },
+      {
+       "id": "tp_t105_me_3",
+       "at": "2027-11-18 19:09",
+       "place": "pl105_tour",
+       "note": "Signal retrouvé"
+      },
+      {
+       "id": "tp_t105_me_4",
+       "at": "2027-11-18 19:41",
+       "place": "pl105_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p105_panneau",
+     "takenAt": "2027-11-18 17:43",
+     "source": "camera",
+     "scene": "metro",
+     "caption": "Des boutons d'ascenseur, une lampe rouge allumée.",
+     "details": "Prise à 17:43. Pas de réseau pour le lieu. Une feuille de ficus dépasse à gauche.",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_ficus",
+     "takenAt": "2027-11-18 18:22",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Un homme assis par terre contre une paroi en métal, à côté d'un arbre en pot.",
+     "details": "Prise à 18:22. Il sourit un peu. Le ficus, non.",
+     "style": "selfie",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_leon",
+     "takenAt": "2027-11-06 15:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Un petit garçon déguisé en carotte.",
+     "details": "C'est le costume du spectacle.",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_pots",
+     "takenAt": "2027-11-18 16:58",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Trois pots cassés dans un carton.",
+     "details": "Le carton n'a pas de mousse.",
+     "place": "Fleurs Solange, place du Présidial",
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_bon",
+     "takenAt": "2027-11-18 16:55",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un bon de livraison.",
+     "details": "La signature est vide.",
+     "style": "document",
+     "lines": [
+      "1 ficus, 2,10 m",
+      "Tour des Émailleurs, 9e étage",
+      "Avant 18h00"
+     ],
+     "device": "Galaxy A35"
+    },
+    {
+     "id": "p105_programme",
+     "takenAt": "2027-11-15 08:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Le programme d'un spectacle d'école.",
+     "details": "Quelqu'un a entouré « Carotte ».",
+     "style": "document",
+     "lines": [
+      "LE GRAND POTAGER",
+      "Jeudi 18 novembre, 19h30",
+      "Carotte n° 2 : Léon"
+     ],
+     "device": "Galaxy A35"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal105_leon",
+     "start": "2027-11-18 19:30",
+     "title": "Spectacle de Léon 🥕",
+     "location": "École des Lilas-Blancs",
+     "notes": "Ne PAS être en retard"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n105_asc",
+     "title": "Si on me retrouve",
+     "createdAt": "2027-11-18 18:05",
+     "modifiedAt": "2027-11-18 18:31",
+     "body": "1. Dire à Léon qu'il est la meilleure carotte.\n2. Le ficus s'appelle Gérard.\n3. J'ai mangé son étiquette."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml105_syndic",
+     "folder": "inbox",
+     "fromName": "Syndic des Émailleurs",
+     "fromAddress": "contact@emailleurs.example",
+     "to": "bastien.lacour@mailo.fr",
+     "at": "2027-11-19 08:15",
+     "subject": "Nos excuses",
+     "body": "Monsieur,\n\nL'ascenseur est tombé en panne hier de 17h41 à 19h06. Vous n'auriez pas dû être dedans. Nous sommes désolés pour vous et pour la plante."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b105_1",
+     "at": "2027-11-18 19:20",
+     "kind": "search",
+     "text": "combien de temps air dans ascenseur"
+    },
+    {
+     "id": "b105_2",
+     "at": "2027-11-18 19:22",
+     "kind": "search",
+     "text": "ficus soif signes"
+    },
+    {
+     "id": "b105_3",
+     "at": "2027-11-19 08:20",
+     "kind": "search",
+     "text": "porter plainte contre un ascenseur"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv105_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Le dépôt",
+     "body": "Le monsieur du 9e demande pourquoi il manque une étiquette au ficus.",
+     "level": "normal",
+     "conversation": "c105_depot",
+     "message": {
+      "id": "m_lv105_1",
+      "from": "depot105",
+      "at": "2027-11-19 09:31",
+      "text": "Le monsieur du 9e demande pourquoi il manque une étiquette au ficus."
+     },
+     "opens": "message:m_lv105_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_bastien",
+   "contact": "me",
+   "role": "Déclarant — livreur",
+   "age": 33,
+   "address": "Limoges",
+   "statement": "« De 17h40 à 19h10, j'étais coincé dans l'ascenseur de la tour des Émailleurs, avec un ficus. Je vous jure. »",
+   "verdict": "Tout est vrai, même le ficus. Il a appelé les urgences de l'ascenseur à 17h46. Le technicien l'a libéré à 19h06.",
+   "trap": "Pendant deux heures, le téléphone affiche la place de la fleuriste. C'est la dernière position connue : dans un ascenseur, il n'y a plus de signal."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e105_appel",
+   "title": "Quatorze minutes d'urgence",
+   "importance": "key",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "call:k105_asc"
+   ],
+   "meaning": "À 17h46, il appelle le dépannage d'ascenseurs. On ne fait pas ça pour s'amuser."
+  },
+  {
+   "id": "e105_technicien",
+   "title": "Une personne et une plante",
+   "importance": "key",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "message:m105_technicien"
+   ],
+   "meaning": "La société confirme : libéré à 19h06, tour des Émailleurs."
+  },
+  {
+   "id": "e105_ficus",
+   "title": "Assis à 18h22",
+   "importance": "key",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "photoInfo:p105_ficus"
+   ],
+   "meaning": "Une paroi en métal, un ficus, une casquette. À l'heure exacte du vol."
+  },
+  {
+   "id": "e105_syndic",
+   "title": "Les excuses du syndic",
+   "importance": "supporting",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "mail:ml105_syndic"
+   ],
+   "meaning": "Panne de 17h41 à 19h06."
+  },
+  {
+   "id": "f105_position",
+   "title": "La position place du Présidial",
+   "importance": "falseLead",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "track:t105_me"
+   ],
+   "meaning": "C'est écrit : « dernière position connue ». Après, le téléphone ne capte plus."
+  },
+  {
+   "id": "f105_colere",
+   "title": "« Vous allez le regretter »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_bastien"
+   ],
+   "refs": [
+    "message:m105_colere"
+   ],
+   "meaning": "Il parlait d'un avis à une étoile."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Commencez par vérifier les horaires.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Comparez les traces du téléphone avec ce qu'il affirme.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Le téléphone n'a pas bougé pendant deux heures. Demandez-vous pourquoi, puis lisez les appels de 17h46.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_bastien",
+  "alibiHolds": true,
+  "headline": "Bastien était bien dans l'ascenseur.",
+  "summary": "Avec un ficus nommé Gérard, de 17h41 à 19h06.",
+  "reveal": [
+   {
+    "at": "2027-11-18 17:04",
+    "text": "Dernière position connue : chez la fleuriste",
+    "evidence": "f105_position"
+   },
+   {
+    "at": "2027-11-18 17:46",
+    "text": "Il appelle le dépannage",
+    "evidence": "e105_appel"
+   },
+   {
+    "at": "2027-11-18 18:22",
+    "text": "Il prend une photo avec le ficus",
+    "evidence": "e105_ficus"
+   },
+   {
+    "at": "2027-11-18 19:06",
+    "text": "Le technicien ouvre la porte",
+    "evidence": "e105_technicien"
+   }
+  ],
+  "story": [
+   "Une histoire idiote n'est pas forcément un mensonge. Souvent, on invente mieux que ça.",
+   "Le voleur portait une casquette, lui aussi. Il l'a oubliée dans la boutique, avec son nom dedans.",
+   "Bastien est arrivé au spectacle à 19h52. La carotte n° 2 n'avait pas encore chanté."
+  ]
+ }
+}

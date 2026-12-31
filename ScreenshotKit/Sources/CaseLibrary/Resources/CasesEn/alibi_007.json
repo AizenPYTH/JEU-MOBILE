@@ -1,0 +1,648 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_007",
+ "number": 107,
+ "mode": "alibi",
+ "title": "CAMERA ON",
+ "tagline": "Eight coworkers saw him on a video call. For an hour, he didn't blink.",
+ "synopsis": [
+  "On Tuesday, November 9, in Metz, between 18:30 and 19:15, someone swapped all of a rival real estate agency's \"FOR SALE\" signs. City Hall is now for sale. So is the cathedral.",
+  "Yanis Kaddour, 30, a real estate agent, has a rock-solid alibi: he was on a video call, camera on, in front of eight coworkers.",
+  "They all saw him."
+ ],
+ "objective": "Check Yanis's alibi: was he at his screen between 18:00 and 19:30?",
+ "opening": {
+  "message": "m107_sarah_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 330,
+ "challengeDurations": {
+  "investigator": 594,
+  "detective": 330,
+  "expert": 231
+ },
+ "phoneStartTime": "2027-11-10 09:00",
+ "claim": {
+  "person": "me",
+  "statement": "\"I was on a video meeting from 18:00 to 19:30, at home. Eight people saw me. Ask them.\"",
+  "place": "At home, in Metz",
+  "from": "2027-11-09 18:00",
+  "to": "2027-11-09 19:30"
+ },
+ "minimalPath": [
+  "e107_rapport",
+  "e107_photo"
+ ],
+ "dossier": {
+  "city": "Metz",
+  "place": "Place d'Armes",
+  "subject": "Yanis Kaddour",
+  "subjectAge": 30,
+  "rating": 3,
+  "latitude": 49.12,
+  "longitude": 6.175,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_yanis",
+   "label": "Yanis's phone",
+   "model": "iPhone 16",
+   "wallpaper": "ice",
+   "batteryPercent": 66,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Yanis Kaddour",
+     "phone": "+33 6 32 80 75 94",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "yanis@clef-et-toit.example",
+     "birthday": "14/02/1997",
+     "isOwner": true
+    },
+    {
+     "id": "sarah107",
+     "name": "Sarah Weber",
+     "phone": "+33 6 85 55 62 98",
+     "relation": "My manager",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "milo107",
+     "name": "Milo",
+     "phone": "+33 6 40 18 55 70",
+     "relation": "My brother. Tall, strong",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "rival107",
+     "name": "Romain, Prestige Homes",
+     "phone": "+33 6 97 16 33 38",
+     "relation": "Competitor. A pain",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "maman107",
+     "name": "Mom",
+     "phone": "+33 6 77 05 91 85",
+     "relation": "My mother",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "equipe107",
+     "name": "The team",
+     "phone": "+33 6 36 41 25 24",
+     "relation": "Work",
+     "avatarHue": 0.5
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c107_equipe",
+     "participants": [
+      "equipe107"
+     ],
+     "title": "Key & Roof 🔑",
+     "messages": [
+      {
+       "id": "m107_equipe_01",
+       "from": "equipe107",
+       "at": "2027-11-09 09:00",
+       "text": "Video meeting tonight, 18:00-19:30. Camera MANDATORY"
+      },
+      {
+       "id": "m107_fige",
+       "from": "equipe107",
+       "at": "2027-11-09 18:47",
+       "text": "Yanis, is your picture frozen or are you just very focused?"
+      },
+      {
+       "id": "m107_concentre",
+       "from": "me",
+       "at": "2027-11-09 19:31",
+       "text": "Very focused! Great meeting"
+      },
+      {
+       "id": "m107_equipe_04",
+       "from": "equipe107",
+       "at": "2027-11-09 19:33",
+       "text": "We voted for you to organize the Christmas party, since you didn't say anything"
+      }
+     ]
+    },
+    {
+     "id": "c107_sarah",
+     "participants": [
+      "sarah107"
+     ],
+     "messages": [
+      {
+       "id": "m107_vendu",
+       "from": "sarah107",
+       "at": "2027-11-08 17:00",
+       "text": "Romain's stolen another apartment from us. Third one this month"
+      },
+      {
+       "id": "m107_sarah_02",
+       "from": "me",
+       "at": "2027-11-08 17:05",
+       "text": "He cheats with his signs. He puts them everywhere"
+      },
+      {
+       "id": "m107_sarah_app",
+       "from": "sarah107",
+       "at": "2027-11-10 08:20",
+       "text": "I told the police you were with us. you were with us, right?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c107_milo",
+     "participants": [
+      "milo107"
+     ],
+     "messages": [
+      {
+       "id": "m107_milo_01",
+       "from": "milo107",
+       "at": "2027-11-09 12:10",
+       "text": "18:20 outside your place? I'll bring the ladder"
+      },
+      {
+       "id": "m107_echelle",
+       "from": "me",
+       "at": "2027-11-09 12:12",
+       "text": "Perfect. I've made my little five-minute movie, it plays on a loop"
+      },
+      {
+       "id": "m107_milo_03",
+       "from": "milo107",
+       "at": "2027-11-09 21:00",
+       "text": "THE CATHEDRAL 😭😭"
+      }
+     ]
+    },
+    {
+     "id": "c107_romain",
+     "participants": [
+      "rival107"
+     ],
+     "messages": [
+      {
+       "id": "m107_romain_01",
+       "from": "rival107",
+       "at": "2027-11-05 10:00",
+       "text": "Sold another one! You should take up cycling, you'd have more time"
+      },
+      {
+       "id": "m107_romain_02",
+       "from": "rival107",
+       "at": "2027-11-10 08:00",
+       "text": "CITY HALL'S CALLING TO ASK HOW MUCH I'M SELLING IT FOR",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c107_maman",
+     "participants": [
+      "maman107"
+     ],
+     "messages": [
+      {
+       "id": "m107_maman_01",
+       "from": "maman107",
+       "at": "2027-11-09 18:35",
+       "text": "Are you eating with us on Sunday?"
+      },
+      {
+       "id": "m107_rouge",
+       "from": "me",
+       "at": "2027-11-09 18:52",
+       "text": "Yes Mom. Can't talk, I've got a sign in my arms"
+      },
+      {
+       "id": "m107_maman_03",
+       "from": "maman107",
+       "at": "2027-11-09 18:53",
+       "text": "A what?"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k107_4",
+     "contact": "sarah107",
+     "direction": "incoming",
+     "at": "2027-11-08 17:06",
+     "durationSeconds": 300
+    },
+    {
+     "id": "k107_1",
+     "contact": "milo107",
+     "direction": "outgoing",
+     "at": "2027-11-09 18:19",
+     "durationSeconds": 22
+    },
+    {
+     "id": "k107_2",
+     "contact": "maman107",
+     "direction": "missed",
+     "at": "2027-11-09 18:34",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k107_3",
+     "contact": "rival107",
+     "direction": "missed",
+     "at": "2027-11-10 08:01",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k107_5",
+     "contact": "rival107",
+     "direction": "missed",
+     "at": "2027-11-10 08:03",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl107_home",
+     "name": "Yanis's place",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.88,
+     "latitude": 49.108,
+     "longitude": 6.163,
+     "about": "Where Yanis lives"
+    },
+    {
+     "id": "pl107_armes",
+     "name": "Place d'Armes",
+     "kind": "district",
+     "x": 0.69,
+     "y": 0.12,
+     "latitude": 49.12,
+     "longitude": 6.175,
+     "about": "City Hall and the cathedral"
+    },
+    {
+     "id": "pl107_agence",
+     "name": "Key & Roof agency",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.37,
+     "latitude": 49.116,
+     "longitude": 6.179,
+     "about": "Where Yanis works"
+    },
+    {
+     "id": "pl107_rival",
+     "name": "Prestige Homes",
+     "kind": "work",
+     "x": 0.55,
+     "y": 0.56,
+     "latitude": 49.113,
+     "longitude": 6.172,
+     "about": "Romain's agency"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t107_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t107_me_1",
+       "at": "2027-11-09 16:50",
+       "place": "pl107_agence"
+      },
+      {
+       "id": "tp_t107_me_2",
+       "at": "2027-11-09 17:25",
+       "place": "pl107_home"
+      },
+      {
+       "id": "tp_t107_me_3",
+       "at": "2027-11-09 18:15",
+       "place": "pl107_home",
+       "note": "Location turned off"
+      },
+      {
+       "id": "tp_t107_me_4",
+       "at": "2027-11-09 20:10",
+       "place": "pl107_home",
+       "note": "Location turned back on"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p107_ecran",
+     "takenAt": "2027-11-09 17:58",
+     "source": "camera",
+     "scene": "laptop",
+     "caption": "A laptop, with a well-groomed young man on screen.",
+     "details": "The chair in front of the laptop is empty.",
+     "place": "Yanis's place",
+     "device": "iPhone 16"
+    },
+    {
+     "id": "p107_cathedrale",
+     "takenAt": "2027-11-09 18:58",
+     "source": "camera",
+     "scene": "street_night",
+     "caption": "A big square at night, a ladder against a wall.",
+     "details": "Taken at 18:58 with this iPhone, on Place d'Armes. A hand's giving a thumbs-up.",
+     "style": "night",
+     "place": "Place d'Armes",
+     "device": "iPhone 16"
+    },
+    {
+     "id": "p107_costume",
+     "takenAt": "2027-11-09 17:30",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Yanis in a shirt. And sweatpants.",
+     "details": "The camera only shows the top half.",
+     "style": "selfie",
+     "place": "Yanis's place",
+     "device": "iPhone 16"
+    },
+    {
+     "id": "p107_invitation",
+     "takenAt": "2027-11-09 09:05",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the meeting invitation.",
+     "details": "He's circled \"camera.\"",
+     "style": "screenshot",
+     "lines": [
+      "Team meeting",
+      "18:00 – 19:30",
+      "Camera: mandatory",
+      "Mic: muted, unless you have a question"
+     ],
+     "device": "iPhone 16"
+    },
+    {
+     "id": "p107_plan",
+     "takenAt": "2027-11-08 22:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A list in a notebook.",
+     "details": "The prices are made up.",
+     "style": "document",
+     "lines": [
+      "City Hall: 2 bedrooms, bright",
+      "Cathedral: high ceilings",
+      "Station: near public transport"
+     ],
+     "place": "Yanis's place",
+     "device": "iPhone 16"
+    },
+    {
+     "id": "p107_vue",
+     "takenAt": "2027-10-30 16:00",
+     "source": "camera",
+     "scene": "view",
+     "caption": "The Moselle on an autumn day.",
+     "details": "A photo for a listing. He's cropped out the crane.",
+     "device": "iPhone 16"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal107_reu",
+     "start": "2027-11-09 18:00",
+     "end": "2027-11-09 19:30",
+     "title": "Video meeting (camera!)",
+     "location": "My place"
+    },
+    {
+     "id": "cal107_visite",
+     "start": "2027-11-10 14:00",
+     "title": "Viewing, Rue des Jardins"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n107_boucle",
+     "title": "Video",
+     "createdAt": "2027-11-07 21:00",
+     "modifiedAt": "2027-11-09 17:45",
+     "body": "Nod every 40 seconds.\nTake a sip of water at 3:10.\nDo NOT sneeze."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml107_rapport",
+     "folder": "inbox",
+     "fromName": "VisioPlus",
+     "fromAddress": "rapport@visioplus.example",
+     "to": "yanis@clef-et-toit.example",
+     "at": "2027-11-09 19:32",
+     "subject": "Your meeting summary",
+     "body": "Participants: 9.\n\nYanis Kaddour's video quality: imported file, same 5 min sequence repeated 18 times.\n\nSpeaking time: 0 min."
+    },
+    {
+     "id": "ml107_loc",
+     "folder": "inbox",
+     "fromName": "Rent-It-All",
+     "fromAddress": "location@locatout.example",
+     "to": "yanis@clef-et-toit.example",
+     "at": "2027-11-09 12:20",
+     "subject": "Rental: van",
+     "body": "Van booked in the name of Milo Kaddour, from 18:00 to 20:00."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b107_1",
+     "at": "2027-11-07 20:30",
+     "kind": "search",
+     "text": "use a video instead of my camera"
+    },
+    {
+     "id": "b107_2",
+     "at": "2027-11-08 21:40",
+     "kind": "search",
+     "text": "cathedral price per square meter"
+    },
+    {
+     "id": "b107_3",
+     "at": "2027-11-09 21:10",
+     "kind": "search",
+     "text": "for sale sign prank fine"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv107_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Romain, Prestige Homes",
+     "body": "A gentleman wants to view the station. He's got all his paperwork.",
+     "level": "normal",
+     "conversation": "c107_romain",
+     "message": {
+      "id": "m_lv107_1",
+      "from": "rival107",
+      "at": "2027-11-10 09:01",
+      "text": "A gentleman wants to view the station. He's got all his paperwork."
+     },
+     "opens": "message:m_lv107_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_yanis",
+   "contact": "me",
+   "role": "Declarant — real estate agent",
+   "age": 30,
+   "address": "Metz",
+   "statement": "\"I was on a video meeting from 18:00 to 19:30, at home. Eight people saw me. Ask them.\"",
+   "verdict": "Eight people watched a five-minute movie, eighteen times in a row. Meanwhile, Yanis was putting the cathedral up for sale.",
+   "trap": "Eight honest witnesses, a camera on, a calendar entry. But they saw his picture, not him."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e107_rapport",
+   "title": "The same sequence, eighteen times",
+   "importance": "key",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "mail:ml107_rapport"
+   ],
+   "meaning": "The meeting summary mentions an imported file. It wasn't a camera."
+  },
+  {
+   "id": "e107_photo",
+   "title": "18:58, Place d'Armes",
+   "importance": "key",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "photoInfo:p107_cathedrale"
+   ],
+   "meaning": "Taken with his phone, mid-meeting, next to a ladder."
+  },
+  {
+   "id": "e107_boucle",
+   "title": "\"It plays on a loop\"",
+   "importance": "key",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "message:m107_echelle"
+   ],
+   "meaning": "He'd made his movie by noon. His brother was bringing the ladder."
+  },
+  {
+   "id": "e107_maman",
+   "title": "A sign in his arms",
+   "importance": "supporting",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "message:m107_rouge"
+   ],
+   "meaning": "You don't lie to your mother. Not at 18:52."
+  },
+  {
+   "id": "f107_agenda",
+   "title": "The meeting's in the calendar",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "calendar:cal107_reu"
+   ],
+   "meaning": "It did take place. Without him."
+  },
+  {
+   "id": "f107_concentre",
+   "title": "\"Very focused!\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yanis"
+   ],
+   "refs": [
+    "message:m107_concentre"
+   ],
+   "meaning": "He replies a minute after it ends. He didn't hear a word."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "His coworkers saw a picture. Read the automatic meeting summary, then look at that evening's photos.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_yanis",
+  "alibiHolds": false,
+  "headline": "Yanis wasn't at his screen.",
+  "summary": "His movie was, eighteen times over.",
+  "reveal": [
+   {
+    "at": "2027-11-09 12:12",
+    "text": "\"It plays on a loop\"",
+    "evidence": "e107_boucle"
+   },
+   {
+    "at": "2027-11-09 18:20",
+    "text": "Milo arrives with the ladder"
+   },
+   {
+    "at": "2027-11-09 18:52",
+    "text": "\"I've got a sign in my arms\"",
+    "evidence": "e107_maman"
+   },
+   {
+    "at": "2027-11-09 18:58",
+    "text": "Photo on Place d'Armes",
+    "evidence": "e107_photo"
+   },
+   {
+    "at": "2027-11-09 19:32",
+    "text": "The summary: same sequence, 18 times",
+    "evidence": "e107_rapport"
+   }
+  ],
+  "story": [
+   "A camera that's on proves only one thing: that a picture is on.",
+   "Yanis had thought of everything: nodding, drinking water. He hadn't thought the machine would be counting.",
+   "He put everything back. The cathedral received eleven offers. One of them was serious."
+  ]
+ }
+}

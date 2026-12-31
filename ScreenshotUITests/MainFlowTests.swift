@@ -858,7 +858,10 @@ final class MainFlowTests: XCTestCase {
         app.launch()
         wait(element("mode.search"), 20, "onglet Disparus")
         tap(element("mode.search"), "Disparus", expecting: element("search.express"))
-        tap(element("search.express"), "Alerte express", expecting: element("express.start"))
+        // The row starts under the tab bar on small screens, where a tap would open another tab.
+        let express = element("search.express")
+        for _ in 0..<8 where express.frame.maxY > app.frame.maxY * 0.82 { app.swipeUp(velocity: .slow) }
+        tap(express, "Alerte express", expecting: element("express.start"))
         sleep(1)
         snap("S10-express-regles")
         tap(element("express.start"), "Commencer", expecting: element("express.round"))
@@ -908,8 +911,8 @@ final class MainFlowTests: XCTestCase {
             for _ in 0..<12 where !element(id).isHittable { app.swipeUp(velocity: .slow) }
             snap(name)
         }
-        for _ in 0..<12 where !element("profile.settings").isHittable { app.swipeUp(velocity: .slow) }
-        tap(element("profile.settings"), "Paramètres", expecting: element("settings.reminders"))
+        for _ in 0..<12 where !element("menu.settings").isHittable { app.swipeUp(velocity: .slow) }
+        tap(element("menu.settings"), "Paramètres", expecting: element("settings.reminders"))
         snap("P10-parametres")
         for _ in 0..<8 where !element("settings.review").isHittable { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(element("settings.review").exists, "Le bouton pour noter le jeu")

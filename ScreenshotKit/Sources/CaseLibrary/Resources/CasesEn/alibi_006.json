@@ -1,0 +1,606 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_006",
+ "number": 106,
+ "mode": "alibi",
+ "title": "THE THIRD ROW",
+ "tagline": "His phone never left the house. Did he?",
+ "synopsis": [
+  "On Sunday, September 19, in Reims, between 16:00 and 17:30, Aimé Lantier's neighbor found his lawn mower at the bottom of his swimming pool.",
+  "Aimé, 72, has been complaining about that mower for six years. He says he was singing at the cathedral with his choir. But his phone was at home all day, ten meters from the pool.",
+  "Here it is."
+ ],
+ "objective": "Check Aimé's alibi: was he at the cathedral between 15:30 and 18:00?",
+ "opening": {
+  "message": "m106_paul_app"
+ },
+ "difficulty": 2,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2027-09-20 10:30",
+ "claim": {
+  "person": "me",
+  "statement": "\"I was singing at the cathedral, in the third row, from 15:30 to 18:00. I even missed a note.\"",
+  "place": "Reims Cathedral",
+  "from": "2027-09-19 15:30",
+  "to": "2027-09-19 18:00"
+ },
+ "minimalPath": [
+  "e106_photo",
+  "e106_sonne"
+ ],
+ "dossier": {
+  "city": "Reims",
+  "place": "Wisteria Lane",
+  "subject": "Aimé Lantier",
+  "subjectAge": 72,
+  "rating": 2,
+  "latitude": 49.238,
+  "longitude": 4.018,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_aime",
+   "label": "Aimé's phone",
+   "model": "Senior Clap 2",
+   "wallpaper": "shore",
+   "batteryPercent": 90,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Aimé Lantier",
+     "phone": "+33 6 91 62 03 72",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "aime.lantier@mailo.fr",
+     "birthday": "08/04/1955",
+     "isOwner": true
+    },
+    {
+     "id": "lucette106",
+     "name": "Lucette",
+     "phone": "+33 6 68 61 08 34",
+     "relation": "My wife",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "paul106",
+     "name": "Paul Drouet",
+     "phone": "+33 6 09 25 64 47",
+     "relation": "The neighbor. The mower",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "oriol106",
+     "name": "Mrs. Oriol, choir",
+     "phone": "+33 6 56 58 95 84",
+     "relation": "She conducts. She hears everything",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "petite106",
+     "name": "Louna",
+     "phone": "+33 6 37 89 29 96",
+     "relation": "My granddaughter",
+     "avatarHue": 0.1
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c106_lucette",
+     "participants": [
+      "lucette106"
+     ],
+     "messages": [
+      {
+       "id": "m106_lucette_01",
+       "from": "lucette106",
+       "at": "2027-09-19 12:30",
+       "text": "Don't forget your blue folder"
+      },
+      {
+       "id": "m106_sonne",
+       "from": "lucette106",
+       "at": "2027-09-19 15:12",
+       "text": "Aimé, your phone's ringing in the hallway. So you've left without it."
+      },
+      {
+       "id": "m106_lucette_03",
+       "from": "lucette106",
+       "at": "2027-09-19 15:13",
+       "text": "I'm texting the phone you don't have. Silly me"
+      },
+      {
+       "id": "m106_lucette_04",
+       "from": "me",
+       "at": "2027-09-19 18:40",
+       "text": "Was I good?"
+      },
+      {
+       "id": "m106_lucette_05",
+       "from": "lucette106",
+       "at": "2027-09-19 18:41",
+       "text": "You were loud"
+      }
+     ]
+    },
+    {
+     "id": "c106_paul",
+     "participants": [
+      "paul106"
+     ],
+     "messages": [
+      {
+       "id": "m106_paul_01",
+       "from": "paul106",
+       "at": "2027-09-12 08:05",
+       "text": "Yes I mow on Sundays. Yes at 8:00. Grass doesn't know what day it is"
+      },
+      {
+       "id": "m106_piscine",
+       "from": "me",
+       "at": "2027-09-12 08:10",
+       "text": "One Sunday, that machine of yours will end up in your pool, Paul."
+      },
+      {
+       "id": "m106_paul_03",
+       "from": "paul106",
+       "at": "2027-09-19 17:42",
+       "text": "IT'S IN THE POOL",
+       "unread": true
+      },
+      {
+       "id": "m106_paul_app",
+       "from": "paul106",
+       "at": "2027-09-20 09:05",
+       "text": "I know it was you. your phone was here all afternoon, the police saw it",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c106_chorale",
+     "participants": [
+      "oriol106"
+     ],
+     "title": "Linden Choir 🎶",
+     "messages": [
+      {
+       "id": "m106_chorale_01",
+       "from": "oriol106",
+       "at": "2027-09-18 18:00",
+       "text": "Tomorrow: arrive 15:15, cathedral, left-hand door. Tenors, breathe BEFORE"
+      },
+      {
+       "id": "m106_oriol",
+       "from": "oriol106",
+       "at": "2027-09-19 19:05",
+       "text": "Well done, everyone. Photo from 16:32. Mr. Lantier, your F was a G",
+       "photo": "p106_choeur"
+      },
+      {
+       "id": "m106_chorale_03",
+       "from": "me",
+       "at": "2027-09-19 19:20",
+       "text": "It was sincere"
+      }
+     ]
+    },
+    {
+     "id": "c106_louna",
+     "participants": [
+      "petite106"
+     ],
+     "messages": [
+      {
+       "id": "m106_louna_01",
+       "from": "petite106",
+       "at": "2027-09-19 20:10",
+       "text": "Grandpa you waved at me during the Hallelujah 😂"
+      },
+      {
+       "id": "m106_louna_02",
+       "from": "me",
+       "at": "2027-09-19 20:15",
+       "text": "There was a fly"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k106_5",
+     "contact": "paul106",
+     "direction": "incoming",
+     "at": "2027-09-12 08:12",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k106_4",
+     "contact": "petite106",
+     "direction": "incoming",
+     "at": "2027-09-18 19:00",
+     "durationSeconds": 340
+    },
+    {
+     "id": "k106_1",
+     "contact": "oriol106",
+     "direction": "missed",
+     "at": "2027-09-19 15:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k106_2",
+     "contact": "paul106",
+     "direction": "missed",
+     "at": "2027-09-19 17:44",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k106_3",
+     "contact": "paul106",
+     "direction": "missed",
+     "at": "2027-09-19 17:45",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl106_home",
+     "name": "Aimé and Lucette's place",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.7,
+     "latitude": 49.238,
+     "longitude": 4.018,
+     "about": "Where Aimé lives, next to the pool"
+    },
+    {
+     "id": "pl106_cath",
+     "name": "Reims Cathedral",
+     "kind": "district",
+     "x": 0.51,
+     "y": 0.12,
+     "latitude": 49.2538,
+     "longitude": 4.034,
+     "about": "Where the choir sang"
+    },
+    {
+     "id": "pl106_parc",
+     "name": "Champagne Park",
+     "kind": "park",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 49.233,
+     "longitude": 4.049,
+     "about": "Where Aimé walks in the morning"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t106_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t106_me_1",
+       "at": "2027-09-18 10:10",
+       "place": "pl106_parc"
+      },
+      {
+       "id": "tp_t106_me_2",
+       "at": "2027-09-19 09:00",
+       "place": "pl106_home"
+      },
+      {
+       "id": "tp_t106_me_3",
+       "at": "2027-09-19 15:10",
+       "place": "pl106_home"
+      },
+      {
+       "id": "tp_t106_me_4",
+       "at": "2027-09-19 16:40",
+       "place": "pl106_home"
+      },
+      {
+       "id": "tp_t106_me_5",
+       "at": "2027-09-19 18:35",
+       "place": "pl106_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p106_choeur",
+     "takenAt": "2027-09-19 16:32",
+     "source": "received",
+     "scene": "group",
+     "caption": "A choir with blue folders, under high vaults.",
+     "details": "Taken at 16:32. In the third row, a gentleman with a mustache is waving.",
+     "from": "oriol106",
+     "receivedAt": "2027-09-19 19:05",
+     "place": "Reims Cathedral",
+     "device": "Mrs. Oriol's iPad"
+    },
+    {
+     "id": "p106_tondeuse",
+     "takenAt": "2027-08-29 08:01",
+     "source": "camera",
+     "scene": "garden_stairs",
+     "caption": "A red lawn mower, seen through a window.",
+     "details": "There are forty-one photos like this one.",
+     "place": "Wisteria Lane",
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_pente",
+     "takenAt": "2027-09-05 11:00",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "A sloping garden, with a pool at the very bottom.",
+     "details": "A red ball's floating in the pool. It got there all by itself.",
+     "place": "Wisteria Lane",
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_partition",
+     "takenAt": "2027-09-16 15:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An annotated score.",
+     "details": "One word is underlined three times.",
+     "style": "document",
+     "lines": [
+      "Tenors, bar 32",
+      "F",
+      "(not G)"
+     ],
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_reglement",
+     "takenAt": "2027-09-10 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Rules posted on a gate.",
+     "details": "Aimé laminated it himself.",
+     "style": "document",
+     "lines": [
+      "SUNDAY = SILENCE",
+      "(birds are allowed)"
+     ],
+     "place": "Wisteria Lane",
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_doigt",
+     "takenAt": "2027-09-19 18:45",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "A finger, a bit of mustache.",
+     "details": "He was trying to find the flashlight.",
+     "style": "blurry",
+     "device": "Senior Clap 2"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal106_concert",
+     "start": "2027-09-19 15:30",
+     "end": "2027-09-19 18:00",
+     "title": "Concert, cathedral",
+     "location": "Reims Cathedral",
+     "notes": "Blue folder. F."
+    },
+    {
+     "id": "cal106_docteur",
+     "start": "2027-09-23 09:00",
+     "title": "Doctor, knees"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n106_tondeuse",
+     "title": "Mower: log",
+     "createdAt": "2021-06-06 08:03",
+     "modifiedAt": "2027-09-12 08:20",
+     "body": "304 Sundays.\nAverage time: 8:02.\nI'm not angry. I'm taking notes."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml106_paul",
+     "folder": "inbox",
+     "fromName": "Paul Drouet",
+     "fromAddress": "paul.drouet@mailo.fr",
+     "to": "aime.lantier@mailo.fr",
+     "at": "2027-09-06 09:00",
+     "subject": "Brake",
+     "body": "Mr. Lantier,\n\nIf you see me running after my mower, don't laugh. The brake's broken. I'm having it fixed in October."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b106_1",
+     "at": "2027-09-12 08:30",
+     "kind": "search",
+     "text": "law on mowing on sundays"
+    },
+    {
+     "id": "b106_2",
+     "at": "2027-09-17 21:00",
+     "kind": "search",
+     "text": "difference between f and g"
+    },
+    {
+     "id": "b106_3",
+     "at": "2027-09-19 21:00",
+     "kind": "search",
+     "text": "mower in pool who pays"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv106_1",
+     "afterSeconds": 50,
+     "kind": "message",
+     "app": "messages",
+     "title": "Lucette",
+     "body": "You've forgotten your phone again. The police have it. Oh, right.",
+     "level": "normal",
+     "conversation": "c106_lucette",
+     "message": {
+      "id": "m_lv106_1",
+      "from": "lucette106",
+      "at": "2027-09-20 10:30",
+      "text": "You've forgotten your phone again. The police have it. Oh, right."
+     },
+     "opens": "message:m_lv106_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_aime",
+   "contact": "me",
+   "role": "Declarant — neighbor, tenor",
+   "age": 72,
+   "address": "Reims",
+   "statement": "\"I was singing at the cathedral, in the third row, from 15:30 to 18:00. I even missed a note.\"",
+   "verdict": "His phone was at home, but he wasn't. At 16:32, he's in the concert photo, in the third row. As for the mower, its brake was broken, in a sloping garden.",
+   "trap": "The location doesn't lie: the phone never moved. But a phone isn't a person."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e106_photo",
+   "title": "The third row, at 16:32",
+   "importance": "key",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "photoInfo:p106_choeur"
+   ],
+   "meaning": "A gentleman with a mustache is waving. It's him, three kilometers from the pool."
+  },
+  {
+   "id": "e106_sonne",
+   "title": "A phone in the hallway",
+   "importance": "key",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "message:m106_sonne"
+   ],
+   "meaning": "At 15:12, his wife hears it ringing. He left without it."
+  },
+  {
+   "id": "e106_oriol",
+   "title": "\"Your F was a G\"",
+   "importance": "key",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "message:m106_oriol"
+   ],
+   "meaning": "The conductor heard him. Everyone heard him."
+  },
+  {
+   "id": "e106_frein",
+   "title": "The broken brake",
+   "importance": "supporting",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "mail:ml106_paul"
+   ],
+   "meaning": "A mower with no brake, a sloping garden, a pool at the bottom."
+  },
+  {
+   "id": "f106_position",
+   "title": "At home all day",
+   "importance": "falseLead",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "track:t106_me"
+   ],
+   "meaning": "That's the phone's day. Not Aimé's."
+  },
+  {
+   "id": "f106_piscine",
+   "title": "\"In your pool\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "message:m106_piscine"
+   ],
+   "meaning": "A threat, a week earlier. A funny coincidence."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what he claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "The phone stayed at home. Find out who heard it ring, and who took a photo of the concert.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_aime",
+  "alibiHolds": true,
+  "headline": "Aimé was singing. Out of tune, but singing.",
+  "summary": "He'd left his phone in the hallway.",
+  "reveal": [
+   {
+    "at": "2027-09-19 15:12",
+    "text": "Lucette hears the phone ringing in the hallway",
+    "evidence": "e106_sonne"
+   },
+   {
+    "at": "2027-09-19 16:32",
+    "text": "Aimé waves from the third row",
+    "evidence": "e106_photo"
+   },
+   {
+    "at": "2027-09-19 17:42",
+    "text": "Paul finds his mower in the water"
+   },
+   {
+    "at": "2027-09-19 19:05",
+    "text": "\"Your F was a G\"",
+    "evidence": "e106_oriol"
+   }
+  ],
+  "story": [
+   "We tend to think the phone is the person. Aimé's spent the afternoon next to the umbrellas.",
+   "The mower rolled down the slope all by itself. Its brake was waiting for October.",
+   "Aimé helped Paul fish it out. On Sunday, at 8:02, he was asleep."
+  ]
+ }
+}

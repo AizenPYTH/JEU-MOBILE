@@ -1,0 +1,607 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_009",
+ "number": 109,
+ "mode": "alibi",
+ "title": "MARÉE HAUTE",
+ "tagline": "Prisonnier d'une île, dit-il. La mer a un autre avis.",
+ "synopsis": [
+  "Samedi 11 septembre, sur la côte de Saint-Malo, entre 15h et 16h, le premier prix du concours de châteaux de sable a été piétiné. Une cathédrale. Trois jours de travail.",
+  "Gildas Morvan, 44 ans, quatre fois deuxième, avait dit que cette cathédrale « ne passerait pas le week-end ».",
+  "Il a un alibi solide : il était coincé sur l'îlot du Guet, entouré d'eau."
+ ],
+ "objective": "Vérifiez l'alibi de Gildas : était-il coincé sur l'îlot entre 14h et 17h ?",
+ "opening": {
+  "message": "m109_annick_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 330,
+ "challengeDurations": {
+  "investigator": 594,
+  "detective": 330,
+  "expert": 231
+ },
+ "phoneStartTime": "2027-09-12 10:00",
+ "claim": {
+  "person": "me",
+  "statement": "« De 14h à 17h, j'étais coincé sur l'îlot du Guet. Marée haute. On ne marche pas sur l'eau. »",
+  "place": "Îlot du Guet",
+  "from": "2027-09-11 14:00",
+  "to": "2027-09-11 17:00"
+ },
+ "minimalPath": [
+  "e109_marees",
+  "e109_gue"
+ ],
+ "dossier": {
+  "city": "Saint-Malo",
+  "place": "Plage du concours",
+  "subject": "Gildas Morvan",
+  "subjectAge": 44,
+  "rating": 4,
+  "latitude": 48.65,
+  "longitude": -2.03,
+  "category": "VÉRIFICATION D'ALIBI",
+  "subjectLabel": "DÉCLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_gildas",
+   "label": "Téléphone de Gildas",
+   "model": "Galaxy S22",
+   "wallpaper": "ice",
+   "batteryPercent": 57,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Gildas Morvan",
+     "phone": "+33 6 36 30 59 58",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "gildas.morvan@mailo.fr",
+     "birthday": "30/06/1983",
+     "isOwner": true
+    },
+    {
+     "id": "annick109",
+     "name": "Annick",
+     "phone": "+33 6 71 08 13 30",
+     "relation": "Ma femme, architecte",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "rivale109",
+     "name": "Maëline Prat",
+     "phone": "+33 6 65 64 39 73",
+     "relation": "Première. Encore",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "marees109",
+     "name": "Alerte Marées",
+     "phone": "+33 6 67 11 31 58",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "jury109",
+     "name": "Concours du Sable",
+     "phone": "+33 6 65 36 55 86",
+     "relation": "Le jury",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "fils109",
+     "name": "Titouan",
+     "phone": "+33 6 22 40 94 71",
+     "relation": "Mon fils",
+     "avatarHue": 0.75
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c109_annick",
+     "participants": [
+      "annick109"
+     ],
+     "messages": [
+      {
+       "id": "m109_annick_01",
+       "from": "annick109",
+       "at": "2027-09-11 13:10",
+       "text": "Tu vas où avec tes jumelles ?"
+      },
+      {
+       "id": "m109_annick_02",
+       "from": "me",
+       "at": "2027-09-11 13:12",
+       "text": "Sur l'îlot. J'ai besoin de calme"
+      },
+      {
+       "id": "m109_coince",
+       "from": "me",
+       "at": "2027-09-11 17:05",
+       "text": "Je suis resté coincé par la marée ! Trois heures ! J'arrive"
+      },
+      {
+       "id": "m109_sec",
+       "from": "annick109",
+       "at": "2027-09-11 17:06",
+       "text": "Tu as les pieds secs. Je te vois par la fenêtre."
+      },
+      {
+       "id": "m109_annick_app",
+       "from": "annick109",
+       "at": "2027-09-12 09:20",
+       "text": "gildas. regarde-moi. la cathédrale, c'est toi ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c109_maeline",
+     "participants": [
+      "rivale109"
+     ],
+     "messages": [
+      {
+       "id": "m109_maeline_01",
+       "from": "rivale109",
+       "at": "2027-09-10 19:00",
+       "text": "Belle tour. Dommage pour l'escalier 🙂"
+      },
+      {
+       "id": "m109_weekend",
+       "from": "me",
+       "at": "2027-09-10 19:20",
+       "text": "Votre cathédrale ne passera pas le week-end. C'est la mer qui décide."
+      },
+      {
+       "id": "m109_maeline_03",
+       "from": "rivale109",
+       "at": "2027-09-11 16:10",
+       "text": "QUI",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c109_marees",
+     "participants": [
+      "marees109"
+     ],
+     "messages": [
+      {
+       "id": "m109_marees",
+       "from": "marees109",
+       "at": "2027-09-11 07:00",
+       "text": "Îlot du Guet, samedi 11 : passage à pied OUVERT de 13h20 à 17h40. Marée basse à 15h30."
+      },
+      {
+       "id": "m109_marees_02",
+       "from": "marees109",
+       "at": "2027-09-12 07:00",
+       "text": "Îlot du Guet, dimanche 12 : passage à pied ouvert de 14h05 à 18h20."
+      }
+     ]
+    },
+    {
+     "id": "c109_jury",
+     "participants": [
+      "jury109"
+     ],
+     "messages": [
+      {
+       "id": "m109_jury_01",
+       "from": "jury109",
+       "at": "2027-09-10 18:30",
+       "text": "Résultats : 1re Maëline Prat, la Cathédrale. 2e Gildas Morvan, la Tour."
+      },
+      {
+       "id": "m109_jury_02",
+       "from": "jury109",
+       "at": "2027-09-10 18:31",
+       "text": "Bravo Gildas, quatrième deuxième place ! Un record"
+      }
+     ]
+    },
+    {
+     "id": "c109_titouan",
+     "participants": [
+      "fils109"
+     ],
+     "messages": [
+      {
+       "id": "m109_titouan_01",
+       "from": "fils109",
+       "at": "2027-09-11 15:45",
+       "text": "Papa c'est toi que je vois courir sur la plage avec des jumelles ?"
+      },
+      {
+       "id": "m109_non",
+       "from": "me",
+       "at": "2027-09-11 15:47",
+       "text": "Non"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k109_4",
+     "contact": "fils109",
+     "direction": "incoming",
+     "at": "2027-09-09 20:00",
+     "durationSeconds": 200
+    },
+    {
+     "id": "k109_2",
+     "contact": "jury109",
+     "direction": "incoming",
+     "at": "2027-09-10 18:33",
+     "durationSeconds": 120
+    },
+    {
+     "id": "k109_3",
+     "contact": "rivale109",
+     "direction": "missed",
+     "at": "2027-09-11 16:12",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k109_1",
+     "contact": "annick109",
+     "direction": "missed",
+     "at": "2027-09-11 16:20",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl109_home",
+     "name": "Chez Gildas et Annick",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 48.644,
+     "longitude": -2.015,
+     "about": "Une maison avec vue sur la plage"
+    },
+    {
+     "id": "pl109_ilot",
+     "name": "Îlot du Guet",
+     "kind": "park",
+     "x": 0.12,
+     "y": 0.34,
+     "latitude": 48.656,
+     "longitude": -2.042,
+     "about": "On y va à pied, à marée basse"
+    },
+    {
+     "id": "pl109_plage",
+     "name": "Plage du concours",
+     "kind": "district",
+     "x": 0.46,
+     "y": 0.61,
+     "latitude": 48.65,
+     "longitude": -2.03,
+     "about": "Où était la cathédrale"
+    },
+    {
+     "id": "pl109_phare",
+     "name": "Le vieux phare",
+     "kind": "district",
+     "x": 0.65,
+     "y": 0.12,
+     "latitude": 48.661,
+     "longitude": -2.023,
+     "about": "Fermé depuis longtemps"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t109_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t109_me_1",
+       "at": "2027-09-11 13:05",
+       "place": "pl109_home"
+      },
+      {
+       "id": "tp_t109_me_2",
+       "at": "2027-09-11 13:48",
+       "place": "pl109_ilot"
+      },
+      {
+       "id": "tp_t109_me_3",
+       "at": "2027-09-11 14:40",
+       "place": "pl109_ilot",
+       "note": "Téléphone éteint"
+      },
+      {
+       "id": "tp_t109_me_4",
+       "at": "2027-09-11 17:02",
+       "place": "pl109_home",
+       "note": "Téléphone rallumé"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p109_gue",
+     "takenAt": "2027-09-11 14:35",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Une longue plage de sable mouillé, avec des traces de pas.",
+     "details": "Prise à 14:35 depuis l'îlot. Il n'y a pas d'eau. Une dame passe avec une poussette.",
+     "place": "Îlot du Guet",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_tour",
+     "takenAt": "2027-09-10 17:00",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Une tour en sable, presque droite.",
+     "details": "Il l'a photographiée quatorze fois.",
+     "place": "Plage du concours",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_cathedrale",
+     "takenAt": "2027-09-10 17:05",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Une cathédrale en sable, magnifique.",
+     "details": "Il l'a photographiée une seule fois. En flou.",
+     "place": "Plage du concours",
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_horaires",
+     "takenAt": "2027-09-11 08:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : le tableau des marées.",
+     "details": "Il a lu la mauvaise ligne : dimanche dernier.",
+     "style": "screenshot",
+     "lines": [
+      "Dimanche 5 : haute mer 15h30",
+      "Samedi 11 : basse mer 15h30"
+     ],
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_medaille",
+     "takenAt": "2027-09-10 18:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une médaille en argent.",
+     "details": "Il en a trois autres dans un tiroir.",
+     "style": "document",
+     "lines": [
+      "CONCOURS DU SABLE",
+      "2e PRIX"
+     ],
+     "device": "Galaxy S22"
+    },
+    {
+     "id": "p109_plan",
+     "takenAt": "2027-09-08 21:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un plan de tour.",
+     "details": "L'écriture d'Annick : « l'escalier va tomber ».",
+     "style": "document",
+     "lines": [
+      "Hauteur : 1,90 m",
+      "Escalier : 44 marches",
+      "Sable : fin"
+     ],
+     "device": "Galaxy S22"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal109_remise",
+     "start": "2027-09-12 17:00",
+     "title": "Remise des prix",
+     "location": "Plage du concours",
+     "notes": "Sourire"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n109_discours",
+     "title": "Discours si je gagne",
+     "createdAt": "2027-09-10 23:00",
+     "modifiedAt": "2027-09-10 23:40",
+     "body": "(écrit en 2023, jamais lu)\nMerci. C'est la mer qui décide."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml109_sauveteurs",
+     "folder": "inbox",
+     "fromName": "Poste de secours",
+     "fromAddress": "plage@secours.example",
+     "to": "gildas.morvan@mailo.fr",
+     "at": "2027-09-11 18:30",
+     "subject": "Personne à secourir",
+     "body": "Monsieur,\n\nVous nous demandez une attestation. Nous n'avons secouru personne à l'îlot du Guet aujourd'hui : on y allait à pied."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b109_1",
+     "at": "2027-09-11 17:20",
+     "kind": "search",
+     "text": "combien de temps îlot du guet entouré d'eau"
+    },
+    {
+     "id": "b109_2",
+     "at": "2027-09-11 17:25",
+     "kind": "search",
+     "text": "attestation prisonnier marée modèle"
+    },
+    {
+     "id": "b109_3",
+     "at": "2027-09-11 21:00",
+     "kind": "search",
+     "text": "sable dans jumelles"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv109_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Titouan",
+     "body": "Papa. J'ai gardé la photo.",
+     "level": "normal",
+     "conversation": "c109_titouan",
+     "message": {
+      "id": "m_lv109_1",
+      "from": "fils109",
+      "at": "2027-09-12 10:01",
+      "text": "Papa. J'ai gardé la photo."
+     },
+     "opens": "message:m_lv109_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_gildas",
+   "contact": "me",
+   "role": "Déclarant — deuxième du concours",
+   "age": 44,
+   "address": "Saint-Malo",
+   "statement": "« De 14h à 17h, j'étais coincé sur l'îlot du Guet. Marée haute. On ne marche pas sur l'eau. »",
+   "verdict": "Entre 13h20 et 17h40, l'îlot n'était pas une île. On y allait à pied, avec une poussette. Gildas a confondu deux lignes du tableau des marées.",
+   "trap": "Il est vraiment allé sur l'îlot, et le téléphone le montre. Mais être quelque part et ne pas pouvoir en partir, ce n'est pas pareil."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e109_marees",
+   "title": "Passage ouvert",
+   "importance": "key",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m109_marees"
+   ],
+   "meaning": "De 13h20 à 17h40, on pouvait repartir à pied. Il a reçu l'alerte le matin."
+  },
+  {
+   "id": "e109_gue",
+   "title": "Une poussette sur le sable",
+   "importance": "key",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "photoInfo:p109_gue"
+   ],
+   "meaning": "Sa propre photo, à 14h35 : pas une goutte d'eau."
+  },
+  {
+   "id": "e109_secours",
+   "title": "Personne à secourir",
+   "importance": "key",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "mail:ml109_sauveteurs"
+   ],
+   "meaning": "Il a demandé une attestation. On lui a répondu gentiment."
+  },
+  {
+   "id": "e109_pieds",
+   "title": "Les pieds secs",
+   "importance": "supporting",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "message:m109_sec"
+   ],
+   "meaning": "Annick regarde par la fenêtre."
+  },
+  {
+   "id": "f109_position",
+   "title": "Bien sur l'îlot, à 13h48",
+   "importance": "falseLead",
+   "suspects": [
+    "s_gildas"
+   ],
+   "refs": [
+    "track:t109_me"
+   ],
+   "meaning": "Il y était. Puis il a éteint son téléphone, et il est revenu."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Commencez par vérifier les horaires.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Comparez les traces du téléphone avec ce qu'il affirme.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Il était bien sur l'îlot. La vraie question : pouvait-il en repartir ? Lisez l'alerte du matin.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_gildas",
+  "alibiHolds": false,
+  "headline": "Gildas n'était pas coincé.",
+  "summary": "La mer était partie. Lui aussi.",
+  "reveal": [
+   {
+    "at": "2027-09-11 07:00",
+    "text": "L'alerte : passage ouvert de 13h20 à 17h40",
+    "evidence": "e109_marees"
+   },
+   {
+    "at": "2027-09-11 13:48",
+    "text": "Il arrive sur l'îlot, à pied",
+    "evidence": "f109_position"
+   },
+   {
+    "at": "2027-09-11 14:35",
+    "text": "Il photographie le sable. Et une poussette",
+    "evidence": "e109_gue"
+   },
+   {
+    "at": "2027-09-11 14:40",
+    "text": "Il éteint son téléphone"
+   },
+   {
+    "at": "2027-09-11 17:06",
+    "text": "« Tu as les pieds secs »",
+    "evidence": "e109_pieds"
+   }
+  ],
+  "story": [
+   "Quatre fois deuxième. Il voulait seulement la regarder de près. Puis il a reculé, et il a trébuché sur la nef.",
+   "Après, il a eu honte. Il a inventé une mer.",
+   "Dimanche, à la remise des prix, Maëline lui a tendu un seau. Ils ont reconstruit la cathédrale. Avec un escalier."
+  ]
+ }
+}

@@ -35,7 +35,14 @@
       "case_021": "This picture comes from the small phone of an amateur astronomer of 68 in Collioure, on the Mediterranean, in August: bright hard light, slightly crooked shots.",
       "case_022": "This picture comes from the tablet of a woman of 88 in Fribourg, Switzerland (Swiss houses, not France): tilted, too close, a bit blurry, soft light.",
       "case_023": "This picture comes from the phone of a night-time radio host in Clermont-Ferrand, among the volcanoes of Auvergne, November: dim lamps, fog, warm interiors.",
-      "case_024": "This picture comes from the old phone of a police commander of 58 in Paris, late December: slightly crooked, underexposed shots, office lamps."
+      "case_024": "This picture comes from the old phone of a police commander of 58 in Paris, late December: slightly crooked, underexposed shots, office lamps.",
+      "alibi_004": "This picture comes from the phone of a playful woman of 27 in Toulouse.",
+      "alibi_005": "This picture comes from the phone of a delivery driver of 33 in Limoges.",
+      "alibi_006": "This picture comes from the simple senior phone of a man of 72 in Reims.",
+      "alibi_007": "This picture comes from the phone of a real estate agent of 30 in Metz.",
+      "alibi_008": "This picture comes from the phone of a paramedic of 38 in Brest, Brittany.",
+      "alibi_009": "This picture comes from the phone of a man of 44 in Saint-Malo, Brittany, September.",
+      "alibi_010": "This picture comes from the phone of a mail carrier of 36 in Dijon."
     }
   },
   "images": [
@@ -2453,7 +2460,7 @@
       "id": "portrait_zach16",
       "kind": "portrait",
       "format": "id",
-      "prompt": "A Québécois man of 23, thin, longish blond hair under a green beanie, faint beard, guilty shy smile. In a family kitchen. Grey hooded sweatshirt.",
+      "prompt": "A Québécois man of 23, thin, longish blond hair under a green beanie, faint beard, guilty shy smile. In a family dining room. Grey hooded sweatshirt.",
       "take": 1,
       "face": [
         180,
@@ -2523,7 +2530,7 @@
       "kind": "photo",
       "format": "landscape",
       "prompt": "The person on the reference picture appears in this new photo, same face. A living room on Christmas morning covered in wrapping paper, a very small woman of 58 with short salt-and-pepper hair holding a greeting card at arm's length in order to read it, a decorated tree behind. Set in Montréal, Québec, in winter, not in France.",
-      "take": 1,
+      "take": 2,
       "ref": "portrait_me"
     },
     {
@@ -2645,10 +2652,10 @@
     {
       "case": "case_017",
       "number": "017",
-      "id": "p17_camera",
+      "id": "p17_ciel",
       "kind": "photo",
       "format": "landscape",
-      "prompt": "Close view of a tiny black camera hidden inside a metal stage-lighting box, among cables and dust, its lens poking out through a hole, a small blank label stuck on it, lit by a flashlight.",
+      "prompt": "Pink sunset over the tiled roofs of Nancy, a magpie on a TV aerial.",
       "take": 1
     },
     {
@@ -2667,7 +2674,7 @@
       "kind": "photo",
       "format": "landscape",
       "prompt": "The person on the reference picture appears in this new photo, same face. Mirror photo: a woman of 34 with a short dark brown pixie haircut in front of a dressing-room mirror with light bulbs, holding a bright red wig in one hand and her phone in the other; two identical emerald green sequinned dresses hang behind her.",
-      "take": 1,
+      "take": 2,
       "ref": "portrait_me"
     },
     {
@@ -2676,7 +2683,7 @@
       "id": "p17_mamie",
       "kind": "photo",
       "format": "landscape",
-      "prompt": "A laughing old woman of 86 wearing a black magician's cape in a small kitchen, cutting a cake in two with a large bread knife.",
+      "prompt": "A laughing old woman of 86 wearing a black magician's cape in a small dining room, cutting a cake in two with a large bread knife.",
       "take": 1
     },
     {
@@ -2909,7 +2916,7 @@
       "id": "p19_karaoke",
       "kind": "photo",
       "format": "landscape",
-      "prompt": "The person on the reference picture appears in this new photo, same face. A family living room at night: a young man of 20 with curly dark hair on his knees singing into a microphone with a sparkly scarf around his neck, relatives laughing, an oven clock glowing in the open kitchen behind.",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A family living room at night: a young man of 20 with curly dark hair on his knees singing into a microphone with a sparkly scarf around his neck, relatives laughing, an oven clock glowing in the open dining room behind.",
       "take": 1,
       "ref": "portrait_kilian19"
     },
@@ -3118,7 +3125,7 @@
       "kind": "photo",
       "format": "portrait",
       "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of a woman of 52 with thin red glasses wearing a tight mandatory yellow swimming cap by a pool, looking as if she wanted to complain about the rules.",
-      "take": 1,
+      "take": 2,
       "ref": "portrait_me"
     },
     {
@@ -3299,7 +3306,7 @@
       "kind": "photo",
       "format": "portrait",
       "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of a man of 68 with a big untidy white beard and a straw hat, an enormous smile, a white envelope sticking out of his shirt pocket, old windmill stones behind.",
-      "take": 1,
+      "take": 2,
       "ref": "portrait_me"
     },
     {
@@ -3559,8 +3566,8 @@
       "id": "p23_studio",
       "kind": "photo",
       "format": "landscape",
-      "prompt": "The person on the reference picture appears in this new photo, same face. A radio studio at night: a big microphone, a glowing red lamp, a chipped mug, and behind the control-room glass a man with headphones and a long sad face giving a thumbs-up without smiling.",
-      "take": 1,
+      "prompt": "The person on the reference picture appears in this new photo, same face. One single scene. A small radio studio at night seen from the empty host's chair: a big microphone, a glowing red lamp and a cup in the foreground. Far behind, on the other side of the control room window, the man of the reference picture, small in the frame, gives a thumbs-up without smiling. Nobody else, not a selfie. ",
+      "take": 2,
       "ref": "portrait_gaetan23"
     },
     {
@@ -3578,8 +3585,8 @@
       "id": "p23_brume",
       "kind": "photo",
       "format": "landscape",
-      "prompt": "A country road in thick fog at dawn in Auvergne, the vague rounded shape of a volcano behind.",
-      "take": 1
+      "prompt": "One single scene, no studio, no split picture: a country road in thick fog at dawn in Auvergne, wet grass, the vague rounded shape of a volcano behind.",
+      "take": 2
     },
     {
       "case": "case_023",
@@ -3727,6 +3734,353 @@
       "format": "landscape",
       "prompt": "A failed photo: the very blurry ear and grey temple of a man filling most of the frame, a chocolate Yule log just visible behind.",
       "take": 1
+    },
+    {
+      "case": "alibi_004",
+      "number": "104",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 27, garden store employee, short curly dark hair, round cheeks, bright hazel eyes, a fake-innocent smile, a tiny smear of candy-pink paint in her hair. In a flat with plants. Denim dungarees over a striped T-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_004",
+      "number": "104",
+      "id": "p104_scene1",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A rock concert seen from the crowd: a band on a smoky stage, the drummer wearing a funny furry marmot-shaped hat, blue and orange lights.",
+      "take": 1
+    },
+    {
+      "case": "alibi_004",
+      "number": "104",
+      "id": "p104_scene2",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A concert crowd with raised arms seen from the middle, strong blue stage lights, slightly blurry.",
+      "take": 1
+    },
+    {
+      "case": "alibi_004",
+      "number": "104",
+      "id": "p104_chat",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A white cat lying on a radiator below a window.",
+      "take": 1
+    },
+    {
+      "case": "alibi_004",
+      "number": "104",
+      "id": "p104_biblio",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Cardboard boxes full of books piled on a pavement outside a small closed neighbourhood library, a blank sheet of paper on its door.",
+      "take": 1
+    },
+    {
+      "case": "alibi_005",
+      "number": "105",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 33, delivery driver, tall, tousled light brown hair under a plain navy cap, big honest eyes, stubble, desperate smile. In front of a white van. Navy work polo shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_005",
+      "number": "105",
+      "id": "p105_panneau",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The control panel of an old lift, metal buttons, one red alarm light on, dim light, a ficus leaf poking into the picture from the left.",
+      "take": 1
+    },
+    {
+      "case": "alibi_005",
+      "number": "105",
+      "id": "p105_ficus",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A man of 33 sitting on the floor of a small metal lift cabin with his back against the wall, looking tired, next to a two-metre potted ficus tree wearing a plain navy cap on top.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "alibi_005",
+      "number": "105",
+      "id": "p105_leon",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A little boy of 5 dressed as a carrot in an orange costume with a green leafy hat, standing proudly in a living room.",
+      "take": 1
+    },
+    {
+      "case": "alibi_005",
+      "number": "105",
+      "id": "p105_pots",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Three broken terracotta flower pots in a cardboard box without any padding, on a florist's floor among leaves.",
+      "take": 1
+    },
+    {
+      "case": "alibi_006",
+      "number": "106",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 72, amateur tenor, big grey moustache, round red cheeks, thin white hair, proud innocent look. In a garden. Navy blazer with a blue folder under his arm.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_006",
+      "number": "106",
+      "id": "p106_choeur",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A large amateur choir of older people singing under the high vaults of a gothic cathedral, each holding a blue folder; in the third row a man with a big grey moustache waves at the camera with a grin.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "alibi_006",
+      "number": "106",
+      "id": "p106_tondeuse",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A red petrol lawn mower on a neat lawn seen through a window with a lace curtain, early morning.",
+      "take": 1
+    },
+    {
+      "case": "alibi_006",
+      "number": "106",
+      "id": "p106_pente",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A steep sloping suburban lawn with a small swimming pool at the very bottom, a red ball floating in the pool.",
+      "take": 1
+    },
+    {
+      "case": "alibi_006",
+      "number": "106",
+      "id": "p106_doigt",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An accidental photo: a big blurry finger over the lens, a bit of grey moustache at the top.",
+      "take": 1
+    },
+    {
+      "case": "alibi_007",
+      "number": "107",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 30 of Algerian descent, real estate agent, perfectly styled short black hair, trimmed beard, dazzling smile, dark eyes. In a bright flat. White shirt and slim grey tie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_007",
+      "number": "107",
+      "id": "p107_ecran",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A laptop open on a desk showing a video of a smart young man in a white shirt; the desk chair in front of the laptop is clearly empty; living room at dusk.",
+      "take": 1
+    },
+    {
+      "case": "alibi_007",
+      "number": "107",
+      "id": "p107_cathedrale",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A large stone square at night in front of a gothic cathedral, a ladder leaning against a wall, and in the foreground a man's hand giving a thumbs-up.",
+      "take": 1
+    },
+    {
+      "case": "alibi_007",
+      "number": "107",
+      "id": "p107_costume",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The person on the reference picture appears in this new photo, same face. Mirror selfie of a young man of 30 with styled black hair and a trimmed beard, wearing a smart white shirt and tie with baggy grey sweatpants and slippers.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "alibi_007",
+      "number": "107",
+      "id": "p107_vue",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The Moselle river in Metz on a sunny autumn day, golden trees and an old church on an island.",
+      "take": 1
+    },
+    {
+      "case": "alibi_008",
+      "number": "108",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 38 with a North African mother and a Breton father, paramedic, dark curly hair tied back, green eyes, freckles, tired bright smile. In an ambulance bay at night. White and blue paramedic jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_008",
+      "number": "108",
+      "id": "p108_mamie",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A tiny 91-year-old lady in a hospital bed at night giving a cheerful thumbs-up, a round clock and a blank poster on the wall, dim light.",
+      "take": 1
+    },
+    {
+      "case": "alibi_008",
+      "number": "108",
+      "id": "p108_vedette",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A small orange harbour launch moored at a pontoon, a woman of 38 with dark curly hair at the wheel pretending to gaze at the horizon.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "alibi_008",
+      "number": "108",
+      "id": "p108_cles",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A bunch of old keys with a cork float on a wooden table, one empty ring.",
+      "take": 1
+    },
+    {
+      "case": "alibi_008",
+      "number": "108",
+      "id": "p108_mer",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The bay of Brest at sunset, calm sea, cranes far away.",
+      "take": 1
+    },
+    {
+      "case": "alibi_009",
+      "number": "109",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 44, sandcastle builder, sunburnt nose, messy sandy hair, stubborn chin, guilty blue eyes, binoculars around his neck. On a beach. Navy striped sailor shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_009",
+      "number": "109",
+      "id": "p109_gue",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A very wide stretch of wet sand at low tide between a small rocky islet and a beach far away, many footprints, a woman walking with a pushchair, no water at all.",
+      "take": 1
+    },
+    {
+      "case": "alibi_009",
+      "number": "109",
+      "id": "p109_tour",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A tall sandcastle tower on a beach, slightly leaning, with a long spiral staircase, a red bucket beside it.",
+      "take": 1
+    },
+    {
+      "case": "alibi_009",
+      "number": "109",
+      "id": "p109_cathedrale",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A magnificent, very detailed gothic cathedral made of sand on a beach, slightly out of focus.",
+      "take": 1
+    },
+    {
+      "case": "alibi_010",
+      "number": "110",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 36, mail carrier, short dark blond hair, big nose, gentle brown eyes with happy tears, two-day stubble. In a hospital corridor. Pale blue shirt, wristwatch.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "alibi_010",
+      "number": "110",
+      "id": "p110_bebe",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A newborn baby with a small yellow knitted hat asleep in a hospital cot; behind, out of focus, a very pale man in a green hospital gown sitting on the floor against the wall.",
+      "take": 1
+    },
+    {
+      "case": "alibi_010",
+      "number": "110",
+      "id": "p110_freres",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. Identical twin brothers of 36, exactly the same face, laughing side by side behind a birthday cake at a garden table, wearing different shirts, one blue and one green.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "alibi_010",
+      "number": "110",
+      "id": "p110_velo",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A yellow postal bicycle with full mail bags standing in an old street of Dijon in the morning.",
+      "take": 1
+    },
+    {
+      "case": "alibi_010",
+      "number": "110",
+      "id": "p110_montre",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of a man of 36 with a plain bicycle helmet, smiling, his left forearm raised with a wristwatch.",
+      "take": 1,
+      "ref": "portrait_me"
     }
   ]
 }

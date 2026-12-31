@@ -1,0 +1,700 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_004",
+ "number": 104,
+ "mode": "alibi",
+ "title": "THE CONCERT",
+ "tagline": "Three photos of the stage, one ticket, and some pink paint.",
+ "synopsis": [
+  "On Friday, October 15, in Toulouse, between 21:00 and 22:30, someone painted the statue of the former mayor pink, on Linden Square. From his socks to his mustache.",
+  "Jade Ferrand, 27, had promised to do it online. She swears she was at the Electric Marmots concert, across town. She even has photos.",
+  "Her phone's on your desk."
+ ],
+ "objective": "Check Jade's alibi: was she at the concert between 20:30 and 23:00?",
+ "opening": {
+  "message": "m104_ines_app"
+ },
+ "difficulty": 2,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2027-10-16 11:00",
+ "claim": {
+  "person": "me",
+  "statement": "\"I was at the Marmots concert, from 20:30 to 23:00. I've got photos, look.\"",
+  "place": "Grand Canal Hall, Toulouse",
+  "from": "2027-10-15 20:30",
+  "to": "2027-10-15 23:00"
+ },
+ "minimalPath": [
+  "e104_revente",
+  "e104_recues"
+ ],
+ "dossier": {
+  "city": "Toulouse",
+  "place": "Linden Square",
+  "subject": "Jade Ferrand",
+  "subjectAge": 27,
+  "rating": 2,
+  "latitude": 43.6045,
+  "longitude": 1.444,
+  "category": "ALIBI CHECK",
+  "subjectLabel": "DECLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_jade",
+   "label": "Jade's phone",
+   "model": "iPhone 13",
+   "wallpaper": "gold",
+   "batteryPercent": 38,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Jade Ferrand",
+     "phone": "+33 6 03 26 94 30",
+     "relation": "Me",
+     "avatarHue": 0.95,
+     "email": "jade.ferrand@mailo.fr",
+     "birthday": "03/05/2000",
+     "isOwner": true
+    },
+    {
+     "id": "ines104",
+     "name": "Inès Roca",
+     "phone": "+33 6 51 43 01 92",
+     "relation": "Best friend",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "theo104",
+     "name": "Loris",
+     "phone": "+33 6 17 03 22 14",
+     "relation": "Roommate",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "papa104",
+     "name": "Dad",
+     "phone": "+33 6 19 16 10 84",
+     "relation": "My father, a fan of the mayor",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "boulot104",
+     "name": "Magali, work",
+     "phone": "+33 6 97 43 48 83",
+     "relation": "Team leader",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "acheteur104",
+     "name": "Ticket buyer",
+     "phone": "+33 6 08 26 75 33",
+     "relation": "",
+     "avatarHue": 0.4
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c104_ines",
+     "participants": [
+      "ines104"
+     ],
+     "messages": [
+      {
+       "id": "m104_ines_01",
+       "from": "ines104",
+       "at": "2027-10-12 19:00",
+       "text": "3 days to go!!! I've got the shoes that don't hurt"
+      },
+      {
+       "id": "m104_ines_02",
+       "from": "me",
+       "at": "2027-10-12 19:05",
+       "text": "I've got the ones that hurt but sparkle"
+      },
+      {
+       "id": "m104_malade",
+       "from": "me",
+       "at": "2027-10-15 18:20",
+       "text": "I'm gutted, I've got a fever. Go without me. Take loads of photos"
+      },
+      {
+       "id": "m104_ines_04",
+       "from": "ines104",
+       "at": "2027-10-15 18:24",
+       "text": "Nooo. OK. Drink some tea"
+      },
+      {
+       "id": "m104_ines_05",
+       "from": "ines104",
+       "at": "2027-10-15 21:12",
+       "text": "THE DRUMMER IS WEARING A MARMOT HAT",
+       "photo": "p104_scene1"
+      },
+      {
+       "id": "m104_ines_06",
+       "from": "ines104",
+       "at": "2027-10-15 21:40",
+       "text": "I hope you're asleep",
+       "photo": "p104_scene2"
+      },
+      {
+       "id": "m104_ines_app",
+       "from": "ines104",
+       "at": "2027-10-16 10:20",
+       "text": "why are the police asking me if I was with you?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c104_loris",
+     "participants": [
+      "theo104"
+     ],
+     "messages": [
+      {
+       "id": "m104_loris_01",
+       "from": "theo104",
+       "at": "2027-10-14 20:00",
+       "text": "Why is there paint in the bathtub"
+      },
+      {
+       "id": "m104_deco",
+       "from": "me",
+       "at": "2027-10-14 20:03",
+       "text": "It's for a decorating project"
+      },
+      {
+       "id": "m104_rose",
+       "from": "theo104",
+       "at": "2027-10-15 23:05",
+       "text": "You've got pink in your hair"
+      },
+      {
+       "id": "m104_loris_04",
+       "from": "me",
+       "at": "2027-10-15 23:06",
+       "text": "It's in fashion"
+      },
+      {
+       "id": "m104_loris_05",
+       "from": "theo104",
+       "at": "2027-10-16 09:10",
+       "text": "We're out of coffee"
+      }
+     ]
+    },
+    {
+     "id": "c104_papa",
+     "participants": [
+      "papa104"
+     ],
+     "messages": [
+      {
+       "id": "m104_papa_01",
+       "from": "papa104",
+       "at": "2027-10-03 12:00",
+       "text": "They've put spotlights on the statue. Magnificent"
+      },
+      {
+       "id": "m104_papa_02",
+       "from": "me",
+       "at": "2027-10-03 12:30",
+       "text": "He closed down my library, Dad."
+      },
+      {
+       "id": "m104_papa_03",
+       "from": "papa104",
+       "at": "2027-10-03 12:31",
+       "text": "He had a fine mustache"
+      },
+      {
+       "id": "m104_papa_04",
+       "from": "papa104",
+       "at": "2027-10-16 08:30",
+       "text": "WHO DID THIS",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c104_magali",
+     "participants": [
+      "boulot104"
+     ],
+     "messages": [
+      {
+       "id": "m104_magali_01",
+       "from": "boulot104",
+       "at": "2027-10-14 09:00",
+       "text": "Can you open up on Saturday?"
+      },
+      {
+       "id": "m104_magali_02",
+       "from": "me",
+       "at": "2027-10-14 09:10",
+       "text": "Yes but not too early"
+      },
+      {
+       "id": "m104_magali_03",
+       "from": "boulot104",
+       "at": "2027-10-15 12:00",
+       "text": "Enjoy the concert!"
+      }
+     ]
+    },
+    {
+     "id": "c104_billet",
+     "participants": [
+      "acheteur104"
+     ],
+     "messages": [
+      {
+       "id": "m104_achat",
+       "from": "acheteur104",
+       "at": "2027-10-15 18:05",
+       "text": "Hi, is the ticket for tonight still available?"
+      },
+      {
+       "id": "m104_billet_02",
+       "from": "me",
+       "at": "2027-10-15 18:06",
+       "text": "Yes, I'll send it through the app"
+      },
+      {
+       "id": "m104_billet_03",
+       "from": "acheteur104",
+       "at": "2027-10-15 18:15",
+       "text": "Got it, thanks! My daughter's crying with joy"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k104_4",
+     "contact": "boulot104",
+     "direction": "incoming",
+     "at": "2027-10-14 09:02",
+     "durationSeconds": 80
+    },
+    {
+     "id": "k104_1",
+     "contact": "ines104",
+     "direction": "outgoing",
+     "at": "2027-10-15 18:19",
+     "durationSeconds": 65
+    },
+    {
+     "id": "k104_2",
+     "contact": "papa104",
+     "direction": "missed",
+     "at": "2027-10-16 08:35",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k104_3",
+     "contact": "papa104",
+     "direction": "missed",
+     "at": "2027-10-16 08:40",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k104_5",
+     "contact": "ines104",
+     "direction": "missed",
+     "at": "2027-10-16 10:22",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl104_home",
+     "name": "Jade's place",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.51,
+     "latitude": 43.612,
+     "longitude": 1.452,
+     "about": "Where Jade lives"
+    },
+    {
+     "id": "pl104_salle",
+     "name": "Grand Canal Hall",
+     "kind": "bar",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 43.626,
+     "longitude": 1.409,
+     "about": "Where the concert took place"
+    },
+    {
+     "id": "pl104_statue",
+     "name": "Linden Square",
+     "kind": "district",
+     "x": 0.74,
+     "y": 0.73,
+     "latitude": 43.6045,
+     "longitude": 1.444,
+     "about": "Where the statue is"
+    },
+    {
+     "id": "pl104_travail",
+     "name": "Pont-Neuf Garden Store",
+     "kind": "work",
+     "x": 0.65,
+     "y": 0.88,
+     "latitude": 43.599,
+     "longitude": 1.439,
+     "about": "Where Jade works"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t104_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t104_me_1",
+       "at": "2027-10-15 17:40",
+       "place": "pl104_travail"
+      },
+      {
+       "id": "tp_t104_me_2",
+       "at": "2027-10-15 18:30",
+       "place": "pl104_home"
+      },
+      {
+       "id": "tp_t104_me_3",
+       "at": "2027-10-15 20:48",
+       "place": "pl104_home",
+       "note": "Airplane mode on"
+      },
+      {
+       "id": "tp_t104_me_4",
+       "at": "2027-10-15 23:02",
+       "place": "pl104_home",
+       "note": "Airplane mode off"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p104_scene1",
+     "takenAt": "2027-10-15 21:10",
+     "source": "received",
+     "scene": "stage",
+     "caption": "A band on stage, in the smoke. The drummer's hidden behind his cymbals.",
+     "details": "Taken at 21:10 with a Pixel 8. Received from Inès at 21:12.",
+     "from": "ines104",
+     "receivedAt": "2027-10-15 21:12",
+     "style": "night",
+     "place": "Grand Canal Hall",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p104_scene2",
+     "takenAt": "2027-10-15 21:38",
+     "source": "received",
+     "scene": "party",
+     "caption": "Raised arms, blue lights.",
+     "details": "Taken at 21:38 with a Pixel 8. Received from Inès at 21:40.",
+     "from": "ines104",
+     "receivedAt": "2027-10-15 21:40",
+     "style": "night",
+     "place": "Grand Canal Hall",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p104_billet",
+     "takenAt": "2027-10-01 09:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a concert ticket.",
+     "details": "Saved on the day of purchase.",
+     "style": "screenshot",
+     "lines": [
+      "THE ELECTRIC MARMOTS",
+      "Friday, October 15, 20:30",
+      "1 standing ticket"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p104_ticket",
+     "takenAt": "2027-10-13 17:30",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A store receipt.",
+     "details": "Paid with the staff discount.",
+     "style": "document",
+     "lines": [
+      "Washable paint, candy pink, 5 L — 24.90",
+      "Wide brush (×2) — 9.80",
+      "Stepladder (rental) — 6.00"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p104_chat",
+     "takenAt": "2027-10-10 11:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A white cat on a radiator.",
+     "details": "He's still white.",
+     "place": "Jade's place",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p104_biblio",
+     "takenAt": "2027-09-20 15:00",
+     "source": "camera",
+     "scene": "books",
+     "caption": "Boxes of books on a sidewalk.",
+     "details": "A sign: \"Closed for good.\"",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p104_liste",
+     "takenAt": "2027-10-13 08:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A list on a fridge.",
+     "details": "Round handwriting, a crossed-out heart.",
+     "style": "document",
+     "lines": [
+      "Cat litter",
+      "Shampoo",
+      "Stepladder??"
+     ],
+     "device": "iPhone 13"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal104_concert",
+     "start": "2027-10-15 20:30",
+     "end": "2027-10-15 23:00",
+     "title": "CONCERT 🎸",
+     "location": "Grand Canal Hall"
+    },
+    {
+     "id": "cal104_boulot",
+     "start": "2027-10-16 14:00",
+     "title": "Open the garden store"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n104_plan",
+     "title": "Decorating",
+     "createdAt": "2027-10-13 22:00",
+     "modifiedAt": "2027-10-14 23:00",
+     "body": "WASHABLE paint (I'm not a monster).\nWait for the spotlights to go off: 21:15.\nStart with the mustache."
+    },
+    {
+     "id": "n104_livres",
+     "title": "Books to save",
+     "createdAt": "2027-09-20 16:00",
+     "modifiedAt": "2027-09-20 16:10",
+     "body": "14 boxes at Inès's.\n9 at mine.\nThe rest: recycled."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml104_revente",
+     "folder": "inbox",
+     "fromName": "Tickets Between Us",
+     "fromAddress": "info@billets-entre-nous.example",
+     "to": "jade.ferrand@mailo.fr",
+     "at": "2027-10-15 18:12",
+     "subject": "Your ticket has been sold",
+     "body": "Good news! Your ticket for \"The Electric Marmots, October 15\" has sold for €38.\n\nThe old entry code no longer works."
+    },
+    {
+     "id": "ml104_mairie",
+     "folder": "inbox",
+     "fromName": "Toulouse City Hall",
+     "fromAddress": "culture@mairie.example",
+     "to": "jade.ferrand@mailo.fr",
+     "at": "2027-09-02 10:00",
+     "subject": "Linden Library",
+     "body": "We have received your petition (1,204 signatures). It has been filed."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b104_1",
+     "at": "2027-10-13 21:30",
+     "kind": "search",
+     "text": "washable paint bronze statue damage?"
+    },
+    {
+     "id": "b104_2",
+     "at": "2027-10-15 23:20",
+     "kind": "search",
+     "text": "remove paint from hair"
+    },
+    {
+     "id": "b104_3",
+     "at": "2027-10-16 08:50",
+     "kind": "search",
+     "text": "fine for washable paint"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv104_1",
+     "afterSeconds": 55,
+     "kind": "message",
+     "app": "messages",
+     "title": "Loris",
+     "body": "The cat's pink.",
+     "level": "normal",
+     "conversation": "c104_loris",
+     "message": {
+      "id": "m_lv104_1",
+      "from": "theo104",
+      "at": "2027-10-16 11:00",
+      "text": "The cat's pink."
+     },
+     "opens": "message:m_lv104_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_jade",
+   "contact": "me",
+   "role": "Declarant — former librarian",
+   "age": 27,
+   "address": "Bonnefoy, Toulouse",
+   "statement": "\"I was at the Marmots concert, from 20:30 to 23:00. I've got photos, look.\"",
+   "verdict": "Jade never set foot in the concert. She sold her ticket at 18:12. The photos of the stage came from Inès's phone. Meanwhile, she was painting a mustache.",
+   "trap": "There's a ticket, a calendar entry, and two photos of the stage in her gallery. But a photo on a phone wasn't always taken by that phone."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e104_revente",
+   "title": "The ticket was sold",
+   "importance": "key",
+   "suspects": [
+    "s_jade"
+   ],
+   "refs": [
+    "mail:ml104_revente"
+   ],
+   "meaning": "By 18:12, her ticket no longer works. She couldn't get in."
+  },
+  {
+   "id": "e104_recues",
+   "title": "Taken by Inès",
+   "importance": "key",
+   "suspects": [
+    "s_jade"
+   ],
+   "refs": [
+    "photoInfo:p104_scene1",
+    "photoInfo:p104_scene2"
+   ],
+   "anyOf": true,
+   "meaning": "The concert photos come from another phone, and were received."
+  },
+  {
+   "id": "e104_malade",
+   "title": "\"Go without me\"",
+   "importance": "key",
+   "suspects": [
+    "s_jade"
+   ],
+   "refs": [
+    "message:m104_malade"
+   ],
+   "meaning": "At 18:20, she writes herself that she isn't coming."
+  },
+  {
+   "id": "e104_plan",
+   "title": "Start with the mustache",
+   "importance": "supporting",
+   "suspects": [
+    "s_jade"
+   ],
+   "refs": [
+    "note:n104_plan"
+   ],
+   "meaning": "A plan, a time, a color."
+  },
+  {
+   "id": "f104_agenda",
+   "title": "The calendar says \"concert\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_jade"
+   ],
+   "refs": [
+    "calendar:cal104_concert"
+   ],
+   "meaning": "It was planned. It doesn't prove she was there."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Start by checking the times.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the traces in the phone with what she claims.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "There are photos of the concert. Check which phone took them, then read the emails from around 18:00.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_jade",
+  "alibiHolds": false,
+  "headline": "Jade wasn't at the concert.",
+  "summary": "She'd sold her ticket, and borrowed her friend's photos.",
+  "reveal": [
+   {
+    "at": "2027-10-13 17:30",
+    "text": "She buys five liters of candy pink"
+   },
+   {
+    "at": "2027-10-15 18:12",
+    "text": "Her ticket is sold",
+    "evidence": "e104_revente"
+   },
+   {
+    "at": "2027-10-15 18:20",
+    "text": "\"Go without me\"",
+    "evidence": "e104_malade"
+   },
+   {
+    "at": "2027-10-15 21:12",
+    "text": "Inès sends a photo of the stage",
+    "evidence": "e104_recues"
+   }
+  ],
+  "story": [
+   "She'd thought of everything: a ticket, photos, an excuse. She'd even bought washable paint.",
+   "But her photos were Inès's, and someone else was dancing with her ticket.",
+   "It rained on Sunday. The former mayor turned gray again, except for the mustache. Her father thinks it suits him."
+  ]
+ }
+}

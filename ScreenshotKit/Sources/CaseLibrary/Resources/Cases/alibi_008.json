@@ -1,0 +1,624 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_008",
+ "number": 108,
+ "mode": "alibi",
+ "title": "L'HEURE D'HIVER",
+ "tagline": "Son horaire est impossible. Sauf cette nuit-là.",
+ "synopsis": [
+  "Nuit du samedi 30 au dimanche 31 octobre, à Brest. Vers 2h50, quelqu'un a pris la vedette du port et l'a échouée sur un banc de sable, moteur allumé, radio à fond.",
+  "Samia Le Guen, 38 ans, ambulancière, a les clés du port. Elle dit qu'à 2h50, elle était à l'hôpital.",
+  "Mais ses messages ne collent pas : elle écrit à 2h55, puis à 2h10. Elle a forcément menti. Ou bien…"
+ ],
+ "objective": "Vérifiez l'alibi de Samia : était-elle à l'hôpital vers 2h50 ?",
+ "opening": {
+  "message": "m108_port_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 360,
+ "challengeDurations": {
+  "investigator": 648,
+  "detective": 360,
+  "expert": 252
+ },
+ "phoneStartTime": "2027-10-31 09:30",
+ "claim": {
+  "person": "me",
+  "statement": "« À 2h50, j'étais aux urgences avec une patiente. Les deux fois. »",
+  "place": "Hôpital de la Cavale, Brest",
+  "from": "2027-10-31 02:00",
+  "to": "2027-10-31 03:00"
+ },
+ "minimalPath": [
+  "e108_heure",
+  "e108_mission",
+  "e108_photo"
+ ],
+ "dossier": {
+  "city": "Brest",
+  "place": "Port du Moulin-Blanc",
+  "subject": "Samia Le Guen",
+  "subjectAge": 38,
+  "rating": 4,
+  "latitude": 48.393,
+  "longitude": -4.432,
+  "category": "VÉRIFICATION D'ALIBI",
+  "subjectLabel": "DÉCLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_samia",
+   "label": "Téléphone de Samia",
+   "model": "iPhone 14",
+   "wallpaper": "storm",
+   "batteryPercent": 28,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Samia Le Guen",
+     "phone": "+33 6 17 92 11 85",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "samia.leguen@mailo.fr",
+     "birthday": "17/02/1989",
+     "isOwner": true
+    },
+    {
+     "id": "regul108",
+     "name": "Régulation",
+     "phone": "+33 6 50 94 36 49",
+     "relation": "Travail, la nuit",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "yann108",
+     "name": "Yann",
+     "phone": "+33 6 26 11 39 28",
+     "relation": "Mon équipier. Ronfle",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "port108",
+     "name": "Capitainerie",
+     "phone": "+33 6 24 26 92 41",
+     "relation": "Je suis bénévole",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "soeur108",
+     "name": "Nour",
+     "phone": "+33 6 25 15 25 11",
+     "relation": "Ma sœur, au Canada",
+     "avatarHue": 0.85
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c108_regul",
+     "participants": [
+      "regul108"
+     ],
+     "messages": [
+      {
+       "id": "m108_regul_01",
+       "from": "regul108",
+       "at": "2027-10-31 01:40",
+       "text": "Mission 4412 : Mme Kermarrec, 91 ans, rue de Siam. Elle dit que ce n'est pas urgent"
+      },
+      {
+       "id": "m108_mission",
+       "from": "regul108",
+       "at": "2027-10-31 02:31",
+       "text": "Mission 4412 : arrivée hôpital notée à 02:31 (HEURE D'ÉTÉ)."
+      },
+      {
+       "id": "m108_fin",
+       "from": "regul108",
+       "at": "2027-10-31 03:05",
+       "text": "Mission 4412 : départ hôpital noté à 03:05 (HEURE D'HIVER). Durée sur place : 1 h 34."
+      }
+     ]
+    },
+    {
+     "id": "c108_yann",
+     "participants": [
+      "yann108"
+     ],
+     "messages": [
+      {
+       "id": "m108_yann_01",
+       "from": "yann108",
+       "at": "2027-10-30 22:00",
+       "text": "Prête pour la nuit la plus longue ?"
+      },
+      {
+       "id": "m108_longue",
+       "from": "me",
+       "at": "2027-10-30 22:02",
+       "text": "On est payés l'heure en plus ?"
+      },
+      {
+       "id": "m108_yann_03",
+       "from": "yann108",
+       "at": "2027-10-30 22:03",
+       "text": "On a droit à un café"
+      },
+      {
+       "id": "m108_255",
+       "from": "me",
+       "at": "2027-10-31 02:55",
+       "text": "Je reste avec elle, on attend la radio. Dors"
+      },
+      {
+       "id": "m108_yann_05",
+       "from": "yann108",
+       "at": "2027-10-31 08:10",
+       "text": "J'ai dormi 40 minutes. Ou une heure 40. Je sais plus"
+      }
+     ]
+    },
+    {
+     "id": "c108_port",
+     "participants": [
+      "port108"
+     ],
+     "messages": [
+      {
+       "id": "m108_port_01",
+       "from": "port108",
+       "at": "2027-10-29 18:00",
+       "text": "Samia, tu as toujours le double des clés de la vedette ?"
+      },
+      {
+       "id": "m108_cles",
+       "from": "me",
+       "at": "2027-10-29 18:20",
+       "text": "Oui, dans ma poche. Un jour je partirai avec !"
+      },
+      {
+       "id": "m108_port_app",
+       "from": "port108",
+       "at": "2027-10-31 08:45",
+       "text": "la vedette est sur le sable. la radio passait encore du zouk. dis-moi que ce n'est pas toi",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c108_nour",
+     "participants": [
+      "soeur108"
+     ],
+     "messages": [
+      {
+       "id": "m108_210",
+       "from": "me",
+       "at": "2027-10-31 02:10",
+       "text": "Je suis encore aux urgences. Mamie de 91 ans. Elle veut m'adopter"
+      },
+      {
+       "id": "m108_nour_02",
+       "from": "soeur108",
+       "at": "2027-10-31 02:12",
+       "text": "Il est pas plus tard que tout à l'heure ?? Tu m'as appelée à 2h50, tout à l'heure"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k108_4",
+     "contact": "yann108",
+     "direction": "incoming",
+     "at": "2027-10-30 21:50",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k108_2",
+     "contact": "regul108",
+     "direction": "incoming",
+     "at": "2027-10-31 01:41",
+     "durationSeconds": 30
+    },
+    {
+     "id": "k108_1",
+     "contact": "soeur108",
+     "direction": "outgoing",
+     "at": "2027-10-31 02:50",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k108_3",
+     "contact": "port108",
+     "direction": "missed",
+     "at": "2027-10-31 08:40",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl108_hop",
+     "name": "Hôpital de la Cavale",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.33,
+     "latitude": 48.404,
+     "longitude": -4.52,
+     "about": "Où Samia dit avoir attendu"
+    },
+    {
+     "id": "pl108_port",
+     "name": "Port du Moulin-Blanc",
+     "kind": "district",
+     "x": 0.88,
+     "y": 0.67,
+     "latitude": 48.393,
+     "longitude": -4.432,
+     "about": "Où la vedette a été prise"
+    },
+    {
+     "id": "pl108_siam",
+     "name": "Rue de Siam",
+     "kind": "district",
+     "x": 0.4,
+     "y": 0.88,
+     "latitude": 48.386,
+     "longitude": -4.488,
+     "about": "Où habite la patiente"
+    },
+    {
+     "id": "pl108_home",
+     "name": "Chez Samia",
+     "kind": "home",
+     "x": 0.55,
+     "y": 0.12,
+     "latitude": 48.411,
+     "longitude": -4.47,
+     "about": "Où Samia habite"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t108_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t108_me_1",
+       "at": "2027-10-30 22:10",
+       "place": "pl108_home"
+      },
+      {
+       "id": "tp_t108_me_2",
+       "at": "2027-10-31 01:52",
+       "place": "pl108_siam"
+      },
+      {
+       "id": "tp_t108_me_3",
+       "at": "2027-10-31 02:31",
+       "place": "pl108_hop",
+       "note": "Heure d'été"
+      },
+      {
+       "id": "tp_t108_me_4",
+       "at": "2027-10-31 03:05",
+       "place": "pl108_hop",
+       "note": "Heure d'hiver"
+      },
+      {
+       "id": "tp_t108_me_5",
+       "at": "2027-10-31 07:50",
+       "place": "pl108_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p108_mamie",
+     "takenAt": "2027-10-31 02:48",
+     "source": "camera",
+     "scene": "bed",
+     "caption": "Une très vieille dame dans un lit, un pouce levé.",
+     "details": "Prise à 02:48, première fois. Au mur, une horloge et une affiche : « Cette nuit, à 3h, il est 2h ».",
+     "style": "night",
+     "place": "Hôpital de la Cavale",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_machine",
+     "takenAt": "2027-10-31 02:49",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un ticket de machine à café.",
+     "details": "Prise à 02:49, deuxième fois.",
+     "style": "document",
+     "lines": [
+      "Café long — 0,60",
+      "31/10 — 02:49 H",
+      "(H = heure d'hiver)"
+     ],
+     "place": "Hôpital de la Cavale",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_vedette",
+     "takenAt": "2027-10-24 10:00",
+     "source": "camera",
+     "scene": "boat",
+     "caption": "Une petite vedette orange à quai.",
+     "details": "Samia tient la barre. Elle fait semblant de regarder l'horizon.",
+     "place": "Port du Moulin-Blanc",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_cles",
+     "takenAt": "2027-10-29 18:19",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un trousseau avec un flotteur en liège.",
+     "details": "Il en manque un : le double était prêté.",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_planning",
+     "takenAt": "2027-10-28 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un planning de nuit.",
+     "details": "Quelqu'un a dessiné une petite horloge triste.",
+     "style": "document",
+     "lines": [
+      "Samedi 30 : Le Guen / Yann",
+      "22h – 7h",
+      "= 10 heures (et pas 9)"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_garde",
+     "takenAt": "2027-10-30 22:15",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une feuille scotchée sur un distributeur.",
+     "details": "L'écriture de Yann.",
+     "style": "document",
+     "lines": [
+      "QUI A PRIS MES BISCUITS ?",
+      "(je sais que c'est toi, Samia)"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p108_mer",
+     "takenAt": "2027-10-17 19:00",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "La rade au coucher du soleil.",
+     "details": "Rien. C'est juste beau.",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal108_nuit",
+     "start": "2027-10-30 22:00",
+     "end": "2027-10-31 07:00",
+     "title": "Nuit (10 h !)",
+     "location": "Ambulances de la Rade"
+    },
+    {
+     "id": "cal108_heure",
+     "start": "2027-10-31 03:00",
+     "title": "À 3h, il est 2h"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n108_cles",
+     "title": "Port",
+     "createdAt": "2027-10-29 21:00",
+     "modifiedAt": "2027-10-29 21:02",
+     "body": "Double de la vedette prêté à Loïg pour repeindre la cabine. Le récupérer lundi.\n(Il a mis du zouk.)"
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml108_hopital",
+     "folder": "inbox",
+     "fromName": "Hôpital de la Cavale",
+     "fromAddress": "cadres@cavale.example",
+     "to": "samia.leguen@mailo.fr",
+     "at": "2027-10-31 07:30",
+     "subject": "Changement d'heure",
+     "body": "Bonjour à tous,\n\nRappel : cette nuit, l'heure de 2h à 3h a existé deux fois. Merci d'écrire É (été) ou H (hiver) à côté de vos horaires."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b108_1",
+     "at": "2027-10-30 21:30",
+     "kind": "search",
+     "text": "on gagne ou on perd une heure"
+    },
+    {
+     "id": "b108_2",
+     "at": "2027-10-31 08:50",
+     "kind": "search",
+     "text": "vedette échouée brest"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv108_1",
+     "afterSeconds": 55,
+     "kind": "message",
+     "app": "messages",
+     "title": "Yann",
+     "body": "Mme Kermarrec demande si l'ambulancière qui sent le café revient ce soir.",
+     "level": "normal",
+     "conversation": "c108_yann",
+     "message": {
+      "id": "m_lv108_1",
+      "from": "yann108",
+      "at": "2027-10-31 09:30",
+      "text": "Mme Kermarrec demande si l'ambulancière qui sent le café revient ce soir."
+     },
+     "opens": "message:m_lv108_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_samia",
+   "contact": "me",
+   "role": "Déclarante — ambulancière",
+   "age": 38,
+   "address": "Brest",
+   "statement": "« À 2h50, j'étais aux urgences avec une patiente. Les deux fois. »",
+   "verdict": "Cette nuit-là, 2h50 a existé deux fois. Samia était à l'hôpital les deux fois : elle y arrive à 2h31, heure d'été, et en repart à 3h05, heure d'hiver.",
+   "trap": "Un message de 2h55, puis un autre de 2h10 : on croit à un mensonge. C'est l'heure qui a reculé."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e108_heure",
+   "title": "2h50 a existé deux fois",
+   "importance": "key",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "mail:ml108_hopital",
+    "calendar:cal108_heure"
+   ],
+   "anyOf": true,
+   "meaning": "À 3h, on revient à 2h. Il faut donc un alibi pour chaque 2h50."
+  },
+  {
+   "id": "e108_mission",
+   "title": "Une heure 34 sur place",
+   "importance": "key",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "message:m108_mission",
+    "message:m108_fin"
+   ],
+   "meaning": "De 2h31 (été) à 3h05 (hiver), elle n'a pas quitté l'hôpital."
+  },
+  {
+   "id": "e108_photo",
+   "title": "Le premier 2h48",
+   "importance": "key",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "photoInfo:p108_mamie"
+   ],
+   "meaning": "La patiente, l'horloge, l'affiche."
+  },
+  {
+   "id": "e108_cafe",
+   "title": "Le deuxième 2h49",
+   "importance": "supporting",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "photoInfo:p108_machine"
+   ],
+   "meaning": "Un café, marqué « H »."
+  },
+  {
+   "id": "e108_double",
+   "title": "Le double était prêté",
+   "importance": "supporting",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "note:n108_cles"
+   ],
+   "meaning": "Quelqu'un d'autre avait les clés. Et du zouk."
+  },
+  {
+   "id": "f108_messages",
+   "title": "2h55, puis 2h10",
+   "importance": "falseLead",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "message:m108_210"
+   ],
+   "meaning": "Les heures semblent à l'envers. Elles sont justes."
+  },
+  {
+   "id": "f108_cles",
+   "title": "« Un jour je partirai avec »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_samia"
+   ],
+   "refs": [
+    "message:m108_cles"
+   ],
+   "meaning": "Une blague entre gens de mer."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Commencez par vérifier les horaires.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Comparez les traces du téléphone avec ce qu'elle affirme.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Il s'est passé quelque chose de spécial cette nuit-là, à 3h du matin. Regardez l'agenda.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_samia",
+  "alibiHolds": true,
+  "headline": "Samia était à l'hôpital. Les deux fois.",
+  "summary": "À 3h du matin, il a été 2h. Tout s'explique.",
+  "reveal": [
+   {
+    "at": "2027-10-31 02:31",
+    "text": "Arrivée à l'hôpital (heure d'été)",
+    "evidence": "e108_mission"
+   },
+   {
+    "at": "2027-10-31 02:48",
+    "text": "Photo de Mme Kermarrec, premier 2h48",
+    "evidence": "e108_photo"
+   },
+   {
+    "at": "2027-10-31 02:49",
+    "text": "Un café, deuxième 2h49",
+    "evidence": "e108_cafe"
+   },
+   {
+    "at": "2027-10-31 03:05",
+    "text": "Départ (heure d'hiver)",
+    "evidence": "e108_mission"
+   }
+  ],
+  "story": [
+   "Une fois par an, une heure se répète. Tous les menteurs devraient s'en servir. Les honnêtes gens, eux, ont l'air coupables.",
+   "Le double des clés était chez Loïg. Il voulait écouter la mer. Il s'est endormi à la barre.",
+   "Mme Kermarrec va bien. Elle a demandé une troisième fois 2h50."
+  ]
+ }
+}

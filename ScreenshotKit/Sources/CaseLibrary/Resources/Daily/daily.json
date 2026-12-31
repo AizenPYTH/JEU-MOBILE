@@ -12,25 +12,25 @@
     {
      "id": "a",
      "kind": "message",
-     "source": "De sa sœur · hier, 22 h 50",
+     "source": "De sa sœur · hier, 22 h 50",
      "text": "Bonne nuit, à demain !"
     },
     {
      "id": "b",
      "kind": "log",
      "source": "Box internet · hier",
-     "text": "Télévision allumée de 19 h 02 à 23 h 15."
+     "text": "Télévision allumée de 19 h 02 à 23 h 15."
     },
     {
      "id": "c",
      "kind": "message",
-     "source": "À sa sœur · hier, 19 h 10",
+     "source": "À sa sœur · hier, 19 h 10",
      "text": "Pas envie de sortir ce soir. Pyjama et série."
     },
     {
      "id": "d",
      "kind": "control",
-     "source": "Contrôle de bus · hier, 20 h 42",
+     "source": "Contrôle de bus · hier, 20 h 42",
      "text": "Sonia Marec, identité vérifiée. Titre de transport en règle."
     },
     {
@@ -43,7 +43,7 @@
    "answer": [
     "d"
    ],
-   "explanation": "À 20 h 42, Sonia était dans un bus. La télévision et la lumière tournaient sans elle."
+   "explanation": "À 20 h 42, Sonia était dans un bus. La télévision et la lumière tournaient sans elle."
   },
   {
    "id": "d02",
@@ -109,30 +109,30 @@
      "id": "a",
      "kind": "log",
      "source": "Météo de la nuit",
-     "text": "Neige de 22 h à 3 h. Ensuite, ciel clair."
+     "text": "Neige de 22 h à 3 h. Ensuite, ciel clair."
     },
     {
      "id": "b",
      "kind": "message",
-     "source": "De Vincent · la veille, 21 h",
+     "source": "De Vincent · la veille, 21 h",
      "text": "Je me couche, je pars tôt demain."
     },
     {
      "id": "c",
      "kind": "photo",
-     "source": "Photo du parking · 5 h 50",
+     "source": "Photo du parking · 5 h 50",
      "text": "Toutes les voitures sont couvertes de neige. Celle de Vincent n'a pas un flocon, et le sol est blanc sous elle."
     },
     {
      "id": "d",
      "kind": "ticket",
-     "source": "Station-service · la veille, 18 h 40",
+     "source": "Station-service · la veille, 18 h 40",
      "text": "Un plein."
     },
     {
      "id": "e",
      "kind": "log",
-     "source": "Badge du bureau · 6 h 40",
+     "source": "Badge du bureau · 6 h 40",
      "text": "Entrée : Vincent T."
     }
    ],
@@ -186,19 +186,19 @@
     {
      "id": "a",
      "kind": "note",
-     "source": "Avis de passage · 11 h 20",
+     "source": "Avis de passage · 11 h 20",
      "text": "Vous étiez absent. Colis à retirer demain."
     },
     {
      "id": "b",
      "kind": "message",
-     "source": "D'un collègue · 11 h 05",
+     "source": "D'un collègue · 11 h 05",
      "text": "Tu en es où ? On est en retard."
     },
     {
      "id": "c",
      "kind": "photo",
-     "source": "Caméra de la rue · 11 h 18",
+     "source": "Caméra de la rue · 11 h 18",
      "text": "Un fourgon garé en double file devant le 12."
     },
     {
@@ -277,31 +277,31 @@
    "level": 3,
    "title": "Coup de fil à Mamie",
    "who": "Alice, noctambule",
-   "context": "J'ai appelé Mamie dans la nuit du 28 au 29 mars. Il était exactement 2 h 30, j'ai regardé l'horloge de mon téléphone.",
+   "context": "J'ai appelé Mamie dans la nuit du 28 au 29 mars. Il était exactement 2 h 30, j'ai regardé l'horloge de mon téléphone.",
    "pieces": [
     {
      "id": "a",
      "kind": "photo",
-     "source": "Photo d'Alice · 28 mars, 23 h",
+     "source": "Photo d'Alice · 28 mars, 23 h",
      "text": "Une piste de danse, des guirlandes."
     },
     {
      "id": "b",
      "kind": "ticket",
      "source": "Taxi · 29 mars",
-     "text": "Course terminée à 1 h 50."
+     "text": "Course terminée à 1 h 50."
     },
     {
      "id": "c",
      "kind": "message",
-     "source": "De Mamie · 29 mars, 9 h",
+     "source": "De Mamie · 29 mars, 9 h",
      "text": "Tu m'as fait peur, à appeler en pleine nuit !"
     },
     {
      "id": "d",
      "kind": "note",
      "source": "Rappel de la mairie",
-     "text": "Nuit du 28 au 29 mars : passage à l'heure d'été. À 2 h, il est aussitôt 3 h."
+     "text": "Nuit du 28 au 29 mars : passage à l'heure d'été. À 2 h, il est aussitôt 3 h."
     },
     {
      "id": "e",
@@ -313,7 +313,7 @@
    "answer": [
     "d"
    ],
-   "explanation": "Cette nuit-là, 2 h 30 n'a jamais existé : les téléphones sont passés de 1 h 59 à 3 h."
+   "explanation": "Cette nuit-là, 2 h 30 n'a jamais existé : les téléphones sont passés de 1 h 59 à 3 h."
   },
   {
    "id": "d08",
@@ -366,14 +366,14 @@
     {
      "id": "b",
      "kind": "note",
-     "source": "Affiche de la mairie · 14 juillet, 18 h",
+     "source": "Affiche de la mairie · 14 juillet, 18 h",
      "text": "En raison du vent, le feu d'artifice du port est reporté à demain soir."
     },
     {
      "id": "c",
      "kind": "mail",
      "source": "Programme des fêtes · juin",
-     "text": "14 juillet : bal à 21 h, feu d'artifice du port à 23 h."
+     "text": "14 juillet : bal à 21 h, feu d'artifice du port à 23 h."
     },
     {
      "id": "d",
@@ -384,7 +384,7 @@
     {
      "id": "e",
      "kind": "ticket",
-     "source": "Supérette · 14 juillet, 17 h",
+     "source": "Supérette · 14 juillet, 17 h",
      "text": "Limonade, gobelets, une nappe en papier."
     }
    ],
@@ -456,7 +456,7 @@
     {
      "id": "a",
      "kind": "message",
-     "source": "De Théo à un copain · 16 h 20",
+     "source": "De Théo à un copain · 16 h 20",
      "text": "Je rentre, je meurs de faim."
     },
     {
@@ -468,13 +468,13 @@
     {
      "id": "c",
      "kind": "message",
-     "source": "De sa sœur · 17 h 10",
+     "source": "De sa sœur · 17 h 10",
      "text": "QUI a fini le gâteau ???"
     },
     {
      "id": "d",
      "kind": "photo",
-     "source": "Photo · 17 h 05",
+     "source": "Photo · 17 h 05",
      "text": "Un carton de pâtisserie vide sur la table du salon."
     },
     {
@@ -546,7 +546,7 @@
     {
      "id": "c",
      "kind": "message",
-     "source": "De Marc · samedi, 18 h 12",
+     "source": "De Marc · samedi, 18 h 12",
      "text": "Elle pèse une tonne, la tienne ! Mais les trous sont parfaits."
     },
     {
@@ -631,37 +631,37 @@
      "id": "a",
      "kind": "ticket",
      "source": "Billet de train",
-     "text": "Lyon → Paris, dimanche, départ 18 h 30."
+     "text": "Lyon → Paris, dimanche, départ 18 h 30."
     },
     {
      "id": "b",
      "kind": "ticket",
      "source": "Billet de train",
-     "text": "Paris → Lyon, samedi, départ 7 h 04."
+     "text": "Paris → Lyon, samedi, départ 7 h 04."
     },
     {
      "id": "c",
      "kind": "photo",
-     "source": "Photo · samedi, 11 h 20",
+     "source": "Photo · samedi, 11 h 20",
      "text": "Inès sur une passerelle, au-dessus du Rhône."
     },
     {
      "id": "d",
      "kind": "ticket",
-     "source": "Pharmacie de garde, Paris · samedi, 21 h 30",
+     "source": "Pharmacie de garde, Paris · samedi, 21 h 30",
      "text": "Ordonnance remise en main propre à Inès R."
     },
     {
      "id": "e",
      "kind": "message",
-     "source": "D'Inès · dimanche, 20 h 45",
+     "source": "D'Inès · dimanche, 20 h 45",
      "text": "Bien rentrée, je suis morte."
     }
    ],
    "answer": [
     "d"
    ],
-   "explanation": "Samedi à 21 h 30, on lui a remis ses médicaments à Paris, en main propre. Un billet de retour, cela ne prouve pas qu'on l'a utilisé."
+   "explanation": "Samedi à 21 h 30, on lui a remis ses médicaments à Paris, en main propre. Un billet de retour, cela ne prouve pas qu'on l'a utilisé."
   },
   {
    "id": "d16",
@@ -695,7 +695,7 @@
     "4",
     "0"
    ],
-   "explanation": "La montre marque 4 h 40. L'après-midi, cela fait 16 h 40."
+   "explanation": "La montre marque 4 h 40. L'après-midi, cela fait 16 h 40."
   },
   {
    "id": "d17",
@@ -828,7 +828,7 @@
     {
      "id": "e",
      "kind": "message",
-     "source": "De son fils · 18 h 15",
+     "source": "De son fils · 18 h 15",
      "text": "Je suis devant ta porte, tu rentres quand ?"
     }
    ],
@@ -882,13 +882,13 @@
     {
      "id": "a",
      "kind": "photo",
-     "source": "Photo · le 14, 20 h",
+     "source": "Photo · le 14, 20 h",
      "text": "La tente de Gaspard, tournée vers le lac."
     },
     {
      "id": "b",
      "kind": "message",
-     "source": "De Gaspard · le 14, 23 h",
+     "source": "De Gaspard · le 14, 23 h",
      "text": "Quelle nuit, on voit toutes les étoiles !"
     },
     {
@@ -1057,37 +1057,37 @@
      "id": "a",
      "kind": "agenda",
      "source": "Agenda",
-     "text": "Réunion d'équipe, 8 h 30, salle bleue."
+     "text": "Réunion d'équipe, 8 h 30, salle bleue."
     },
     {
      "id": "b",
      "kind": "log",
-     "source": "Info trafic · 8 h 05",
-     "text": "Ligne 4 interrompue jusqu'à 8 h 40."
+     "source": "Info trafic · 8 h 05",
+     "text": "Ligne 4 interrompue jusqu'à 8 h 40."
     },
     {
      "id": "c",
      "kind": "message",
-     "source": "D'une collègue · 8 h 45",
+     "source": "D'une collègue · 8 h 45",
      "text": "Tu es où ? On a commencé. (non lu)"
     },
     {
      "id": "d",
      "kind": "ticket",
-     "source": "Kiosque de la gare · 8 h 50",
+     "source": "Kiosque de la gare · 8 h 50",
      "text": "Un café, un journal."
     },
     {
      "id": "e",
      "kind": "call",
-     "source": "Téléphone de Karima · 8 h 12",
+     "source": "Téléphone de Karima · 8 h 12",
      "text": "Appel sortant vers « Maman ». Durée : 4 min."
     }
    ],
    "answer": [
     "e"
    ],
-   "explanation": "À 8 h 12, elle appelait sa mère avec ce téléphone. Le retard de la ligne 4, lui, était bien réel."
+   "explanation": "À 8 h 12, elle appelait sa mère avec ce téléphone. Le retard de la ligne 4, lui, était bien réel."
   },
   {
    "id": "d26",
@@ -1231,30 +1231,30 @@
      "id": "a",
      "kind": "log",
      "source": "Résultats officiels · Damien V.",
-     "text": "Passage à mi-parcours : 2 h 04. Passage au 30e km : aucun. Arrivée : aucune."
+     "text": "Passage à mi-parcours : 2 h 04. Passage au 30e km : aucun. Arrivée : aucune."
     },
     {
      "id": "b",
      "kind": "photo",
-     "source": "Photo · dimanche, 8 h 50",
+     "source": "Photo · dimanche, 8 h 50",
      "text": "Damien au départ, dossard 4418, pouce levé."
     },
     {
      "id": "c",
      "kind": "message",
-     "source": "De Damien · dimanche, 15 h",
+     "source": "De Damien · dimanche, 15 h",
      "text": "J'ai mal partout, je ne sens plus mes jambes."
     },
     {
      "id": "d",
      "kind": "mail",
      "source": "Inscription",
-     "text": "Votre dossard est à retirer samedi avant 18 h."
+     "text": "Votre dossard est à retirer samedi avant 18 h."
     },
     {
      "id": "e",
      "kind": "ticket",
-     "source": "Pharmacie · dimanche, 14 h 10",
+     "source": "Pharmacie · dimanche, 14 h 10",
      "text": "Pansements, crème pour les muscles."
     }
    ],
@@ -1327,13 +1327,13 @@
      "id": "a",
      "kind": "note",
      "source": "Voisine du dessous · le 7",
-     "text": "On a entendu du violon de 20 h à 22 h, comme tous les soirs."
+     "text": "On a entendu du violon de 20 h à 22 h, comme tous les soirs."
     },
     {
      "id": "b",
      "kind": "log",
      "source": "Enceinte du salon · le 7",
-     "text": "Allumée de 19 h 58 à 22 h 01."
+     "text": "Allumée de 19 h 58 à 22 h 01."
     },
     {
      "id": "c",
@@ -1500,13 +1500,13 @@
     {
      "id": "a",
      "kind": "message",
-     "source": "De Denis · 9 mars, 8 h",
+     "source": "De Denis · 9 mars, 8 h",
      "text": "J'ai une surprise pour toi ce soir."
     },
     {
      "id": "b",
      "kind": "photo",
-     "source": "Photo · 9 mars, 19 h",
+     "source": "Photo · 9 mars, 19 h",
      "text": "Un bouquet de tulipes, encore dans son papier."
     },
     {
@@ -1518,14 +1518,14 @@
     {
      "id": "d",
      "kind": "ticket",
-     "source": "Tramway · 9 mars, 8 h 20",
+     "source": "Tramway · 9 mars, 8 h 20",
      "text": "Arrêt « Place du marché »."
     },
     {
      "id": "e",
      "kind": "note",
      "source": "Panneau de la place",
-     "text": "Marché tous les mardis, jeudis et samedis, de 8 h à 13 h."
+     "text": "Marché tous les mardis, jeudis et samedis, de 8 h à 13 h."
     }
    ],
    "answer": [
@@ -1579,7 +1579,7 @@
      "id": "a",
      "kind": "agenda",
      "source": "Agenda de Sami",
-     "text": "Mercredi, 15 h : dentiste !!"
+     "text": "Mercredi, 15 h : dentiste !!"
     },
     {
      "id": "b",
@@ -1590,7 +1590,7 @@
     {
      "id": "c",
      "kind": "message",
-     "source": "De sa sœur · mercredi, 12 h",
+     "source": "De sa sœur · mercredi, 12 h",
      "text": "Courage pour ta dent."
     },
     {
@@ -1602,7 +1602,7 @@
     {
      "id": "e",
      "kind": "ticket",
-     "source": "Tramway · mercredi, 14 h 20",
+     "source": "Tramway · mercredi, 14 h 20",
      "text": "Un trajet, zone 1."
     }
    ],
@@ -1674,25 +1674,25 @@
     {
      "id": "a",
      "kind": "log",
-     "source": "Itinéraire · 19 h 10",
+     "source": "Itinéraire · 19 h 10",
      "text": "Trajet calculé : 24 min jusqu'à la maison."
     },
     {
      "id": "b",
      "kind": "ticket",
-     "source": "Fleuriste · 18 h 40",
+     "source": "Fleuriste · 18 h 40",
      "text": "Un bouquet, 25 €."
     },
     {
      "id": "c",
      "kind": "message",
-     "source": "De Clara · 18 h 02",
+     "source": "De Clara · 18 h 02",
      "text": "Tu peux me renvoyer l'adresse ?"
     },
     {
      "id": "d",
      "kind": "message",
-     "source": "De l'hôte · 17 h 30",
+     "source": "De l'hôte · 17 h 30",
      "text": "Hâte de te montrer le jardin !"
     },
     {
@@ -1752,31 +1752,31 @@
     {
      "id": "a",
      "kind": "agenda",
-     "source": "Agenda · 14 h",
+     "source": "Agenda · 14 h",
      "text": "Belote chez Raymond (annulé)."
     },
     {
      "id": "b",
      "kind": "photo",
-     "source": "Radar automatique · 16 h 20",
+     "source": "Radar automatique · 16 h 20",
      "text": "La voiture de Gérard. Au volant, Gérard, des lunettes sur le nez."
     },
     {
      "id": "c",
      "kind": "call",
-     "source": "Téléphone de Gérard · 9 h 30",
+     "source": "Téléphone de Gérard · 9 h 30",
      "text": "Appel vers « Opticien ». Durée : 2 min."
     },
     {
      "id": "d",
      "kind": "ticket",
      "source": "Opticien · le lendemain",
-     "text": "Un verre à remplacer. Déposé à 10 h."
+     "text": "Un verre à remplacer. Déposé à 10 h."
     },
     {
      "id": "e",
      "kind": "message",
-     "source": "À son fils · 9 h 05",
+     "source": "À son fils · 9 h 05",
      "text": "Je me suis assis sur mes lunettes. Quel idiot."
     }
    ],
@@ -1848,38 +1848,38 @@
     {
      "id": "a",
      "kind": "photo",
-     "source": "Photo de Lina · vendredi, 19 h 40",
+     "source": "Photo de Lina · vendredi, 19 h 40",
      "text": "L'affiche du concert, à l'entrée."
     },
     {
      "id": "b",
      "kind": "message",
-     "source": "De Lina · vendredi, 21 h 47",
+     "source": "De Lina · vendredi, 21 h 47",
      "text": "Je suis en bas de chez toi, ouvre !"
     },
     {
      "id": "c",
      "kind": "ticket",
-     "source": "Vestiaire · vendredi, 19 h 45",
+     "source": "Vestiaire · vendredi, 19 h 45",
      "text": "Un manteau, jeton 212."
     },
     {
      "id": "d",
      "kind": "message",
-     "source": "D'une amie · vendredi, 23 h 10",
+     "source": "D'une amie · vendredi, 23 h 10",
      "text": "Alors, c'était bien ?"
     },
     {
      "id": "e",
      "kind": "ticket",
      "source": "Programme de la salle",
-     "text": "Vendredi : ouverture à 19 h. Concert de 20 h à 22 h 30, sans entracte."
+     "text": "Vendredi : ouverture à 19 h. Concert de 20 h à 22 h 30, sans entracte."
     }
    ],
    "answer": [
     "b"
    ],
-   "explanation": "À 21 h 47, le concert durait encore quarante minutes, et Lina était devant chez quelqu'un."
+   "explanation": "À 21 h 47, le concert durait encore quarante minutes, et Lina était devant chez quelqu'un."
   },
   {
    "id": "d44",
@@ -1926,13 +1926,13 @@
     {
      "id": "a",
      "kind": "photo",
-     "source": "Photo du salon · 19 h 30, par la fenêtre",
+     "source": "Photo du salon · 19 h 30, par la fenêtre",
      "text": "Sur la table, un verre d'eau avec deux glaçons bien carrés."
     },
     {
      "id": "b",
      "kind": "message",
-     "source": "De Suzanne · 19 h 40",
+     "source": "De Suzanne · 19 h 40",
      "text": "Encore vingt minutes de route."
     },
     {
@@ -1944,7 +1944,7 @@
     {
      "id": "d",
      "kind": "ticket",
-     "source": "Péage · 14 h 25",
+     "source": "Péage · 14 h 25",
      "text": "Voiture de Suzanne, sens montagne → ville."
     },
     {
@@ -1957,7 +1957,7 @@
    "answer": [
     "a"
    ],
-   "explanation": "Par 31 degrés, des glaçons ne durent pas cinq heures. Quelqu'un s'est servi à boire peu avant 19 h 30."
+   "explanation": "Par 31 degrés, des glaçons ne durent pas cinq heures. Quelqu'un s'est servi à boire peu avant 19 h 30."
   },
   {
    "id": "d46",
@@ -2106,7 +2106,7 @@
     {
      "id": "b",
      "kind": "message",
-     "source": "De Régine · 10 h 15",
+     "source": "De Régine · 10 h 15",
      "text": "Le train vient de partir, il est presque vide."
     },
     {
@@ -2449,7 +2449,7 @@
      "id": "a",
      "kind": "agenda",
      "source": "Agenda de Julie",
-     "text": "15 h : entretien."
+     "text": "15 h : entretien."
     },
     {
      "id": "b",
@@ -2460,13 +2460,13 @@
     {
      "id": "c",
      "kind": "message",
-     "source": "De Samuel · 18 h 30",
+     "source": "De Samuel · 18 h 30",
      "text": "Quelqu'un a touché à mes fichiers."
     },
     {
      "id": "d",
      "kind": "log",
-     "source": "Ordinateur de Samuel · 14 h 02",
+     "source": "Ordinateur de Samuel · 14 h 02",
      "text": "Session ouverte."
     },
     {
@@ -2479,7 +2479,7 @@
    "answer": [
     "e"
    ],
-   "explanation": "Elle s'en est servie le mois dernier : elle connaît le code. Rien ne dit en revanche qui a ouvert la session à 14 h 02."
+   "explanation": "Elle s'en est servie le mois dernier : elle connaît le code. Rien ne dit en revanche qui a ouvert la session à 14 h 02."
   },
   {
    "id": "d58",
@@ -2551,7 +2551,7 @@
      "id": "b",
      "kind": "agenda",
      "source": "Agenda de Tom",
-     "text": "11 h : rendez-vous à la banque."
+     "text": "11 h : rendez-vous à la banque."
     },
     {
      "id": "c",
@@ -2562,7 +2562,7 @@
     {
      "id": "d",
      "kind": "message",
-     "source": "De Tom · 9 h 05",
+     "source": "De Tom · 9 h 05",
      "text": "Je suis à la maison, tranquille."
     },
     {
@@ -2610,6 +2610,2616 @@
     "8"
    ],
    "explanation": "1000 + 900 + 5 + 1 + 1 + 1 = 1908."
+  },
+  {
+   "id": "d61",
+   "format": "lie",
+   "level": 1,
+   "title": "La douche froide",
+   "who": "Romain, colocataire",
+   "context": "Ce matin, je n'ai pas pris de douche. Je n'ai même pas ouvert le robinet.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · 7 h 45",
+     "text": "De la buée sur le miroir. Quelqu'un a dessiné un smiley."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Planning de la salle de bains",
+     "text": "Romain : 7 h. Sofia : 7 h 30. Ali : 8 h."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Romain à un ami · 7 h 31",
+     "text": "Vingt minutes sous l'eau brûlante. Je suis un homme neuf."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Supérette · hier",
+     "text": "Un shampoing, deux savons."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De Sofia · 7 h 40",
+     "text": "Qui a vidé toute l'eau chaude ?!"
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Romain l'a écrit à 7 h 31. Le planning et la buée ne disent pas qui était sous la douche."
+  },
+  {
+   "id": "d62",
+   "format": "order",
+   "level": 2,
+   "title": "Le mur d'Elsa",
+   "context": "Un week-end de peinture.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "D'Elsa",
+     "text": "Tout est peint ! Ne touchez à rien, c'est encore frais."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un mur blanc, avec trois petits carrés de couleur : bleu, vert, bleu-vert."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Magasin de bricolage",
+     "text": "Peinture bleu-vert, 5 litres."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le mur est bleu-vert à gauche, blanc à droite. Une échelle."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le mur bleu-vert. Tout en bas, quatre empreintes de pattes."
+    }
+   ],
+   "answer": [
+    "b",
+    "c",
+    "d",
+    "a",
+    "e"
+   ],
+   "steps": [
+    "Elle essaie les couleurs avant d'en acheter cinq litres.",
+    "Il fallait la peinture pour commencer.",
+    "La moitié du mur, puis le mur entier.",
+    "Le chat marque le mur pendant qu'il sèche : sur la photo de l'échelle, les pattes n'y sont pas."
+   ]
+  },
+  {
+   "id": "d63",
+   "format": "lie",
+   "level": 3,
+   "title": "Seul sur la photo",
+   "who": "Hadrien, vendeur de voiture",
+   "context": "J'étais seul quand j'ai pris ces photos. Personne d'autre n'a approché la voiture.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo 2 · le volant",
+     "text": "Deux sapins parfumés accrochés au rétroviseur."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Annonce",
+     "text": "Première main, dort au garage, cause déménagement."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "D'Hadrien",
+     "text": "Elle roule comme au premier jour."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo 1 · le capot",
+     "text": "Une feuille morte sur le capot. Pas un chat dans la rue."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo 3 · la portière",
+     "text": "Peinture rouge, impeccable. Dans le reflet, deux silhouettes, dont une lève un téléphone."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "Dans la portière, on voit deux personnes. L'une prend la photo. L'autre est là."
+  },
+  {
+   "id": "d64",
+   "format": "code",
+   "level": 1,
+   "title": "La boîte de Timothée",
+   "context": "Un cadenas à quatre chiffres, sept ans d'âge.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Sur la boîte",
+     "text": "Code : le nombre de pattes. Un chiffre par animal."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Dessin",
+     "text": "De gauche à droite : un chat, une araignée, une poule, un serpent."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Timothée",
+     "text": "Une araignée, c'est pas un insecte. La maîtresse l'a dit."
+    }
+   ],
+   "answer": [
+    "4",
+    "8",
+    "2",
+    "0"
+   ],
+   "explanation": "Un chat : 4. Une araignée : 8. Une poule : 2. Un serpent : 0."
+  },
+  {
+   "id": "d65",
+   "format": "lie",
+   "level": 2,
+   "title": "Deux heures de folie",
+   "who": "Tanguy, fan de musique",
+   "context": "Hier soir, j'ai vu Vega sur scène, au stade. Deux heures de folie !",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "De Tanguy · hier, 16 h",
+     "text": "Je pars pour le stade, je veux être devant !"
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo de Tanguy · sans date",
+     "text": "Une scène, de la fumée bleue, des milliers de bras."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Sur le frigo",
+     "text": "VEGA, C'EST CE SOIR !"
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Stade · hier, 17 h",
+     "text": "La chanteuse est souffrante. Le concert de ce soir est reporté au mois prochain."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Billet",
+     "text": "Vega au stade, hier, 20 h 30. Place 114."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Le concert n'a pas eu lieu. Le billet montre ce qui était prévu, et la photo n'a pas de date."
+  },
+  {
+   "id": "d66",
+   "format": "order",
+   "level": 1,
+   "title": "La nappe de Mamie",
+   "context": "Une histoire de café.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "De Lou",
+     "text": "Oh non. Sur la nappe de Mamie."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "La nappe sèche sur un fil. Plus une tache."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Mamie",
+     "text": "Ma nappe est plus blanche qu'avant. C'est louche."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Droguerie",
+     "text": "Détachant spécial café, 4,50 €."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une nappe blanche. Une tasse pleine, tout au bord de la table."
+    }
+   ],
+   "answer": [
+    "e",
+    "a",
+    "d",
+    "b",
+    "c"
+   ],
+   "steps": [
+    "La nappe est encore blanche, la tasse encore pleine.",
+    "On achète le détachant après la tache.",
+    "Il fallait le produit pour la nettoyer.",
+    "Mamie retrouve sa nappe une fois propre."
+   ]
+  },
+  {
+   "id": "d67",
+   "format": "lie",
+   "level": 3,
+   "title": "Lettre d'un autre temps",
+   "who": "Armelle, au vide-grenier",
+   "context": "Cette lettre a été postée en 1962 et jamais ouverte. Tout est d'époque, même le timbre.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · le timbre",
+     "text": "Un phare bleu. En bas, en petit : 0,50 €."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · l'enveloppe",
+     "text": "Papier jauni, encre violette, coins usés."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · le cachet",
+     "text": "Brest, 14 juillet 1962."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "D'Armelle à sa sœur",
+     "text": "Il reste du thé froid ? J'en ai besoin."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Étiquette d'Armelle",
+     "text": "Rare ! 40 €, pas de chèque."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "En 1962, l'euro n'existait pas. Le thé froid jaunit très bien le papier, mais on peut aussi le boire."
+  },
+  {
+   "id": "d68",
+   "format": "code",
+   "level": 1,
+   "title": "Le casier de la piscine",
+   "context": "Baptiste a oublié son maillot. Et son code.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Dans son sac",
+     "text": "Casier : l'heure d'ouverture du mardi."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Horaires de la piscine",
+     "text": "Lundi 9 h 15. Mardi 7 h 45. Mercredi 10 h 30."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Baptiste",
+     "text": "Quatre chiffres ! Pense au zéro devant."
+    }
+   ],
+   "answer": [
+    "0",
+    "7",
+    "4",
+    "5"
+   ],
+   "explanation": "Le mardi, la piscine ouvre à 7 h 45. Avec le zéro : 0745."
+  },
+  {
+   "id": "d69",
+   "format": "lie",
+   "level": 2,
+   "title": "Les draps au soleil",
+   "who": "Agathe, belle-mère",
+   "context": "Dimanche, tes draps ont séché toute la journée au soleil, dans le jardin.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "D'Agathe · lundi",
+     "text": "Ils sentent bon le jardin."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · samedi",
+     "text": "Un fil, trois draps blancs, un ciel bleu."
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Météo · dimanche",
+     "text": "Pluie sans interruption, de 6 h à 22 h."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Sur la machine à laver",
+     "text": "Draps : 60 degrés."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Supérette · samedi",
+     "text": "Lessive « Grand Air »."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Il a plu toute la journée de dimanche. La photo au ciel bleu est de samedi."
+  },
+  {
+   "id": "d70",
+   "format": "order",
+   "level": 3,
+   "title": "La place du village",
+   "context": "Cinq photos du même banc, un jour d'été.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Ciel violet. Le lampadaire vient de s'allumer."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Les ombres sont toutes petites. Les deux aiguilles de l'horloge sont sur le 12."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Nuit noire, volets fermés. Un chat traverse sous le lampadaire."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Les ombres s'allongent vers l'est. Un vieux monsieur mange une glace."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Les volets s'ouvrent. L'herbe est couverte de rosée."
+    }
+   ],
+   "answer": [
+    "e",
+    "b",
+    "d",
+    "a",
+    "c"
+   ],
+   "steps": [
+    "La rosée, c'est le matin ; à midi, elle a séché.",
+    "Après midi, le soleil passe à l'ouest et les ombres partent vers l'est.",
+    "Il n'y a plus d'ombre du soleil quand le ciel est violet.",
+    "Le ciel est encore violet quand la lampe s'allume, puis il fait nuit noire."
+   ]
+  },
+  {
+   "id": "d71",
+   "format": "lie",
+   "level": 1,
+   "title": "Pas de colis",
+   "who": "Nadège, gardienne de l'immeuble",
+   "context": "Un colis pour vous ? Non. Le livreur n'est pas passé aujourd'hui.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "D'un voisin",
+     "text": "Les miens mettent toujours une semaine."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · hier",
+     "text": "Un camion de livraison garé devant l'immeuble d'en face."
+    },
+    {
+     "id": "c",
+     "kind": "mail",
+     "source": "Boutique · lundi",
+     "text": "Votre commande est partie. Livraison dans trois à cinq jours."
+    },
+    {
+     "id": "d",
+     "kind": "log",
+     "source": "Suivi du colis · aujourd'hui, 11 h 05",
+     "text": "Remis à la gardienne. Signature : Nadège."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Porte de la loge",
+     "text": "Je reviens dans dix minutes."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Elle a signé à 11 h 05. Le camion en face, c'était hier, et pour quelqu'un d'autre."
+  },
+  {
+   "id": "d72",
+   "format": "code",
+   "level": 2,
+   "title": "Le tiroir du bibliothécaire",
+   "context": "Il aime le silence et les multiplications.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Fiche 1",
+     "text": "Le premier chiffre est le double du deuxième."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Fiche 2",
+     "text": "Le troisième est le double du premier."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Fiche 3",
+     "text": "Le dernier est un zéro. La somme des quatre fait 14."
+    }
+   ],
+   "answer": [
+    "4",
+    "2",
+    "8",
+    "0"
+   ],
+   "explanation": "Si le deuxième est 2 : 4, 2, 8, 0. La somme fait bien 14. Avec 1, elle ferait 7."
+  },
+  {
+   "id": "d73",
+   "format": "lie",
+   "level": 1,
+   "title": "La grasse matinée",
+   "who": "Bilal, étudiant",
+   "context": "Samedi, j'ai dormi jusqu'à midi. Je n'ai pas quitté mon lit.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Volets de la chambre · samedi",
+     "text": "Ouverture automatique : 12 h 00."
+    },
+    {
+     "id": "b",
+     "kind": "agenda",
+     "source": "Agenda · samedi",
+     "text": "RIEN. Absolument rien."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Bilal · samedi, 9 h 25",
+     "text": "Je suis au marché, il reste des fraises. J'en prends deux barquettes ?"
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · samedi, 14 h",
+     "text": "Un lit défait, un oreiller par terre."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De Bilal · vendredi, 23 h 50",
+     "text": "Demain, je ne mets pas de réveil."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "À 9 h 25, il choisissait des fraises. Il avait prévu de dormir : prévoir n'est pas faire."
+  },
+  {
+   "id": "d74",
+   "format": "order",
+   "level": 3,
+   "title": "Quatre pour cent",
+   "context": "La batterie de Noémie, sur cinq captures.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Capture",
+     "text": "88 %, sans câble. Message : « Je quitte le café, j'ai bu quatre thés. »"
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Capture",
+     "text": "12 %, en charge. Message : « Sauvée. Je suis au café de la gare. »"
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Capture",
+     "text": "41 %. Message : « Le train arrive en gare. J'ai regardé trois films. »"
+    },
+    {
+     "id": "d",
+     "kind": "log",
+     "source": "Capture",
+     "text": "96 %. Application ouverte : billet de train, « départ dans 5 min »."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Capture",
+     "text": "4 %. Message : « Je cherche un café avec une prise, vite ! »"
+    }
+   ],
+   "answer": [
+    "d",
+    "c",
+    "e",
+    "b",
+    "a"
+   ],
+   "steps": [
+    "Elle prend le train presque pleine, elle arrive à 41 %.",
+    "La batterie baisse encore tant qu'elle ne trouve pas de prise.",
+    "12 % vient après 4 % : cette fois, le téléphone est en charge.",
+    "Elle part du café avec 88 %, une fois rechargée."
+   ]
+  },
+  {
+   "id": "d75",
+   "format": "lie",
+   "level": 1,
+   "title": "Pas de spoiler",
+   "who": "Coralie, amie de cinéma",
+   "context": "Ce film ? Je ne l'ai pas encore vu. Ne me raconte surtout rien !",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Cinéma",
+     "text": "Deux places pour jeudi, 20 h. Réservées par Coralie."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Liste de Coralie",
+     "text": "Films à voir cet hiver : quatorze."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Coralie à sa cousine · mardi",
+     "text": "J'ai pleuré tout le long du générique. Quand le chien revient, à la fin…"
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · lundi",
+     "text": "L'affiche du film : un chien, une route, un coucher de soleil."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De Coralie · dimanche",
+     "text": "On va le voir ensemble jeudi ?"
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "On ne pleure pas pendant le générique d'un film qu'on n'a pas vu."
+  },
+  {
+   "id": "d76",
+   "format": "code",
+   "level": 2,
+   "title": "Soir de finale",
+   "context": "La tablette du salon, verrouillée par le petit frère.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Au dos",
+     "text": "Code : le score de la finale, le gagnant d'abord. Puis l'heure du coup d'envoi."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De l'oncle Slim",
+     "text": "On perdait 1 à 0, et après, trois buts en dix minutes ! Plus rien ensuite."
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Agenda",
+     "text": "FINALE. Coup d'envoi à 21 h."
+    }
+   ],
+   "answer": [
+    "3",
+    "1",
+    "2",
+    "1"
+   ],
+   "explanation": "Menés 1 à 0, ils marquent trois fois : 3 à 1. Puis 21 heures."
+  },
+  {
+   "id": "d77",
+   "format": "lie",
+   "level": 3,
+   "title": "Le train de 18 h 04",
+   "who": "Gwenaël, attendu à Angers",
+   "context": "J'étais dans le train de 18 h 04 pour Nantes. Impossible de descendre à Angers : il était direct.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "control",
+     "source": "Contrôle à bord · 18 h 40",
+     "text": "Gwenaël R., train 18 h 04, voiture 5. Endormi."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De Gwenaël · 20 h 15",
+     "text": "Je suis à Nantes. Longue histoire."
+    },
+    {
+     "id": "c",
+     "kind": "log",
+     "source": "Panneau du quai, 18 h 04",
+     "text": "Nantes. Voie 7. Arrêts : Le Mans, Angers."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Billet de Gwenaël",
+     "text": "18 h 04, Paris → Angers."
+    },
+    {
+     "id": "e",
+     "kind": "log",
+     "source": "Panneau du quai, 18 h 21",
+     "text": "Nantes. Voie 9. Direct."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Le 18 h 04 s'arrêtait à Angers. Le direct, c'était le suivant. Lui, il dormait."
+  },
+  {
+   "id": "d78",
+   "format": "order",
+   "level": 1,
+   "title": "Un passager clandestin",
+   "context": "Ce qu'Imane a trouvé sous sa voiture.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "D'Imane",
+     "text": "Il a déjà perdu son collier."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "D'Imane",
+     "text": "C'est décidé : il s'appelle Moteur."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un collier neuf, gravé « Moteur », autour d'un cou minuscule."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Vétérinaire",
+     "text": "Chaton, six semaines, en bonne santé. Nom : pas encore choisi."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Deux yeux verts, dans le noir, sous une voiture."
+    }
+   ],
+   "answer": [
+    "e",
+    "d",
+    "b",
+    "c",
+    "a"
+   ],
+   "steps": [
+    "Il fallait le trouver pour l'emmener chez le vétérinaire.",
+    "Chez le vétérinaire, il n'avait pas encore de nom.",
+    "On grave le nom après l'avoir choisi.",
+    "Il a porté le collier avant de le perdre."
+   ]
+  },
+  {
+   "id": "d79",
+   "format": "lie",
+   "level": 2,
+   "title": "À deux mains",
+   "who": "Constance, pianiste",
+   "context": "Hier soir, j'ai joué tout le concert, des deux mains, sans une faute.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "agenda",
+     "source": "Agenda de Constance",
+     "text": "Hier : répétition à 15 h, concert à 20 h."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De sa mère · hier, 23 h",
+     "text": "Alors, ce concert ?"
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Pressing · hier",
+     "text": "Une robe de scène noire."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Affiche",
+     "text": "Constance B., piano. Hier, 20 h, salle Ravel."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Hôpital · avant-hier",
+     "text": "Main gauche cassée. Plâtre jusqu'au bout des doigts, cinq semaines."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "Avec un plâtre jusqu'au bout des doigts, on ne joue pas des deux mains."
+  },
+  {
+   "id": "d80",
+   "format": "code",
+   "level": 1,
+   "title": "Bon anniversaire, Farida",
+   "context": "Son téléphone sonne depuis ce matin.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Post-it",
+     "text": "Code : mon anniversaire. Le jour, puis le mois."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "D'un ami · 7 mars",
+     "text": "Joyeux anniversaire, avec un jour de retard !"
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un gâteau, trop de bougies pour les compter."
+    }
+   ],
+   "answer": [
+    "0",
+    "6",
+    "0",
+    "3"
+   ],
+   "explanation": "L'ami écrit le 7 mars, un jour trop tard : c'était le 6 mars. 06, puis 03."
+  },
+  {
+   "id": "d81",
+   "format": "lie",
+   "level": 3,
+   "title": "Le thé d'Edwige",
+   "who": "Edwige, cambriolée",
+   "context": "Je suis rentrée, j'ai vu le désordre, et j'ai appelé tout de suite, sans toucher à rien.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "call",
+     "source": "Police secours · 18 h 30",
+     "text": "Appel d'Edwige. Durée : 1 min 10."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "D'Edwige à sa fille · 18 h 45",
+     "text": "Ne t'inquiète pas, ils sont là."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Carnet du policier",
+     "text": "Arrivés deux minutes après l'appel. Elle ouvre en chaussons. Son thé, à moitié bu, est déjà tiède."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · le salon",
+     "text": "Tiroirs ouverts, papiers par terre."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Bus 12 · 17 h 52",
+     "text": "Un trajet, arrêt « Mairie »."
+    }
+   ],
+   "answer": [
+    "c"
+   ],
+   "explanation": "Enlever ses chaussures, faire du thé, en boire la moitié, le laisser tiédir : elle n'a pas appelé « tout de suite »."
+  },
+  {
+   "id": "d82",
+   "format": "order",
+   "level": 1,
+   "title": "Grande chaleur",
+   "context": "Un samedi à 38 degrés, chez les Moreau.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "De M. Moreau",
+     "text": "Au secours, quelqu'un a une pompe ?"
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Magasin de jouets",
+     "text": "Une piscine gonflable. Pompe non comprise."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Quatre enfants et un chien dans l'eau."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "Du voisin",
+     "text": "J'en ai une, je vous l'apporte."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "La piscine bien gonflée. Le tuyau commence à la remplir."
+    }
+   ],
+   "answer": [
+    "b",
+    "a",
+    "d",
+    "e",
+    "c"
+   ],
+   "steps": [
+    "Il découvre qu'il manque la pompe après l'achat.",
+    "Le voisin répond à l'appel.",
+    "Il fallait la pompe pour gonfler la piscine.",
+    "On la remplit avant de s'y baigner."
+   ]
+  },
+  {
+   "id": "d83",
+   "format": "lie",
+   "level": 2,
+   "title": "Un après-midi au musée",
+   "who": "Wassim, cousin cultivé",
+   "context": "Mardi, j'ai passé tout l'après-midi au musée des Automates. J'ai tout vu, salle par salle.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · sans date",
+     "text": "Un canard mécanique derrière une vitre."
+    },
+    {
+     "id": "b",
+     "kind": "agenda",
+     "source": "Agenda de Wassim · mardi",
+     "text": "Musée !!!"
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Wassim · mardi, 14 h",
+     "text": "Je pars au musée !"
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Panneau à l'entrée du musée",
+     "text": "Ouvert de 10 h à 18 h. Fermé le mardi."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Musée des Automates",
+     "text": "Une entrée, valable un mois."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Il est bien parti, mardi à 14 h. Le musée, lui, était fermé."
+  },
+  {
+   "id": "d84",
+   "format": "code",
+   "level": 3,
+   "title": "Le miroir d'Ambre",
+   "context": "Un code qui se regarde.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Sur le miroir",
+     "text": "Mon code se lit pareil dans les deux sens."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Au dos du miroir",
+     "text": "Les deux premiers chiffres : l'âge de ma fille."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "D'Ambre",
+     "text": "Dans trois ans, ma fille aura vingt ans. Je n'y crois pas."
+    }
+   ],
+   "answer": [
+    "1",
+    "7",
+    "7",
+    "1"
+   ],
+   "explanation": "Sa fille a 17 ans. Dans les deux sens : 17, puis 71."
+  },
+  {
+   "id": "d85",
+   "format": "lie",
+   "level": 1,
+   "title": "Le batteur du quatrième",
+   "who": "Gaspard, musicien",
+   "context": "Hier soir, j'ai rangé mes baguettes à 22 heures. Après, plus une note.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Pharmacie · ce matin",
+     "text": "Bouchons d'oreilles × 6."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De la voisine · hier, 21 h 40",
+     "text": "Encore vingt minutes, Gaspard. Je compte."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Règlement de l'immeuble",
+     "text": "Pas de musique après 22 heures."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · hier, 22 h 05",
+     "text": "Une batterie sous un drap, des baguettes dans un tiroir."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De Gaspard · hier, 23 h 52",
+     "text": "Écoute mon solo ! Je viens de le finir, d'une seule traite !"
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "À 23 h 52, il « vient de finir » son solo. La photo de 22 h 05 était une jolie mise en scène."
+  },
+  {
+   "id": "d86",
+   "format": "order",
+   "level": 2,
+   "title": "Mille pièces",
+   "context": "Le puzzle de Mamie Suze.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le ciel et la mer sont finis. Il manque tout le phare."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un cadre de pièces. Au milieu, rien."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le chien, l'air innocent. Un bout de carton dépasse de sa bouche."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "De Mamie Suze",
+     "text": "999. IL EN MANQUE UNE."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le puzzle complet. Une pièce du phare est un peu mâchée."
+    }
+   ],
+   "answer": [
+    "b",
+    "a",
+    "d",
+    "c",
+    "e"
+   ],
+   "steps": [
+    "On remplit le cadre une fois qu'il est fini.",
+    "Il manquait tout le phare ; puis il ne manque plus qu'une pièce.",
+    "Elle cherche la pièce, elle trouve le chien.",
+    "Il fallait reprendre la pièce au chien pour finir."
+   ]
+  },
+  {
+   "id": "d87",
+   "format": "lie",
+   "level": 1,
+   "title": "Zéro sucre",
+   "who": "Mireille, voisine",
+   "context": "Depuis lundi, je n'ai pas touché à un seul bonbon.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · mercredi",
+     "text": "Mireille, un caramel dans la joue, un papier doré à la main."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De Mireille · mardi",
+     "text": "J'achète des caramels pour les petits-enfants."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Supérette · mercredi",
+     "text": "Caramels, un sachet."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Sur la porte du placard",
+     "text": "NON."
+    },
+    {
+     "id": "e",
+     "kind": "agenda",
+     "source": "Agenda",
+     "text": "Dentiste, vendredi, 10 h."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Acheter des caramels, ce n'est pas en manger. En avoir un dans la joue, si."
+  },
+  {
+   "id": "d88",
+   "format": "code",
+   "level": 3,
+   "title": "Un, deux, trois, quatre",
+   "context": "Le coffre d'un amateur d'énigmes.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Premier papier",
+     "text": "Les chiffres 1, 2, 3 et 4, une fois chacun."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Deuxième papier",
+     "text": "Le 1 n'est ni au début ni à la fin. Le 4 est juste à côté du 1."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Troisième papier",
+     "text": "Le 2 est à la fin. Le 3 ne touche ni le 2 ni le 4."
+    }
+   ],
+   "answer": [
+    "3",
+    "1",
+    "4",
+    "2"
+   ],
+   "explanation": "Le 2 est dernier, le 1 est au milieu. Le 3 n'a que le 1 pour voisin : il est premier, puis viennent le 1 et le 4."
+  },
+  {
+   "id": "d89",
+   "format": "lie",
+   "level": 1,
+   "title": "Six étages à pied",
+   "who": "Loïc, en retard",
+   "context": "Désolé, l'ascenseur est en panne depuis ce matin. J'ai dû monter à pied.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Ascenseur · aujourd'hui",
+     "text": "214 trajets depuis 7 h. Aucun arrêt, aucun incident."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De Loïc · 9 h 12",
+     "text": "J'arrive, je suis dans le hall !"
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Affiche dans le hall, vendredi dernier",
+     "text": "Ascenseur en panne. Réparation lundi."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · 9 h 20",
+     "text": "Loïc, tout rouge, une main sur le cœur."
+    },
+    {
+     "id": "e",
+     "kind": "agenda",
+     "source": "Agenda",
+     "text": "Réunion à 9 h, sixième étage."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "L'ascenseur a tourné toute la journée. L'affiche datait de la semaine d'avant."
+  },
+  {
+   "id": "d90",
+   "format": "order",
+   "level": 2,
+   "title": "La barbe d'Émile",
+   "context": "Le pari d'un supporter.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un écran : 0 à 4. Émile se cache les yeux, sa barbe dépasse des mains."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Émile, le menton tout nu, tout blanc. Le reste du visage est bronzé."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "D'Émile",
+     "text": "Si on perd la finale, je rase tout. Dix ans de barbe. Je suis tranquille."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Émile, une barbe de trois jours. Légende : « Elle revient. »"
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De sa fille",
+     "text": "La maîtresse a demandé qui venait me chercher. J'ai dit : je ne sais pas."
+    }
+   ],
+   "answer": [
+    "c",
+    "a",
+    "b",
+    "e",
+    "d"
+   ],
+   "steps": [
+    "On parie avant le match.",
+    "Il a encore sa barbe devant l'écran.",
+    "Sa fille ne le reconnaît plus une fois rasé.",
+    "Trois jours plus tard, elle repousse."
+   ]
+  },
+  {
+   "id": "d91",
+   "format": "lie",
+   "level": 3,
+   "title": "La vitre",
+   "who": "Ludovic, propriétaire",
+   "context": "Le voleur a cassé la vitre depuis le jardin pour entrer dans le salon.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · le jardin",
+     "text": "Sous la fenêtre, l'herbe brille : des dizaines de morceaux de verre."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Déclaration",
+     "text": "Objets volés : une horloge, un vase."
+    },
+    {
+     "id": "c",
+     "kind": "mail",
+     "source": "Assurance",
+     "text": "Le bris de vitre est remboursé en cas d'effraction."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · la fenêtre",
+     "text": "Un grand trou dans la vitre du salon."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De la voisine",
+     "text": "J'ai entendu du verre, vers 15 heures."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Une vitre cassée depuis le jardin tombe dans le salon. Ici, le verre est dehors : le coup est venu de l'intérieur."
+  },
+  {
+   "id": "d92",
+   "format": "code",
+   "level": 1,
+   "title": "Chez Paolo",
+   "context": "Une porte d'immeuble, un clavier, un bouquet qui a soif.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "De Paolo",
+     "text": "Le code ? Mon numéro de rue, puis mon numéro d'appartement."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Fleuriste",
+     "text": "Livrer à : Paolo Ricci, 27 rue des Acacias."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Boîte aux lettres",
+     "text": "P. Ricci. Appartement 14, 3e étage."
+    }
+   ],
+   "answer": [
+    "2",
+    "7",
+    "1",
+    "4"
+   ],
+   "explanation": "27 rue des Acacias, appartement 14. L'étage ne sert à rien."
+  },
+  {
+   "id": "d93",
+   "format": "lie",
+   "level": 2,
+   "title": "Plein de soleil",
+   "who": "Bérénice, agent immobilier",
+   "context": "Je l'ai visité hier à midi : le salon était inondé de soleil.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Météo · hier",
+     "text": "Grand soleil, pas un nuage."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Plan de l'appartement",
+     "text": "Salon : une seule fenêtre, plein nord, sur une cour étroite."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo de l'annonce",
+     "text": "Un salon très lumineux. Toutes les lampes sont allumées."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "De Bérénice · hier, 11 h 50",
+     "text": "J'arrive à l'appartement."
+    },
+    {
+     "id": "e",
+     "kind": "agenda",
+     "source": "Agenda · hier",
+     "text": "12 h : visite."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Chez nous, le soleil n'entre jamais par une fenêtre plein nord à midi. Même par beau temps."
+  },
+  {
+   "id": "d94",
+   "format": "order",
+   "level": 1,
+   "title": "Un week-end à Lisbonne",
+   "context": "Le téléphone de Margaux, en désordre.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une aile d'avion au-dessus des nuages. Légende : « C'est parti ! »"
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De Margaux",
+     "text": "On part où, finalement ? Lisbonne ou Rome ?"
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Margaux",
+     "text": "Rentrée. J'ai mal aux pieds et je suis heureuse."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un tramway jaune dans une rue en pente."
+    },
+    {
+     "id": "e",
+     "kind": "mail",
+     "source": "Compagnie aérienne",
+     "text": "Réservation confirmée : Lisbonne, vendredi, 7 h 10."
+    }
+   ],
+   "answer": [
+    "b",
+    "e",
+    "a",
+    "d",
+    "c"
+   ],
+   "steps": [
+    "Elle choisit la ville avant de réserver.",
+    "Elle réserve avant de voler.",
+    "Le tramway est à Lisbonne : il faut d'abord y arriver.",
+    "Le retour, c'est la fin."
+   ]
+  },
+  {
+   "id": "d95",
+   "format": "lie",
+   "level": 3,
+   "title": "Vers minuit",
+   "who": "Côme, dans son chalet",
+   "context": "Vers minuit, un homme est sorti par la porte de derrière et s'est enfui à travers le jardin.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo du jardin · 7 h",
+     "text": "La neige va de la porte à la clôture, lisse comme un drap."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Météo · cette nuit",
+     "text": "Neige jusqu'à 21 h, puis ciel clair."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Côme · 0 h 10",
+     "text": "Il y avait quelqu'un chez moi !"
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo de la rue · 7 h",
+     "text": "Des traces de pas et de pneus, dans tous les sens."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Sur la porte de derrière",
+     "text": "Tirer fort."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "La neige s'est arrêtée à 21 heures. Un homme qui court dans le jardin à minuit y laisse des pas."
+  },
+  {
+   "id": "d96",
+   "format": "code",
+   "level": 1,
+   "title": "Le journal de Zoé",
+   "context": "Interdit aux frères.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Première page",
+     "text": "Quatre chiffres, tous impairs, tous différents."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Deuxième page",
+     "text": "Le 9 n'est pas invité."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Troisième page",
+     "text": "Du plus grand au plus petit."
+    }
+   ],
+   "answer": [
+    "7",
+    "5",
+    "3",
+    "1"
+   ],
+   "explanation": "Les chiffres impairs sans le 9 : 1, 3, 5, 7. Du plus grand au plus petit : 7531."
+  },
+  {
+   "id": "d97",
+   "format": "lie",
+   "level": 2,
+   "title": "Le chien de garde",
+   "who": "Régis, très inquiet",
+   "context": "Un voleur est venu cette nuit. Mon chien Brutus a aboyé pendant dix minutes !",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "log",
+     "source": "Mairie · le quartier",
+     "text": "Trois cambriolages depuis janvier."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De la voisine · ce matin",
+     "text": "Moi, je dors avec des bouchons, je n'entends jamais rien."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · ce matin",
+     "text": "Brutus, énorme, couché en travers de la porte."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Vétérinaire · hier",
+     "text": "Brutus, opéré de la gorge ce matin. Il ne pourra pas aboyer pendant deux semaines."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Serrurier · le mois dernier",
+     "text": "Deux verrous."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Brutus ne peut pas aboyer. La voisine, elle, ne peut rien confirmer : elle n'entend jamais rien."
+  },
+  {
+   "id": "d98",
+   "format": "order",
+   "level": 3,
+   "title": "Rue du Puits",
+   "context": "La même maison, au fil des ans.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une maison neuve aux volets bleus. Un arbre pas plus haut qu'un enfant."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Les volets sont rouge vif. L'arbre arrive au premier étage."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un champ. Un panneau : « Terrain à bâtir »."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Quatre murs, pas de toit, une bétonnière."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "L'arbre dépasse le toit. Le rouge des volets s'écaille ; dessous, on voit du bleu."
+    }
+   ],
+   "answer": [
+    "c",
+    "d",
+    "a",
+    "b",
+    "e"
+   ],
+   "steps": [
+    "Le terrain, puis les murs.",
+    "Il fallait un toit pour finir la maison.",
+    "Le bleu était dessous : il est venu avant le rouge. Et l'arbre a grandi.",
+    "Le rouge est vif avant de s'écailler."
+   ]
+  },
+  {
+   "id": "d99",
+   "format": "lie",
+   "level": 1,
+   "title": "Allergique",
+   "who": "Éva, amie",
+   "context": "Garder ton chat ? J'aurais adoré. Mais je suis allergique aux chats depuis toujours.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo d'Éva · l'été dernier",
+     "text": "Éva endormie, trois chats sur elle. Légende : « Sept ans que je dors comme ça. »"
+    },
+    {
+     "id": "b",
+     "kind": "agenda",
+     "source": "Agenda d'Éva",
+     "text": "Vacances du 3 au 10."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Pharmacie · en avril",
+     "text": "Mouchoirs × 12."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "D'Éva · hier",
+     "text": "Ton chat est magnifique. De loin."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Ordonnance d'Éva",
+     "text": "Allergie au pollen. Un comprimé le matin, au printemps."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Elle dort avec trois chats depuis sept ans. Son allergie, la vraie, c'est le pollen."
+  },
+  {
+   "id": "d100",
+   "format": "code",
+   "level": 2,
+   "title": "Le jardin partagé",
+   "context": "Un cabanon, un cadenas, des outils.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Sur le cabanon",
+     "text": "Code : les jours du mois des amoureux, puis les jours du mois des farces."
+    },
+    {
+     "id": "b",
+     "kind": "agenda",
+     "source": "Calendrier de l'année",
+     "text": "14 février : Saint-Valentin. 1er avril : poisson d'avril !"
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "D'une jardinière",
+     "text": "Non, cette année n'est pas bissextile. Je l'ai vérifié."
+    }
+   ],
+   "answer": [
+    "2",
+    "8",
+    "3",
+    "0"
+   ],
+   "explanation": "Février a 28 jours cette année, avril en a 30."
+  },
+  {
+   "id": "d101",
+   "format": "lie",
+   "level": 1,
+   "title": "Du premier coup",
+   "who": "Kévin, nouveau conducteur",
+   "context": "Mon permis ? Je l'ai eu du premier coup.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "De Kévin · le 12",
+     "text": "JE L'AI !!!"
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Mot du moniteur",
+     "text": "Bon travail. Pense aux clignotants."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · le 12",
+     "text": "Kévin embrasse un volant."
+    },
+    {
+     "id": "d",
+     "kind": "ticket",
+     "source": "Auto-école",
+     "text": "Vingt leçons. Payé."
+    },
+    {
+     "id": "e",
+     "kind": "mail",
+     "source": "Centre d'examen",
+     "text": "Kévin L., vous êtes convoqué le 12 pour votre troisième présentation."
+    }
+   ],
+   "answer": [
+    "e"
+   ],
+   "explanation": "Troisième présentation : il y en a donc eu deux avant."
+  },
+  {
+   "id": "d102",
+   "format": "order",
+   "level": 3,
+   "title": "Un seul mot",
+   "context": "Une feuille de papier entre deux voisins.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "La feuille est dans un cadre, au-dessus de deux tasses."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une feuille bien lisse. Un seul mot : « Pardon. »"
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un papier plié en quatre dépasse sous une porte."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Sur la feuille, « Non » est barré. À côté : « Bon. Café ? »"
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "La feuille, marquée de plis. Sous « Pardon », une autre écriture : « Non. »"
+    }
+   ],
+   "answer": [
+    "b",
+    "c",
+    "e",
+    "d",
+    "a"
+   ],
+   "steps": [
+    "La feuille est lisse avant d'être pliée.",
+    "Le voisin doit la recevoir pour répondre. Les plis sont là.",
+    "On écrit « Non » avant de le barrer.",
+    "On encadre la feuille une fois le café accepté."
+   ]
+  },
+  {
+   "id": "d103",
+   "format": "lie",
+   "level": 1,
+   "title": "L'eau était glacée",
+   "who": "Solène, en vacances",
+   "context": "Je ne me suis pas baignée une seule fois. L'eau était bien trop froide.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo · jeudi",
+     "text": "Solène dans les vagues, de l'eau jusqu'au cou, les bras en l'air."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · mercredi",
+     "text": "Une serviette sèche, bien pliée sur le sable."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Boutique de plage",
+     "text": "Une crème solaire, un chapeau."
+    },
+    {
+     "id": "d",
+     "kind": "log",
+     "source": "Poste de secours · jeudi",
+     "text": "Eau : 14 degrés. Drapeau vert."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De Solène · mercredi",
+     "text": "J'ai trempé un orteil. Plus jamais."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Mercredi, un orteil. Jeudi, le reste."
+  },
+  {
+   "id": "d104",
+   "format": "code",
+   "level": 2,
+   "title": "L'horloge du salon",
+   "context": "Elle ne donne plus l'heure. Elle donne le code.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une horloge à aiguilles. La petite est entre le 4 et le 5. La grande est sur le 6."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Derrière l'horloge",
+     "text": "Lis-la comme un après-midi, en quatre chiffres."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De Tante Odette",
+     "text": "Elle s'est arrêtée en hiver. Ne la remets surtout pas à l'heure."
+    }
+   ],
+   "answer": [
+    "1",
+    "6",
+    "3",
+    "0"
+   ],
+   "explanation": "Quatre heures et demie de l'après-midi : 16 h 30."
+  },
+  {
+   "id": "d105",
+   "format": "lie",
+   "level": 3,
+   "title": "3 h 15",
+   "who": "Anselme, horloger",
+   "context": "Ma montre s'est arrêtée toute seule, au moment du choc : à 3 h 15. Je n'ai pas touché aux aiguilles.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "D'Anselme · 16 h 02",
+     "text": "Un petit accident. Tout va bien, sauf ma montre."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · la montre",
+     "text": "Verre fendu. Les deux aiguilles sont l'une sur l'autre, exactement sur le 3."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Constat",
+     "text": "Choc léger, dans l'après-midi. Personne n'est blessé."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Assurance",
+     "text": "À quelle heure exacte a eu lieu le choc ?"
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Station-service · 14 h 58",
+     "text": "Plein d'essence."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "À 3 h 15, la petite aiguille a déjà dépassé le 3. Pile sur le 3, elle a été placée à la main."
+  },
+  {
+   "id": "d106",
+   "format": "order",
+   "level": 1,
+   "title": "La fleur d'Aurèle",
+   "context": "Un été sur un balcon.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le même pot. Deux petites feuilles."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une grande fleur jaune, plus haute que le chat."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un pot de terre humide. Rien d'autre. Un sachet ouvert à côté."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "La fleur est sèche. Une poignée de graines dans une main."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Sachet de graines",
+     "text": "Tournesols. Ouvrir ici. (Le sachet est intact.)"
+    }
+   ],
+   "answer": [
+    "e",
+    "c",
+    "a",
+    "b",
+    "d"
+   ],
+   "steps": [
+    "On ouvre le sachet pour semer.",
+    "La terre d'abord, les feuilles ensuite.",
+    "Les feuilles viennent avant la fleur.",
+    "La fleur donne ses graines en séchant."
+   ]
+  },
+  {
+   "id": "d107",
+   "format": "lie",
+   "level": 2,
+   "title": "Un anniversaire rare",
+   "who": "Blanche, au jeu des présentations",
+   "context": "Je suis née le 29 février 1994. Ça ne s'invente pas !",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Un gâteau. Une seule bougie en forme de point d'interrogation."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Almanach",
+     "text": "Années avec un 29 février : 1988, 1992, 1996, 2000, 2004."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "De son frère · un 28 février",
+     "text": "Bon anniversaire, avec un jour d'avance. Ou pas."
+    },
+    {
+     "id": "d",
+     "kind": "note",
+     "source": "Carte de fidélité",
+     "text": "Blanche D. Cadeau le mois de votre anniversaire."
+    },
+    {
+     "id": "e",
+     "kind": "agenda",
+     "source": "Agenda",
+     "text": "Février : 28 jours cette année."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "1994 n'est pas dans la liste : cette année-là, février s'est arrêté au 28."
+  },
+  {
+   "id": "d108",
+   "format": "code",
+   "level": 1,
+   "title": "Deux vieux bateaux",
+   "context": "Le coffre d'un marin à la retraite.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Sur le coffre",
+     "text": "Code : l'année de naissance du Courlis."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Plaque du Courlis",
+     "text": "« Construit douze ans avant la Marie-Rose. »"
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Plaque de la Marie-Rose",
+     "text": "« Mise à l'eau en 1963. »"
+    }
+   ],
+   "answer": [
+    "1",
+    "9",
+    "5",
+    "1"
+   ],
+   "explanation": "1963 moins 12 : 1951."
+  },
+  {
+   "id": "d109",
+   "format": "lie",
+   "level": 3,
+   "title": "Le dernier jour de juin",
+   "who": "Thibaut, neveu",
+   "context": "Ma tante a signé ce papier devant moi, et elle a écrit la date elle-même. Elle avait toute sa tête.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "De la tante · en juillet",
+     "text": "Thibaut est gentil, mais il ne sait pas compter."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · bas de la page",
+     "text": "« Fait à Rouen, le 31 juin. » Une signature."
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Agenda de la tante · juin",
+     "text": "Rouen, chez Thibaut, du 28 au 30."
+    },
+    {
+     "id": "d",
+     "kind": "log",
+     "source": "Médecin de la tante",
+     "text": "Mémoire excellente. Ancienne professeure de calcul."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Première page",
+     "text": "Je laisse ma maison à mon neveu Thibaut."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Le mois de juin n'a que trente jours. Une professeure de calcul qui a toute sa tête n'écrit pas « 31 juin »."
+  },
+  {
+   "id": "d110",
+   "format": "order",
+   "level": 1,
+   "title": "La dent de Nino",
+   "context": "Une grande journée, à six ans.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Mot sous l'oreiller",
+     "text": "Chère petite souris, voici ma dent. J'aimerais bien la garder."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Magasin de jouets",
+     "text": "Un yoyo, 2,00 €. Payé avec une seule pièce."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Nino sourit. Il y a un trou. La dent est dans sa main."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "De Nino, avec le téléphone de Maman",
+     "text": "ELLE BOUGE"
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Sous l'oreiller : une pièce de deux euros. Et la dent."
+    }
+   ],
+   "answer": [
+    "d",
+    "c",
+    "a",
+    "e",
+    "b"
+   ],
+   "steps": [
+    "Une dent bouge avant de tomber.",
+    "Il l'a dans la main avant de la mettre sous l'oreiller.",
+    "La pièce est la réponse au mot.",
+    "Il dépense la pièce après l'avoir reçue."
+   ]
+  },
+  {
+   "id": "d111",
+   "format": "lie",
+   "level": 2,
+   "title": "Six cents pages",
+   "who": "Firouz, grand lecteur",
+   "context": "J'ai lu ce roman hier, en entier, dans le train pour Lille. Six cents pages !",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Marque-page",
+     "text": "Un vieux ticket de métro. Il sert pour tous ses livres."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Billet de train · hier",
+     "text": "Paris 9 h 46 → Lille 10 h 48."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Librairie de la gare · hier, 9 h 30",
+     "text": "Un roman, 600 pages, 23 €."
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · hier",
+     "text": "Un gros livre fermé sur une tablette de train."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De Firouz · hier, 11 h",
+     "text": "Quel livre ! La couverture est superbe."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "Une heure et deux minutes pour six cents pages : dix pages par minute. Il a surtout lu la couverture."
+  },
+  {
+   "id": "d112",
+   "format": "code",
+   "level": 3,
+   "title": "Le train de nuit",
+   "context": "Le cadenas d'une valise, au réveil.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "ticket",
+     "source": "Billet",
+     "text": "Départ 22 h 50. Durée du trajet : 7 h 35."
+    },
+    {
+     "id": "b",
+     "kind": "message",
+     "source": "De Leïla · sur le quai",
+     "text": "Arrivée ! Avec vingt minutes de retard, bien sûr."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Étiquette de la valise",
+     "text": "Code : l'heure où je suis vraiment arrivée."
+    }
+   ],
+   "answer": [
+    "0",
+    "6",
+    "4",
+    "5"
+   ],
+   "explanation": "22 h 50 plus 7 h 35 : 6 h 25 le lendemain. Plus vingt minutes de retard : 6 h 45."
+  },
+  {
+   "id": "d113",
+   "format": "lie",
+   "level": 1,
+   "title": "Fait main",
+   "who": "Alban, invité",
+   "context": "Ce vase, je l'ai fabriqué moi-même. J'y ai passé tout un mois.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Carte avec le vase",
+     "text": "Fait avec amour."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo · mars",
+     "text": "Alban, de la terre jusqu'aux oreilles."
+    },
+    {
+     "id": "c",
+     "kind": "message",
+     "source": "D'Alban · en mars",
+     "text": "Je me mets à la poterie !"
+    },
+    {
+     "id": "d",
+     "kind": "photo",
+     "source": "Photo · sous le vase",
+     "text": "Une étiquette à moitié grattée : « 19,90 €, fabriqué en usine »."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Atelier de poterie · mars",
+     "text": "Un cours d'essai."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "L'étiquette dit d'où vient le vase. Son cours de poterie, lui, a bien eu lieu. Une fois."
+  },
+  {
+   "id": "d114",
+   "format": "order",
+   "level": 2,
+   "title": "Une bouteille à la mer",
+   "context": "Neuf ans de voyage.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une bouteille toute propre flotte près d'un ponton."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "La même bouteille, couverte de coquillages, sur un sable rose."
+    },
+    {
+     "id": "c",
+     "kind": "mail",
+     "source": "D'une inconnue",
+     "text": "Cher Jules, j'ai ouvert ta bouteille ce matin. Tu dois être grand, maintenant."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "De Jules",
+     "text": "J'ai dix-sept ans et je pleure devant un e-mail."
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Feuille de cahier",
+     "text": "Si tu trouves cette bouteille, écris-moi. Jules, 8 ans."
+    }
+   ],
+   "answer": [
+    "e",
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "steps": [
+    "On écrit le mot avant de le mettre dans la bouteille.",
+    "La bouteille est propre au départ, couverte de coquillages à l'arrivée.",
+    "Il fallait trouver la bouteille pour l'ouvrir.",
+    "Jules lit la réponse à la fin."
+   ]
+  },
+  {
+   "id": "d115",
+   "format": "lie",
+   "level": 1,
+   "title": "Perdue en montagne",
+   "who": "Jeanne, collègue",
+   "context": "Tout le week-end, je n'avais aucun réseau. Impossible de téléphoner.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "call",
+     "source": "Téléphone de Jeanne · dimanche, 15 h",
+     "text": "Appel vidéo avec « Léa ». Durée : 48 min."
+    },
+    {
+     "id": "b",
+     "kind": "ticket",
+     "source": "Gare routière · vendredi",
+     "text": "Aller-retour pour le village. Retour lundi matin."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · samedi",
+     "text": "Un chalet, une vache, aucun poteau à l'horizon."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "Du bureau · samedi",
+     "text": "Jeanne, tu as le dossier ? (non lu)"
+    },
+    {
+     "id": "e",
+     "kind": "note",
+     "source": "Guide du chalet",
+     "text": "Réveil : le coq."
+    }
+   ],
+   "answer": [
+    "a"
+   ],
+   "explanation": "Un appel vidéo de 48 minutes, dimanche. Le réseau était là ; l'envie de répondre au bureau, non."
+  },
+  {
+   "id": "d116",
+   "format": "code",
+   "level": 3,
+   "title": "Superstitieux",
+   "context": "Il ne sort jamais les vendredis 13.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Dans son agenda",
+     "text": "Code : le seul vendredi 13 de 2027. Le jour, puis le mois."
+    },
+    {
+     "id": "b",
+     "kind": "note",
+     "source": "Aide-mémoire",
+     "text": "Un vendredi 13, c'est un mois qui commence un dimanche."
+    },
+    {
+     "id": "c",
+     "kind": "agenda",
+     "source": "Calendrier 2027",
+     "text": "Les 1ers : avril, jeudi. Mai, samedi. Juin, mardi. Juillet, jeudi. Août, dimanche. Septembre, mercredi."
+    }
+   ],
+   "answer": [
+    "1",
+    "3",
+    "0",
+    "8"
+   ],
+   "explanation": "Seul le mois d'août commence un dimanche : vendredi 13 août. 13, puis 08."
+  },
+  {
+   "id": "d117",
+   "format": "lie",
+   "level": 1,
+   "title": "La plante du bureau",
+   "who": "Octave, collègue",
+   "context": "En juin, j'ai arrosé la plante tous les lundis, au bureau. Elle est morte de vieillesse.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "note",
+     "source": "Étiquette du pot",
+     "text": "Un verre d'eau par semaine. C'est tout ce que je demande."
+    },
+    {
+     "id": "b",
+     "kind": "agenda",
+     "source": "Planning de l'équipe",
+     "text": "Octave : en congé du 1er au 30 juin."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo · 1er juillet",
+     "text": "Un pot, une tige marron."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "D'Octave · en mai",
+     "text": "Je m'occupe de la plante, promis."
+    },
+    {
+     "id": "e",
+     "kind": "ticket",
+     "source": "Jardinerie · avril",
+     "text": "Un arrosoir, une plante verte."
+    }
+   ],
+   "answer": [
+    "b"
+   ],
+   "explanation": "En congé tout le mois de juin : pas de lundi au bureau, pas d'eau."
+  },
+  {
+   "id": "d118",
+   "format": "order",
+   "level": 2,
+   "title": "Dossard 212",
+   "context": "La première course de Salomé.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Salomé allongée dans l'herbe, une médaille sur le nez."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Chronométrage",
+     "text": "212 : ligne d'arrivée franchie."
+    },
+    {
+     "id": "c",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Le dossard 212 sur un maillot tout propre. Derrière, la foule attend."
+    },
+    {
+     "id": "d",
+     "kind": "mail",
+     "source": "Organisation",
+     "text": "Inscription validée. Votre dossard : le 212."
+    },
+    {
+     "id": "e",
+     "kind": "message",
+     "source": "De son frère, au bord de la route",
+     "text": "Elle vient de passer ! Elle sourit encore. Plus que dix kilomètres."
+    }
+   ],
+   "answer": [
+    "d",
+    "c",
+    "e",
+    "b",
+    "a"
+   ],
+   "steps": [
+    "On reçoit son dossard après l'inscription.",
+    "Son maillot est propre et la foule attend : la course n'a pas commencé.",
+    "Il lui restait dix kilomètres avant l'arrivée.",
+    "On a la médaille après la ligne."
+   ]
+  },
+  {
+   "id": "d119",
+   "format": "lie",
+   "level": 3,
+   "title": "Le fauteuil vert",
+   "who": "Philippine, du deuxième étage",
+   "context": "Le bureau du directeur ? Je n'y ai jamais mis les pieds.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "Du directeur · ce matin",
+     "text": "Quelqu'un a fouillé mon bureau hier soir."
+    },
+    {
+     "id": "b",
+     "kind": "log",
+     "source": "Badges · hier",
+     "text": "Philippine : arrivée 9 h, départ 19 h 40."
+    },
+    {
+     "id": "c",
+     "kind": "note",
+     "source": "Sur la porte du directeur",
+     "text": "Frapper avant d'entrer."
+    },
+    {
+     "id": "d",
+     "kind": "message",
+     "source": "De Philippine · hier",
+     "text": "Si tu y vas, évite son fauteuil vert. Il grince, j'ai cru mourir de peur."
+    },
+    {
+     "id": "e",
+     "kind": "photo",
+     "source": "Photo · le bureau",
+     "text": "Un fauteuil vert, une lampe, un tiroir ouvert."
+    }
+   ],
+   "answer": [
+    "d"
+   ],
+   "explanation": "Pour savoir qu'un fauteuil grince, il faut s'y être assise."
+  },
+  {
+   "id": "d120",
+   "format": "code",
+   "level": 1,
+   "title": "Le garage d'Yvon",
+   "context": "Il a la voiture, il a la porte. Il n'a plus la mémoire.",
+   "pieces": [
+    {
+     "id": "a",
+     "kind": "message",
+     "source": "D'Yvon",
+     "text": "Le code du garage : les chiffres de ma plaque, puis ma place."
+    },
+    {
+     "id": "b",
+     "kind": "photo",
+     "source": "Photo",
+     "text": "Une voiture grise. Plaque : GR-318-LM."
+    },
+    {
+     "id": "c",
+     "kind": "ticket",
+     "source": "Abonnement de parking",
+     "text": "Yvon T. Place 6."
+    }
+   ],
+   "answer": [
+    "3",
+    "1",
+    "8",
+    "6"
+   ],
+   "explanation": "La plaque : 318. La place : 6."
   }
  ]
 }

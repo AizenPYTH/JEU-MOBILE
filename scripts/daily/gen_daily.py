@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L'affaire du jour : les 60 défis, écrits ici, compilés dans CaseLibrary/Resources/Daily/daily.json.
+"""L'affaire du jour : les 120 défis (la première série ici, la deuxième dans series_2.py), compilés dans CaseLibrary/Resources/Daily/daily.json.
 
     python3 scripts/daily/gen_daily.py            # écrit le fichier
     python3 scripts/daily/gen_daily.py --blind    # affiche les défis sans leur réponse, pour les résoudre
@@ -7,8 +7,11 @@
 Ordre : mensonge, chronologie, mensonge, code… La difficulté (1 à 3) suit un motif de 7 jours ; le jeu
 trie ensuite chaque semaine du lundi au dimanche, le plus dur à la fin.
 """
-import json, random, sys
+import json, random, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from series_2 import SERIES
 
 OUT = Path(__file__).resolve().parents[2] / "ScreenshotKit/Sources/CaseLibrary/Resources/Daily/daily.json"
 
@@ -445,13 +448,45 @@ def check_codes():
             assert want.get(title, code) == code, (title, code, want[title])
 
 
+def second(pairs=None):
+    """series_2.py in the shape of LIES, ORDERS and CODES; the (French, English) pairs go to `pairs`."""
+    pools = {f: {1: [], 2: [], 3: []} for f in ("lie", "order", "code")}
+    def fr(text):
+        a, b = [t.strip() for t in text.split("¦")]
+        if pairs is not None: pairs.append((a, b))
+        return a
+    for block in SERIES.split("###")[1:]:
+        lines = [l for l in block.strip().splitlines() if l.strip()]
+        kind, title = [x.strip() for x in lines[0].split("|", 1)]
+        why = [fr(l[1:]) for l in lines if l.startswith("=")]
+        code = [l[1:].strip() for l in lines if l.startswith("#")]
+        pieces = [(p[0].strip(), fr(p[1]), fr(p[2])) for p in (l.split("|") for l in lines[1:] if re.match(r"[a-z]+ \|", l))]
+        head = [fr(l) for l in lines[1:] if not re.match(r"[a-z]+ \||[=#]", l)]
+        level = int(kind[1])
+        if kind[0] == "L": pools["lie"][level].append((fr(title), head[0], head[1], pieces[0], pieces[1:], why[0]))
+        elif kind[0] == "O": pools["order"][level].append((fr(title), head[0], pieces, why))
+        else: pools["code"][level].append((fr(title), head[0], pieces, code[0], why[0]))
+    return pools
+
+
+def nbsp(value):
+    """« 16 h 47 » never breaks between two lines."""
+    if isinstance(value, dict): return {k: nbsp(v) for k, v in value.items()}
+    if isinstance(value, list): return [nbsp(v) for v in value]
+    if not isinstance(value, str): return value
+    return re.sub(r"(\d) h\b(?: (\d))?", lambda m: f"{m[1]}\u00a0h" + (f"\u00a0{m[2]}" if m[2] else ""), value)
+
+
 def build():
     check_codes()
-    pools = {"lie": {k: list(v) for k, v in LIES.items()}, "order": {k: list(v) for k, v in ORDERS.items()},
+    first = {"lie": {k: list(v) for k, v in LIES.items()}, "order": {k: list(v) for k, v in ORDERS.items()},
              "code": {k: list(v) for k, v in CODES.items()}}
-    out = []
-    for i in range(60):
-        fmt, level = FORMATS[i % 4], LEVELS[i % 7]
+    pools, out = first, []
+    for i in range(120):
+        if i == 60:
+            assert not any(v for p in pools.values() for v in p.values())
+            pools = second()
+        fmt, level = FORMATS[i % 60 % 4], LEVELS[i % 60 % 7]
         item = pools[fmt][level].pop(0)
         rnd = random.Random(1000 + i)
         piece = lambda n, p: {"id": f"{n}", "kind": p[0], "source": p[1], "text": p[2]}
@@ -473,7 +508,7 @@ def build():
             entry |= {"context": context, "pieces": [piece("abc"[n], p) for n, p in enumerate(clues)], "answer": list(code), "explanation": why}
         out.append(entry)
     assert not any(v for p in pools.values() for v in p.values()), {f: {k: len(v) for k, v in p.items()} for f, p in pools.items()}
-    return out
+    return nbsp(out)
 
 
 if __name__ == "__main__":

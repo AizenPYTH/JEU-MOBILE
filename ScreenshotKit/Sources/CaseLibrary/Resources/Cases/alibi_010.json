@@ -1,0 +1,669 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_010",
+ "number": 110,
+ "mode": "alibi",
+ "title": "LE MÊME VISAGE",
+ "tagline": "La caméra l'a filmé. Il était à la maternité.",
+ "synopsis": [
+  "Vendredi 3 décembre, à Dijon, à 19h12, un homme sort de la bijouterie Carat avec un petit bracelet en argent. Sans payer. La caméra a filmé son visage, de face.",
+  "C'est Rémi Aubertin, 36 ans, facteur. Tout le quartier l'a reconnu.",
+  "Rémi dit qu'il était à la maternité, et qu'à 19h12, il est devenu père."
+ ],
+ "objective": "Vérifiez l'alibi de Rémi : était-il à la maternité entre 18h et 21h ?",
+ "opening": {
+  "message": "m110_robin_app"
+ },
+ "difficulty": 3,
+ "durationSeconds": 360,
+ "challengeDurations": {
+  "investigator": 648,
+  "detective": 360,
+  "expert": 252
+ },
+ "phoneStartTime": "2027-12-04 09:00",
+ "claim": {
+  "person": "me",
+  "statement": "« Je n'ai pas bougé de la maternité, de 18h à 21h. Ma fille est née à 19h12. Regardez mes mains, elles tremblent encore. »",
+  "place": "Maternité du Bocage, Dijon",
+  "from": "2027-12-03 18:00",
+  "to": "2027-12-03 21:00"
+ },
+ "minimalPath": [
+  "e110_naissance",
+  "e110_jumeau",
+  "e110_parking"
+ ],
+ "dossier": {
+  "city": "Dijon",
+  "place": "Bijouterie Carat, rue de la Liberté",
+  "subject": "Rémi Aubertin",
+  "subjectAge": 36,
+  "rating": 4,
+  "latitude": 47.3225,
+  "longitude": 5.038,
+  "category": "VÉRIFICATION D'ALIBI",
+  "subjectLabel": "DÉCLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_remi",
+   "label": "Téléphone de Rémi",
+   "model": "iPhone 12",
+   "wallpaper": "night",
+   "batteryPercent": 19,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Rémi Aubertin",
+     "phone": "+33 6 50 77 32 53",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "remi.aubertin@mailo.fr",
+     "birthday": "11/09/1991",
+     "isOwner": true
+    },
+    {
+     "id": "clara110",
+     "name": "Clara",
+     "phone": "+33 6 62 92 36 82",
+     "relation": "Ma femme",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "robin110",
+     "name": "Robin",
+     "phone": "+33 6 70 89 10 70",
+     "relation": "Mon frère",
+     "avatarHue": 0.62
+    },
+    {
+     "id": "maman110",
+     "name": "Maman",
+     "phone": "+33 6 54 65 41 96",
+     "relation": "Notre mère",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "sage110",
+     "name": "Sage-femme, Maternité du Bocage",
+     "phone": "+33 6 06 15 66 11",
+     "relation": "",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "tournee110",
+     "name": "Josiane, tournée",
+     "phone": "+33 6 20 57 81 02",
+     "relation": "Collègue",
+     "avatarHue": 0.15
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c110_clara",
+     "participants": [
+      "clara110"
+     ],
+     "messages": [
+      {
+       "id": "m110_clara_01",
+       "from": "clara110",
+       "at": "2027-12-03 17:32",
+       "text": "C'est maintenant"
+      },
+      {
+       "id": "m110_clara_02",
+       "from": "clara110",
+       "at": "2027-12-03 17:32",
+       "text": "RÉMI"
+      },
+      {
+       "id": "m110_clara_03",
+       "from": "me",
+       "at": "2027-12-03 17:33",
+       "text": "J'ARRIVE JE POSE LE COURRIER"
+      },
+      {
+       "id": "m110_clara_04",
+       "from": "clara110",
+       "at": "2027-12-03 23:10",
+       "text": "Tu dors sur la chaise avec la bouche ouverte. Elle aussi"
+      }
+     ]
+    },
+    {
+     "id": "c110_robin",
+     "participants": [
+      "robin110"
+     ],
+     "messages": [
+      {
+       "id": "m110_robin_01",
+       "from": "robin110",
+       "at": "2027-12-03 18:20",
+       "text": "Alors ???"
+      },
+      {
+       "id": "m110_robin_02",
+       "from": "me",
+       "at": "2027-12-03 18:41",
+       "text": "Ça avance. Je ne sais pas respirer"
+      },
+      {
+       "id": "m110_elle",
+       "from": "me",
+       "at": "2027-12-03 19:14",
+       "text": "ELLE EST LÀ. 3,2 kg. Elle a notre nez"
+      },
+      {
+       "id": "m110_boutique",
+       "from": "robin110",
+       "at": "2027-12-03 19:16",
+       "text": "JE SUIS TONTON. Je pleure dans la rue. Je lui ai trouvé un cadeau, je suis parti en courant"
+      },
+      {
+       "id": "m110_robin_app",
+       "from": "robin110",
+       "at": "2027-12-04 08:15",
+       "text": "la police est chez toi ? qu'est-ce que tu as fait ?",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c110_maman",
+     "participants": [
+      "maman110",
+      "robin110"
+     ],
+     "title": "Les Aubertin 👶",
+     "messages": [
+      {
+       "id": "m110_poussin",
+       "from": "maman110",
+       "at": "2027-11-28 12:00",
+       "text": "Pour le baptême, habillez-vous différemment. Je vous confonds encore de dos"
+      },
+      {
+       "id": "m110_maman_02",
+       "from": "robin110",
+       "at": "2027-11-28 12:05",
+       "text": "Et de face"
+      },
+      {
+       "id": "m110_maman_03",
+       "from": "maman110",
+       "at": "2027-11-28 12:06",
+       "text": "Oui bon"
+      },
+      {
+       "id": "m110_maman_04",
+       "from": "maman110",
+       "at": "2027-12-03 19:30",
+       "text": "UNE FILLE !!"
+      }
+     ]
+    },
+    {
+     "id": "c110_sage",
+     "participants": [
+      "sage110"
+     ],
+     "messages": [
+      {
+       "id": "m110_sage",
+       "from": "sage110",
+       "at": "2027-12-03 20:05",
+       "text": "Voici la première photo, prise à 19h15. Le papa est derrière. Il va mieux.",
+       "photo": "p110_bebe"
+      }
+     ]
+    },
+    {
+     "id": "c110_josiane",
+     "participants": [
+      "tournee110"
+     ],
+     "messages": [
+      {
+       "id": "m110_josiane_01",
+       "from": "tournee110",
+       "at": "2027-12-03 17:40",
+       "text": "Tu as laissé ton vélo au milieu de la rue. Avec le courrier."
+      },
+      {
+       "id": "m110_josiane_02",
+       "from": "tournee110",
+       "at": "2027-12-03 17:41",
+       "text": "Je m'en occupe. File."
+      },
+      {
+       "id": "m110_video",
+       "from": "tournee110",
+       "at": "2027-12-04 08:00",
+       "text": "On ne parle que de toi : « Le facteur a volé un bracelet. » J'ai vu la vidéo. C'est ta tête, Rémi."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k110_1",
+     "contact": "clara110",
+     "direction": "incoming",
+     "at": "2027-12-03 17:31",
+     "durationSeconds": 12
+    },
+    {
+     "id": "k110_3",
+     "contact": "robin110",
+     "direction": "missed",
+     "at": "2027-12-03 18:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k110_4",
+     "contact": "robin110",
+     "direction": "outgoing",
+     "at": "2027-12-03 19:18",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k110_2",
+     "contact": "maman110",
+     "direction": "outgoing",
+     "at": "2027-12-03 19:22",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k110_5",
+     "contact": "tournee110",
+     "direction": "missed",
+     "at": "2027-12-04 07:55",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl110_mat",
+     "name": "Maternité du Bocage",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.85,
+     "latitude": 47.323,
+     "longitude": 5.069,
+     "about": "Où leur fille est née"
+    },
+    {
+     "id": "pl110_bijou",
+     "name": "Bijouterie Carat",
+     "kind": "district",
+     "x": 0.32,
+     "y": 0.88,
+     "latitude": 47.3225,
+     "longitude": 5.038,
+     "about": "Où le bracelet a disparu"
+    },
+    {
+     "id": "pl110_home",
+     "name": "Chez Rémi et Clara",
+     "kind": "home",
+     "x": 0.45,
+     "y": 0.12,
+     "latitude": 47.334,
+     "longitude": 5.045,
+     "about": "Où Rémi habite"
+    },
+    {
+     "id": "pl110_poste",
+     "name": "Centre de tri",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.45,
+     "latitude": 47.329,
+     "longitude": 5.027,
+     "about": "Où Rémi travaille"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t110_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t110_me_1",
+       "at": "2027-12-03 08:00",
+       "place": "pl110_poste"
+      },
+      {
+       "id": "tp_t110_me_2",
+       "at": "2027-12-03 17:58",
+       "place": "pl110_mat"
+      },
+      {
+       "id": "tp_t110_me_3",
+       "at": "2027-12-03 19:12",
+       "place": "pl110_mat"
+      },
+      {
+       "id": "tp_t110_me_4",
+       "at": "2027-12-03 23:30",
+       "place": "pl110_mat"
+      },
+      {
+       "id": "tp_t110_me_5",
+       "at": "2027-12-04 07:40",
+       "place": "pl110_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p110_bebe",
+     "takenAt": "2027-12-03 19:15",
+     "source": "received",
+     "scene": "bed",
+     "caption": "Un nouveau-né avec un bonnet jaune.",
+     "details": "Prise à 19:15. Derrière, un homme en blouse verte est assis par terre, tout pâle.",
+     "from": "sage110",
+     "receivedAt": "2027-12-03 20:05",
+     "place": "Maternité du Bocage",
+     "device": "Tablette du service"
+    },
+    {
+     "id": "p110_freres",
+     "takenAt": "2027-08-14 13:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Deux hommes avec exactement le même visage, un gâteau.",
+     "details": "Le gâteau porte deux prénoms : « Rémi et Robin, 36 ans ».",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_video",
+     "takenAt": "2027-12-04 08:02",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : l'image de la caméra.",
+     "details": "L'homme porte sa montre au bras droit.",
+     "style": "screenshot",
+     "lines": [
+      "BIJOUTERIE CARAT",
+      "03/12 — 19:12",
+      "« Reconnaissez-vous cet homme ? »"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_parking",
+     "takenAt": "2027-12-03 21:46",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de parking.",
+     "details": "Il l'a gardé pour l'album.",
+     "style": "document",
+     "lines": [
+      "Entrée : 03/12 — 17h56",
+      "Sortie : 03/12 — 21h44",
+      "« Félicitations ! »"
+     ],
+     "place": "Maternité du Bocage",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_valise",
+     "takenAt": "2027-11-20 18:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une liste pour la maternité.",
+     "details": "Rémi a rayé « rester calme ».",
+     "style": "document",
+     "lines": [
+      "Bonnet jaune",
+      "Biscuits (pour Rémi)",
+      "Rester calme"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_velo",
+     "takenAt": "2027-11-12 08:30",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "Un vélo jaune chargé de courrier.",
+     "details": "Une carte postale dépasse. Il ne l'a pas lue. Enfin, un peu.",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p110_montre",
+     "takenAt": "2027-11-04 12:00",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Rémi avec son casque de facteur.",
+     "details": "Sa montre est au bras gauche.",
+     "style": "selfie",
+     "device": "iPhone 12"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal110_terme",
+     "start": "2027-12-06 08:00",
+     "title": "TERME 👶",
+     "location": "Maternité du Bocage",
+     "notes": "Ne pas paniquer"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n110_prenom",
+     "title": "Prénoms",
+     "createdAt": "2027-10-01 21:00",
+     "modifiedAt": "2027-12-03 20:30",
+     "body": "Philomène\nRobine (idée de Robin)\nLise. C'est Lise."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml110_bijou",
+     "folder": "inbox",
+     "fromName": "Bijouterie Carat",
+     "fromAddress": "bonjour@carat.example",
+     "to": "remi.aubertin@mailo.fr",
+     "at": "2027-12-04 08:30",
+     "subject": "Bracelet de naissance",
+     "body": "Monsieur,\n\nHier, un homme qui vous ressemble a fait graver « Lise » sur un bracelet. À 19h12, il a regardé sa montre, il a crié « Elle arrive ! », et il est parti en courant. Il a laissé son manteau."
+    },
+    {
+     "id": "ml110_mairie",
+     "folder": "inbox",
+     "fromName": "Maternité du Bocage",
+     "fromAddress": "naissances@bocage.example",
+     "to": "remi.aubertin@mailo.fr",
+     "at": "2027-12-03 22:00",
+     "subject": "Déclaration de naissance",
+     "body": "Lise Aubertin, née le 3 décembre à 19h12.\n\nPrésents : la mère, une sage-femme, et le père (allongé)."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b110_1",
+     "at": "2027-12-02 23:00",
+     "kind": "search",
+     "text": "respirer accouchement père"
+    },
+    {
+     "id": "b110_2",
+     "at": "2027-12-03 18:44",
+     "kind": "search",
+     "text": "s'évanouir est-ce mal vu"
+    },
+    {
+     "id": "b110_3",
+     "at": "2027-12-04 08:20",
+     "kind": "search",
+     "text": "la police peut se tromper de visage"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv110_1",
+     "afterSeconds": 60,
+     "kind": "message",
+     "app": "messages",
+     "title": "Robin",
+     "body": "Attends. Le bracelet. J'ai PAYÉ le bracelet ?",
+     "level": "normal",
+     "conversation": "c110_robin",
+     "message": {
+      "id": "m_lv110_1",
+      "from": "robin110",
+      "at": "2027-12-04 09:01",
+      "text": "Attends. Le bracelet. J'ai PAYÉ le bracelet ?"
+     },
+     "opens": "message:m_lv110_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_remi",
+   "contact": "me",
+   "role": "Déclarant — facteur, papa depuis hier",
+   "age": 36,
+   "address": "Dijon",
+   "statement": "« Je n'ai pas bougé de la maternité, de 18h à 21h. Ma fille est née à 19h12. Regardez mes mains, elles tremblent encore. »",
+   "verdict": "À 19h12, Rémi était allongé par terre, à la maternité. L'homme de la vidéo a le même visage, mais pas la même montre : c'est Robin, son jumeau.",
+   "trap": "Une vidéo, un visage, tout le quartier qui le reconnaît. On oublie de demander s'il y en a deux."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e110_naissance",
+   "title": "Née à 19h12",
+   "importance": "key",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "mail:ml110_mairie"
+   ],
+   "meaning": "Le père est noté présent. Allongé, mais présent."
+  },
+  {
+   "id": "e110_jumeau",
+   "title": "Deux fois le même visage",
+   "importance": "key",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "photoInfo:p110_freres"
+   ],
+   "meaning": "Rémi a un jumeau. Le gâteau porte deux prénoms."
+  },
+  {
+   "id": "e110_parking",
+   "title": "De 17h56 à 21h44",
+   "importance": "key",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "photoInfo:p110_parking"
+   ],
+   "meaning": "Sa voiture n'a pas quitté la maternité."
+  },
+  {
+   "id": "e110_bebe",
+   "title": "Un homme pâle en blouse verte",
+   "importance": "supporting",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m110_sage"
+   ],
+   "meaning": "Trois minutes après la naissance."
+  },
+  {
+   "id": "e110_boutique",
+   "title": "« Je suis parti en courant »",
+   "importance": "supporting",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m110_boutique"
+   ],
+   "meaning": "Robin raconte tout, sans le savoir."
+  },
+  {
+   "id": "f110_video",
+   "title": "C'est sa tête",
+   "importance": "falseLead",
+   "suspects": [
+    "s_remi"
+   ],
+   "refs": [
+    "message:m110_video"
+   ],
+   "meaning": "C'est un visage. Mais la montre est à droite."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Commencez par vérifier les horaires.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Comparez les traces du téléphone avec ce qu'il affirme.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "La vidéo montre un visage. Cherchez si quelqu'un d'autre le porte aussi, dans les photos de l'été.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_remi",
+  "alibiHolds": true,
+  "headline": "Rémi était à la maternité.",
+  "summary": "L'homme de la vidéo, c'est son jumeau. Et il a oublié de payer.",
+  "reveal": [
+   {
+    "at": "2027-12-03 17:56",
+    "text": "Rémi se gare à la maternité",
+    "evidence": "e110_parking"
+   },
+   {
+    "at": "2027-12-03 19:12",
+    "text": "Lise naît. Rémi tombe",
+    "evidence": "e110_naissance"
+   },
+   {
+    "at": "2027-12-03 19:12",
+    "text": "Un homme sort de la bijouterie en courant",
+    "evidence": "f110_video"
+   },
+   {
+    "at": "2027-12-03 19:16",
+    "text": "« Je suis parti en courant »",
+    "evidence": "e110_boutique"
+   }
+  ],
+  "story": [
+   "Une caméra reconnaît un visage. Elle ne reconnaît pas une personne.",
+   "Robin faisait graver le prénom de sa nièce. À 19h12, il a senti que c'était le moment. Les jumeaux disent souvent ça. Il est parti sans son manteau, sans son ticket, et sans payer.",
+   "Il est revenu le lendemain à 9h, en pleurs, avec la carte bleue. La bijoutière a pris une photo des deux. Elle a mis du temps à dire lequel était lequel."
+  ]
+ }
+}

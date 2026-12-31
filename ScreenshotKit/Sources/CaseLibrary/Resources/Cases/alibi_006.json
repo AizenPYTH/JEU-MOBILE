@@ -1,0 +1,606 @@
+{
+ "schemaVersion": 1,
+ "id": "alibi_006",
+ "number": 106,
+ "mode": "alibi",
+ "title": "LE TROISIÈME RANG",
+ "tagline": "Son téléphone n'a pas quitté la maison. Et lui ?",
+ "synopsis": [
+  "Dimanche 19 septembre, à Reims, entre 16h et 17h30, le voisin d'Aimé Lantier a retrouvé sa tondeuse au fond de sa piscine.",
+  "Aimé, 72 ans, se plaint de cette tondeuse depuis six ans. Il dit qu'il chantait à la cathédrale, avec sa chorale. Mais son téléphone est resté toute la journée à la maison, à dix mètres de la piscine.",
+  "Le voici."
+ ],
+ "objective": "Vérifiez l'alibi d'Aimé : était-il à la cathédrale entre 15h30 et 18h ?",
+ "opening": {
+  "message": "m106_paul_app"
+ },
+ "difficulty": 2,
+ "durationSeconds": 300,
+ "challengeDurations": {
+  "investigator": 540,
+  "detective": 300,
+  "expert": 210
+ },
+ "phoneStartTime": "2027-09-20 10:30",
+ "claim": {
+  "person": "me",
+  "statement": "« Je chantais à la cathédrale, au troisième rang, de 15h30 à 18h. J'ai même raté une note. »",
+  "place": "Cathédrale de Reims",
+  "from": "2027-09-19 15:30",
+  "to": "2027-09-19 18:00"
+ },
+ "minimalPath": [
+  "e106_photo",
+  "e106_sonne"
+ ],
+ "dossier": {
+  "city": "Reims",
+  "place": "Impasse des Glycines",
+  "subject": "Aimé Lantier",
+  "subjectAge": 72,
+  "rating": 2,
+  "latitude": 49.238,
+  "longitude": 4.018,
+  "category": "VÉRIFICATION D'ALIBI",
+  "subjectLabel": "DÉCLARANT",
+  "subjectContact": "me"
+ },
+ "devices": [
+  {
+   "id": "d_aime",
+   "label": "Téléphone d'Aimé",
+   "model": "Senior Clap 2",
+   "wallpaper": "shore",
+   "batteryPercent": 90,
+   "lockedApps": [],
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Aimé Lantier",
+     "phone": "+33 6 91 62 03 72",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "aime.lantier@mailo.fr",
+     "birthday": "08/04/1955",
+     "isOwner": true
+    },
+    {
+     "id": "lucette106",
+     "name": "Lucette",
+     "phone": "+33 6 68 61 08 34",
+     "relation": "Ma femme",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "paul106",
+     "name": "Paul Drouet",
+     "phone": "+33 6 09 25 64 47",
+     "relation": "Le voisin. La tondeuse",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "oriol106",
+     "name": "Mme Oriol, chorale",
+     "phone": "+33 6 56 58 95 84",
+     "relation": "Elle dirige. Elle entend tout",
+     "avatarHue": 0.75
+    },
+    {
+     "id": "petite106",
+     "name": "Louna",
+     "phone": "+33 6 37 89 29 96",
+     "relation": "Ma petite-fille",
+     "avatarHue": 0.1
+    }
+   ],
+   "conversations": [
+    {
+     "id": "c106_lucette",
+     "participants": [
+      "lucette106"
+     ],
+     "messages": [
+      {
+       "id": "m106_lucette_01",
+       "from": "lucette106",
+       "at": "2027-09-19 12:30",
+       "text": "N'oublie pas ta pochette bleue"
+      },
+      {
+       "id": "m106_sonne",
+       "from": "lucette106",
+       "at": "2027-09-19 15:12",
+       "text": "Aimé, ton téléphone sonne dans le couloir. Tu es donc parti sans."
+      },
+      {
+       "id": "m106_lucette_03",
+       "from": "lucette106",
+       "at": "2027-09-19 15:13",
+       "text": "Je t'écris sur le téléphone que tu n'as pas. Je suis bête"
+      },
+      {
+       "id": "m106_lucette_04",
+       "from": "me",
+       "at": "2027-09-19 18:40",
+       "text": "J'étais bon ?"
+      },
+      {
+       "id": "m106_lucette_05",
+       "from": "lucette106",
+       "at": "2027-09-19 18:41",
+       "text": "Tu étais fort"
+      }
+     ]
+    },
+    {
+     "id": "c106_paul",
+     "participants": [
+      "paul106"
+     ],
+     "messages": [
+      {
+       "id": "m106_paul_01",
+       "from": "paul106",
+       "at": "2027-09-12 08:05",
+       "text": "Oui je tonds le dimanche. Oui à 8h. Le gazon ne connaît pas les jours"
+      },
+      {
+       "id": "m106_piscine",
+       "from": "me",
+       "at": "2027-09-12 08:10",
+       "text": "Un dimanche, votre machine finira dans votre piscine, Paul."
+      },
+      {
+       "id": "m106_paul_03",
+       "from": "paul106",
+       "at": "2027-09-19 17:42",
+       "text": "ELLE EST DANS LA PISCINE",
+       "unread": true
+      },
+      {
+       "id": "m106_paul_app",
+       "from": "paul106",
+       "at": "2027-09-20 09:05",
+       "text": "je sais que c'est vous. votre téléphone est resté là tout l'après-midi, la police l'a vu",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c106_chorale",
+     "participants": [
+      "oriol106"
+     ],
+     "title": "Chorale des Tilleuls 🎶",
+     "messages": [
+      {
+       "id": "m106_chorale_01",
+       "from": "oriol106",
+       "at": "2027-09-18 18:00",
+       "text": "Demain : arrivée 15h15, cathédrale, porte de gauche. Les ténors, on respire AVANT"
+      },
+      {
+       "id": "m106_oriol",
+       "from": "oriol106",
+       "at": "2027-09-19 19:05",
+       "text": "Bravo à tous. Photo de 16h32. Monsieur Lantier, votre fa était un sol",
+       "photo": "p106_choeur"
+      },
+      {
+       "id": "m106_chorale_03",
+       "from": "me",
+       "at": "2027-09-19 19:20",
+       "text": "Il était sincère"
+      }
+     ]
+    },
+    {
+     "id": "c106_louna",
+     "participants": [
+      "petite106"
+     ],
+     "messages": [
+      {
+       "id": "m106_louna_01",
+       "from": "petite106",
+       "at": "2027-09-19 20:10",
+       "text": "Papi tu m'as fait coucou pendant l'Alléluia 😂"
+      },
+      {
+       "id": "m106_louna_02",
+       "from": "me",
+       "at": "2027-09-19 20:15",
+       "text": "J'avais une mouche"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k106_5",
+     "contact": "paul106",
+     "direction": "incoming",
+     "at": "2027-09-12 08:12",
+     "durationSeconds": 45
+    },
+    {
+     "id": "k106_4",
+     "contact": "petite106",
+     "direction": "incoming",
+     "at": "2027-09-18 19:00",
+     "durationSeconds": 340
+    },
+    {
+     "id": "k106_1",
+     "contact": "oriol106",
+     "direction": "missed",
+     "at": "2027-09-19 15:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k106_2",
+     "contact": "paul106",
+     "direction": "missed",
+     "at": "2027-09-19 17:44",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k106_3",
+     "contact": "paul106",
+     "direction": "missed",
+     "at": "2027-09-19 17:45",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl106_home",
+     "name": "Chez Aimé et Lucette",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.7,
+     "latitude": 49.238,
+     "longitude": 4.018,
+     "about": "Où Aimé habite, à côté de la piscine"
+    },
+    {
+     "id": "pl106_cath",
+     "name": "Cathédrale de Reims",
+     "kind": "district",
+     "x": 0.51,
+     "y": 0.12,
+     "latitude": 49.2538,
+     "longitude": 4.034,
+     "about": "Où la chorale a chanté"
+    },
+    {
+     "id": "pl106_parc",
+     "name": "Parc de Champagne",
+     "kind": "park",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 49.233,
+     "longitude": 4.049,
+     "about": "Où Aimé marche le matin"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t106_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t106_me_1",
+       "at": "2027-09-18 10:10",
+       "place": "pl106_parc"
+      },
+      {
+       "id": "tp_t106_me_2",
+       "at": "2027-09-19 09:00",
+       "place": "pl106_home"
+      },
+      {
+       "id": "tp_t106_me_3",
+       "at": "2027-09-19 15:10",
+       "place": "pl106_home"
+      },
+      {
+       "id": "tp_t106_me_4",
+       "at": "2027-09-19 16:40",
+       "place": "pl106_home"
+      },
+      {
+       "id": "tp_t106_me_5",
+       "at": "2027-09-19 18:35",
+       "place": "pl106_home"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p106_choeur",
+     "takenAt": "2027-09-19 16:32",
+     "source": "received",
+     "scene": "group",
+     "caption": "Une chorale en pochettes bleues, sous de grandes voûtes.",
+     "details": "Prise à 16:32. Au troisième rang, un monsieur à moustache fait un signe de la main.",
+     "from": "oriol106",
+     "receivedAt": "2027-09-19 19:05",
+     "place": "Cathédrale de Reims",
+     "device": "iPad de Mme Oriol"
+    },
+    {
+     "id": "p106_tondeuse",
+     "takenAt": "2027-08-29 08:01",
+     "source": "camera",
+     "scene": "garden_stairs",
+     "caption": "Une tondeuse rouge, vue par une fenêtre.",
+     "details": "Il y a quarante et une photos comme celle-ci.",
+     "place": "Impasse des Glycines",
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_pente",
+     "takenAt": "2027-09-05 11:00",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Un jardin en pente, une piscine tout en bas.",
+     "details": "Un ballon rouge flotte dans la piscine. Il y est arrivé tout seul.",
+     "place": "Impasse des Glycines",
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_partition",
+     "takenAt": "2027-09-16 15:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une partition annotée.",
+     "details": "Un seul mot est souligné trois fois.",
+     "style": "document",
+     "lines": [
+      "Ténors, mesure 32",
+      "FA",
+      "(pas sol)"
+     ],
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_reglement",
+     "takenAt": "2027-09-10 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un règlement affiché sur un portail.",
+     "details": "Aimé l'a plastifié lui-même.",
+     "style": "document",
+     "lines": [
+      "DIMANCHE = SILENCE",
+      "(les oiseaux sont autorisés)"
+     ],
+     "place": "Impasse des Glycines",
+     "device": "Senior Clap 2"
+    },
+    {
+     "id": "p106_doigt",
+     "takenAt": "2027-09-19 18:45",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Un doigt, un bout de moustache.",
+     "details": "Il essayait la lampe de poche.",
+     "style": "blurry",
+     "device": "Senior Clap 2"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal106_concert",
+     "start": "2027-09-19 15:30",
+     "end": "2027-09-19 18:00",
+     "title": "Concert, cathédrale",
+     "location": "Cathédrale de Reims",
+     "notes": "Pochette bleue. FA."
+    },
+    {
+     "id": "cal106_docteur",
+     "start": "2027-09-23 09:00",
+     "title": "Docteur, genoux"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n106_tondeuse",
+     "title": "Tondeuse : relevé",
+     "createdAt": "2021-06-06 08:03",
+     "modifiedAt": "2027-09-12 08:20",
+     "body": "304 dimanches.\nHeure moyenne : 8h02.\nJe ne suis pas en colère. Je note."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml106_paul",
+     "folder": "inbox",
+     "fromName": "Paul Drouet",
+     "fromAddress": "paul.drouet@mailo.fr",
+     "to": "aime.lantier@mailo.fr",
+     "at": "2027-09-06 09:00",
+     "subject": "Frein",
+     "body": "Monsieur Lantier,\n\nSi vous me voyez courir derrière ma tondeuse, ne riez pas. Le frein est cassé. Je le fais réparer en octobre."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b106_1",
+     "at": "2027-09-12 08:30",
+     "kind": "search",
+     "text": "loi tondeuse dimanche"
+    },
+    {
+     "id": "b106_2",
+     "at": "2027-09-17 21:00",
+     "kind": "search",
+     "text": "différence fa sol"
+    },
+    {
+     "id": "b106_3",
+     "at": "2027-09-19 21:00",
+     "kind": "search",
+     "text": "tondeuse piscine qui paie"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv106_1",
+     "afterSeconds": 50,
+     "kind": "message",
+     "app": "messages",
+     "title": "Lucette",
+     "body": "Tu as encore oublié ton téléphone. La police l'a. Ah oui.",
+     "level": "normal",
+     "conversation": "c106_lucette",
+     "message": {
+      "id": "m_lv106_1",
+      "from": "lucette106",
+      "at": "2027-09-20 10:30",
+      "text": "Tu as encore oublié ton téléphone. La police l'a. Ah oui."
+     },
+     "opens": "message:m_lv106_1"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_aime",
+   "contact": "me",
+   "role": "Déclarant — voisin, ténor",
+   "age": 72,
+   "address": "Reims",
+   "statement": "« Je chantais à la cathédrale, au troisième rang, de 15h30 à 18h. J'ai même raté une note. »",
+   "verdict": "Son téléphone était à la maison, mais pas lui. À 16h32, il est sur la photo du concert, au troisième rang. La tondeuse, elle, avait le frein cassé, dans un jardin en pente.",
+   "trap": "La position ne ment pas : le téléphone n'a pas bougé. Mais un téléphone n'est pas une personne."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e106_photo",
+   "title": "Le troisième rang, à 16h32",
+   "importance": "key",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "photoInfo:p106_choeur"
+   ],
+   "meaning": "Un monsieur à moustache fait coucou. C'est lui, à trois kilomètres de la piscine."
+  },
+  {
+   "id": "e106_sonne",
+   "title": "Un téléphone dans le couloir",
+   "importance": "key",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "message:m106_sonne"
+   ],
+   "meaning": "À 15h12, sa femme l'entend sonner. Il est parti sans lui."
+  },
+  {
+   "id": "e106_oriol",
+   "title": "« Votre fa était un sol »",
+   "importance": "key",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "message:m106_oriol"
+   ],
+   "meaning": "Celle qui dirige l'a entendu. Tout le monde l'a entendu."
+  },
+  {
+   "id": "e106_frein",
+   "title": "Le frein cassé",
+   "importance": "supporting",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "mail:ml106_paul"
+   ],
+   "meaning": "Une tondeuse sans frein, un jardin en pente, une piscine en bas."
+  },
+  {
+   "id": "f106_position",
+   "title": "Toute la journée à la maison",
+   "importance": "falseLead",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "track:t106_me"
+   ],
+   "meaning": "C'est la journée du téléphone. Pas celle d'Aimé."
+  },
+  {
+   "id": "f106_piscine",
+   "title": "« Dans votre piscine »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_aime"
+   ],
+   "refs": [
+    "message:m106_piscine"
+   ],
+   "meaning": "Une menace, une semaine avant. Une drôle de coïncidence."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Commencez par vérifier les horaires.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Comparez les traces du téléphone avec ce qu'il affirme.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Le téléphone est resté à la maison. Cherchez qui l'a entendu sonner, et qui a photographié le concert.",
+   "scoreCost": 10
+  }
+ ],
+ "solution": {
+  "culprit": "s_aime",
+  "alibiHolds": true,
+  "headline": "Aimé chantait. Faux, mais il chantait.",
+  "summary": "Il avait oublié son téléphone dans le couloir.",
+  "reveal": [
+   {
+    "at": "2027-09-19 15:12",
+    "text": "Lucette entend le téléphone sonner dans le couloir",
+    "evidence": "e106_sonne"
+   },
+   {
+    "at": "2027-09-19 16:32",
+    "text": "Aimé fait coucou au troisième rang",
+    "evidence": "e106_photo"
+   },
+   {
+    "at": "2027-09-19 17:42",
+    "text": "Paul découvre sa tondeuse dans l'eau"
+   },
+   {
+    "at": "2027-09-19 19:05",
+    "text": "« Votre fa était un sol »",
+    "evidence": "e106_oriol"
+   }
+  ],
+  "story": [
+   "On croit que le téléphone, c'est la personne. Celui d'Aimé a passé l'après-midi à côté des parapluies.",
+   "La tondeuse a descendu la pente toute seule. Son frein attendait octobre.",
+   "Aimé a aidé Paul à la sortir de l'eau. Dimanche, à 8h02, il a dormi."
+  ]
+ }
+}
