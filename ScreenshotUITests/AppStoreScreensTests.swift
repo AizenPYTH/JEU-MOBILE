@@ -80,6 +80,11 @@ final class AppStoreScreensTests: XCTestCase {
                 sleep(1)
             }
         }
+        // The same under the button that holds the conclusion.
+        let hold = element("accuse.hold")
+        if !id.hasPrefix("accuse.hold"), !id.hasPrefix("accuse.back"), hold.exists {
+            for _ in 0..<4 where target.exists && target.frame.midY > hold.frame.minY - 12 { app.swipeUp(velocity: .slow) }
+        }
         // The same under the Bureau's tabs.
         let tabs = element("tab.bureau")
         if !id.hasPrefix("tab."), tabs.exists {

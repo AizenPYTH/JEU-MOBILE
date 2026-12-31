@@ -530,13 +530,16 @@ struct CharacterCreatorView: View {
                                        initials: StoryCoordinator.initials(model.firstName, model.lastName),
                                        width: 36, height: 45)
                 }
-                Text(verbatim: "\(model.firstName)\n\(model.lastName)")
-                    .font(Trace.Fonts.monoStrong)
-                    .foregroundStyle(Trace.Colors.ink)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                Spacer(minLength: 0)
+                // One line each: on the narrowest screens a name gets smaller, never cut in two.
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: model.firstName)
+                    Text(verbatim: model.lastName)
+                }
+                .font(Trace.Fonts.monoStrong)
+                .foregroundStyle(Trace.Colors.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.55)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(10)
             .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
