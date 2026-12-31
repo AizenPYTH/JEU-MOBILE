@@ -1,0 +1,1832 @@
+{
+ "dossier": {
+  "rating": 2,
+  "category": "VOL",
+  "city": "Digoin",
+  "place": "Canal du Centre, entre deux écluses",
+  "subject": "Octave Renard",
+  "subjectLabel": "PLAIGNANT",
+  "subjectAge": 76,
+  "subjectContact": "me",
+  "lastContact": "2027-10-09 09:05",
+  "latitude": 46.481,
+  "longitude": 3.979
+ },
+ "schemaVersion": 1,
+ "id": "case_019",
+ "number": 19,
+ "title": "TRENTE-HUIT MÈTRES",
+ "tagline": "On ne vole pas une péniche. Où voulez-vous la mettre ?",
+ "synopsis": [
+  "La Belle Gustine mesure trente-huit mètres. Elle pèse deux cents tonnes. Vendredi soir, elle dormait à quai, comme depuis vingt ans.",
+  "Samedi matin, il n'y a plus que l'eau, et une corde bien pliée. Octave Renard, 76 ans, vivait dessus. Il était chez sa fille ce soir-là.",
+  "Les écluses étaient fermées des deux côtés. La gendarmerie a tout survolé. Pas de péniche."
+ ],
+ "objective": "Trouver qui a pris la Belle Gustine, et où elle est.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_019_lacaze",
+  "text": "Lacaze. On m'a volé un vélo, une fois. Un parapluie, souvent. Une péniche de deux cents tonnes, jamais. Le canal est fermé aux deux bouts, donc elle est encore dedans. Une baignoire, en somme. Cherchez le bateau dans la baignoire."
+ },
+ "opening": {
+  "message": "m19_agnes_app"
+ },
+ "relative": {
+  "name": "Agnès Renard",
+  "relation": "Fille d'Octave",
+  "contact": "agnes19",
+  "afterSeconds": 45,
+  "intro": "Agnès, la fille d'Octave. J'ai eu cinquante ans hier. J'ai insisté pour qu'il dorme chez moi. Il n'avait pas quitté son bateau une seule nuit depuis vingt ans. Une seule.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "On me dit qu'elle est peut-être déjà à Paris. C'est possible ?",
+    "accepts": [
+     "message:m19_ecluses",
+     "mail:ml19_gendarmes"
+    ],
+    "reaction": "Alors elle est encore là, quelque part, entre deux portes fermées. Je respire un peu.",
+    "otherwise": "Le canal a des portes. Elles étaient ouvertes ou fermées ?"
+   },
+   {
+    "id": "rq2",
+    "text": "Mon fils a parlé d'assurance. J'ai vu le message. Dites-moi que ce n'est pas lui.",
+    "accepts": [
+     "message:m19_assurance",
+     "message:m19_karaoke",
+     "photo:p19_karaoke",
+     "photoInfo:p19_karaoke",
+     "track:t19_kilian",
+     "mail:ml19_hotel"
+    ],
+    "reaction": "À deux heures, il chantait à genoux dans mon salon. J'ai la vidéo. Hélas.",
+    "otherwise": "Kilian. Où était-il dans la nuit ?"
+   },
+   {
+    "id": "rq3",
+    "text": "Maman a promis de la couler. Elle promet ça depuis que je suis née.",
+    "accepts": [
+     "message:m19_couler",
+     "message:m19_cure",
+     "photo:p19_cure",
+     "photoInfo:p19_cure"
+    ],
+    "reaction": "Dans la boue, à Vichy, portes fermées. Bon. Je peux l'appeler sans crier.",
+    "otherwise": "Et maman ? Elle disait être en cure."
+   },
+   {
+    "id": "rq4",
+    "text": "Personne n'a entendu de moteur. On ne pousse pas deux cents tonnes à la main !",
+    "accepts": [
+     "message:m19_ginou",
+     "photo:p19_sabots",
+     "photoInfo:p19_sabots",
+     "photo:p19_pompon",
+     "photoInfo:p19_pompon",
+     "message:m19_fete"
+    ],
+    "reaction": "Un cheval. Comme autrefois. Papa va être furieux. Et un peu ému.",
+    "otherwise": "Ginou a entendu quelque chose. Demandez-vous ce qui marche lentement, la nuit."
+   },
+   {
+    "id": "rq5",
+    "text": "Mais où cache-t-on trente-huit mètres ?",
+    "accepts": [
+     "message:m19_niveau",
+     "note:n19_cale",
+     "photo:p19_plan",
+     "photoInfo:p19_plan",
+     "message:m19_trente"
+    ],
+    "reaction": "Sous un toit. Au sec. À huit cents mètres de sa tasse. Oh, papa.",
+    "otherwise": "L'eau du canal a baissé. Où est-elle partie ?"
+   }
+  ],
+  "closing": "On l'a retrouvée. Papa est monté dessus sans rien dire. Il a posé sa tasse à sa place. Il m'a demandé si je voulais rester dormir. Ça bouge. C'est affreux. J'adore."
+ },
+ "firstLead": "Les écluses étaient fermées toute la nuit. La péniche n'est donc pas loin. Cherchez ce qui a bougé dans le canal.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-10-09 11:15",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_octave",
+   "label": "Téléphone d'Octave",
+   "model": "Senior Clap 4",
+   "wallpaper": "shore",
+   "batteryPercent": 58,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Octave Renard",
+     "phone": "+33 6 87 06 67 16",
+     "relation": "Moi",
+     "avatarHue": 0.55,
+     "email": "octave.belle.gustine@mailo.fr",
+     "birthday": "04/03/1951",
+     "isOwner": true
+    },
+    {
+     "id": "agnes19",
+     "name": "Agnès Renard",
+     "phone": "+33 6 66 26 51 45",
+     "relation": "Ma fille",
+     "avatarHue": 0.9,
+     "birthday": "08/10/1977"
+    },
+    {
+     "id": "kilian19",
+     "name": "Kilian",
+     "phone": "+33 6 68 38 75 19",
+     "relation": "Mon petit-fils",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "edmond19",
+     "name": "Edmond Pradelle",
+     "phone": "+33 6 77 34 14 34",
+     "relation": "Musée de la Batellerie. Un ami d'enfance",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "huguette19",
+     "name": "Huguette",
+     "phone": "+33 6 53 42 35 14",
+     "relation": "Mon ex-femme",
+     "avatarHue": 0.0
+    },
+    {
+     "id": "marcelline19",
+     "name": "Marcelline Durieux",
+     "phone": "+33 6 42 40 03 73",
+     "relation": "Ferraille Durieux",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "canal19",
+     "name": "Info-Canal",
+     "phone": "+33 6 80 26 10 26",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "ginou19",
+     "name": "Ginou",
+     "phone": "+33 6 15 70 59 50",
+     "relation": "Maison éclusière, écluse 13",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "mairie19",
+     "name": "Mairie",
+     "phone": "+33 6 94 10 13 54",
+     "relation": "",
+     "avatarHue": 0.4
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c19_agnes",
+     "participants": [
+      "agnes19"
+     ],
+     "messages": [
+      {
+       "id": "m19_agnes_01",
+       "from": "agnes19",
+       "at": "2027-10-06 18:00",
+       "text": "Papa, vendredi c'est mes 50 ans. Tu dors à la maison. Pas de discussion"
+      },
+      {
+       "id": "m19_agnes_02",
+       "from": "me",
+       "at": "2027-10-06 18:30",
+       "text": "Et qui dort sur Gustine ?"
+      },
+      {
+       "id": "m19_agnes_03",
+       "from": "agnes19",
+       "at": "2027-10-06 18:31",
+       "text": "Le chat, papa."
+      },
+      {
+       "id": "m19_dodo",
+       "from": "me",
+       "at": "2027-10-08 23:55",
+       "text": "Je suis dans la chambre du petit. Ça ne bouge pas. Je n'arrive pas à dormir quand ça ne bouge pas."
+      },
+      {
+       "id": "m19_agnes_app",
+       "from": "agnes19",
+       "at": "2027-10-09 10:58",
+       "text": "il est assis au bord du quai avec sa tasse. il attend qu'elle revienne",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c19_kilian",
+     "participants": [
+      "kilian19"
+     ],
+     "messages": [
+      {
+       "id": "m19_assurance",
+       "from": "kilian19",
+       "at": "2027-09-20 21:00",
+       "text": "Papi, juste une idée. Si Gustine disparaissait, l'assurance te donnerait 60 000. Je dis ça comme ça"
+      },
+      {
+       "id": "m19_kilian_02",
+       "from": "me",
+       "at": "2027-09-20 21:20",
+       "text": "Dis plutôt bonjour."
+      },
+      {
+       "id": "m19_kilian_03",
+       "from": "kilian19",
+       "at": "2027-09-20 21:21",
+       "text": "Bonjour papi"
+      },
+      {
+       "id": "m19_kilian_04",
+       "from": "kilian19",
+       "at": "2027-10-08 17:10",
+       "text": "J'ai réservé le karaoké pour maman. Tu chantes"
+      },
+      {
+       "id": "m19_karaoke",
+       "from": "kilian19",
+       "at": "2027-10-09 02:14",
+       "text": "T'as raté le meilleur",
+       "photo": "p19_karaoke"
+      }
+     ]
+    },
+    {
+     "id": "c19_edmond",
+     "participants": [
+      "edmond19"
+     ],
+     "messages": [
+      {
+       "id": "m19_edmond_01",
+       "from": "edmond19",
+       "at": "2027-09-28 09:10",
+       "text": "Tu as signé ?? Dis-moi que tu n'as pas signé."
+      },
+      {
+       "id": "m19_edmond_02",
+       "from": "me",
+       "at": "2027-09-28 09:40",
+       "text": "J'ai signé. La coque est trop fine. 48 000 de travaux. J'ai 1 100 par mois, Edmond."
+      },
+      {
+       "id": "m19_pas_elle",
+       "from": "edmond19",
+       "at": "2027-09-28 09:42",
+       "text": "On ne déchire pas la Belle Gustine. Pas elle. Tu es né dessus. Donne-moi jusqu'à l'hiver."
+      },
+      {
+       "id": "m19_edmond_04",
+       "from": "me",
+       "at": "2027-09-28 09:50",
+       "text": "Le camion vient le 15 octobre. C'est fini, mon vieux."
+      },
+      {
+       "id": "m19_edmond_05",
+       "from": "edmond19",
+       "at": "2027-10-07 16:00",
+       "text": "Tu dors bien chez ta fille vendredi ? Couvre-toi, il fera froid"
+      },
+      {
+       "id": "m19_trente",
+       "from": "edmond19",
+       "at": "2027-10-09 09:20",
+       "text": "Quel malheur. J'ai déjà dit aux gendarmes : notre cale fait 30 mètres, elle n'y entrerait même pas."
+      },
+      {
+       "id": "m19_edmond_07",
+       "from": "edmond19",
+       "at": "2027-10-09 09:21",
+       "text": "Tu as mangé ce matin ?"
+      }
+     ]
+    },
+    {
+     "id": "c19_huguette",
+     "participants": [
+      "huguette19"
+     ],
+     "messages": [
+      {
+       "id": "m19_couler",
+       "from": "huguette19",
+       "at": "2027-08-30 12:00",
+       "text": "Quarante ans que cette péniche me vole mon mari. Un jour je la coulerai, Octave. Avec mes mains."
+      },
+      {
+       "id": "m19_huguette_02",
+       "from": "me",
+       "at": "2027-08-30 12:15",
+       "text": "Tu l'as repeinte en juin."
+      },
+      {
+       "id": "m19_huguette_03",
+       "from": "huguette19",
+       "at": "2027-08-30 12:16",
+       "text": "Elle était moche"
+      },
+      {
+       "id": "m19_cure",
+       "from": "huguette19",
+       "at": "2027-10-08 21:30",
+       "text": "Cure de Vichy, jour 4. On m'enveloppe dans la boue. Dis bon anniversaire à la petite",
+       "photo": "p19_cure"
+      }
+     ]
+    },
+    {
+     "id": "c19_marcelline",
+     "participants": [
+      "marcelline19"
+     ],
+     "messages": [
+      {
+       "id": "m19_marcelline_01",
+       "from": "marcelline19",
+       "at": "2027-10-01 08:00",
+       "text": "Confirmé pour le 15. Je découpe, j'emporte, je paie 9 000."
+      },
+      {
+       "id": "m19_marcelline_02",
+       "from": "me",
+       "at": "2027-10-01 08:30",
+       "text": "D'accord."
+      },
+      {
+       "id": "m19_avant",
+       "from": "marcelline19",
+       "at": "2027-10-05 07:45",
+       "text": "L'acier baisse. Je passerai peut-être la chercher avant. Vous ne verrez rien, je travaille vite."
+      },
+      {
+       "id": "m19_marcelline_04",
+       "from": "me",
+       "at": "2027-10-05 08:10",
+       "text": "Le 15. Pas avant."
+      },
+      {
+       "id": "m19_peage",
+       "from": "marcelline19",
+       "at": "2027-10-09 08:20",
+       "text": "Qui a pris mon bateau ? J'ai roulé toute la nuit avec la grue, moi !",
+       "photo": "p19_peage"
+      }
+     ]
+    },
+    {
+     "id": "c19_canal",
+     "participants": [
+      "canal19"
+     ],
+     "messages": [
+      {
+       "id": "m19_ecluses",
+       "from": "canal19",
+       "at": "2027-10-08 18:55",
+       "text": "Écluses 12 et 13 : fermeture à 19h, réouverture à 7h. Portes cadenassées. Aucun passage de nuit."
+      },
+      {
+       "id": "m19_niveau",
+       "from": "canal19",
+       "at": "2027-10-09 02:35",
+       "text": "Alerte automatique, bief 12–13 : l'eau a baissé de 9 cm entre 1h50 et 2h30."
+      },
+      {
+       "id": "m19_canal_03",
+       "from": "canal19",
+       "at": "2027-10-09 07:02",
+       "text": "Écluses 12 et 13 : ouvertes. Aucun bateau en attente."
+      }
+     ]
+    },
+    {
+     "id": "c19_ginou",
+     "participants": [
+      "ginou19"
+     ],
+     "messages": [
+      {
+       "id": "m19_ginou_01",
+       "from": "ginou19",
+       "at": "2027-10-02 11:00",
+       "text": "J'ai des courgettes. Trop de courgettes. Passe"
+      },
+      {
+       "id": "m19_ginou",
+       "from": "ginou19",
+       "at": "2027-10-09 08:40",
+       "text": "Pas de moteur cette nuit, je te jure. Mais j'ai entendu des pas. Des gros. Lents. Et ce matin, y a ça sur le chemin",
+       "photo": "p19_sabots"
+      },
+      {
+       "id": "m19_ginou_03",
+       "from": "ginou19",
+       "at": "2027-10-09 08:52",
+       "text": "Le chat est revenu tout seul. Il est vexé"
+      }
+     ]
+    },
+    {
+     "id": "c19_mairie",
+     "participants": [
+      "mairie19"
+     ],
+     "messages": [
+      {
+       "id": "m19_mairie_01",
+       "from": "mairie19",
+       "at": "2027-10-04 10:00",
+       "text": "Fête du canal : le cheval Pompon tirera le petit bateau dimanche à 15h."
+      },
+      {
+       "id": "m19_fete",
+       "from": "mairie19",
+       "at": "2027-10-09 10:30",
+       "text": "Fête du canal : Pompon est fatigué. Le tour de dimanche est annulé. Il se repose."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k19_02",
+     "contact": "edmond19",
+     "direction": "incoming",
+     "at": "2027-09-28 10:05",
+     "durationSeconds": 1920
+    },
+    {
+     "id": "k19_04",
+     "contact": "marcelline19",
+     "direction": "incoming",
+     "at": "2027-10-01 08:35",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k19_05",
+     "contact": "huguette19",
+     "direction": "incoming",
+     "at": "2027-10-05 19:00",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k19_01",
+     "contact": "agnes19",
+     "direction": "incoming",
+     "at": "2027-10-06 18:35",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k19_03",
+     "contact": "edmond19",
+     "direction": "incoming",
+     "at": "2027-10-07 16:10",
+     "durationSeconds": 300
+    },
+    {
+     "id": "k19_06",
+     "contact": "kilian19",
+     "direction": "incoming",
+     "at": "2027-10-08 12:00",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k19_07",
+     "contact": "ginou19",
+     "direction": "missed",
+     "at": "2027-10-09 07:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k19_09",
+     "contact": "marcelline19",
+     "direction": "missed",
+     "at": "2027-10-09 08:25",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k19_08",
+     "contact": "ginou19",
+     "direction": "outgoing",
+     "at": "2027-10-09 08:35",
+     "durationSeconds": 210
+    }
+   ],
+   "places": [
+    {
+     "id": "pl19_quai",
+     "name": "Le quai de Gustine",
+     "kind": "street",
+     "x": 0.47,
+     "y": 0.65,
+     "latitude": 46.481,
+     "longitude": 3.979,
+     "about": "Une corde pliée, une boîte aux lettres, plus de bateau"
+    },
+    {
+     "id": "pl19_e12",
+     "name": "Écluse 12",
+     "kind": "industrial",
+     "x": 0.12,
+     "y": 0.41,
+     "latitude": 46.485,
+     "longitude": 3.96,
+     "about": "Fermée la nuit. Un cadenas neuf"
+    },
+    {
+     "id": "pl19_e13",
+     "name": "Écluse 13",
+     "kind": "industrial",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 46.477,
+     "longitude": 4.001,
+     "about": "La maison de Ginou. Des courgettes"
+    },
+    {
+     "id": "pl19_musee",
+     "name": "Musée de la Batellerie",
+     "kind": "work",
+     "x": 0.66,
+     "y": 0.76,
+     "latitude": 46.479,
+     "longitude": 3.989,
+     "about": "Un hangar couvert au bord de l'eau, une écurie pour un cheval"
+    },
+    {
+     "id": "pl19_agnes",
+     "name": "Chez Agnès",
+     "kind": "home",
+     "x": 0.58,
+     "y": 0.12,
+     "latitude": 46.49,
+     "longitude": 3.985,
+     "about": "Une maison qui ne bouge pas"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t19_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t19_me_1",
+       "at": "2027-10-08 16:00",
+       "place": "pl19_quai"
+      },
+      {
+       "id": "tp_t19_me_2",
+       "at": "2027-10-08 19:30",
+       "place": "pl19_agnes",
+       "note": "Anniversaire"
+      },
+      {
+       "id": "tp_t19_me_3",
+       "at": "2027-10-09 08:00",
+       "place": "pl19_agnes"
+      },
+      {
+       "id": "tp_t19_me_4",
+       "at": "2027-10-09 08:30",
+       "place": "pl19_quai",
+       "note": "Ne bouge plus"
+      }
+     ]
+    },
+    {
+     "id": "t19_kilian",
+     "contact": "kilian19",
+     "points": [
+      {
+       "id": "tp_t19_kilian_1",
+       "at": "2027-10-08 19:00",
+       "place": "pl19_agnes"
+      },
+      {
+       "id": "tp_t19_kilian_2",
+       "at": "2027-10-09 03:20",
+       "place": "pl19_agnes",
+       "note": "Éteint la musique"
+      },
+      {
+       "id": "tp_t19_kilian_3",
+       "at": "2027-10-09 10:40",
+       "place": "pl19_quai"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p19_plan",
+     "takenAt": "2027-09-19 15:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un vieux plan encadré, à l'entrée du musée.",
+     "details": "Il est accroché haut, derrière une plante. Quelqu'un a déplacé la plante depuis.",
+     "style": "document",
+     "lines": [
+      "CALE COUVERTE, 1908",
+      "Longueur : 40 mètres",
+      "Largeur : 5 mètres 50",
+      "Remplissage : par le canal"
+     ],
+     "place": "Musée de la Batellerie",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_sabots",
+     "takenAt": "2027-10-09 08:38",
+     "source": "received",
+     "scene": "forest",
+     "caption": "Le chemin au bord du canal, tout mou de pluie.",
+     "details": "De larges fers à cheval, bien enfoncés, tous dans le même sens : du quai vers le musée.",
+     "from": "ginou19",
+     "receivedAt": "2027-10-09 08:40",
+     "place": "Chemin de halage",
+     "device": "Nokia de Ginou"
+    },
+    {
+     "id": "p19_karaoke",
+     "takenAt": "2027-10-09 02:11",
+     "source": "received",
+     "scene": "party",
+     "caption": "Un salon, un micro, une écharpe à paillettes.",
+     "details": "Kilian chante à genoux. L'horloge du four indique 02:11.",
+     "from": "kilian19",
+     "receivedAt": "2027-10-09 02:14",
+     "place": "Chez Agnès",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p19_cure",
+     "takenAt": "2027-10-08 21:20",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "Une femme en peignoir, de la boue jusqu'au menton.",
+     "details": "Au mur : « Extinction des feux 22h. Portes fermées jusqu'à 7h. »",
+     "from": "huguette19",
+     "receivedAt": "2027-10-08 21:30",
+     "place": "Vichy",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p19_peage",
+     "takenAt": "2027-10-09 08:15",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "Deux tickets de péage sur un volant.",
+     "details": "Le camion porte une grue. Et un petit sapin désodorisant.",
+     "from": "marcelline19",
+     "receivedAt": "2027-10-09 08:20",
+     "style": "document",
+     "lines": [
+      "Entrée Lille : 21h40",
+      "Sortie Chalon : 04h25",
+      "Poids lourd, 5 essieux"
+     ],
+     "device": "Galaxy A14"
+    },
+    {
+     "id": "p19_chat",
+     "takenAt": "2027-10-09 08:55",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "Un gros chat gris sur une boîte aux lettres.",
+     "details": "Il a de la peinture bleue toute fraîche au bout de la queue.",
+     "place": "Le quai de Gustine",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_gustine",
+     "takenAt": "2027-08-15 10:00",
+     "source": "camera",
+     "scene": "boat",
+     "caption": "La Belle Gustine au soleil.",
+     "details": "Verte et rouge, trente-huit mètres et demi, un rosier sur le toit.",
+     "place": "Le quai de Gustine",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_corde",
+     "takenAt": "2027-10-09 08:32",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "Une corde pliée en huit, sur le quai vide.",
+     "details": "C'est un nœud de marinier. Quelqu'un a pris le temps.",
+     "place": "Le quai de Gustine",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_devis",
+     "takenAt": "2027-09-15 11:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un devis de chantier.",
+     "details": "Octave a posé sa tasse dessus. Souvent.",
+     "style": "document",
+     "lines": [
+      "Coque à refaire : 48 000 €",
+      "Délai : 5 mois",
+      "Pension d'Octave : 1 100 € (au crayon)"
+     ],
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_pompon",
+     "takenAt": "2027-09-19 16:00",
+     "source": "camera",
+     "scene": "park",
+     "caption": "Un énorme cheval de trait, avec un ruban.",
+     "details": "Une pancarte : « Pompon tire 200 tonnes sur l'eau. Lentement. »",
+     "place": "Musée de la Batellerie",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_enfance",
+     "takenAt": "2027-04-11 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une vieille photo, posée sur une table.",
+     "details": "Deux garçons sur le toit d'une péniche, en 1959.",
+     "style": "document",
+     "lines": [
+      "Au dos :",
+      "Octave et Edmond",
+      "« Capitaine et capitaine »"
+     ],
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_courgettes",
+     "takenAt": "2027-10-02 12:00",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Une brouette de courgettes.",
+     "details": "Il y a aussi une petite pancarte : « Pitié ».",
+     "place": "Écluse 13",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_boite",
+     "takenAt": "2027-05-02 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une boîte aux lettres peinte à la main.",
+     "details": "Le facteur a ajouté un petit bateau.",
+     "style": "document",
+     "lines": [
+      "O. RENARD et ÉCLUSE (le chat)",
+      "Pas de pub",
+      "Pas de pluie"
+     ],
+     "place": "Le quai de Gustine",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_programme",
+     "takenAt": "2027-10-04 10:05",
+     "source": "received",
+     "scene": "document",
+     "caption": "Le programme de la fête du canal.",
+     "details": "Une ligne est barrée au stylo.",
+     "from": "mairie19",
+     "receivedAt": "2027-10-04 10:06",
+     "style": "document",
+     "lines": [
+      "Samedi : bal",
+      "Dimanche 15h : Pompon",
+      "Lundi : on range"
+     ],
+     "device": "Mairie"
+    },
+    {
+     "id": "p19_gateau",
+     "takenAt": "2027-10-08 20:40",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Un gâteau en forme de bateau.",
+     "details": "Cinquante bougies. Trois personnes soufflent.",
+     "place": "Chez Agnès",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_meteo",
+     "takenAt": "2027-10-08 18:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la météo.",
+     "details": "Agnès lui a appris à faire des captures. Il en fait beaucoup.",
+     "style": "screenshot",
+     "lines": [
+      "DIGOIN",
+      "Pluie jusqu'à minuit",
+      "Nuit : brouillard sur l'eau",
+      "4 °C"
+     ],
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_mots",
+     "takenAt": "2027-09-30 21:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une page de cahier.",
+     "details": "Le mot « demain » est rayé quatre fois.",
+     "style": "document",
+     "lines": [
+      "Choses à enlever avant le 15 :",
+      "Le rosier",
+      "Les photos",
+      "Le lit de Maman"
+     ],
+     "device": "Senior Clap 4"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal19_agnes",
+     "start": "2027-10-08 19:30",
+     "title": "50 ans d'Agnès",
+     "location": "Chez Agnès",
+     "notes": "Dormir là-bas. Emporter ma tasse"
+    },
+    {
+     "id": "cal19_fete",
+     "start": "2027-10-10 15:00",
+     "title": "Fête du canal",
+     "location": "Musée de la Batellerie"
+    },
+    {
+     "id": "cal19_camion",
+     "start": "2027-10-15 08:00",
+     "title": "Le camion",
+     "location": "Le quai de Gustine",
+     "notes": "Ne pas regarder"
+    },
+    {
+     "id": "cal19_visite",
+     "start": "2027-10-20 14:00",
+     "title": "Visiter un studio au 3e étage",
+     "notes": "Agnès vient. On ne voit pas l'eau"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n19_cale",
+     "title": "Papa disait",
+     "createdAt": "2027-09-20 09:00",
+     "modifiedAt": "2027-09-20 09:12",
+     "body": "« Quand on remplit la cale couverte, le canal baisse d'une main. »\nNeuf centimètres. J'avais mesuré, petit."
+    },
+    {
+     "id": "n19_gustine",
+     "title": "Gustine",
+     "createdAt": "2027-09-29 02:10",
+     "modifiedAt": "2027-10-07 23:40",
+     "body": "Née en 1931. Moi en 1951, dans la cabine.\nLe 15, ils la coupent.\nIl faudra vivre dans quelque chose qui ne flotte pas."
+    },
+    {
+     "id": "n19_chat",
+     "title": "Écluse, le chat",
+     "createdAt": "2027-01-05 10:00",
+     "modifiedAt": "2027-06-12 18:00",
+     "body": "Il dort sur le moteur.\nIl déteste l'eau. Il a mal choisi."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml19_dechirer",
+     "folder": "inbox",
+     "fromName": "Edmond Pradelle",
+     "fromAddress": "musee@batellerie-digoin.fr",
+     "to": "octave.belle.gustine@mailo.fr",
+     "at": "2027-10-03 23:48",
+     "subject": "Pas elle",
+     "body": "Octave,\n\nJ'ai demandé de l'argent à la région, au département, à la mairie. Ils disent : au printemps. Au printemps, elle sera en morceaux.\n\nSi personne ne la sauve avant le 15, je le ferai moi-même."
+    },
+    {
+     "id": "ml19_hotel",
+     "folder": "inbox",
+     "fromName": "Flots & Compagnie",
+     "fromAddress": "projets@flots-compagnie.fr",
+     "to": "octave.belle.gustine@mailo.fr",
+     "at": "2027-09-22 10:00",
+     "subject": "Hôtel flottant",
+     "body": "Monsieur,\n\nVotre petit-fils nous a parlé de votre bateau. Nous proposons 15 000 €, et une plaque à votre nom dans la salle de bains."
+    },
+    {
+     "id": "ml19_gendarmes",
+     "folder": "inbox",
+     "fromName": "Gendarmerie de Digoin",
+     "fromAddress": "digoin@gendarmerie.example",
+     "to": "octave.belle.gustine@mailo.fr",
+     "at": "2027-10-09 10:40",
+     "subject": "Votre plainte",
+     "body": "Monsieur,\n\nLe drone a survolé les 4 kilomètres du bief. Aucun bateau de cette taille à l'air libre."
+    },
+    {
+     "id": "ml19_out",
+     "folder": "sent",
+     "fromName": "Octave Renard",
+     "fromAddress": "octave.belle.gustine@mailo.fr",
+     "to": "projets@flots-compagnie.fr",
+     "at": "2027-09-22 18:00",
+     "subject": "Re : Hôtel flottant",
+     "body": "Non."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b19_01",
+     "at": "2027-09-15 20:00",
+     "kind": "search",
+     "text": "réparer coque péniche soi-même à 76 ans"
+    },
+    {
+     "id": "b19_02",
+     "at": "2027-09-30 22:00",
+     "kind": "search",
+     "text": "un rosier peut-il vivre au 3e étage"
+    },
+    {
+     "id": "b19_03",
+     "at": "2027-10-06 21:00",
+     "kind": "search",
+     "text": "chanson facile karaoké voix grave"
+    },
+    {
+     "id": "b19_04",
+     "at": "2027-10-09 08:45",
+     "kind": "search",
+     "text": "péniche volée que faire"
+    },
+    {
+     "id": "b19_05",
+     "at": "2027-10-09 08:46",
+     "kind": "search",
+     "text": "ça existe péniche volée"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv19_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ginou",
+     "body": "Le chat éternue. Il sent la peinture.",
+     "level": "normal",
+     "conversation": "c19_ginou",
+     "message": {
+      "id": "m_lv19_1",
+      "from": "ginou19",
+      "at": "2027-10-09 11:15",
+      "text": "Le chat éternue. Il sent la peinture."
+     },
+     "opens": "message:m_lv19_1"
+    },
+    {
+     "id": "lv19_2",
+     "afterSeconds": 120,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Marcelline Durieux",
+     "level": "normal",
+     "call": {
+      "id": "k_lv19_2",
+      "contact": "marcelline19",
+      "direction": "missed",
+      "at": "2027-10-09 11:17",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv19_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv19_3",
+     "afterSeconds": 200,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Huguette",
+     "body": "",
+     "level": "normal",
+     "conversation": "c19_huguette",
+     "from": "huguette19",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv19_4",
+     "afterSeconds": 270,
+     "kind": "message",
+     "app": "messages",
+     "title": "Kilian",
+     "body": "Papi j'ai fait tout le chemin à vélo. Y a rien. 38 mètres, ça se cache pas sous une bâche quand même",
+     "level": "urgent",
+     "conversation": "c19_kilian",
+     "message": {
+      "id": "m_lv19_4",
+      "from": "kilian19",
+      "at": "2027-10-09 11:19",
+      "text": "Papi j'ai fait tout le chemin à vélo. Y a rien. 38 mètres, ça se cache pas sous une bâche quand même"
+     },
+     "opens": "message:m_lv19_4"
+    },
+    {
+     "id": "lv19_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Agnès Renard",
+     "body": "Il a demandé si elle avait froid. Il parle d'un bateau comme de Maman.",
+     "level": "normal",
+     "conversation": "c19_agnes",
+     "message": {
+      "id": "m_lv19_5",
+      "from": "agnes19",
+      "at": "2027-10-09 11:21",
+      "text": "Il a demandé si elle avait froid. Il parle d'un bateau comme de Maman."
+     },
+     "opens": "message:m_lv19_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_kilian",
+   "contact": "kilian19",
+   "role": "Petit-fils d'Octave",
+   "age": 22,
+   "address": "Digoin",
+   "statement": "« J'ai parlé d'assurance, d'accord, c'était nul. Mais j'ai chanté jusqu'à trois heures. Vous pouvez demander aux voisins, ils sont en colère. »",
+   "verdict": "Kilian Renard a de mauvaises idées et une belle voix. À 2h11, il chantait à genoux.",
+   "alibi": "L'horloge du four, à 2h11.",
+   "alibiEvidence": "e19_kilian",
+   "trap": "« Si Gustine disparaissait, l'assurance te donnerait 60 000. »"
+  },
+  {
+   "id": "s_huguette",
+   "contact": "huguette19",
+   "role": "Ex-femme d'Octave",
+   "age": 74,
+   "address": "Paray-le-Monial",
+   "statement": "« J'étais dans la boue. Au sens propre. Et si j'avais voulu couler cette péniche, je l'aurais fait en 1988. »",
+   "verdict": "Huguette déteste la Belle Gustine. Elle la repeint tous les étés. Elle était enfermée à Vichy, pour ses rhumatismes.",
+   "alibi": "Portes fermées de 22h à 7h, à cent kilomètres.",
+   "alibiEvidence": "e19_huguette",
+   "trap": "« Un jour je la coulerai. Avec mes mains. »"
+  },
+  {
+   "id": "s_marcelline",
+   "contact": "marcelline19",
+   "role": "Ferrailleuse",
+   "age": 55,
+   "address": "Chalon",
+   "statement": "« J'ai dit que je passerais avant, pour faire pression. Cette nuit-là, je ramenais ma grue de Lille. À quatre-vingts à l'heure. »",
+   "verdict": "Marcelline Durieux voulait l'acier. Elle était sur l'autoroute, avec une grue de vingt tonnes derrière elle.",
+   "alibi": "Deux tickets de péage, de 21h40 à 4h25.",
+   "alibiEvidence": "e19_marcelline",
+   "trap": "« Je passerai peut-être la chercher avant. »"
+  },
+  {
+   "id": "s_edmond",
+   "contact": "edmond19",
+   "role": "Président du musée",
+   "age": 76,
+   "address": "Digoin",
+   "statement": "« Un voleur de péniche, ici ? J'ai vérifié notre cale, par acquit de conscience. Elle fait trente mètres. Votre bateau en fait trente-huit. Faites le calcul. »",
+   "verdict": "Edmond Pradelle a tiré la Belle Gustine avec un cheval, dans le brouillard, jusqu'à la cale de son musée. Il l'avait déjà mise au sec, pour réparer la coque avant qu'on la coupe."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e19_ecluses",
+   "title": "Fermé des deux côtés",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "message:m19_ecluses"
+   ],
+   "meaning": "Aucun bateau n'a passé les écluses. La péniche est encore dans ces quatre kilomètres."
+  },
+  {
+   "id": "e19_niveau",
+   "title": "Neuf centimètres de moins",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "message:m19_niveau"
+   ],
+   "meaning": "À deux heures du matin, le canal baisse. Quelqu'un remplit quelque chose de très grand."
+  },
+  {
+   "id": "e19_plan",
+   "title": "Quarante mètres, pas trente",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "photoInfo:p19_plan"
+   ],
+   "meaning": "La cale du musée fait quarante mètres. Son président a menti de dix mètres."
+  },
+  {
+   "id": "e19_sabots",
+   "title": "Des fers dans la boue",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "photoInfo:p19_sabots"
+   ],
+   "meaning": "Pas de moteur : un cheval de trait, du quai vers le musée."
+  },
+  {
+   "id": "e19_dechirer",
+   "title": "« Je le ferai moi-même »",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "mail:ml19_dechirer"
+   ],
+   "meaning": "Il avait promis de la sauver avant le 15."
+  },
+  {
+   "id": "e19_pompon",
+   "title": "Un cheval fatigué",
+   "importance": "supporting",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "message:m19_fete"
+   ],
+   "meaning": "Pompon devait marcher dimanche. Il a déjà travaillé cette nuit."
+  },
+  {
+   "id": "e19_main",
+   "title": "« Le canal baisse d'une main »",
+   "importance": "supporting",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "note:n19_cale"
+   ],
+   "meaning": "Le père d'Octave l'avait remarqué : remplir la cale, c'est neuf centimètres."
+  },
+  {
+   "id": "e19_kilian",
+   "title": "Karaoké à 2h11",
+   "importance": "supporting",
+   "suspects": [
+    "s_kilian"
+   ],
+   "refs": [
+    "photo:p19_karaoke",
+    "photoInfo:p19_karaoke",
+    "track:t19_kilian"
+   ],
+   "meaning": "L'eau baisse à la même heure. Il chantait.",
+   "anyOf": true
+  },
+  {
+   "id": "e19_huguette",
+   "title": "Portes fermées à 22h",
+   "importance": "supporting",
+   "suspects": [
+    "s_huguette"
+   ],
+   "refs": [
+    "photo:p19_cure",
+    "photoInfo:p19_cure",
+    "message:m19_cure"
+   ],
+   "meaning": "À Vichy, dans la boue.",
+   "anyOf": true
+  },
+  {
+   "id": "e19_marcelline",
+   "title": "De Lille à Chalon",
+   "importance": "supporting",
+   "suspects": [
+    "s_marcelline"
+   ],
+   "refs": [
+    "photo:p19_peage",
+    "photoInfo:p19_peage",
+    "message:m19_peage"
+   ],
+   "meaning": "Sept heures de route avec une grue.",
+   "anyOf": true
+  },
+  {
+   "id": "f19_kilian",
+   "title": "« L'assurance te donnerait 60 000 »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_kilian"
+   ],
+   "refs": [
+    "message:m19_assurance"
+   ],
+   "meaning": "Une idée bête, écrite en septembre."
+  },
+  {
+   "id": "f19_huguette",
+   "title": "« Avec mes mains »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_huguette"
+   ],
+   "refs": [
+    "message:m19_couler"
+   ],
+   "meaning": "Avec ses mains, elle l'a repeinte."
+  },
+  {
+   "id": "f19_marcelline",
+   "title": "« Je travaille vite »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_marcelline"
+   ],
+   "refs": [
+    "message:m19_avant"
+   ],
+   "meaning": "Elle voulait payer moins cher, c'est tout."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Une péniche ne passe pas une écluse fermée. Elle est donc encore entre les écluses 12 et 13.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Le canal a baissé de neuf centimètres dans la nuit. Cherchez, dans les notes d'Octave, ce qui fait baisser le canal.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Quelqu'un donne une longueur que personne ne lui demandait. Un vieux plan, dans les photos, dit autre chose.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e19_ecluses",
+  "e19_niveau",
+  "e19_plan",
+  "e19_sabots",
+  "e19_dechirer"
+ ],
+ "solution": {
+  "culprit": "s_edmond",
+  "headline": "Edmond Pradelle a caché la péniche dans la cale du musée.",
+  "summary": "On allait la découper le 15. Il l'a tirée avec un cheval, et il a commencé à la réparer. Il n'a rien osé dire à son ami.",
+  "reveal": [
+   {
+    "at": "2027-10-03 23:48",
+    "text": "Edmond écrit qu'il la sauvera lui-même",
+    "evidence": "e19_dechirer"
+   },
+   {
+    "at": "2027-10-08 19:00",
+    "text": "Les écluses ferment. Octave est chez sa fille",
+    "evidence": "e19_ecluses"
+   },
+   {
+    "at": "2027-10-09 01:30",
+    "text": "Pompon tire deux cents tonnes dans le brouillard",
+    "evidence": "e19_sabots"
+   },
+   {
+    "at": "2027-10-09 01:50",
+    "text": "La cale se remplit, le canal baisse",
+    "evidence": "e19_niveau"
+   },
+   {
+    "at": "2027-10-09 09:20",
+    "text": "Il dit trente mètres. Le plan dit quarante",
+    "evidence": "e19_plan"
+   }
+  ],
+  "story": [
+   "Octave et Edmond ont grandi sur le même toit de péniche. Quand Octave a signé pour la casse, Edmond n'a plus dormi.",
+   "Vendredi soir, il a attendu que le quai soit vide. Il a attaché Pompon, comme son grand-père le faisait. Un cheval de trait, sur l'eau, tire deux cents tonnes. Il faut juste ne pas être pressé.",
+   "Il a plié la corde, par politesse. Il a rempli la cale, poussé Gustine dedans, vidé la cale. À cinq heures, il repeignait déjà la première tôle. Le chat est passé dans la peinture.",
+   "Au matin, il a vu Octave assis sur le quai. Il a voulu tout lui dire. Il a demandé s'il avait mangé.",
+   "Octave n'a pas porté plainte. Il est resté fâché onze minutes. Puis il a pris un pinceau."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_kilian",
+   "opening": {
+    "gesture": "Il a encore des paillettes dans les cheveux.",
+    "text": "Je précise que l'écharpe, c'était pour maman. Enfin, c'était l'écharpe de maman."
+   },
+   "statements": [
+    {
+     "id": "s_kilian_1",
+     "statement": {
+      "gesture": "Il se gratte l'oreille.",
+      "text": "Le bateau de papi ? C'est sacré. J'y toucherais jamais."
+     },
+     "pieces": [
+      "message:m19_assurance",
+      "mail:ml19_hotel"
+     ],
+     "reaction": {
+      "gesture": "Il rougit jusqu'aux paillettes.",
+      "text": "L'assurance, l'hôtel, la plaque dans la salle de bains… Je voulais qu'il ait des sous. Il mange des courgettes depuis juillet. Personne ne devrait manger autant de courgettes."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Sacré."
+     },
+     "unchallenged": {
+      "gesture": "Il fait tomber une paillette.",
+      "text": "Il m'a appris à nager en me jetant dedans."
+     }
+    },
+    {
+     "id": "s_kilian_2",
+     "statement": {
+      "gesture": "Il regarde ailleurs.",
+      "text": "À deux heures ? Je dormais. Comme tout le monde."
+     },
+     "pieces": [
+      "photo:p19_karaoke",
+      "photoInfo:p19_karaoke",
+      "message:m19_karaoke",
+      "track:t19_kilian"
+     ],
+     "reaction": {
+      "gesture": "Il cache son visage.",
+      "text": "D'accord. J'ai chanté. Trois fois la même chanson. À genoux. Je préférais dire que je dormais."
+     },
+     "otherwise": {
+      "gesture": "Il bâille, pour faire vrai.",
+      "text": "Je dormais."
+     },
+     "unchallenged": {
+      "gesture": "Il fredonne sans le vouloir.",
+      "text": "Elle reste dans la tête, celle-là."
+     }
+    },
+    {
+     "id": "s_kilian_3",
+     "statement": {
+      "gesture": "Il pose son casque de vélo.",
+      "text": "Je sais pas où elle est. Un sous-marin, peut-être."
+     },
+     "pieces": [
+      "mail:ml19_gendarmes",
+      "message:m19_ginou",
+      "photo:p19_corde",
+      "photoInfo:p19_corde",
+      "message:m19_ecluses"
+     ],
+     "reaction": {
+      "gesture": "Il réfléchit, pour de bon.",
+      "text": "La corde pliée… Moi je sais pas faire ça. Papi sait. Et ceux de son âge. Un voleur, il l'aurait coupée. Celui-là, il l'a rangée."
+     },
+     "otherwise": {
+      "gesture": "Il fait un bruit de sonar.",
+      "text": "Bip."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses chaussures pleines de boue.",
+      "text": "J'ai fait huit kilomètres, ce matin."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il remet son casque.",
+    "text": "Est-ce qu'un avocat, ça coûte plus cher que 60 000 ? Non, laissez."
+   },
+   "closing": {
+    "gesture": "Il ramasse ses paillettes une à une.",
+    "text": "Il est toujours sur le quai ? Je vais m'asseoir avec lui."
+   },
+   "afterwards": {
+    "full": "Kilian Renard a tout dit. Il ponce la coque le samedi. En chantant.",
+    "partial": "Kilian Renard a parlé du karaoké. L'histoire de l'hôtel, il l'a gardée pour lui.",
+    "silent": "Kilian Renard n'a rien dit. Il a laissé une paillette sur la chaise."
+   }
+  },
+  {
+   "suspect": "s_huguette",
+   "opening": {
+    "gesture": "Elle a encore un peu de boue derrière l'oreille.",
+    "text": "On m'a sortie de mon bain pour une péniche. Encore une fois. Toute ma vie, on m'a sortie de mon bain pour cette péniche."
+   },
+   "statements": [
+    {
+     "id": "s_huguette_1",
+     "statement": {
+      "gesture": "Elle plie sa serviette.",
+      "text": "Je n'ai jamais rien eu contre ce bateau."
+     },
+     "pieces": [
+      "message:m19_couler",
+      "photo:p19_gustine",
+      "photoInfo:p19_gustine"
+     ],
+     "reaction": {
+      "gesture": "Elle pose la serviette.",
+      "text": "Je lui ai promis de la couler, à Octave, tous les ans à Noël. Et tous les étés je la repeins, parce qu'il choisit des verts affreux."
+     },
+     "otherwise": {
+      "gesture": "Elle la déplie.",
+      "text": "Rien contre."
+     },
+     "unchallenged": {
+      "gesture": "Elle se frotte l'oreille.",
+      "text": "Le rosier, c'est moi."
+     }
+    },
+    {
+     "id": "s_huguette_2",
+     "statement": {
+      "gesture": "Elle lève le menton.",
+      "text": "Vendredi soir, je suis sortie danser. J'ai encore mes jambes."
+     },
+     "pieces": [
+      "photo:p19_cure",
+      "photoInfo:p19_cure",
+      "message:m19_cure"
+     ],
+     "reaction": {
+      "gesture": "Elle éclate de rire.",
+      "text": "Danser ! À vingt-deux heures ils ferment les portes. J'étais emballée comme un poisson. Je dis « danser » pour qu'on raconte à Octave que je danse."
+     },
+     "otherwise": {
+      "gesture": "Elle tape du pied, doucement.",
+      "text": "Une valse."
+     },
+     "unchallenged": {
+      "gesture": "Elle masse son genou.",
+      "text": "La boue, ça marche, figurez-vous."
+     }
+    },
+    {
+     "id": "s_huguette_3",
+     "statement": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Qui voudrait d'une vieille coque ? Personne. Elle est finie, tout le monde le sait."
+     },
+     "pieces": [
+      "photo:p19_corde",
+      "photoInfo:p19_corde",
+      "photo:p19_enfance",
+      "photoInfo:p19_enfance",
+      "message:m19_pas_elle",
+      "calendar:cal19_camion"
+     ],
+     "reaction": {
+      "gesture": "Elle regarde la photo longtemps.",
+      "text": "Ils étaient deux, sur ce toit. Moi, j'ai toujours été la troisième. Il y en a un qui a signé, et un autre qui ne dort plus. Je n'en dirai pas plus."
+     },
+     "otherwise": {
+      "gesture": "Elle répète, plus bas.",
+      "text": "Tout le monde le sait."
+     },
+     "unchallenged": {
+      "gesture": "Elle cherche son sac.",
+      "text": "On s'attache à la ferraille. C'est idiot."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève lentement.",
+    "text": "Mon avocat, c'est celui de mon divorce. Il va être ravi."
+   },
+   "closing": {
+    "gesture": "Elle se retourne.",
+    "text": "Il a sa tasse, au moins ? Il ne boit pas dans une autre."
+   },
+   "afterwards": {
+    "full": "Huguette a tout dit. Elle est venue choisir le nouveau vert. Elle est restée pour le café.",
+    "partial": "Huguette a parlé de la boue. Pour les deux garçons sur le toit, elle a souri sans répondre.",
+    "silent": "Huguette n'a rien dit. Elle a laissé un pot de peinture verte devant la porte."
+   }
+  },
+  {
+   "suspect": "s_marcelline",
+   "opening": {
+    "gesture": "Elle pose des gants noirs sur la table.",
+    "text": "Neuf mille euros, c'est un prix d'amie. On me traite de vautour. Un vautour, ça ne paie pas."
+   },
+   "statements": [
+    {
+     "id": "s_marcelline_1",
+     "statement": {
+      "gesture": "Elle croise les bras.",
+      "text": "Le 15, c'est le 15. Je n'arrive jamais en avance."
+     },
+     "pieces": [
+      "message:m19_avant"
+     ],
+     "reaction": {
+      "gesture": "Elle décroise un bras.",
+      "text": "J'ai écrit « avant », oui. L'acier baissait. Je voulais qu'il descende à huit mille. C'est moche, il a soixante-seize ans. Je l'ai pensé après."
+     },
+     "otherwise": {
+      "gesture": "Elle les recroise.",
+      "text": "Jamais."
+     },
+     "unchallenged": {
+      "gesture": "Elle souffle sur ses gants.",
+      "text": "Un bateau, c'est des kilos. Il faut se dire ça."
+     }
+    },
+    {
+     "id": "s_marcelline_2",
+     "statement": {
+      "gesture": "Elle regarde l'heure.",
+      "text": "Cette nuit, j'étais par ici. Dans le coin. Je traînais."
+     },
+     "pieces": [
+      "photo:p19_peage",
+      "photoInfo:p19_peage",
+      "message:m19_peage"
+     ],
+     "reaction": {
+      "gesture": "Elle s'étire.",
+      "text": "Bon, j'étais sur l'autoroute, avec la grue. J'ai dit « dans le coin » parce que je n'ai pas le droit de rouler sept heures d'affilée. Vous n'allez pas me dénoncer ?"
+     },
+     "otherwise": {
+      "gesture": "Elle tapote ses gants.",
+      "text": "Je traînais."
+     },
+     "unchallenged": {
+      "gesture": "Elle bâille.",
+      "text": "Il y a un petit sapin dans ma cabine. Il sent la vanille."
+     }
+    },
+    {
+     "id": "s_marcelline_3",
+     "statement": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Quelqu'un l'a coulée. On trouvera de la rouille au printemps."
+     },
+     "pieces": [
+      "photo:p19_plan",
+      "photoInfo:p19_plan",
+      "message:m19_trente",
+      "mail:ml19_gendarmes",
+      "photo:p19_devis",
+      "photoInfo:p19_devis"
+     ],
+     "reaction": {
+      "gesture": "Elle prend la photo du plan.",
+      "text": "Trente mètres ? J'ai sorti un bateau de cette cale, en 2009. Trente-neuf mètres. Il y avait la place pour la bouée. Qui vous a dit trente ?"
+     },
+     "otherwise": {
+      "gesture": "Elle remet un gant.",
+      "text": "De la rouille."
+     },
+     "unchallenged": {
+      "gesture": "Elle compte dans sa tête.",
+      "text": "Neuf mille de perdus."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle remet ses gants.",
+    "text": "Je veux un avocat. Payé au kilo."
+   },
+   "closing": {
+    "gesture": "Elle s'arrête.",
+    "text": "Si vous la retrouvez… dites que mon camion est en panne. Le 15. Et le 16."
+   },
+   "afterwards": {
+    "full": "Marcelline Durieux a tout dit. Elle a donné quatre tôles neuves. « Des chutes », a-t-elle dit. Elles étaient sur mesure.",
+    "partial": "Marcelline Durieux a parlé de l'autoroute. Pour la cale, elle a dit de demander au musée.",
+    "silent": "Marcelline Durieux n'a rien dit. Elle a oublié un gant."
+   }
+  },
+  {
+   "suspect": "s_edmond",
+   "opening": {
+    "gesture": "Il a les mains derrière le dos.",
+    "text": "Mon pauvre Octave. Je lui ai porté un pull. Vous avez une piste, vous ? Un gang, peut-être. Un gang de péniches."
+   },
+   "statements": [
+    {
+     "id": "s_edmond_1",
+     "statement": {
+      "gesture": "Il sourit poliment.",
+      "text": "Notre cale ? Trente mètres. Je la connais, j'y passe mes journées. Trente."
+     },
+     "pieces": [
+      "photo:p19_plan",
+      "photoInfo:p19_plan",
+      "message:m19_trente"
+     ],
+     "reaction": {
+      "gesture": "Ses mains reviennent devant. Elles sont bleues.",
+      "text": "J'ai dit trente ? C'est le plan… On avait mis une plante devant. Quarante, bon. Mais elle est pleine de pots de peinture. De la peinture, c'est tout."
+     },
+     "otherwise": {
+      "gesture": "Il remet ses mains derrière.",
+      "text": "Trente."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde le canal par la fenêtre.",
+      "text": "L'eau est basse, ce matin."
+     }
+    },
+    {
+     "id": "s_edmond_2",
+     "statement": {
+      "gesture": "Il rit un peu.",
+      "text": "On n'a pas entendu de moteur ? Alors c'est un fantôme."
+     },
+     "pieces": [
+      "photo:p19_sabots",
+      "photoInfo:p19_sabots",
+      "message:m19_fete",
+      "photo:p19_pompon",
+      "photoInfo:p19_pompon",
+      "message:m19_ginou"
+     ],
+     "reaction": {
+      "gesture": "Son rire tourne en toux.",
+      "text": "Pompon dort debout, le pauvre. Il a tiré comme en 1920. Une heure et demie pour huit cents mètres. Je lui tenais la lampe. Il ne s'est pas plaint une fois."
+     },
+     "otherwise": {
+      "gesture": "Il fait « hou », tout bas.",
+      "text": "Un fantôme."
+     },
+     "unchallenged": {
+      "gesture": "Il brosse son pantalon.",
+      "text": "Du crin, oui. Je suis dans un musée du cheval, presque."
+     }
+    },
+    {
+     "id": "s_edmond_3",
+     "statement": {
+      "gesture": "Il baisse la voix.",
+      "text": "C'est peut-être mieux ainsi. Elle ne sera pas découpée. C'est tout ce que je vois."
+     },
+     "pieces": [
+      "mail:ml19_dechirer",
+      "message:m19_pas_elle",
+      "message:m19_niveau",
+      "photo:p19_enfance",
+      "photoInfo:p19_enfance",
+      "photo:p19_chat",
+      "photoInfo:p19_chat"
+     ],
+     "reaction": {
+      "gesture": "Il s'assoit enfin.",
+      "text": "Capitaine et capitaine. On l'avait écrit au dos. J'ai déjà refait deux tôles, cette nuit. Il en manque quarante. J'ai soixante-seize ans. Je n'avais pas calculé la suite. Je voulais juste qu'elle passe le 15."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "C'est mieux ainsi."
+     },
+     "unchallenged": {
+      "gesture": "Il essuie une larme avec un doigt bleu.",
+      "text": "C'est la peinture. Ça pique."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se redresse.",
+    "text": "Un avocat, oui. Et un vétérinaire pour Pompon."
+   },
+   "closing": {
+    "gesture": "Il laisse une trace bleue sur la poignée.",
+    "text": "Est-ce qu'il a mangé, au moins ? Il ne m'a pas répondu."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Edmond a ouvert le hangar lui-même. Octave est entré. Ils n'ont rien dit pendant onze minutes.",
+    "partial": "Après le verdict, il a reconnu le cheval, pas la raison. Octave a dit : « La raison, je la connais. »",
+    "silent": "Il n'a rien dit. Il a tendu la clé du hangar. Elle était bleue."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Octave Renard",
+    "text": "J'étais furieux onze minutes. Après, j'ai vu qu'il avait mal choisi le bleu. On recommence demain."
+   },
+   {
+    "kind": "press",
+    "from": "Le Journal du Canal",
+    "title": "La Belle Gustine sera sauvée",
+    "text": "Ferrailleuse, petit-fils, ex-femme : tout le monde ponce. Le cheval supervise."
+   },
+   {
+    "kind": "message",
+    "from": "Agnès Renard",
+    "text": "Il a annulé la visite du studio. Il a dit que le rosier n'aimait pas l'ascenseur."
+   },
+   {
+    "kind": "message",
+    "from": "Ginou",
+    "text": "J'ai apporté des courgettes pour toute l'équipe. Ils ont dit merci très vite."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Journal du Canal",
+    "title": "Une péniche volée par un cheval",
+    "text": "Le cheval n'a pas été inquiété."
+   },
+   {
+    "kind": "message",
+    "from": "Octave Renard",
+    "text": "Elle est au sec. Moi aussi. Je dors dedans quand même."
+   },
+   {
+    "kind": "message",
+    "from": "Mairie",
+    "text": "Le printemps, c'est peut-être maintenant. On a trouvé 20 000 €. Ne le répétez pas."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Journal du Canal",
+    "title": "Une arrestation, zéro péniche",
+    "text": "« Trente-huit mètres, ça ne tient pas dans une poche », dit un pêcheur."
+   },
+   {
+    "kind": "message",
+    "from": "Agnès Renard",
+    "text": "Papa dit que non. Il regarde l'eau et il dit que non."
+   },
+   {
+    "kind": "message",
+    "from": "Info-Canal",
+    "text": "Rappel : l'eau du bief 12–13 est toujours neuf centimètres trop basse."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Gendarmerie de Digoin",
+    "text": "Les écluses rouvrent au trafic. Si elle est encore là, elle ne le sera plus demain."
+   },
+   {
+    "kind": "message",
+    "from": "Octave Renard",
+    "text": "Je reste un peu sur le quai. On ne sait jamais."
+   },
+   {
+    "kind": "press",
+    "from": "Le Journal du Canal",
+    "title": "Fête du canal : on a dansé sans le cheval",
+    "text": "Il dormait. Personne n'a su dire pourquoi."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_019_ok",
+   "text": "C'est Lacaze. J'ai vu la péniche. J'ai vu le cheval. Le propriétaire retire sa plainte, et il m'a tendu un pinceau. J'ai peint. Mal."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_019_ko",
+   "text": "C'est Lacaze. Raté. Une baignoire fermée, un bateau dedans. L'eau a baissé, cette nuit. Cherchez la bonde."
+  }
+ }
+}

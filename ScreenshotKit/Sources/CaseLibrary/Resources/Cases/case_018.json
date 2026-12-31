@@ -1,0 +1,1861 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "AGRESSION",
+  "city": "Rennes",
+  "place": "Un studio, quatrième étage",
+  "subject": "Nils Kerbrat",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 24,
+  "subjectContact": "me",
+  "lastContact": "2027-04-17 22:41",
+  "latitude": 48.113,
+  "longitude": -1.68
+ },
+ "schemaVersion": 1,
+ "id": "case_018",
+ "number": 18,
+ "title": "EN LÉGER DIFFÉRÉ",
+ "tagline": "Onze mille témoins. Un seul était en avance.",
+ "synopsis": [
+  "Samedi soir, Nils Kerbrat joue en direct sur internet, pendant vingt-quatre heures, pour les sauveteurs en mer. Onze mille personnes le regardent deviner des drapeaux.",
+  "À 22h41, une lampe tombe. L'image devient noire. Tout le monde croit à une blague, puis à une panne.",
+  "On le trouve à 23h05, blessé à la tête. Il dort encore à l'hôpital. Quelqu'un était dans la pièce."
+ ],
+ "objective": "Trouver qui était dans la pièce quand la lampe est tombée.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_018_lacaze",
+  "text": "Lacaze. J'ai regardé des gens regarder un écran toute la nuit. Onze mille témoins, et aucun n'a rien vu. Enfin… Il y en a un qui a vu trop tôt. Ne me demandez pas lequel, je tape avec deux doigts."
+ },
+ "opening": {
+  "message": "m18_pere_app"
+ },
+ "relative": {
+  "name": "Yves Kerbrat",
+  "relation": "Père de Nils",
+  "contact": "papa18",
+  "afterSeconds": 45,
+  "intro": "Yves Kerbrat. Je suis sur la route, je m'arrête pour écrire. Je ne connais rien aux ordinateurs. Je connais les gens qui rentrent et ceux qui ne rentrent pas. Expliquez-moi avec des mots simples.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Le voisin voulait couper le courant. C'est lui ?",
+    "accepts": [
+     "message:m18_courant",
+     "message:m18_garde",
+     "photo:p18_garde",
+     "photoInfo:p18_garde"
+    ],
+    "reaction": "Il était à l'hôpital. C'est lui qui le soigne ? Alors je lui apporterai du poisson.",
+    "otherwise": "Le voisin du dessous. Il avait menacé. Où était-il ?"
+   },
+   {
+    "id": "rq2",
+    "text": "Il a ouvert sa porte. Il n'ouvre pas aux inconnus, je lui ai appris. Qui a sonné ?",
+    "accepts": [
+     "message:m18_sonne",
+     "photo:p18_porte",
+     "photoInfo:p18_porte",
+     "message:m18_sort",
+     "photo:p18_agence",
+     "photoInfo:p18_agence"
+    ],
+    "reaction": "Un parapluie. À Douarnenez, on n'en a pas. C'est quelqu'un d'ailleurs.",
+    "otherwise": "Il a une sonnette qui filme. Il m'a filmé le nez, une fois."
+   },
+   {
+    "id": "rq3",
+    "text": "Pourquoi ce soir-là ? Il avait quelque chose de prévu ?",
+    "accepts": [
+     "message:m18_annonce",
+     "note:n18_dire",
+     "photo:p18_contrat",
+     "photoInfo:p18_contrat",
+     "mail:ml18_jakpo",
+     "calendar:cal18_23h"
+    ],
+    "reaction": "Quatorze ans. Il a pensé aux petits. Je suis fier et je suis en colère, les deux en même temps.",
+    "otherwise": "Il voulait dire quelque chose à 23h. Cherchez quoi."
+   },
+   {
+    "id": "rq4",
+    "text": "On me parle de « différé ». C'est comme l'écho en mer ?",
+    "accepts": [
+     "message:m18_delai",
+     "message:m18_dispas"
+    ],
+    "reaction": "Trente secondes entre ce qui arrive et ce qu'on voit. Donc celui qui parle avant… était là.",
+    "otherwise": "La petite qui aide Nils. Elle règle les machines. Relisez-la."
+   },
+   {
+    "id": "rq5",
+    "text": "Alors ? Qui a parlé trop tôt ?",
+    "accepts": [
+     "photo:p18_chat",
+     "photoInfo:p18_chat",
+     "message:m18_capture",
+     "message:m18_vu",
+     "mail:ml18_billet"
+    ],
+    "reaction": "On ne crie pas « attention » pour un orage qu'on n'a pas encore vu. Merci. Je reprends la route.",
+    "otherwise": "Onze mille personnes ont écrit. Il doit y avoir les secondes quelque part."
+   }
+  ],
+  "closing": "Il a ouvert les yeux. Il m'a dit bonne nuit papa. Il est dix heures du matin. Ça m'est égal."
+ },
+ "firstLead": "Un direct n'est jamais tout à fait en direct. Cherchez de combien celui-ci était en retard.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-04-18 09:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_nils",
+   "label": "Téléphone de Nils",
+   "model": "iPhone 15",
+   "wallpaper": "night",
+   "batteryPercent": 12,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Nils Kerbrat",
+     "phone": "+33 6 24 16 85 58",
+     "relation": "Moi",
+     "avatarHue": 0.6,
+     "email": "nils@nils-en-vrai.fr",
+     "birthday": "09/06/2002",
+     "isOwner": true
+    },
+    {
+     "id": "papa18",
+     "name": "Papa",
+     "phone": "+33 6 43 31 26 63",
+     "relation": "Pêcheur à Douarnenez",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "lilou18",
+     "name": "Lilou Stéphan",
+     "phone": "+33 6 81 64 24 62",
+     "relation": "Modère le chat",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "candice18",
+     "name": "Candice Meyrieu",
+     "phone": "+33 6 38 59 34 26",
+     "relation": "Mon agente, à Paris",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "tom18",
+     "name": "Tom Quéré",
+     "phone": "+33 6 33 89 16 42",
+     "relation": "BRAKKO, l'autre chaîne",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "armel18",
+     "name": "Armel Le Goff",
+     "phone": "+33 6 67 87 98 23",
+     "relation": "Voisin du dessous",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "porte18",
+     "name": "Sonnette vidéo",
+     "phone": "+33 6 31 22 31 26",
+     "relation": "Ma porte",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "station18",
+     "name": "Sauveteurs en mer",
+     "phone": "+33 6 95 47 74 65",
+     "relation": "L'association",
+     "avatarHue": 0.58
+    },
+    {
+     "id": "mamie18",
+     "name": "Tante Soizic",
+     "phone": "+33 6 26 87 97 64",
+     "relation": "Ma tante",
+     "avatarHue": 0.95
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c18_papa",
+     "participants": [
+      "papa18"
+     ],
+     "messages": [
+      {
+       "id": "m18_papa_01",
+       "from": "papa18",
+       "at": "2027-04-12 19:00",
+       "text": "Ta mère me montre ton émission. Pourquoi tu cries sur le Kazakhstan"
+      },
+      {
+       "id": "m18_papa_02",
+       "from": "me",
+       "at": "2027-04-12 19:14",
+       "text": "Je l'ai confondu avec le Kirghizistan, papa."
+      },
+      {
+       "id": "m18_papa_03",
+       "from": "papa18",
+       "at": "2027-04-12 19:15",
+       "text": "Ça arrive en mer aussi"
+      },
+      {
+       "id": "m18_papa_04",
+       "from": "papa18",
+       "at": "2027-04-17 18:20",
+       "text": "Les gars du canot te disent merci. Ils regardent tous. Il y en a un qui connaît les drapeaux"
+      },
+      {
+       "id": "m18_pere_app",
+       "from": "papa18",
+       "at": "2027-04-18 08:50",
+       "text": "il n'a pas éteint. il m'éteint toujours en disant bonne nuit papa. là, c'est devenu noir",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c18_lilou",
+     "participants": [
+      "lilou18"
+     ],
+     "messages": [
+      {
+       "id": "m18_paie",
+       "from": "lilou18",
+       "at": "2027-04-10 11:00",
+       "text": "Trois ans que je gère ton chat gratuitement. J'ai compté. 1 900 heures."
+      },
+      {
+       "id": "m18_lilou_02",
+       "from": "me",
+       "at": "2027-04-10 11:20",
+       "text": "Tu as raison. Je parle à Candice d'un vrai salaire."
+      },
+      {
+       "id": "m18_couler",
+       "from": "lilou18",
+       "at": "2027-04-10 11:21",
+       "text": "Parce que je peux couler ta chaîne en un clic, tu sais 🙂"
+      },
+      {
+       "id": "m18_delai",
+       "from": "lilou18",
+       "at": "2027-04-17 19:30",
+       "text": "Je mets le direct en différé de 30 secondes ce soir. Sinon ils te soufflent les drapeaux. Personne ne verra rien avant 30 s, même moi."
+      },
+      {
+       "id": "m18_lilou_05",
+       "from": "me",
+       "at": "2027-04-17 19:32",
+       "text": "Même Candice ? Elle va râler."
+      },
+      {
+       "id": "m18_dispas",
+       "from": "lilou18",
+       "at": "2027-04-17 19:33",
+       "text": "Je lui ai pas dit. J'avais la flemme"
+      },
+      {
+       "id": "m18_lilou_07",
+       "from": "lilou18",
+       "at": "2027-04-17 22:44",
+       "text": "C'est une blague ? T'as coupé la lumière ?",
+       "unread": true
+      },
+      {
+       "id": "m18_lilou_08",
+       "from": "lilou18",
+       "at": "2027-04-17 22:52",
+       "text": "Nils réponds. J'appelle ton voisin",
+       "unread": true
+      },
+      {
+       "id": "m18_capture",
+       "from": "lilou18",
+       "at": "2027-04-18 00:20",
+       "text": "J'ai tout gardé. Le chat avec les secondes. Pour la police. Je comprends rien",
+       "photo": "p18_chat"
+      }
+     ]
+    },
+    {
+     "id": "c18_candice",
+     "participants": [
+      "candice18"
+     ],
+     "messages": [
+      {
+       "id": "m18_gros",
+       "from": "candice18",
+       "at": "2027-04-06 10:00",
+       "text": "J'ai un ÉNORME partenaire. Paris sportifs. 40 000 €. Tu dis juste leur nom trois fois par direct."
+      },
+      {
+       "id": "m18_candice_02",
+       "from": "me",
+       "at": "2027-04-06 10:15",
+       "text": "La moitié de mon chat a quatorze ans, Candice. C'est non."
+      },
+      {
+       "id": "m18_candice_03",
+       "from": "candice18",
+       "at": "2027-04-06 10:16",
+       "text": "On en reparle"
+      },
+      {
+       "id": "m18_annonce",
+       "from": "me",
+       "at": "2027-04-17 17:42",
+       "text": "J'ai reçu « mon » contrat. Je n'ai rien signé. À 23h je dis tout, en direct."
+      },
+      {
+       "id": "m18_calme",
+       "from": "candice18",
+       "at": "2027-04-17 17:44",
+       "text": "Ne fais pas de bêtise. On s'appelle demain à tête reposée. Je reste chez moi ce soir, je te regarde ❤️"
+      },
+      {
+       "id": "m18_vu",
+       "from": "candice18",
+       "at": "2027-04-17 22:58",
+       "text": "J'ai vu la lampe tomber en direct, quelle horreur !! Tu vas bien ?? Je suis à Paris, je peux rien faire !",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c18_tom",
+     "participants": [
+      "tom18"
+     ],
+     "messages": [
+      {
+       "id": "m18_eteindre",
+       "from": "tom18",
+       "at": "2027-04-15 21:00",
+       "text": "Samedi, ton petit direct va s'éteindre tout seul. Je prépare un truc énorme 😈"
+      },
+      {
+       "id": "m18_tom_02",
+       "from": "me",
+       "at": "2027-04-15 21:10",
+       "text": "Tu vas encore manger un piment ?"
+      },
+      {
+       "id": "m18_tom_03",
+       "from": "tom18",
+       "at": "2027-04-15 21:11",
+       "text": "DEUX piments"
+      },
+      {
+       "id": "m18_tom",
+       "from": "tom18",
+       "at": "2027-04-17 22:46",
+       "text": "Mec t'as coupé ?? T'étais devant moi de 300 personnes, reviens perdre dignement",
+       "photo": "p18_tom",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c18_armel",
+     "participants": [
+      "armel18"
+     ],
+     "messages": [
+      {
+       "id": "m18_armel_01",
+       "from": "armel18",
+       "at": "2027-03-28 01:12",
+       "text": "Il est 1h12. Vous hurlez « MONGOLIE »."
+      },
+      {
+       "id": "m18_armel_02",
+       "from": "me",
+       "at": "2027-03-28 09:30",
+       "text": "Pardon Armel, j'ai mis un tapis."
+      },
+      {
+       "id": "m18_courant",
+       "from": "armel18",
+       "at": "2027-04-14 07:20",
+       "text": "24 heures ? Samedi ? Je monterai couper le courant moi-même."
+      },
+      {
+       "id": "m18_armel_04",
+       "from": "armel18",
+       "at": "2027-04-16 18:40",
+       "text": "J'ai lu pour les sauveteurs. Mon frère était marin. Bon. Hurlez."
+      },
+      {
+       "id": "m18_garde",
+       "from": "armel18",
+       "at": "2027-04-17 21:55",
+       "text": "Je suis de garde à l'hôpital. Toute la salle de repos vous regarde. C'est le Bhoutan, imbécile",
+       "photo": "p18_garde"
+      }
+     ]
+    },
+    {
+     "id": "c18_porte",
+     "participants": [
+      "porte18"
+     ],
+     "messages": [
+      {
+       "id": "m18_porte_01",
+       "from": "porte18",
+       "at": "2027-04-17 14:10",
+       "text": "14:10 — Livraison. Un colis."
+      },
+      {
+       "id": "m18_sonne",
+       "from": "porte18",
+       "at": "2027-04-17 22:36",
+       "text": "22:36 — Quelqu'un est à la porte. Ouverture : 22:37.",
+       "photo": "p18_porte"
+      },
+      {
+       "id": "m18_sort",
+       "from": "porte18",
+       "at": "2027-04-17 22:43",
+       "text": "22:43 — Porte ouverte. Sortie."
+      },
+      {
+       "id": "m18_porte_04",
+       "from": "porte18",
+       "at": "2027-04-17 23:05",
+       "text": "23:05 — Ouverture par clé : Lilou."
+      }
+     ]
+    },
+    {
+     "id": "c18_station",
+     "participants": [
+      "station18"
+     ],
+     "messages": [
+      {
+       "id": "m18_station_01",
+       "from": "station18",
+       "at": "2027-04-17 22:00",
+       "text": "6 212 € ! De quoi acheter un treuil. Un vrai, pas en jouet."
+      },
+      {
+       "id": "m18_station_02",
+       "from": "station18",
+       "at": "2027-04-18 08:00",
+       "text": "31 480 € ce matin. Les gens donnent dans le noir. On est tous avec toi.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c18_tante",
+     "participants": [
+      "mamie18"
+     ],
+     "messages": [
+      {
+       "id": "m18_tante_01",
+       "from": "mamie18",
+       "at": "2027-04-17 20:05",
+       "text": "C'est quoi le chat ? Je vois pas de chat"
+      },
+      {
+       "id": "m18_tante_02",
+       "from": "me",
+       "at": "2027-04-17 20:09",
+       "text": "C'est là où les gens écrivent, tata."
+      },
+      {
+       "id": "m18_tante_03",
+       "from": "mamie18",
+       "at": "2027-04-17 20:10",
+       "text": "Ah. Et le chat ?"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k18_01",
+     "contact": "papa18",
+     "direction": "incoming",
+     "at": "2027-04-12 19:20",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k18_02",
+     "contact": "candice18",
+     "direction": "missed",
+     "at": "2027-04-17 17:50",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18_03",
+     "contact": "candice18",
+     "direction": "missed",
+     "at": "2027-04-17 18:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18_04",
+     "contact": "candice18",
+     "direction": "missed",
+     "at": "2027-04-17 18:20",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18_05",
+     "contact": "lilou18",
+     "direction": "outgoing",
+     "at": "2027-04-17 19:35",
+     "durationSeconds": 180
+    },
+    {
+     "id": "k18_06",
+     "contact": "lilou18",
+     "direction": "missed",
+     "at": "2027-04-17 22:47",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18_07",
+     "contact": "tom18",
+     "direction": "missed",
+     "at": "2027-04-17 22:50",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18_08",
+     "contact": "papa18",
+     "direction": "missed",
+     "at": "2027-04-17 23:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k18_09",
+     "contact": "mamie18",
+     "direction": "missed",
+     "at": "2027-04-18 08:15",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl18_studio",
+     "name": "Chez Nils",
+     "kind": "home",
+     "x": 0.36,
+     "y": 0.34,
+     "latitude": 48.113,
+     "longitude": -1.68,
+     "about": "Quatrième étage. Un tapis très épais"
+    },
+    {
+     "id": "pl18_gare",
+     "name": "Gare de Rennes",
+     "kind": "station",
+     "x": 0.49,
+     "y": 0.63,
+     "latitude": 48.1035,
+     "longitude": -1.6724,
+     "about": "À douze minutes à pied"
+    },
+    {
+     "id": "pl18_hopital",
+     "name": "Hôpital",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 48.1205,
+     "longitude": -1.695,
+     "about": "Armel y travaille la nuit"
+    },
+    {
+     "id": "pl18_lilou",
+     "name": "Chez Lilou",
+     "kind": "home",
+     "x": 0.62,
+     "y": 0.19,
+     "latitude": 48.118,
+     "longitude": -1.664,
+     "about": "Trois écrans et un hamster"
+    },
+    {
+     "id": "pl18_tom",
+     "name": "Studio BRAKKO",
+     "kind": "industrial",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 48.095,
+     "longitude": -1.648,
+     "about": "Un ancien garage, au sud"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t18_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t18_me_1",
+       "at": "2027-04-17 09:00",
+       "place": "pl18_studio"
+      },
+      {
+       "id": "tp_t18_me_2",
+       "at": "2027-04-17 22:41",
+       "place": "pl18_studio",
+       "note": "Choc détecté par le téléphone"
+      },
+      {
+       "id": "tp_t18_me_3",
+       "at": "2027-04-17 23:31",
+       "place": "pl18_hopital",
+       "note": "Ambulance"
+      }
+     ]
+    },
+    {
+     "id": "t18_lilou",
+     "contact": "lilou18",
+     "points": [
+      {
+       "id": "tp_t18_lilou_1",
+       "at": "2027-04-17 18:00",
+       "place": "pl18_lilou"
+      },
+      {
+       "id": "tp_t18_lilou_2",
+       "at": "2027-04-17 22:53",
+       "place": "pl18_lilou",
+       "note": "Part en courant"
+      },
+      {
+       "id": "tp_t18_lilou_3",
+       "at": "2027-04-17 23:05",
+       "place": "pl18_studio"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p18_chat",
+     "takenAt": "2027-04-18 00:15",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Le chat du direct, avec l'heure exacte.",
+     "details": "La lampe tombe à l'image à 22:41:34, et pas avant. Une ligne est écrite plus tôt que ça.",
+     "from": "lilou18",
+     "receivedAt": "2027-04-18 00:20",
+     "style": "screenshot",
+     "lines": [
+      "22:41:09 Candice_Agence : oh non la LAMPE !!!",
+      "22:41:34 — à l'image : la lampe tombe —",
+      "22:41:36 pat_du_29 : LA LAMPE",
+      "22:41:37 Lilou_modo : Nils ??",
+      "22:41:41 BRAKKO_fan : mdr",
+      "22:41:52 Lilou_modo : NILS"
+     ],
+     "device": "PC de Lilou"
+    },
+    {
+     "id": "p18_porte",
+     "takenAt": "2027-04-17 22:36",
+     "source": "received",
+     "scene": "rain",
+     "caption": "Un parapluie jaune cache tout le visage.",
+     "details": "Sur le parapluie, un petit soleil et le mot HALO. L'eau goutte sur une valise à roulettes.",
+     "from": "porte18",
+     "receivedAt": "2027-04-17 22:36",
+     "style": "night",
+     "place": "Chez Nils",
+     "device": "Judas"
+    },
+    {
+     "id": "p18_agence",
+     "takenAt": "2027-01-20 17:00",
+     "source": "camera",
+     "scene": "office",
+     "caption": "Nils et son agente, le jour du contrat.",
+     "details": "Le logo de l'agence est partout : un petit soleil, « HALO ». Un parapluie jaune sèche dans l'entrée.",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_contrat",
+     "takenAt": "2027-04-17 17:35",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la dernière page d'un contrat.",
+     "details": "La signature penche à gauche. Celle de Nils penche à droite.",
+     "style": "screenshot",
+     "lines": [
+      "JAKPO Paris sportifs — 40 000 €",
+      "Première annonce : 24 avril",
+      "Signé : N. Kerbrat, le 9 avril",
+      "Commission de l'agence : 45 %"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_autographe",
+     "takenAt": "2027-03-13 15:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une affiche signée pour un enfant.",
+     "details": "La signature penche fort à droite, comme un voilier.",
+     "style": "document",
+     "lines": [
+      "« Pour Malo, qui connaît Tuvalu »",
+      "Nils"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_tom",
+     "takenAt": "2027-04-17 22:41",
+     "source": "received",
+     "scene": "party",
+     "caption": "Un garçon tout rouge, deux piments à la main.",
+     "details": "Derrière lui, un gros réveil indique 22:41. Il pleure.",
+     "from": "tom18",
+     "receivedAt": "2027-04-17 22:46",
+     "place": "Studio BRAKKO",
+     "device": "Galaxy S25"
+    },
+    {
+     "id": "p18_garde",
+     "takenAt": "2027-04-17 21:54",
+     "source": "received",
+     "scene": "office",
+     "caption": "Six infirmiers autour d'une tablette.",
+     "details": "Au mur, le planning de nuit : Le Goff, 21h–7h.",
+     "from": "armel18",
+     "receivedAt": "2027-04-17 21:55",
+     "place": "Hôpital",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p18_setup",
+     "takenAt": "2027-04-17 09:10",
+     "source": "camera",
+     "scene": "laptop",
+     "caption": "Le bureau, prêt pour vingt-quatre heures.",
+     "details": "Une grosse lampe sur pied, juste derrière la chaise. Un post-it : « PENSE À BOIRE ».",
+     "place": "Chez Nils",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_listes",
+     "takenAt": "2027-04-16 22:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "La liste de survie de Nils.",
+     "details": "Le point 4 est souligné trois fois.",
+     "style": "document",
+     "lines": [
+      "1. Eau",
+      "2. Compotes",
+      "3. Chaussettes",
+      "4. NE PAS CRIER",
+      "5. Mongolie : rouge bleu rouge"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_tapis",
+     "takenAt": "2027-03-28 11:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de magasin.",
+     "details": "Au dos : « pour les oreilles d'Armel ».",
+     "style": "document",
+     "lines": [
+      "Tapis épais — 39,00",
+      "Bouchons d'oreilles (×20) — 6,50"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_bateau",
+     "takenAt": "2026-08-14 07:30",
+     "source": "camera",
+     "scene": "boat",
+     "caption": "Un petit bateau bleu qui rentre au port.",
+     "details": "Sur la coque : « Nils et Compagnie ».",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_dessin",
+     "takenAt": "2027-04-02 16:00",
+     "source": "received",
+     "scene": "document",
+     "caption": "Un drapeau inventé par un enfant.",
+     "details": "Au milieu, un crabe avec un casque audio.",
+     "from": "lilou18",
+     "receivedAt": "2027-04-02 16:05",
+     "style": "document",
+     "lines": [
+      "« Le pays de Nils »",
+      "Capitale : Ton Bureau",
+      "Langue : crier"
+     ],
+     "device": "iPad de Malo"
+    },
+    {
+     "id": "p18_stats",
+     "takenAt": "2027-04-11 23:50",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : les chiffres de la semaine.",
+     "details": "Nils a entouré le chiffre du bas.",
+     "style": "screenshot",
+     "lines": [
+      "Spectateurs : 4 210",
+      "Moins de 16 ans : 52 %",
+      "Messages « quel âge t'as » : 318"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_hamster",
+     "takenAt": "2027-04-05 20:00",
+     "source": "received",
+     "scene": "cat",
+     "caption": "Un hamster sur un clavier.",
+     "details": "Il a banni trois personnes.",
+     "from": "lilou18",
+     "receivedAt": "2027-04-05 20:02",
+     "place": "Chez Lilou",
+     "device": "Pixel 7"
+    },
+    {
+     "id": "p18_meteo",
+     "takenAt": "2027-04-17 08:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : la météo du samedi.",
+     "details": "Rien d'étonnant, pour la Bretagne.",
+     "style": "screenshot",
+     "lines": [
+      "RENNES",
+      "Pluie dès 20h",
+      "Mer agitée",
+      "« Beau temps » (selon papa)"
+     ],
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p18_regle",
+     "takenAt": "2027-03-30 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un mot scotché dans l'ascenseur.",
+     "details": "Quelqu'un a répondu : « C'est qui, la Mongolie ? »",
+     "style": "document",
+     "lines": [
+      "Chers voisins",
+      "Merci de ne plus crier de noms de pays",
+      "après minuit"
+     ],
+     "place": "Chez Nils",
+     "device": "iPhone 15"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal18_direct",
+     "start": "2027-04-17 12:00",
+     "end": "2027-04-18 12:00",
+     "title": "24 HEURES DE DRAPEAUX",
+     "location": "Chez Nils",
+     "notes": "Pour les sauveteurs"
+    },
+    {
+     "id": "cal18_23h",
+     "start": "2027-04-17 23:00",
+     "title": "Tout dire, en direct",
+     "notes": "Respirer avant"
+    },
+    {
+     "id": "cal18_papa",
+     "start": "2027-04-25 08:00",
+     "title": "Sortie en mer avec papa",
+     "location": "Douarnenez",
+     "notes": "Pas de téléphone"
+    },
+    {
+     "id": "cal18_malo",
+     "start": "2027-04-21 14:00",
+     "title": "Malo vient voir le bureau",
+     "location": "Chez Nils",
+     "notes": "Cacher le désordre"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n18_dire",
+     "title": "Ce que je dis à 23h",
+     "createdAt": "2027-04-17 17:55",
+     "modifiedAt": "2027-04-17 21:40",
+     "body": "Quelqu'un a signé un contrat à ma place.\nUne appli de paris, pour vous. Vous avez quatorze ans.\nJe ne le ferai pas. Et je change d'agence.\n(Ne pas pleurer. Boire de l'eau.)"
+    },
+    {
+     "id": "n18_lilou",
+     "title": "Lilou",
+     "createdAt": "2027-04-11 10:00",
+     "modifiedAt": "2027-04-15 09:20",
+     "body": "1 900 heures. Elle a raison.\nLa moitié de tout, à partir de mai. Lui dire après le direct, avec un gâteau."
+    },
+    {
+     "id": "n18_drapeaux",
+     "title": "Pièges",
+     "createdAt": "2027-03-01 10:00",
+     "modifiedAt": "2027-04-16 23:10",
+     "body": "Monaco et l'Indonésie : pareils.\nTchad et Roumanie : pareils.\nMoi et la Mongolie : jamais."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml18_billet",
+     "folder": "inbox",
+     "fromName": "Voyages Pro",
+     "fromAddress": "factures@voyages-pro.fr",
+     "to": "nils@nils-en-vrai.fr",
+     "at": "2027-04-17 18:12",
+     "subject": "Facture : billet Paris – Rennes",
+     "body": "Billet acheté avec le compte de votre société.\n\nVoyageuse : C. Meyrieu\nAller : samedi 17 avril, départ 19h56, arrivée 21h31\nRetour : samedi 17 avril, départ 23h12"
+    },
+    {
+     "id": "ml18_jakpo",
+     "folder": "inbox",
+     "fromName": "JAKPO",
+     "fromAddress": "contrats@jakpo.example",
+     "to": "nils@nils-en-vrai.fr",
+     "at": "2027-04-17 17:30",
+     "subject": "Bienvenue dans l'équipe !",
+     "body": "Bonjour Nils,\n\nMerci pour votre signature, transmise par votre agente. Le premier virement est parti."
+    },
+    {
+     "id": "ml18_malo",
+     "folder": "inbox",
+     "fromName": "Malo, 9 ans",
+     "fromAddress": "maman.de.malo@mailo.fr",
+     "to": "nils@nils-en-vrai.fr",
+     "at": "2027-04-14 18:00",
+     "subject": "Question importante",
+     "body": "Bonjour Nils,\n\nEst-ce que tu dors parfois ?\n\nMalo"
+    },
+    {
+     "id": "ml18_out",
+     "folder": "sent",
+     "fromName": "Nils Kerbrat",
+     "fromAddress": "nils@nils-en-vrai.fr",
+     "to": "maman.de.malo@mailo.fr",
+     "at": "2027-04-14 19:00",
+     "subject": "Re : Question importante",
+     "body": "Oui, mais je rêve de drapeaux."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b18_01",
+     "at": "2027-04-17 17:50",
+     "kind": "search",
+     "text": "quelqu'un a signé à ma place que faire"
+    },
+    {
+     "id": "b18_02",
+     "at": "2027-04-17 18:05",
+     "kind": "search",
+     "text": "changer d'agent préavis"
+    },
+    {
+     "id": "b18_03",
+     "at": "2027-04-15 09:30",
+     "kind": "search",
+     "text": "gâteau en forme de clavier"
+    },
+    {
+     "id": "b18_04",
+     "at": "2027-04-16 23:20",
+     "kind": "search",
+     "text": "drapeau mongolie astuce mémoire"
+    },
+    {
+     "id": "b18_05",
+     "at": "2027-04-12 19:30",
+     "kind": "search",
+     "text": "kirghizistan ou kazakhstan"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv18_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Lilou Stéphan",
+     "body": "Je suis dans le couloir de l'hôpital. J'ai la clé du studio dans la main depuis hier. Je la lâche pas.",
+     "level": "normal",
+     "conversation": "c18_lilou",
+     "message": {
+      "id": "m_lv18_1",
+      "from": "lilou18",
+      "at": "2027-04-18 09:30",
+      "text": "Je suis dans le couloir de l'hôpital. J'ai la clé du studio dans la main depuis hier. Je la lâche pas."
+     },
+     "opens": "message:m_lv18_1"
+    },
+    {
+     "id": "lv18_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Candice Meyrieu",
+     "level": "normal",
+     "call": {
+      "id": "k_lv18_2",
+      "contact": "candice18",
+      "direction": "missed",
+      "at": "2027-04-18 09:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv18_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv18_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Tom Quéré",
+     "body": "",
+     "level": "normal",
+     "conversation": "c18_tom",
+     "from": "tom18",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv18_4",
+     "afterSeconds": 270,
+     "kind": "message",
+     "app": "messages",
+     "title": "Sauveteurs en mer",
+     "body": "45 000 €. Un canot est sorti cette nuit avec son nom écrit au feutre sur la coque.",
+     "level": "normal",
+     "conversation": "c18_station",
+     "message": {
+      "id": "m_lv18_4",
+      "from": "station18",
+      "at": "2027-04-18 09:34",
+      "text": "45 000 €. Un canot est sorti cette nuit avec son nom écrit au feutre sur la coque."
+     },
+     "opens": "message:m_lv18_4"
+    },
+    {
+     "id": "lv18_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Armel Le Goff",
+     "body": "Je suis à côté de lui. Il a bougé les doigts. Il a dit « Mongolie ». C'était la Mongolie.",
+     "level": "urgent",
+     "conversation": "c18_armel",
+     "message": {
+      "id": "m_lv18_5",
+      "from": "armel18",
+      "at": "2027-04-18 09:36",
+      "text": "Je suis à côté de lui. Il a bougé les doigts. Il a dit « Mongolie ». C'était la Mongolie."
+     },
+     "opens": "message:m_lv18_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_lilou",
+   "contact": "lilou18",
+   "role": "Modératrice du chat",
+   "age": 23,
+   "address": "Rennes",
+   "statement": "« J'étais chez moi, devant trois écrans, à répondre aux gens. J'ai la clé du studio, oui. C'est moi qui l'ai trouvé. »",
+   "verdict": "Lilou Stéphan travaillait sans salaire depuis trois ans. Elle écrivait dans le chat, chez elle, avec trente secondes de retard, comme tout le monde.",
+   "alibi": "Son téléphone est resté chez elle jusqu'à 22h53.",
+   "alibiEvidence": "e18_lilou",
+   "trap": "« Je peux couler ta chaîne en un clic. »"
+  },
+  {
+   "id": "s_tom",
+   "contact": "tom18",
+   "role": "Streamer concurrent",
+   "age": 26,
+   "address": "Chantepie",
+   "statement": "« J'étais en direct aussi. Avec deux piments. Il y a neuf mille personnes qui m'ont vu pleurer. »",
+   "verdict": "Tom Quéré promet beaucoup de choses énormes. À 22h41, il pleurait devant neuf mille personnes.",
+   "alibi": "Son réveil indique 22h41, derrière les piments.",
+   "alibiEvidence": "e18_tom",
+   "trap": "« Ton direct va s'éteindre tout seul. »"
+  },
+  {
+   "id": "s_armel",
+   "contact": "armel18",
+   "role": "Voisin du dessous, infirmier",
+   "age": 47,
+   "address": "Rennes",
+   "statement": "« J'ai menacé de couper le courant, c'est exact. Puis j'ai lu pour les sauveteurs. J'étais de garde. C'est moi qui l'ai vu arriver aux urgences. »",
+   "verdict": "Armel Le Goff déteste la Mongolie depuis mars. Il était à l'hôpital, avec cinq collègues.",
+   "alibi": "De garde de 21h à 7h, au mur de la salle de repos.",
+   "alibiEvidence": "e18_armel",
+   "trap": "« Je monterai couper le courant moi-même. »"
+  },
+  {
+   "id": "s_candice",
+   "contact": "candice18",
+   "role": "Agente de Nils",
+   "age": 38,
+   "address": "Paris",
+   "statement": "« J'étais chez moi, à Paris. Je regardais son direct. J'ai même écrit dans le chat quand la lampe est tombée, vous pouvez vérifier. »",
+   "verdict": "Candice Meyrieu avait signé à la place de Nils. Elle est venue l'empêcher de parler. Puis elle a écrit dans le chat pour prouver qu'elle était loin. Vingt-cinq secondes trop tôt."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e18_delai",
+   "title": "Trente secondes de retard",
+   "importance": "key",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "message:m18_delai"
+   ],
+   "meaning": "Personne, sur internet, ne pouvait voir la lampe tomber avant trente secondes."
+  },
+  {
+   "id": "e18_chat",
+   "title": "Écrit trop tôt",
+   "importance": "key",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "photoInfo:p18_chat"
+   ],
+   "meaning": "Elle écrit « la LAMPE » à 22:41:09. L'image n'arrive qu'à 22:41:34. Elle l'a vue autrement que sur un écran."
+  },
+  {
+   "id": "e18_contrat",
+   "title": "Une signature qui penche",
+   "importance": "key",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "photoInfo:p18_contrat"
+   ],
+   "meaning": "40 000 € de paris, 45 % pour l'agence. Et ce n'est pas la signature de Nils."
+  },
+  {
+   "id": "e18_sonnette",
+   "title": "Le parapluie HALO",
+   "importance": "key",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "photoInfo:p18_porte"
+   ],
+   "meaning": "À 22h36, quelqu'un sonne, caché sous le parapluie de l'agence."
+  },
+  {
+   "id": "e18_billet",
+   "title": "Un aller-retour dans la soirée",
+   "importance": "key",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "mail:ml18_billet"
+   ],
+   "meaning": "Paris – Rennes à 19h56, retour à 23h12. Payé par la société de Nils."
+  },
+  {
+   "id": "e18_annonce",
+   "title": "« À 23h je dis tout »",
+   "importance": "supporting",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "message:m18_annonce",
+    "note:n18_dire"
+   ],
+   "meaning": "Il l'avait prévenue. Elle avait cinq heures pour l'arrêter.",
+   "anyOf": true
+  },
+  {
+   "id": "e18_paris",
+   "title": "« Je suis à Paris »",
+   "importance": "supporting",
+   "suspects": [
+    "s_candice"
+   ],
+   "refs": [
+    "message:m18_calme",
+    "message:m18_vu"
+   ],
+   "meaning": "Elle le répète deux fois. Personne ne le lui demandait.",
+   "anyOf": true
+  },
+  {
+   "id": "e18_lilou",
+   "title": "Lilou chez elle",
+   "importance": "supporting",
+   "suspects": [
+    "s_lilou"
+   ],
+   "refs": [
+    "track:t18_lilou",
+    "message:m18_capture"
+   ],
+   "meaning": "Elle court vers le studio à 22h53, pas avant.",
+   "anyOf": true
+  },
+  {
+   "id": "e18_tom",
+   "title": "Deux piments, un réveil",
+   "importance": "supporting",
+   "suspects": [
+    "s_tom"
+   ],
+   "refs": [
+    "photo:p18_tom",
+    "photoInfo:p18_tom",
+    "message:m18_tom"
+   ],
+   "meaning": "22:41, dans un garage au sud de la ville.",
+   "anyOf": true
+  },
+  {
+   "id": "e18_armel",
+   "title": "De garde",
+   "importance": "supporting",
+   "suspects": [
+    "s_armel"
+   ],
+   "refs": [
+    "photo:p18_garde",
+    "photoInfo:p18_garde",
+    "message:m18_garde"
+   ],
+   "meaning": "Son nom est au planning de nuit.",
+   "anyOf": true
+  },
+  {
+   "id": "f18_lilou",
+   "title": "« En un clic »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_lilou"
+   ],
+   "refs": [
+    "message:m18_couler"
+   ],
+   "meaning": "Trois ans sans salaire, et un sourire à la fin. Elle avait raison de râler."
+  },
+  {
+   "id": "f18_tom",
+   "title": "« Ton direct va s'éteindre »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_tom"
+   ],
+   "refs": [
+    "message:m18_eteindre"
+   ],
+   "meaning": "Il parlait de ses piments."
+  },
+  {
+   "id": "f18_armel",
+   "title": "« Couper le courant »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_armel"
+   ],
+   "refs": [
+    "message:m18_courant"
+   ],
+   "meaning": "Deux jours plus tard, il écrivait : « Hurlez. »"
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Lilou a réglé le direct avant de commencer. Relisez ses messages de samedi, à 19h30.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Personne ne pouvait voir la lampe tomber avant trente secondes. Comparez les heures dans la capture du chat.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Une personne dit être restée à Paris. Un billet de train payé par Nils dit le contraire. Regardez les mails.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e18_delai",
+  "e18_chat",
+  "e18_contrat",
+  "e18_sonnette",
+  "e18_billet"
+ ],
+ "solution": {
+  "culprit": "s_candice",
+  "headline": "Candice Meyrieu était dans la pièce.",
+  "summary": "Elle venait empêcher Nils de parler du faux contrat. Son alibi, un mot dans le chat, est arrivé avant l'image.",
+  "reveal": [
+   {
+    "at": "2027-04-09 10:00",
+    "text": "Elle signe à la place de Nils",
+    "evidence": "e18_contrat"
+   },
+   {
+    "at": "2027-04-17 17:42",
+    "text": "Nils la prévient : il dira tout à 23h",
+    "evidence": "e18_annonce"
+   },
+   {
+    "at": "2027-04-17 19:56",
+    "text": "Elle prend le train pour Rennes",
+    "evidence": "e18_billet"
+   },
+   {
+    "at": "2027-04-17 22:36",
+    "text": "Elle sonne, cachée sous son parapluie",
+    "evidence": "e18_sonnette"
+   },
+   {
+    "at": "2027-04-17 22:41",
+    "text": "La lampe tombe. Elle écrit dans le chat, trop tôt",
+    "evidence": "e18_chat"
+   },
+   {
+    "at": "2027-04-18 00:20",
+    "text": "Lilou garde le chat, avec les secondes",
+    "evidence": "e18_delai"
+   }
+  ],
+  "story": [
+   "Candice avait déjà dépensé l'argent du contrat. Son agence allait fermer. Elle s'était dit que Nils comprendrait, plus tard.",
+   "Quand il a écrit « je dis tout », elle a pris le premier train. Avec le compte de Nils, par habitude.",
+   "Il a lancé une vidéo de drapeaux, le temps de lui ouvrir. Ils ont parlé tout bas, à côté du micro coupé. Elle a voulu fermer l'ordinateur. Il l'a retenue. La grosse lampe est tombée sur lui.",
+   "Elle aurait pu appeler. Elle a sorti son téléphone, et elle a écrit dans le chat, comme si elle était à Paris. Elle ne savait pas que le direct avait trente secondes de retard.",
+   "Les gens ont continué à donner dans le noir. Le matin, il y avait de quoi réparer un canot entier. Et Lilou a un salaire."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_lilou",
+   "opening": {
+    "gesture": "Elle a une clé serrée dans le poing.",
+    "text": "Je n'ai pas dormi. J'ai répondu à onze mille personnes que ça allait. Je sais pas si ça va."
+   },
+   "statements": [
+    {
+     "id": "s_lilou_1",
+     "statement": {
+      "gesture": "Elle remonte ses manches.",
+      "text": "L'argent ? Je m'en fiche de l'argent. J'ai jamais rien demandé."
+     },
+     "pieces": [
+      "message:m18_paie",
+      "message:m18_couler",
+      "note:n18_lilou"
+     ],
+     "reaction": {
+      "gesture": "Elle relit la note deux fois.",
+      "text": "La moitié. Avec un gâteau en forme de clavier. Il est bête. J'ai écrit que je pouvais le couler, moi. Avec un sourire, mais je l'ai écrit."
+     },
+     "otherwise": {
+      "gesture": "Elle secoue la tête.",
+      "text": "J'ai jamais rien demandé."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde la clé.",
+      "text": "1 900 heures, c'est pas énorme."
+     }
+    },
+    {
+     "id": "s_lilou_2",
+     "statement": {
+      "gesture": "Elle ouvre son ordinateur.",
+      "text": "Le réglage ? Normal. Comme tous les soirs. Rien de spécial, non."
+     },
+     "pieces": [
+      "message:m18_delai",
+      "message:m18_dispas",
+      "message:m18_capture"
+     ],
+     "reaction": {
+      "gesture": "Elle tape une ligne, puis s'arrête.",
+      "text": "Si, le retard. Trente secondes. J'ai prévenu Nils, et personne d'autre. J'ai même dit que j'avais la flemme. Quelqu'un ne savait pas. Quelqu'un ne savait pas !"
+     },
+     "otherwise": {
+      "gesture": "Elle referme l'écran.",
+      "text": "Comme tous les soirs."
+     },
+     "unchallenged": {
+      "gesture": "Elle se mord la lèvre.",
+      "text": "C'est toujours moi qui règle."
+     }
+    },
+    {
+     "id": "s_lilou_3",
+     "statement": {
+      "gesture": "Elle regarde le sol.",
+      "text": "J'étais chez moi. Vous me croyez pas, hein. J'ai la clé, je l'ai trouvé, ça fait beaucoup."
+     },
+     "pieces": [
+      "track:t18_lilou",
+      "photo:p18_chat",
+      "photoInfo:p18_chat",
+      "photo:p18_hamster",
+      "photoInfo:p18_hamster"
+     ],
+     "reaction": {
+      "gesture": "Elle relève la tête.",
+      "text": "22:41:37. Mon message. Vous voyez ? Trois secondes après l'image. Le temps de taper « Nils ». J'ai couru après. J'ai perdu une chaussure."
+     },
+     "otherwise": {
+      "gesture": "Elle se recroqueville.",
+      "text": "Ça fait beaucoup, oui."
+     },
+     "unchallenged": {
+      "gesture": "Elle ferme les yeux.",
+      "text": "Il y avait de la pluie dans l'entrée. Je sais pas pourquoi je dis ça."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle garde la clé.",
+    "text": "Je veux bien un avocat. Mais vite, je retourne à l'hôpital."
+   },
+   "closing": {
+    "gesture": "Elle s'arrête à la porte.",
+    "text": "S'il se réveille, dites-lui que la Mongolie, c'est rouge, bleu, rouge."
+   },
+   "afterwards": {
+    "full": "Lilou Stéphan a tout dit. Elle signe maintenant avec lui : « Nils et Lilou, en vrai ».",
+    "partial": "Lilou Stéphan a donné le chat et les secondes. L'argent, elle n'a pas voulu en parler.",
+    "silent": "Lilou Stéphan n'a plus rien dit. La clé avait marqué sa main."
+   }
+  },
+  {
+   "suspect": "s_tom",
+   "opening": {
+    "gesture": "Il a encore les lèvres gonflées.",
+    "text": "Ze peux boire quelque çoze ? Pardon. Les piments. Ça va passer."
+   },
+   "statements": [
+    {
+     "id": "s_tom_1",
+     "statement": {
+      "gesture": "Il boit d'un trait.",
+      "text": "Moi et Nils, on est comme des frères. Des frères qui se respectent."
+     },
+     "pieces": [
+      "message:m18_eteindre"
+     ],
+     "reaction": {
+      "gesture": "Il tousse.",
+      "text": "« Ton direct va s'éteindre », oui, bon. Je dis ça tous les samedis. Et tous les samedis il me bat avec des drapeaux. Des DRAPEAUX."
+     },
+     "otherwise": {
+      "gesture": "Il pose le verre.",
+      "text": "Des frères."
+     },
+     "unchallenged": {
+      "gesture": "Il s'évente la bouche.",
+      "text": "Trois cents personnes de plus que moi."
+     }
+    },
+    {
+     "id": "s_tom_2",
+     "statement": {
+      "gesture": "Il regarde le plafond.",
+      "text": "Samedi soir, j'étais occupé. Un truc perso."
+     },
+     "pieces": [
+      "photo:p18_tom",
+      "photoInfo:p18_tom",
+      "message:m18_tom"
+     ],
+     "reaction": {
+      "gesture": "Il se cache derrière son verre.",
+      "text": "D'accord, je pleurais. En direct, avec un réveil derrière, pour faire style. J'ai dit « perso » parce que ma grand-mère regardait."
+     },
+     "otherwise": {
+      "gesture": "Il croise les bras.",
+      "text": "Perso, je vous dis."
+     },
+     "unchallenged": {
+      "gesture": "Il renifle.",
+      "text": "Ça brûle deux fois, le piment."
+     }
+    },
+    {
+     "id": "s_tom_3",
+     "statement": {
+      "gesture": "Il devient sérieux.",
+      "text": "Les paris en ligne ? On me l'a proposé aussi. J'ai dit que j'allais réfléchir."
+     },
+     "pieces": [
+      "message:m18_gros",
+      "photo:p18_contrat",
+      "photoInfo:p18_contrat",
+      "mail:ml18_jakpo"
+     ],
+     "reaction": {
+      "gesture": "Il repose le verre tout doucement.",
+      "text": "Il a refusé quarante mille ? Moi j'ai dit oui pour trois mille. J'ai honte, là. C'est pas le piment."
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Je réfléchis encore."
+     },
+     "unchallenged": {
+      "gesture": "Il fait tourner le verre.",
+      "text": "Son agente m'a appelé, une fois. Elle parle vite."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève en chancelant.",
+    "text": "Un avocat. Et du lait. Le lait d'abord."
+   },
+   "closing": {
+    "gesture": "Il se retourne.",
+    "text": "Je vais tenir son direct jusqu'à midi. Quelqu'un doit crier sur le Kazakhstan."
+   },
+   "afterwards": {
+    "full": "Tom Quéré a tout dit. Il a terminé les vingt-quatre heures de Nils à sa place. Il a eu 4 sur 200.",
+    "partial": "Tom Quéré a reconnu les piments. Pour les paris, il a dit qu'il réfléchissait encore.",
+    "silent": "Tom Quéré n'a rien pu dire. Ses lèvres étaient trop gonflées."
+   }
+  },
+  {
+   "suspect": "s_armel",
+   "opening": {
+    "gesture": "Il n'a pas enlevé sa blouse.",
+    "text": "Faites vite. J'ai laissé votre garçon avec une collègue. Elle est bien, mais elle confond le Tchad et la Roumanie."
+   },
+   "statements": [
+    {
+     "id": "s_armel_1",
+     "statement": {
+      "gesture": "Il se frotte les yeux.",
+      "text": "Le bruit ? Quel bruit ? C'est un garçon discret."
+     },
+     "pieces": [
+      "message:m18_courant",
+      "photo:p18_regle",
+      "photoInfo:p18_regle"
+     ],
+     "reaction": {
+      "gesture": "Il souffle.",
+      "text": "Bon. Je travaille la nuit et je dors le jour, et lui, il hurle des capitales. J'ai menacé. J'ai même collé une affiche. Puis il a mis un tapis."
+     },
+     "otherwise": {
+      "gesture": "Il bâille.",
+      "text": "Très discret."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde sa montre.",
+      "text": "Oulan-Bator, monsieur. À une heure du matin."
+     }
+    },
+    {
+     "id": "s_armel_2",
+     "statement": {
+      "gesture": "Il range son stylo.",
+      "text": "Samedi, je travaillais. Demandez à l'hôpital, ils sont débordés, ils vous répondront en juin."
+     },
+     "pieces": [
+      "photo:p18_garde",
+      "photoInfo:p18_garde",
+      "message:m18_garde"
+     ],
+     "reaction": {
+      "gesture": "Il esquisse un sourire.",
+      "text": "La salle de repos. Six infirmiers et une tablette. On criait plus fort que lui. C'était le Bhoutan. Il y a un dragon dessus, enfin !"
+     },
+     "otherwise": {
+      "gesture": "Il rebouche le stylo.",
+      "text": "En juin."
+     },
+     "unchallenged": {
+      "gesture": "Il s'étire.",
+      "text": "Je ne regardais pas. Je passais."
+     }
+    },
+    {
+     "id": "s_armel_3",
+     "statement": {
+      "gesture": "Il hésite.",
+      "text": "Je ne me mêle pas de la vie des voisins."
+     },
+     "pieces": [
+      "message:m18_sonne",
+      "message:m18_sort",
+      "photo:p18_porte",
+      "photoInfo:p18_porte"
+     ],
+     "reaction": {
+      "gesture": "Il se penche vers l'image.",
+      "text": "Une valise à roulettes. Je l'ai croisée, cette valise, en janvier. Dans l'ascenseur. Avec une dame qui m'a demandé si je connaissais « le talent du quatrième »."
+     },
+     "otherwise": {
+      "gesture": "Il se tait.",
+      "text": "Chacun chez soi."
+     },
+     "unchallenged": {
+      "gesture": "Il lisse sa blouse.",
+      "text": "L'ascenseur sentait le parfum cher."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève.",
+    "text": "Un avocat si vous voulez. Moi, j'ai un patient."
+   },
+   "closing": {
+    "gesture": "Il pose quelque chose sur la table.",
+    "text": "Des bouchons d'oreilles. Il me les a offerts. Je n'en veux plus."
+   },
+   "afterwards": {
+    "full": "Armel Le Goff a tout dit. Il est resté près du lit jusqu'au matin, avec un livre de drapeaux.",
+    "partial": "Armel Le Goff a parlé du bruit. La valise de l'ascenseur, il l'a seulement mentionnée en partant.",
+    "silent": "Armel Le Goff s'est endormi sur la chaise. Il travaillait depuis vingt heures."
+   }
+  },
+  {
+   "suspect": "s_candice",
+   "opening": {
+    "gesture": "Elle pose deux téléphones, face contre table.",
+    "text": "J'ai fait venir le meilleur neurologue de Paris. Je paie tout. Dites-le aux journalistes. Enfin, si vous voulez."
+   },
+   "statements": [
+    {
+     "id": "s_candice_1",
+     "statement": {
+      "gesture": "Elle sourit.",
+      "text": "Nils était ravi de ce contrat. Il a signé devant moi. Il a même fait un petit dessin."
+     },
+     "pieces": [
+      "mail:ml18_jakpo",
+      "photo:p18_contrat",
+      "photoInfo:p18_contrat",
+      "message:m18_gros",
+      "message:m18_annonce",
+      "photo:p18_autographe",
+      "photoInfo:p18_autographe",
+      "note:n18_dire"
+     ],
+     "reaction": {
+      "gesture": "Son sourire reste, tout seul.",
+      "text": "Toutes les agences font ça. On signe, on explique après. C'était quarante mille euros ! J'ai trois salariés. J'avais trois salariés."
+     },
+     "otherwise": {
+      "gesture": "Elle vérifie un téléphone.",
+      "text": "Un petit dessin. Adorable."
+     },
+     "unchallenged": {
+      "gesture": "Elle lisse sa manche.",
+      "text": "Un artiste, ça se protège."
+     }
+    },
+    {
+     "id": "s_candice_2",
+     "statement": {
+      "gesture": "Elle retourne un téléphone.",
+      "text": "Samedi, j'étais dans mon canapé, à Paris. Avec un plaid. Je peux vous montrer le plaid."
+     },
+     "pieces": [
+      "mail:ml18_billet",
+      "photo:p18_porte",
+      "photoInfo:p18_porte",
+      "photo:p18_agence",
+      "photoInfo:p18_agence",
+      "message:m18_calme"
+     ],
+     "reaction": {
+      "gesture": "Elle regarde la facture longtemps.",
+      "text": "Sur le compte de Nils. Je prends toujours sur le compte de Nils. Je suis venue parler, d'accord ? Parler. Il pleuvait. Il m'a fait un café."
+     },
+     "otherwise": {
+      "gesture": "Elle range le téléphone.",
+      "text": "Un très beau plaid."
+     },
+     "unchallenged": {
+      "gesture": "Elle touche ses cheveux.",
+      "text": "Je ne prends jamais la pluie."
+     }
+    },
+    {
+     "id": "s_candice_3",
+     "statement": {
+      "gesture": "Elle respire mieux.",
+      "text": "Et puis j'ai la preuve. J'ai écrit dans le chat, au moment exact où la lampe est tombée. C'est horodaté. Vous voyez bien que je regardais."
+     },
+     "pieces": [
+      "photo:p18_chat",
+      "photoInfo:p18_chat",
+      "message:m18_delai",
+      "message:m18_vu",
+      "message:m18_dispas"
+     ],
+     "reaction": {
+      "gesture": "Elle compte sur ses doigts, et s'arrête.",
+      "text": "Trente secondes… Personne ne m'a dit qu'il y avait un retard. Personne ne me dit jamais rien. Il était par terre et moi, j'écrivais « oh non ». J'ai mis trois points d'exclamation."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "Horodaté."
+     },
+     "unchallenged": {
+      "gesture": "Elle retourne le second téléphone.",
+      "text": "Onze mille personnes peuvent confirmer."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle compose un numéro de tête.",
+    "text": "Mon avocat est très bon. Il va être très cher aussi."
+   },
+   "closing": {
+    "gesture": "Elle oublie un des téléphones.",
+    "text": "Il s'est réveillé ? Non, ne me dites pas. Si. Dites-moi."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Candice a tout écrit, à la main, sur trois pages. Sans un seul point d'exclamation.",
+    "partial": "Après le verdict, elle a reconnu le contrat. Pour la lampe, elle dit encore qu'elle était à Paris.",
+    "silent": "Elle n'a rien dit. Ses deux téléphones ont vibré ensemble. Elle n'a pas répondu."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Nils Kerbrat",
+    "text": "bonjour en vrai. j'ai mal à la tête et 61 000 €. enfin pas moi. les bateaux"
+   },
+   {
+    "kind": "message",
+    "from": "Lilou Stéphan",
+    "text": "Il m'a donné le gâteau. À l'hôpital. Il manquait la touche Échap."
+   },
+   {
+    "kind": "press",
+    "from": "La Gazette de Rennes",
+    "title": "Un faux contrat, une lampe et trente secondes",
+    "text": "L'appli de paris a retiré toutes ses annonces destinées aux jeunes."
+   },
+   {
+    "kind": "message",
+    "from": "Yves Kerbrat",
+    "text": "Dimanche on sort en mer. Il a dit pas de téléphone. J'ai pris le mien pour l'horaire."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "La Gazette de Rennes",
+    "title": "L'agente avait trente secondes d'avance",
+    "text": "Une ligne de chat a suffi."
+   },
+   {
+    "kind": "message",
+    "from": "Armel Le Goff",
+    "text": "Il est réveillé. Il a dit pardon pour mars. J'ai dit : pour mars, d'accord."
+   },
+   {
+    "kind": "message",
+    "from": "Tom Quéré",
+    "text": "j'ai rendu les 3 000 aux paris. j'ai gardé les piments"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "La Gazette de Rennes",
+    "title": "Un suspect dans l'affaire du direct coupé",
+    "text": "« Onze mille personnes regardaient », rappelle un internaute. « Une seule a vu. »"
+   },
+   {
+    "kind": "message",
+    "from": "Lilou Stéphan",
+    "text": "Vous avez regardé les secondes ? J'ai mis les secondes exprès."
+   },
+   {
+    "kind": "message",
+    "from": "Yves Kerbrat",
+    "text": "Il dort toujours. Moi je suis assis à côté et je lui dis les noms des pays."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Police de Rennes",
+    "text": "Le studio est rendu au propriétaire ce soir. Il reste un parapluie qui goutte, sur la vidéo. C'est tout."
+   },
+   {
+    "kind": "press",
+    "from": "La Gazette de Rennes",
+    "title": "L'écran est toujours noir",
+    "text": "Et pourtant, quatre mille personnes sont encore connectées."
+   },
+   {
+    "kind": "message",
+    "from": "Malo, 9 ans",
+    "text": "Est-ce que Nils dort, là ?"
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_018_ok",
+   "text": "C'est Lacaze. Le petit est réveillé. Il a demandé combien de gens regardaient. J'ai dit : moi. Il a eu l'air content."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_018_ko",
+   "text": "C'est Lacaze. Ce n'est pas la bonne personne. Reprenez les secondes. Quelqu'un a réagi avant tout le monde."
+  }
+ }
+}

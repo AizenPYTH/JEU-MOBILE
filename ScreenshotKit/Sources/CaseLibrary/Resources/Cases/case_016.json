@@ -162,7 +162,7 @@
     },
     {
      "id": "ginette16",
-     "name": "Ginette Cloutier",
+     "name": "Ginette Bisson",
      "phone": "+1 514 555 0177",
      "relation": "Ma grande sœur",
      "avatarHue": 0.92,
@@ -873,7 +873,7 @@
       "PHARMACIE MARQUETTE — 15 janvier, 19:44",
       "Comprimés migraine — 14,99",
       "Biscuits au gingembre — 3,49",
-      "Carte de fidélité : G. CLOUTIER"
+      "Carte de fidélité : G. BISSON"
      ],
      "place": "Chez Mireille et Normand",
      "device": "iPhone 14"
@@ -1175,7 +1175,7 @@
      "fromAddress": "avis@permis-quebec.ca",
      "to": "mireille.cloutier@ecole-desormeaux.ca",
      "at": "2026-11-24 09:00",
-     "subject": "Avis pour Mme Ginette Cloutier",
+     "subject": "Avis pour Mme Ginette Bisson",
      "body": "Madame,\n\nÀ la suite de votre examen de la vue, votre permis de conduire est suspendu à partir du 24 novembre.\n\nVous ne devez plus conduire, même sur une courte distance, même de jour."
     },
     {
@@ -1281,7 +1281,7 @@
      "kind": "call",
      "app": "phone",
      "title": "Appel manqué",
-     "body": "Ginette Cloutier",
+     "body": "Ginette Bisson",
      "level": "normal",
      "call": {
       "id": "k_lv16_2",
@@ -1380,7 +1380,7 @@
    "age": 64,
    "address": "Rosemont",
    "statement": "« Je n'ai plus touché un volant depuis l'automne. J'ai fermé le vestiaire vers sept heures et quart, et j'ai pris l'autobus. J'ai rien vu, avec cette neige. »",
-   "verdict": "Ginette Cloutier est allée chercher les comprimés de sa sœur, sans permis, dans la tempête. Elle n'a pas vu Théodore. Et elle a laissé sa sœur répondre à sa place."
+   "verdict": "Ginette Bisson est allée chercher les comprimés de sa sœur, sans permis, dans la tempête. Elle n'a pas vu Théodore. Et elle a laissé sa sœur répondre à sa place."
   }
  ],
  "evidence": [
@@ -1419,7 +1419,7 @@
    "refs": [
     "photoInfo:p16_sac"
    ],
-   "meaning": "19h44, pharmacie Marquette. Carte de fidélité : G. Cloutier. Huit minutes avant le choc."
+   "meaning": "19h44, pharmacie Marquette. Carte de fidélité : G. Bisson. Huit minutes avant le choc."
   },
   {
    "id": "e16_permis",
@@ -1587,7 +1587,7 @@
  ],
  "solution": {
   "culprit": "s_ginette",
-  "headline": "Ginette Cloutier conduisait. Pour sa sœur.",
+  "headline": "Ginette Bisson conduisait. Pour sa sœur.",
   "summary": "Elle allait lui chercher des comprimés. Elle n'a pas vu Théodore. Puis elle a vu la police emmener Mireille, et elle s'est tue.",
   "reveal": [
    {

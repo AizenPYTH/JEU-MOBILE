@@ -1,0 +1,1924 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "DISAPPEARANCE",
+  "city": "Nancy",
+  "place": "Swallows Theater",
+  "subject": "Colombe Rouget",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 34,
+  "subjectContact": "me",
+  "lastContact": "2027-03-06 20:31",
+  "latitude": 48.693,
+  "longitude": 6.184
+ },
+ "schemaVersion": 1,
+ "id": "case_017",
+ "number": 17,
+ "title": "THE WOMAN SAWN IN HALF",
+ "tagline": "Four hundred people saw her take a bow. She was already gone.",
+ "synopsis": [
+  "On Saturday night in Nancy, the Great Aldo sawed his assistant in half. Like every Saturday. At 21:52, Colombe Rouget took a bow. Nobody has seen her since.",
+  "Her coat is in the dressing room. So is her phone. The rabbit from the show vanished along with her.",
+  "Everyone has an alibi for after the show. Everyone except one magician."
+ ],
+ "objective": "Find out who made Colombe disappear, and when.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_017_lacaze",
+  "text": "Lacaze. I saw that trick when I was six. I cried for the legs. My mother told me: look closely, it's never where you're looking. Four hundred people looked at the bow. Look somewhere else."
+ },
+ "opening": {
+  "message": "m17_mamie_app"
+ },
+ "relative": {
+  "name": "Rosalie Rouget",
+  "relation": "Colombe's grandmother",
+  "contact": "mamie17",
+  "afterSeconds": 45,
+  "intro": "It's Rosalie, her grandma. I've set her place for lunch. I'm not clearing it. They all say they saw her take a bow. I wasn't there, so I'm asking.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "They showed me the photo of the bow. It's her dress. But my girl stands up straight. Is it really her?",
+    "accepts": [
+     "photo:p17_salut",
+     "photoInfo:p17_salut",
+     "message:m17_casque",
+     "message:m17_zoe",
+     "photo:p17_plage",
+     "photoInfo:p17_plage"
+    ],
+    "reaction": "Those aren't her feet! I washed those feet often enough.",
+    "otherwise": "Look closely at the photo of the bow. From top to bottom."
+   },
+   {
+    "id": "rq2",
+    "text": "The magician shouted at her on Wednesday. Did he hurt her?",
+    "accepts": [
+     "message:m17_quitter",
+     "mail:ml17_aldo",
+     "photo:p17_rang",
+     "photoInfo:p17_rang",
+     "message:m17_bravo"
+    ],
+    "reaction": "He said sorry to her. At one in the morning. Bad people are asleep at that hour.",
+    "otherwise": "The gentleman with the cape. What was he doing during the show?"
+   },
+   {
+    "id": "rq3",
+    "text": "Her watch counts her steps. I gave it to her. What does it say?",
+    "accepts": [
+     "message:m17_m1",
+     "message:m17_m2",
+     "message:m17_m3",
+     "message:m17_minutage"
+    ],
+    "reaction": "Fifty-one steps. She went further down than usual. Maybe she's still down there.",
+    "otherwise": "The watch. It sends little messages."
+   },
+   {
+    "id": "rq4",
+    "text": "On Friday she told me: \"Grandma, I've found a thief.\" A thief of what?",
+    "accepts": [
+     "photo:p17_camera",
+     "photoInfo:p17_camera",
+     "note:n17_camera",
+     "message:m17_video",
+     "browser:b17_01"
+    ],
+    "reaction": "A thief of tricks. And she wanted to talk to them nicely. That's so her.",
+    "otherwise": "She found something on Friday night. She must have taken a picture of it."
+   },
+   {
+    "id": "rq5",
+    "text": "Who was down there with her, during those nine minutes?",
+    "accepts": [
+     "message:m17_trappe",
+     "mail:ml17_console",
+     "message:m17_ok",
+     "message:m17_parler",
+     "message:m17_sous2"
+    ],
+    "reaction": "Then that person knows where she is. And they're drinking across the street. My God.",
+    "otherwise": "Someone opens the trapdoor. Someone left their post. Find out who."
+   }
+  ],
+  "closing": "She's on the phone. She's cold, she's hungry, she's laughing. She says the rabbit ate all her lipstick. I've put the dish back in the oven."
+ },
+ "firstLead": "Everyone starts from the bow at 21:52. First make sure it was really her.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-03-07 10:20",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_colombe",
+   "label": "Colombe's phone",
+   "model": "iPhone 13",
+   "wallpaper": "gold",
+   "batteryPercent": 67,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Colombe Rouget",
+     "phone": "+33 6 67 54 39 47",
+     "relation": "Me",
+     "avatarHue": 0.9,
+     "email": "colombe.rouget@mailo.fr",
+     "birthday": "14/02/1993",
+     "isOwner": true
+    },
+    {
+     "id": "aldo17",
+     "name": "Aldo Ferrante",
+     "phone": "+33 6 38 23 91 91",
+     "relation": "The Great Aldo. My boss",
+     "avatarHue": 0.0
+    },
+    {
+     "id": "penny17",
+     "name": "Pénélope Bazin",
+     "phone": "+33 6 70 85 36 15",
+     "relation": "Penny. The legs",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "silas17",
+     "name": "Silas Morgat",
+     "phone": "+33 6 04 32 50 96",
+     "relation": "Rival magician",
+     "avatarHue": 0.65
+    },
+    {
+     "id": "florent17",
+     "name": "Florent Gauthrin",
+     "phone": "+33 6 54 33 65 41",
+     "relation": "Stage manager. Lights, trapdoor, headsets",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "mamie17",
+     "name": "Grandma Rosalie",
+     "phone": "+33 6 82 88 93 52",
+     "relation": "My grandmother",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "photo17",
+     "name": "Zoé, photos",
+     "phone": "+33 6 18 71 08 18",
+     "relation": "Theater photographer",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "montre17",
+     "name": "My watch",
+     "phone": "+33 6 26 20 91 69",
+     "relation": "",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "veto17",
+     "name": "Linden Vet Clinic",
+     "phone": "+33 6 72 88 27 43",
+     "relation": "Monsieur's vet",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "theatre17",
+     "name": "Swallows Theater",
+     "phone": "+33 6 70 16 92 82",
+     "relation": "Work",
+     "avatarHue": 0.45
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c17_mamie",
+     "participants": [
+      "mamie17"
+     ],
+     "messages": [
+      {
+       "id": "m17_mamie_01",
+       "from": "mamie17",
+       "at": "2027-03-02 09:10",
+       "text": "Are you eating well? Is he still sawing you in half?"
+      },
+      {
+       "id": "m17_mamie_02",
+       "from": "me",
+       "at": "2027-03-02 12:40",
+       "text": "Every Saturday, Grandma. I stick back together nicely."
+      },
+      {
+       "id": "m17_mamie_03",
+       "from": "mamie17",
+       "at": "2027-03-06 18:05",
+       "text": "Have a good show, my dear. Tell the gentleman to put a blanket in his box"
+      },
+      {
+       "id": "m17_mamie_04",
+       "from": "mamie17",
+       "at": "2027-03-06 23:40",
+       "text": "You always call me when you get home",
+       "unread": true
+      },
+      {
+       "id": "m17_mamie_app",
+       "from": "mamie17",
+       "at": "2027-03-07 08:15",
+       "text": "she calls me every saturday at eleven at night. for nine years. last night, nothing",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c17_aldo",
+     "participants": [
+      "aldo17"
+     ],
+     "messages": [
+      {
+       "id": "m17_aldo_01",
+       "from": "aldo17",
+       "at": "2027-02-20 23:30",
+       "text": "Tonight you blinked during the saw. A woman cut in half does not blink."
+      },
+      {
+       "id": "m17_aldo_02",
+       "from": "me",
+       "at": "2027-02-20 23:34",
+       "text": "I had glitter in my eye."
+      },
+      {
+       "id": "m17_quitter",
+       "from": "aldo17",
+       "at": "2027-03-03 16:00",
+       "text": "It's Silas, isn't it? He's offering you my trick and my act. If you leave me, I don't know what I'll do."
+      },
+      {
+       "id": "m17_aldo_04",
+       "from": "me",
+       "at": "2027-03-03 16:12",
+       "text": "I'm not leaving anyone, Aldo. Have some herbal tea."
+      },
+      {
+       "id": "m17_minutage",
+       "from": "aldo17",
+       "at": "2027-03-06 11:20",
+       "text": "Tonight's timing: 21:00 doves, 21:12 the saw, 21:21 you reappear, 21:52 bows. Nine minutes under the stage, not one more."
+      },
+      {
+       "id": "m17_bravo",
+       "from": "aldo17",
+       "at": "2027-03-06 22:25",
+       "text": "Well done tonight. You were a little stiff during the bow. Where's Monsieur? His cage is empty",
+       "unread": true
+      },
+      {
+       "id": "m17_aldo_07",
+       "from": "aldo17",
+       "at": "2027-03-07 09:02",
+       "text": "Colombe, please. Even one word. Even a nasty one.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c17_penny",
+     "participants": [
+      "penny17"
+     ],
+     "messages": [
+      {
+       "id": "m17_penny_01",
+       "from": "penny17",
+       "at": "2027-02-27 19:15",
+       "text": "Nine years as your legs and nobody knows my face 😅"
+      },
+      {
+       "id": "m17_boite",
+       "from": "me",
+       "at": "2027-02-27 19:16",
+       "text": "It's thirty-five degrees in the bottom box. You're the real hero."
+      },
+      {
+       "id": "m17_place",
+       "from": "penny17",
+       "at": "2027-02-27 19:18",
+       "text": "One day I'll take your place, you'll see. The whole place. Head included"
+      },
+      {
+       "id": "m17_penny_04",
+       "from": "penny17",
+       "at": "2027-03-06 20:15",
+       "text": "I've got cramps. Fair warning, if the left foot dances, it's not on purpose"
+      },
+      {
+       "id": "m17_casque",
+       "from": "penny17",
+       "at": "2027-03-06 21:58",
+       "text": "Are you sick?? In my headset I was told to put on your dress and take the bow for you. I almost fainted",
+       "unread": true
+      },
+      {
+       "id": "m17_penny_06",
+       "from": "penny17",
+       "at": "2027-03-06 23:10",
+       "text": "Did you go home? I've got your dress. It's tight on me",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c17_silas",
+     "participants": [
+      "silas17"
+     ],
+     "messages": [
+      {
+       "id": "m17_offre",
+       "from": "silas17",
+       "at": "2027-02-15 14:00",
+       "text": "€3,000 a month. You bring the secret of the saw, I bring a real theater."
+      },
+      {
+       "id": "m17_silas_02",
+       "from": "me",
+       "at": "2027-02-15 14:30",
+       "text": "No thank you. And the secret is, there isn't one."
+      },
+      {
+       "id": "m17_video",
+       "from": "silas17",
+       "at": "2027-03-01 10:22",
+       "text": "Thanks for the video of the dove trick. Very sharp. Same address as usual for the envelope?"
+      },
+      {
+       "id": "m17_erreur",
+       "from": "silas17",
+       "at": "2027-03-01 10:23",
+       "text": "Forget that. Wrong recipient.",
+       "deletedAt": "2027-03-01 10:24"
+      },
+      {
+       "id": "m17_silas_05",
+       "from": "me",
+       "at": "2027-03-01 10:30",
+       "text": "What video?"
+      },
+      {
+       "id": "m17_rang",
+       "from": "silas17",
+       "at": "2027-03-06 21:20",
+       "text": "Third row, center. I paid for my seat. Your boss is sweating",
+       "photo": "p17_rang"
+      }
+     ]
+    },
+    {
+     "id": "c17_florent",
+     "participants": [
+      "florent17"
+     ],
+     "messages": [
+      {
+       "id": "m17_trappe",
+       "from": "florent17",
+       "at": "2027-02-27 18:00",
+       "text": "Safety reminder: during the saw, the trapdoor only opens from below, and I'm the one who opens it. No one else down there."
+      },
+      {
+       "id": "m17_florent_02",
+       "from": "me",
+       "at": "2027-02-27 18:04",
+       "text": "Yes sir. And the light on the stairs? I'm feeling my way down"
+      },
+      {
+       "id": "m17_florent_03",
+       "from": "florent17",
+       "at": "2027-02-27 18:06",
+       "text": "Saturday. Promise"
+      },
+      {
+       "id": "m17_parler",
+       "from": "me",
+       "at": "2027-03-06 19:40",
+       "text": "I need to talk to you tonight. During the saw. We won't be disturbed."
+      },
+      {
+       "id": "m17_ok",
+       "from": "florent17",
+       "at": "2027-03-06 19:52",
+       "text": "Ok. What about?"
+      },
+      {
+       "id": "m17_pot",
+       "from": "florent17",
+       "at": "2027-03-06 22:40",
+       "text": "Everyone's looking for you at the party! We've been at the Puss in Boots since 21:50, I saved you some chips",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c17_montre",
+     "participants": [
+      "montre17"
+     ],
+     "messages": [
+      {
+       "id": "m17_montre_01",
+       "from": "montre17",
+       "at": "2027-03-05 21:15",
+       "text": "Well done! 34 steps down, 34 steps up."
+      },
+      {
+       "id": "m17_montre_02",
+       "from": "montre17",
+       "at": "2027-03-06 18:30",
+       "text": "Move a little! 40 minutes without standing up."
+      },
+      {
+       "id": "m17_m1",
+       "from": "montre17",
+       "at": "2027-03-06 21:13",
+       "text": "34 steps down."
+      },
+      {
+       "id": "m17_m2",
+       "from": "montre17",
+       "at": "2027-03-06 21:16",
+       "text": "51 steps down. New record!"
+      },
+      {
+       "id": "m17_m3",
+       "from": "montre17",
+       "at": "2027-03-06 21:18",
+       "text": "Watch out of range of your phone."
+      }
+     ]
+    },
+    {
+     "id": "c17_veto",
+     "participants": [
+      "veto17"
+     ],
+     "messages": [
+      {
+       "id": "m17_veto_01",
+       "from": "veto17",
+       "at": "2027-03-04 11:00",
+       "text": "Monsieur has gained 200 grams. Fewer carrots. He lies with his ears."
+      },
+      {
+       "id": "m17_veto_02",
+       "from": "me",
+       "at": "2027-03-04 11:20",
+       "text": "I'll keep him on me, it calms him down."
+      }
+     ]
+    },
+    {
+     "id": "c17_theatre",
+     "participants": [
+      "theatre17",
+      "aldo17",
+      "penny17",
+      "florent17"
+     ],
+     "title": "The company 🐇",
+     "messages": [
+      {
+       "id": "m17_theatre_01",
+       "from": "theatre17",
+       "at": "2027-03-05 10:00",
+       "text": "Building work: the old freight elevator on the second basement level stays closed. It's been out of use since 1987."
+      },
+      {
+       "id": "m17_theatre_02",
+       "from": "penny17",
+       "at": "2027-03-05 10:12",
+       "text": "We have a second basement??"
+      },
+      {
+       "id": "m17_sous2",
+       "from": "florent17",
+       "at": "2027-03-05 10:20",
+       "text": "There's nothing to see. And I've got the only key"
+      },
+      {
+       "id": "m17_theatre_04",
+       "from": "theatre17",
+       "at": "2027-03-07 09:30",
+       "text": "The police will be here at 11:00. Please don't touch anything.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c17_zoe",
+     "participants": [
+      "photo17"
+     ],
+     "messages": [
+      {
+       "id": "m17_zoe",
+       "from": "photo17",
+       "at": "2027-03-06 22:15",
+       "text": "The bow! Nice leg 😉 I'll send you the rest tomorrow",
+       "photo": "p17_salut"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k17_01",
+     "contact": "mamie17",
+     "direction": "outgoing",
+     "at": "2027-02-27 23:01",
+     "durationSeconds": 840
+    },
+    {
+     "id": "k17_03",
+     "contact": "silas17",
+     "direction": "missed",
+     "at": "2027-03-02 11:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k17_02",
+     "contact": "aldo17",
+     "direction": "incoming",
+     "at": "2027-03-03 16:20",
+     "durationSeconds": 610
+    },
+    {
+     "id": "k17_04",
+     "contact": "penny17",
+     "direction": "incoming",
+     "at": "2027-03-05 20:10",
+     "durationSeconds": 300
+    },
+    {
+     "id": "k17_05",
+     "contact": "florent17",
+     "direction": "incoming",
+     "at": "2027-03-06 19:55",
+     "durationSeconds": 22
+    },
+    {
+     "id": "k17_06",
+     "contact": "mamie17",
+     "direction": "missed",
+     "at": "2027-03-06 23:42",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k17_07",
+     "contact": "aldo17",
+     "direction": "missed",
+     "at": "2027-03-06 23:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k17_08",
+     "contact": "aldo17",
+     "direction": "missed",
+     "at": "2027-03-07 02:10",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k17_10",
+     "contact": "mamie17",
+     "direction": "missed",
+     "at": "2027-03-07 07:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k17_09",
+     "contact": "penny17",
+     "direction": "missed",
+     "at": "2027-03-07 08:40",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl17_scene",
+     "name": "The stage",
+     "kind": "bar",
+     "x": 0.8,
+     "y": 0.84,
+     "latitude": 48.693,
+     "longitude": 6.184,
+     "about": "400 seats, a red curtain, a trapdoor"
+    },
+    {
+     "id": "pl17_loge",
+     "name": "Colombe's dressing room",
+     "kind": "work",
+     "x": 0.83,
+     "y": 0.8,
+     "latitude": 48.6933,
+     "longitude": 6.1846,
+     "about": "A mirror, an empty cage"
+    },
+    {
+     "id": "pl17_dessous",
+     "name": "First basement",
+     "kind": "industrial",
+     "x": 0.77,
+     "y": 0.88,
+     "latitude": 48.6927,
+     "longitude": 6.1836,
+     "about": "34 steps below the stage. A nine-minute wait"
+    },
+    {
+     "id": "pl17_chat",
+     "name": "The Puss in Boots",
+     "kind": "bar",
+     "x": 0.88,
+     "y": 0.68,
+     "latitude": 48.6942,
+     "longitude": 6.1855,
+     "about": "The café across the street. The whole crew goes there after the show"
+    },
+    {
+     "id": "pl17_home",
+     "name": "Colombe's place",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 48.6985,
+     "longitude": 6.172,
+     "about": "Third floor. A litter box for a rabbit"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t17_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t17_me_1",
+       "at": "2027-03-06 17:30",
+       "place": "pl17_home"
+      },
+      {
+       "id": "tp_t17_me_2",
+       "at": "2027-03-06 17:50",
+       "place": "pl17_loge",
+       "note": "Arrives at the theater"
+      },
+      {
+       "id": "tp_t17_me_3",
+       "at": "2027-03-06 20:31",
+       "place": "pl17_loge",
+       "note": "The phone stays in the dressing room"
+      },
+      {
+       "id": "tp_t17_me_4",
+       "at": "2027-03-07 10:20",
+       "place": "pl17_loge"
+      }
+     ]
+    },
+    {
+     "id": "t17_aldo",
+     "contact": "aldo17",
+     "points": [
+      {
+       "id": "tp_t17_aldo_1",
+       "at": "2027-03-06 20:45",
+       "place": "pl17_scene"
+      },
+      {
+       "id": "tp_t17_aldo_2",
+       "at": "2027-03-06 21:55",
+       "place": "pl17_scene",
+       "note": "Leaves the stage"
+      },
+      {
+       "id": "tp_t17_aldo_3",
+       "at": "2027-03-06 22:00",
+       "place": "pl17_loge",
+       "note": "Alone backstage"
+      },
+      {
+       "id": "tp_t17_aldo_4",
+       "at": "2027-03-07 01:30",
+       "place": "pl17_home",
+       "note": "Rings Colombe's doorbell"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p17_salut",
+     "takenAt": "2027-03-06 21:52",
+     "source": "received",
+     "scene": "stage",
+     "caption": "The final bow. Aldo is holding his assistant's hand.",
+     "details": "It's the right dress, and the right wig. But there's a swallow tattooed on the left ankle.",
+     "from": "photo17",
+     "receivedAt": "2027-03-06 22:15",
+     "place": "The stage",
+     "device": "Nikon Z6"
+    },
+    {
+     "id": "p17_plage",
+     "takenAt": "2026-08-10 16:00",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Two pairs of feet in the sand.",
+     "details": "Written in the sand: \"Coco\" below bare ankles, \"Penny\" below an ankle with a swallow on it.",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_rang",
+     "takenAt": "2027-03-06 21:19",
+     "source": "received",
+     "scene": "stage",
+     "caption": "The saw, seen from the third row.",
+     "details": "Aldo is standing alone on stage. Two feet stick out of the bottom box, the left one's shaking.",
+     "from": "silas17",
+     "receivedAt": "2027-03-06 21:20",
+     "place": "The stage",
+     "device": "Galaxy S24"
+    },
+    {
+     "id": "p17_camera",
+     "takenAt": "2027-03-05 22:40",
+     "source": "camera",
+     "scene": "pocket",
+     "caption": "A tiny camera, hidden inside a lighting box.",
+     "details": "The lens is aimed at the saw. There's a label on it.",
+     "style": "night",
+     "lines": [
+      "STAGE MANAGER — do not touch",
+      "Memory card: full"
+     ],
+     "place": "The stage",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_affiche",
+     "takenAt": "2027-02-28 12:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The show poster.",
+     "details": "Someone has drawn a mustache on the rabbit.",
+     "style": "document",
+     "lines": [
+      "THE GREAT ALDO",
+      "He cuts. He mends.",
+      "With Colombe and Monsieur"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_monsieur",
+     "takenAt": "2027-03-01 09:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A white rabbit in a laundry basket.",
+     "details": "He's wearing a bow tie. He seems to be waiting for an apology.",
+     "place": "Colombe's place",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_loge",
+     "takenAt": "2027-03-06 19:20",
+     "source": "camera",
+     "scene": "mirror",
+     "caption": "Colombe in front of her mirror, a red wig in her hand.",
+     "details": "Two identical dresses are hanging behind her.",
+     "style": "selfie",
+     "place": "Colombe's dressing room",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_ordo",
+     "takenAt": "2027-03-04 11:05",
+     "source": "received",
+     "scene": "document",
+     "caption": "Monsieur's prescription.",
+     "details": "A paw-shaped stamp.",
+     "from": "veto17",
+     "receivedAt": "2027-03-04 11:06",
+     "style": "document",
+     "lines": [
+      "Patient: Monsieur",
+      "Strict diet",
+      "Carrots: 2 a day, not 9"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_mamie",
+     "takenAt": "2026-12-25 13:00",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "An old lady is cutting a cake in half.",
+     "details": "She's laughing. She's wearing a cape.",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_regles",
+     "takenAt": "2027-02-10 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A sheet taped to the wall, below the stage.",
+     "details": "Someone added the last line by hand.",
+     "style": "document",
+     "lines": [
+      "1. Silence",
+      "2. No phones",
+      "3. The rabbit is not a pillow"
+     ],
+     "place": "First basement",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_courses",
+     "takenAt": "2027-03-05 12:10",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A receipt.",
+     "details": "On the back, a sketch of a box with a blanket in it.",
+     "style": "document",
+     "lines": [
+      "Carrots 1 kg — 1.80",
+      "Glitter — 4.50",
+      "Carrots 1 kg — 1.80"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_message",
+     "takenAt": "2027-02-21 08:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: an audience review.",
+     "details": "Colombe saved it with a heart.",
+     "style": "screenshot",
+     "lines": [
+      "★★★★☆",
+      "\"My son asked where the legs go\"",
+      "\"He can't sleep anymore\""
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_penny",
+     "takenAt": "2027-02-13 23:20",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Colombe and Pénélope, same haircut, same smile.",
+     "details": "Pénélope's badge says \"The legs.\" Colombe's says \"The head.\"",
+     "style": "selfie",
+     "place": "The Puss in Boots",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_plan",
+     "takenAt": "2027-02-10 10:05",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An old plan of the theater, in a frame.",
+     "details": "The bottom of the plan is hidden by a cobweb.",
+     "style": "document",
+     "lines": [
+      "Stage",
+      "First basement: 34 steps",
+      "Second basement: 17 more steps"
+     ],
+     "place": "First basement",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_ciel",
+     "takenAt": "2027-03-06 17:35",
+     "source": "camera",
+     "scene": "sunset",
+     "caption": "Pink rooftops at sunset.",
+     "details": "A magpie on an antenna.",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_cape",
+     "takenAt": "2027-02-22 15:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A care label.",
+     "details": "Aldo mended the lining himself.",
+     "style": "document",
+     "lines": [
+      "CAPE NO. 4",
+      "Hand wash",
+      "Caution: pigeon in pocket"
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p17_note",
+     "takenAt": "2027-03-02 18:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: an apartment search.",
+     "details": "She ticked \"rabbits allowed.\"",
+     "style": "screenshot",
+     "lines": [
+      "2 rooms, Nancy",
+      "Rent 540",
+      "Balcony: yes (for Monsieur)"
+     ],
+     "device": "iPhone 13"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal17_veto",
+     "start": "2027-03-04 10:30",
+     "title": "Monsieur: weigh-in",
+     "location": "Linden Vet Clinic",
+     "notes": "Don't let him negotiate"
+    },
+    {
+     "id": "cal17_show",
+     "start": "2027-03-06 20:45",
+     "end": "2027-03-06 22:00",
+     "title": "Show",
+     "location": "The stage"
+    },
+    {
+     "id": "cal17_mamie",
+     "start": "2027-03-07 12:30",
+     "title": "Lunch at Grandma's",
+     "notes": "Bring Monsieur"
+    },
+    {
+     "id": "cal17_tour",
+     "start": "2027-03-20 09:00",
+     "title": "Leaving on tour",
+     "notes": "Ask for a proper contract for Penny"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n17_camera",
+     "title": "Nine minutes",
+     "createdAt": "2027-03-05 23:10",
+     "modifiedAt": "2027-03-06 13:30",
+     "body": "I found a camera in the lights.\nThat's how Silas got the dove trick.\nI'm not telling Aldo, it would kill him. First I'll talk to the person who put it there. Tonight, downstairs, during the saw. We have nine minutes."
+    },
+    {
+     "id": "n17_penny",
+     "title": "For Penny",
+     "createdAt": "2027-02-14 11:00",
+     "modifiedAt": "2027-03-01 20:00",
+     "body": "Ask for her name on the poster.\n\"The legs: Pénélope Bazin.\"\nAldo will say no. Ask again."
+    },
+    {
+     "id": "n17_monsieur",
+     "title": "Monsieur",
+     "createdAt": "2027-01-10 10:00",
+     "modifiedAt": "2027-03-04 11:30",
+     "body": "He's afraid of the dark.\nPut him under my jacket during the saw. He falls asleep."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml17_console",
+     "folder": "inbox",
+     "fromName": "Lumen 4 Console",
+     "fromAddress": "rapport@lumen-console.fr",
+     "to": "colombe.rouget@mailo.fr",
+     "at": "2027-03-06 22:05",
+     "subject": "Automatic show report",
+     "body": "Sent to the whole team.\n\n20:45 – 21:09: manual control.\n21:09 – 21:34: automatic mode, nobody at the desk.\n21:34 – 21:55: manual control."
+    },
+    {
+     "id": "ml17_aldo",
+     "folder": "inbox",
+     "fromName": "Aldo Ferrante",
+     "fromAddress": "aldo@legrandaldo.fr",
+     "to": "colombe.rouget@mailo.fr",
+     "at": "2027-03-04 01:12",
+     "subject": "Sorry",
+     "body": "I shouted. I shout when I'm scared.\n\nYou can leave if you want. I'll tell people I finally managed to make someone disappear."
+    },
+    {
+     "id": "ml17_agence",
+     "folder": "inbox",
+     "fromName": "Park Rentals",
+     "fromAddress": "bonjour@location-parc.fr",
+     "to": "colombe.rouget@mailo.fr",
+     "at": "2027-03-05 09:00",
+     "subject": "Your visit on Tuesday",
+     "body": "Hello,\n\nThe owner is fine with the rabbit. He'd like a picture of the rabbit."
+    },
+    {
+     "id": "ml17_out",
+     "folder": "sent",
+     "fromName": "Colombe Rouget",
+     "fromAddress": "colombe.rouget@mailo.fr",
+     "to": "bonjour@location-parc.fr",
+     "at": "2027-03-05 09:30",
+     "subject": "Re: Your visit on Tuesday",
+     "body": "Hello,\n\nHere you are. He never smiles, don't take it personally."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b17_01",
+     "at": "2027-03-05 23:00",
+     "kind": "search",
+     "text": "mini camera memory card battery life"
+    },
+    {
+     "id": "b17_02",
+     "at": "2027-03-05 23:20",
+     "kind": "search",
+     "text": "is selling a magician's secret illegal"
+    },
+    {
+     "id": "b17_03",
+     "at": "2027-03-02 18:10",
+     "kind": "search",
+     "text": "apartment nancy rabbits allowed"
+    },
+    {
+     "id": "b17_04",
+     "at": "2027-02-21 08:10",
+     "kind": "search",
+     "text": "how to tell a child the legs are fine"
+    },
+    {
+     "id": "b17_05",
+     "at": "2027-03-04 12:00",
+     "kind": "search",
+     "text": "rabbit that lies"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv17_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Pénélope Bazin",
+     "body": "We've looked everywhere. The dressing rooms, the attic, the pit. Even in the bottom box.",
+     "level": "normal",
+     "conversation": "c17_theatre",
+     "message": {
+      "id": "m_lv17_1",
+      "from": "penny17",
+      "at": "2027-03-07 10:20",
+      "text": "We've looked everywhere. The dressing rooms, the attic, the pit. Even in the bottom box."
+     },
+     "opens": "message:m_lv17_1"
+    },
+    {
+     "id": "lv17_2",
+     "afterSeconds": 120,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Grandma Rosalie",
+     "level": "normal",
+     "call": {
+      "id": "k_lv17_2",
+      "contact": "mamie17",
+      "direction": "missed",
+      "at": "2027-03-07 10:22",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv17_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv17_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Aldo Ferrante",
+     "body": "",
+     "level": "normal",
+     "conversation": "c17_aldo",
+     "from": "aldo17",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv17_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Swallows Theater",
+     "body": "A neighbor can hear scratching in the wall. He says it's rats. Rats that knock three times.",
+     "level": "urgent",
+     "conversation": "c17_theatre",
+     "message": {
+      "id": "m_lv17_4",
+      "from": "theatre17",
+      "at": "2027-03-07 10:24",
+      "text": "A neighbor can hear scratching in the wall. He says it's rats. Rats that knock three times."
+     },
+     "opens": "message:m_lv17_4"
+    },
+    {
+     "id": "lv17_5",
+     "afterSeconds": 370,
+     "kind": "message",
+     "app": "messages",
+     "title": "Aldo Ferrante",
+     "body": "I looked for her all night with a flashlight. Forty years in the business and I don't know where she is.",
+     "level": "normal",
+     "conversation": "c17_aldo",
+     "message": {
+      "id": "m_lv17_5",
+      "from": "aldo17",
+      "at": "2027-03-07 10:26",
+      "text": "I looked for her all night with a flashlight. Forty years in the business and I don't know where she is."
+     },
+     "opens": "message:m_lv17_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_aldo",
+   "contact": "aldo17",
+   "role": "Magician",
+   "age": 63,
+   "address": "Old Town",
+   "statement": "\"After the bow, I stayed backstage alone. No one can confirm it, except a dove. I was looking for her. I still am.\"",
+   "verdict": "Aldo Ferrante has no alibi after 21:52. But Colombe disappeared at 21:16, and he was on stage, in front of four hundred people.",
+   "alibi": "Standing alone on stage, at 21:19.",
+   "alibiEvidence": "e17_scene",
+   "trap": "\"If you leave me, I don't know what I'll do.\""
+  },
+  {
+   "id": "s_penny",
+   "contact": "penny17",
+   "role": "Body double",
+   "age": 31,
+   "address": "Laxou",
+   "statement": "\"I'm the legs. It's a trade secret, don't tell anyone. Yes, I took the bow for her. I was told to over the headset, so I did.\"",
+   "verdict": "Pénélope Bazin took Colombe's place for thirty seconds, because she was told to. At 21:16, she was in the box.",
+   "alibi": "Two feet in the bottom box, one of them with a cramp.",
+   "alibiEvidence": "e17_pieds",
+   "trap": "\"One day I'll take your place. The whole place.\""
+  },
+  {
+   "id": "s_silas",
+   "contact": "silas17",
+   "role": "Rival magician",
+   "age": 45,
+   "address": "Metz",
+   "statement": "\"I buy ideas, that's true. But I was in the third row, in the middle, with a bag of candy. You don't slip out of a third row unnoticed.\"",
+   "verdict": "Silas Morgat was buying stolen secrets. He never left his seat.",
+   "alibi": "His photo from the third row, at 21:19.",
+   "alibiEvidence": "e17_rang",
+   "trap": "\"You bring the secret of the saw.\""
+  },
+  {
+   "id": "s_florent",
+   "contact": "florent17",
+   "role": "Stage manager",
+   "age": 41,
+   "address": "Nancy",
+   "statement": "\"I was at the lighting desk from start to finish. At 21:50 I was across the street with the whole crew. Ask them, I bought the first round.\"",
+   "verdict": "Florent Gauthrin was filming the tricks to sell them. Colombe wanted to talk to him gently. He locked her in the second basement, then sent someone to take the bow for her."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e17_cheville",
+   "title": "The swallow in the bow",
+   "importance": "key",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "photoInfo:p17_salut"
+   ],
+   "meaning": "The woman taking the bow has a tattoo on her ankle. Colombe doesn't. It isn't her."
+  },
+  {
+   "id": "e17_montre",
+   "title": "51 steps, at 21:16",
+   "importance": "key",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "message:m17_m2"
+   ],
+   "meaning": "The watch counts 34 steps, then 17 more. Colombe went down to the second basement, and never came back up."
+  },
+  {
+   "id": "e17_trappe",
+   "title": "Only one person down there",
+   "importance": "key",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "message:m17_trappe"
+   ],
+   "meaning": "During the saw, the stage manager opens the trapdoor. No one else is below."
+  },
+  {
+   "id": "e17_console",
+   "title": "Nobody at the desk",
+   "importance": "key",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "mail:ml17_console"
+   ],
+   "meaning": "From 21:09 to 21:34, the lights run by themselves. Yet he says he never moved."
+  },
+  {
+   "id": "e17_camera",
+   "title": "The stage manager's camera",
+   "importance": "key",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "photoInfo:p17_camera"
+   ],
+   "meaning": "A hidden camera is aimed at the saw. The label is the stage manager's. That's what Colombe found."
+  },
+  {
+   "id": "e17_rdv",
+   "title": "\"During the saw\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "message:m17_parler",
+    "note:n17_camera"
+   ],
+   "meaning": "Colombe had arranged to meet him below the stage.",
+   "anyOf": true
+  },
+  {
+   "id": "e17_casque",
+   "title": "An order over the headset",
+   "importance": "supporting",
+   "suspects": [
+    "s_florent"
+   ],
+   "refs": [
+    "message:m17_casque"
+   ],
+   "meaning": "Who talks over the headsets? The stage manager."
+  },
+  {
+   "id": "e17_scene",
+   "title": "Aldo on stage",
+   "importance": "supporting",
+   "suspects": [
+    "s_aldo"
+   ],
+   "refs": [
+    "photo:p17_rang",
+    "photoInfo:p17_rang",
+    "message:m17_minutage"
+   ],
+   "meaning": "At 21:19 he's sawing, in front of four hundred people.",
+   "anyOf": true
+  },
+  {
+   "id": "e17_pieds",
+   "title": "The feet in the box",
+   "importance": "supporting",
+   "suspects": [
+    "s_penny"
+   ],
+   "refs": [
+    "photo:p17_rang",
+    "photoInfo:p17_rang",
+    "message:m17_boite"
+   ],
+   "meaning": "During the saw, the legs are Pénélope's. They're shaking.",
+   "anyOf": true
+  },
+  {
+   "id": "e17_rang",
+   "title": "Third row, center",
+   "importance": "supporting",
+   "suspects": [
+    "s_silas"
+   ],
+   "refs": [
+    "photo:p17_rang",
+    "photoInfo:p17_rang",
+    "message:m17_rang"
+   ],
+   "meaning": "The photo was indeed taken from his seat.",
+   "anyOf": true
+  },
+  {
+   "id": "f17_aldo",
+   "title": "\"I don't know what I'll do\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_aldo"
+   ],
+   "refs": [
+    "message:m17_quitter"
+   ],
+   "meaning": "Fear, not a threat. He apologized that same night."
+  },
+  {
+   "id": "f17_penny",
+   "title": "\"I'll take your place\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_penny"
+   ],
+   "refs": [
+    "message:m17_place"
+   ],
+   "meaning": "A nine-year-old joke between two friends."
+  },
+  {
+   "id": "f17_silas",
+   "title": "€3,000 a month",
+   "importance": "falseLead",
+   "suspects": [
+    "s_silas"
+   ],
+   "refs": [
+    "message:m17_offre"
+   ],
+   "meaning": "He wanted the secret. He was already buying it from someone else."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Don't start from the bow. Ask yourself who took it, then look at Zoé's photo all the way down to the ankles.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Colombe's watch counts steps. At 21:16, she went too far down. The show was still going on.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Aldo was sawing, Pénélope was in the box, Silas was in his seat. Read the console report in the emails.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e17_cheville",
+  "e17_montre",
+  "e17_trappe",
+  "e17_console",
+  "e17_camera"
+ ],
+ "solution": {
+  "culprit": "s_florent",
+  "headline": "Florent Gauthrin locked Colombe up below the stage.",
+  "summary": "He was selling Aldo's secrets. She'd found out, and wanted to give him a chance. He gave everyone the wrong time.",
+  "reveal": [
+   {
+    "at": "2027-03-05 22:40",
+    "text": "Colombe finds the camera in the lights",
+    "evidence": "e17_camera"
+   },
+   {
+    "at": "2027-03-06 21:09",
+    "text": "He sets the lights to automatic and goes down",
+    "evidence": "e17_console"
+   },
+   {
+    "at": "2027-03-06 21:13",
+    "text": "Colombe comes through the trapdoor. He's waiting for her",
+    "evidence": "e17_trappe"
+   },
+   {
+    "at": "2027-03-06 21:16",
+    "text": "Seventeen more steps. The door closes",
+    "evidence": "e17_montre"
+   },
+   {
+    "at": "2027-03-06 21:40",
+    "text": "Over the headset: \"Penny, you take the bow for her\"",
+    "evidence": "e17_casque"
+   },
+   {
+    "at": "2027-03-06 21:52",
+    "text": "Four hundred people see a different woman",
+    "evidence": "e17_cheville"
+   }
+  ],
+  "story": [
+   "For a year, Florent had been filming the tricks and selling them to Silas, a hundred euros each. On Friday night, Colombe found the camera. She didn't tell Aldo. She wanted to talk to Florent first.",
+   "During the saw, she has nine minutes below the stage. He told her: \"The memory card's downstairs, come on, I'll give it back.\" She went down. He shut the old freight elevator door behind her.",
+   "He wanted an hour to erase his files. But the show was going on, and it needed a Colombe. So he spoke into Pénélope's headset.",
+   "When he saw that everyone believed the bow, he felt safe. He went across the street and bought a round. The old lock, meanwhile, had jammed. He didn't dare tell anyone.",
+   "Colombe spent fifteen hours in the dark, with a rabbit under her jacket. She knocked three times on the wall. The way they do in French theaters, before the curtain goes up."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_aldo",
+   "opening": {
+    "gesture": "He puts a deck of cards on the table and doesn't touch it again.",
+    "text": "I've been making people disappear for forty years. They always come back. Always."
+   },
+   "statements": [
+    {
+     "id": "s_aldo_1",
+     "statement": {
+      "gesture": "He smooths his mustache.",
+      "text": "Between Colombe and me, never a cloud."
+     },
+     "pieces": [
+      "message:m17_quitter",
+      "mail:ml17_aldo"
+     ],
+     "reaction": {
+      "gesture": "One side of the mustache comes unstuck.",
+      "text": "A storm, fine. I shouted, and at one in the morning I wrote to her. I meant \"stay.\" I said the opposite. I'm a magician, not a poet."
+     },
+     "otherwise": {
+      "gesture": "He makes a sweeping gesture.",
+      "text": "Never a cloud."
+     },
+     "unchallenged": {
+      "gesture": "He turns over a card.",
+      "text": "The queen of hearts. Of course."
+     }
+    },
+    {
+     "id": "s_aldo_2",
+     "statement": {
+      "gesture": "He closes his eyes.",
+      "text": "I held her hand during the bow. I felt it, right here in mine. I've been holding that hand for nine years."
+     },
+     "pieces": [
+      "photo:p17_salut",
+      "photoInfo:p17_salut",
+      "message:m17_bravo",
+      "message:m17_casque"
+     ],
+     "reaction": {
+      "gesture": "He opens his eyes and looks at his palm.",
+      "text": "A swallow... That's Pénélope. I was holding Pénélope's hand, and I felt nothing. I thought: she's stiff tonight."
+     },
+     "otherwise": {
+      "gesture": "He clenches his fist.",
+      "text": "That hand."
+     },
+     "unchallenged": {
+      "gesture": "He keeps his hand open.",
+      "text": "Her fingers were cold."
+     }
+    },
+    {
+     "id": "s_aldo_3",
+     "statement": {
+      "gesture": "He puts his cards away.",
+      "text": "During the saw, everything was normal. I'd have known. A magician knows everything that happens on his stage."
+     },
+     "pieces": [
+      "message:m17_minutage",
+      "photo:p17_rang",
+      "photoInfo:p17_rang",
+      "message:m17_m2",
+      "mail:ml17_console",
+      "message:m17_trappe"
+     ],
+     "reaction": {
+      "gesture": "He drops the deck.",
+      "text": "On my stage, yes. Below it... I was sawing an empty box. People were clapping. I bowed. My God, I bowed."
+     },
+     "otherwise": {
+      "gesture": "He straightens his bow tie.",
+      "text": "Everything was normal."
+     },
+     "unchallenged": {
+      "gesture": "He picks up a card.",
+      "text": "Nine minutes. That's a long time in the dark."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He puts his cape back on.",
+    "text": "A lawyer, very well. But he'd better not ask me how the doves work."
+   },
+   "closing": {
+    "gesture": "He leaves the queen of hearts on the table.",
+    "text": "When you find her, give her this. She'll know."
+   },
+   "afterwards": {
+    "full": "Aldo Ferrante told everything. He put a blanket in the box.",
+    "partial": "Aldo Ferrante talked about the bow. He kept Wednesday's anger up his sleeve.",
+    "silent": "Aldo Ferrante fell silent. He shuffled the cards for an hour without drawing a single one."
+   }
+  },
+  {
+   "suspect": "s_penny",
+   "opening": {
+    "gesture": "She sits down and hides her ankles under the chair.",
+    "text": "It's the first time anyone's asked me questions. Usually they talk to the head."
+   },
+   "statements": [
+    {
+     "id": "s_penny_1",
+     "statement": {
+      "gesture": "She laughs a little too loudly.",
+      "text": "Jealous, me? Of what? She gets the applause, I get the heat."
+     },
+     "pieces": [
+      "message:m17_place",
+      "note:n17_penny",
+      "photo:p17_penny",
+      "photoInfo:p17_penny"
+     ],
+     "reaction": {
+      "gesture": "Her laugh stops.",
+      "text": "She wanted my name on the poster? She never told me. I used to joke I'd take her place. She was making one for me."
+     },
+     "otherwise": {
+      "gesture": "She shrugs one shoulder.",
+      "text": "The heat, I'm telling you."
+     },
+     "unchallenged": {
+      "gesture": "She looks at her shoes.",
+      "text": "Thirty-five degrees in there."
+     }
+    },
+    {
+     "id": "s_penny_2",
+     "statement": {
+      "gesture": "She pulls up her socks.",
+      "text": "That's Colombe in the photo. It says so on the poster."
+     },
+     "pieces": [
+      "photo:p17_salut",
+      "photoInfo:p17_salut",
+      "photo:p17_plage",
+      "photoInfo:p17_plage",
+      "message:m17_zoe"
+     ],
+     "reaction": {
+      "gesture": "She rolls down the left sock.",
+      "text": "The swallow, there you go. For the theater. I took the bow, yes. Thirty seconds. It was beautiful, up there. I'm ashamed I found it beautiful."
+     },
+     "otherwise": {
+      "gesture": "She pulls them up further.",
+      "text": "It says so on the poster."
+     },
+     "unchallenged": {
+      "gesture": "She scratches her calf.",
+      "text": "Nobody ever looks at the feet."
+     }
+    },
+    {
+     "id": "s_penny_3",
+     "statement": {
+      "gesture": "She talks fast.",
+      "text": "I was told: \"Colombe's sick, put on her dress.\" It was Aldo, I guess. It's always Aldo."
+     },
+     "pieces": [
+      "message:m17_casque",
+      "mail:ml17_console",
+      "message:m17_trappe",
+      "message:m17_ok",
+      "message:m17_parler"
+     ],
+     "reaction": {
+      "gesture": "She stops in the middle of a word.",
+      "text": "Aldo doesn't wear a headset. He says it flattens his hair. It's the voice that says \"blackout,\" \"music,\" \"trapdoor.\" Oh. Oh no."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "Aldo, yes."
+     },
+     "unchallenged": {
+      "gesture": "She touches her ear.",
+      "text": "Those things crackle."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up on one foot.",
+    "text": "I want a lawyer. I have a cramp. Both are true."
+   },
+   "closing": {
+    "gesture": "She's left the dress folded on the chair.",
+    "text": "Give it back to her. It looks better on her."
+   },
+   "afterwards": {
+    "full": "Pénélope Bazin told everything. Her name's on the poster now. At the bottom. She insisted.",
+    "partial": "Pénélope Bazin admitted to the bow. She couldn't say who had asked her to.",
+    "silent": "Pénélope Bazin said nothing. Her left foot danced all by itself."
+   }
+  },
+  {
+   "suspect": "s_silas",
+   "opening": {
+    "gesture": "He makes a business card appear, then another.",
+    "text": "The first one's blank, and so is the second. That's my style."
+   },
+   "statements": [
+    {
+     "id": "s_silas_1",
+     "statement": {
+      "gesture": "He crosses his legs.",
+      "text": "I create my own tricks. In my garage. At night."
+     },
+     "pieces": [
+      "message:m17_offre",
+      "message:m17_video",
+      "message:m17_erreur"
+     ],
+     "reaction": {
+      "gesture": "He makes the cards vanish in one go.",
+      "text": "I buy, all right. Videos. The seller never signs. I sent the thank-you to the wrong person. It's the only time I've ever said thank you."
+     },
+     "otherwise": {
+      "gesture": "He gives a crooked smile.",
+      "text": "In my garage."
+     },
+     "unchallenged": {
+      "gesture": "He blows on his fingers.",
+      "text": "A magician doesn't steal, he gets inspired."
+     }
+    },
+    {
+     "id": "s_silas_2",
+     "statement": {
+      "gesture": "He examines his nails.",
+      "text": "Saturday? I was in the theater. Somewhere. It was dark."
+     },
+     "pieces": [
+      "photo:p17_rang",
+      "photoInfo:p17_rang",
+      "message:m17_rang"
+     ],
+     "reaction": {
+      "gesture": "He leans in.",
+      "text": "My photo! Third row. See the reflection at the bottom? That's my bag of candy. I didn't move, there was a very large gentleman on either side of me."
+     },
+     "otherwise": {
+      "gesture": "He blows a kiss at the ceiling.",
+      "text": "Somewhere."
+     },
+     "unchallenged": {
+      "gesture": "He takes a candy out of his ear.",
+      "text": "Want one?"
+     }
+    },
+    {
+     "id": "s_silas_3",
+     "statement": {
+      "gesture": "He puts his gloves away.",
+      "text": "I don't know who does the filming. I don't want to know. It's cleaner that way."
+     },
+     "pieces": [
+      "photo:p17_camera",
+      "photoInfo:p17_camera",
+      "note:n17_camera",
+      "browser:b17_02"
+     ],
+     "reaction": {
+      "gesture": "A glove falls. He doesn't pick it up.",
+      "text": "She'd found it... If I hadn't paid, there wouldn't have been a camera. And with no camera... I don't like this trick."
+     },
+     "otherwise": {
+      "gesture": "He buttons his jacket.",
+      "text": "It's cleaner that way."
+     },
+     "unchallenged": {
+      "gesture": "He counts his candies.",
+      "text": "You don't ask where a dove comes from."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He holds out a blank card.",
+    "text": "My lawyer. Blow on it."
+   },
+   "closing": {
+    "gesture": "He turns around at the door.",
+    "text": "Aldo's better than me. If you repeat that, I'll deny it."
+   },
+   "afterwards": {
+    "full": "Silas Morgat told everything. He gave the videos back. Aldo watched them and took notes.",
+    "partial": "Silas Morgat admitted to the purchases. When it came to the camera, he looked away.",
+    "silent": "Silas Morgat left without a word. He left a business card. It was blank."
+   }
+  },
+  {
+   "suspect": "s_florent",
+   "opening": {
+    "gesture": "He's still got his headset around his neck.",
+    "text": "We're wasting time here. She's probably at a friend's. You know how performers are."
+   },
+   "statements": [
+    {
+     "id": "s_florent_1",
+     "statement": {
+      "gesture": "He plays with the headset cord.",
+      "text": "I was at the lighting desk. Start to finish. If I leave the desk, it goes dark. Simple as that."
+     },
+     "pieces": [
+      "mail:ml17_console"
+     ],
+     "reaction": {
+      "gesture": "The cord snaps.",
+      "text": "It's an old console, it says all sorts of things. Fine. I went down to open the trapdoor. Two minutes. She came through, she was fine, I went back up."
+     },
+     "otherwise": {
+      "gesture": "He winds up the cord.",
+      "text": "Simple as that."
+     },
+     "unchallenged": {
+      "gesture": "He taps the microphone.",
+      "text": "One, two. Still works."
+     }
+    },
+    {
+     "id": "s_florent_2",
+     "statement": {
+      "gesture": "He raises his eyebrows.",
+      "text": "A camera? We've got them everywhere, for security."
+     },
+     "pieces": [
+      "photo:p17_camera",
+      "photoInfo:p17_camera",
+      "note:n17_camera",
+      "message:m17_video"
+     ],
+     "reaction": {
+      "gesture": "He rubs the back of his neck.",
+      "text": "A hundred euros a video. I make fourteen hundred a month, and I sleep at the theater every other night. Aldo spends more than that on his capes. She was going to tell him."
+     },
+     "otherwise": {
+      "gesture": "He repeats himself.",
+      "text": "For security."
+     },
+     "unchallenged": {
+      "gesture": "He looks up at the lamp.",
+      "text": "Your bulb's about to go."
+     }
+    },
+    {
+     "id": "s_florent_3",
+     "statement": {
+      "gesture": "He checks the time.",
+      "text": "Anyway, she took the bow. At 21:52. And at 21:52, I was across the street with ten people. There's nothing you can do about that."
+     },
+     "pieces": [
+      "message:m17_m2",
+      "message:m17_sous2",
+      "message:m17_trappe",
+      "photo:p17_plan",
+      "photoInfo:p17_plan",
+      "message:m17_casque",
+      "photo:p17_salut",
+      "photoInfo:p17_salut"
+     ],
+     "reaction": {
+      "gesture": "He puts a small rusty key on the table.",
+      "text": "Fifty-one steps. The lock jammed. I went back at midnight, and at three, and at six. It won't turn anymore. She's knocking on the wall. Hurry. Please, hurry."
+     },
+     "otherwise": {
+      "gesture": "He taps his watch.",
+      "text": "Ten people."
+     },
+     "unchallenged": {
+      "gesture": "He listens to the wall.",
+      "text": "There are rats in old theaters."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He puts the headset back over his ears.",
+    "text": "Lawyer. And turn off that microphone."
+   },
+   "closing": {
+    "gesture": "His hand stays on the light switch.",
+    "text": "I'm usually the one who makes it go dark."
+   },
+   "afterwards": {
+    "full": "After the verdict, Florent led the firefighters down there himself, running. At 13:05, the door gave way.",
+    "partial": "After the verdict, he talked about the videos, not the door. It was a neighbor who heard the three knocks.",
+    "silent": "He said nothing. He kept looking at the floor. The firefighters understood, and that's where they dug."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Colombe Rouget",
+    "text": "I'm eating at Grandma's. She's put three blankets on me and one on Monsieur."
+   },
+   {
+    "kind": "message",
+    "from": "Aldo Ferrante",
+    "text": "She came back. They always come back. I cried into my cape. It's number 4, it's washable."
+   },
+   {
+    "kind": "press",
+    "from": "The Nancy Courier",
+    "title": "\"The Woman Sawn in Half\" returns in one piece",
+    "text": "A 2.4-kilo rabbit is \"the real hero,\" according to his vet."
+   },
+   {
+    "kind": "message",
+    "from": "Pénélope Bazin",
+    "text": "We rehearsed the bow. The two of us. Four feet, two heads."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "message",
+    "from": "Rosalie Rouget",
+    "text": "She's here. She's asleep on the sofa with the rabbit. I'm keeping quiet."
+   },
+   {
+    "kind": "press",
+    "from": "The Nancy Courier",
+    "title": "Fifteen hours below the stage",
+    "text": "Firefighters followed three small knocks in a wall."
+   },
+   {
+    "kind": "message",
+    "from": "Swallows Theater",
+    "text": "The second basement has been bricked up. The stairs have a light now. Sorry for the delay."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "message",
+    "from": "Swallows Theater",
+    "text": "The neighbor's calling again. The rats are knocking more softly."
+   },
+   {
+    "kind": "press",
+    "from": "The Nancy Courier",
+    "title": "An arrest, but still no Colombe",
+    "text": "\"They showed us a bow,\" says an audience member. \"I should have looked at the feet.\""
+   },
+   {
+    "kind": "message",
+    "from": "Rosalie Rouget",
+    "text": "It's not the right person, is it? Her plate's still here."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Nancy police",
+    "text": "We're searching train stations and hospitals. Are you sure she ever left the theater?"
+   },
+   {
+    "kind": "message",
+    "from": "Rosalie Rouget",
+    "text": "I've turned the oven back on. You never know."
+   },
+   {
+    "kind": "press",
+    "from": "The Nancy Courier",
+    "title": "Saturday's show is canceled",
+    "text": "On the door, a poster: \"He cuts. He mends.\" Someone has crossed out the end."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_017_ok",
+   "text": "It's Lacaze. Colombe came out at five past one. She took a bow for the firefighters. The real one, this time. So did the rabbit."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_017_ko",
+   "text": "It's Lacaze. Wrong card. They showed you a bow to hide a trapdoor. Start again from 21:16."
+  }
+ }
+}

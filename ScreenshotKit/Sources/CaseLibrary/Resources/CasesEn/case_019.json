@@ -1,0 +1,1832 @@
+{
+ "dossier": {
+  "rating": 2,
+  "category": "THEFT",
+  "city": "Digoin",
+  "place": "Canal du Centre, between two locks",
+  "subject": "Octave Renard",
+  "subjectLabel": "COMPLAINANT",
+  "subjectAge": 76,
+  "subjectContact": "me",
+  "lastContact": "2027-10-09 09:05",
+  "latitude": 46.481,
+  "longitude": 3.979
+ },
+ "schemaVersion": 1,
+ "id": "case_019",
+ "number": 19,
+ "title": "THIRTY-EIGHT METERS",
+ "tagline": "Nobody steals a barge. Where would you put it?",
+ "synopsis": [
+  "The Belle Gustine is thirty-eight meters long. She weighs two hundred tons. On Friday night she was moored in her usual spot, where she's been for twenty years.",
+  "On Saturday morning there's only water, and a neatly coiled rope. Octave Renard, 76, lived on her. He was at his daughter's that night.",
+  "The locks were closed on both sides. The gendarmes have flown over the whole stretch. No barge."
+ ],
+ "objective": "Find out who took the Belle Gustine, and where she is.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_019_lacaze",
+  "text": "Lacaze. I've had a bike stolen, once. An umbrella, often. A two-hundred-ton barge, never. The canal's closed at both ends, so it's still in there. It's a bathtub, basically. Find the boat in the bathtub."
+ },
+ "opening": {
+  "message": "m19_agnes_app"
+ },
+ "relative": {
+  "name": "Agnès Renard",
+  "relation": "Octave's daughter",
+  "contact": "agnes19",
+  "afterSeconds": 45,
+  "intro": "Agnès, Octave's daughter. I turned fifty yesterday. I insisted he sleep at my place. He hadn't left his boat for a single night in twenty years. Not one.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "People are telling me she could be in Paris by now. Is that possible?",
+    "accepts": [
+     "message:m19_ecluses",
+     "mail:ml19_gendarmes"
+    ],
+    "reaction": "Then she's still here somewhere, between two closed gates. I can breathe a little.",
+    "otherwise": "The canal has gates. Were they open or closed?"
+   },
+   {
+    "id": "rq2",
+    "text": "My son mentioned insurance. I saw the message. Tell me it wasn't him.",
+    "accepts": [
+     "message:m19_assurance",
+     "message:m19_karaoke",
+     "photo:p19_karaoke",
+     "photoInfo:p19_karaoke",
+     "track:t19_kilian",
+     "mail:ml19_hotel"
+    ],
+    "reaction": "At two o'clock he was singing on his knees in my living room. I have the video. Sadly.",
+    "otherwise": "Kilian. Where was he that night?"
+   },
+   {
+    "id": "rq3",
+    "text": "Mom swore she'd sink her. She's been swearing that since I was born.",
+    "accepts": [
+     "message:m19_couler",
+     "message:m19_cure",
+     "photo:p19_cure",
+     "photoInfo:p19_cure"
+    ],
+    "reaction": "In mud, in Vichy, behind locked doors. OK. I can call her without shouting.",
+    "otherwise": "And Mom? She said she was at a spa."
+   },
+   {
+    "id": "rq4",
+    "text": "Nobody heard an engine. You can't push two hundred tons by hand!",
+    "accepts": [
+     "message:m19_ginou",
+     "photo:p19_sabots",
+     "photoInfo:p19_sabots",
+     "photo:p19_pompon",
+     "photoInfo:p19_pompon",
+     "message:m19_fete"
+    ],
+    "reaction": "A horse. Like in the old days. Dad's going to be furious. And a little touched.",
+    "otherwise": "Ginou heard something. Ask yourself what walks slowly, at night."
+   },
+   {
+    "id": "rq5",
+    "text": "But where do you hide thirty-eight meters?",
+    "accepts": [
+     "message:m19_niveau",
+     "note:n19_cale",
+     "photo:p19_plan",
+     "photoInfo:p19_plan",
+     "message:m19_trente"
+    ],
+    "reaction": "Under a roof. In the dry. Eight hundred meters from his cup. Oh, Dad.",
+    "otherwise": "The water in the canal dropped. Where did it go?"
+   }
+  ],
+  "closing": "We found her. Dad climbed aboard without a word. He put his cup back in its place. He asked if I wanted to stay the night. It rocks. It's awful. I love it."
+ },
+ "firstLead": "The locks were closed all night. So the barge isn't far. Look for what moved in the canal.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-10-09 11:15",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_octave",
+   "label": "Octave's phone",
+   "model": "Senior Clap 4",
+   "wallpaper": "shore",
+   "batteryPercent": 58,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Octave Renard",
+     "phone": "+33 6 87 06 67 16",
+     "relation": "Me",
+     "avatarHue": 0.55,
+     "email": "octave.belle.gustine@mailo.fr",
+     "birthday": "04/03/1951",
+     "isOwner": true
+    },
+    {
+     "id": "agnes19",
+     "name": "Agnès Renard",
+     "phone": "+33 6 66 26 51 45",
+     "relation": "My daughter",
+     "avatarHue": 0.9,
+     "birthday": "08/10/1977"
+    },
+    {
+     "id": "kilian19",
+     "name": "Kilian",
+     "phone": "+33 6 68 38 75 19",
+     "relation": "My grandson",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "edmond19",
+     "name": "Edmond Pradelle",
+     "phone": "+33 6 77 34 14 34",
+     "relation": "Barge Museum. A childhood friend",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "huguette19",
+     "name": "Huguette",
+     "phone": "+33 6 53 42 35 14",
+     "relation": "My ex-wife",
+     "avatarHue": 0.0
+    },
+    {
+     "id": "marcelline19",
+     "name": "Marcelline Durieux",
+     "phone": "+33 6 42 40 03 73",
+     "relation": "Durieux Scrap",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "canal19",
+     "name": "Canal Info",
+     "phone": "+33 6 80 26 10 26",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "ginou19",
+     "name": "Ginou",
+     "phone": "+33 6 15 70 59 50",
+     "relation": "Lock house, lock 13",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "mairie19",
+     "name": "Town Hall",
+     "phone": "+33 6 94 10 13 54",
+     "relation": "",
+     "avatarHue": 0.4
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c19_agnes",
+     "participants": [
+      "agnes19"
+     ],
+     "messages": [
+      {
+       "id": "m19_agnes_01",
+       "from": "agnes19",
+       "at": "2027-10-06 18:00",
+       "text": "Dad, I'm turning 50 on Friday. You're sleeping at our place. No arguing"
+      },
+      {
+       "id": "m19_agnes_02",
+       "from": "me",
+       "at": "2027-10-06 18:30",
+       "text": "And who'll sleep on Gustine?"
+      },
+      {
+       "id": "m19_agnes_03",
+       "from": "agnes19",
+       "at": "2027-10-06 18:31",
+       "text": "The cat, Dad."
+      },
+      {
+       "id": "m19_dodo",
+       "from": "me",
+       "at": "2027-10-08 23:55",
+       "text": "I'm in the boy's room. Nothing's rocking. I can't sleep when nothing rocks."
+      },
+      {
+       "id": "m19_agnes_app",
+       "from": "agnes19",
+       "at": "2027-10-09 10:58",
+       "text": "he's sitting on the edge of the quay with his cup. he's waiting for her to come back",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c19_kilian",
+     "participants": [
+      "kilian19"
+     ],
+     "messages": [
+      {
+       "id": "m19_assurance",
+       "from": "kilian19",
+       "at": "2027-09-20 21:00",
+       "text": "Grandpa, just an idea. If Gustine disappeared, the insurance would give you 60,000. Just saying"
+      },
+      {
+       "id": "m19_kilian_02",
+       "from": "me",
+       "at": "2027-09-20 21:20",
+       "text": "Say hello first."
+      },
+      {
+       "id": "m19_kilian_03",
+       "from": "kilian19",
+       "at": "2027-09-20 21:21",
+       "text": "Hello Grandpa"
+      },
+      {
+       "id": "m19_kilian_04",
+       "from": "kilian19",
+       "at": "2027-10-08 17:10",
+       "text": "I've booked the karaoke for Mom. You're singing"
+      },
+      {
+       "id": "m19_karaoke",
+       "from": "kilian19",
+       "at": "2027-10-09 02:14",
+       "text": "You missed the best part",
+       "photo": "p19_karaoke"
+      }
+     ]
+    },
+    {
+     "id": "c19_edmond",
+     "participants": [
+      "edmond19"
+     ],
+     "messages": [
+      {
+       "id": "m19_edmond_01",
+       "from": "edmond19",
+       "at": "2027-09-28 09:10",
+       "text": "You signed?? Tell me you didn't sign."
+      },
+      {
+       "id": "m19_edmond_02",
+       "from": "me",
+       "at": "2027-09-28 09:40",
+       "text": "I signed. The hull's too thin. 48,000 in repairs. I get 1,100 a month, Edmond."
+      },
+      {
+       "id": "m19_pas_elle",
+       "from": "edmond19",
+       "at": "2027-09-28 09:42",
+       "text": "Nobody's breaking up the Belle Gustine. Not her. You were born on her. Give me until winter."
+      },
+      {
+       "id": "m19_edmond_04",
+       "from": "me",
+       "at": "2027-09-28 09:50",
+       "text": "The truck's coming on October 15. It's over, old friend."
+      },
+      {
+       "id": "m19_edmond_05",
+       "from": "edmond19",
+       "at": "2027-10-07 16:00",
+       "text": "You're definitely sleeping at your daughter's on Friday? Wrap up, it'll be cold"
+      },
+      {
+       "id": "m19_trente",
+       "from": "edmond19",
+       "at": "2027-10-09 09:20",
+       "text": "What a tragedy. I've already told the gendarmes: our dry dock is 30 meters long, she wouldn't even fit."
+      },
+      {
+       "id": "m19_edmond_07",
+       "from": "edmond19",
+       "at": "2027-10-09 09:21",
+       "text": "Have you eaten this morning?"
+      }
+     ]
+    },
+    {
+     "id": "c19_huguette",
+     "participants": [
+      "huguette19"
+     ],
+     "messages": [
+      {
+       "id": "m19_couler",
+       "from": "huguette19",
+       "at": "2027-08-30 12:00",
+       "text": "For forty years that barge has been stealing my husband. One day I'll sink her, Octave. With my own hands."
+      },
+      {
+       "id": "m19_huguette_02",
+       "from": "me",
+       "at": "2027-08-30 12:15",
+       "text": "You repainted her in June."
+      },
+      {
+       "id": "m19_huguette_03",
+       "from": "huguette19",
+       "at": "2027-08-30 12:16",
+       "text": "She was ugly"
+      },
+      {
+       "id": "m19_cure",
+       "from": "huguette19",
+       "at": "2027-10-08 21:30",
+       "text": "Vichy spa, day 4. They wrap me in mud. Tell the girl happy birthday",
+       "photo": "p19_cure"
+      }
+     ]
+    },
+    {
+     "id": "c19_marcelline",
+     "participants": [
+      "marcelline19"
+     ],
+     "messages": [
+      {
+       "id": "m19_marcelline_01",
+       "from": "marcelline19",
+       "at": "2027-10-01 08:00",
+       "text": "Confirmed for the 15th. I cut her up, I haul her away, I pay 9,000."
+      },
+      {
+       "id": "m19_marcelline_02",
+       "from": "me",
+       "at": "2027-10-01 08:30",
+       "text": "All right."
+      },
+      {
+       "id": "m19_avant",
+       "from": "marcelline19",
+       "at": "2027-10-05 07:45",
+       "text": "Steel's going down. I might come and get her early. You won't notice a thing, I work fast."
+      },
+      {
+       "id": "m19_marcelline_04",
+       "from": "me",
+       "at": "2027-10-05 08:10",
+       "text": "The 15th. Not before."
+      },
+      {
+       "id": "m19_peage",
+       "from": "marcelline19",
+       "at": "2027-10-09 08:20",
+       "text": "Who took my boat? I've been driving all night with the crane!",
+       "photo": "p19_peage"
+      }
+     ]
+    },
+    {
+     "id": "c19_canal",
+     "participants": [
+      "canal19"
+     ],
+     "messages": [
+      {
+       "id": "m19_ecluses",
+       "from": "canal19",
+       "at": "2027-10-08 18:55",
+       "text": "Locks 12 and 13: closing at 19:00, reopening at 7:00. Gates padlocked. No boats overnight."
+      },
+      {
+       "id": "m19_niveau",
+       "from": "canal19",
+       "at": "2027-10-09 02:35",
+       "text": "Automatic alert, reach 12–13: the water dropped 9 cm between 1:50 and 2:30."
+      },
+      {
+       "id": "m19_canal_03",
+       "from": "canal19",
+       "at": "2027-10-09 07:02",
+       "text": "Locks 12 and 13: open. No boats waiting."
+      }
+     ]
+    },
+    {
+     "id": "c19_ginou",
+     "participants": [
+      "ginou19"
+     ],
+     "messages": [
+      {
+       "id": "m19_ginou_01",
+       "from": "ginou19",
+       "at": "2027-10-02 11:00",
+       "text": "I've got zucchini. Too much zucchini. Come by"
+      },
+      {
+       "id": "m19_ginou",
+       "from": "ginou19",
+       "at": "2027-10-09 08:40",
+       "text": "No engine last night, I swear. But I heard footsteps. Big ones. Slow. And this morning there's this on the towpath",
+       "photo": "p19_sabots"
+      },
+      {
+       "id": "m19_ginou_03",
+       "from": "ginou19",
+       "at": "2027-10-09 08:52",
+       "text": "The cat came back by himself. He's offended"
+      }
+     ]
+    },
+    {
+     "id": "c19_mairie",
+     "participants": [
+      "mairie19"
+     ],
+     "messages": [
+      {
+       "id": "m19_mairie_01",
+       "from": "mairie19",
+       "at": "2027-10-04 10:00",
+       "text": "Canal festival: Pompon the horse will pull the little boat on Sunday at 15:00."
+      },
+      {
+       "id": "m19_fete",
+       "from": "mairie19",
+       "at": "2027-10-09 10:30",
+       "text": "Canal festival: Pompon is tired. Sunday's ride is canceled. He's resting."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k19_02",
+     "contact": "edmond19",
+     "direction": "incoming",
+     "at": "2027-09-28 10:05",
+     "durationSeconds": 1920
+    },
+    {
+     "id": "k19_04",
+     "contact": "marcelline19",
+     "direction": "incoming",
+     "at": "2027-10-01 08:35",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k19_05",
+     "contact": "huguette19",
+     "direction": "incoming",
+     "at": "2027-10-05 19:00",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k19_01",
+     "contact": "agnes19",
+     "direction": "incoming",
+     "at": "2027-10-06 18:35",
+     "durationSeconds": 380
+    },
+    {
+     "id": "k19_03",
+     "contact": "edmond19",
+     "direction": "incoming",
+     "at": "2027-10-07 16:10",
+     "durationSeconds": 300
+    },
+    {
+     "id": "k19_06",
+     "contact": "kilian19",
+     "direction": "incoming",
+     "at": "2027-10-08 12:00",
+     "durationSeconds": 60
+    },
+    {
+     "id": "k19_07",
+     "contact": "ginou19",
+     "direction": "missed",
+     "at": "2027-10-09 07:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k19_09",
+     "contact": "marcelline19",
+     "direction": "missed",
+     "at": "2027-10-09 08:25",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k19_08",
+     "contact": "ginou19",
+     "direction": "outgoing",
+     "at": "2027-10-09 08:35",
+     "durationSeconds": 210
+    }
+   ],
+   "places": [
+    {
+     "id": "pl19_quai",
+     "name": "Gustine's mooring",
+     "kind": "street",
+     "x": 0.47,
+     "y": 0.65,
+     "latitude": 46.481,
+     "longitude": 3.979,
+     "about": "A coiled rope, a mailbox, no boat"
+    },
+    {
+     "id": "pl19_e12",
+     "name": "Lock 12",
+     "kind": "industrial",
+     "x": 0.12,
+     "y": 0.41,
+     "latitude": 46.485,
+     "longitude": 3.96,
+     "about": "Closed at night. A new padlock"
+    },
+    {
+     "id": "pl19_e13",
+     "name": "Lock 13",
+     "kind": "industrial",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 46.477,
+     "longitude": 4.001,
+     "about": "Ginou's house. Zucchini"
+    },
+    {
+     "id": "pl19_musee",
+     "name": "Barge Museum",
+     "kind": "work",
+     "x": 0.66,
+     "y": 0.76,
+     "latitude": 46.479,
+     "longitude": 3.989,
+     "about": "A covered shed by the water, a stable for one horse"
+    },
+    {
+     "id": "pl19_agnes",
+     "name": "Agnès's place",
+     "kind": "home",
+     "x": 0.58,
+     "y": 0.12,
+     "latitude": 46.49,
+     "longitude": 3.985,
+     "about": "A house that doesn't rock"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t19_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t19_me_1",
+       "at": "2027-10-08 16:00",
+       "place": "pl19_quai"
+      },
+      {
+       "id": "tp_t19_me_2",
+       "at": "2027-10-08 19:30",
+       "place": "pl19_agnes",
+       "note": "Birthday"
+      },
+      {
+       "id": "tp_t19_me_3",
+       "at": "2027-10-09 08:00",
+       "place": "pl19_agnes"
+      },
+      {
+       "id": "tp_t19_me_4",
+       "at": "2027-10-09 08:30",
+       "place": "pl19_quai",
+       "note": "Hasn't moved since"
+      }
+     ]
+    },
+    {
+     "id": "t19_kilian",
+     "contact": "kilian19",
+     "points": [
+      {
+       "id": "tp_t19_kilian_1",
+       "at": "2027-10-08 19:00",
+       "place": "pl19_agnes"
+      },
+      {
+       "id": "tp_t19_kilian_2",
+       "at": "2027-10-09 03:20",
+       "place": "pl19_agnes",
+       "note": "Turns off the music"
+      },
+      {
+       "id": "tp_t19_kilian_3",
+       "at": "2027-10-09 10:40",
+       "place": "pl19_quai"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p19_plan",
+     "takenAt": "2027-09-19 15:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An old plan in a frame, at the museum entrance.",
+     "details": "It hangs up high, behind a plant. Someone has moved the plant since.",
+     "style": "document",
+     "lines": [
+      "COVERED DRY DOCK, 1908",
+      "Length: 40 meters",
+      "Width: 5.5 meters",
+      "Filled from: the canal"
+     ],
+     "place": "Barge Museum",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_sabots",
+     "takenAt": "2027-10-09 08:38",
+     "source": "received",
+     "scene": "forest",
+     "caption": "The path along the canal, soft with rain.",
+     "details": "Wide horseshoe prints, dug in deep, all heading the same way: from the mooring to the museum.",
+     "from": "ginou19",
+     "receivedAt": "2027-10-09 08:40",
+     "place": "Towpath",
+     "device": "Ginou's Nokia"
+    },
+    {
+     "id": "p19_karaoke",
+     "takenAt": "2027-10-09 02:11",
+     "source": "received",
+     "scene": "party",
+     "caption": "A living room, a microphone, a sequined scarf.",
+     "details": "Kilian's singing on his knees. The oven clock says 02:11.",
+     "from": "kilian19",
+     "receivedAt": "2027-10-09 02:14",
+     "place": "Agnès's place",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p19_cure",
+     "takenAt": "2027-10-08 21:20",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "A woman in a bathrobe, covered in mud up to her chin.",
+     "details": "On the wall: \"Lights out at 22:00. Doors locked until 7:00.\"",
+     "from": "huguette19",
+     "receivedAt": "2027-10-08 21:30",
+     "place": "Vichy",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p19_peage",
+     "takenAt": "2027-10-09 08:15",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "Two toll receipts on a steering wheel.",
+     "details": "The truck is carrying a crane. And a little pine-tree air freshener.",
+     "from": "marcelline19",
+     "receivedAt": "2027-10-09 08:20",
+     "style": "document",
+     "lines": [
+      "Entry Lille: 21:40",
+      "Exit Chalon: 04:25",
+      "Heavy vehicle, 5 axles"
+     ],
+     "device": "Galaxy A14"
+    },
+    {
+     "id": "p19_chat",
+     "takenAt": "2027-10-09 08:55",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A big gray cat on a mailbox.",
+     "details": "There's wet blue paint on the tip of his tail.",
+     "place": "Gustine's mooring",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_gustine",
+     "takenAt": "2027-08-15 10:00",
+     "source": "camera",
+     "scene": "boat",
+     "caption": "The Belle Gustine in the sun.",
+     "details": "Green and red, thirty-eight and a half meters, with a rose bush on the roof.",
+     "place": "Gustine's mooring",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_corde",
+     "takenAt": "2027-10-09 08:32",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "A rope coiled in a figure eight, on the empty quay.",
+     "details": "It's a bargeman's knot. Someone took their time.",
+     "place": "Gustine's mooring",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_devis",
+     "takenAt": "2027-09-15 11:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A repair estimate.",
+     "details": "Octave has put his cup down on it. Often.",
+     "style": "document",
+     "lines": [
+      "New hull plates: €48,000",
+      "Time: 5 months",
+      "Octave's pension: €1,100 (in pencil)"
+     ],
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_pompon",
+     "takenAt": "2027-09-19 16:00",
+     "source": "camera",
+     "scene": "park",
+     "caption": "A huge draft horse wearing a ribbon.",
+     "details": "A sign: \"Pompon can pull 200 tons on water. Slowly.\"",
+     "place": "Barge Museum",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_enfance",
+     "takenAt": "2027-04-11 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An old photo, lying on a table.",
+     "details": "Two boys on the roof of a barge, in 1959.",
+     "style": "document",
+     "lines": [
+      "On the back:",
+      "Octave and Edmond",
+      "\"Captain and captain\""
+     ],
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_courgettes",
+     "takenAt": "2027-10-02 12:00",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "A wheelbarrow full of zucchini.",
+     "details": "There's also a little sign: \"Please.\"",
+     "place": "Lock 13",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_boite",
+     "takenAt": "2027-05-02 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A hand-painted mailbox.",
+     "details": "The mail carrier has added a little boat.",
+     "style": "document",
+     "lines": [
+      "O. RENARD and LOCK (the cat)",
+      "No ads",
+      "No rain"
+     ],
+     "place": "Gustine's mooring",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_programme",
+     "takenAt": "2027-10-04 10:05",
+     "source": "received",
+     "scene": "document",
+     "caption": "The canal festival program.",
+     "details": "One line has been crossed out in pen.",
+     "from": "mairie19",
+     "receivedAt": "2027-10-04 10:06",
+     "style": "document",
+     "lines": [
+      "Saturday: dance",
+      "Sunday 15:00: Pompon",
+      "Monday: clean-up"
+     ],
+     "device": "Town Hall"
+    },
+    {
+     "id": "p19_gateau",
+     "takenAt": "2027-10-08 20:40",
+     "source": "camera",
+     "scene": "party",
+     "caption": "A boat-shaped cake.",
+     "details": "Fifty candles. Three people are blowing.",
+     "place": "Agnès's place",
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_meteo",
+     "takenAt": "2027-10-08 18:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the weather.",
+     "details": "Agnès taught him how to take screenshots. He takes a lot of them.",
+     "style": "screenshot",
+     "lines": [
+      "DIGOIN",
+      "Rain until midnight",
+      "Overnight: fog on the water",
+      "4 °C"
+     ],
+     "device": "Senior Clap 4"
+    },
+    {
+     "id": "p19_mots",
+     "takenAt": "2027-09-30 21:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A page from a notebook.",
+     "details": "The word \"tomorrow\" is crossed out four times.",
+     "style": "document",
+     "lines": [
+      "Things to take off before the 15th:",
+      "The rose bush",
+      "The photos",
+      "Mom's bed"
+     ],
+     "device": "Senior Clap 4"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal19_agnes",
+     "start": "2027-10-08 19:30",
+     "title": "Agnès turns 50",
+     "location": "Agnès's place",
+     "notes": "Sleep there. Bring my cup"
+    },
+    {
+     "id": "cal19_fete",
+     "start": "2027-10-10 15:00",
+     "title": "Canal festival",
+     "location": "Barge Museum"
+    },
+    {
+     "id": "cal19_camion",
+     "start": "2027-10-15 08:00",
+     "title": "The truck",
+     "location": "Gustine's mooring",
+     "notes": "Don't watch"
+    },
+    {
+     "id": "cal19_visite",
+     "start": "2027-10-20 14:00",
+     "title": "See an apartment on the 3rd floor",
+     "notes": "Agnès is coming. No view of the water"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n19_cale",
+     "title": "Dad used to say",
+     "createdAt": "2027-09-20 09:00",
+     "modifiedAt": "2027-09-20 09:12",
+     "body": "\"When they fill the covered dock, the canal drops by a hand.\"\nNine centimeters. I measured it once, as a boy."
+    },
+    {
+     "id": "n19_gustine",
+     "title": "Gustine",
+     "createdAt": "2027-09-29 02:10",
+     "modifiedAt": "2027-10-07 23:40",
+     "body": "Born in 1931. Me in 1951, in the cabin.\nOn the 15th they cut her up.\nI'll have to live in something that doesn't float."
+    },
+    {
+     "id": "n19_chat",
+     "title": "Lock, the cat",
+     "createdAt": "2027-01-05 10:00",
+     "modifiedAt": "2027-06-12 18:00",
+     "body": "He sleeps on the engine.\nHe hates water. He chose badly."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml19_dechirer",
+     "folder": "inbox",
+     "fromName": "Edmond Pradelle",
+     "fromAddress": "musee@batellerie-digoin.fr",
+     "to": "octave.belle.gustine@mailo.fr",
+     "at": "2027-10-03 23:48",
+     "subject": "Not her",
+     "body": "Octave,\n\nI've asked the region for money, and the county, and the town. They all say: in the spring. In the spring she'll be in pieces.\n\nIf nobody saves her before the 15th, I'll do it myself."
+    },
+    {
+     "id": "ml19_hotel",
+     "folder": "inbox",
+     "fromName": "Waves & Company",
+     "fromAddress": "projets@flots-compagnie.fr",
+     "to": "octave.belle.gustine@mailo.fr",
+     "at": "2027-09-22 10:00",
+     "subject": "Floating hotel",
+     "body": "Dear Sir,\n\nYour grandson told us about your boat. We're offering €15,000, and a plaque with your name on it in the bathroom."
+    },
+    {
+     "id": "ml19_gendarmes",
+     "folder": "inbox",
+     "fromName": "Digoin Gendarmerie",
+     "fromAddress": "digoin@gendarmerie.example",
+     "to": "octave.belle.gustine@mailo.fr",
+     "at": "2027-10-09 10:40",
+     "subject": "Your report",
+     "body": "Dear Sir,\n\nThe drone flew over all 4 kilometers of the reach. No boat that size out in the open."
+    },
+    {
+     "id": "ml19_out",
+     "folder": "sent",
+     "fromName": "Octave Renard",
+     "fromAddress": "octave.belle.gustine@mailo.fr",
+     "to": "projets@flots-compagnie.fr",
+     "at": "2027-09-22 18:00",
+     "subject": "Re: Floating hotel",
+     "body": "No."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b19_01",
+     "at": "2027-09-15 20:00",
+     "kind": "search",
+     "text": "repair barge hull yourself at 76"
+    },
+    {
+     "id": "b19_02",
+     "at": "2027-09-30 22:00",
+     "kind": "search",
+     "text": "can a rose bush live on the 3rd floor"
+    },
+    {
+     "id": "b19_03",
+     "at": "2027-10-06 21:00",
+     "kind": "search",
+     "text": "easy karaoke song deep voice"
+    },
+    {
+     "id": "b19_04",
+     "at": "2027-10-09 08:45",
+     "kind": "search",
+     "text": "barge stolen what to do"
+    },
+    {
+     "id": "b19_05",
+     "at": "2027-10-09 08:46",
+     "kind": "search",
+     "text": "do people really steal barges"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv19_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ginou",
+     "body": "The cat's sneezing. He smells of paint.",
+     "level": "normal",
+     "conversation": "c19_ginou",
+     "message": {
+      "id": "m_lv19_1",
+      "from": "ginou19",
+      "at": "2027-10-09 11:15",
+      "text": "The cat's sneezing. He smells of paint."
+     },
+     "opens": "message:m_lv19_1"
+    },
+    {
+     "id": "lv19_2",
+     "afterSeconds": 120,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Marcelline Durieux",
+     "level": "normal",
+     "call": {
+      "id": "k_lv19_2",
+      "contact": "marcelline19",
+      "direction": "missed",
+      "at": "2027-10-09 11:17",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv19_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv19_3",
+     "afterSeconds": 200,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Huguette",
+     "body": "",
+     "level": "normal",
+     "conversation": "c19_huguette",
+     "from": "huguette19",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv19_4",
+     "afterSeconds": 270,
+     "kind": "message",
+     "app": "messages",
+     "title": "Kilian",
+     "body": "Grandpa I rode the whole path on my bike. There's nothing. You can't just hide 38 meters under a tarp",
+     "level": "urgent",
+     "conversation": "c19_kilian",
+     "message": {
+      "id": "m_lv19_4",
+      "from": "kilian19",
+      "at": "2027-10-09 11:19",
+      "text": "Grandpa I rode the whole path on my bike. There's nothing. You can't just hide 38 meters under a tarp"
+     },
+     "opens": "message:m_lv19_4"
+    },
+    {
+     "id": "lv19_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Agnès Renard",
+     "body": "He asked if she was cold. He talks about a boat the way he talks about Mom.",
+     "level": "normal",
+     "conversation": "c19_agnes",
+     "message": {
+      "id": "m_lv19_5",
+      "from": "agnes19",
+      "at": "2027-10-09 11:21",
+      "text": "He asked if she was cold. He talks about a boat the way he talks about Mom."
+     },
+     "opens": "message:m_lv19_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_kilian",
+   "contact": "kilian19",
+   "role": "Octave's grandson",
+   "age": 22,
+   "address": "Digoin",
+   "statement": "\"OK, I brought up the insurance, that was lame. But I sang until three. Ask the neighbors, they're angry.\"",
+   "verdict": "Kilian Renard has bad ideas and a good voice. At 2:11, he was singing on his knees.",
+   "alibi": "The oven clock, at 2:11.",
+   "alibiEvidence": "e19_kilian",
+   "trap": "\"If Gustine disappeared, the insurance would give you 60,000.\""
+  },
+  {
+   "id": "s_huguette",
+   "contact": "huguette19",
+   "role": "Octave's ex-wife",
+   "age": 74,
+   "address": "Paray-le-Monial",
+   "statement": "\"I was in mud. Literally. And if I'd wanted to sink that barge, I'd have done it in 1988.\"",
+   "verdict": "Huguette hates the Belle Gustine. She repaints her every summer. She was locked in at a spa in Vichy, for her rheumatism.",
+   "alibi": "Doors locked from 22:00 to 7:00, a hundred kilometers away.",
+   "alibiEvidence": "e19_huguette",
+   "trap": "\"One day I'll sink her. With my own hands.\""
+  },
+  {
+   "id": "s_marcelline",
+   "contact": "marcelline19",
+   "role": "Scrap dealer",
+   "age": 55,
+   "address": "Chalon",
+   "statement": "\"I said I'd come early, to apply some pressure. That night I was bringing my crane back from Lille. At eighty an hour.\"",
+   "verdict": "Marcelline Durieux wanted the steel. She was on the highway, with a twenty-ton crane behind her.",
+   "alibi": "Two toll receipts, from 21:40 to 4:25.",
+   "alibiEvidence": "e19_marcelline",
+   "trap": "\"I might come and get her early.\""
+  },
+  {
+   "id": "s_edmond",
+   "contact": "edmond19",
+   "role": "Museum president",
+   "age": 76,
+   "address": "Digoin",
+   "statement": "\"A barge thief, here? I checked our dry dock, just to be thorough. It's thirty meters long. Your boat's thirty-eight. Do the math.\"",
+   "verdict": "Edmond Pradelle pulled the Belle Gustine with a horse, through the fog, to his museum's dry dock. He'd already drained the dock, to mend the hull before she could be cut up."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e19_ecluses",
+   "title": "Closed at both ends",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "message:m19_ecluses"
+   ],
+   "meaning": "No boat went through the locks. The barge is still somewhere in those four kilometers."
+  },
+  {
+   "id": "e19_niveau",
+   "title": "Nine centimeters lower",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "message:m19_niveau"
+   ],
+   "meaning": "At two in the morning, the canal drops. Someone's filling something very big."
+  },
+  {
+   "id": "e19_plan",
+   "title": "Forty meters, not thirty",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "photoInfo:p19_plan"
+   ],
+   "meaning": "The museum's dry dock is forty meters long. Its president lied by ten meters."
+  },
+  {
+   "id": "e19_sabots",
+   "title": "Horseshoes in the mud",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "photoInfo:p19_sabots"
+   ],
+   "meaning": "No engine: a draft horse, from the mooring to the museum."
+  },
+  {
+   "id": "e19_dechirer",
+   "title": "\"I'll do it myself\"",
+   "importance": "key",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "mail:ml19_dechirer"
+   ],
+   "meaning": "He'd promised to save her before the 15th."
+  },
+  {
+   "id": "e19_pompon",
+   "title": "A tired horse",
+   "importance": "supporting",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "message:m19_fete"
+   ],
+   "meaning": "Pompon was supposed to walk on Sunday. He's already been working overnight."
+  },
+  {
+   "id": "e19_main",
+   "title": "\"The canal drops by a hand\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_edmond"
+   ],
+   "refs": [
+    "note:n19_cale"
+   ],
+   "meaning": "Octave's father had noticed it: filling the dock takes nine centimeters."
+  },
+  {
+   "id": "e19_kilian",
+   "title": "Karaoke at 2:11",
+   "importance": "supporting",
+   "suspects": [
+    "s_kilian"
+   ],
+   "refs": [
+    "photo:p19_karaoke",
+    "photoInfo:p19_karaoke",
+    "track:t19_kilian"
+   ],
+   "meaning": "The water was dropping at that very time. He was singing.",
+   "anyOf": true
+  },
+  {
+   "id": "e19_huguette",
+   "title": "Doors locked at 22:00",
+   "importance": "supporting",
+   "suspects": [
+    "s_huguette"
+   ],
+   "refs": [
+    "photo:p19_cure",
+    "photoInfo:p19_cure",
+    "message:m19_cure"
+   ],
+   "meaning": "In Vichy, in mud.",
+   "anyOf": true
+  },
+  {
+   "id": "e19_marcelline",
+   "title": "From Lille to Chalon",
+   "importance": "supporting",
+   "suspects": [
+    "s_marcelline"
+   ],
+   "refs": [
+    "photo:p19_peage",
+    "photoInfo:p19_peage",
+    "message:m19_peage"
+   ],
+   "meaning": "Seven hours on the road with a crane.",
+   "anyOf": true
+  },
+  {
+   "id": "f19_kilian",
+   "title": "\"The insurance would give you 60,000\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_kilian"
+   ],
+   "refs": [
+    "message:m19_assurance"
+   ],
+   "meaning": "A dumb idea, from back in September."
+  },
+  {
+   "id": "f19_huguette",
+   "title": "\"With my own hands\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_huguette"
+   ],
+   "refs": [
+    "message:m19_couler"
+   ],
+   "meaning": "With her own hands, she repainted her."
+  },
+  {
+   "id": "f19_marcelline",
+   "title": "\"I work fast\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_marcelline"
+   ],
+   "refs": [
+    "message:m19_avant"
+   ],
+   "meaning": "She wanted to pay less, that's all."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "A barge can't get through a closed lock. So she's still between locks 12 and 13.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "The canal dropped nine centimeters overnight. In Octave's notes, look for what makes the canal drop.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Someone gives a length nobody asked for. An old plan, in the photos, says otherwise.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e19_ecluses",
+  "e19_niveau",
+  "e19_plan",
+  "e19_sabots",
+  "e19_dechirer"
+ ],
+ "solution": {
+  "culprit": "s_edmond",
+  "headline": "Edmond Pradelle hid the barge in the museum's dry dock.",
+  "summary": "She was going to be cut up on the 15th. He pulled her there with a horse, and started mending her. He didn't dare tell his friend.",
+  "reveal": [
+   {
+    "at": "2027-10-03 23:48",
+    "text": "Edmond writes that he'll save her himself",
+    "evidence": "e19_dechirer"
+   },
+   {
+    "at": "2027-10-08 19:00",
+    "text": "The locks close. Octave is at his daughter's",
+    "evidence": "e19_ecluses"
+   },
+   {
+    "at": "2027-10-09 01:30",
+    "text": "Pompon pulls two hundred tons through the fog",
+    "evidence": "e19_sabots"
+   },
+   {
+    "at": "2027-10-09 01:50",
+    "text": "The dock fills up, the canal drops",
+    "evidence": "e19_niveau"
+   },
+   {
+    "at": "2027-10-09 09:20",
+    "text": "He says thirty meters. The plan says forty",
+    "evidence": "e19_plan"
+   }
+  ],
+  "story": [
+   "Octave and Edmond grew up on the same barge roof. When Octave signed her away for scrap, Edmond stopped sleeping.",
+   "On Friday night, he waited until the quay was empty. He harnessed Pompon, the way his grandfather used to. On water, a draft horse can pull two hundred tons. You just can't be in a hurry.",
+   "He coiled the rope, out of politeness. He filled the dock, eased Gustine in, and drained the dock. By five he was already painting the first plate. The cat walked through the paint.",
+   "In the morning, he saw Octave sitting on the quay. He wanted to tell him everything. He asked if he'd eaten.",
+   "Octave dropped the charges. He stayed angry for eleven minutes. Then he picked up a brush."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_kilian",
+   "opening": {
+    "gesture": "He's still got glitter in his hair.",
+    "text": "For the record, the scarf was for Mom. I mean, it was Mom's scarf."
+   },
+   "statements": [
+    {
+     "id": "s_kilian_1",
+     "statement": {
+      "gesture": "He scratches his ear.",
+      "text": "Grandpa's boat? It's sacred. I'd never touch it."
+     },
+     "pieces": [
+      "message:m19_assurance",
+      "mail:ml19_hotel"
+     ],
+     "reaction": {
+      "gesture": "He blushes right up to the glitter.",
+      "text": "The insurance, the hotel, the plaque in the bathroom... I wanted him to have some money. He's been eating zucchini since July. No one should eat that much zucchini."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Sacred."
+     },
+     "unchallenged": {
+      "gesture": "A sequin falls off him.",
+      "text": "He taught me to swim by throwing me in."
+     }
+    },
+    {
+     "id": "s_kilian_2",
+     "statement": {
+      "gesture": "He looks away.",
+      "text": "At two? I was asleep. Like everyone else."
+     },
+     "pieces": [
+      "photo:p19_karaoke",
+      "photoInfo:p19_karaoke",
+      "message:m19_karaoke",
+      "track:t19_kilian"
+     ],
+     "reaction": {
+      "gesture": "He hides his face.",
+      "text": "OK. I was singing. The same song, three times. On my knees. I'd rather have said I was asleep."
+     },
+     "otherwise": {
+      "gesture": "He yawns, to make it look real.",
+      "text": "I was asleep."
+     },
+     "unchallenged": {
+      "gesture": "He hums without meaning to.",
+      "text": "That one gets stuck in your head."
+     }
+    },
+    {
+     "id": "s_kilian_3",
+     "statement": {
+      "gesture": "He puts down his bike helmet.",
+      "text": "I don't know where she is. A submarine, maybe."
+     },
+     "pieces": [
+      "mail:ml19_gendarmes",
+      "message:m19_ginou",
+      "photo:p19_corde",
+      "photoInfo:p19_corde",
+      "message:m19_ecluses"
+     ],
+     "reaction": {
+      "gesture": "He thinks about it, for real.",
+      "text": "The coiled rope... I can't do that. Grandpa can. And people his age. A thief would've cut it. This one tidied it away."
+     },
+     "otherwise": {
+      "gesture": "He makes a sonar noise.",
+      "text": "Beep."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his muddy shoes.",
+      "text": "I did eight kilometers this morning."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He puts his helmet back on.",
+    "text": "Does a lawyer cost more than 60,000? No, never mind."
+   },
+   "closing": {
+    "gesture": "He picks up his sequins one by one.",
+    "text": "Is he still on the quay? I'm going to go sit with him."
+   },
+   "afterwards": {
+    "full": "Kilian Renard told everything. He sands the hull on Saturdays. While singing.",
+    "partial": "Kilian Renard talked about the karaoke. He kept the hotel business to himself.",
+    "silent": "Kilian Renard said nothing. He left a sequin on the chair."
+   }
+  },
+  {
+   "suspect": "s_huguette",
+   "opening": {
+    "gesture": "She still has a little mud behind her ear.",
+    "text": "They dragged me out of my bath for a barge. Again. My whole life, I've been dragged out of my bath for that barge."
+   },
+   "statements": [
+    {
+     "id": "s_huguette_1",
+     "statement": {
+      "gesture": "She folds her towel.",
+      "text": "I never had anything against that boat."
+     },
+     "pieces": [
+      "message:m19_couler",
+      "photo:p19_gustine",
+      "photoInfo:p19_gustine"
+     ],
+     "reaction": {
+      "gesture": "She puts down the towel.",
+      "text": "Every Christmas I promised Octave I'd sink her. And every summer I repaint her, because he picks hideous greens."
+     },
+     "otherwise": {
+      "gesture": "She unfolds it.",
+      "text": "Nothing against it."
+     },
+     "unchallenged": {
+      "gesture": "She rubs her ear.",
+      "text": "The rose bush was my idea."
+     }
+    },
+    {
+     "id": "s_huguette_2",
+     "statement": {
+      "gesture": "She lifts her chin.",
+      "text": "On Friday night, I went out dancing. I've still got my legs."
+     },
+     "pieces": [
+      "photo:p19_cure",
+      "photoInfo:p19_cure",
+      "message:m19_cure"
+     ],
+     "reaction": {
+      "gesture": "She bursts out laughing.",
+      "text": "Dancing! They lock the doors at ten. I was wrapped up like a fish. I say \"dancing\" so people will tell Octave I go dancing."
+     },
+     "otherwise": {
+      "gesture": "She taps her foot, gently.",
+      "text": "A waltz."
+     },
+     "unchallenged": {
+      "gesture": "She rubs her knee.",
+      "text": "The mud works, believe it or not."
+     }
+    },
+    {
+     "id": "s_huguette_3",
+     "statement": {
+      "gesture": "She shrugs.",
+      "text": "Who'd want an old hull? Nobody. She's done for, everyone knows it."
+     },
+     "pieces": [
+      "photo:p19_corde",
+      "photoInfo:p19_corde",
+      "photo:p19_enfance",
+      "photoInfo:p19_enfance",
+      "message:m19_pas_elle",
+      "calendar:cal19_camion"
+     ],
+     "reaction": {
+      "gesture": "She looks at the photo for a long time.",
+      "text": "There were two of them on that roof. I was always the third. One of them signed, and the other can't sleep. I won't say any more than that."
+     },
+     "otherwise": {
+      "gesture": "She repeats, more quietly.",
+      "text": "Everyone knows it."
+     },
+     "unchallenged": {
+      "gesture": "She looks for her purse.",
+      "text": "You get attached to scrap metal. It's silly."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up slowly.",
+    "text": "My lawyer's the one from my divorce. He'll be thrilled."
+   },
+   "closing": {
+    "gesture": "She turns around.",
+    "text": "Does he have his cup, at least? He won't drink from any other."
+   },
+   "afterwards": {
+    "full": "Huguette told everything. She came to choose the new green. She stayed for coffee.",
+    "partial": "Huguette talked about the mud. When asked about the two boys on the roof, she smiled and didn't answer.",
+    "silent": "Huguette said nothing. She left a can of green paint outside the door."
+   }
+  },
+  {
+   "suspect": "s_marcelline",
+   "opening": {
+    "gesture": "She puts a pair of black gloves on the table.",
+    "text": "Nine thousand euros is a friend's price. People call me a vulture. Vultures don't pay."
+   },
+   "statements": [
+    {
+     "id": "s_marcelline_1",
+     "statement": {
+      "gesture": "She crosses her arms.",
+      "text": "The 15th is the 15th. I'm never early."
+     },
+     "pieces": [
+      "message:m19_avant"
+     ],
+     "reaction": {
+      "gesture": "She uncrosses one arm.",
+      "text": "I wrote \"early,\" yes. Steel was falling. I wanted him to come down to eight thousand. It's ugly, he's seventy-six. I realized that afterward."
+     },
+     "otherwise": {
+      "gesture": "She crosses them again.",
+      "text": "Never."
+     },
+     "unchallenged": {
+      "gesture": "She blows on her gloves.",
+      "text": "A boat's just kilos. You have to tell yourself that."
+     }
+    },
+    {
+     "id": "s_marcelline_2",
+     "statement": {
+      "gesture": "She checks the time.",
+      "text": "Last night I was around here. In the area. Hanging about."
+     },
+     "pieces": [
+      "photo:p19_peage",
+      "photoInfo:p19_peage",
+      "message:m19_peage"
+     ],
+     "reaction": {
+      "gesture": "She stretches.",
+      "text": "Fine, I was on the highway, with the crane. I said \"in the area\" because I'm not allowed to drive seven hours straight. You're not going to report me?"
+     },
+     "otherwise": {
+      "gesture": "She pats her gloves.",
+      "text": "Hanging about."
+     },
+     "unchallenged": {
+      "gesture": "She yawns.",
+      "text": "There's a little pine tree in my cab. It smells of vanilla."
+     }
+    },
+    {
+     "id": "s_marcelline_3",
+     "statement": {
+      "gesture": "She shrugs.",
+      "text": "Someone sank her. They'll find rust in the spring."
+     },
+     "pieces": [
+      "photo:p19_plan",
+      "photoInfo:p19_plan",
+      "message:m19_trente",
+      "mail:ml19_gendarmes",
+      "photo:p19_devis",
+      "photoInfo:p19_devis"
+     ],
+     "reaction": {
+      "gesture": "She picks up the photo of the plan.",
+      "text": "Thirty meters? I took a boat out of that dock in 2009. Thirty-nine meters. There was room for the buoy. Who told you thirty?"
+     },
+     "otherwise": {
+      "gesture": "She puts one glove back on.",
+      "text": "Rust."
+     },
+     "unchallenged": {
+      "gesture": "She does sums in her head.",
+      "text": "Nine thousand gone."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She puts her gloves back on.",
+    "text": "I want a lawyer. Paid by the kilo."
+   },
+   "closing": {
+    "gesture": "She stops.",
+    "text": "If you find her... say my truck's broken down. On the 15th. And the 16th."
+   },
+   "afterwards": {
+    "full": "Marcelline Durieux told everything. She donated four new steel plates. \"Offcuts,\" she said. They were made to measure.",
+    "partial": "Marcelline Durieux talked about the highway. As for the dry dock, she said to ask the museum.",
+    "silent": "Marcelline Durieux said nothing. She forgot a glove."
+   }
+  },
+  {
+   "suspect": "s_edmond",
+   "opening": {
+    "gesture": "He's holding his hands behind his back.",
+    "text": "My poor Octave. I took him a sweater. Do you have a lead? A gang, maybe. A barge gang."
+   },
+   "statements": [
+    {
+     "id": "s_edmond_1",
+     "statement": {
+      "gesture": "He smiles politely.",
+      "text": "Our dry dock? Thirty meters. I know it, I spend my days in there. Thirty."
+     },
+     "pieces": [
+      "photo:p19_plan",
+      "photoInfo:p19_plan",
+      "message:m19_trente"
+     ],
+     "reaction": {
+      "gesture": "His hands come around to the front. They're blue.",
+      "text": "Did I say thirty? It's the plan... We'd put a plant in front of it. Forty, fine. But it's full of paint cans. Paint, that's all."
+     },
+     "otherwise": {
+      "gesture": "He puts his hands back behind him.",
+      "text": "Thirty."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the canal through the window.",
+      "text": "The water's low this morning."
+     }
+    },
+    {
+     "id": "s_edmond_2",
+     "statement": {
+      "gesture": "He laughs a little.",
+      "text": "Nobody heard an engine? Then it's a ghost."
+     },
+     "pieces": [
+      "photo:p19_sabots",
+      "photoInfo:p19_sabots",
+      "message:m19_fete",
+      "photo:p19_pompon",
+      "photoInfo:p19_pompon",
+      "message:m19_ginou"
+     ],
+     "reaction": {
+      "gesture": "His laugh turns into a cough.",
+      "text": "Pompon's asleep on his feet, poor thing. He pulled like it was 1920. An hour and a half for eight hundred meters. I held the lamp for him. He didn't complain once."
+     },
+     "otherwise": {
+      "gesture": "He goes \"boo,\" very quietly.",
+      "text": "A ghost."
+     },
+     "unchallenged": {
+      "gesture": "He brushes off his pants.",
+      "text": "Horsehair, yes. It's practically a horse museum."
+     }
+    },
+    {
+     "id": "s_edmond_3",
+     "statement": {
+      "gesture": "He lowers his voice.",
+      "text": "Maybe it's better this way. She won't be cut up. That's all I can see."
+     },
+     "pieces": [
+      "mail:ml19_dechirer",
+      "message:m19_pas_elle",
+      "message:m19_niveau",
+      "photo:p19_enfance",
+      "photoInfo:p19_enfance",
+      "photo:p19_chat",
+      "photoInfo:p19_chat"
+     ],
+     "reaction": {
+      "gesture": "He finally sits down.",
+      "text": "Captain and captain. We wrote it on the back. I've already replaced two plates tonight. There are forty more to go. I'm seventy-six. I hadn't worked out what came next. I just wanted her to make it past the 15th."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "It's better this way."
+     },
+     "unchallenged": {
+      "gesture": "He wipes away a tear with a blue finger.",
+      "text": "It's the paint. It stings."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He straightens up.",
+    "text": "A lawyer, yes. And a vet for Pompon."
+   },
+   "closing": {
+    "gesture": "He leaves a blue smear on the door handle.",
+    "text": "Has he eaten, at least? He never answered me."
+   },
+   "afterwards": {
+    "full": "After the verdict, Edmond opened the shed himself. Octave walked in. Neither of them said a word for eleven minutes.",
+    "partial": "After the verdict, he admitted to the horse, but not the reason. Octave said: \"I know the reason.\"",
+    "silent": "He said nothing. He held out the key to the shed. It was blue."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Octave Renard",
+    "text": "I was furious for eleven minutes. Then I saw he'd picked the wrong blue. We're starting over tomorrow."
+   },
+   {
+    "kind": "press",
+    "from": "The Canal Journal",
+    "title": "The Belle Gustine will be saved",
+    "text": "Scrap dealer, grandson, ex-wife: everyone's sanding. The horse is supervising."
+   },
+   {
+    "kind": "message",
+    "from": "Agnès Renard",
+    "text": "He canceled the apartment viewing. He said the rose bush didn't like the elevator."
+   },
+   {
+    "kind": "message",
+    "from": "Ginou",
+    "text": "I brought zucchini for the whole crew. They said thank you very quickly."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "The Canal Journal",
+    "title": "Barge stolen by a horse",
+    "text": "The horse has not been charged."
+   },
+   {
+    "kind": "message",
+    "from": "Octave Renard",
+    "text": "She's high and dry. So am I. I'm sleeping aboard anyway."
+   },
+   {
+    "kind": "message",
+    "from": "Town Hall",
+    "text": "Maybe spring is now. We've found €20,000. Don't tell anyone."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "The Canal Journal",
+    "title": "One arrest, zero barges",
+    "text": "\"Thirty-eight meters doesn't fit in a pocket,\" says a fisherman."
+   },
+   {
+    "kind": "message",
+    "from": "Agnès Renard",
+    "text": "Dad says no. He looks at the water and says no."
+   },
+   {
+    "kind": "message",
+    "from": "Canal Info",
+    "text": "Reminder: the water in reach 12–13 is still nine centimeters too low."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Digoin Gendarmerie",
+    "text": "The locks are reopening to traffic. If she's still here, she won't be tomorrow."
+   },
+   {
+    "kind": "message",
+    "from": "Octave Renard",
+    "text": "I'll stay on the quay a while. You never know."
+   },
+   {
+    "kind": "press",
+    "from": "The Canal Journal",
+    "title": "Canal festival: dancing without the horse",
+    "text": "He was asleep. Nobody could say why."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_019_ok",
+   "text": "It's Lacaze. I've seen the barge. I've seen the horse. The owner's dropping the charges, and he handed me a brush. I painted. Badly."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_019_ko",
+   "text": "It's Lacaze. No luck. A closed bathtub with a boat in it. The water dropped overnight. Find the plug."
+  }
+ }
+}

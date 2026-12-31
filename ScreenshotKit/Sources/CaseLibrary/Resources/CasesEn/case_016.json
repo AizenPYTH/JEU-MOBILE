@@ -162,7 +162,7 @@
     },
     {
      "id": "ginette16",
-     "name": "Ginette Cloutier",
+     "name": "Ginette Bisson",
      "phone": "+1 514 555 0177",
      "relation": "My big sister",
      "avatarHue": 0.92,
@@ -873,7 +873,7 @@
       "MARQUETTE PHARMACY — January 15, 19:44",
       "Migraine tablets — 14.99",
       "Ginger cookies — 3.49",
-      "Loyalty card: G. CLOUTIER"
+      "Loyalty card: G. BISSON"
      ],
      "place": "Mireille and Normand's place",
      "device": "iPhone 14"
@@ -1175,7 +1175,7 @@
      "fromAddress": "avis@permis-quebec.ca",
      "to": "mireille.cloutier@ecole-desormeaux.ca",
      "at": "2026-11-24 09:00",
-     "subject": "Notice for Ms. Ginette Cloutier",
+     "subject": "Notice for Ms. Ginette Bisson",
      "body": "Dear Madam,\n\nFollowing your eye exam, your driver's license is suspended as of November 24.\n\nYou must no longer drive, even short distances, even in daylight."
     },
     {
@@ -1281,7 +1281,7 @@
      "kind": "call",
      "app": "phone",
      "title": "Missed call",
-     "body": "Ginette Cloutier",
+     "body": "Ginette Bisson",
      "level": "normal",
      "call": {
       "id": "k_lv16_2",
@@ -1380,7 +1380,7 @@
    "age": 64,
    "address": "Rosemont",
    "statement": "\"I haven't touched a steering wheel since the fall. I closed the coat check around a quarter past seven and took the bus. I didn't see a thing, with all that snow.\"",
-   "verdict": "Ginette Cloutier went to get her sister's pills, without a license, in the storm. She didn't see Théodore. And she let her sister take the blame."
+   "verdict": "Ginette Bisson went to get her sister's pills, without a license, in the storm. She didn't see Théodore. And she let her sister take the blame."
   }
  ],
  "evidence": [
@@ -1419,7 +1419,7 @@
    "refs": [
     "photoInfo:p16_sac"
    ],
-   "meaning": "19:44, Marquette Pharmacy. Loyalty card: G. Cloutier. Eight minutes before the impact."
+   "meaning": "19:44, Marquette Pharmacy. Loyalty card: G. Bisson. Eight minutes before the impact."
   },
   {
    "id": "e16_permis",
@@ -1587,7 +1587,7 @@
  ],
  "solution": {
   "culprit": "s_ginette",
-  "headline": "Ginette Cloutier was driving. For her sister.",
+  "headline": "Ginette Bisson was driving. For her sister.",
   "summary": "She was fetching pills for her. She didn't see Théodore. Then she saw the police take Mireille away, and she kept quiet.",
   "reveal": [
    {
@@ -1723,7 +1723,7 @@
     "text": "I want a lawyer for my wife. The best one. For me, get the second best."
    },
    "closing": {
-    "gesture": "He stands up.",
+    "gesture": "He gets up.",
     "text": "Tell Mireille I salted Théo's steps."
    },
    "afterwards": {
@@ -1915,7 +1915,7 @@
     }
    ],
    "lawyer": {
-    "gesture": "He stands up.",
+    "gesture": "He gets up.",
     "text": "I fixed a lawyer's old clunker last year. He owes me a pie."
    },
    "closing": {
