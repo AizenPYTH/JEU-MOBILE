@@ -1,0 +1,7 @@
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/AppStoreScreensTests.swift:88: error: -[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens] : XCTAssertTrue failed - Missing: app.messages
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/AppStoreScreensTests.swift:89: error: -[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens] : XCTAssertTrue failed - Hors écran : app.messages
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/AppStoreScreensTests.swift:91: error: -[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"app.messages" IN identifiers'`, given input App element pid: 16951
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens]' failed (470.899 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testEveryScreen]' passed (602.285 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testNewScreens]' passed (350.036 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testOtherScreens]' passed (327.786 seconds).
