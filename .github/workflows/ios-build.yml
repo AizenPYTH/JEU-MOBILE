@@ -213,7 +213,7 @@ jobs:
           every = ["testEveryScreen", "testOtherScreens"]
           lines = [
               dict(name="appstore", runner="macos-26", ios="", types="iPhone 17 Pro Max|iPhone 16 Pro Max",
-                   tests=["testAppStoreScreens", "testAppStoreScreensEnglish", "testNewScreens"] + every),
+                   tests=["testAppStoreScreens", "testAppStoreScreensEnglish", "testStoreExtras", "testNewScreens"] + every),
               dict(name="small", runner="macos-26", ios="", types="iPhone SE (3rd generation)",
                    tests=["testLargeText", "testNewScreensLargeText", "testEveryScreenLargeText"] + every),
               # 375 × 812: the size of the iPhone X, XS, 11 Pro, 12 mini and 13 mini.

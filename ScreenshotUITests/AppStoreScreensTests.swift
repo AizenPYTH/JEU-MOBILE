@@ -213,6 +213,35 @@ final class AppStoreScreensTests: XCTestCase {
         tour()
     }
 
+    /// The pictures of the store's page that the 2.0 adds: a player in the middle of a career, no solution in sight.
+    private func storeExtras() {
+        app.launchArguments += ["-UITestSolved", "case_001,case_002,case_003,case_004,case_005,case_006", "-UITestSearches", "7", "-UITestDay", "7"]
+        app.launch()
+        see("home.duty", 25)
+        snap("S1-bureau")
+        tap("mode.search")
+        see("search.start")
+        tap("search.start")
+        see("search.name")
+        sleep(1)
+        snap("S2-disparus")
+        tap("search.back")
+        tap("tab.investigator")
+        see("profile.view")
+        snap("S3-enqueteur")
+        app.swipeUp(velocity: .slow)
+        sleep(1)
+        snap("S4-distinctions")
+        app.terminate()
+    }
+
+    func testStoreExtras() {
+        storeExtras()
+        prefix = "EN-"
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-UITestReset", "YES", "-UITestFirstLaunch", "skip", "-UITestReminders", "NO"]
+        storeExtras()
+    }
+
     /// Same tour with the largest usual text size: nothing out of reach.
     func testLargeText() {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM", "-UITestDuration", "1800"]
