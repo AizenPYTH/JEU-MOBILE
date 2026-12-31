@@ -451,6 +451,7 @@ struct BureauView: View {
                 .opacity(appeared ? 1 : 0)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .padding(.top, 1) // one point off the safe area: the page stops under the clock instead of passing behind it
             DeskTabBar(selected: .bureau, onSelect: onTab)
         }
         .background(DeskBackdrop())
@@ -1131,8 +1132,8 @@ private struct AlibiFolder: View {
                         .padding(.top, 10)
                 }
                 evidence(file)
-                    .padding(.top, 20)
-                Spacer(minLength: 24)
+                    .padding(.top, 14)
+                Spacer(minLength: 18)
                 Group {
                     if file.id == inProgressID {
                         Button(L10n.t("desk.resume"), action: onResume)
@@ -1152,7 +1153,7 @@ private struct AlibiFolder: View {
                 EmptyPage(title: L10n.t("archives.empty"), tip: L10n.t("alibi.pitch"), onPaper: true)
             }
         }
-        .frame(minHeight: next == nil ? 0 : 380, alignment: .top)
+        .frame(minHeight: next == nil ? 0 : 340, alignment: .top)
         .folderBody(Trace.Colors.stubAlibi)
     }
 
@@ -1334,6 +1335,7 @@ struct ArchivesView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 32)
             }
+            .padding(.top, 1)
             DeskTabBar(selected: .archives, onSelect: onTab)
         }
         .background(DeskBackdrop())
@@ -1500,6 +1502,7 @@ struct InvestigatorView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 32)
             }
+            .padding(.top, 1)
             DeskTabBar(selected: .investigator, onSelect: onTab)
         }
         .background(DeskBackdrop())

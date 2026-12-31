@@ -231,6 +231,7 @@ struct ActivityList: View {
     private func detail(_ event: CareerEvent) -> String {
         let result = L10n.t(event.success ? "activity.success" : "activity.failure")
         guard let mark = event.mark else { return result }
+        if event.mode == .search, mark <= 0 { return result }
         if event.mode == .search { return result + " · " + String(repeating: "★", count: max(0, mark)) }
         return result + " · \(mark)/100"
     }

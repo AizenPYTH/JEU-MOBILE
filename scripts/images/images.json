@@ -43,7 +43,8 @@
       "alibi_008": "This picture comes from the phone of a paramedic of 38 in Brest, Brittany.",
       "alibi_009": "This picture comes from the phone of a man of 44 in Saint-Malo, Brittany, September.",
       "alibi_010": "This picture comes from the phone of a mail carrier of 36 in Dijon."
-    }
+    },
+    "style_search": "An ordinary, unretouched phone photo of a fictional person, the everyday family picture printed on a missing-person notice: fully dressed, head and shoulders, the whole head in the frame, calm daylight, France. Real skin and small asymmetries, no beauty retouching, no studio look, no colour grading."
   },
   "images": [
     {
@@ -4081,6 +4082,222 @@
       "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of a man of 36 with a plain bicycle helmet, smiling, his left forearm raised with a wristwatch.",
       "take": 1,
       "ref": "portrait_me"
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s101",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A girl of 9 with a brown bob and a gap between her front teeth, big curious smile, navy raincoat. In front of a school wall.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s102",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A slim man of 81 with a dark beret, white moustache, twinkling eyes, beige zip cardigan and checked shirt. On a town square bench.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s103",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A student of 16 with long curly black hair, thin round glasses, shy smile, denim jacket. In a street with plane trees.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s104",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A man of 34 with a short black beard, shaved sides, warm laughing eyes, dark green work jacket. In front of a garage door.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s105",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A nun of 72 with short white hair under a simple grey veil, lively blue eyes, amused smile, grey coat. In front of a stone wall.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s106",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A boy of 12 with freckles, short light brown hair, stubborn half-smile, red cap and sports jacket. By a tram stop.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s201",
+      "kind": "search",
+      "format": "id",
+      "prompt": "An Italian woman of 27 with long dark wavy hair, big gold hoop earrings, bright smile, light travel jacket and a scarf. In an old town street.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s202",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A man of 58 with grey hair, deep rings under kind eyes, day-old stubble, open-necked blue shirt. In a car park, evening light.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s203",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A young man of 19 with short dreadlocks, a paint stain on his cheek, wide smile, hooded sweatshirt. In front of a grey concrete wall.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s204",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A woman of 46 with wind-tanned skin, blond ponytail, orange woolly hat, confident smile, hiking fleece. In front of misty mountains.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s205",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A theatre actor of 63 with a mane of silver hair, strong nose, proud melancholy look, red scarf and black coat. In a street.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s206",
+      "kind": "search",
+      "format": "id",
+      "prompt": "Two eight-year-old twins side by side, a girl and a boy with the same light brown hair and the same mischievous grin, striped jumpers. In a garden.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s301",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A lawyer of 39 with straight chestnut hair cut at the shoulders, serious grey eyes, slight smile, navy blazer. In front of an office building.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s302",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A factory worker of 51, broad face, thinning dark hair, grey stubble, calm sad eyes, blue work jacket. In front of a brick wall.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s303",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A young woman of 24 with a messy bun of red hair, round cheeks, nervous smile, mustard cardigan. In a street in the morning.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s304",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A rock guitarist of 31 with chin-length black hair, light beard, absent look, worn leather jacket. In front of a plain dark wall.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s305",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A nursery gardener of 67 with short curly grey hair, sun-tanned wrinkled face, big straight smile, green apron over a checked shirt. In front of a hedge.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s306",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A fisherman of 44 with a reddish beard, weathered face, pale eyes, yellow oilskin. In front of a grey harbour.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s401",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A woman of 36 with very short platinum blond hair, wary grey eyes, no smile, long dark coat. In front of a plain station wall.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s402",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A quiet boy of 14 with dark straight hair, thin face, large serious eyes, grey duffle coat. In front of a stone building.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s403",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A journalist of 55 with shoulder-length dark hair streaked with grey, red glasses, determined look, beige trench coat. In a city street.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s404",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A delivery driver of 29 with short curly brown hair, tired cheerful smile, blue parka. In front of a white truck without any marking.",
+      "take": 1
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s405",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A French woman of 61, she is a retired police superintendent, feminine face, chin-length steel-grey hair, small earrings, piercing brown eyes, tired gentle smile, dark jacket. In front of a plain office wall.",
+      "take": 2
+    },
+    {
+      "case": "search",
+      "number": "000",
+      "id": "s406",
+      "kind": "search",
+      "format": "id",
+      "prompt": "A photo taken in France in 1998 on colour film, slightly faded: a boy of 9 with a blond bowl haircut, missing tooth, laughing, striped T-shirt. In a sunny field.",
+      "take": 1
     }
   ]
 }

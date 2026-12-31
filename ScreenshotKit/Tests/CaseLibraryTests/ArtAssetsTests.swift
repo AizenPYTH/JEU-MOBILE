@@ -88,6 +88,8 @@ struct ArtAssetsTests {
         let cases = try CaseLibrary.loadCases()
         let sets = try Self.imageSets()
         #expect(!sets.isEmpty)
+        let searches = try CaseLibrary.loadSearch(english: false).levels
+        for level in searches { #expect(sets.contains { $0.name == "search_\(level.id)" }, "No photo of \(level.name)") }
         for set in sets {
             #expect(FileManager.default.fileExists(atPath: set.file.path), "\(set.name): missing file")
             if let design = Self.designAssets[set.name] {
@@ -98,6 +100,11 @@ struct ArtAssetsTests {
             #expect(set.file.lastPathComponent == set.name + ".jpg", "\(set.name): file \(set.file.lastPathComponent)")
             if Self.metaNames.contains(set.name) {
                 #expect(set.group == (set.name.hasPrefix("npc_") ? "NPC" : "Players"), "\(set.name) in \(set.group)")
+                continue
+            }
+            if set.group == "Search" {
+                // The notices: one photo for each search of the catalogue.
+                #expect(searches.contains { set.name == "search_\($0.id)" }, "\(set.name): no such search")
                 continue
             }
             let parts = set.name.split(separator: "_", maxSplits: 2).map(String.init)
@@ -133,7 +140,7 @@ struct ArtAssetsTests {
                 #expect(try Data(contentsOf: set.file).count < 450_000, "\(set.name) is too heavy")
                 continue
             }
-            let expected = set.name.hasPrefix("avatar_") ? (256, 256) : (480, 600)
+            let expected = set.name.hasPrefix("avatar_") ? (256, 256) : set.group == "Search" ? (400, 500) : (480, 600)
             #expect(size.width == expected.0 && size.height == expected.1, "\(set.name): \(size.width)×\(size.height)")
         }
     }

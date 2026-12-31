@@ -114,6 +114,13 @@ final class MainFlowTests: XCTestCase {
     /// Waits until the element can be tapped and the screen transition has settled, then taps.
     private func tapWhenReady(_ element: XCUIElement, _ what: String) {
         wait(element, 10, what)
+        // On the Bureau, a button may still be under the bar of the tabs: XCUITest would touch the tab.
+        let bar = self.element("tab.bureau")
+        if bar.exists, !["tab.bureau", "tab.investigator", "menu.cases"].contains(element.identifier) {
+            for _ in 0..<4 where element.frame.midY > bar.frame.minY - 24 && element.frame.midY < app.frame.height + 600 {
+                app.swipeUp(velocity: .slow)
+            }
+        }
         // Asking whether an element that is still sliding in can be touched is an error: its frame settles first.
         var frame = CGRect.null
         for _ in 0..<12 {
@@ -380,8 +387,7 @@ final class MainFlowTests: XCTestCase {
             if let shot { snap(shot) }
             tap(row, "dossier \(id)", expecting: start)
         } else if element("home.start").waitForExistence(timeout: 3) {
-            // The featured case card of the Bureau (the next case to open). XCUITest finds it touchable under the tab bar too.
-            for _ in 0..<4 where element("home.start").frame.maxY > app.frame.height * 0.88 { app.swipeUp(velocity: .slow) }
+            // The featured case card of the Bureau (the next case to open).
             tap(element("home.start"), "Ouvrir le dossier", expecting: start)
         } else {
             // A case just classified stays on the Bureau's card (« ✓ Résolue »): its file is in the Archives.
