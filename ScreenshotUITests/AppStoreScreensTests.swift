@@ -13,6 +13,9 @@ final class AppStoreScreensTests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReset", "YES",
                                "-UITestFirstLaunch", "skip"]
+        // On iOS 17, Apple's test library inside the app stops it when the system's log overflows
+        // (XCTAutomationSupport, runtime_issue_os_log_fault_callback): no system log there.
+        if #unavailable(iOS 18.0) { app.launchEnvironment["OS_ACTIVITY_MODE"] = "disable" }
     }
 
     private func element(_ id: String) -> XCUIElement {
