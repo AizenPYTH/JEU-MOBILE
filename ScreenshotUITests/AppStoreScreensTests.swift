@@ -151,8 +151,11 @@ final class AppStoreScreensTests: XCTestCase {
     }
 
     private func openApp(_ id: String) {
+        // A slip that is still closing takes the touch.
+        sleep(1)
         tap("phone.home")
         let icon = element("app.\(id)")
+        if !icon.waitForExistence(timeout: 4), element("phone.home").exists { tap("phone.home") }
         tap("app.\(id)")
         // A notification that slides under the finger opens its own conversation, as on any phone: back.
         // In #001 two of them come 25 s apart, the time of one try on a slow Mac: three tries.
