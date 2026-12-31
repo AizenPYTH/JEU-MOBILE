@@ -12,7 +12,7 @@ Première version publiée : la 1.1.0 (décision du porteur de projet, 23 décem
 | Sous-titre (30 max) | `Détective, crime et suspects` |
 | Bundle ID | `com.aizenpyth.screenshot` ✓ (ne pas changer) |
 | Numéro d'app Apple | `6815301974` ✓ (sert aux liens « Donner mon avis » et « Partager ») |
-| Version | 2.0.0 |
+| Version | 2.0.0 (build 50.1), sortie **manuelle** |
 | Appareils | iPhone, portrait, iOS 17 ou plus ✓ |
 | Catégorie | Jeux › Énigmes ; secondaire : Jeux › Aventure |
 | Prix | Gratuit (0 €). **Aucun achat intégré, aucune pub, aucun abonnement** ✓ |
