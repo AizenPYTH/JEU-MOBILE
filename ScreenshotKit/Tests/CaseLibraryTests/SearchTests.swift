@@ -6,6 +6,15 @@ import CaseLibrary
 @Suite("Missing persons") struct SearchTests {
     private let catalog = try! CaseLibrary.loadSearch()
 
+    @Test func theSmallCardsShowAFirstName() throws {
+        for english in [false, true] {
+            let names = try CaseLibrary.loadSearch(english: english).levels.map(\.shortName)
+            #expect(names.contains("Agnès") && names.contains("Paul") && names.contains("Irène") && names.contains("Yann"))
+            #expect(names.contains(english ? "Lila and Jules" : "Lila et Jules"))
+            #expect(names.allSatisfy { $0.count > 2 && $0.count < 16 })
+        }
+    }
+
     @Test func everyLevelHasOneAnswerWithinTheTracesAllowed() throws {
         #expect(SearchValidator.validate(catalog) == [])
         #expect(catalog.levels.count == 24 && catalog.sectors == [1, 2, 3, 4])

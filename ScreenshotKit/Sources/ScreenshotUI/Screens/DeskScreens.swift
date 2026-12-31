@@ -183,6 +183,8 @@ struct CaptionedPrint: View {
                 .foregroundStyle(Trace.Colors.pen)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
+                // The handwriting leans past its last letter.
+                .padding(.horizontal, 3)
                 .frame(width: width)
         }
         .padding(5)
@@ -295,6 +297,8 @@ struct FolderTabs<Value: Hashable>: View {
                 tabButton(tab)
             }
         }
+        // Side by side, five words cannot grow without limit: VoiceOver reads them in full.
+        .dynamicTypeSize(...(tabs.count > 4 ? DynamicTypeSize.xLarge : .accessibility5))
     }
 
     private func tabButton(_ tab: Tab) -> some View {
@@ -314,7 +318,7 @@ struct FolderTabs<Value: Hashable>: View {
                 Text(tab.label)
                     .font(font(active: active))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.6)
                 if let caption {
                     Text(caption)
                         .font(Trace.Fonts.deskTabCaption)
@@ -957,6 +961,7 @@ struct FolderStub: View {
     let action: () -> Void
     @State private var showsCondition = false
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     static let height: CGFloat = 54
     static let overlap: CGFloat = 6
@@ -981,7 +986,7 @@ struct FolderStub: View {
                         .font(Trace.Fonts.deskStubTitle)
                         .foregroundStyle(Trace.Colors.ink)
                         .multilineTextAlignment(.leading)
-                        .lineLimit(2)
+                        .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
                     if lockedMessage != nil {

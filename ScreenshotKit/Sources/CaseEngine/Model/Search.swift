@@ -9,6 +9,14 @@ public struct SearchLevel: Codable, Sendable, Identifiable, Hashable {
     public var sector: Int
     /// The missing person.
     public var name: String
+    /// The name on the small card of the list: « Inès », « Agnès » for Sœur Agnès, « Lila et Jules ».
+    public var shortName: String {
+        var words = name.split(separator: " ")
+        // A title is no first name.
+        if words.count > 1, ["Dr", "Sœur", "Commissaire", "Superintendent"].contains(words[0]) { words.removeFirst() }
+        if words.count > 3, words[1].first?.isLowercase == true { return words.prefix(3).joined(separator: " ") }
+        return words.first.map(String.init) ?? name
+    }
     public var age: Int
     /// « Vue pour la dernière fois à 17 h 40, devant l'école. »
     public var lastSeen: String

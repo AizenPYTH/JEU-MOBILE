@@ -240,11 +240,11 @@ struct SearchFolder: View {
         let stars = progress.stars[level.id]
         return Button { onOpen(level) } label: {
             VStack(spacing: 4) {
-                Text(verbatim: level.name.split(separator: " ").first.map(String.init) ?? level.name)
+                Text(verbatim: level.shortName)
                     .font(Trace.Fonts.deskStubTitle)
                     .foregroundStyle(Trace.Colors.ink)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.6)
                 if !open {
                     Image(systemName: "lock.fill").font(.system(size: 13)).foregroundStyle(Trace.Colors.ink2)
                 } else {

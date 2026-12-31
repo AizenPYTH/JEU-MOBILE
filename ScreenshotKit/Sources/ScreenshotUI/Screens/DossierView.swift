@@ -98,7 +98,14 @@ struct DossierView: View {
                 .scrollIndicators(.hidden)
                 .overlay { cover }
             }
-            .background { Color.clear.kraft().ignoresSafeArea(edges: .top) }
+            .background {
+                Color.clear.kraft()
+                    // The clock and the battery are white on every screen: a shadow under them on the kraft.
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [.black.opacity(0.5), .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 72)
+                    }
+                    .ignoresSafeArea(edges: .top)
+            }
             footer
         }
         .background(Trace.Colors.bar.ignoresSafeArea())
@@ -441,6 +448,10 @@ struct DossierView: View {
         .accessibilityIdentifier("briefing.people")
     }
 
+    private static func longestWord(_ text: String) -> Int {
+        text.split(whereSeparator: { $0 == " " || $0 == "-" }).map(\.count).max() ?? 0
+    }
+
     private func personTile(_ person: Person, wide: Bool) -> some View {
         Button {
             sheet = .person(person)
@@ -460,11 +471,13 @@ struct DossierView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                     Text(person.relation)
-                        .font(Trace.Fonts.caption)
+                        // « Divisionnaire » in a quarter of the smallest iPhone: smaller rather than cut in two.
+                        .font(!wide && Self.longestWord(person.relation) > 10 ? Trace.Fonts.captionTight : Trace.Fonts.caption)
                         .foregroundStyle(Trace.Colors.ink2)
                         .multilineTextAlignment(wide ? .leading : .center)
                         .lineLimit(wide ? nil : 3)
                         .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, wide ? 0 : -4)
                 }
             }
             .frame(maxWidth: .infinity, alignment: wide ? .leading : .top)

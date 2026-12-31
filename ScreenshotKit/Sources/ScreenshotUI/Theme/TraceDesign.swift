@@ -146,6 +146,8 @@ enum Trace {
         static let section = Font.custom(FontName.monoBold, size: 11, relativeTo: .caption)
         /// Plex Sans 13: meta.
         static let caption = Font.custom(FontName.sans, size: 13, relativeTo: .footnote)
+        /// The same for a long word in a narrow column.
+        static let captionTight = Font.custom(FontName.sans, size: 11, relativeTo: .footnote)
         /// Plex Mono 13/700: DOSSIER #001, PIÈCE 03.
         static let data = Font.custom(FontName.monoBold, size: 13, relativeTo: .footnote)
         /// Plex Mono 19/600: the timer.

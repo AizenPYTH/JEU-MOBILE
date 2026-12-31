@@ -85,6 +85,8 @@ struct DutyStrip: View {
             Image(systemName: symbol).font(.system(size: 12, weight: .semibold)).foregroundStyle(Trace.Colors.kraft)
             Text(verbatim: value).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ivory).lineLimit(1).fixedSize()
         }
+        // Three figures on one row, at any text size.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(value) \(label)"))
     }

@@ -80,6 +80,11 @@ final class AppStoreScreensTests: XCTestCase {
                 sleep(1)
             }
         }
+        // The same under the Bureau's tabs.
+        let tabs = element("tab.bureau")
+        if !id.hasPrefix("tab."), tabs.exists {
+            for _ in 0..<4 where target.exists && target.frame.midY > tabs.frame.minY - 12 { app.swipeUp(velocity: .slow) }
+        }
         XCTAssertTrue(target.exists, "Missing: \(id)")
         XCTAssertTrue(target.isHittable, "Hors écran : \(id)")
         // By its centre: XCUITest's own tap fails if a notification slides in at that very moment.
@@ -146,7 +151,9 @@ final class AppStoreScreensTests: XCTestCase {
         for attempt in 1...3 {
             if element("app.title").waitForExistence(timeout: 6) || icon.exists { break }
             snap("retry-notification-\(id)-\(attempt)")
+            for _ in 0..<12 where element("phone.banner").exists { sleep(1) }
             tap("phone.home")
+            for _ in 0..<12 where !icon.isHittable { sleep(1) }
             tap("app.\(id)")
         }
         XCTAssertTrue(element("app.title").waitForExistence(timeout: 6), "Missing: \(id)")
@@ -337,7 +344,8 @@ final class AppStoreScreensTests: XCTestCase {
         see("search.name")
         pages("E04-avis", 3)
         let place = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'search.place.'")).firstMatch
-        for _ in 0..<4 where !place.isHittable { app.swipeDown(velocity: .slow) }
+        for _ in 0..<4 { app.swipeDown(velocity: .fast) }
+        for _ in 0..<6 where !place.isHittable || place.frame.midY > app.frame.maxY * 0.85 { app.swipeUp(velocity: .slow) }
         place.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         see("search.placeNote")
         snap("E05-un-lieu")
