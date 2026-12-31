@@ -1,0 +1,4 @@
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/AppStoreScreensTests.swift:89: error: -[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens] : XCTAssertTrue failed - Hors écran : notebook.tab.suspects
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens]' failed (384.063 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testEveryScreen]' passed (541.606 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testOtherScreens]' passed (219.015 seconds).
