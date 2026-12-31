@@ -46,6 +46,7 @@ struct AccusationView: View {
             .padding(.bottom, Trace.Spacing.xxl)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .padding(.top, 1) // stops under the clock
         .safeAreaInset(edge: .bottom, spacing: 0) { footer }
         .background(DeepDeskBackdrop())
     }
@@ -499,6 +500,7 @@ struct ResultView: View {
                 .padding(.bottom, Trace.Spacing.xxl + Trace.Spacing.xs)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .padding(.top, 1) // stops under the clock
         .safeAreaInset(edge: .bottom, spacing: 0) {
             actions.opacity(filing == nil ? 1 : 0)
         }

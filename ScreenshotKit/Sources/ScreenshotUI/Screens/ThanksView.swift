@@ -29,6 +29,7 @@ struct ThanksView: View {
                 .padding(.vertical, Trace.Spacing.xxl)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .padding(.top, 1) // stops under the clock
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Button(L10n.t("thanks.desk"), action: onDesk)
                 .buttonStyle(CTAButtonStyle())

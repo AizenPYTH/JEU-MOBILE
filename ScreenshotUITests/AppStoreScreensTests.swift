@@ -393,7 +393,13 @@ final class AppStoreScreensTests: XCTestCase {
         see("alibi.question")
         pages("E16-alibi-verdict", 2)
         tap("alibi.answer.contradicted")
-        element("accuse.hold").press(forDuration: 2.2)
+        sleep(1)
+        // The same second try as in MainFlowTests: a slow Mac can let go too early.
+        for _ in 0..<3 where !element("result.read").exists {
+            if element("accuse.hold").exists { element("accuse.hold").press(forDuration: 2.6) }
+            if element("result.read").waitForExistence(timeout: 8) { break }
+            snap("retry-maintenir")
+        }
         see("result.read", 15)
         tap("result.read")
         sleep(3)

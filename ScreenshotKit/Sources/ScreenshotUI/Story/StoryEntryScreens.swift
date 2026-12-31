@@ -530,12 +530,12 @@ struct CharacterCreatorView: View {
                                        initials: StoryCoordinator.initials(model.firstName, model.lastName),
                                        width: 36, height: 45)
                 }
-                Text(verbatim: "\(model.firstName) \(model.lastName)")
+                Text(verbatim: "\(model.firstName)\n\(model.lastName)")
                     .font(Trace.Fonts.monoStrong)
                     .foregroundStyle(Trace.Colors.ink)
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
             }
             .padding(10)

@@ -363,6 +363,7 @@ struct AlibiVerdictView: View {
             .padding(.bottom, Trace.Spacing.xxl)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .padding(.top, 1) // stops under the clock
         .safeAreaInset(edge: .bottom, spacing: 0) { footer(timeUp: timeUp) }
         .background(DeepDeskBackdrop())
     }
@@ -567,6 +568,7 @@ struct AlibiResultView: View {
             .accessibilityIdentifier("result.report")
         }
         .scrollBounceBehavior(.basedOnSize)
+        .padding(.top, 1) // stops under the clock
         .safeAreaInset(edge: .bottom, spacing: 0) { footer }
     }
 

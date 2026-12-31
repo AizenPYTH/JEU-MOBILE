@@ -986,7 +986,7 @@ struct FolderStub: View {
                         .font(Trace.Fonts.deskStubTitle)
                         .foregroundStyle(Trace.Colors.ink)
                         .multilineTextAlignment(.leading)
-                        .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
+                        .lineLimit(typeSize.isAccessibilitySize ? 4 : 3)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 8)
                     if lockedMessage != nil {
