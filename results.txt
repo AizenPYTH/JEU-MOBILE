@@ -1,0 +1,2 @@
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testEveryScreenZoomed]' passed (627.806 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testOtherScreensZoomed]' passed (297.149 seconds).
