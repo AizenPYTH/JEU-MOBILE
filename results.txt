@@ -1,0 +1,6 @@
+Test Case '-[ScreenshotUITests.UpdateTests testBeforeTheUpdate]' passed (154.753 seconds).
+installed:  1.4.0
+/Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Data/Application/BE387EB2-FEAA-4F90-96CB-1D752F6E1181
+Test Case '-[ScreenshotUITests.UpdateTests testAfterTheUpdate]' passed (151.470 seconds).
+installed:  2.0.0
+/Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Data/Application/8CDA9376-71E8-4F8B-B98E-16116DE4B184
