@@ -220,7 +220,7 @@ jobs:
               dict(name="mini", runner="macos-26", ios="", types="iPhone 13 mini|iPhone 12 mini", tests=["testAppStoreScreens", "testNewScreens"] + every),
               dict(name="zoom", runner="macos-26", ios="", types="iPhone 13 mini|iPhone 12 mini", tests=["testEveryScreenZoomed", "testOtherScreensZoomed"]),
               dict(name="iphone11", runner="macos-15", ios="18", types="iPhone 11", tests=["testAppStoreScreens"] + every),
-              dict(name="iphonexs", runner="macos-15", ios="17", types="iPhone XS", tests=["testAppStoreScreens"] + every),
+              dict(name="iphonexs", runner="macos-15", ios="17", types="iPhone Xs|iPhone XS|iPhone X|iPhone 11 Pro", tests=["testAppStoreScreens"] + every),
           ]
           asked = re.findall(r"\[captures ([a-z0-9 ]+)\]", os.environ["MESSAGE"])
           names = " ".join(asked).split()
@@ -270,6 +270,7 @@ jobs:
           types = {t["name"]: t["identifier"] for t in json.loads(sim("list", "devicetypes", "-j"))["devicetypes"]}
           for name in os.environ["TYPES"].split("|"):
               udid = sim("create", "Captures", types[name], runtime["identifier"]).strip() if name in types else ""
+              print(name, name in types, udid, file=sys.stderr)
               if udid:
                   print(udid)
                   break
