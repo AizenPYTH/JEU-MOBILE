@@ -112,9 +112,10 @@ final class AppStoreScreensTests: XCTestCase {
         openApp("messages")
         tap("conversation.\(conversation)")
         let bubble = element("message.\(message)")
-        if !bubble.waitForExistence(timeout: 5) {
+        for attempt in 1...3 where !bubble.waitForExistence(timeout: 5) {
             // A message arriving at that very moment moves its conversation to the top of the list.
-            snap("retry-ouvrir-\(conversation)")
+            snap("retry-ouvrir-\(conversation)-\(attempt)")
+            for _ in 0..<12 where element("phone.banner").exists { sleep(1) }
             openApp("messages")
             tap("conversation.\(conversation)")
         }
@@ -333,8 +334,9 @@ final class AppStoreScreensTests: XCTestCase {
         tap("home.news")
         see("news.view")
         pages("E02-quoi-de-neuf", 3)
-        tap("news.close")
-        sleep(1)
+        // Pulled down from its top, the page has already closed, as any sheet.
+        if element("news.close").waitForExistence(timeout: 2) { tap("news.close") }
+        XCTAssertTrue(element("news.close").waitForNonExistence(timeout: 6), "« Au travail » ne ferme pas la page")
         for _ in 0..<5 { app.swipeDown(velocity: .fast) }
 
         tap("mode.search")
