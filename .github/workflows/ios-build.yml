@@ -218,7 +218,7 @@ jobs:
               dict(name="mini", runner="macos-26", ios="", types="iPhone 13 mini|iPhone 12 mini", tests=["testAppStoreScreens", "testNewScreens"] + every),
               dict(name="zoom", runner="macos-26", ios="", types="iPhone 13 mini|iPhone 12 mini", tests=["testEveryScreenZoomed", "testOtherScreensZoomed"]),
               dict(name="iphone11", runner="macos-15", ios="18", types="iPhone 11", tests=["testAppStoreScreens"] + every),
-              dict(name="iphonexs", runner="macos-14", ios="17", types="iPhone XS", tests=["testAppStoreScreens"] + every),
+              dict(name="iphonexs", runner="macos-15", ios="17", types="iPhone XS", tests=["testAppStoreScreens"] + every),
           ]
           asked = re.findall(r"\[captures ([a-z0-9 ]+)\]", os.environ["MESSAGE"])
           names = " ".join(asked).split()
@@ -246,6 +246,8 @@ jobs:
           IOS: ${{ matrix.ios }}
           TESTS: ${{ matrix.tests }}
         run: |
+          # The oldest iOS the game accepts is not on GitHub's Macs: Apple gives its simulator.
+          if [ "$IOS" = 17 ]; then xcodebuild -downloadPlatform iOS -buildVersion 17.5 | tail -2; fi
           UDID=$(python3 - <<'PY'
           import json, os, subprocess, sys
           def sim(*a): return subprocess.run(["xcrun", "simctl", *a], capture_output=True, text=True).stdout
