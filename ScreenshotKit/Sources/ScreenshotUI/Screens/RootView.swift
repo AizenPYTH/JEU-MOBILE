@@ -636,8 +636,8 @@ struct GameRoot: View {
                 guard let title = DailyStore.today(reminder.date)?.challenge.title else { return nil }
                 return (L10n.t("reminder.dailyTitle"), L10n.f(line("reminder.daily", reminder.variant, of: 4), title))
             case .streak(let days):
-                return (L10n.f("reminder.streak.title", days),
-                        L10n.t(line(reminder.day == 0 ? "reminder.streak.tonight" : "reminder.streak.next", reminder.variant, of: 2)))
+                let moment = reminder.day == 0 ? "tonight" : "next"
+                return (L10n.f("reminder.streak.title", days), L10n.t(line("reminder.streak." + moment, reminder.variant, of: 2)))
             case .news(let count):
                 return (L10n.t("reminder.news.title"), L10n.f("reminder.news.body", count))
             case .distinction(let distinction):

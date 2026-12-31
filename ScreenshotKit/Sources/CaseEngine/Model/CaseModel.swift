@@ -363,7 +363,7 @@ public struct Photo: Codable, Sendable, Identifiable, Hashable {
         "gallery", "climbing", "cat", "books", "interior_warm", "bed", "station", "laptop", "desk_night", "car", "park",
         "plant", "document", "screenshot", "beach", "snow", "ceiling", "pocket", "receipt", "mirror", "view",
         "metro", "club", "road_night", "forest", "gala", "vitrine", "vitrine_empty", "mountain", "office", "terrace",
-        "garden_stairs", "villa_morning",
+        "garden_stairs", "villa_morning", "bird", "boat", "stage",
     ]
 }
 

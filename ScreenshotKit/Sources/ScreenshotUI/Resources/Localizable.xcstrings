@@ -7072,39 +7072,15 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "day in a row"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "days in a row"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "day streak"
           }
         },
         "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "jour de suite"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "jours de suite"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "jours de suite"
           }
         }
       }
@@ -22184,39 +22160,15 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Play three different modes"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Play three different modes"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play three different modes"
           }
         },
         "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Jouer à trois modes différents"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Jouer à trois modes différents"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouer à trois modes différents"
           }
         }
       }
@@ -22435,4 +22387,3 @@
   },
   "version": "1.0"
 }
-

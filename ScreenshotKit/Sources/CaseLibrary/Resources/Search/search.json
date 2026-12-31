@@ -44,7 +44,7 @@
     {
      "id": "pain",
      "name": "Boulangerie Petit",
-     "kind": "food",
+     "kind": "snack",
      "note": "À emporter seulement : ni table, ni chaise.",
      "x": 0.56,
      "y": 0.78
@@ -125,7 +125,7 @@
     {
      "id": "cafe",
      "name": "Café de l'Horloge",
-     "kind": "food",
+     "kind": "snack",
      "note": "En terrasse, on paie à table.",
      "x": 0.24,
      "y": 0.4
@@ -582,7 +582,7 @@
     {
      "id": "pizz",
      "name": "Pizzeria Roma",
-     "kind": "food",
+     "kind": "snack",
      "note": "On entend la rue, pas les trains.",
      "x": 0.28,
      "y": 0.6
@@ -1128,7 +1128,7 @@
     {
      "id": "auberge",
      "name": "Auberge du Pont",
-     "kind": "food",
+     "kind": "snack",
      "note": "700 m. Au bord de la route.",
      "x": 0.82,
      "y": 0.76
@@ -1220,7 +1220,7 @@
     {
      "id": "brasserie",
      "name": "Brasserie du Parvis",
-     "kind": "food",
+     "kind": "snack",
      "note": "Bondée avant le spectacle.",
      "x": 0.22,
      "y": 0.2
@@ -1494,7 +1494,7 @@
     {
      "id": "auberge",
      "name": "Auberge du Gué",
-     "kind": "food",
+     "kind": "snack",
      "note": "Rive nord. Douze tables, un seul service.",
      "x": 0.8,
      "y": 0.24
@@ -1783,7 +1783,7 @@
     {
      "id": "cafe",
      "name": "Café des Sports",
-     "kind": "food",
+     "kind": "snack",
      "note": "Au nord de la voie. Ouvre à 11 h.",
      "x": 0.76,
      "y": 0.16
@@ -2222,7 +2222,7 @@
     {
      "id": "bar",
      "name": "Café du Port",
-     "kind": "food",
+     "kind": "snack",
      "note": "À terre. Ouvre à 5 h.",
      "x": 0.48,
      "y": 0.64
@@ -3152,7 +3152,7 @@
     {
      "id": "bar",
      "name": "Café des Lavandières",
-     "kind": "food",
+     "kind": "snack",
      "note": "Rive sud.",
      "x": 0.56,
      "y": 0.92

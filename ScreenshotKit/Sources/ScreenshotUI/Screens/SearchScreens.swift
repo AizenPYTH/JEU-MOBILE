@@ -18,7 +18,7 @@ extension SearchPlace.Kind {
         case .culture: "building.columns.fill"
         case .water: "water.waves"
         case .work: "briefcase.fill"
-        case .food: "cup.and.saucer.fill"
+        case .snack: "cup.and.saucer.fill"
         case .night: "moon.fill"
         case .care: "cross.case.fill"
         case .worship: "bell.fill"

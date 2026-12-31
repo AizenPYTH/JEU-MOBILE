@@ -1,0 +1,2104 @@
+{
+ "dossier": {
+  "rating": 2,
+  "category": "THEFT",
+  "city": "Namur",
+  "place": "Marcel's pigeon loft",
+  "subject": "Baron",
+  "subjectLabel": "MISSING",
+  "subjectAge": 3,
+  "subjectContact": "me",
+  "lastContact": "2027-06-13 06:41",
+  "latitude": 50.454,
+  "longitude": 4.856
+ },
+ "schemaVersion": 1,
+ "id": "case_015",
+ "number": 15,
+ "title": "HOMING",
+ "tagline": "A homing pigeon always comes back. So does a thief.",
+ "synopsis": [
+  "On Saturday, June 12, three-year-old Baron flew Limoges to Namur in eight hours. The best racing pigeon in Belgium. A buyer was offering 90,000 euros for him. His owner said no.",
+  "On Sunday morning, Marcel Lambiotte, 71, was found at the foot of his ladder with a broken hip. He had been there all night. Baron's box was empty.",
+  "From his hospital bed, Marcel didn't ask about his hip. He handed over his phone, with a single order: \"Find the little one.\""
+ ],
+ "objective": "Find out who took Baron.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_015_lacaze",
+  "text": "Lacaze here. Don't laugh. It's a pigeon. He's worth more than my house, and his owner spent the night in the grass. I learned one thing this morning: these birds always go home. Always. Keep that in mind."
+ },
+ "opening": {
+  "message": "m15_oc_app"
+ },
+ "relative": {
+  "name": "Didier Lambiotte",
+  "relation": "Marcel's son",
+  "contact": "didier15",
+  "afterSeconds": 45,
+  "intro": "Didier Lambiotte. I hate those birds, I'd rather tell you now. But my father spent the night on the ground, and he's crying over that one. So help me.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "That clock up there. My father says it knows everything. What does it know?",
+    "accepts": [
+     "message:m15_h2",
+     "message:m15_h1",
+     "message:m15_porte",
+     "message:m15_porte2",
+     "note:n15_retour"
+    ],
+    "reaction": "He came back on Sunday morning? On his own? And somebody took him again, with my father lying right there?",
+    "otherwise": "The loft clock. It sends messages. A pigeon loft. Yes."
+   },
+   {
+    "id": "rq2",
+    "text": "Roger Piette has been chasing him for eleven years. He threatened him, didn't he?",
+    "accepts": [
+     "message:m15_aurai",
+     "photo:p15_repas",
+     "photo:p15_repas",
+     "photoInfo:p15_repas",
+     "photo:p15_palmares",
+     "photoInfo:p15_palmares"
+    ],
+    "reaction": "He was singing. On a chair. I'd almost rather he were guilty.",
+    "otherwise": "Roger. Where was he on Saturday night?"
+   },
+   {
+    "id": "rq3",
+    "text": "What about the neighbor? She mentioned pâté.",
+    "accepts": [
+     "message:m15_pate",
+     "message:m15_bruit",
+     "photo:p15_balcon",
+     "photoInfo:p15_balcon",
+     "message:m15_oc_app"
+    ],
+    "reaction": "A saucer with his name on it. OK. She loves him more than I do.",
+    "otherwise": "The lady upstairs. The one with the laundry."
+   },
+   {
+    "id": "rq4",
+    "text": "90,000 euros. He'd said no. So why is that broker thanking him?",
+    "accepts": [
+     "mail:e15_kristof",
+     "message:m15_merci",
+     "mail:e15_certif",
+     "message:m15_retard"
+    ],
+    "reaction": "Somebody sold Baron for him. Somebody who could sign a document.",
+    "otherwise": "The money. Look at the broker, the offer, the paperwork."
+   },
+   {
+    "id": "rq5",
+    "text": "The vet found him. Without him, my father... I'd like to know what time he got there. Just to thank him.",
+    "accepts": [
+     "track:t15_hugues",
+     "message:m15_dix",
+     "calendar:cal15_couques",
+     "message:m15_garde"
+    ],
+    "reaction": "6:28. He was there for forty minutes before he called. Forty minutes.",
+    "otherwise": "What time the vet arrived. He shares his location when he's on call."
+   }
+  ],
+  "closing": "Thank you. I'm going to go fix that ladder. Every rung. And I'll say hello to Baron. From a distance."
+ },
+ "firstLead": "The clock in the loft logs everything that comes in, down to the minute. Read it all the way to the end.",
+ "difficulty": 2,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-06-14 10:20",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_marcel",
+   "label": "Marcel's phone",
+   "model": "Senior Clap 3",
+   "wallpaper": "shore",
+   "batteryPercent": 61,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Marcel Lambiotte",
+     "phone": "+32 470 12 84 63",
+     "relation": "Me",
+     "avatarHue": 0.1,
+     "email": "marcel.lambiotte@posteo.be",
+     "birthday": "03/02/1956",
+     "isOwner": true
+    },
+    {
+     "id": "didier15",
+     "name": "Didier Lambiotte",
+     "phone": "+32 471 55 20 91",
+     "relation": "My son",
+     "avatarHue": 0.6,
+     "birthday": "19/08/1982"
+    },
+    {
+     "id": "roger15",
+     "name": "Roger Piette",
+     "phone": "+32 475 31 77 08",
+     "relation": "Runner-up for eleven years",
+     "avatarHue": 0.02
+    },
+    {
+     "id": "oceane15",
+     "name": "Océane Baudart",
+     "phone": "+32 468 90 13 27",
+     "relation": "The neighbor upstairs",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "hugues15",
+     "name": "Hugues Materne",
+     "phone": "+32 473 64 09 55",
+     "relation": "Bird vet",
+     "avatarHue": 0.45,
+     "email": "cabinet@materne-oiseaux.be"
+    },
+    {
+     "id": "kristof15",
+     "name": "Kristof Van Aerde",
+     "phone": "+32 478 22 46 10",
+     "relation": "Broker, \"exceptional pigeons\"",
+     "avatarHue": 0.75,
+     "email": "kristof@vanaerde-birds.be"
+    },
+    {
+     "id": "horloge15",
+     "name": "Loft clock",
+     "phone": "+32 460 00 15 15",
+     "relation": "Reads the rings",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "club15",
+     "name": "The Meuse Wing",
+     "phone": "+32 81 44 20 17",
+     "relation": "The club",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "josiane",
+     "name": "Josiane",
+     "phone": "+32 472 18 63 40",
+     "relation": "My sister",
+     "avatarHue": 0.92
+    },
+    {
+     "id": "nurse15",
+     "name": "Sainte-Aline Clinic, 3rd floor",
+     "phone": "+32 81 70 33 00",
+     "relation": "",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "lou15",
+     "name": "Lou",
+     "phone": "+32 469 05 71 88",
+     "relation": "My granddaughter, 9",
+     "avatarHue": 0.15,
+     "birthday": "27/12/2017"
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c15_club",
+     "participants": [
+      "roger15",
+      "hugues15",
+      "club15"
+     ],
+     "title": "The Meuse Wing 🕊️",
+     "messages": [
+      {
+       "id": "m15_club_01",
+       "from": "club15",
+       "at": "2027-06-05 09:00",
+       "text": "Saturday the 12th: Limoges–Namur, 640 km. Basketing on Friday at 18:00. Club dinner Saturday night at the hall."
+      },
+      {
+       "id": "m15_club_02",
+       "from": "roger15",
+       "at": "2027-06-05 09:12",
+       "text": "I'll take first place and two desserts"
+      },
+      {
+       "id": "m15_club_03",
+       "from": "me",
+       "at": "2027-06-05 09:14",
+       "text": "Take the desserts."
+      },
+      {
+       "id": "m15_club_04",
+       "from": "club15",
+       "at": "2027-06-12 07:02",
+       "text": "RELEASED at 07:00. Clear skies, light west wind."
+      },
+      {
+       "id": "m15_gagne",
+       "from": "me",
+       "at": "2027-06-12 15:16",
+       "text": "HE'S HERE",
+       "photo": "p15_baron"
+      },
+      {
+       "id": "m15_club_06",
+       "from": "roger15",
+       "at": "2027-06-12 15:19",
+       "text": "Not possible. He took the train"
+      },
+      {
+       "id": "m15_club_07",
+       "from": "hugues15",
+       "at": "2027-06-12 15:21",
+       "text": "What a bird. Well done Marcel"
+      },
+      {
+       "id": "m15_club_08",
+       "from": "roger15",
+       "at": "2027-06-12 15:58",
+       "text": "Mine's coming in. He looks offended"
+      },
+      {
+       "id": "m15_club_09",
+       "from": "club15",
+       "at": "2027-06-12 18:40",
+       "text": "Dinner at 19:30. Marcel, come toast your win!"
+      },
+      {
+       "id": "m15_club_10",
+       "from": "me",
+       "at": "2027-06-12 18:47",
+       "text": "I'm staying with the little one. He's earned some peace and some peas."
+      },
+      {
+       "id": "m15_garde",
+       "from": "hugues15",
+       "at": "2027-06-12 18:49",
+       "text": "I'll have to miss it too, I'm on call. Have a good night, everyone"
+      },
+      {
+       "id": "m15_club_12",
+       "from": "club15",
+       "at": "2027-06-12 23:41",
+       "text": "Roger is singing. There's no stopping him",
+       "photo": "p15_repas"
+      }
+     ]
+    },
+    {
+     "id": "c15_hugues",
+     "participants": [
+      "hugues15"
+     ],
+     "messages": [
+      {
+       "id": "m15_vaccin",
+       "from": "hugues15",
+       "at": "2027-05-14 11:05",
+       "text": "Vaccinated, tagged and offended. He turned his back on me",
+       "photo": "p15_vaccin"
+      },
+      {
+       "id": "m15_hugues_02",
+       "from": "me",
+       "at": "2027-05-14 11:20",
+       "text": "He does the same to my son."
+      },
+      {
+       "id": "m15_labo",
+       "from": "hugues15",
+       "at": "2027-05-29 18:32",
+       "text": "Listen Marcel, the lab is threatening to stop my deliveries. Could you lend me something? Just for the summer"
+      },
+      {
+       "id": "m15_hugues_04",
+       "from": "me",
+       "at": "2027-05-29 19:10",
+       "text": "I have a pension and 40 pigeons, Hugues. I can lend you some eggs."
+      },
+      {
+       "id": "m15_hugues_05",
+       "from": "hugues15",
+       "at": "2027-05-29 19:12",
+       "text": "Never mind. I'll figure it out"
+      },
+      {
+       "id": "m15_hugues_06",
+       "from": "hugues15",
+       "at": "2027-06-08 20:15",
+       "text": "What about Kristof's offer, have you thought it over? 90,000, that's a lifetime"
+      },
+      {
+       "id": "m15_vie",
+       "from": "me",
+       "at": "2027-06-08 20:31",
+       "text": "Baron's a lifetime too. It's no, and it's still no."
+      },
+      {
+       "id": "m15_hugues_08",
+       "from": "hugues15",
+       "at": "2027-06-08 20:33",
+       "text": "I was only thinking of you"
+      },
+      {
+       "id": "m15_dix",
+       "from": "hugues15",
+       "at": "2027-06-13 07:26",
+       "text": "The ambulance is taking you, hang in there. I was just arriving with the pastries, it was 7:10, I saw you on the ground. The cage was open, empty. I called right away"
+      },
+      {
+       "id": "m15_hugues_10",
+       "from": "hugues15",
+       "at": "2027-06-13 12:02",
+       "text": "Get some rest. Stop thinking about the bird",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_horloge",
+     "participants": [
+      "horloge15"
+     ],
+     "messages": [
+      {
+       "id": "m15_h1",
+       "from": "horloge15",
+       "at": "2027-06-12 15:12",
+       "text": "IN 15:12:08 — ring 24-117 (BARON). First home."
+      },
+      {
+       "id": "m15_horloge_02",
+       "from": "horloge15",
+       "at": "2027-06-12 16:40",
+       "text": "IN 16:40:51 — ring 25-032 (SPUD)."
+      },
+      {
+       "id": "m15_horloge_03",
+       "from": "horloge15",
+       "at": "2027-06-12 18:22",
+       "text": "IN 18:22:13 — ring 23-008 (MADAME)."
+      },
+      {
+       "id": "m15_horloge_04",
+       "from": "horloge15",
+       "at": "2027-06-12 21:00",
+       "text": "Trapdoor closed automatically."
+      },
+      {
+       "id": "m15_porte",
+       "from": "horloge15",
+       "at": "2027-06-12 22:34",
+       "text": "Loft door OPENED by hand."
+      },
+      {
+       "id": "m15_horloge_06",
+       "from": "horloge15",
+       "at": "2027-06-12 22:36",
+       "text": "Door closed."
+      },
+      {
+       "id": "m15_horloge_07",
+       "from": "horloge15",
+       "at": "2027-06-13 06:00",
+       "text": "Trapdoor opened automatically."
+      },
+      {
+       "id": "m15_h2",
+       "from": "horloge15",
+       "at": "2027-06-13 06:41",
+       "text": "IN 06:41:30 — ring 24-117 (BARON)."
+      },
+      {
+       "id": "m15_porte2",
+       "from": "horloge15",
+       "at": "2027-06-13 06:52",
+       "text": "Loft door OPENED by hand."
+      }
+     ]
+    },
+    {
+     "id": "c15_didier",
+     "participants": [
+      "didier15"
+     ],
+     "messages": [
+      {
+       "id": "m15_didier_01",
+       "from": "didier15",
+       "at": "2027-06-01 20:10",
+       "text": "The apartment on rue Haute is still available. Elevator. No ladder."
+      },
+      {
+       "id": "m15_didier_02",
+       "from": "me",
+       "at": "2027-06-01 20:18",
+       "text": "No sky either."
+      },
+      {
+       "id": "m15_cage",
+       "from": "didier15",
+       "at": "2027-06-01 20:19",
+       "text": "One day I'll come over, open every cage, and that'll be the end of it."
+      },
+      {
+       "id": "m15_didier_04",
+       "from": "me",
+       "at": "2027-06-01 20:40",
+       "text": "They'll be back before you will."
+      },
+      {
+       "id": "m15_didier_05",
+       "from": "didier15",
+       "at": "2027-06-12 16:05",
+       "text": "Congrats on the pigeon. Have you eaten?"
+      },
+      {
+       "id": "m15_didier_06",
+       "from": "me",
+       "at": "2027-06-12 16:20",
+       "text": "He won, Didier."
+      },
+      {
+       "id": "m15_nuit",
+       "from": "didier15",
+       "at": "2027-06-12 20:52",
+       "text": "Starting my shift. Please don't go up that ladder in the dark",
+       "photo": "p15_badge"
+      },
+      {
+       "id": "m15_didier_08",
+       "from": "me",
+       "at": "2027-06-12 21:03",
+       "text": "I know my ladder."
+      },
+      {
+       "id": "m15_didier_09",
+       "from": "didier15",
+       "at": "2027-06-13 07:55",
+       "text": "Dad, answer me. The hospital just called. Dad",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_roger",
+     "participants": [
+      "roger15"
+     ],
+     "messages": [
+      {
+       "id": "m15_roger_01",
+       "from": "roger15",
+       "at": "2027-06-11 17:20",
+       "text": "I put garlic in their water. Family secret"
+      },
+      {
+       "id": "m15_roger_02",
+       "from": "me",
+       "at": "2027-06-11 17:26",
+       "text": "They'll still come second. But they'll smell."
+      },
+      {
+       "id": "m15_aurai",
+       "from": "roger15",
+       "at": "2027-06-12 16:12",
+       "text": "Eleven years I've been eating your dust. I'll get that Baron of yours in the end, Marcel. One way or another."
+      },
+      {
+       "id": "m15_roger_04",
+       "from": "me",
+       "at": "2027-06-12 16:30",
+       "text": "Keep training."
+      },
+      {
+       "id": "m15_roger_05",
+       "from": "roger15",
+       "at": "2027-06-12 22:50",
+       "text": "Sleep well. Him too. Enjoy it while it lasts 😏"
+      },
+      {
+       "id": "m15_roger_06",
+       "from": "roger15",
+       "at": "2027-06-13 10:30",
+       "text": "Is it true what they're saying? Baron? Marcel, I swear, not like this. Not like this",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_oceane",
+     "participants": [
+      "oceane15"
+     ],
+     "messages": [
+      {
+       "id": "m15_oceane_01",
+       "from": "oceane15",
+       "at": "2027-05-20 08:02",
+       "text": "Your pigeon went on my laundry AGAIN. The whites."
+      },
+      {
+       "id": "m15_oceane_02",
+       "from": "me",
+       "at": "2027-05-20 08:15",
+       "text": "Which one?"
+      },
+      {
+       "id": "m15_oceane_03",
+       "from": "oceane15",
+       "at": "2027-05-20 08:16",
+       "text": "The one who looks pleased with himself"
+      },
+      {
+       "id": "m15_oceane_04",
+       "from": "me",
+       "at": "2027-05-20 08:17",
+       "text": "That's Baron."
+      },
+      {
+       "id": "m15_pate",
+       "from": "oceane15",
+       "at": "2027-06-07 07:40",
+       "text": "Next time, your Baron ends up as pâté. I mean it."
+      },
+      {
+       "id": "m15_oceane_06",
+       "from": "me",
+       "at": "2027-06-07 07:55",
+       "text": "He sends his regards."
+      },
+      {
+       "id": "m15_bruit",
+       "from": "oceane15",
+       "at": "2027-06-12 23:15",
+       "text": "There's noise at your place, are you gardening at 23:00?? Some of us get up in the morning"
+      },
+      {
+       "id": "m15_oc_app",
+       "from": "oceane15",
+       "at": "2027-06-14 08:10",
+       "text": "He came to my balcony every morning. Don't tell anyone. Please find him",
+       "photo": "p15_balcon",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_kristof",
+     "participants": [
+      "kristof15"
+     ],
+     "messages": [
+      {
+       "id": "m15_kristof_01",
+       "from": "kristof15",
+       "at": "2027-06-04 14:00",
+       "text": "Dear Mr. Lambiotte, my buyer will go up to €90,000. I need an answer by the 14th, he leaves Europe that day."
+      },
+      {
+       "id": "m15_kristof_02",
+       "from": "me",
+       "at": "2027-06-04 14:22",
+       "text": "Wish him a good trip."
+      },
+      {
+       "id": "m15_kristof_03",
+       "from": "kristof15",
+       "at": "2027-06-10 10:05",
+       "text": "I've been given to understand you might change your mind?"
+      },
+      {
+       "id": "m15_kristof_04",
+       "from": "me",
+       "at": "2027-06-10 10:30",
+       "text": "Given by whom?"
+      },
+      {
+       "id": "m15_kristof_05",
+       "from": "kristof15",
+       "at": "2027-06-10 10:41",
+       "text": "A trusted source. Let's forget I said it."
+      },
+      {
+       "id": "m15_merci",
+       "from": "kristof15",
+       "at": "2027-06-12 23:31",
+       "text": "I've just been sent this photo! What joy. My buyer is over the moon. Thank you for changing your mind. Balance tomorrow, on delivery of the bird.",
+       "photo": "p15_caisse",
+       "unread": true
+      },
+      {
+       "id": "m15_retard",
+       "from": "kristof15",
+       "at": "2027-06-13 09:20",
+       "text": "Your go-between mentioned a small hitch last night, but everything's back in order. Delivery moved to Monday evening.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_lou",
+     "participants": [
+      "lou15"
+     ],
+     "messages": [
+      {
+       "id": "m15_lou_01",
+       "from": "lou15",
+       "at": "2027-06-12 15:40",
+       "text": "GRANDPA HE WOOOON"
+      },
+      {
+       "id": "m15_lou_02",
+       "from": "me",
+       "at": "2027-06-12 15:44",
+       "text": "He looked around for you when he landed."
+      },
+      {
+       "id": "m15_lou_03",
+       "from": "lou15",
+       "at": "2027-06-12 15:45",
+       "text": "I made him a paper crown. Will he eat it?"
+      },
+      {
+       "id": "m15_lou_04",
+       "from": "me",
+       "at": "2027-06-12 15:46",
+       "text": "Yes."
+      },
+      {
+       "id": "m15_voix",
+       "from": "lou15",
+       "at": "2027-06-13 17:30",
+       "text": "Grandpa, it's Lou. I put peas on the windowsill. Everywhere. Dad says it's too far for him. But he did Limoges, Grandpa. He can do my window.",
+       "voice": {
+        "seconds": 10,
+        "audio": "vm_015_lou",
+        "tone": "petite voix décidée"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_josiane",
+     "participants": [
+      "josiane"
+     ],
+     "messages": [
+      {
+       "id": "m15_josiane_01",
+       "from": "josiane",
+       "at": "2027-06-09 12:00",
+       "text": "Are you coming on Sunday? There's pie"
+      },
+      {
+       "id": "m15_josiane_02",
+       "from": "me",
+       "at": "2027-06-09 12:14",
+       "text": "On Sunday he rests from Saturday."
+      },
+      {
+       "id": "m15_josiane_03",
+       "from": "josiane",
+       "at": "2027-06-09 12:15",
+       "text": "I meant YOU"
+      },
+      {
+       "id": "m15_josiane_04",
+       "from": "josiane",
+       "at": "2027-06-13 09:02",
+       "text": "Didier told me. All night in the grass, at your age. For a bird. I'm on my way with your robe",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c15_nurse",
+     "participants": [
+      "nurse15"
+     ],
+     "messages": [
+      {
+       "id": "m15_nurse_01",
+       "from": "nurse15",
+       "at": "2027-06-14 07:30",
+       "text": "Reminder: the surgeon will see you at 11:00. Please don't leave birdseed in the room."
+      },
+      {
+       "id": "m15_nurse_02",
+       "from": "me",
+       "at": "2027-06-14 07:41",
+       "text": "It's for the window."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k15_01",
+     "contact": "didier15",
+     "direction": "incoming",
+     "at": "2027-06-06 18:00",
+     "durationSeconds": 340
+    },
+    {
+     "id": "k15_02",
+     "contact": "josiane",
+     "direction": "incoming",
+     "at": "2027-06-09 12:20",
+     "durationSeconds": 910
+    },
+    {
+     "id": "k15_03",
+     "contact": "kristof15",
+     "direction": "incoming",
+     "at": "2027-06-10 10:50",
+     "durationSeconds": 75
+    },
+    {
+     "id": "k15_04",
+     "contact": "hugues15",
+     "direction": "incoming",
+     "at": "2027-06-11 19:05",
+     "durationSeconds": 160
+    },
+    {
+     "id": "k15_05",
+     "contact": "roger15",
+     "direction": "incoming",
+     "at": "2027-06-12 15:22",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k15_06",
+     "contact": "lou15",
+     "direction": "incoming",
+     "at": "2027-06-12 15:48",
+     "durationSeconds": 260
+    },
+    {
+     "id": "k15_07",
+     "contact": "oceane15",
+     "direction": "missed",
+     "at": "2027-06-12 23:17",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k15_08",
+     "contact": "didier15",
+     "direction": "missed",
+     "at": "2027-06-13 07:54",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k15_09",
+     "contact": "roger15",
+     "direction": "missed",
+     "at": "2027-06-13 10:28",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k15_10",
+     "contact": "club15",
+     "direction": "missed",
+     "at": "2027-06-13 10:44",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl15_loft",
+     "name": "Marcel's pigeon loft",
+     "kind": "home",
+     "x": 0.29,
+     "y": 0.79,
+     "latitude": 50.454,
+     "longitude": 4.856,
+     "about": "At the end of the garden, up a twelve-rung ladder"
+    },
+    {
+     "id": "pl15_cabinet",
+     "name": "Materne's practice",
+     "kind": "work",
+     "x": 0.6,
+     "y": 0.51,
+     "latitude": 50.4705,
+     "longitude": 4.885,
+     "about": "Bird care. Green tiles, smell of hay"
+    },
+    {
+     "id": "pl15_salle",
+     "name": "The Meuse Wing hall",
+     "kind": "bar",
+     "x": 0.12,
+     "y": 0.63,
+     "latitude": 50.4632,
+     "longitude": 4.8405,
+     "about": "Where the club meets. Microphone available, alas"
+    },
+    {
+     "id": "pl15_verre",
+     "name": "Jambes Glassworks",
+     "kind": "industrial",
+     "x": 0.54,
+     "y": 0.88,
+     "latitude": 50.4488,
+     "longitude": 4.879,
+     "about": "The furnaces run day and night. So does Didier"
+    },
+    {
+     "id": "pl15_ferme",
+     "name": "Tiennes Farm",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.12,
+     "latitude": 50.493,
+     "longitude": 4.9105,
+     "about": "Mostly hens"
+    },
+    {
+     "id": "pl15_clinique",
+     "name": "Sainte-Aline Clinic",
+     "kind": "work",
+     "x": 0.44,
+     "y": 0.69,
+     "latitude": 50.4599,
+     "longitude": 4.8701,
+     "about": "Room 312, sky side"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t15_hugues",
+     "contact": "hugues15",
+     "points": [
+      {
+       "id": "tp_t15_hugues_1",
+       "at": "2027-06-12 18:50",
+       "place": "pl15_cabinet",
+       "note": "Location shared: vet on call"
+      },
+      {
+       "id": "tp_t15_hugues_2",
+       "at": "2027-06-12 22:31",
+       "place": "pl15_loft",
+       "note": "9-minute stop"
+      },
+      {
+       "id": "tp_t15_hugues_3",
+       "at": "2027-06-12 23:10",
+       "place": "pl15_cabinet"
+      },
+      {
+       "id": "tp_t15_hugues_4",
+       "at": "2027-06-13 06:28",
+       "place": "pl15_loft",
+       "note": "58-minute stop"
+      },
+      {
+       "id": "tp_t15_hugues_5",
+       "at": "2027-06-13 07:40",
+       "place": "pl15_cabinet"
+      }
+     ]
+    },
+    {
+     "id": "t15_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t15_me_1",
+       "at": "2027-06-12 15:00",
+       "place": "pl15_loft"
+      },
+      {
+       "id": "tp_t15_me_2",
+       "at": "2027-06-12 22:20",
+       "place": "pl15_loft",
+       "note": "In the garden"
+      },
+      {
+       "id": "tp_t15_me_3",
+       "at": "2027-06-13 07:22",
+       "place": "pl15_loft",
+       "note": "Taken away"
+      },
+      {
+       "id": "tp_t15_me_4",
+       "at": "2027-06-13 07:45",
+       "place": "pl15_clinique"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p15_baron",
+     "takenAt": "2027-06-12 15:14",
+     "source": "camera",
+     "scene": "bird",
+     "caption": "A gray pigeon on a board, its neck green and purple.",
+     "details": "A small blue ring on its leg. It's looking at the lens as if they'd met.",
+     "place": "Marcel's pigeon loft",
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_vaccin",
+     "takenAt": "2027-05-14 11:02",
+     "source": "received",
+     "scene": "bird",
+     "caption": "The same pigeon, from behind, on a metal table.",
+     "details": "Behind it, a wall of green tiles. One of them has a star-shaped crack.",
+     "from": "hugues15",
+     "receivedAt": "2027-05-14 11:05",
+     "place": "Materne's practice",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p15_caisse",
+     "takenAt": "2027-06-12 23:18",
+     "source": "received",
+     "scene": "bird",
+     "caption": "A gray pigeon in a transport crate.",
+     "details": "The blue ring reads 24-117. Behind the crate, green tiles. One of them has a star-shaped crack.",
+     "from": "kristof15",
+     "receivedAt": "2027-06-12 23:31",
+     "style": "night",
+     "device": ""
+    },
+    {
+     "id": "p15_repas",
+     "takenAt": "2027-06-12 23:38",
+     "source": "received",
+     "scene": "party",
+     "caption": "A man standing on a chair with a microphone.",
+     "details": "It's Roger. The clock on the wall says 23:38. Nobody's listening.",
+     "from": "club15",
+     "receivedAt": "2027-06-12 23:41",
+     "style": "night",
+     "place": "The Meuse Wing hall",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p15_badge",
+     "takenAt": "2027-06-12 20:50",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "Screenshot from Didier: his time clock.",
+     "details": "A sticky reminder: \"Call Dad.\"",
+     "from": "didier15",
+     "receivedAt": "2027-06-12 20:52",
+     "style": "screenshot",
+     "lines": [
+      "JAMBES GLASSWORKS",
+      "Night shift: 20:50 – 05:00",
+      "Attendance checked at the furnace every 30 min"
+     ],
+     "device": "Galaxy S23"
+    },
+    {
+     "id": "p15_balcon",
+     "takenAt": "2027-06-09 07:12",
+     "source": "received",
+     "scene": "bird",
+     "caption": "A gray pigeon on a railing, a crumb in its beak.",
+     "details": "Next to it, a saucer with \"BARON\" written in marker.",
+     "from": "oceane15",
+     "receivedAt": "2027-06-14 08:10",
+     "device": "Pixel 8"
+    },
+    {
+     "id": "p15_echelle",
+     "takenAt": "2027-06-06 10:15",
+     "source": "camera",
+     "scene": "garden_stairs",
+     "caption": "A wooden ladder against a hut on stilts.",
+     "details": "The fourth rung is patched up with blue string.",
+     "place": "Marcel's pigeon loft",
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_couronne",
+     "takenAt": "2027-06-12 16:30",
+     "source": "received",
+     "scene": "document",
+     "caption": "A drawing by Lou.",
+     "details": "The pigeon is bigger than the house.",
+     "from": "lou15",
+     "receivedAt": "2027-06-12 16:32",
+     "style": "document",
+     "lines": [
+      "BARON",
+      "KING OF THE SKY",
+      "(he won)"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p15_palmares",
+     "takenAt": "2027-05-30 11:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The club's honors board.",
+     "details": "The name Piette is written eleven times on the same line.",
+     "style": "document",
+     "lines": [
+      "1st: Lambiotte M. (11 times)",
+      "2nd: Piette R. (11 times)",
+      "3rd: varies"
+     ],
+     "place": "The Meuse Wing hall",
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_graines",
+     "takenAt": "2027-06-03 09:30",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A receipt.",
+     "details": "On the back: \"don't tell Didier the price.\"",
+     "style": "document",
+     "lines": [
+      "Corn, peas, sunflower 25 kg — 41.90",
+      "Extra-fine peas — 2.15"
+     ],
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_ciel",
+     "takenAt": "2027-06-10 21:40",
+     "source": "camera",
+     "scene": "sky",
+     "caption": "A June sky, almost pink.",
+     "details": "A black dot, very high up.",
+     "place": "Marcel's pigeon loft",
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_appart",
+     "takenAt": "2027-06-01 20:05",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "The listing Didier sent.",
+     "details": "Marcel replied with a crossed-out pigeon.",
+     "from": "didier15",
+     "receivedAt": "2027-06-01 20:09",
+     "style": "screenshot",
+     "lines": [
+      "RUE HAUTE — 1 bedroom",
+      "Elevator, heating included",
+      "\"No pets allowed\""
+     ],
+     "device": "Galaxy S23"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal15_panier",
+     "start": "2027-06-11 18:00",
+     "title": "Basketing",
+     "location": "The Meuse Wing hall",
+     "notes": "Have a word with Baron first"
+    },
+    {
+     "id": "cal15_limoges",
+     "start": "2027-06-12 07:00",
+     "title": "LIMOGES",
+     "notes": "640 km. He knows"
+    },
+    {
+     "id": "cal15_couques",
+     "start": "2027-06-13 09:00",
+     "title": "Hugues: Sunday pastries",
+     "location": "Marcel's pigeon loft",
+     "notes": "He always comes at 9:00. Never earlier"
+    },
+    {
+     "id": "cal15_acheteur",
+     "start": "2027-06-14 18:00",
+     "title": "The buyer leaves. Good riddance"
+    },
+    {
+     "id": "cal15_lou",
+     "start": "2027-06-16 14:00",
+     "title": "Lou: pigeon school",
+     "location": "Marcel's pigeon loft",
+     "notes": "Lesson 4: no shouting"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n15_retour",
+     "title": "Why you don't steal a homing pigeon",
+     "createdAt": "2027-03-02 10:00",
+     "modifiedAt": "2027-06-10 09:15",
+     "body": "A grown pigeon never changes homes.\nYou take him, you lock him up. One day you open the door too wide. He goes home.\nWhoever lost him knows where to go looking."
+    },
+    {
+     "id": "n15_echelle",
+     "title": "To fix",
+     "createdAt": "2027-05-02 18:00",
+     "modifiedAt": "2027-06-06 10:20",
+     "body": "Rung 4.\nRung 9.\nMe."
+    },
+    {
+     "id": "n15_baron",
+     "title": "Baron",
+     "createdAt": "2027-04-12 20:00",
+     "modifiedAt": "2027-06-12 21:10",
+     "body": "Dislikes: rain, Didier, flashes.\nLikes: peas, Lou, the neighbor (he thinks I don't know)."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e15_certif",
+     "folder": "inbox",
+     "fromName": "Export Office",
+     "fromAddress": "documents@export-animaux.be",
+     "to": "marcel.lambiotte@posteo.be",
+     "at": "2027-06-13 08:00",
+     "subject": "Export certificate: pigeon 24-117",
+     "body": "Hello,\n\nWe have received the health certificate for pigeon 24-117, \"fit for long-distance travel.\" It was signed by Dr. H. Materne on Friday, June 11, at 19:30.\n\nAs the owner, you automatically receive this copy."
+    },
+    {
+     "id": "e15_kristof",
+     "folder": "inbox",
+     "fromName": "Kristof Van Aerde",
+     "fromAddress": "kristof@vanaerde-birds.be",
+     "to": "marcel.lambiotte@posteo.be",
+     "at": "2027-06-04 14:05",
+     "subject": "Firm offer for \"Baron\"",
+     "body": "Sir,\n\n€90,000, including 15,000 for whoever helps the sale go through. A vet's certificate is required.\n\nK. Van Aerde"
+    },
+    {
+     "id": "e15_out",
+     "folder": "sent",
+     "fromName": "Marcel Lambiotte",
+     "fromAddress": "marcel.lambiotte@posteo.be",
+     "to": "kristof@vanaerde-birds.be",
+     "at": "2027-06-04 15:00",
+     "subject": "Re: Firm offer for \"Baron\"",
+     "body": "No.\n\nM. Lambiotte"
+    },
+    {
+     "id": "e15_labo",
+     "folder": "inbox",
+     "fromName": "Avipharma Laboratory",
+     "fromAddress": "compta@avipharma.be",
+     "to": "cabinet@materne-oiseaux.be ; marcel.lambiotte@posteo.be",
+     "at": "2027-06-02 09:12",
+     "subject": "Final notice: Materne practice",
+     "body": "Doctor,\n\nYou owe us €14,200. Without payment by June 15, we stop everything. Your club's president is copied, since you named him as guarantor."
+    },
+    {
+     "id": "e15_ville",
+     "folder": "inbox",
+     "fromName": "City of Namur",
+     "fromAddress": "proprete@namur-ville.be",
+     "to": "marcel.lambiotte@posteo.be",
+     "at": "2027-05-21 10:00",
+     "subject": "Report: droppings",
+     "body": "Hello,\n\nA resident of number 14 has reported droppings on her laundry \"for the ninth time.\" She adds that the bird is \"very handsome.\""
+    }
+   ],
+   "browser": [
+    {
+     "id": "b15_01",
+     "at": "2027-06-04 14:30",
+     "kind": "search",
+     "text": "how many years of pension is 90000 euros"
+    },
+    {
+     "id": "b15_02",
+     "at": "2027-06-04 14:41",
+     "kind": "search",
+     "text": "are pigeons sad in china"
+    },
+    {
+     "id": "b15_03",
+     "at": "2027-06-10 11:02",
+     "kind": "search",
+     "text": "who can sign pigeon export certificate"
+    },
+    {
+     "id": "b15_04",
+     "at": "2027-06-06 10:30",
+     "kind": "search",
+     "text": "fix ladder rung is string strong enough"
+    },
+    {
+     "id": "b15_05",
+     "at": "2027-05-20 08:30",
+     "kind": "search",
+     "text": "remove droppings from white shirt"
+    },
+    {
+     "id": "b15_06",
+     "at": "2027-06-12 21:20",
+     "kind": "search",
+     "text": "how many peas for a pigeon"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv15_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Didier Lambiotte",
+     "body": "He's asking for his phone and some birdseed. His hip is in three pieces and he's asking me if anyone closed the trapdoor.",
+     "level": "normal",
+     "conversation": "c15_didier",
+     "message": {
+      "id": "m_lv15_1",
+      "from": "didier15",
+      "at": "2027-06-14 10:20",
+      "text": "He's asking for his phone and some birdseed. His hip is in three pieces and he's asking me if anyone closed the trapdoor."
+     },
+     "opens": "message:m_lv15_1"
+    },
+    {
+     "id": "lv15_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Josiane",
+     "level": "normal",
+     "call": {
+      "id": "k_lv15_2",
+      "contact": "josiane",
+      "direction": "missed",
+      "at": "2027-06-14 10:21",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv15_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv15_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Hugues Materne",
+     "body": "",
+     "level": "normal",
+     "conversation": "c15_hugues",
+     "from": "hugues15",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv15_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Hugues Materne",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c15_hugues",
+     "deletesMessage": "m15_labo"
+    },
+    {
+     "id": "lv15_5",
+     "afterSeconds": 380,
+     "kind": "message",
+     "app": "messages",
+     "title": "Kristof Van Aerde",
+     "body": "Delivery confirmed for tonight, 18:00, at the Daussoulx rest area. Your go-between is bringing the crate. He seems in a hurry.",
+     "level": "urgent",
+     "conversation": "c15_kristof",
+     "message": {
+      "id": "m_lv15_5",
+      "from": "kristof15",
+      "at": "2027-06-14 10:26",
+      "text": "Delivery confirmed for tonight, 18:00, at the Daussoulx rest area. Your go-between is bringing the crate. He seems in a hurry."
+     },
+     "opens": "message:m_lv15_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_didier",
+   "contact": "didier15",
+   "role": "Marcel's son",
+   "age": 44,
+   "address": "Jambes",
+   "statement": "\"Yes, I want him to sell everything. Yes, I said I'd open the cages. I was at the furnace, at 1,400 degrees, until five in the morning.\"",
+   "verdict": "Didier Lambiotte wants an elevator for his father. He was at work all night, checked every half hour.",
+   "alibi": "His time clock puts him at the furnace from 20:50 to 5:00.",
+   "alibiEvidence": "e15_four",
+   "trap": "\"I'll open every cage, and that'll be the end of it.\""
+  },
+  {
+   "id": "s_roger",
+   "contact": "roger15",
+   "role": "Rival breeder",
+   "age": 68,
+   "address": "Salzinnes",
+   "statement": "\"I wanted to beat his Baron. Not take him. Where's the fun in beating a stolen pigeon?\"",
+   "verdict": "Roger Piette dreamed of winning just once. At the time of the theft, he was singing on a chair.",
+   "alibi": "The club dinner: forty witnesses, and a photo at 23:38.",
+   "alibiEvidence": "e15_chanson",
+   "trap": "\"I'll get that Baron of yours in the end.\""
+  },
+  {
+   "id": "s_oceane",
+   "contact": "oceane15",
+   "role": "Neighbor",
+   "age": 31,
+   "address": "Above the garden",
+   "statement": "\"Fine, I wrote 'pâté.' I also wrote to City Hall. I was home, I heard noise, and I didn't look. I feel awful.\"",
+   "verdict": "Océane Baudart complained about Baron every month, and fed him every morning.",
+   "alibi": "A saucer with his name on it, on her balcony.",
+   "alibiEvidence": "e15_soucoupe",
+   "trap": "\"Your Baron ends up as pâté. I mean it.\""
+  },
+  {
+   "id": "s_hugues",
+   "contact": "hugues15",
+   "role": "Vet and friend",
+   "age": 52,
+   "address": "Bouge",
+   "statement": "\"I got there at 7:10, with the pastries. He was on the ground, and the box was empty. I called right away. That's all I did.\"",
+   "verdict": "Hugues Materne stole Baron on Saturday night. Baron got away from him, and flew home. So Hugues came back and stole him a second time."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e15_horloge",
+   "title": "Baron came home on Sunday",
+   "importance": "key",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "message:m15_h2"
+   ],
+   "meaning": "At 6:41, Baron's ring goes through the clock. He was home. Someone took him again right after."
+  },
+  {
+   "id": "e15_tournee",
+   "title": "There at 6:28",
+   "importance": "key",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "track:t15_hugues"
+   ],
+   "meaning": "The vet shares his location when he's on call. He was at the loft at 22:31, then again from 6:28."
+  },
+  {
+   "id": "e15_dix",
+   "title": "\"It was 7:10\"",
+   "importance": "key",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "message:m15_dix"
+   ],
+   "meaning": "He says he arrived at 7:10 and found the box empty. He's lying by forty-two minutes."
+  },
+  {
+   "id": "e15_papier",
+   "title": "A certificate signed the day before",
+   "importance": "key",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "mail:e15_certif"
+   ],
+   "meaning": "On Friday at 19:30, he signs export papers for a pigeon Marcel refuses to sell."
+  },
+  {
+   "id": "e15_carreaux",
+   "title": "The star-cracked tile",
+   "importance": "key",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "photoInfo:p15_caisse",
+    "photoInfo:p15_vaccin"
+   ],
+   "meaning": "On Saturday at 23:18, Baron is in a crate, in front of the wall of Materne's practice."
+  },
+  {
+   "id": "e15_dette",
+   "title": "14,200 euros",
+   "importance": "supporting",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "mail:e15_labo",
+    "message:m15_labo"
+   ],
+   "meaning": "The lab cuts him off on June 15. The commission on the sale is 15,000.",
+   "anyOf": true
+  },
+  {
+   "id": "e15_heure9",
+   "title": "\"He always comes at 9:00\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_hugues"
+   ],
+   "refs": [
+    "calendar:cal15_couques"
+   ],
+   "meaning": "On Sundays, Hugues never arrives before nine. That Sunday, he did."
+  },
+  {
+   "id": "e15_four",
+   "title": "A night at the furnace",
+   "importance": "supporting",
+   "suspects": [
+    "s_didier"
+   ],
+   "refs": [
+    "photo:p15_badge",
+    "photoInfo:p15_badge",
+    "message:m15_nuit"
+   ],
+   "meaning": "Checked every thirty minutes, from 20:50 to 5:00.",
+   "anyOf": true
+  },
+  {
+   "id": "e15_chanson",
+   "title": "Standing on a chair",
+   "importance": "supporting",
+   "suspects": [
+    "s_roger"
+   ],
+   "refs": [
+    "photo:p15_repas",
+    "photoInfo:p15_repas"
+   ],
+   "meaning": "At 23:38, Roger is singing in front of the whole club.",
+   "anyOf": true
+  },
+  {
+   "id": "e15_soucoupe",
+   "title": "A \"BARON\" saucer",
+   "importance": "supporting",
+   "suspects": [
+    "s_oceane"
+   ],
+   "refs": [
+    "photo:p15_balcon",
+    "photoInfo:p15_balcon",
+    "note:n15_baron"
+   ],
+   "meaning": "She gave him crumbs every morning.",
+   "anyOf": true
+  },
+  {
+   "id": "f15_didier",
+   "title": "\"I'll open every cage\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_didier"
+   ],
+   "refs": [
+    "message:m15_cage",
+    "photo:p15_appart",
+    "photoInfo:p15_appart"
+   ],
+   "meaning": "The words of a son who's afraid of a ladder. He was right to be.",
+   "anyOf": true
+  },
+  {
+   "id": "f15_roger",
+   "title": "\"I'll get him in the end\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_roger"
+   ],
+   "refs": [
+    "message:m15_aurai",
+    "photo:p15_palmares",
+    "photoInfo:p15_palmares"
+   ],
+   "meaning": "He meant beating him. He's been saying it for eleven years.",
+   "anyOf": true
+  },
+  {
+   "id": "f15_oceane",
+   "title": "\"He ends up as pâté\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_oceane"
+   ],
+   "refs": [
+    "message:m15_pate",
+    "mail:e15_ville"
+   ],
+   "meaning": "Nine complaints to City Hall. In the ninth, she mentions he's very handsome.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "The loft clock logged Baron coming in twice. The second time was on Sunday.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "A stolen homing pigeon flies home. The thief knows it. Who was at the loft on Sunday, before anyone else?",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "The broker received a photo of Baron in a crate. Analyze it, then the vaccination one. Look at the wall.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e15_horloge",
+  "e15_tournee",
+  "e15_dix",
+  "e15_papier",
+  "e15_carreaux"
+ ],
+ "solution": {
+  "culprit": "s_hugues",
+  "headline": "Hugues Materne stole Baron. Twice.",
+  "summary": "He had a debt and a certificate. He forgot that a homing pigeon has only one address.",
+  "reveal": [
+   {
+    "at": "2027-06-11 19:30",
+    "text": "Hugues signs Baron's export papers",
+    "evidence": "e15_papier"
+   },
+   {
+    "at": "2027-06-12 22:34",
+    "text": "He opens the loft door and takes Baron",
+    "evidence": "e15_tournee"
+   },
+   {
+    "at": "2027-06-12 23:18",
+    "text": "Baron is in a crate, at his practice",
+    "evidence": "e15_carreaux"
+   },
+   {
+    "at": "2027-06-13 06:41",
+    "text": "Baron has escaped. He flies home",
+    "evidence": "e15_horloge"
+   },
+   {
+    "at": "2027-06-13 06:52",
+    "text": "Hugues was waiting. He takes him again",
+    "evidence": "e15_heure9"
+   },
+   {
+    "at": "2027-06-13 07:26",
+    "text": "\"It was 7:10, the cage was empty\"",
+    "evidence": "e15_dix"
+   }
+  ],
+  "story": [
+   "Hugues Materne owed his laboratory 14,200 euros. The commission on Baron was 15,000. He did the math, and signed the certificate on a Friday evening.",
+   "On Saturday at 22:34, he climbed up to the loft. Marcel heard the door. He went out in the dark, took the ladder, and the fourth rung gave way. Hugues had already left. He swears he heard nothing.",
+   "At dawn, at the practice, he opened the crate to give Baron some water. One second too long. Baron had flown from Limoges the day before; he crossed town in four minutes.",
+   "Hugues knew where he was going. Every breeder does. He got there first, waited in the car, and took Baron back at 6:52.",
+   "It was on his way back down that he saw Marcel in the grass. He put the crate in his trunk. Then he called for help. In that order.",
+   "Baron was found at the Daussoulx rest area, furious and in perfect health. They opened the crate by the side of the highway. He circled once in the sky, and flew home."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_didier",
+   "opening": {
+    "gesture": "He has burn marks on his sleeves and a coffee in his hand.",
+    "text": "I haven't slept. Neither has my father, he's talking to the window. Ask your questions, I'm going back up after."
+   },
+   "statements": [
+    {
+     "id": "s_didier_1",
+     "statement": {
+      "gesture": "He turns his cup.",
+      "text": "The pigeons are his life. I respect that. I've never said a word against them."
+     },
+     "pieces": [
+      "message:m15_cage",
+      "photo:p15_appart",
+      "photoInfo:p15_appart"
+     ],
+     "reaction": {
+      "gesture": "The cup stops.",
+      "text": "I said I'd open the cages. Yes. And he said they'd be back before I would. That hurt more than I let on."
+     },
+     "otherwise": {
+      "gesture": "He lifts one shoulder.",
+      "text": "I respect them. From a distance."
+     },
+     "unchallenged": {
+      "gesture": "He blows on his cold coffee.",
+      "text": "Baron has been turning his back on me for three years."
+     }
+    },
+    {
+     "id": "s_didier_2",
+     "statement": {
+      "gesture": "He folds his arms.",
+      "text": "Where was I? Working. I'm always working. That's what everyone holds against me."
+     },
+     "pieces": [
+      "photo:p15_badge",
+      "photoInfo:p15_badge",
+      "message:m15_nuit"
+     ],
+     "reaction": {
+      "gesture": "He unfolds his arms.",
+      "text": "Every half hour, they check we haven't fallen into the furnace. For my father, nobody was checking."
+     },
+     "otherwise": {
+      "gesture": "He checks his watch.",
+      "text": "At work, I told you."
+     },
+     "unchallenged": {
+      "gesture": "He yawns.",
+      "text": "We make jars. Millions of jars."
+     }
+    },
+    {
+     "id": "s_didier_3",
+     "statement": {
+      "gesture": "He speaks loudly.",
+      "text": "He fell because he's stubborn. That's all. There's no one to look for."
+     },
+     "pieces": [
+      "photo:p15_echelle",
+      "photoInfo:p15_echelle",
+      "note:n15_echelle",
+      "browser:b15_04",
+      "message:m15_porte"
+     ],
+     "reaction": {
+      "gesture": "He lowers his voice.",
+      "text": "String. He used string. I have a toolbox the size of a bathtub, and my father uses string, because he doesn't dare call me."
+     },
+     "otherwise": {
+      "gesture": "He puts the cup down too hard.",
+      "text": "Stubborn. Period."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his hands.",
+      "text": "Twelve rungs. At 71."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He crushes the cup.",
+    "text": "The union rep knows someone. He defends glassworkers, he can surely defend a son."
+   },
+   "closing": {
+    "gesture": "He gets up.",
+    "text": "You'll tell me if you find the bird? I want to be the one to give him the news."
+   },
+   "afterwards": {
+    "full": "Didier Lambiotte fixed all twelve rungs. Baron watched him do it. Facing him.",
+    "partial": "Didier Lambiotte talked about jars and shifts. He ran back to the hospital.",
+    "silent": "Didier Lambiotte fell asleep in the chair. They let him be."
+   }
+  },
+  {
+   "suspect": "s_roger",
+   "opening": {
+    "gesture": "He has almost no voice left.",
+    "text": "I sang too much. Then I cried. Could you speak softly?"
+   },
+   "statements": [
+    {
+     "id": "s_roger_1",
+     "statement": {
+      "gesture": "He gives a crooked smile.",
+      "text": "Marcel and I tease each other. Nothing mean. Ever."
+     },
+     "pieces": [
+      "message:m15_aurai",
+      "photo:p15_palmares",
+      "photoInfo:p15_palmares"
+     ],
+     "reaction": {
+      "gesture": "The smile goes away.",
+      "text": "\"One way or another.\" I wrote that. Eleven years as runner-up makes you say stupid things. I have an empty shelf at home, you know. I dust it."
+     },
+     "otherwise": {
+      "gesture": "He coughs.",
+      "text": "Just teasing."
+     },
+     "unchallenged": {
+      "gesture": "He looks for a lozenge.",
+      "text": "Garlic doesn't work. Write that down."
+     }
+    },
+    {
+     "id": "s_roger_2",
+     "statement": {
+      "gesture": "He looks away.",
+      "text": "Saturday night? I was... busy. There were people. I'd rather not talk about it."
+     },
+     "pieces": [
+      "photo:p15_repas",
+      "photoInfo:p15_repas",
+      "message:m15_garde"
+     ],
+     "reaction": {
+      "gesture": "He covers his eyes.",
+      "text": "On the chair. Yes. Forty people. Three songs. They cut the mic at the fourth. At least I have witnesses."
+     },
+     "otherwise": {
+      "gesture": "He blushes.",
+      "text": "Busy. That's all."
+     },
+     "unchallenged": {
+      "gesture": "He hums, then stops.",
+      "text": "I sing better sober."
+     }
+    },
+    {
+     "id": "s_roger_3",
+     "statement": {
+      "gesture": "He slaps the table with his palm.",
+      "text": "Whoever took him knows nothing. You can't steal a homing pigeon! They come home!"
+     },
+     "pieces": [
+      "message:m15_h2",
+      "note:n15_retour",
+      "message:m15_porte2",
+      "photo:p15_caisse",
+      "photoInfo:p15_caisse",
+      "mail:e15_certif"
+     ],
+     "reaction": {
+      "gesture": "He freezes.",
+      "text": "He came home. The little one came HOME. And someone was there, waiting. So it's someone who knows. It's one of us."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head.",
+      "text": "An amateur. Has to be."
+     },
+     "unchallenged": {
+      "gesture": "He sniffs.",
+      "text": "Mine got in at 15:58. I don't hold it against him."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He sits up.",
+    "text": "The club treasurer is a lawyer. He cheats at cards, but he's very good."
+   },
+   "closing": {
+    "gesture": "He puts his cap back on.",
+    "text": "If Baron comes home, I want to race against him. And lose. The normal way."
+   },
+   "afterwards": {
+    "full": "Roger Piette told everything. The following month, he came second. He cried with joy.",
+    "partial": "Roger Piette talked about the pigeons, not his envy. Then he lost his voice altogether.",
+    "silent": "Roger Piette said nothing. For once, the club missed his voice."
+   }
+  },
+  {
+   "suspect": "s_oceane",
+   "opening": {
+    "gesture": "She has a white stain on her shoulder. She hasn't cleaned it off.",
+    "text": "It's the last one he left me. On Friday. You'll think I'm an idiot."
+   },
+   "statements": [
+    {
+     "id": "s_oceane_1",
+     "statement": {
+      "gesture": "She talks fast.",
+      "text": "Things were fine between neighbors. A little comment now and then, about the laundry."
+     },
+     "pieces": [
+      "message:m15_pate",
+      "mail:e15_ville"
+     ],
+     "reaction": {
+      "gesture": "She closes her eyes.",
+      "text": "Nine complaints. And the word \"pâté.\" I reread that word last night. You should never write \"pâté\" to anyone."
+     },
+     "otherwise": {
+      "gesture": "She tugs at her sleeve.",
+      "text": "A comment or two."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the stain.",
+      "text": "His aim is excellent, you know."
+     }
+    },
+    {
+     "id": "s_oceane_2",
+     "statement": {
+      "gesture": "She raises her chin.",
+      "text": "I can't stand pigeons. That one or any other."
+     },
+     "pieces": [
+      "photo:p15_balcon",
+      "photoInfo:p15_balcon",
+      "message:m15_oc_app",
+      "note:n15_baron"
+     ],
+     "reaction": {
+      "gesture": "She laughs and cries at once.",
+      "text": "A saucer, yes. With his name on it. He'd tap on the window at 7:12. Today, at 7:12, I got up anyway."
+     },
+     "otherwise": {
+      "gesture": "She sniffs.",
+      "text": "Rats with wings."
+     },
+     "unchallenged": {
+      "gesture": "She pulls out a tissue full of crumbs.",
+      "text": "It's for... Nothing."
+     }
+    },
+    {
+     "id": "s_oceane_3",
+     "statement": {
+      "gesture": "She answers without looking up.",
+      "text": "I was asleep. I didn't see or hear a thing."
+     },
+     "pieces": [
+      "message:m15_bruit",
+      "call:k15_07",
+      "message:m15_porte",
+      "track:t15_hugues"
+     ],
+     "reaction": {
+      "gesture": "She lays her hands flat.",
+      "text": "I heard something fall. A thud. I thought he was gardening. I texted to complain, I called to complain, and he was on the ground."
+     },
+     "otherwise": {
+      "gesture": "She crumples the tissue.",
+      "text": "Didn't hear a thing."
+     },
+     "unchallenged": {
+      "gesture": "She picks up a crumb.",
+      "text": "The walls are thin."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She puts the tissue away.",
+    "text": "I have one. I'd hired him against the pigeon."
+   },
+   "closing": {
+    "gesture": "She stops at the door.",
+    "text": "Tomorrow morning I'm putting the saucer out. You never know."
+   },
+   "afterwards": {
+    "full": "Océane Baudart withdrew her nine complaints. She waters Marcel's flowers and talks to his loft.",
+    "partial": "Océane Baudart admitted the laundry, not the saucer. Crumbs fell out of her pocket as she left.",
+    "silent": "Océane Baudart said nothing. At 7:12, her curtain moved."
+   }
+  },
+  {
+   "suspect": "s_hugues",
+   "opening": {
+    "gesture": "He puts a paper bag on the table. Pastries, from yesterday.",
+    "text": "I couldn't eat them. I've looked after his birds for twenty years. Ask me anything."
+   },
+   "statements": [
+    {
+     "id": "s_hugues_1",
+     "statement": {
+      "gesture": "He smooths the bag.",
+      "text": "Ten past seven. I checked the time because of the ambulance. Not a minute earlier."
+     },
+     "pieces": [
+      "track:t15_hugues",
+      "message:m15_h2",
+      "message:m15_porte2",
+      "calendar:cal15_couques"
+     ],
+     "reaction": {
+      "gesture": "The bag tears.",
+      "text": "Six twenty-eight. I... I waited in the car. I didn't know Marcel was there, in the grass. It was barely light."
+     },
+     "otherwise": {
+      "gesture": "He folds the edge of the bag.",
+      "text": "Ten past seven. With the pastries."
+     },
+     "unchallenged": {
+      "gesture": "He pushes the bag toward you.",
+      "text": "They're all butter."
+     }
+    },
+    {
+     "id": "s_hugues_2",
+     "statement": {
+      "gesture": "He shakes his head.",
+      "text": "I haven't seen Baron since his shot in May. Poor thing."
+     },
+     "pieces": [
+      "photo:p15_caisse",
+      "photoInfo:p15_caisse",
+      "photo:p15_vaccin",
+      "photoInfo:p15_vaccin",
+      "message:m15_merci"
+     ],
+     "reaction": {
+      "gesture": "He looks at the photo of the wall, for a long time.",
+      "text": "That tile. My daughter broke it playing ball. I never wanted to replace it."
+     },
+     "otherwise": {
+      "gesture": "He spreads his hands.",
+      "text": "Not since May. I assure you."
+     },
+     "unchallenged": {
+      "gesture": "He rubs his eyes.",
+      "text": "Such a beautiful bird."
+     }
+    },
+    {
+     "id": "s_hugues_3",
+     "statement": {
+      "gesture": "He sits up.",
+      "text": "A vet doesn't sell animals, he heals them. I've never touched prize money."
+     },
+     "pieces": [
+      "mail:e15_certif",
+      "mail:e15_labo",
+      "message:m15_labo",
+      "mail:e15_kristof",
+      "message:m15_retard"
+     ],
+     "reaction": {
+      "gesture": "He speaks so low you have to lean in.",
+      "text": "Fourteen thousand two hundred. I signed on Friday. I told myself: one bird, against forty others I could go on treating. I did the math. I didn't count Marcel."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head, hurt.",
+      "text": "Twenty years I've treated them for free."
+     },
+     "unchallenged": {
+      "gesture": "He tucks a receipt into his pocket.",
+      "text": "Do you know what medicine costs?"
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He picks up the crumbs one by one.",
+    "text": "I'm going to call a lawyer. Will you give the pastries to someone?"
+   },
+   "closing": {
+    "gesture": "He stops in the doorway.",
+    "text": "He gets thirsty after a race. I only wanted to give him some water. That's how he got away."
+   },
+   "afterwards": {
+    "full": "After the verdict, Hugues returned the deposit and described the forty minutes. Marcel didn't press charges. He changed vets.",
+    "partial": "After the verdict, Hugues admitted the debt, not the wait in the car. The clock had logged the time.",
+    "silent": "Hugues said nothing. He left the pastries. Nobody touched them."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Marcel Lambiotte",
+    "text": "He's back. He circled the hospital three times. I'd know that bragging anywhere."
+   },
+   {
+    "kind": "press",
+    "from": "The Meuse Echo",
+    "title": "Baron: 640 km on Saturday, 11 km on Monday",
+    "text": "Belgium's most valuable pigeon was released by the highway. He flew home alone, ahead of the escort."
+   },
+   {
+    "kind": "message",
+    "from": "Lou",
+    "text": "HE ATE THE PEAS AND THE CROWN"
+   },
+   {
+    "kind": "message",
+    "from": "Océane Baudart",
+    "text": "My white sheet is ruined. Best day of the year."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "The Meuse Echo",
+    "title": "Baron theft: the vet stays silent",
+    "text": "Forty-two minutes remain unexplained. The loft clock has no doubts."
+   },
+   {
+    "kind": "message",
+    "from": "Didier Lambiotte",
+    "text": "Dad asked us to open the window. Baron flew in. The nurse screamed. He smiled."
+   },
+   {
+    "kind": "message",
+    "from": "Roger Piette",
+    "text": "I'll let him have the next race. Just one. In memory of the ladder."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "The Meuse Echo",
+    "title": "Baron still missing, wrong suspect released",
+    "text": "The buyer has left the country with \"a small piece of luggage.\""
+   },
+   {
+    "kind": "message",
+    "from": "Marcel Lambiotte",
+    "text": "That's not who did it. The little one would have bitten them."
+   },
+   {
+    "kind": "message",
+    "from": "Lou",
+    "text": "I'm leaving the peas out."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Namur police",
+    "text": "The plane leaves at 21:00. We need a name before then."
+   },
+   {
+    "kind": "message",
+    "from": "Océane Baudart",
+    "text": "7:12. Nobody at the window."
+   },
+   {
+    "kind": "press",
+    "from": "The Meuse Echo",
+    "title": "The king of the sky has vanished",
+    "text": "On the roof, thirty-nine pigeons are looking south."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_015_ok",
+   "text": "It's Lacaze. The pigeon got home before we did. Before the police car, I might add. I was beaten by a bird."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_015_ko",
+   "text": "It's Lacaze. The buyer's flying out tonight, with a small crate. Go back to the clock. It wrote everything down."
+  }
+ }
+}

@@ -7,7 +7,7 @@ story: Jeanne a signé un héritage qu'elle n'attendait pas : la maison d'un inc
 river: 0 .5 .3 .46 .65 .56 1 .5
 P moulin | home | .22 .22 | Vieux moulin ¦ Old Mill | Rive nord. Inhabité, l'électricité y marche encore. ¦ North bank. Empty, but the power still works.
 P manoir | home | .50 .18 | Manoir des Ifs ¦ Yew Manor | Rive nord. À vendre, compteur coupé. ¦ North bank. For sale, power cut off.
-P auberge | food | .80 .24 | Auberge du Gué ¦ Ford Inn | Rive nord. Douze tables, un seul service. ¦ North bank. Twelve tables, one sitting.
+P auberge | snack | .80 .24 | Auberge du Gué ¦ Ford Inn | Rive nord. Douze tables, un seul service. ¦ North bank. Twelve tables, one sitting.
 P gare | station | .20 .74 | Halte de Brame ¦ Brame Halt | Rive sud. Un train par jour, à 7 h. ¦ South bank. One train a day, at 7:00.
 P mairie | work | .46 .80 | Mairie ¦ Town Hall | Rive sud. Archives ouvertes jusqu'à 18 h. ¦ South bank. Archives open until 18:00.
 P parents | home | .68 .72 | Chez ses parents ¦ Her parents' | Rive sud. Ils se couchent tard. ¦ South bank. They go to bed late.
@@ -46,7 +46,7 @@ story: C'était son premier jour d'institutrice remplaçante. À 9 h, vingt-deux
 rail: 0 .62 .4 .5 .7 .52 1 .4
 P ecole | school | .20 .22 | École de Mareuil-le-Haut ¦ Mareuil-le-Haut School | Au nord de la voie. Fermée depuis deux ans. ¦ North of the tracks. Closed for two years.
 P bus | station | .46 .20 | Terminus du bus 12 ¦ Bus 12 Terminus | Au nord de la voie. Un abri vitré, vide. ¦ North of the tracks. An empty glass shelter.
-P cafe | food | .76 .16 | Café des Sports ¦ Sports Café | Au nord de la voie. Ouvre à 11 h. ¦ North of the tracks. Opens at 11:00.
+P cafe | snack | .76 .16 | Café des Sports ¦ Sports Café | Au nord de la voie. Ouvre à 11 h. ¦ North of the tracks. Opens at 11:00.
 P mareuil | school | .30 .82 | École de Mareuil-le-Bas ¦ Mareuil-le-Bas School | Au sud de la voie. C'est ici qu'on l'attend. ¦ South of the tracks. This is where she's expected.
 P medecin | care | .54 .74 | Cabinet médical ¦ Doctor's Office | Au sud de la voie. Ouvert dès 8 h. ¦ South of the tracks. Open from 8:00.
 P appart | home | .80 .66 | Son appartement ¦ Her apartment | Au sud de la voie. ¦ South of the tracks.
@@ -106,7 +106,7 @@ P ile | water | .24 .18 | Îlot aux Oiseaux ¦ Bird Island | En mer. Découvert 
 P bouee | water | .54 .14 | Bouée du large ¦ Outer Buoy | En mer. Rien pour se tenir. ¦ At sea. Nothing to hold on to.
 P phare | water | .82 .18 | Phare des Pierres ¦ Stone Lighthouse | En mer. Lampe et caméra automatiques. ¦ At sea. Automatic lamp and camera.
 P port | work | .20 .62 | Criée ¦ Fish Auction | À terre. Ouverte dès 4 h, très éclairée. ¦ On land. Open from 4:00, brightly lit.
-P bar | food | .48 .64 | Café du Port ¦ Harbor Café | À terre. Ouvre à 5 h. ¦ On land. Opens at 5:00.
+P bar | snack | .48 .64 | Café du Port ¦ Harbor Café | À terre. Ouvre à 5 h. ¦ On land. Opens at 5:00.
 P frere | home | .78 .60 | Chez son frère ¦ His brother's | À terre. ¦ On land.
 P hop | care | .50 .88 | Hôpital ¦ Hospital | À terre. ¦ On land.
 T cafe | photo | port bar frere hop | Le café, à bord ¦ The coffee on board | Encore chaud à 6 h 30. Le bateau a mis vingt minutes à rentrer. ¦ Still warm at 6:30. The boat took twenty minutes to come home. | À 6 h 10, il était à bord, au large : il n'est pas à terre. ¦ At 6:10 he was on board, out at sea: he isn't on land.
@@ -231,7 +231,7 @@ P oncle | home | .20 .82 | Chez son oncle ¦ His uncle's | Rive sud. Longtemps s
 P carr | parking | .44 .78 | Carrière ¦ Quarry | Rive sud. Fouillée trois fois. ¦ South bank. Searched three times.
 P ecole | school | .66 .74 | École Pasteur ¦ Pasteur School | Rive sud. ¦ South bank.
 P usine | work | .88 .72 | Usine à gaz ¦ Gasworks | Rive sud. ¦ South bank.
-P bar | food | .56 .92 | Café des Lavandières ¦ Washerwomen's Café | Rive sud. ¦ South bank.
+P bar | snack | .56 .92 | Café des Lavandières ¦ Washerwomen's Café | Rive sud. ¦ South bank.
 T velo | photo | oncle carr ecole usine bar | La photo mal classée ¦ The misfiled photo | Datée du 14 juin 1998, 19 h 20 : un vélo vert contre un mur de la rive nord. ¦ Dated June 14, 1998, 19:20: a green bike against a wall on the north bank. | À 19 h 20, il était déjà sur la rive nord. ¦ By 19:20 he was already on the north bank.
 T cir | ticket | cirque | Autorisation du cirque ¦ Circus permit | Place libérée le 13 juin, à 9 h. ¦ Site vacated on June 13 at 9:00. | Le cirque était parti la veille. ¦ The circus had left the day before.
 T gre | web | gare | Journal du 14 juin 1998 ¦ Newspaper, June 14, 1998 | « Quatorzième jour de grève : pas un train au nord. » ¦ "Day fourteen of the strike: no trains in the north." | Aucun train, gare fermée. ¦ No trains, station closed.

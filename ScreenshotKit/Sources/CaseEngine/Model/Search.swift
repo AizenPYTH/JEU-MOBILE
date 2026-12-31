@@ -39,7 +39,7 @@ public struct SearchPoint: Codable, Sendable, Hashable {
 
 public struct SearchPlace: Codable, Sendable, Identifiable, Hashable {
     public enum Kind: String, Codable, Sendable, CaseIterable {
-        case home, station, shop, park, school, sport, culture, water, work, food, night, care, worship, parking, farm
+        case home, station, shop, park, school, sport, culture, water, work, snack, night, care, worship, parking, farm
     }
 
     public var id: String

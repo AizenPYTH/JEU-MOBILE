@@ -46,6 +46,9 @@ enum PhotoFormat {
         case "garden_stairs": return "stairs"
         case "villa_morning": return "house"
         case "mountain": return "mountain.2"
+        case "bird": return "bird"
+        case "boat": return "sailboat"
+        case "stage": return "theatermasks"
         default: return "photo"
         }
     }

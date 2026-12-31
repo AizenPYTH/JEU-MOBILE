@@ -56,7 +56,7 @@ struct DutyStrip: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
                 layout {
                     figure("\(solved)/\(career.totals[.investigation] ?? 0)", L10n.t("duty.cases"), symbol: "folder.fill")
-                    figure("\(career.streak)", L10n.f("duty.streak", career.streak), symbol: "flame.fill")
+                    figure("\(career.streak)", L10n.t("duty.streak"), symbol: "flame.fill")
                     figure("\(distinctions)/\(Distinction.allCases.count)", L10n.t("duty.distinctions"), symbol: "rosette")
                 }
             }

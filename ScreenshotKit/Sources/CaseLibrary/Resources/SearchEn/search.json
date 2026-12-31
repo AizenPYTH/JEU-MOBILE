@@ -44,7 +44,7 @@
     {
      "id": "pain",
      "name": "Petit Bakery",
-     "kind": "food",
+     "kind": "snack",
      "note": "Takeaway only: no tables, no chairs.",
      "x": 0.56,
      "y": 0.78
@@ -125,7 +125,7 @@
     {
      "id": "cafe",
      "name": "Clock Café",
-     "kind": "food",
+     "kind": "snack",
      "note": "Tables outside; you pay at the table.",
      "x": 0.24,
      "y": 0.4
@@ -582,7 +582,7 @@
     {
      "id": "pizz",
      "name": "Roma Pizzeria",
-     "kind": "food",
+     "kind": "snack",
      "note": "You can hear the street, not the trains.",
      "x": 0.28,
      "y": 0.6
@@ -1128,7 +1128,7 @@
     {
      "id": "auberge",
      "name": "Bridge Inn",
-     "kind": "food",
+     "kind": "snack",
      "note": "700 m. By the road.",
      "x": 0.82,
      "y": 0.76
@@ -1220,7 +1220,7 @@
     {
      "id": "brasserie",
      "name": "Parvis Brasserie",
-     "kind": "food",
+     "kind": "snack",
      "note": "Packed before the show.",
      "x": 0.22,
      "y": 0.2
@@ -1494,7 +1494,7 @@
     {
      "id": "auberge",
      "name": "Ford Inn",
-     "kind": "food",
+     "kind": "snack",
      "note": "North bank. Twelve tables, one sitting.",
      "x": 0.8,
      "y": 0.24
@@ -1783,7 +1783,7 @@
     {
      "id": "cafe",
      "name": "Sports Café",
-     "kind": "food",
+     "kind": "snack",
      "note": "North of the tracks. Opens at 11:00.",
      "x": 0.76,
      "y": 0.16
@@ -2222,7 +2222,7 @@
     {
      "id": "bar",
      "name": "Harbor Café",
-     "kind": "food",
+     "kind": "snack",
      "note": "On land. Opens at 5:00.",
      "x": 0.48,
      "y": 0.64
@@ -3152,7 +3152,7 @@
     {
      "id": "bar",
      "name": "Washerwomen's Café",
-     "kind": "food",
+     "kind": "snack",
      "note": "South bank.",
      "x": 0.56,
      "y": 0.92

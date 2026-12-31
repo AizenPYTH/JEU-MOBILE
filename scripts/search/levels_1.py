@@ -8,7 +8,7 @@ P biblio | culture | .28 .24 | Bibliothèque des Tilleuls ¦ Linden Library | Ou
 P square | park | .66 .18 | Square Colbert ¦ Colbert Square | Des jeux, deux bancs, aucun abri. ¦ A playground, two benches, no shelter.
 P piscine | sport | .82 .52 | Piscine municipale ¦ Town Pool | Au chaud. Fermée un jour par semaine. ¦ Nice and warm. Closed one day a week.
 P mamie | home | .22 .70 | Chez sa grand-mère ¦ Her grandmother's | Zoé n'a pas la clé. ¦ Zoé doesn't have a key.
-P pain | food | .56 .78 | Boulangerie Petit ¦ Petit Bakery | À emporter seulement : ni table, ni chaise. ¦ Takeaway only: no tables, no chairs.
+P pain | snack | .56 .78 | Boulangerie Petit ¦ Petit Bakery | À emporter seulement : ni table, ni chaise. ¦ Takeaway only: no tables, no chairs.
 T msg | message | square pain mamie | Message de Zoé, 17 h 10 ¦ Text from Zoé, 17:10 | « Je suis assise au chaud, à une table. Tu viens quand tu peux. » ¦ "I'm sitting at a table, it's warm. Come when you can." | Au chaud, à une table : ni le square, ni la boulangerie, ni devant une porte fermée. ¦ Warm, at a table: not the square, not the bakery, not outside a locked door.
 T site | web | piscine | Site de la ville, horaires ¦ Town website, opening hours | Mardi : piscine fermée pour entretien. ¦ Tuesday: pool closed for maintenance. | La piscine était fermée ce jour-là. ¦ The pool was closed that day.
 T cam | camera | | Caméra de l'école, 16 h 38 ¦ School camera, 16:38 | Zoé s'éloigne seule, parapluie ouvert. ¦ Zoé walks away alone, umbrella up. | Elle part, mais on ne voit pas vers où. ¦ She leaves, but you can't tell which way.
@@ -21,7 +21,7 @@ Albert Roussel | 81
 seen: Samedi, 9 h 15, en bas de chez lui. Béret, cabas à roulettes. ¦ Saturday, 9:15, outside his building. Beret, shopping cart.
 story: Albert oublie un peu les heures, jamais les visages. Son fils l'attend pour déjeuner. À 14 h, l'assiette est froide. ¦ Albert loses track of time a little, never of faces. His son is expecting him for lunch. By 14:00, the plate is cold.
 P marche | shop | .50 .22 | Halles du marché ¦ Market Hall | Sur la place. Les étals ferment à 15 h. ¦ On the square. Stalls close at 15:00.
-P cafe | food | .24 .40 | Café de l'Horloge ¦ Clock Café | En terrasse, on paie à table. ¦ Tables outside; you pay at the table.
+P cafe | snack | .24 .40 | Café de l'Horloge ¦ Clock Café | En terrasse, on paie à table. ¦ Tables outside; you pay at the table.
 P gare | station | .80 .30 | Gare routière ¦ Bus Station | Tout au bout de la ligne. ¦ At the very end of the line.
 P cime | worship | .74 .72 | Vieux cimetière ¦ Old Cemetery | Sur la colline. Sa femme y repose. ¦ On the hill. His wife is buried there.
 P banque | work | .30 .76 | Banque de la Poste ¦ Post Office Bank | Fermée le samedi après-midi. ¦ Closed on Saturday afternoons.
@@ -89,7 +89,7 @@ rail: .62 0 .6 .3 .7 .62 .66 1
 P quai | station | .66 .20 | Petite gare de Saint-Clair ¦ Saint-Clair Station | Au bord de la voie. Le dernier train est à 21 h 40. ¦ By the tracks. The last train is at 21:40.
 P stade | sport | .24 .26 | Stade ¦ Stadium | Éclairé les soirs d'entraînement. ¦ Lit up on training nights.
 P depot | work | .76 .72 | Dépôt des trains ¦ Train Depot | Au bord de la voie. Grillagé, gardé par des chiens. ¦ By the tracks. Fenced, guarded by dogs.
-P pizz | food | .28 .60 | Pizzeria Roma ¦ Roma Pizzeria | On entend la rue, pas les trains. ¦ You can hear the street, not the trains.
+P pizz | snack | .28 .60 | Pizzeria Roma ¦ Roma Pizzeria | On entend la rue, pas les trains. ¦ You can hear the street, not the trains.
 P cousin | home | .50 .84 | Chez son cousin ¦ His cousin's | Au bord de la voie. Le cousin est en colonie. ¦ By the tracks. The cousin is away at camp.
 T voc | call | stade pizz | Message vocal, 20 h 50 ¦ Voicemail, 20:50 | « Tout va bien, papa… » Derrière lui, un train passe, tout près. ¦ "I'm fine, Dad…" Behind him, a train goes by, very close. | Un train tout près : ni le stade, ni la pizzeria. ¦ A train that close: not the stadium, not the pizzeria.
 T gard | camera | depot | Caméra du dépôt ¦ Depot camera | Les chiens dorment. Personne au grillage. ¦ The dogs are asleep. Nobody at the fence. | Les chiens auraient réagi. ¦ The dogs would have reacted.
@@ -163,7 +163,7 @@ P lac | water | .56 .24 | Lac noir ¦ Black Lake | 1 900 m. Plage de galets, san
 P crete | park | .84 .20 | Crête des Vents ¦ Windy Ridge | 2 300 m. Vent violent aujourd'hui. ¦ 2,300 m. Gale-force winds today.
 P bergerie | farm | .26 .56 | Bergerie ¦ Sheepfold | 1 200 m. Des chiens, un berger. ¦ 1,200 m. Dogs, a shepherd.
 P foret | park | .56 .62 | Forêt des Hêtres ¦ Beech Forest | 1 000 m. Le chemin est balisé. ¦ 1,000 m. A marked trail.
-P auberge | food | .82 .76 | Auberge du Pont ¦ Bridge Inn | 700 m. Au bord de la route. ¦ 700 m. By the road.
+P auberge | snack | .82 .76 | Auberge du Pont ¦ Bridge Inn | 700 m. Au bord de la route. ¦ 700 m. By the road.
 T alti | web | bergerie foret auberge | Sa montre, altitude à 11 h ¦ Her watch, altitude at 11:00 | 1 830 mètres, puis plus de batterie. ¦ 1,830 meters, then the battery died. | À 1 830 m, et avec ce brouillard, elle n'est pas redescendue sous les 1 200 m. ¦ At 1,830 m, in that fog, she hasn't come back down below 1,200 m.
 T fumee | camera | lac crete | Webcam de la vallée, 14 h 50 ¦ Valley webcam, 14:50 | Entre deux nuages, une mince fumée, tout là-haut. ¦ Between two clouds, a thin line of smoke, way up high. | De la fumée : quelqu'un a un feu. Pas sur des galets nus, ni en plein vent. ¦ Smoke: someone has a fire going. Not on bare pebbles, nor in a gale.
 T vent | web | crete | Météo de montagne ¦ Mountain weather | Crête : rafales à 110 km/h depuis 10 h. ¦ Ridge: 110 km/h gusts since 10:00. | On ne tient pas debout sur la crête. ¦ You can't stand up on the ridge.
@@ -177,7 +177,7 @@ Victor Salva | 63
 seen: Mercredi, 17 h, à la sortie des artistes. Écharpe rouge. ¦ Wednesday, 17:00, at the stage door. Red scarf.
 story: Dans deux heures, il joue Cyrano pour la dernière fois. Sa loge est ouverte. Le nez en carton est sur la table. ¦ In two hours, he plays Cyrano for the last time. His dressing room is open. The cardboard nose is on the table.
 P theatre | culture | .50 .30 | Grenier du théâtre ¦ Theater Attic | Au-dessus de la scène. On y entre par la scène. ¦ Above the stage. You get in from the stage.
-P brasserie | food | .22 .20 | Brasserie du Parvis ¦ Parvis Brasserie | Bondée avant le spectacle. ¦ Packed before the show.
+P brasserie | snack | .22 .20 | Brasserie du Parvis ¦ Parvis Brasserie | Bondée avant le spectacle. ¦ Packed before the show.
 P quai | water | .80 .22 | Quai des Brumes ¦ Misty Quay | Un banc face au fleuve. ¦ A bench facing the river.
 P hotel | night | .20 .62 | Son hôtel ¦ His hotel | Clé à carte. Relié au théâtre par une cour. ¦ Key card. Connected to the theater by a courtyard.
 P gare | station | .52 .72 | Gare centrale ¦ Central Station | Trains jusqu'à minuit. ¦ Trains until midnight.
