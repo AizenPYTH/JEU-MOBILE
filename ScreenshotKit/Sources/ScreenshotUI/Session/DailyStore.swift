@@ -14,6 +14,14 @@ struct DailyToday {
     var isLate = false
 }
 
+/// How a finished day went.
+struct DailyResult: Codable, Equatable {
+    var day: DayStamp
+    var solved: Bool
+    var tries: Int
+    var date: Date
+}
+
 /// « L'affaire du jour » on this phone: today's attempt and the days played. No account, no server.
 @MainActor
 enum DailyStore {
@@ -23,6 +31,8 @@ enum DailyStore {
         var played: Set<DayStamp> = []
         /// Attempts at the days before (absent before the 1.3): begun on their day, or caught up.
         var late: [DailyPlay]?
+        /// How each finished day went (absent before the 2.0).
+        var results: [DailyResult]?
 
         func attempt(on day: DayStamp) -> DailyPlay? {
             play.flatMap { $0.day == day ? $0 : nil } ?? late?.first { $0.day == day }
@@ -73,11 +83,34 @@ enum DailyStore {
             save.play = item.play
             if item.play.isOver { save.played.insert(item.day) }
         }
+        if item.play.isOver, !(save.results ?? []).contains(where: { $0.day == item.day }) {
+            save.results = (save.results ?? []) + [DailyResult(day: item.day, solved: item.play.solved, tries: item.play.answers.count, date: .now)]
+        }
         if let data = try? JSONEncoder().encode(save) { UserDefaults.standard.set(data, forKey: key) }
         return item.isLate ? 0 : DailyStreak.count(save.played, today: item.day)
     }
 
     static func reset() { UserDefaults.standard.removeObject(forKey: key) }
+
+    static func day(_ date: Date = .now) -> DayStamp { testDay ?? DayStamp(date, calendar: .current) }
+
+    static func playedDays() -> Set<DayStamp> { load().played }
+
+    /// The finished days; those played before the 2.0 are read from the attempts still kept.
+    static func results() -> [DailyResult] {
+        let save = load()
+        var all = save.results ?? []
+        for play in ([save.play].compactMap { $0 } + (save.late ?? [])) where play.isOver && !all.contains(where: { $0.day == play.day }) {
+            all.append(DailyResult(day: play.day, solved: play.solved, tries: play.answers.count, date: date(of: play.day)))
+        }
+        return all
+    }
+
+    /// Noon of that day.
+    private static func date(of day: DayStamp) -> Date {
+        let start = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2027, month: 1, day: 4, hour: 12)) ?? .now
+        return Calendar.current.date(byAdding: .day, value: day.index, to: start) ?? .now
+    }
 
     private static func load() -> Save {
         UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(Save.self, from: $0) } ?? Save()

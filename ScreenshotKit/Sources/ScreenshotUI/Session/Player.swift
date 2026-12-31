@@ -38,46 +38,6 @@ struct PlayerIdentity: Equatable {
     static let `default` = PlayerIdentity(id: .elise, appearance: .a)
 }
 
-/// Ranks of the BEN. The threshold is the number of cases solved (06 §0): 0 → ENQUÊTEUR,
-/// 1 → INSPECTEUR, 2–3 → SENIOR, 4 and more → EXPÉRIMENTÉ. There is no lower rank.
-enum Rank: Int, CaseIterable, Comparable {
-    case enqueteur, inspecteur, senior, experimente
-
-    static func < (lhs: Rank, rhs: Rank) -> Bool { lhs.rawValue < rhs.rawValue }
-
-    static func forSolved(_ solved: Int) -> Rank {
-        switch solved {
-        case ..<1: .enqueteur
-        case 1: .inspecteur
-        case 2...3: .senior
-        default: .experimente
-        }
-    }
-
-    var title: String { L10n.t("rank.\(key)") }
-    /// The rank as it applies to the investigator: « INSPECTRICE » for Élise, « INSPECTEUR » for
-    /// Vincent (the Bureau's greeting, the BEN card).
-    func title(feminine: Bool) -> String { L10n.t(feminine ? "rank.\(key)F" : "rank.\(key)") }
-    /// Cases to solve to reach the next rank (nil at the top).
-    var nextThreshold: Int? {
-        switch self {
-        case .enqueteur: 1
-        case .inspecteur: 2
-        case .senior: 4
-        case .experimente: nil
-        }
-    }
-
-    private var key: String {
-        switch self {
-        case .enqueteur: "enqueteur"
-        case .inspecteur: "inspecteur"
-        case .senior: "senior"
-        case .experimente: "experimente"
-        }
-    }
-}
-
 /// The player's identity and career state, stored in UserDefaults.
 enum PlayerStore {
     static let playerKey = "conclude.player"

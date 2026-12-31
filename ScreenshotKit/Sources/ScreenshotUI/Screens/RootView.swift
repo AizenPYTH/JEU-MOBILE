@@ -49,6 +49,9 @@ struct GameRoot: View {
         case home
         /// « L'affaire du jour »: a one-minute challenge, from its card on the Bureau.
         case daily(DailyToday)
+        /// « Avis de recherche »: one missing person, or « Alerte express ».
+        case search(SearchLevel)
+        case express
         /// HISTOIRE (hub, creator, scenes, chapter results, office…).
         case story
         /// A story case's briefing (its own save slot; back to the story).
@@ -126,8 +129,21 @@ struct GameRoot: View {
     @Environment(\.requestReview) private var requestReview
     /// An investigation was just solved: Apple's review request waits for the Bureau.
     @State private var reviewOwed = false
-    /// « Quoi de neuf », once after an update.
+    /// « Quoi de neuf », once after an update, then from the Bureau.
     @State private var showsNews = false
+    /// Rank, streak, distinctions, objectives: every mode together.
+    @State private var career: Career
+    @State private var distinctions: [Distinction: Date] = [:]
+    /// Just earned: shown on the Bureau until it is left.
+    @State private var earned: (rank: String?, distinctions: [Distinction]) = (nil, [])
+    @State private var search = SearchStore.load()
+    /// The page that explains the reminders.
+    @State private var offer: OfferedPage?
+
+    struct OfferedPage: Identifiable {
+        let page: ReminderOffer.Page
+        var id: Int { page == .ask ? 0 : 1 }
+    }
     private let cases: [CaseFile]
     private let rules: GameRules?
     private let loadError: String?
@@ -141,6 +157,7 @@ struct GameRoot: View {
         rules = boot.rules
         loadError = boot.loadError
         self.onRetry = onRetry
+        _career = State(initialValue: CareerStore.career(cases: boot.cases))
         let inProgress = boot.savedGame.map { saved in boot.cases.contains { $0.id == saved.snapshot.caseID } } ?? false
         let mainIDs = Set(boot.cases.filter(\.isMainInvestigation).map(\.id))
         var first = Stage.home
@@ -160,7 +177,10 @@ struct GameRoot: View {
             content
         }
         .preferredColorScheme(.dark)
-        .onAppear(perform: refreshDaily)
+        .onAppear {
+            refreshDaily()
+            refreshCareer()
+        }
         .onChange(of: scenePhase) { _, phase in
             // Back after midnight: a new day.
             if phase == .active {
@@ -173,7 +193,16 @@ struct GameRoot: View {
             await StoreVersion.shared.refresh()
         }
         .sheet(isPresented: $showsNews) {
-            WhatsNewView(cases: mainCases.filter { News.cases.contains($0.id) }, onClose: { showsNews = false })
+            WhatsNewView(cases: mainCases, onClose: { showsNews = false })
+                .presentationDetents([.large])
+                .presentationCornerRadius(Trace.Radius.sheet)
+                .presentationBackground(Trace.Colors.paper)
+        }
+        .sheet(item: $offer) { offered in
+            RemindersPage(page: offered.page, onAccept: {
+                offer = nil
+                Task { await Reminders.accept(offered.page) }
+            }, onClose: { offer = nil })
                 .presentationDetents([.large])
                 .presentationCornerRadius(Trace.Radius.sheet)
                 .presentationBackground(Trace.Colors.paper)
@@ -181,18 +210,26 @@ struct GameRoot: View {
         .animation(noMotion ? .easeInOut(duration: 0.2) : Trace.Motion.paper, value: stageKey)
         .onChange(of: stageKey) { _, key in
             // The stamp belongs to the return to the Bureau (through the assignment, once).
-            if key != "home" && key != "assignment" && key != "who" && key != "thanks" { justFiled = nil }
+            if key != "home" && key != "assignment" && key != "who" && key != "thanks" {
+                justFiled = nil
+                earned = (nil, [])
+            }
         }
         .task(id: stageKey) {
-            // The Bureau is there first; then iOS asks, once in the life of the game.
-            guard stageKey == "home", UITestHooks.asksForReminders else { return }
-            try? await Task.sleep(for: .seconds(1))
-            guard !Task.isCancelled else { return }
-            await Reminders.askOnFirstEntry()
+            // The Bureau is there first; then the game explains its reminders, once something was finished, and
+            // never on top of Apple's review request or of « Quoi de neuf ».
+            guard stageKey == "home", UITestHooks.asksForReminders, !reviewOwed else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled, !showsNews, offer == nil,
+                  let page = await Reminders.offer(finished: career.events.count), !Task.isCancelled, !showsNews else { return }
+            Reminders.noteOffer()
+            offer = OfferedPage(page: page)
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
-            case .active: Reminders.clear()
+            case .active:
+                Reminders.clear()
+                CareerStore.noteOpening()
             case .background: writeReminders()
             default: break
             }
@@ -237,6 +274,31 @@ struct GameRoot: View {
         missedDaily = DailyStore.missed()
     }
 
+    /// After anything finished: the figures, and what was just earned. Returns what is new.
+    @discardableResult
+    private func refreshCareer() -> (rank: Rank?, distinctions: [Distinction]) {
+        guard loadError == nil else { return (nil, []) }
+        search = SearchStore.load()
+        let update = CareerStore.update(cases: cases)
+        career = update.career
+        distinctions = CareerStore.earnedDates()
+        if let rank = update.rank { earned.rank = rank.title(feminine: identity.id.isFeminine) }
+        earned.distinctions += update.new.filter { !earned.distinctions.contains($0) }
+        return (update.rank, update.new)
+    }
+
+    /// Back from « L'affaire du jour »: a series of « L'affaire du jour » just grew.
+    private func dailyClosed(_ before: Int) {
+        refreshDaily()
+        let new = refreshCareer()
+        var moment = ReviewPrompt.Moment()
+        moment.solvedCases = career.solved(.investigation)
+        moment.newDistinction = !new.distinctions.isEmpty
+        if career.streak > before { moment.streak = career.streak }
+        reviewOwed = ReviewPrompt.isDue(moment, lastAsked: Preferences.reviewDate, now: .now)
+        goHome()
+    }
+
     /// Screens slide in (fade + 24 pt); with reduced motion, they only fade.
     private var push: AnyTransition {
         noMotion ? .opacity : .opacity.combined(with: .offset(x: 24))
@@ -273,6 +335,13 @@ struct GameRoot: View {
                            daily: daily,
                            missedDaily: missedDaily,
                            onDaily: { stage = .daily($0) },
+                           search: SearchStore.catalog.map { ($0, search) },
+                           onSearch: { stage = .search($0) },
+                           onExpress: { stage = .express },
+                           career: career,
+                           earned: earned,
+                           distinctionCount: distinctions.count,
+                           onNews: { showsNews = true },
                            update: StoreVersion.shared.offered,
                            onOpen: { stage = .intro($0) },
                            onResume: resumeSaved,
@@ -287,11 +356,22 @@ struct GameRoot: View {
                            onTab: selectTab)
                     .transition(.opacity)
             case .daily(let today):
-                DailyView(today: today, onClose: {
-                    refreshDaily()
-                    goHome()
-                })
-                .transition(push)
+                DailyView(today: today, onClose: { dailyClosed(career.streak) })
+                    .transition(push)
+            case .search(let level):
+                SearchView(level: level, number: SearchStore.number(of: level),
+                           saved: search.current.flatMap { $0.levelID == level.id && !$0.isOver ? $0 : nil },
+                           next: { progress in SearchStore.catalog.flatMap { progress.next(in: $0) } },
+                           onNext: { next in
+                               refreshCareer()
+                               stage = .search(next)
+                           },
+                           onClose: leaveSearch)
+                    .id(level.id)
+                    .transition(push)
+            case .express:
+                ExpressView(onClose: leaveSearch)
+                    .transition(push)
             case .story:
                 StoryRootView(story: story, caseInfo: storyCaseInfo, report: solvedReport, onExit: {
                     deskMode = .story
@@ -339,11 +419,12 @@ struct GameRoot: View {
                                      PlayerStore.identity = chosen
                                      identity = chosen
                                  },
+                                 career: career, distinctions: distinctions, search: search, alibis: alibiCases,
                                  onSettings: { openSettings(from: .profile) },
                                  onTab: selectTab)
                     .transition(.opacity)
             case .settings:
-                GameSettingsView(onBack: { stage = settingsReturn })
+                GameSettingsView(cases: mainCases, onBack: { stage = settingsReturn })
                     .transition(push)
             case .intro(let file):
                 DossierView(caseFile: file,
@@ -428,14 +509,17 @@ struct GameRoot: View {
         })
     }
 
-    /// Rank from the number of investigations solved (ENQUÊTEUR → INSPECTEUR → SENIOR → EXPÉRIMENTÉ).
-    private var rank: Rank {
-        Rank.forSolved(mainCases.filter { progress[$0.id]?.solved == true }.count)
+    private var rank: Rank { career.rank }
+
+    private func leaveSearch() {
+        deskMode = .search
+        goHome()
     }
 
     private func selectTab(_ tab: DeskTab) {
         attempts = ProgressStore.attempts()
         savedGame = SavedInvestigationStore.load()
+        refreshCareer()
         switch tab {
         case .bureau:
             refreshStory()
@@ -455,6 +539,8 @@ struct GameRoot: View {
         case .whoInvestigates: "who"
         case .home: "home"
         case .daily: "daily"
+        case .search(let level): "search-\(level.id)"
+        case .express: "express"
         case .story: "story"
         case .storyIntro(let f): "storyIntro-\(f.id)"
         case .cases: "cases"
@@ -483,6 +569,7 @@ struct GameRoot: View {
         attempts = ProgressStore.attempts()
         savedGame = SavedInvestigationStore.load()
         refreshStory()
+        refreshCareer()
         stage = .home
         askForReviewIfOwed()
     }
@@ -500,6 +587,14 @@ struct GameRoot: View {
             if let daily { stage = .daily(daily) }
             return
         }
+        if caseID == Reminders.searchID {
+            deskMode = .search
+            return
+        }
+        if caseID == Reminders.profileID {
+            stage = .profile
+            return
+        }
         guard let file = cases.first(where: { $0.id == caseID }) else { return }
         stage = file.isAlibi ? .alibiIntro(file) : .intro(file)
     }
@@ -509,22 +604,56 @@ struct GameRoot: View {
         var current = resumableNow.map { (id: $0.caseID, left: $0.remaining) }
         if let id = current?.id, !cases.contains(where: { $0.id == id }) { current = nil }
         let next = mainCases.first { progress[$0.id] == nil } ?? mainCases.first { progress[$0.id]?.solved != true }
-        let plan = ReminderPlan.plan(left: .now, calendar: .current, paused: current?.id, waiting: next?.id,
-                                     daily: daily != nil)
+        refreshCareer()
+        var now = ReminderPlan.Situation()
+        now.paused = current?.id
+        now.waiting = next?.id
+        now.newCases = mainCases.filter { News.cases.contains($0.number) && progress[$0.id] == nil }.count
+        now.daily = daily != nil
+        now.dailyDone = career.playedDays.contains(career.today)
+        now.streak = career.streak
+        now.distinction = Distinction.closest(in: career)
+        now.rankLeft = rank.nextThreshold.map { $0 - career.solved(.investigation) }
+        now.search = SearchStore.catalog.flatMap { search.next(in: $0)?.id }
+        now.weekLeft = WeeklyObjective.of(week: career.today.week)
+            .filter { $0.value(in: career, week: career.today.week, calendar: .current) < $0.goal }.count
+        now.hours = CareerStore.hours
+        now.allowed = Set(ReminderCategory.allCases).subtracting(Preferences.mutedReminders)
+        let plan = ReminderPlan.plan(left: .now, calendar: .current, situation: now)
+        /// One of the lines of a subject, never the same twice in a row.
+        func line(_ key: String, _ variant: Int, of count: Int) -> String { "\(key).\(((variant % count) + count) % count)" }
         Reminders.write(plan) { reminder in
             switch reminder.subject {
             case .paused(let id):
                 guard let title = title(of: id) else { return nil }
-                return (L10n.t("reminder.lacaze"), reminder.isSecond ? L10n.f("reminder.paused2", title)
+                return (L10n.t("reminder.lacaze"), reminder.day > 1 ? L10n.f(line("reminder.pausedSecond", reminder.variant, of: 2), title)
                     : current?.left.map { L10n.f("reminder.paused", title, PhoneFormat.countdown($0)) }
                         ?? L10n.f("reminder.pausedCalm", title))
             case .waiting(let id):
                 guard let title = title(of: id) else { return nil }
-                return (L10n.t(reminder.isSecond ? "reminder.lacaze" : "reminder.waitingTitle"),
-                        L10n.f(reminder.isSecond ? "reminder.waiting2" : "reminder.waiting", title))
+                return (L10n.t(line("reminder.waiting.title", reminder.variant, of: 3)), L10n.f(line("reminder.waiting", reminder.variant, of: 3), title))
             case .daily:
                 guard let title = DailyStore.today(reminder.date)?.challenge.title else { return nil }
-                return (L10n.t("reminder.dailyTitle"), L10n.f("reminder.daily", title))
+                return (L10n.t("reminder.dailyTitle"), L10n.f(line("reminder.daily", reminder.variant, of: 4), title))
+            case .streak(let days):
+                return (L10n.f("reminder.streak.title", days),
+                        L10n.t(line(reminder.day == 0 ? "reminder.streak.tonight" : "reminder.streak.next", reminder.variant, of: 2)))
+            case .news(let count):
+                return (L10n.t("reminder.news.title"), L10n.f("reminder.news.body", count))
+            case .distinction(let distinction):
+                let state = distinction.progress(in: career)
+                guard state.goal > 1 else { return (L10n.t("reminder.distinction.title"), distinction.title + L10n.colon + distinction.detail) }
+                return (L10n.t("reminder.distinction.title"), L10n.f("reminder.distinction.body", distinction.title, state.value, state.goal))
+            case .rank(let left):
+                guard let next = rank.next else { return nil }
+                return (L10n.t("reminder.lacaze"), L10n.f("reminder.rank.body", left, next.title(feminine: identity.id.isFeminine).capitalizedFirst))
+            case .search(let id):
+                guard let level = SearchStore.catalog?.levels.first(where: { $0.id == id }) else { return nil }
+                return (L10n.t("reminder.search.title"), L10n.f("reminder.search.body", level.name))
+            case .week(let left):
+                return (L10n.t("reminder.week.title"), L10n.f("reminder.week.body", left))
+            case .away:
+                return (L10n.t("reminder.away.title"), L10n.t("reminder.away.\(min(1, reminder.variant))"))
             }
         }
     }
@@ -801,10 +930,14 @@ struct GameRoot: View {
             stage = .thanks
             return
         }
-        reviewOwed = ReviewPrompt.isDue(
-            solvedCases: mainCases.filter { progress[$0.id]?.solved == true }.count,
-            justSolved: play.verdict.isCorrect,
-            alreadyAsked: UserDefaults.standard.bool(forKey: Preferences.reviewAskedKey))
+        let new = refreshCareer()
+        var moment = ReviewPrompt.Moment()
+        moment.solvedCases = career.solved(.investigation)
+        moment.justSolved = play.verdict.isCorrect
+        moment.mark = play.revealed ? nil : play.verdict.score
+        moment.newRank = new.rank != nil
+        moment.newDistinction = !new.distinctions.isEmpty
+        reviewOwed = ReviewPrompt.isDue(moment, lastAsked: Preferences.reviewDate, now: .now)
         if PlayerStore.assignmentDue(attempts: attempts, caseIDs: Set(mainCases.map(\.id)), filedAnyway: filedAnyway) {
             let solved = play.verdict.isCorrect
             stage = PlayerStore.hasChosen ? .assignment(solved: solved) : .whoInvestigates(solved: solved)
@@ -813,7 +946,7 @@ struct GameRoot: View {
         }
     }
 
-    /// Apple's review request, once, after the first investigation solved, when the Bureau has settled. The
+    /// Apple's review request, after something went really well (`ReviewPrompt`), when the Bureau has settled. The
     /// first case solved goes through « Qui enquête ? » and the assignment: the request waits for the Bureau.
     private func askForReviewIfOwed() {
         guard reviewOwed, UITestHooks.asksForReview else { return }
@@ -821,7 +954,7 @@ struct GameRoot: View {
             try? await Task.sleep(for: .seconds(2))
             guard case .home = stage, reviewOwed else { return }
             reviewOwed = false
-            UserDefaults.standard.set(true, forKey: Preferences.reviewAskedKey)
+            Preferences.reviewDate = .now
             requestReview()
         }
     }
@@ -884,8 +1017,9 @@ struct DamagedFileView: View {
 /// `-UITestSolved <ids>` starts with these cases already solved (comma-separated),
 /// `-UITestFirstLaunch skip|show`: `skip` = a returning, assigned player (Élise A, tutorial seen);
 /// `show` = a brand-new player (tutorial bubbles, who investigates after the first case),
+/// `-UITestSearches <n>` starts with the first n missing persons found,
 /// `-UITestNews YES` lets « Quoi de neuf » appear, `-UITestStoreVersion <number>` plays the App Store's answer,
-/// `-UITestReminders YES` lets iOS ask about reminders on the first entry. The
+/// `-UITestReminders YES` lets the page about reminders and iOS' question appear. The
 /// reset also clears the story's save and the Bureau's remembered mode, and makes the story's lines
 /// appear at once.
 @MainActor
@@ -942,10 +1076,23 @@ enum UITestHooks {
             defaults.removeObject(forKey: Preferences.reviewAskedKey)
             defaults.removeObject(forKey: Preferences.newsSeenKey)
             DailyStore.reset()
-            defaults.removeObject(forKey: Preferences.remindersKey)
+            SearchStore.reset()
+            CareerStore.reset()
+            for key in [Preferences.remindersKey, Preferences.reviewDateKey, Preferences.offerCountKey, Preferences.offerDateKey,
+                        Preferences.mutedRemindersKey] {
+                defaults.removeObject(forKey: key)
+            }
             for id in (defaults.string(forKey: "UITestSolved") ?? "").split(separator: ",") {
                 ProgressStore.record(Attempt(caseID: String(id), date: .now, score: 80, solved: true, ranked: true,
                                              found: 5, total: 8, hintsUsed: 0))
+            }
+            if defaults.integer(forKey: "UITestSearches") > 0 {
+                var progress = SearchProgress()
+                for level in (SearchStore.catalog?.levels ?? []).prefix(defaults.integer(forKey: "UITestSearches")) {
+                    progress.stars[level.id] = 3
+                    progress.log.append(.init(level: level.id, date: .now, stars: 3))
+                }
+                SearchStore.save(progress)
             }
         }
         switch defaults.string(forKey: "UITestFirstLaunch") {

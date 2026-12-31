@@ -5,13 +5,15 @@ import Observation
 import UIKit
 @preconcurrency import UserNotifications
 
-/// The reminders on this phone: iOS asks once, on the first entry in the game; they are written when
-/// the game is left and erased when it is opened. Local only: no server, no token, nothing sent.
+/// The reminders on this phone: the game explains them (`RemindersPage`), then iOS asks its question, once;
+/// they are written when the game is left and erased when it is opened. Local only: no server, no token, nothing sent.
 enum Reminders {
     private static let prefix = "conclude.reminder."
     fileprivate static let caseKey = "case"
     /// What the reminder of « L'affaire du jour » carries instead of a case.
     static let dailyID = "daily"
+    static let searchID = "search"
+    static let profileID = "profile"
 
     /// The player's own switch (Paramètres), on by default.
     private static var wanted: Bool {
@@ -36,10 +38,30 @@ enum Reminders {
         }
     }
 
-    static func askOnFirstEntry() async {
-        guard wanted, await status() == .notDetermined else { return }
-        _ = await request()
+    /// The page to show now, if any: rarely, after something was finished, never after three times.
+    static func offer(finished: Int, now: Date = .now) async -> ReminderOffer.Page? {
+        let status = await status()
+        let defaults = UserDefaults.standard
+        return ReminderOffer.page(undecided: status == .notDetermined, refused: status == .denied, wanted: wanted, finished: finished,
+                                  shown: defaults.integer(forKey: Preferences.offerCountKey),
+                                  last: defaults.object(forKey: Preferences.offerDateKey) as? Date, now: now)
     }
+
+    static func noteOffer(_ now: Date = .now) {
+        let defaults = UserDefaults.standard
+        defaults.set(defaults.integer(forKey: Preferences.offerCountKey) + 1, forKey: Preferences.offerCountKey)
+        defaults.set(now, forKey: Preferences.offerDateKey)
+    }
+
+    /// The page's button: iOS' own question, or its settings page after a refusal.
+    static func accept(_ page: ReminderOffer.Page) async {
+        switch page {
+        case .ask: _ = await request()
+        case .settings: await openSystemSettings()
+        }
+    }
+
+    static func isRefused() async -> Bool { await status() == .denied }
 
     /// Reminders really arrive: wanted here and allowed by iOS.
     static func areOn() async -> Bool {
@@ -89,13 +111,13 @@ enum Reminders {
             content.title = text.title
             content.body = text.body
             content.sound = .default
-            content.userInfo = [caseKey: reminder.caseID]
+            content.userInfo = [caseKey: reminder.target]
             let when = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date)
             var trigger: UNNotificationTrigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
             #if DEBUG
             // UI tests: « -UITestReminderDelay <seconds> » does not wait for tomorrow evening.
             let delay = UserDefaults.standard.integer(forKey: "UITestReminderDelay")
-            if delay > 0 { trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(delay * reminder.day), repeats: false) }
+            if delay > 0 { trigger = UNTimeIntervalNotificationTrigger(timeInterval: Double(delay * max(1, reminder.day)), repeats: false) }
             #endif
             UNUserNotificationCenter.current().add(
                 UNNotificationRequest(identifier: prefix + "\(reminder.day)", content: content, trigger: trigger))
@@ -104,10 +126,14 @@ enum Reminders {
 }
 
 private extension Reminder {
-    var caseID: String {
+    /// What a touch opens: a case, « L'affaire du jour », the searches, the investigator's file, or the Bureau.
+    var target: String {
         switch subject {
         case .paused(let id), .waiting(let id): id
-        case .daily: Reminders.dailyID
+        case .daily, .streak: Reminders.dailyID
+        case .search: Reminders.searchID
+        case .distinction, .rank, .week: Reminders.profileID
+        case .news, .away: ""
         }
     }
 }

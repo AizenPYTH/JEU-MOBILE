@@ -200,12 +200,13 @@ struct CaptionedPrint: View {
 
 /// The Bureau's folder tabs (§4-01): Enquêtes · Alibi · Histoire, remembered.
 enum DeskMode: String, CaseIterable, Hashable {
-    case investigations, daily, alibi, story
+    case investigations, daily, search, alibi, story
 
     var title: String {
         switch self {
         case .investigations: L10n.t("mode.investigations.title")
         case .daily: L10n.t("desk.mode.daily")
+        case .search: L10n.t("desk.mode.search")
         case .alibi: L10n.t("desk.mode.alibi")
         case .story: L10n.t("desk.mode.story")
         }
@@ -323,7 +324,8 @@ struct FolderTabs<Value: Hashable>: View {
                 }
             }
             .foregroundStyle(active ? Trace.Colors.ink : Trace.Colors.ivory)
-            .padding(.horizontal, 8)
+            // Five tabs side by side on the narrowest iPhone.
+            .padding(.horizontal, tabs.count > 4 ? 3 : 8)
             .frame(maxWidth: .infinity, minHeight: active ? height : height - 4)
             .background {
                 shape
@@ -381,6 +383,16 @@ struct BureauView: View {
     /// The challenges of the last week still to play.
     var missedDaily: [DailyToday] = []
     var onDaily: (DailyToday) -> Void = { _ in }
+    /// « Avis de recherche »; without it, no « Disparus » tab.
+    var search: (catalog: SearchCatalog, progress: SearchProgress)? = nil
+    var onSearch: (SearchLevel) -> Void = { _ in }
+    var onExpress: () -> Void = {}
+    /// Rank, streak, objectives of the week, recent activity.
+    let career: Career
+    /// What was just earned (a rank's title, distinctions), until the Bureau is left.
+    var earned: (rank: String?, distinctions: [Distinction]) = (nil, [])
+    var distinctionCount = 0
+    var onNews: () -> Void = {}
     /// A newer version is on the App Store.
     var update: AppVersion? = nil
     let onOpen: (CaseFile) -> Void
@@ -394,6 +406,7 @@ struct BureauView: View {
     let onTab: (DeskTab) -> Void
 
     @State private var stampLanded = false
+    @State private var showsSolved = false
     @State private var appeared = false
     /// The classified folder has slid back onto the desk (600 ms).
     @State private var arrived = false
@@ -408,15 +421,27 @@ struct BureauView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     header
                     if let update { UpdateSlip(version: update) }
+                    if earned.rank != nil || !earned.distinctions.isEmpty {
+                        EarnedSlip(rank: earned.rank, distinctions: earned.distinctions, onOpen: onProfile)
+                    }
+                    if assigned || !career.events.isEmpty {
+                        DutyStrip(career: career, feminine: identity.id.isFeminine, distinctions: distinctionCount, onOpen: onProfile)
+                    }
                     VStack(alignment: .leading, spacing: 0) {
                         FolderTabs(tabs: modeTabs, selection: $mode, activeColor: mode.folderColor, small: modeTabs.count > 3)
                         modeFolder
                             .id(mode)
                             .transition(.opacity)
                     }
-                    if mode == .investigations {
-                        belowFolder
+                    if mode == .investigations { nextButton }
+                    if !career.events.isEmpty {
+                        WeekCard(career: career)
                     }
+                    if mode == .investigations { otherCases }
+                    if !career.events.isEmpty {
+                        recentActivity
+                    }
+                    NewsRow(onOpen: onNews)
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
@@ -484,14 +509,13 @@ struct BureauView: View {
     /// (nobody chose an investigator yet).
     private var greeting: String {
         guard assigned else { return L10n.t("desk.helloNew") }
-        let solved = cases.filter { progress[$0.id]?.solved == true }.count
-        // « Senior » and « Expérimentée » do not stand before a name: the greeting stops at Inspectrice.
-        let rank = min(Rank.forSolved(solved), .inspecteur).title(feminine: identity.id.isFeminine).capitalizedFirst
+        // « Senior » and « Expérimentée » do not stand before a name: the greeting keeps Inspectrice until Capitaine.
+        let rank = (career.rank == .senior || career.rank == .experimente ? .inspecteur : min(career.rank, .commissaire)).title(feminine: identity.id.isFeminine).capitalizedFirst
         return L10n.f("desk.helloRank", rank, identity.id.lastName)
     }
 
     private var modeTabs: [FolderTabs<DeskMode>.Tab] {
-        DeskMode.allCases.filter { $0 != .daily || daily != nil }.map { item in
+        DeskMode.allCases.filter { ($0 != .daily || daily != nil) && ($0 != .search || search != nil) }.map { item in
             FolderTabs<DeskMode>.Tab(value: item, label: item.title, identifier: item.identifier, caption: caption(of: item))
         }
     }
@@ -500,6 +524,7 @@ struct BureauView: View {
         switch mode {
         case .investigations: L10n.f("mode.caption.investigations", cases.count)
         case .daily: L10n.t("mode.caption.daily")
+        case .search: L10n.f("mode.caption.search", search?.catalog.levels.count ?? 0)
         case .alibi: L10n.f("mode.caption.alibi", alibiCases.count)
         case .story: L10n.t("mode.caption.story")
         }
@@ -514,7 +539,11 @@ struct BureauView: View {
             investigationsFolder
         case .daily:
             if let daily {
-                DailyFolder(today: daily, missed: missedDaily, onOpen: onDaily)
+                DailyFolder(today: daily, career: career, missed: missedDaily, onOpen: onDaily)
+            }
+        case .search:
+            if let search {
+                SearchFolder(catalog: search.catalog, progress: search.progress, onOpen: onSearch, onExpress: onExpress)
             }
         case .alibi:
             AlibiFolder(cases: alibiCases, progress: progress, inProgressID: alibiInProgressID,
@@ -561,21 +590,59 @@ struct BureauView: View {
         }
     }
 
-    /// « Affaire suivante » after a classified case, then the other cases' folder stubs.
+    /// The last three things finished, whatever the mode.
+    private var recentActivity: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: L10n.t("activity.title"))
+            ActivityList(events: career.recent(3), cases: cases + alibiCases)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .paper(Trace.Colors.paperCard)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("home.activity")
+    }
+
+    /// « Affaire suivante » after a classified case.
     @ViewBuilder
-    private var belowFolder: some View {
-        let featured = self.featured
+    private var nextButton: some View {
         if let file = featured, justFiled == file.id, let next = nextCase(after: file) {
             Button(L10n.f("desk.nextCase", shownNumber(next.number))) { onOpen(next) }
                 .buttonStyle(CTAButtonStyle())
                 .accessibilityIdentifier("desk.next")
         }
+    }
+
+    /// The other cases' folder stubs: those to solve first; the solved ones fold away when there are many.
+    @ViewBuilder
+    private var otherCases: some View {
         let others = cases.filter { $0.id != featured?.id }
-        if !others.isEmpty {
+        let solved = others.filter { progress[$0.id]?.solved == true }
+        let open = others.filter { progress[$0.id]?.solved != true }
+        if !open.isEmpty {
+            stubs(open, title: L10n.t("desk.otherCases"))
+        }
+        if solved.count <= Self.solvedShown || showsSolved {
+            if !solved.isEmpty { stubs(solved, title: L10n.f("desk.solvedCases", solved.count)) }
+        } else {
+            Button(L10n.f("desk.showSolved", solved.count)) {
+                withAnimation(.easeOut(duration: 0.2)) { showsSolved = true }
+            }
+            .buttonStyle(CTAButtonStyle(kind: .outline, height: 50))
+            .accessibilityIdentifier("desk.showSolved")
+        }
+    }
+
+    private static let solvedShown = 3
+
+    @ViewBuilder
+    private func stubs(_ files: [CaseFile], title: String) -> some View {
+        if !files.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                SectionHeader(title: L10n.t("desk.otherCases"))
+                SectionHeader(title: title)
                 FolderStubStack {
-                    ForEach(others) { file in
+                    ForEach(files) { file in
                         let caseState = state(of: file)
                         FolderStub(number: fileLabel(file.number), shortNumber: "#\(shownNumber(file.number))",
                                    title: file.title.capitalizedFirst, stateText: caseState.rowText,
@@ -1373,6 +1440,10 @@ struct InvestigatorView: View {
     let identity: PlayerIdentity
     let assigned: Bool
     let onChangeIdentity: (PlayerIdentity) -> Void
+    let career: Career
+    let distinctions: [Distinction: Date]
+    let search: SearchProgress
+    let alibis: [CaseFile]
     let onSettings: () -> Void
     let onTab: (DeskTab) -> Void
 
@@ -1381,14 +1452,19 @@ struct InvestigatorView: View {
 
     var body: some View {
         let summary = ProgressStore.summary(of: attempts)
-        let rank = Rank.forSolved(summary.values.filter(\.solved).count)
+        let rank = career.rank
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     BenScreenHeader(back: L10n.t("tab.bureau"), backID: "profile.back", onBack: { onTab(.bureau) },
                                     title: L10n.t("investigator.title"), titleID: "profile.view")
                     agentCard(rank: rank)
-                    if assigned {
+                    if assigned || !career.events.isEmpty {
+                        WeekCard(career: career)
+                        DistinctionsWall(career: career, dates: distinctions)
+                            .padding(20)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .paper(Trace.Colors.paperCard)
                         record(rank: rank, summary: summary)
                     }
                     VStack(spacing: 12) {
@@ -1456,7 +1532,7 @@ struct InvestigatorView: View {
                         .foregroundStyle(Trace.Colors.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     if let date = PlayerStore.assignedDate {
-                        Text(assignedLine(Self.dotted(date)))
+                        Text(assignedLine(ActivityList.dotted(date)))
                             .font(Trace.Fonts.caption)
                             .foregroundStyle(Trace.Colors.ink2)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1489,9 +1565,9 @@ struct InvestigatorView: View {
         VStack(alignment: .leading, spacing: 0) {
             career(rank: rank, summary: summary)
             dashedRule
-            casesList(summary: summary)
+            CareerStats(career: career, progress: search)
             dashedRule
-            distinctions
+            casesList(summary: summary)
             dashedRule
             history
         }
@@ -1521,22 +1597,12 @@ struct InvestigatorView: View {
             LeaderLine(label: L10n.t("profile.attempts"), value: "\(attempts.count)")
             LeaderLine(label: L10n.t("profile.best"), value: best.map { "\($0)/100" } ?? "—")
             LeaderLine(label: L10n.t("profile.found"), value: total == 0 ? "—" : "\(found * 100 / total) %")
-            Text(nextRankLine(rank: rank, solved: summary.values.filter(\.solved).count))
+            Text(RankText.next(rank, solved: solved, feminine: identity.id.isFeminine))
                 .font(Trace.Fonts.caption)
                 .foregroundStyle(Trace.Colors.ink2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 10)
         }
-    }
-
-    /// « Encore 1 dossier résolu pour Inspecteur », or « Rang maximal atteint. »
-    private func nextRankLine(rank: Rank, solved: Int) -> String {
-        guard let threshold = rank.nextThreshold, let next = Rank(rawValue: rank.rawValue + 1) else {
-            return L10n.t("profile.rankMax")
-        }
-        let left = max(1, threshold - solved)
-        return L10n.f("profile.nextRank", L10n.f("profile.casesToGo", left),
-                      next.title(feminine: identity.id.isFeminine).capitalizedFirst)
     }
 
     /// « Affaires »: « #001 Le dernier message ...... ✓ Résolue · 82/100 ».
@@ -1552,31 +1618,11 @@ struct InvestigatorView: View {
         }
     }
 
-    // MARK: Distinctions
-
-    private var distinctions: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: L10n.t("profile.badges"), color: Trace.Colors.ink2)
-            mention(L10n.t("profile.badgeFirst"), earned: attempts.contains { $0.solved })
-            mention(L10n.t("profile.badgeNoHelp"), earned: attempts.contains { $0.solved && $0.ranked && $0.hintsUsed == 0 })
-            mention(L10n.t("profile.badgePerfect"), earned: attempts.contains { $0.ranked && $0.score >= 100 })
-            mention(L10n.t("profile.badgeThorough"), earned: attempts.contains { $0.total > 0 && $0.found == $0.total })
-        }
-    }
-
-    private func mention(_ title: String, earned: Bool) -> some View {
-        LeaderLine(label: title,
-                   value: earned ? "✓ " + L10n.t("profile.badgeEarned") : "· " + L10n.t("profile.badgeNotYet"),
-                   valueColor: earned ? Trace.Colors.green : Trace.Colors.ink2)
-            .accessibilityAddTraits(earned ? .isSelected : [])
-    }
-
     // MARK: History
 
-    /// The last finished attempts, newest first: date, case, result, mark.
+    /// The last things finished, whatever the mode, newest first.
     private var history: some View {
-        let known = attempts.filter { attempt in cases.contains { $0.id == attempt.caseID } }
-        let recent = Array(known.sorted { $0.date > $1.date }.prefix(Self.historyLength))
+        let recent = career.recent(Self.historyLength)
         return VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: L10n.t("profile.history"), color: Trace.Colors.ink2)
             if recent.isEmpty {
@@ -1585,43 +1631,14 @@ struct InvestigatorView: View {
                     .foregroundStyle(Trace.Colors.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                ForEach(recent) { attempt in
-                    historyLine(attempt)
-                }
+                ActivityList(events: recent, cases: cases + alibis)
             }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("profile.history")
     }
 
-    private static let historyLength = 12
-
-    private func historyLine(_ attempt: Attempt) -> some View {
-        let file = cases.first { $0.id == attempt.caseID }
-        let result = attempt.solved ? "✓ " + L10n.t("case.state.solved") : "✕ " + L10n.t("case.state.unsolved")
-        let score = attempt.ranked ? "\(attempt.score)/100" : L10n.t("archive.unranked")
-        return HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(Self.dotted(attempt.date))
-                .font(Trace.Fonts.data)
-                .foregroundStyle(Trace.Colors.ink2)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: "#\(shownNumber(file?.number ?? 0)) · \(file?.title.capitalizedFirst ?? "")")
-                    .font(Trace.Fonts.callout)
-                    .foregroundStyle(Trace.Colors.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: "\(result) · \(score)")
-                    .font(Trace.Fonts.data)
-                    .foregroundStyle(attempt.solved ? Trace.Colors.green : Trace.Colors.red)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(.vertical, 6)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// JJ.MM.AAAA
-    private static func dotted(_ date: Date) -> String {
-        let parts = Calendar.current.dateComponents([.day, .month, .year], from: date)
-        return String(format: "%02ld.%02ld.%04ld", parts.day ?? 0, parts.month ?? 0, parts.year ?? 0)
-    }
+    private static let historyLength = 20
 
     // MARK: Settings
 

@@ -43,6 +43,7 @@ private extension DailyPiece.Kind {
 /// The folder of the « Défi » tab: « L'AFFAIRE DU JOUR », today's title, the days in a row, one button.
 struct DailyFolder: View {
     let today: DailyToday
+    let career: Career
     /// The days of the last week not finished, the most recent first.
     let missed: [DailyToday]
     let onOpen: (DailyToday) -> Void
@@ -70,6 +71,7 @@ struct DailyFolder: View {
                 .font(Trace.Fonts.body)
                 .foregroundStyle(Trace.Colors.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            if !career.playedDays.isEmpty { DailyRecord(career: career) }
             Spacer(minLength: 0)
             Button(L10n.t(today.play.isOver ? "daily.again" : "daily.open")) { onOpen(today) }
                 .buttonStyle(CTAButtonStyle(kind: .primary, onPaper: true))
@@ -132,6 +134,50 @@ struct DailyFolder: View {
             : today.challenge.format.title.capitalizedFirst + " · " + L10n.t("daily.card.minute")
         guard today.streak > 1 else { return state }
         return state + (today.play.isOver ? " " : " · ") + L10n.f("daily.streak", today.streak)
+    }
+}
+
+/// The last seven days, then the series and the first tries: what regular players build.
+struct DailyRecord: View {
+    let career: Career
+
+    var body: some View {
+        let today = career.today.index
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 6) {
+                ForEach((today - 6)...today, id: \.self) { index in
+                    let done = career.playedDays.contains(DayStamp(index: index))
+                    VStack(spacing: 4) {
+                        Text(verbatim: DailyDay.letter(DayStamp(index: index)))
+                            .font(Trace.Fonts.caption)
+                            .foregroundStyle(Trace.Colors.ink2)
+                        Image(systemName: done ? "checkmark" : "minus")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(done ? Trace.Colors.paperCard : Trace.Colors.ink.opacity(0.35))
+                            .frame(maxWidth: .infinity, minHeight: 28)
+                            .background(done ? Trace.Colors.green : Trace.Colors.ink.opacity(0.07))
+                            .overlay(Rectangle().strokeBorder(index == today ? Trace.Colors.red : .clear, lineWidth: 2))
+                    }
+                }
+            }
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(L10n.f("daily.a11y.week", ((today - 6)...today).filter { career.playedDays.contains(DayStamp(index: $0)) }.count)))
+            VStack(alignment: .leading, spacing: 0) {
+                LeaderLine(label: L10n.t("stats.streak"), value: L10n.f("stats.days", career.streak))
+                LeaderLine(label: L10n.t("stats.bestStreak"), value: L10n.f("stats.days", career.bestStreak))
+                if let rate = career.successRate(.daily) {
+                    LeaderLine(label: L10n.t("daily.firstTries"),
+                               value: "\(career.events.filter { $0.mode == .daily && $0.clean }.count)/\(career.finished(.daily))")
+                    LeaderLine(label: L10n.t("daily.rate"), value: "\(rate) %")
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .paper(Trace.Colors.paperCard)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("daily.record")
     }
 }
 
@@ -519,6 +565,13 @@ enum DailyDay {
         formatter.locale = Locale(identifier: L10n.english ? "en" : "fr")
         // Foundation counts from Sunday, `DayStamp` from Monday.
         return formatter.standaloneWeekdaySymbols[(day.weekday + 1) % 7].capitalizedFirst
+    }
+
+    /// « L », « M »…
+    static func letter(_ day: DayStamp) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: L10n.english ? "en" : "fr")
+        return formatter.veryShortStandaloneWeekdaySymbols[(day.weekday + 1) % 7].uppercased()
     }
 }
 #endif

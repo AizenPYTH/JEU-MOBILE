@@ -781,6 +781,141 @@ final class MainFlowTests: XCTestCase {
         XCTAssertFalse(element("news.view").exists, "Rien pour un nouveau joueur")
     }
 
+    // MARK: - Avis de recherche
+
+    /// « Disparus »: a first search with two traces and the right place (three stars), then the next one lost
+    /// on purpose: both endings, the stars, the levels and the statistics.
+    func testSearchMode() {
+        app.launch()
+        wait(element("mode.search"), 20, "onglet Disparus")
+        tap(element("mode.search"), "Disparus", expecting: element("search.start"))
+        sleep(1)
+        snap("S01-disparus")
+        XCTAssertFalse(element("search.express").isEnabled, "L'alerte express attend trois recherches")
+        tap(element("search.start"), "Ouvrir l'avis", expecting: element("search.name"))
+        sleep(1)
+        snap("S02-avis")
+        for trace in ["gm", "cam"] { ask(trace) }
+        snap("S03-releves")
+        choose("piscine")
+        tapWhenReady(element("search.strike"), "Rayer")
+        sleep(1)
+        snap("S04-raye")
+        XCTAssertFalse(element("search.send").isEnabled, "On n'envoie personne dans un lieu rayé")
+
+        // Left and taken up again: the traces and the strikes are still there.
+        element("search.back").tap()
+        wait(element("search.start"), 6, "Reprendre la recherche")
+        tap(element("search.start"), "Reprendre", expecting: element("search.name"))
+        XCTAssertTrue(element("search.asked.gm").waitForExistence(timeout: 3), "Le relevé demandé est gardé")
+
+        send("biblio")
+        wait(element("search.stars"), 8, "les étoiles")
+        XCTAssertEqual(element("search.stars").label, "3 étoiles sur 3")
+        sleep(1)
+        snap("S05-retrouve")
+        tap(element("search.next"), "Avis suivant", expecting: element("search.tracesLeft"))
+
+        // Two teams sent to the wrong places: found by somebody else, everything explained.
+        let places = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'search.place.'"))
+        let ids = Set(places.allElementsBoundByIndex.map(\.identifier)).sorted().map { String($0.dropFirst("search.place.".count)) }
+        XCTAssertGreaterThanOrEqual(ids.count, 4, "Les lieux du plan")
+        for id in ids where !element("search.ending").exists { send(id) }
+        wait(element("search.ending"), 6, "la fin de la recherche")
+        sleep(1)
+        snap("S06-fin")
+        element("search.back").tap()
+        wait(element("search.start"), 6, "le dossier Disparus")
+        wait(element("home.duty"), 5, "la bande de service")
+        for _ in 0..<4 where !element("home.week").isHittable { app.swipeUp(velocity: .slow) }
+        snap("S07-bureau")
+    }
+
+    private func ask(_ trace: String) {
+        let row = element("search.trace.\(trace)")
+        scrollTo(row)
+        row.tap()
+        wait(element("search.asked.\(trace)"), 5, "le relevé \(trace)")
+    }
+
+    private func choose(_ place: String) {
+        let mark = element("search.place.\(place)")
+        for _ in 0..<4 where !mark.isHittable { app.swipeDown(velocity: .slow) }
+        tap(mark, place, expecting: element("search.placeNote"))
+        for _ in 0..<3 where !element("search.send").isHittable { app.swipeUp(velocity: .slow) }
+    }
+
+    private func send(_ place: String) {
+        choose(place)
+        tap(element("search.send"), "Envoyer", expecting: element("search.confirm"))
+        element("search.confirm").tap()
+        sleep(1)
+    }
+
+    /// « Alerte express » opens after three searches; without a clock for who investigates « Tranquille ».
+    func testExpressAlert() {
+        app.launchArguments += ["-UITestSearches", "3"]
+        app.launch()
+        wait(element("mode.search"), 20, "onglet Disparus")
+        tap(element("mode.search"), "Disparus", expecting: element("search.express"))
+        tap(element("search.express"), "Alerte express", expecting: element("express.start"))
+        sleep(1)
+        snap("S10-express-regles")
+        tap(element("express.start"), "Commencer", expecting: element("express.round"))
+        sleep(1)
+        snap("S11-express-alerte")
+        let place = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'search.place.'")).firstMatch
+        for _ in 0..<3 where !place.isHittable { app.swipeUp(velocity: .slow) }
+        tap(place, "un lieu", expecting: element("express.send"))
+        // Whatever the answer, play until a mistake: the end of the game always comes.
+        for _ in 0..<12 where !element("express.result").exists {
+            if !element("express.send").exists {
+                for _ in 0..<3 where !place.isHittable { app.swipeUp(velocity: .slow) }
+                place.tap()
+                _ = element("express.send").waitForExistence(timeout: 3)
+            }
+            for _ in 0..<3 where !element("express.send").isHittable { app.swipeUp(velocity: .slow) }
+            element("express.send").tap()
+            sleep(1)
+        }
+        wait(element("express.result"), 5, "la fin de l'alerte")
+        snap("S12-express-fin")
+        tap(element("express.again"), "Rejouer", expecting: element("express.round"))
+        element("express.back").tap()
+        wait(element("search.express"), 6, "le dossier Disparus")
+    }
+
+    /// The control centre and the investigator's file: objectives, activity, statistics, distinctions, settings.
+    func testCareerAndSettings() {
+        app.launchArguments += ["-UITestSolved", "case_001,case_002,case_003,case_004,case_005", "-UITestSearches", "4"]
+        app.launch()
+        wait(element("home.duty"), 20, "la bande de service")
+        sleep(1)
+        snap("P01-bureau")
+        for (id, name) in [("home.week", "P02-semaine"), ("home.activity", "P03-activite"), ("home.news", "P04-quoi-de-neuf")] {
+            for _ in 0..<10 where !element(id).isHittable { app.swipeUp(velocity: .slow) }
+            wait(element(id), 5, id)
+            snap(name)
+        }
+        tap(element("home.news"), "Quoi de neuf", expecting: element("news.view"))
+        sleep(1)
+        snap("P05-page-quoi-de-neuf")
+        element("news.close").tap()
+        tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.distinctions"))
+        sleep(1)
+        snap("P06-enqueteur")
+        for (id, name) in [("profile.allDistinctions", "P07-distinctions"), ("profile.stats", "P08-statistiques"), ("profile.history", "P09-historique")] {
+            for _ in 0..<12 where !element(id).isHittable { app.swipeUp(velocity: .slow) }
+            snap(name)
+        }
+        for _ in 0..<12 where !element("profile.settings").isHittable { app.swipeUp(velocity: .slow) }
+        tap(element("profile.settings"), "Paramètres", expecting: element("settings.reminders"))
+        snap("P10-parametres")
+        for _ in 0..<8 where !element("settings.review").isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(element("settings.review").exists, "Le bouton pour noter le jeu")
+        snap("P11-parametres-suite")
+    }
+
     // MARK: - Phone-wide search
 
     func testGlobalSearchAcrossApps() {
@@ -1050,20 +1185,34 @@ final class MainFlowTests: XCTestCase {
 
     // MARK: - #001 left before its end: the investigator is chosen on the way to the Bureau, once
 
-    /// A new player: iOS asks about reminders on the first entry; an investigation left open calls them
-    /// back, and touching the reminder opens its file.
+    /// The reminders are explained after the first thing finished, never before; iOS asks only once the player
+    /// said yes. An investigation left open calls them back, and touching the reminder opens its file.
     func testRemindersOfANewPlayer() {
         app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show", "-UITestReminders", "YES",
-                                               "-UITestReminderDelay", "6"]
+                                               "-UITestReminderDelay", "6", "-UITestDay", "1"]
         app.launch()
         wait(element("mode.investigations"), 20, "Bureau au premier lancement")
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let question = springboard.alerts.firstMatch
-        XCTAssertTrue(question.waitForExistence(timeout: 8), "iOS demande l'autorisation dès la première entrée")
+        XCTAssertFalse(question.waitForExistence(timeout: 4), "Rien n'est demandé avant d'avoir joué")
+        XCTAssertFalse(element("offer.view").exists, "Rien n'est proposé avant d'avoir joué")
+
+        tap(element("mode.daily"), "Défi", expecting: element("daily.open"))
+        tap(element("daily.open"), "Ouvrir", expecting: element("daily.title"))
+        for digit in "1946" { element("daily.key.\(digit)").tap() }
+        element("daily.submit").tap()
+        wait(element("daily.explanation"), 6, "l'explication")
+        element("daily.back").tap()
+        wait(element("offer.view"), 10, "la page qui explique les rappels")
+        sleep(1)
+        snap("F19-page-des-rappels")
+        element("offer.accept").tap()
+        XCTAssertTrue(question.waitForExistence(timeout: 8), "iOS demande l'autorisation après « Activer les rappels »")
         snap("F20-demande-de-rappels")
         // « Refuser » then « Autoriser », in the simulator's language.
         question.buttons.element(boundBy: question.buttons.count - 1).tap()
         XCTAssertTrue(question.waitForNonExistence(timeout: 5), "La question se ferme")
+        bureau(10, "Bureau")
 
         openCaseFile()
         tap(element("intro.start"), "Examiner le téléphone", expecting: element("pace.detective"))

@@ -222,6 +222,8 @@ struct ArchivedCaseView: View {
 /// (« Réinitialiser les conseils ») and « À propos » (the only place with the logo tile outside the
 /// launch). Switches in ink, as on a light sheet.
 struct GameSettingsView: View {
+    /// For « Quoi de neuf » (the titles of the new cases).
+    let cases: [CaseFile]
     let onBack: () -> Void
     /// « ‹ Enquêteur » by default.
     var backTitle: String? = nil
@@ -231,6 +233,10 @@ struct GameSettingsView: View {
     @AppStorage(Preferences.relaxedTimeKey) private var relaxedTime = false
     /// Reminders really arrive (wanted here and allowed by iOS).
     @State private var remindersOn = false
+    /// iOS was told no: only its own settings can change it.
+    @State private var remindersRefused = false
+    @State private var muted = Preferences.mutedReminders
+    @State private var showingNews = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var tipsReset = false
     @State private var showingAbout = false
@@ -249,12 +255,23 @@ struct GameSettingsView: View {
                     }
                     group(L10n.t("settings.remindersGroup")) {
                         toggle(L10n.t("settings.reminders"), Binding(get: { remindersOn }, set: { switchReminders($0) }),
-                               detail: L10n.t("settings.remindersDetail"), id: "settings.reminders")
+                               detail: L10n.t(remindersRefused ? "settings.remindersDenied" : "settings.remindersDetail"),
+                               id: "settings.reminders")
+                        if remindersOn {
+                            ForEach(ReminderCategory.allCases, id: \.self) { category in
+                                toggle(L10n.t("settings.remind.\(category.rawValue)"), isWanted(category), id: "settings.remind.\(category.rawValue)")
+                                    .padding(.leading, Trace.Spacing.l)
+                            }
+                        }
                     }
                     group(L10n.t("settings.accessibilityGroup")) {
                         toggle(L10n.t("settings.reduceMotion"), $reduceMotion, id: "settings.reduceMotion")
                         toggle(L10n.t("settings.relaxedTime"), $relaxedTime, detail: L10n.t("settings.relaxedTimeDetail"),
                                id: "settings.relaxedTime")
+                    }
+                    group(L10n.t("settings.gameGroup")) {
+                        row(L10n.t("settings.news"), id: "settings.news") { showingNews = true }
+                        link(L10n.t("settings.review"), StorePage.review, id: "settings.review")
                     }
                     group(L10n.t("settings.helpGroup")) {
                         row(L10n.t("settings.replayTutorial"), id: "settings.replayTutorial", divider: !tipsReset) { resetTips() }
@@ -284,10 +301,26 @@ struct GameSettingsView: View {
         }
         .background(DeskBackdrop())
         // Read again on the way back from iOS' own settings.
-        .task(id: scenePhase) { remindersOn = await Reminders.areOn() }
+        .task(id: scenePhase) {
+            remindersOn = await Reminders.areOn()
+            remindersRefused = await Reminders.isRefused()
+        }
+        .sheet(isPresented: $showingNews) {
+            WhatsNewView(cases: cases, onClose: { showingNews = false })
+                .presentationDetents([.large])
+                .presentationCornerRadius(Trace.Radius.sheet)
+                .presentationBackground(Trace.Colors.paper)
+        }
         .sheet(isPresented: $showingAbout) {
             AboutSheet(onClose: { showingAbout = false })
         }
+    }
+
+    private func isWanted(_ category: ReminderCategory) -> Binding<Bool> {
+        Binding(get: { !muted.contains(category) }, set: { on in
+            if on { muted.remove(category) } else { muted.insert(category) }
+            Preferences.mutedReminders = muted
+        })
     }
 
     private func switchReminders(_ on: Bool) {

@@ -21,8 +21,14 @@ enum Preferences {
     /// Reminders wanted (Paramètres); iOS has its own say.
     static let remindersKey = "conclude.reminders"
 
-    /// The App Store review request was made (once per install).
+    /// The App Store review request was made: once and for all before the 2.0, now with its date.
     static let reviewAskedKey = "conclude.reviewAsked"
+    static let reviewDateKey = "conclude.reviewDate"
+    /// The page that explains the reminders: how many times, and when.
+    static let offerCountKey = "conclude.offer.count"
+    static let offerDateKey = "conclude.offer.date"
+    /// The reminders the player does not want, by category.
+    static let mutedRemindersKey = "conclude.reminders.muted"
     /// The thank-you screen (every investigation solved) was shown.
     static let thanksShownKey = "conclude.thanksShown"
 
@@ -51,6 +57,23 @@ enum Preferences {
     static func level(among levels: Set<Challenge>) -> Challenge {
         guard let pace, levels.contains(pace) else { return .detective }
         return pace
+    }
+
+    /// When Apple's review request was last made; someone asked before the 2.0 counts as asked at the update.
+    static var reviewDate: Date? {
+        get {
+            let defaults = UserDefaults.standard
+            if let date = defaults.object(forKey: reviewDateKey) as? Date { return date }
+            guard defaults.bool(forKey: reviewAskedKey) else { return nil }
+            defaults.set(Date(), forKey: reviewDateKey)
+            return .now
+        }
+        set { UserDefaults.standard.set(newValue, forKey: reviewDateKey) }
+    }
+
+    static var mutedReminders: Set<ReminderCategory> {
+        get { Set((UserDefaults.standard.stringArray(forKey: mutedRemindersKey) ?? []).compactMap(ReminderCategory.init(rawValue:))) }
+        set { UserDefaults.standard.set(newValue.map(\.rawValue).sorted(), forKey: mutedRemindersKey) }
     }
 
     static var relaxedTime: Bool {

@@ -17,5 +17,9 @@ struct SeededRandom {
         z ^= z >> 31
         return CGFloat(z % 10_000) / 10_000
     }
+
+    mutating func next(in range: ClosedRange<Double>) -> Double {
+        range.lowerBound + Double(next()) * (range.upperBound - range.lowerBound)
+    }
 }
 #endif
