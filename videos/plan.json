@@ -44,7 +44,10 @@
   "tags": "#enquete #enigme #detective #mystere #jeumobile",
   "image": 2.2,
   "fichier": "out_03_neige.mp4",
-  "v": " v2"
+  "v": " v2",
+  "sauf": [
+   "youtube"
+  ]
  },
  {
   "id": "04_bastien",
@@ -53,7 +56,10 @@
   "tags": "#enquete #interrogatoire #mystere #jeumobile",
   "image": 3.4,
   "fichier": "out_04_bastien.mp4",
-  "v": " v2"
+  "v": " v2",
+  "sauf": [
+   "youtube"
+  ]
  },
  {
   "id": "05_miroir",
@@ -145,7 +151,10 @@
   "texte": "« Samedi, dernier délai. Sinon je passe chez toi. » Et le samedi, il disparaît. 📱\nTu as son téléphone, et quatre proches. Toi, tu accuses qui ?",
   "tags": "#enigme #detective",
   "image": 1.4,
-  "fichier": "out_mains.mp4", "sauf": ["youtube"],
+  "fichier": "out_mains.mp4",
+  "sauf": [
+   "youtube"
+  ],
   "tu": true
  },
  {

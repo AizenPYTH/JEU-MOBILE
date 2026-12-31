@@ -30,3 +30,5 @@ Publiée le 28/12 vers 19 h 38 sur TikTok et Instagram à la demande de l'utilis
 **« 33_mains » publiée à la main sur YouTube le 30/12 à 8 h 57** (youtube.com/shorts/_OrtB6YSk6w), donc jamais à reprogrammer là-bas ; « 34_cinq » : à publier par lui le 30/12 au soir.
 
 **YouTube bloqué dans Buffer depuis le 29/12/2026** : « 33_mains » a échoué à 19 h 37, limite passée à « 0 posts per 24 hours » sur l'offre gratuite. Les 8 vidéos YouTube encore programmées (30/12 au 6/01) échoueront sans doute aussi. L'utilisateur publie sur YouTube à la main. Avant de lui donner une vidéo encore programmée sur YouTube, retirer d'abord cette programmation dans Buffer pour ne jamais publier deux fois.
+
+**YouTube à la main, 31/12/2026** : « 03_neige » (matin ou midi) puis « 04_bastien » (soir, elle donne la réponse de la première) remises à l'utilisateur ; leurs programmations YouTube dans Buffer sont retirées et `sauf` ajouté. « 34_cinq » n'apparaissait pas encore en ligne le 31/12 à 7 h 10.
