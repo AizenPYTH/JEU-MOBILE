@@ -28,6 +28,7 @@ public enum ReviewPrompt {
         if streaks.contains(moment.streak) { return true }
         guard moment.justSolved else { return false }
         if (moment.mark ?? 0) >= excellentMark { return true }
-        return moment.solvedCases >= 2 && (moment.newRank || moment.newDistinction || moment.solvedCases % 3 == 0 || lastAsked == nil)
+        // The first case solved is always one of these moments: a rank and a distinction come with it.
+        return moment.newRank || moment.newDistinction || moment.solvedCases % 3 == 0 || lastAsked == nil
     }
 }

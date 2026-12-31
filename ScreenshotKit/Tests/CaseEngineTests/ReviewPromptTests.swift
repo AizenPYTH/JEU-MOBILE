@@ -16,8 +16,8 @@ struct ReviewPromptTests {
     }
 
     @Test func afterSomethingGood() {
-        // An ordinary first case: not yet. An excellent one, or a second one: yes.
-        #expect(!ReviewPrompt.isDue(moment(1), lastAsked: nil, now: now))
+        // The first case solved, whatever its mark (a rank and a distinction come with it), as since the 1.3.
+        #expect(ReviewPrompt.isDue(moment(1), lastAsked: nil, now: now))
         #expect(ReviewPrompt.isDue(moment(1, mark: 90), lastAsked: nil, now: now))
         #expect(ReviewPrompt.isDue(moment(2), lastAsked: nil, now: now))
         var daily = ReviewPrompt.Moment()
