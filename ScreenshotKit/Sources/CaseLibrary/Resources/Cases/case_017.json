@@ -24,7 +24,7 @@
  ],
  "objective": "Retrouver qui a fait disparaître Colombe, et quand.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 15,
   "audio": "brief_017_lacaze",
   "text": "Lacaze. J'ai vu le tour quand j'avais six ans. J'ai pleuré pour les jambes. Ma mère m'a dit : regarde bien, ce n'est jamais là où tu regardes. Quatre cents personnes ont regardé le salut. Regardez ailleurs."
  },
@@ -231,6 +231,18 @@
        "unread": true
       },
       {
+       "id": "m17_voix",
+       "from": "mamie17",
+       "at": "2027-03-07 07:50",
+       "text": "C'est Mamie Rosalie. J'ai dormi à côté du téléphone, comme quand tu passais ton bac. Si ce monsieur t'a coupée pour de bon, je viens avec ma boîte à couture. Rappelle-moi, ma petite.",
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_017_rosalie",
+        "tone": "elle plaisante pour ne pas trembler"
+       },
+       "unread": true
+      },
+      {
        "id": "m17_mamie_app",
        "from": "mamie17",
        "at": "2027-03-07 08:15",
@@ -399,7 +411,7 @@
        "id": "m17_florent_02",
        "from": "me",
        "at": "2027-02-27 18:04",
-       "text": "Oui chef. Et la lumière de l'escalier ? Je descends à tâtons"
+       "text": "Oui patron. Et la lumière de l'escalier ? Je descends à tâtons"
       },
       {
        "id": "m17_florent_03",
@@ -1138,6 +1150,17 @@
     },
     {
      "id": "lv17_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Silas Morgat",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c17_silas",
+     "deletesMessage": "m17_offre"
+    },
+    {
+     "id": "lv17_6",
      "afterSeconds": 370,
      "kind": "message",
      "app": "messages",
@@ -1146,12 +1169,12 @@
      "level": "normal",
      "conversation": "c17_aldo",
      "message": {
-      "id": "m_lv17_5",
+      "id": "m_lv17_6",
       "from": "aldo17",
       "at": "2027-03-07 10:26",
       "text": "Je l'ai cherchée toute la nuit avec une lampe. Quarante ans de métier et je ne sais pas où elle est."
      },
-     "opens": "message:m_lv17_5"
+     "opens": "message:m_lv17_6"
     }
    ]
   }
@@ -1911,12 +1934,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_017_ok",
    "text": "C'est Lacaze. Colombe est sortie à treize heures cinq. Elle a salué les pompiers. Le vrai salut, cette fois. Le lapin aussi."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_017_ko",
    "text": "C'est Lacaze. Mauvaise carte. On vous a montré un salut pour cacher une trappe. Reprenez à 21h16."
   }

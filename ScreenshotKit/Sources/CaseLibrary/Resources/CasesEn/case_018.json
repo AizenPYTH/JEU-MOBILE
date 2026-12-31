@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who was in the room when the lamp fell.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 17,
   "audio": "brief_018_lacaze",
   "text": "Lacaze. I've spent all night watching people watch a screen. Eleven thousand witnesses, and not one saw a thing. Well... One of them saw it too early. Don't ask me which one, I type with two fingers."
  },
@@ -219,6 +219,18 @@
        "from": "papa18",
        "at": "2027-04-17 18:20",
        "text": "The lifeboat guys say thanks. They're all watching. One of them knows his flags"
+      },
+      {
+       "id": "m18_voix",
+       "from": "papa18",
+       "at": "2027-04-18 07:30",
+       "text": "Nils, it's Dad. The lifeboat got back at five. Four people, all safe and dry. It was your winch that pulled them up. I wanted you to know. That's all. Sleep well, son.",
+       "voice": {
+        "seconds": 14,
+        "audio": "vm_018_papa",
+        "tone": "un marin qui parle peu"
+       },
+       "unread": true
       },
       {
        "id": "m18_pere_app",
@@ -1075,6 +1087,17 @@
     },
     {
      "id": "lv18_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Armel Le Goff",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c18_armel",
+     "deletesMessage": "m18_courant"
+    },
+    {
+     "id": "lv18_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -1083,12 +1106,12 @@
      "level": "urgent",
      "conversation": "c18_armel",
      "message": {
-      "id": "m_lv18_5",
+      "id": "m_lv18_6",
       "from": "armel18",
       "at": "2027-04-18 09:36",
       "text": "I'm next to him. He moved his fingers. He said \"Mongolia.\" It was Mongolia."
      },
-     "opens": "message:m_lv18_5"
+     "opens": "message:m_lv18_6"
     }
    ]
   }
@@ -1266,8 +1289,6 @@
     "s_armel"
    ],
    "refs": [
-    "photo:p18_garde",
-    "photoInfo:p18_garde",
     "message:m18_garde"
    ],
    "meaning": "His name's on the night schedule.",
@@ -1853,7 +1874,7 @@
    "text": "It's Lacaze. The kid's awake. He asked how many people were watching. I said: me. He seemed happy with that."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_018_ko",
    "text": "It's Lacaze. Wrong person. Go back to the seconds. Someone reacted before everyone else."
   }

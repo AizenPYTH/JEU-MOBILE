@@ -24,7 +24,7 @@
  ],
  "objective": "Trouver qui a vendu le sujet avant neuf heures.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 18,
   "audio": "brief_020_lacaze",
   "text": "Lacaze. J'ai eu 8 à ce concours, en 1989. La question portait sur la patience. Quelqu'un vend le sujet trois cents euros. La présidente du jury est une dame qui corrige les menus au stylo rouge. Lisez-la de près. Elle met des pièges partout."
  },
@@ -225,6 +225,18 @@
        "from": "ines20",
        "at": "2027-06-13 22:20",
        "text": "des gens t'appellent la nuit"
+      },
+      {
+       "id": "m20_voix",
+       "from": "ines20",
+       "at": "2027-06-14 06:30",
+       "text": "Maman, c'est moi, je t'appelle du couloir. Je t'ai corrigé la lettre du ministère. Il y avait trois fautes. Alors ils n'ont pas le droit de dire que c'est toi qui te trompes.",
+       "voice": {
+        "seconds": 10,
+        "audio": "vm_020_zelie",
+        "tone": "une enfant très sérieuse"
+       },
+       "unread": true
       },
       {
        "id": "m20_ines_app",
@@ -1049,6 +1061,17 @@
     },
     {
      "id": "lv20_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Ludivine Page",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c20_ludivine",
+     "deletesMessage": "m20_sortir"
+    },
+    {
+     "id": "lv20_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -1057,12 +1080,12 @@
      "level": "normal",
      "conversation": "c20_zelie",
      "message": {
-      "id": "m_lv20_5",
+      "id": "m_lv20_6",
       "from": "ines20",
       "at": "2027-06-14 07:36",
       "text": "je t'ai fait un thé. il est froid. mais je l'ai fait"
      },
-     "opens": "message:m_lv20_5"
+     "opens": "message:m_lv20_6"
     }
    ]
   }
@@ -1818,12 +1841,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 7,
    "audio": "end_020_ok",
    "text": "C'est Lacaze. Le concours a commencé à neuf heures pile. J'ai lu le sujet de secours. J'aurais encore eu 8."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_020_ko",
    "text": "C'est Lacaze. Mauvaise copie, si j'ose dire. La phrase est la clé. Relisez-la avec les virgules."
   }

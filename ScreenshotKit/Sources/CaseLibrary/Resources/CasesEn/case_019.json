@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who took the Belle Gustine, and where she is.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 18,
   "audio": "brief_019_lacaze",
   "text": "Lacaze. I've had a bike stolen, once. An umbrella, often. A two-hundred-ton barge, never. The canal's closed at both ends, so it's still in there. It's a bathtub, basically. Find the boat in the bathtub."
  },
@@ -349,6 +349,18 @@
        "at": "2027-10-08 21:30",
        "text": "Vichy spa, day 4. They wrap me in mud. Tell the girl happy birthday",
        "photo": "p19_cure"
+      },
+      {
+       "id": "m19_voix",
+       "from": "huguette19",
+       "at": "2027-10-09 09:50",
+       "text": "Octave, it's me. I've got mud up to my ears and they tell me Gustine's gone. Well. You know I hate her. So find her, so I can go on hating her. And eat something.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_019_huguette",
+        "tone": "elle râle puis plus du tout"
+       },
+       "unread": true
       }
      ]
     },
@@ -1053,6 +1065,17 @@
     },
     {
      "id": "lv19_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Kilian",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c19_kilian",
+     "deletesMessage": "m19_assurance"
+    },
+    {
+     "id": "lv19_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -1061,12 +1084,12 @@
      "level": "normal",
      "conversation": "c19_agnes",
      "message": {
-      "id": "m_lv19_5",
+      "id": "m_lv19_6",
       "from": "agnes19",
       "at": "2027-10-09 11:21",
       "text": "He asked if she was cold. He talks about a boat the way he talks about Mom."
      },
-     "opens": "message:m_lv19_5"
+     "opens": "message:m_lv19_6"
     }
    ]
   }
@@ -1819,7 +1842,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 10,
    "audio": "end_019_ok",
    "text": "It's Lacaze. I've seen the barge. I've seen the horse. The owner's dropping the charges, and he handed me a brush. I painted. Badly."
   },

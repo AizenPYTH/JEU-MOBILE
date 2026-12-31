@@ -101,7 +101,7 @@
     "otherwise": "Quelqu'un a posé une drôle de question au notaire. Regardez les mails."
    }
   ],
-  "closing": "Dalila a les clés. Elle a nettoyé la cuisine, par habitude, puis elle s'est assise au piano. Une seule note. C'était la bonne."
+  "closing": "Dalila a les clés. Elle a fait la vaisselle, par habitude, puis elle s'est assise au piano. Une seule note. C'était la bonne."
  },
  "firstLead": "Le testament est photographié dans le téléphone. Lisez l'adresse, puis cherchez depuis quand elle existe.",
  "difficulty": 4,
@@ -258,6 +258,18 @@
        "at": "2027-09-01 17:20",
        "text": "Bien arrivée chez ma mère à Alger ! Je reviens le 16. Yvette passe tous les jours. Mangez !!",
        "photo": "p22_alger"
+      },
+      {
+       "id": "m22_voix",
+       "from": "dalila22",
+       "at": "2027-09-03 19:30",
+       "text": "Madame Hermance, c'est Dalila. Yvette m'a téléphoné. Je sais bien que vous n'écouterez pas. Je voulais juste vous dire bonne nuit, comme d'habitude. La pilule bleue, ce n'est plus la peine. Vous pouvez prendre tout le chocolat.",
+       "voice": {
+        "seconds": 14,
+        "audio": "vm_022_dalila",
+        "tone": "très douce, elle retient ses larmes"
+       },
+       "unread": true
       }
      ]
     },
@@ -391,7 +403,19 @@
        "text": "Prouve-le."
       },
       {
-       "id": "m22_yvette_03",
+       "id": "m22_dette",
+       "from": "yvette22",
+       "at": "2027-08-26 15:12",
+       "text": "Tu me dois ma part, Hermance. Je me paierai sur la maison, même après ta mort."
+      },
+      {
+       "id": "m22_yvette_04",
+       "from": "me",
+       "at": "2027-08-26 15:14",
+       "text": "Quatre francs vingt, Yvette."
+      },
+      {
+       "id": "m22_yvette_05",
        "from": "yvette22",
        "at": "2027-09-03 09:20",
        "text": "Hermance ? J'ai frappé trois fois. J'entre",
@@ -988,6 +1012,17 @@
     },
     {
      "id": "lv22_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Yvette",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c22_yvette",
+     "deletesMessage": "m22_dette"
+    },
+    {
+     "id": "lv22_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -996,12 +1031,12 @@
      "level": "normal",
      "conversation": "c22_notaire",
      "message": {
-      "id": "m_lv22_5",
+      "id": "m_lv22_6",
       "from": "notaire22",
       "at": "2027-09-18 14:06",
       "text": "M. Genoud vient signer à 15h. Si le testament de 2019 est un faux de Mme Morand, il hérite de tout."
      },
-     "opens": "message:m_lv22_5"
+     "opens": "message:m_lv22_6"
     }
    ]
   }
@@ -1041,7 +1076,7 @@
    "verdict": "Yvette Schaller avait les clés, et une vieille dispute de cartes. Elle voit mal, elle n'écrit plus qu'à la craie.",
    "alibi": "Elle a tout raconté à Hermance, jour après jour.",
    "alibiEvidence": "e22_yvette",
-   "trap": "« Tu as triché jeudi. »"
+   "trap": "« Je me paierai sur la maison. »"
   },
   {
    "id": "s_cedric",
@@ -1152,8 +1187,6 @@
     "s_dalila"
    ],
    "refs": [
-    "photo:p22_alger",
-    "photoInfo:p22_alger",
     "message:m22_conge"
    ],
    "meaning": "Et la maison était déjà pour elle, dans le vrai testament.",
@@ -1182,9 +1215,7 @@
     "s_yvette"
    ],
    "refs": [
-    "message:m22_yvette",
-    "photo:p22_jass",
-    "photoInfo:p22_jass"
+    "message:m22_yvette"
    ],
    "meaning": "Elle écrit encore à son amie. Et c'est elle qui a vu passer le neveu.",
    "anyOf": true
@@ -1200,6 +1231,18 @@
     "message:m22_merite"
    ],
    "meaning": "Une plainte tendre, un soir de fatigue."
+  },
+  {
+   "id": "f22_yvette",
+   "title": "« Même après ta mort »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yvette"
+   ],
+   "refs": [
+    "message:m22_dette"
+   ],
+   "meaning": "Quatre francs et vingt centimes, sur une ardoise."
   },
   {
    "id": "f22_blaise",
@@ -1752,12 +1795,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_022_ok",
    "text": "C'est Lacaze. On a lu le vrai testament. La maison, le piano, les nains. Il y avait une ligne pour la police : « Vous avez été longs. »"
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_022_ko",
    "text": "C'est Lacaze. Erreur. Ce faux était fait pour être vu. Demandez-vous qui voulait qu'on le voie."
   }

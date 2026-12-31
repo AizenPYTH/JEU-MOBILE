@@ -25,7 +25,17 @@
       "case_011": "This phone's owner is an obsessive wedding organiser near Uzès, in the south of France: tidy, level, checking-that-everything-is-in-place shots, golden July light.",
       "case_012": "This phone's owner is the keeper of a mountain refuge in the Pyrenees: practical shots with a rugged phone, cold blue snow light outside, warm wood inside.",
       "case_013": "This phone's owner is a crossword setter of 67 with a cheap phone: careful, centred, slightly soft shots, quiet provincial light.",
-      "case_014": "This phone's owner is a retired mailman of 68 in an old apartment building in Besançon: frontal, tidy, slightly dim indoor shots taken standing."
+      "case_014": "This phone's owner is a retired mailman of 68 in an old apartment building in Besançon: frontal, tidy, slightly dim indoor shots taken standing.",
+      "case_015": "This picture comes from the simple senior phone of a pigeon racer of 71 in Namur, Belgium (Belgian brick houses, Meuse valley, not France): honest, centred, slightly soft shots, early June light.",
+      "case_016": "This picture comes from the phone of a school-zone driver in Montréal, Québec, Canada, in a snowy January (North American cars, plugs and streets, not France): quick practical shots.",
+      "case_017": "This picture comes from the phone of a magician's assistant in an old theatre in Nancy: warm tungsten bulbs, velvet, slightly tilted fun shots.",
+      "case_018": "This picture comes from the phone of a 24-year-old streamer in Rennes: fast, crisp, wide phone shots, screen glow, a mess of cables.",
+      "case_019": "This picture comes from the cheap phone of a retired bargeman of 76 in Digoin, on a Burgundy canal in October: straight, simple, soft shots, damp autumn light.",
+      "case_020": "This picture comes from the phone of a very meticulous exam officer in Poitiers, June: tidy, level, well lit shots.",
+      "case_021": "This picture comes from the small phone of an amateur astronomer of 68 in Collioure, on the Mediterranean, in August: bright hard light, slightly crooked shots.",
+      "case_022": "This picture comes from the tablet of a woman of 88 in Fribourg, Switzerland (Swiss houses, not France): tilted, too close, a bit blurry, soft light.",
+      "case_023": "This picture comes from the phone of a night-time radio host in Clermont-Ferrand, among the volcanoes of Auvergne, November: dim lamps, fog, warm interiors.",
+      "case_024": "This picture comes from the old phone of a police commander of 58 in Paris, late December: slightly crooked, underexposed shots, office lamps."
     }
   },
   "images": [
@@ -2274,6 +2284,1449 @@
         60,
         800
       ]
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A racing pigeon seen from the front, head and chest filling the frame, grey feathers with a shiny green and purple neck, bright orange eye, very dignified, like an official ID photo of a bird. Wooden loft out of focus. This portrait is of a bird, not of a person.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "portrait_didier15",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Belgian man of 44, truck-parts salesman, short receding brown hair, two-day stubble, tired blue eyes, worried crooked smile. In front of a red brick house. Navy fleece jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "portrait_roger15",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Belgian man of 69, rival pigeon breeder, stocky, thick white moustache, red cheeks, flat grey cap, proud chin. In a pigeon loft. Green quilted waistcoat over a checked shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "portrait_oceane15",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Belgian woman of 29, neighbour, freckles, messy ginger ponytail, big hazel eyes, exhausted look with a kind smile. On a small balcony with plants. Oversized grey hoodie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "portrait_hugues15",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Belgian man of 53, country veterinarian, long thin face, greying dark hair parted on the side, rectangular glasses, gentle strained smile. In a small vet practice. Pale green vet scrub top under a brown cardigan.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_baron",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A grey racing pigeon standing on a wooden plank in a loft, shiny green and purple neck, one small blue ring on its leg, looking straight into the lens. Set in Belgium, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_vaccin",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The same kind of grey racing pigeon seen from behind on a stainless steel examination table in a small vet practice; behind it a wall of glossy green tiles, and ONE tile clearly has a star-shaped crack. Set in Belgium, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_caisse",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A grey racing pigeon with a blue leg ring inside a small wooden and wire transport crate, photographed at night with a harsh flash; behind the crate a wall of glossy green tiles, and ONE tile clearly has a star-shaped crack. Set in Belgium, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_repas",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A noisy dinner of a pigeon club in a plain Belgian village hall at night: long tables with paper tablecloths, glasses of beer, a stocky man of 69 with a white moustache and a flat cap standing on a chair with a microphone, nobody listening to him, a round clock on the wall showing about 11:38. Set in Belgium, not in France.",
+      "take": 1,
+      "ref": "portrait_roger15"
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_balcon",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A grey pigeon perched on a balcony railing with a bread crumb in its beak, a small white saucer beside it, a brick street behind. Set in Belgium, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_echelle",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A wooden ladder leaning against a small pigeon loft on stilts in a garden, its fourth rung repaired with a lot of blue string. Set in Belgium, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_015",
+      "number": "015",
+      "id": "p15_ciel",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An almost pink June evening sky over low hills and a river valley, with one tiny black dot, a bird, very high up. Set in Belgium, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Québécoise woman of 58, snowplow driver, very short woman with a round face, short salt-and-pepper hair, laughing brown eyes, chapped cheeks. In front of a snowbank. Orange high-visibility jacket and a navy knitted hat.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "portrait_normand16",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Québécois man of 60, big and broad, grey goatee, bushy eyebrows, hockey-coach look, warm but stubborn expression. In an ice rink stand. Dark blue padded jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "portrait_zach16",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Québécois man of 23, thin, longish blond hair under a green beanie, faint beard, guilty shy smile. In a family kitchen. Grey hooded sweatshirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "portrait_patrice16",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Québécois man of 47, ice resurfacer driver, black moustache, brown baseball cap, dark round eyes, joking smile. In front of an ice rink. Red work jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "portrait_ginette16",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Québécoise woman of 55, tall, with a long face, dyed auburn bob, tortoiseshell glasses, tense polite smile. In a hallway with coats. Camel wool coat and a turquoise scarf.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "p16_theo",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A cheerful school crossing guard of 50 in an orange high-visibility vest holding a round stop paddle at a snowy Montréal school crossing, wearing seven small colourful children's woolly hats stacked on top of one another on his head. Set in Montréal, Québec, in winter, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "p16_banc",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Ice hockey players sitting on the bench seen from behind in a community arena, white ice beyond, a red scoreboard with glowing blurry digits, and in the foreground the forearm of the person taking the photo with a wristwatch. Set in Montréal, Québec, in winter, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "p16_glace",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A freshly resurfaced empty ice rink seen from the high seat of an ice resurfacing machine, and in the shiny wet ice the blurry reflection of a man with a cap giving a thumbs-up. Set in Montréal, Québec, in winter, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "p16_noel",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A living room on Christmas morning covered in wrapping paper, a very small woman of 58 with short salt-and-pepper hair holding a greeting card at arm's length in order to read it, a decorated tree behind. Set in Montréal, Québec, in winter, not in France.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "p16_poteau",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The front bumper of a grey North American car, dented on the left side, at night in the snow, next to a green metal post, car park light. Set in Montréal, Québec, in winter, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_016",
+      "number": "016",
+      "id": "p16_chien",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A big shaggy brown dog wearing a green knitted beanie, sitting proudly on a sofa. Set in Montréal, Québec, in winter, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 34, magician's assistant, short dark brown pixie haircut, bright green eyes, dimple on one cheek, mischievous smile. In a theatre dressing room. Sequinned emerald green dress under an old cardigan.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "portrait_aldo17",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French-Italian man of 66, old-school stage magician, slicked-back dyed black hair, thin pencil moustache, deep-set dark eyes, theatrical sad look. In front of a red velvet curtain. Worn tailcoat with a white bow tie undone.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "portrait_penny17",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 31, dancer and stage double, curly blond hair tied up with a pencil, round face, blue eyes, huge laughing smile. In a backstage corridor. Pink tracksuit top.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "portrait_silas17",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 41, rival magician, shaved head, black goatee, one silver earring, cold elegant half-smile. In front of a dark wall. Black turtleneck and a grey velvet jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "portrait_florent17",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 46, stage manager, long thin grey-brown hair in a ponytail, pale tired face, headset around his neck, quiet embarrassed smile. Behind a lighting desk. Black work T-shirt and a ring of keys on a cord.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_salut",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. The final bow in an old theatre: a magician of 66 in a tailcoat holds the hand of an assistant in a sequinned emerald green dress with a shoulder-length bright red wig, her head bent down so that the face can't be seen; on her left ankle, above the shoe, a small clearly visible black swallow tattoo.",
+      "take": 1,
+      "ref": "portrait_aldo17"
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_plage",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Close view from above of two pairs of women's bare feet on wet sand; the feet on the left have no tattoo at all, the feet on the right have a small black swallow tattoo on one ankle. Small waves.",
+      "take": 1
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_rang",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A magic show seen from the third row: a magician in a tailcoat stands alone on the stage beside a painted wooden box on trestles, a big saw across the middle, two feet in silver shoes stick out of the end of the lower box. Red curtain, dark heads of spectators.",
+      "take": 1
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_camera",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Close view of a tiny black camera hidden inside a metal stage-lighting box, among cables and dust, its lens poking out through a hole, a small blank label stuck on it, lit by a flashlight.",
+      "take": 1
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_monsieur",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A white rabbit wearing a small black bow tie, sitting in a laundry basket among clothes, looking offended.",
+      "take": 1
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_loge",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. Mirror photo: a woman of 34 with a short dark brown pixie haircut in front of a dressing-room mirror with light bulbs, holding a bright red wig in one hand and her phone in the other; two identical emerald green sequinned dresses hang behind her.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_mamie",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A laughing old woman of 86 wearing a black magician's cape in a small kitchen, cutting a cake in two with a large bread knife.",
+      "take": 1
+    },
+    {
+      "case": "case_017",
+      "number": "017",
+      "id": "p17_penny",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of two women friends at a bar, both wearing the same bright red wig and the same grin, one of them with green eyes and a dimple, the other with a round face and blue eyes, each with a small blank badge.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 24, online streamer, messy light brown hair, light stubble, big headphones around his neck, bright grey eyes with dark rings, friendly grin. In a bedroom studio with coloured light. Navy striped sailor jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "portrait_lilou18",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 23, shoulder-length purple-tinted black hair, big round glasses, nose ring, tired ironic look. In a student flat. Mustard-coloured hoodie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "portrait_tom18",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 26, streamer, spiky bleached hair, very expressive face, thick black eyebrows, provocative smile. In a garage turned into a studio with red light. Black and red sports jersey without any logo.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "portrait_armel18",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 38, nurse, short red beard, close-cropped ginger hair, stern look with kind eyes. In a hospital corridor. White nurse tunic with a pen in the pocket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "portrait_candice18",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 33, talent agent, perfect sleek long blond hair, sharp brown eyes, bright confident smile. In a modern office with a yellow umbrella out of focus. Cream blazer.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_porte",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "View from a wide-angle doorbell camera at night in the rain: a person on a doorstep completely hidden behind a wet bright yellow umbrella held low in front of them, a small white sun printed on the umbrella, a small dripping wheeled suitcase beside their legs. No face visible at all.",
+      "take": 1
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_agence",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A young man of 24 with messy light brown hair and a blond woman of 33 in a cream blazer shaking hands and smiling at a white desk in a modern agency, small sun symbols on the wall and mugs, a yellow umbrella with a small white sun open to dry in the entrance.",
+      "take": 1,
+      "ref": "portrait_candice18"
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_tom",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A young man of 26 with spiky bleached hair, his face bright red and crying from heat, holding two red chili peppers in front of a webcam in a garage studio with red light; behind him a big alarm clock.",
+      "take": 1,
+      "ref": "portrait_tom18"
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_garde",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Six nurses and doctors in white and blue scrubs crowded around one tablet in a hospital break room at night, laughing, a paper schedule pinned on the wall.",
+      "take": 1
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_setup",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A streamer's desk ready for a long live show: two screens, a microphone, crisps, bottles of water, a blank yellow sticky note, and a big heavy standing lamp right behind the chair.",
+      "take": 1
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_bateau",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A small blue fishing boat coming back into a Breton harbour early in the morning, gulls, calm grey water.",
+      "take": 1
+    },
+    {
+      "case": "case_018",
+      "number": "018",
+      "id": "p18_hamster",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A ginger hamster standing on a backlit computer keyboard, looking guilty.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 76, retired bargeman, deeply tanned wrinkled face, white beard without a moustache, clear blue eyes, navy captain's cap. On the deck of a barge. Blue canvas work jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "portrait_kilian19",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 20, curly dark hair, thin moustache, cheeky look, one ear pierced. On a canal towpath. Khaki bomber jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "portrait_huguette19",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 74, permed copper-coloured hair, big gold earrings, strong jaw, ironic pursed lips. In a garden. Fuchsia cardigan.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "portrait_marcelline19",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 50, scrap dealer, very sturdy, short bleached hair, soot on one cheek, direct brown eyes. In a scrapyard. Thick grey work overalls.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "portrait_edmond19",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 72, president of a small canal museum, thin, bald with white side whiskers, tiny round glasses, moist kind eyes, timid smile. In a room with model boats. Tweed waistcoat with a pocket watch chain.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_sabots",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A soft muddy towpath beside a quiet canal after rain, with a clear line of very large, deep horseshoe-shaped hoof prints, all going the same way, autumn leaves.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_karaoke",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A family living room at night: a young man of 20 with curly dark hair on his knees singing into a microphone with a sparkly scarf around his neck, relatives laughing, an oven clock glowing in the open kitchen behind.",
+      "take": 1,
+      "ref": "portrait_kilian19"
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_cure",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A woman of 74 with permed copper-coloured hair in a white bathrobe, covered with grey spa mud up to her chin, looking annoyed, in a tiled thermal spa treatment room.",
+      "take": 1,
+      "ref": "portrait_huguette19"
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_chat",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A fat grey cat sitting on a metal mailbox beside a canal; the very tip of its tail is covered in fresh bright blue paint.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_gustine",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A long old Freycinet canal barge, green and red hull, about forty metres long, moored at a grassy quay in the sun, with a rose bush in a tub on the cabin roof.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_corde",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A thick mooring rope neatly folded and tied in a sailor's coil lying on an empty stone quay beside a canal, a rusty bollard, no boat.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_pompon",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A gigantic chestnut draft horse with thick white hair around its hooves and a red ribbon in its mane, standing in a small meadow beside a canal.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_courgettes",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A wheelbarrow overflowing with huge courgettes in front of a small lock keeper's house on a canal, with a small blank cardboard sign stuck in it.",
+      "take": 1
+    },
+    {
+      "case": "case_019",
+      "number": "019",
+      "id": "p19_gateau",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A birthday cake shaped like a green and red barge with a lot of lit candles, three people of different ages leaning in to blow them out, dim dining room.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 52, exam officer, neat chin-length brown hair with a grey streak, thin red glasses, straight posture, attentive slightly severe look with a warm hint. In front of shelves of folders. Dark green cardigan and white shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "portrait_iban20",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French Basque man of 45, translator, thick black wavy hair, big nose, dark beard, playful eyes. In a café terrace. Linen shirt and a red neckerchief.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "portrait_ludivine20",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 39, printer, ink stains on her cheek, brown hair in a messy bun held by a scarf, wide tired smile. In a printing workshop. Blue work apron.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "portrait_armand20",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 61, school principal, heavy, sweaty forehead, thin grey hair combed over, anxious eyes behind gold-rimmed glasses. In an old office. Beige suit with a crooked brown tie.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "portrait_violaine20",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 50, deputy principal, elegant black hair in a low bun, pearl necklace, soft voice kind of face, dark circles carefully covered with make-up. In a school corridor. Plum-coloured dress jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_coffre",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An open grey office safe with several large sealed brown envelopes; the front one has a fresh red ink stain on its corner.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_bayonne",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A large outdoor family feast in Bayonne, everyone in white with red neckerchiefs, a bearded man of 45 with wavy black hair dancing on a bench, a blank banner hanging behind, late afternoon.",
+      "take": 1,
+      "ref": "portrait_iban20"
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_machine",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A huge offset printing machine in a small printing workshop, stacks of paper wrapped in plastic on a pallet, a closed metal box on a table.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_piscine",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An indoor Olympic swimming pool with lane ropes during a children's competition, a girl in a yellow swimming cap in the nearest lane, an electronic board blurred in the background.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_herisson",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A small hedgehog under a wooden classroom desk with a little blank white paper label resting on its back.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_phare",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A lighthouse on the Atlantic coast at sunset, the tiny silhouette of a child running in front of it.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_toit",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An old school gym on a rainy day with a leaking roof, eleven buckets lined up on the floor and one of them with a goldfish swimming in it, a big drop falling.",
+      "take": 1
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_bonnet",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of a woman of 52 with thin red glasses wearing a tight mandatory yellow swimming cap by a pool, looking as if she wanted to complain about the rules.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "case_020",
+      "number": "020",
+      "id": "p20_theophile",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A young man of 20 asleep at night with his cheek on a pile of open law textbooks, desk lamp on, cold tea.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 68, amateur astronomer, big untidy white beard, straw hat, sunburnt nose, enormous childlike smile. In front of an old stone windmill. Faded blue shirt with pockets full of pens.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "portrait_perrine21",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 27, school teacher, long black hair in a braid, dark sparkling eyes, small scar on her chin, determined smile. In a school courtyard with a fig tree. White T-shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "portrait_jordi21",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Catalan man of 54, hotel owner, tanned, thick grey curly hair, unshaven, grumpy look, white tea towel on his shoulder. On a harbour terrace. Pale pink polo shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "portrait_nadia21",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 60 of North African descent, astronomer, short silver curls, strong black eyebrows, brilliant severe look. In an observatory dome. Black jacket and a turquoise necklace.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "portrait_firmin21",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 59, museum director, well-groomed white hair, tanned, very white teeth, a perfect public smile. In a small museum. Immaculate white shirt, golden cardboard eclipse glasses pushed up on his forehead.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_platane",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A man of 59 with well-groomed white hair, an immaculate white shirt and golden cardboard eclipse glasses on his forehead, standing under big plane trees on a village market square on a normal bright summer day; the sunlight through the leaves makes small perfectly ROUND spots of light on his shirt and on the ground.",
+      "take": 1,
+      "ref": "portrait_firmin21"
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_ecole",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A school courtyard in the south of France during a partial solar eclipse: about twenty children in plain white T-shirts under a fig tree, their T-shirts and the ground covered with dozens of small CRESCENT-shaped spots of sunlight, strange dim light, a young woman with a black braid among them.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_terrasse",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A hotel terrace by a Mediterranean harbour during a partial solar eclipse: white tablecloths under a vine trellis, covered with dozens of small CRESCENT-shaped spots of sunlight, an empty carafe on a table, strange dim light.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_tele",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A small television set-up in a studio before going live: cables, lights, a control screen, and a woman of 60 with short silver curls whose black jacket is on inside out, labels and seams showing.",
+      "take": 1,
+      "ref": "portrait_nadia21"
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_auto118",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A slightly crooked automatic photo from a camera mounted on a telescope at an old stone windmill: sea and hills in dim eclipse light, and at the very edge of the frame a white shirt sleeve and a pair of golden cardboard eclipse glasses, no face.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_pierre",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A big shiny black rough stone displayed as a meteorite on a golden stand behind glass in a small local museum, a tiny chip missing on its edge.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_marches",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A very steep narrow outdoor stone staircase going up an old windmill, white chalk marks on the top step, hard sunlight.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_chat",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "A black cat sitting on top of a telescope inside a dark windmill room, almost only its two yellow eyes visible.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_voie",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The Milky Way above a dark Mediterranean sea seen from a hill, a faint streak of a shooting star, slightly noisy phone photo.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_retraite",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A home-made cake shaped like the planet Saturn whose ring has fallen off onto the table, paper plates, people's hands around, a retirement party.",
+      "take": 1
+    },
+    {
+      "case": "case_021",
+      "number": "021",
+      "id": "p21_visage",
+      "kind": "photo",
+      "format": "portrait",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A selfie of a man of 68 with a big untidy white beard and a straw hat, an enormous smile, a white envelope sticking out of his shirt pocket, old windmill stones behind.",
+      "take": 1,
+      "ref": "portrait_me"
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Swiss woman of 88, retired school mistress, thin white hair in a bun, very bright blue eyes, hearing aid, a hundred wrinkles, witty smile. In an old-fashioned living room with a black piano. Lilac cardigan with a cameo brooch.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "portrait_dalila22",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A woman of 43 of Algerian descent, home carer, black hair in a loose low ponytail, soft dark eyes, tired and gentle face. In a bright hallway. Pale blue tunic.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "portrait_blaise22",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Swiss man of 56, piano teacher, long pale face, long grey hair brushed back, thin lips, offended noble look, his right hand in a white plaster cast against his chest. In a music room. Black corduroy jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "portrait_yvette22",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Swiss woman of 84, tiny, thick magnifying glasses that make her eyes huge, curly white hair, mischievous toothy smile. At a table with playing cards. Red knitted waistcoat.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "portrait_cedric22",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A Swiss man of 41, garage owner, broad shoulders, short gelled brown hair, stubble, friendly salesman smile, grease on his fingers. In a car workshop. Grey mechanic's jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_alger",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A woman of 43 with black hair in a ponytail and her elderly mother in a headscarf on a balcony in Algiers above the sea, tea glasses on a small table with two paper plane tickets, both smiling.",
+      "take": 1,
+      "ref": "portrait_dalila22"
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_hopital",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A man's right hand in a big white plaster cast resting on a hospital sheet; someone has drawn the keys of a piano on the cast with a black felt pen. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_nains",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Seven colourful garden gnomes in the rain on a small Swiss lawn, each with a small blank paper label tied around its neck. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_piano",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An old black upright piano in a cosy Swiss living room with lace doilies, a blank sheet of paper taped to its front. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_chat",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A soaking wet tabby cat on a doormat in front of a door, a full bowl beside it, looking reproachful. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_doigt",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An accidental photo mostly covered by a blurry pinkish old thumb in front of the lens, a bit of living room visible in one corner. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_livre",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "An open paperback novel on the lap of an old person in a tweed skirt, sentences underlined in pencil, reading lamp. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_nina",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A birthday party around a cake in a small dining room, a laughing woman of 30 in the middle, and a blurry thumb covering one corner of the picture. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_022",
+      "number": "022",
+      "id": "p22_lune",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A blurry full moon above a dark tiled roof, with a blurry thumb covering one corner of the picture. Set in Switzerland, not in France.",
+      "take": 1
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 51, night radio host, round gentle face, clean-shaven, thinning brown hair, warm heavy-lidded eyes, soft smile. Behind a studio microphone with a red light. Burgundy knitted jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "portrait_gaetan23",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 49, radio sound engineer, long sad face, big headphones around his neck, dark hair going grey, thick eyebrows, shy smile. In front of a mixing desk. Dark green work shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "portrait_valerie23",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 55, radio station director, red lipstick, black hair in a sharp bob, high cheekbones, authoritative look. In an office with glass walls. Black tailored jacket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "portrait_ludo23",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 47, truck driver, round face, big arms, shaved head, reddish beard, laughing eyes. Next to a truck cabin. Thick checked lumberjack shirt.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "portrait_joce23",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 73, faithful radio listener, white curly hair, pink cheeks, big glasses, dreamy tender smile. In an armchair beside an old radio. Hand-knitted yellow jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_maison",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A man of 49 with a long sad face and greying dark hair standing in front of a tiny dark volcanic-stone house in an Auvergne village in summer; right behind the roof, a stone church bell tower with two clock faces; a pond further away.",
+      "take": 1,
+      "ref": "portrait_gaetan23"
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_tricot",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "Knitting needles with an enormous unfinished volcano-red jumper on an old woman's lap, an old wooden radio glowing on the sideboard, a wall clock above showing just after nine, evening lamp.",
+      "take": 1
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_gala",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. An awards ceremony stage: a woman of 55 with a sharp black bob, red lipstick and a black evening dress alone at a lectern holding a microphone-shaped golden trophy, looking lost, a big glowing blurred screen behind.",
+      "take": 1,
+      "ref": "portrait_valerie23"
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_studio",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A radio studio at night: a big microphone, a glowing red lamp, a chipped mug, and behind the control-room glass a man with headphones and a long sad face giving a thumbs-up without smiling.",
+      "take": 1,
+      "ref": "portrait_gaetan23"
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_chat",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A tabby cat curled up on the platter of an old record player among vinyl records.",
+      "take": 1
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_brume",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A country road in thick fog at dawn in Auvergne, the vague rounded shape of a volcano behind.",
+      "take": 1
+    },
+    {
+      "case": "case_023",
+      "number": "023",
+      "id": "p23_ludo",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. Two brothers at a summer lunch in a garden, one with a round gentle clean-shaven face, the other a big man with a shaved head and a reddish beard, both laughing and pulling on the same round blue cheese.",
+      "take": 1,
+      "ref": "portrait_ludo23"
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "portrait_me",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 58, police commander, tall and thin, slightly stooped, short grey hair, long lined tired face, reading glasses pushed up on his forehead, dry humour in his eyes. In an old office with a green banker's lamp and stacks of files. White shirt with rolled-up sleeves.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "portrait_vidal24",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 63, archivist, grey hair in a soft bun, glasses hanging from a chain, slow kind eyes, gentle smile. Between shelves of grey archive boxes in a basement. Moss-green knitted cardigan.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "portrait_stora24",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 34, police computer expert, curly brown hair, thin beard, sleepy amused eyes. In a server room. Dark grey zip-up jumper, two phones sticking out of his chest pocket.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "portrait_cazeneuve24",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French woman of 57, police chief superintendent, steel-grey short hair, straight back, icy blue eyes, hint of a smile. In an official corridor with gold mouldings. Navy suit with a small brooch.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "portrait_marius24",
+      "kind": "portrait",
+      "format": "id",
+      "prompt": "A French man of 71, retired police inspector, stout, white hair, big white moustache, watery kind brown eyes, melancholic smile. In a flat with postcards on the wall. Old beige raincoat over a brown jumper.",
+      "take": 1,
+      "face": [
+        180,
+        60,
+        800
+      ]
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_pot",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A small office party in an old Paris police office at night: a woman of 63 with a grey bun and a moss-green cardigan holding a large knife above a chocolate Yule log, about ten colleagues in thick jumpers with paper cups, a round wall clock, and a beige raincoat hanging alone on the back of the door.",
+      "take": 1,
+      "ref": "portrait_vidal24"
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_visio",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A laptop screen with eight small video-call faces on a table in a server room, an electric drill and screws beside it, and in the foreground the shoulder of a man with curly brown hair pretending to sleep.",
+      "take": 1,
+      "ref": "portrait_stora24"
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_ministere",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. A golden reception room of a French ministry with chandeliers and guests in suits, a woman of 57 with short steel-grey hair in a navy suit pointing a small salmon canapé at a frightened man as if it were a weapon.",
+      "take": 1,
+      "ref": "portrait_cazeneuve24"
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_marius",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The person on the reference picture appears in this new photo, same face. Two old friends having a drink on New Year's Eve in a small Paris flat, one stout with a big white moustache, the other tall and thin with glasses on his forehead; an old typewriter on the table, and behind them a wall with about thirty postcards of lighthouses in neat rows.",
+      "take": 1,
+      "ref": "portrait_marius24"
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_chat",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A ginger cat asleep on a tall stack of cardboard files on an office desk, green banker's lamp.",
+      "take": 1
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_seine",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "The Seine and its bridges in Paris at dawn in winter, a slightly tilted photo, street lamps still on.",
+      "take": 1
+    },
+    {
+      "case": "case_024",
+      "number": "024",
+      "id": "p24_selfie",
+      "kind": "photo",
+      "format": "landscape",
+      "prompt": "A failed photo: the very blurry ear and grey temple of a man filling most of the frame, a chocolate Yule log just visible behind.",
+      "take": 1
     }
   ]
 }

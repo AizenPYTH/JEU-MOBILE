@@ -32,11 +32,11 @@
   "message": "m21_perrine_app"
  },
  "relative": {
-  "name": "Colette Vidalenc",
+  "name": "Mauricette Vidalenc",
   "relation": "Marceau's sister",
   "contact": "soeur21",
   "afterSeconds": 45,
-  "intro": "Colette, his sister. At 12:41 he wrote to me that all was fine. My brother's called me \"old girl\" since 1965. This time, nothing. That message isn't from him.",
+  "intro": "Mauricette, his sister. At 12:41 he wrote to me that all was fine. My brother's called me \"old girl\" since 1965. This time, nothing. That message isn't from him.",
   "questions": [
    {
     "id": "rq1",
@@ -114,7 +114,7 @@
    "label": "Marceau's phone",
    "model": "iPhone SE",
    "wallpaper": "night",
-   "batteryPercent": 23,
+   "batteryPercent": 47,
    "contacts": [
     {
      "id": "me",
@@ -163,14 +163,14 @@
     },
     {
      "id": "soeur21",
-     "name": "Colette",
+     "name": "Mauricette",
      "phone": "+33 6 89 06 56 95",
      "relation": "My sister",
      "avatarHue": 0.95
     },
     {
      "id": "mairie21",
-     "name": "Town Hall",
+     "name": "Collioure Town Hall",
      "phone": "+33 6 53 79 57 05",
      "relation": "",
      "avatarHue": 0.3
@@ -294,7 +294,7 @@
        "id": "m21_eteindre",
        "from": "jordi21",
        "at": "2027-06-18 09:00",
-       "text": "Your windmill's lit up at night and it bothers my guests. I'll get you down from there one way or another, Vidalenc."
+       "text": "Your windmill's lit up at night and it bothers my terrace. I'll get you down from there one way or another, Vidalenc."
       },
       {
        "id": "m21_jordi_02",
@@ -383,25 +383,25 @@
      ]
     },
     {
-     "id": "c21_colette",
+     "id": "c21_soeur",
      "participants": [
       "soeur21"
      ],
      "messages": [
       {
-       "id": "m21_colette_01",
+       "id": "m21_soeur_01",
        "from": "soeur21",
        "at": "2027-08-01 20:00",
        "text": "Wear a hat"
       },
       {
-       "id": "m21_colette_02",
+       "id": "m21_soeur_02",
        "from": "me",
        "at": "2027-08-01 20:05",
-       "text": "It's an eclipse, Colette. It'll be dark."
+       "text": "It's an eclipse, Mauricette. It'll be dark."
       },
       {
-       "id": "m21_colette_03",
+       "id": "m21_soeur_03",
        "from": "soeur21",
        "at": "2027-08-01 20:06",
        "text": "Wear a hat anyway"
@@ -417,6 +417,18 @@
        "from": "soeur21",
        "at": "2027-08-02 12:50",
        "text": "You're writing funny. Where's my \"old girl\"?"
+      },
+      {
+       "id": "m21_voix",
+       "from": "soeur21",
+       "at": "2027-08-03 08:10",
+       "text": "Marceau, it's Mauricette. They won't let me in before nine. You were right about the hat: it doesn't stay dark for long. Wake up, old boy. There's another one coming.",
+       "voice": {
+        "seconds": 12,
+        "audio": "vm_021_mauricette",
+        "tone": "elle le gronde doucement"
+       },
+       "unread": true
       }
      ]
     },
@@ -722,8 +734,8 @@
      "details": "He punched the holes in the shape of a name.",
      "style": "document",
      "lines": [
-      "FOR COLETTE",
-      "\"You'll see 43 little suns\""
+      "FOR MAURICETTE",
+      "\"You'll see 52 little suns\""
      ],
      "device": "iPhone SE"
     },
@@ -835,9 +847,9 @@
      "notes": "Gently. It's their stone"
     },
     {
-     "id": "cal21_colette",
+     "id": "cal21_soeur",
      "start": "2027-08-02 13:00",
-     "title": "Lunch with Colette",
+     "title": "Lunch with Mauricette",
      "notes": "Wear the hat"
     },
     {
@@ -951,10 +963,10 @@
      "afterSeconds": 40,
      "kind": "message",
      "app": "messages",
-     "title": "Colette",
+     "title": "Mauricette",
      "body": "I'm at the hospital. They cut his beard off. He's going to be furious.",
      "level": "normal",
-     "conversation": "c21_colette",
+     "conversation": "c21_soeur",
      "message": {
       "id": "m_lv21_1",
       "from": "soeur21",
@@ -1012,20 +1024,31 @@
     },
     {
      "id": "lv21_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Nadia Ferrol",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c21_nadia",
+     "deletesMessage": "m21_place"
+    },
+    {
+     "id": "lv21_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
-     "title": "Town Hall",
+     "title": "Collioure Town Hall",
      "body": "Mr. Bonafos wants the Stone Festival to go ahead at 15:00. He says Marceau would have wanted it.",
      "level": "urgent",
      "conversation": "c21_mairie",
      "message": {
-      "id": "m_lv21_5",
+      "id": "m_lv21_6",
       "from": "mairie21",
       "at": "2027-08-03 09:06",
       "text": "Mr. Bonafos wants the Stone Festival to go ahead at 15:00. He says Marceau would have wanted it."
      },
-     "opens": "message:m_lv21_5"
+     "opens": "message:m_lv21_6"
     }
    ]
   }
@@ -1164,7 +1187,7 @@
     "message:m21_pasLui",
     "track:t21_me"
    ],
-   "meaning": "Whoever wrote to Colette didn't know Marceau. And his phone was already at the museum.",
+   "meaning": "Whoever wrote to Mauricette didn't know Marceau. And his phone was already at the museum.",
    "anyOf": true
   },
   {
@@ -1296,7 +1319,7 @@
    },
    {
     "at": "2027-08-02 12:41",
-    "text": "He writes to Colette on Marceau's phone",
+    "text": "He writes to Mauricette on Marceau's phone",
     "evidence": "e21_vieille"
    },
    {
@@ -1738,7 +1761,7 @@
    },
    {
     "kind": "message",
-    "from": "Colette Vidalenc",
+    "from": "Mauricette Vidalenc",
     "text": "He wrote to me. \"Old girl.\" I knew it was him."
    },
    {
@@ -1756,7 +1779,7 @@
    },
    {
     "kind": "message",
-    "from": "Colette Vidalenc",
+    "from": "Mauricette Vidalenc",
     "text": "Whoever wrote to me at 12:41 is still out there. They didn't even call me \"old girl.\""
    },
    {
@@ -1784,12 +1807,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 10,
    "audio": "end_021_ok",
    "text": "It's Lacaze. The astronomer's awake. He asked me what I'd seen. I said: circles and crescents. He shook my hand."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 7,
    "audio": "end_021_ko",
    "text": "It's Lacaze. That's not it. You looked at the faces. Look at the leaves."
   }

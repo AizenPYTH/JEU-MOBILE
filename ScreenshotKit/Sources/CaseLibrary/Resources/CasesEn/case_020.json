@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who sold the exam before nine o'clock.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 19,
   "audio": "brief_020_lacaze",
   "text": "Lacaze. I got 8 out of 20 on that exam, in 1989. The question was about patience. Someone's selling the paper for three hundred euros. The head of the board is a woman who corrects menus with a red pen. Read her closely. She sets traps everywhere."
  },
@@ -225,6 +225,18 @@
        "from": "ines20",
        "at": "2027-06-13 22:20",
        "text": "why are people calling you at night"
+      },
+      {
+       "id": "m20_voix",
+       "from": "ines20",
+       "at": "2027-06-14 06:30",
+       "text": "Mom, it's me, I'm calling from the hallway. I corrected the letter from the ministry. There were three mistakes. So they're not allowed to say you're the one who gets things wrong.",
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_020_zelie",
+        "tone": "une enfant très sérieuse"
+       },
+       "unread": true
       },
       {
        "id": "m20_ines_app",
@@ -1049,6 +1061,17 @@
     },
     {
      "id": "lv20_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Ludivine Page",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c20_ludivine",
+     "deletesMessage": "m20_sortir"
+    },
+    {
+     "id": "lv20_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -1057,12 +1080,12 @@
      "level": "normal",
      "conversation": "c20_zelie",
      "message": {
-      "id": "m_lv20_5",
+      "id": "m_lv20_6",
       "from": "ines20",
       "at": "2027-06-14 07:36",
       "text": "i made you tea. it's cold. but i made it"
      },
-     "opens": "message:m_lv20_5"
+     "opens": "message:m_lv20_6"
     }
    ]
   }
@@ -1818,7 +1841,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_020_ok",
    "text": "It's Lacaze. The exam started at nine on the dot. I read the backup paper. I'd still have got 8."
   },

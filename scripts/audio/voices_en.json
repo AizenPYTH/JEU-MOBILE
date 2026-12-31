@@ -860,6 +860,533 @@
         "stability": 0.3,
         "similarity_boost": 0.8
       }
+    },
+    {
+      "id": "vm_015_lou",
+      "case": "case_015",
+      "message": "m15_voix",
+      "character": "Lou (petite-fille de Marcel, 8 ans)",
+      "tone": "petite voix décidée",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "text": "[childlike, determined] Grandpa, it's Lou. I put peas on the windowsill. Everywhere. Dad says it's too far for him. But he did Limoges, Grandpa. [softly] He can do my window.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": 3.2
+    },
+    {
+      "id": "brief_015_lacaze",
+      "case": "case_015",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze here. Don't laugh. It's a pigeon. He's worth more than my house, and his owner spent the night in the grass. I learned one thing this morning: these birds always go home. Always. [softly] Keep that in mind.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_015_ok",
+      "case": "case_015",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. The pigeon got home before we did. Before the police car, I might add. [warmly] I was beaten by a bird.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_015_ko",
+      "case": "case_015",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. The buyer's flying out tonight, with a small crate. Go back to the clock. [softly] It wrote everything down.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_016_odile",
+      "case": "case_016",
+      "message": "m16_voix",
+      "character": "Odile (fille de Théo)",
+      "tone": "elle essaie d'être en colère",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "text": "[upset] Mrs. Cloutier, this is Théo's daughter. They're telling me it was you. Dad talks about you every night. He says you salt his front steps yourself. I don't understand. Explain it to me. [voice breaking] Please, explain it to me.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_016_lacaze",
+      "case": "case_016",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze, calling from Montreal. Minus twenty-two. My mustache froze, and I don't have a mustache. Everyone's looking at the owner. I looked at the seat. [softly] A car remembers who sits in it.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_016_ok",
+      "case": "case_016",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. Théodore is on his feet. He tried to help the nurses cross the hallway. I'm coming home. I bought a wool hat. [warmly] A green one.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_016_ko",
+      "case": "case_016",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. We don't have the right person. But the car knows who sat in it. [softly] Read the seat again.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_017_rosalie",
+      "case": "case_017",
+      "message": "m17_voix",
+      "character": "Mamie Rosalie (grand-mère de Colombe)",
+      "tone": "elle plaisante pour ne pas trembler",
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "text": "[warmly, worried] It's Grandma Rosalie. I slept next to the phone, like when you had your final exams. If that gentleman has cut you in half for real, I'm coming with my sewing box. [softly] Call me back, my dear.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_017_lacaze",
+      "case": "case_017",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. I saw that trick when I was six. I cried for the legs. My mother told me: look closely, it's never where you're looking. Four hundred people looked at the bow. [softly] Look somewhere else.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_017_ok",
+      "case": "case_017",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. Colombe came out at five past one. She took a bow for the firefighters. The real one, this time. [warmly] So did the rabbit.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_017_ko",
+      "case": "case_017",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. Wrong card. They showed you a bow to hide a trapdoor. [softly] Start again from 21:16.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_018_papa",
+      "case": "case_018",
+      "message": "m18_voix",
+      "character": "Papa (père de Nils, marin)",
+      "tone": "un homme qui parle peu",
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "[quietly] Nils, it's Dad. The lifeboat got back at five. Four people, all safe and dry. It was your winch that pulled them up. I wanted you to know. That's all. [softly] Sleep well, son.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_018_lacaze",
+      "case": "case_018",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. I've spent all night watching people watch a screen. Eleven thousand witnesses, and not one saw a thing. Well... One of them saw it too early. [softly] Don't ask me which one, I type with two fingers.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_018_ok",
+      "case": "case_018",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. The kid's awake. He asked how many people were watching. I said: me. [warmly] He seemed happy with that.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_018_ko",
+      "case": "case_018",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. Wrong person. Go back to the seconds. [softly] Someone reacted before everyone else.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_019_huguette",
+      "case": "case_019",
+      "message": "m19_voix",
+      "character": "Huguette (femme d'Octave)",
+      "tone": "elle râle, puis plus du tout",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "[grumpy] Octave, it's me. I've got mud up to my ears and they tell me Gustine's gone. Well. You know I hate her. So find her, so I can go on hating her. [softly] And eat something.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": -1.0
+    },
+    {
+      "id": "brief_019_lacaze",
+      "case": "case_019",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. I've had a bike stolen, once. An umbrella, often. A two-hundred-ton barge, never. The canal's closed at both ends, so it's still in there. It's a bathtub, basically. [softly] Find the boat in the bathtub.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_019_ok",
+      "case": "case_019",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. I've seen the barge. I've seen the horse. The owner's dropping the charges, and he handed me a brush. I painted. [warmly] Badly.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_019_ko",
+      "case": "case_019",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. No luck. A closed bathtub with a boat in it. The water dropped overnight. [softly] Find the plug.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_020_zelie",
+      "case": "case_020",
+      "message": "m20_voix",
+      "character": "Zélie (fille de Béatrice, 10 ans)",
+      "tone": "une enfant très sérieuse",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "text": "[childlike, serious] Mom, it's me, I'm calling from the hallway. I corrected the letter from the ministry. There were three mistakes. [proud] So they're not allowed to say you're the one who gets things wrong.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": 3.0
+    },
+    {
+      "id": "brief_020_lacaze",
+      "case": "case_020",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. I got 8 out of 20 on that exam, in 1989. The question was about patience. Someone's selling the paper for three hundred euros. The head of the board is a woman who corrects menus with a red pen. Read her closely. [softly] She sets traps everywhere.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_020_ok",
+      "case": "case_020",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. The exam started at nine on the dot. I read the backup paper. [warmly] I'd still have got 8.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_020_ko",
+      "case": "case_020",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. Wrong paper, so to speak. The sentence is the key. [softly] Read it again, commas included.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_021_mauricette",
+      "case": "case_021",
+      "message": "m21_voix",
+      "character": "Mauricette (sœur de Marceau)",
+      "tone": "elle le gronde doucement",
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "text": "[gently scolding] Marceau, it's Mauricette. They won't let me in before nine. You were right about the hat: it doesn't stay dark for long. Wake up, old boy. [softly] There's another one coming.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": -0.9
+    },
+    {
+      "id": "brief_021_lacaze",
+      "case": "case_021",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. I missed the eclipse. I was looking for my special glasses. They were on my nose. Three thousand witnesses, and they were all looking the same way. The wrong way. [softly] You look at the shadows.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_021_ok",
+      "case": "case_021",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. The astronomer's awake. He asked me what I'd seen. I said: circles and crescents. [warmly] He shook my hand.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_021_ko",
+      "case": "case_021",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. That's not it. You looked at the faces. [softly] Look at the leaves.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_022_dalila",
+      "case": "case_022",
+      "message": "m22_voix",
+      "character": "Dalila (auxiliaire de vie d'Hermance)",
+      "tone": "très douce, elle retient ses larmes",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "text": "[softly, holding back tears] Miss Hermance, it's Dalila. Yvette called me. I know you won't be listening. I just wanted to say good night, like always. Don't worry about the blue pill anymore. [tenderly] You can have all the chocolate.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "brief_022_lacaze",
+      "case": "case_022",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze, calling from Switzerland. Everything's clean, even the suspects. Usually, with a forged will, you look for who benefits. Here it's written right on it. That's too easy. [softly] I don't trust people who sign their crimes with someone else's name.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_022_ok",
+      "case": "case_022",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. They've read the real will. The house, the piano, the gnomes. [warmly] There was a line for the police: \"You took your time.\"",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_022_ko",
+      "case": "case_022",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. Wrong. That fake was made to be seen. [softly] Ask yourself who wanted it seen.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_023_celestin",
+      "case": "case_023",
+      "message": "m23_vocal",
+      "character": "Célestin Roche (animateur de nuit)",
+      "tone": "il lit, trop lentement",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "text": "[slowly, reading aloud, calm radio voice] It's Célestin. I'm in La Rochelle, by the sea. I'm getting some air for a few days. Don't come looking for me. Good night, ponds. (A bell strikes nine. A silence. The same bell strikes nine again.)",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8
+      },
+      "say": "[slowly, reading aloud, calm radio voice] It's Célestin. [pause] I'm in La Rochelle, by the sea. [pause] I'm getting some air for a few days. [pause] Don't come looking for me. [pause] Good night, ponds.",
+      "village": true
+    },
+    {
+      "id": "brief_023_lacaze",
+      "case": "case_023",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] Lacaze. I listen to that show when I can't sleep. So every night. Yesterday, nothing. A guy who's been talking for twenty years doesn't stop to get some air. Listen to his message. Not what he's saying. [softly] What's behind it.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_023_ok",
+      "case": "case_023",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's Lacaze. We found him by the stove. He was talking to the fire. He had it laughing. I'm going to bed early tonight. [warmly] To listen to him.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_023_ko",
+      "case": "case_023",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's Lacaze. Wrong frequency. [softly] A bell that strikes twice isn't something you find just anywhere.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "vm_024_suzanne",
+      "case": "case_024",
+      "message": "m24_voix",
+      "character": "Suzanne Marchand, 84 ans",
+      "tone": "très âgée, calme, tendre",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "[elderly, calm] Commander, it's Suzanne Marchand. You hung up very quickly yesterday. I think you were crying. It's all right, you know. I don't cry anymore, I just set the table. [tenderly] Merry Christmas, dear.",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      },
+      "pitch": 0.6
+    },
+    {
+      "id": "brief_024_lacaze",
+      "case": "case_024",
+      "message": "briefing",
+      "character": "Commandant Lacaze",
+      "tone": "la cinquantaine, posé, fatigué, humain ; ne sait rien, ne soupçonne personne",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's me. Well... this time, I'm the victim. Here's my phone. There are photos of sandwiches, don't judge. I've trusted every one of these people with my life. One of them has stolen thirty years from me. Go on. [softly] Don't spare me.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_024_ok",
+      "case": "case_024",
+      "message": "epilogue.solved",
+      "character": "Commandant Lacaze",
+      "tone": "soulagé, chaleureux",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[relieved] It's me. Suzanne opened the door. I stayed on the stairs. So did Marius. We didn't say a word. It's midnight. Happy New Year. And... you're good. [warmly] There.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    {
+      "id": "end_024_ko",
+      "case": "case_024",
+      "message": "epilogue.failed",
+      "character": "Commandant Lacaze",
+      "tone": "fatigué, il y croit encore ; ne sait pas qui c'est",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "text": "[tired] It's me. That's not the right person. I'm a little annoyed with you. Start again. [softly] It might be someone I love.",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
     }
   ]
 }

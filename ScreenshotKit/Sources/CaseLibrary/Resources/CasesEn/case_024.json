@@ -1,0 +1,1877 @@
+{
+ "dossier": {
+  "rating": 5,
+  "category": "THEFT AT THE BEN",
+  "city": "Paris",
+  "place": "Office 312 and archives",
+  "subject": "Bernard Lacaze",
+  "subjectLabel": "COMPLAINANT",
+  "subjectAge": 58,
+  "subjectContact": "me",
+  "lastContact": "2027-12-31 18:10",
+  "latitude": 48.855,
+  "longitude": 2.346
+ },
+ "schemaVersion": 1,
+ "id": "case_024",
+ "number": 24,
+ "title": "THE BLUE FILE",
+ "tagline": "This time, the phone to search is his.",
+ "synopsis": [
+  "On December 30, during the year-end party, someone went down to the BEN archives. Only one file is missing: the blue one.",
+  "It's Commander Lacaze's first case. 1996. Élise Marchand, 19, left one morning without her coat. Never found. He reopens that file every year, at Christmas.",
+  "Nobody gets into the archives without a badge. There were only colleagues there that night. Lacaze hands you his phone. He looks tired."
+ ],
+ "objective": "Find out who took the blue file, and why.",
+ "briefing": {
+  "seconds": 19,
+  "audio": "brief_024_lacaze",
+  "text": "It's me. Well... this time, I'm the victim. Here's my phone. There are photos of sandwiches, don't judge. I've trusted every one of these people with my life. One of them has stolen thirty years from me. Go on. Don't spare me."
+ },
+ "opening": {
+  "message": "m24_mere_app"
+ },
+ "relative": {
+  "name": "Suzanne Marchand",
+  "relation": "Élise's mother, 84",
+  "contact": "suzanne24",
+  "afterSeconds": 45,
+  "intro": "Suzanne Marchand. The Commander writes to me every Christmas. He's the only one. He must be very unhappy tonight. So for once, I'm going to help him.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Police officers everywhere, and a file gets stolen? How is that possible?",
+    "accepts": [
+     "mail:ml24_porte",
+     "message:m24_place",
+     "photo:p24_etagere",
+     "photoInfo:p24_etagere"
+    ],
+    "reaction": "Thirteen minutes. Someone knew exactly where it was kept.",
+    "otherwise": "There's a door downstairs. It records who goes through."
+   },
+   {
+    "id": "rq2",
+    "text": "The young IT man wanted to shred everything.",
+    "accepts": [
+     "message:m24_broyeuse",
+     "message:m24_visio",
+     "photo:p24_visio",
+     "photoInfo:p24_visio",
+     "track:t24_stora"
+    ],
+    "reaction": "Two hours on a call with Lyon. Poor thing. He missed the cake.",
+    "otherwise": "The young captain. What was he doing during the party?"
+   },
+   {
+    "id": "rq3",
+    "text": "And the lady who wants to close the office?",
+    "accepts": [
+     "message:m24_fermer",
+     "photo:p24_ministere",
+     "photoInfo:p24_ministere",
+     "message:m24_ministere",
+     "mail:ml24_direction"
+    ],
+    "reaction": "She was defending it. With a canapé. We never take long enough to judge people.",
+    "otherwise": "The big boss. Where was she?"
+   },
+   {
+    "id": "rq4",
+    "text": "A visitor, then. Who had a badge?",
+    "accepts": [
+     "photo:p24_registre",
+     "photoInfo:p24_registre",
+     "message:m24_registre",
+     "photo:p24_pot",
+     "photoInfo:p24_pot",
+     "message:m24_genoux"
+    ],
+    "reaction": "Him? He brought me flowers in 1996. He cried more than I did.",
+    "otherwise": "The front desk has a register. Everyone has to sign."
+   },
+   {
+    "id": "rq5",
+    "text": "Why steal my daughter's file? Who could she still be hurting?",
+    "accepts": [
+     "photo:p24_carte",
+     "photoInfo:p24_carte",
+     "message:m24_courrier",
+     "photo:p24_elise",
+     "photoInfo:p24_elise",
+     "mail:ml24_deces",
+     "note:n24_bleu"
+    ],
+    "reaction": "\"I'm doing well.\" Does it say that? \"I'm doing well\"? Read it to me again. And again.",
+    "otherwise": "A card arrived tonight, by mistake. Look closely at the handwriting."
+   }
+  ],
+  "closing": "Someone's at the door. I looked out the window. She has a coat now. I can't type anymore. I'm going to let her in."
+ },
+ "firstLead": "Every door at the BEN records the badges. The night's report is in the emails.",
+ "difficulty": 5,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-12-31 18:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_lacaze",
+   "label": "Lacaze's phone",
+   "model": "iPhone 8",
+   "wallpaper": "storm",
+   "batteryPercent": 9,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Bernard Lacaze",
+     "phone": "+33 6 92 50 75 24",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "b.lacaze@ben.example",
+     "birthday": "04/11/1969",
+     "isOwner": true
+    },
+    {
+     "id": "marius24",
+     "name": "Marius Jolivet",
+     "phone": "+33 6 28 22 25 22",
+     "relation": "My old partner, 1996-2009. Retired",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "vidal24",
+     "name": "Colette Vidal",
+     "phone": "+33 6 86 88 12 91",
+     "relation": "Archivist",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "stora24",
+     "name": "Aurélien Stora",
+     "phone": "+33 6 97 20 91 37",
+     "relation": "Captain, IT",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "cazeneuve24",
+     "name": "Édith Cazeneuve",
+     "phone": "+33 6 93 02 57 60",
+     "relation": "Chief superintendent. Management",
+     "avatarHue": 0.0
+    },
+    {
+     "id": "suzanne24",
+     "name": "Suzanne Marchand",
+     "phone": "+33 6 93 82 15 04",
+     "relation": "Élise's mother",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "accueil24",
+     "name": "BEN front desk",
+     "phone": "+33 6 67 22 63 95",
+     "relation": "",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "pharmacie24",
+     "name": "Lepage Pharmacy",
+     "phone": "+33 6 57 88 39 64",
+     "relation": "",
+     "avatarHue": 0.35
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c24_suzanne",
+     "participants": [
+      "suzanne24"
+     ],
+     "messages": [
+      {
+       "id": "m24_suzanne_01",
+       "from": "suzanne24",
+       "at": "2026-12-24 10:00",
+       "text": "Merry Christmas, Commander. I've set her place. It's the thirtieth."
+      },
+      {
+       "id": "m24_suzanne_02",
+       "from": "me",
+       "at": "2026-12-24 10:20",
+       "text": "Merry Christmas, Mrs. Marchand. I reopened the file this morning. I'm still looking."
+      },
+      {
+       "id": "m24_suzanne_03",
+       "from": "suzanne24",
+       "at": "2027-12-24 10:00",
+       "text": "Merry Christmas, Commander. Thirty-one. I'm getting old, you know"
+      },
+      {
+       "id": "m24_promis",
+       "from": "me",
+       "at": "2027-12-24 10:15",
+       "text": "I promise I'll find out while you're still here."
+      },
+      {
+       "id": "m24_voix",
+       "from": "suzanne24",
+       "at": "2027-12-25 09:00",
+       "text": "Commander, it's Suzanne Marchand. You hung up very quickly yesterday. I think you were crying. It's all right, you know. I don't cry anymore, I just set the table. Merry Christmas, dear.",
+       "voice": {
+        "seconds": 14,
+        "audio": "vm_024_suzanne",
+        "tone": "très âgée, calme, tendre"
+       },
+       "unread": true
+      },
+      {
+       "id": "m24_mere_app",
+       "from": "suzanne24",
+       "at": "2027-12-31 18:05",
+       "text": "they told me her file is gone. it's all that's left of her, you see. that and me",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c24_marius",
+     "participants": [
+      "marius24"
+     ],
+     "messages": [
+      {
+       "id": "m24_marius_01",
+       "from": "marius24",
+       "at": "2026-12-31 23:50",
+       "text": "Happy New Year, you old grouch. Let go of that blue file."
+      },
+      {
+       "id": "m24_marius_02",
+       "from": "me",
+       "at": "2026-12-31 23:55",
+       "text": "Never. Happy New Year."
+      },
+      {
+       "id": "m24_numerise",
+       "from": "marius24",
+       "at": "2027-12-29 20:10",
+       "text": "So you're digitizing everything on January 2? Even the blue one? With that software that compares faces?"
+      },
+      {
+       "id": "m24_marius_04",
+       "from": "me",
+       "at": "2027-12-29 20:15",
+       "text": "Everything. We might actually find her, Marius. Thirty-one years!"
+      },
+      {
+       "id": "m24_formidable",
+       "from": "marius24",
+       "at": "2027-12-29 20:31",
+       "text": "That's wonderful."
+      },
+      {
+       "id": "m24_genoux",
+       "from": "marius24",
+       "at": "2027-12-31 09:00",
+       "text": "I heard. I'm sorry, Bernard. I left early, around 19:15. My knees",
+       "unread": true
+      },
+      {
+       "id": "m24_marius_07",
+       "from": "me",
+       "at": "2027-12-31 09:20",
+       "text": "You were already there in '96. Do you remember her photo?"
+      },
+      {
+       "id": "m24_souviens",
+       "from": "marius24",
+       "at": "2027-12-31 09:45",
+       "text": "Every day."
+      }
+     ]
+    },
+    {
+     "id": "c24_vidal",
+     "participants": [
+      "vidal24"
+     ],
+     "messages": [
+      {
+       "id": "m24_vidal_01",
+       "from": "vidal24",
+       "at": "2027-11-20 09:00",
+       "text": "You returned a file with a slice of salami in it."
+      },
+      {
+       "id": "m24_vidal_02",
+       "from": "me",
+       "at": "2027-11-20 09:30",
+       "text": "It was a bookmark."
+      },
+      {
+       "id": "m24_bruler",
+       "from": "vidal24",
+       "at": "2027-12-15 17:00",
+       "text": "Forty years of paper, and they want to put it all in a machine. I'd rather burn the lot myself."
+      },
+      {
+       "id": "m24_place",
+       "from": "vidal24",
+       "at": "2027-12-30 21:10",
+       "text": "Bernard. The blue one's gone. There's a card in its place",
+       "photo": "p24_etagere",
+       "unread": true
+      },
+      {
+       "id": "m24_vidal_05",
+       "from": "vidal24",
+       "at": "2027-12-30 21:12",
+       "text": "I didn't touch anything. I just cried a little"
+      }
+     ]
+    },
+    {
+     "id": "c24_stora",
+     "participants": [
+      "stora24"
+     ],
+     "messages": [
+      {
+       "id": "m24_broyeuse",
+       "from": "stora24",
+       "at": "2027-12-10 11:00",
+       "text": "Once I've scanned everything, your old papers are going in the shredder, Commander. I'll see to it with pleasure 😄"
+      },
+      {
+       "id": "m24_stora_02",
+       "from": "me",
+       "at": "2027-12-10 11:05",
+       "text": "And you after them, Captain."
+      },
+      {
+       "id": "m24_visio",
+       "from": "stora24",
+       "at": "2027-12-30 19:41",
+       "text": "I'm missing the cake! Lyon's keeping me on a call, their server's coughing. Save me a slice",
+       "photo": "p24_visio"
+      },
+      {
+       "id": "m24_stora_04",
+       "from": "me",
+       "at": "2027-12-30 20:30",
+       "text": "There's none left."
+      }
+     ]
+    },
+    {
+     "id": "c24_cazeneuve",
+     "participants": [
+      "cazeneuve24"
+     ],
+     "messages": [
+      {
+       "id": "m24_fermer",
+       "from": "cazeneuve24",
+       "at": "2027-12-18 08:30",
+       "text": "The ministry wants to close the BEN. Too expensive, too slow. Give me a reason to keep your old files, or I'll make them disappear."
+      },
+      {
+       "id": "m24_cazeneuve_02",
+       "from": "me",
+       "at": "2027-12-18 08:45",
+       "text": "I have 214. Reasons."
+      },
+      {
+       "id": "m24_ministere",
+       "from": "cazeneuve24",
+       "at": "2027-12-30 19:50",
+       "text": "Reception at the ministry. I'm defending you between two canapés. Don't thank me",
+       "photo": "p24_ministere"
+      }
+     ]
+    },
+    {
+     "id": "c24_ben",
+     "participants": [
+      "vidal24",
+      "stora24",
+      "cazeneuve24"
+     ],
+     "title": "The BEN ☕",
+     "messages": [
+      {
+       "id": "m24_ben_01",
+       "from": "vidal24",
+       "at": "2027-12-28 10:00",
+       "text": "Year-end party on the 30th, 18:30, office 312. Former colleagues welcome!"
+      },
+      {
+       "id": "m24_ben_02",
+       "from": "stora24",
+       "at": "2027-12-28 10:05",
+       "text": "Will there be real coffee?"
+      },
+      {
+       "id": "m24_ben_03",
+       "from": "me",
+       "at": "2027-12-28 10:06",
+       "text": "No."
+      },
+      {
+       "id": "m24_pot",
+       "from": "vidal24",
+       "at": "2027-12-30 19:44",
+       "text": "We're cutting the cake!",
+       "photo": "p24_pot"
+      },
+      {
+       "id": "m24_ben_05",
+       "from": "me",
+       "at": "2027-12-31 08:00",
+       "text": "A file went missing last night. Nobody leaves town. Happy New Year."
+      }
+     ]
+    },
+    {
+     "id": "c24_accueil",
+     "participants": [
+      "accueil24"
+     ],
+     "messages": [
+      {
+       "id": "m24_accueil_01",
+       "from": "accueil24",
+       "at": "2027-12-30 18:00",
+       "text": "Visitor badges must be collected from and returned to the front desk. Please sign the register."
+      },
+      {
+       "id": "m24_registre",
+       "from": "accueil24",
+       "at": "2027-12-31 08:20",
+       "text": "Here's yesterday's register, Commander.",
+       "photo": "p24_registre"
+      },
+      {
+       "id": "m24_courrier",
+       "from": "accueil24",
+       "at": "2027-12-31 17:40",
+       "text": "The mail carrier made a mistake. This card isn't for the BEN, it's for Mr. Jolivet. An old address, I suppose.",
+       "photo": "p24_carte"
+      }
+     ]
+    },
+    {
+     "id": "c24_pharmacie",
+     "participants": [
+      "pharmacie24"
+     ],
+     "messages": [
+      {
+       "id": "m24_pharmacie_01",
+       "from": "pharmacie24",
+       "at": "2027-12-22 09:00",
+       "text": "Your glasses are ready. This is the fourth pair."
+      },
+      {
+       "id": "m24_pharmacie_02",
+       "from": "me",
+       "at": "2027-12-22 09:30",
+       "text": "I put them down. They leave."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k24_03",
+     "contact": "cazeneuve24",
+     "direction": "incoming",
+     "at": "2027-12-18 09:00",
+     "durationSeconds": 420
+    },
+    {
+     "id": "k24_02",
+     "contact": "suzanne24",
+     "direction": "incoming",
+     "at": "2027-12-24 10:30",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k24_01",
+     "contact": "marius24",
+     "direction": "incoming",
+     "at": "2027-12-29 20:35",
+     "durationSeconds": 900
+    },
+    {
+     "id": "k24_04",
+     "contact": "vidal24",
+     "direction": "incoming",
+     "at": "2027-12-30 21:14",
+     "durationSeconds": 130
+    },
+    {
+     "id": "k24_05",
+     "contact": "marius24",
+     "direction": "outgoing",
+     "at": "2027-12-30 21:40",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k24_06",
+     "contact": "marius24",
+     "direction": "outgoing",
+     "at": "2027-12-30 22:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k24_08",
+     "contact": "stora24",
+     "direction": "incoming",
+     "at": "2027-12-31 08:10",
+     "durationSeconds": 360
+    },
+    {
+     "id": "k24_07",
+     "contact": "suzanne24",
+     "direction": "missed",
+     "at": "2027-12-31 18:00",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl24_312",
+     "name": "Office 312",
+     "kind": "work",
+     "x": 0.54,
+     "y": 0.47,
+     "latitude": 48.855,
+     "longitude": 2.346,
+     "about": "A green lamp, bad coffee, a sofa"
+    },
+    {
+     "id": "pl24_archives",
+     "name": "Archives, basement",
+     "kind": "industrial",
+     "x": 0.55,
+     "y": 0.48,
+     "latitude": 48.8545,
+     "longitude": 2.3465,
+     "about": "214 files. Yesterday there were 215"
+    },
+    {
+     "id": "pl24_lacaze",
+     "name": "Lacaze's place",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.63,
+     "latitude": 48.847,
+     "longitude": 2.37,
+     "about": "A bed, a radio, six pairs of glasses"
+    },
+    {
+     "id": "pl24_marius",
+     "name": "Marius's place",
+     "kind": "home",
+     "x": 0.32,
+     "y": 0.88,
+     "latitude": 48.835,
+     "longitude": 2.33,
+     "about": "A typewriter, a wall of postcards"
+    },
+    {
+     "id": "pl24_ministere",
+     "name": "Ministry",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 48.872,
+     "longitude": 2.316,
+     "about": "Gold trim and canapés"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t24_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t24_me_1",
+       "at": "2027-12-30 08:00",
+       "place": "pl24_312"
+      },
+      {
+       "id": "tp_t24_me_2",
+       "at": "2027-12-30 21:15",
+       "place": "pl24_archives",
+       "note": "Stands there for an hour"
+      },
+      {
+       "id": "tp_t24_me_3",
+       "at": "2027-12-30 23:50",
+       "place": "pl24_312",
+       "note": "Sleeps on the sofa"
+      },
+      {
+       "id": "tp_t24_me_4",
+       "at": "2027-12-31 18:30",
+       "place": "pl24_312"
+      }
+     ]
+    },
+    {
+     "id": "t24_stora",
+     "contact": "stora24",
+     "points": [
+      {
+       "id": "tp_t24_stora_1",
+       "at": "2027-12-30 18:00",
+       "place": "pl24_312",
+       "note": "Server room, 3rd floor"
+      },
+      {
+       "id": "tp_t24_stora_2",
+       "at": "2027-12-30 20:25",
+       "place": "pl24_312"
+      },
+      {
+       "id": "tp_t24_stora_3",
+       "at": "2027-12-30 21:00",
+       "place": "pl24_312"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p24_registre",
+     "takenAt": "2027-12-31 08:18",
+     "source": "received",
+     "scene": "document",
+     "caption": "The visitors' register for December 30.",
+     "details": "Three signatures, three badges. The last badge was returned late.",
+     "from": "accueil24",
+     "receivedAt": "2027-12-31 08:20",
+     "style": "document",
+     "lines": [
+      "Badge 10 — cake delivery — 18:10 to 18:20",
+      "Badge 11 — florist — 18:15 to 18:25",
+      "Badge 12 — M. Jolivet — 18:30 to 20:05"
+     ],
+     "place": "Front desk",
+     "device": "Galaxy A15"
+    },
+    {
+     "id": "p24_etagere",
+     "takenAt": "2027-12-30 21:08",
+     "source": "received",
+     "scene": "document",
+     "caption": "A shelf of gray boxes with a gap. A card has been left in the gap.",
+     "details": "It's typed. Every \"e\" sits higher than the other letters.",
+     "from": "vidal24",
+     "receivedAt": "2027-12-30 21:10",
+     "style": "night",
+     "lines": [
+      "\"Stop searching.\"",
+      "\"Forgive me.\""
+     ],
+     "place": "Archives, basement",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p24_anniv",
+     "takenAt": "2027-11-04 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A birthday card, typed on a typewriter.",
+     "details": "Every \"e\" sits higher than the other letters. Marius has never had his typewriter fixed.",
+     "style": "document",
+     "lines": [
+      "\"58 and grouchier than ever\"",
+      "\"Your old friend Marius\""
+     ],
+     "place": "Office 312",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_carte",
+     "takenAt": "2027-12-31 17:38",
+     "source": "received",
+     "scene": "beach",
+     "caption": "A postcard of a Breton lighthouse, with no return address.",
+     "details": "Round handwriting. The \"É\" has a tiny heart for an accent.",
+     "from": "accueil24",
+     "receivedAt": "2027-12-31 17:40",
+     "style": "document",
+     "lines": [
+      "To Marius Jolivet",
+      "\"Same as every year: thank you for letting me go.\"",
+      "\"I'm doing well. É.\""
+     ],
+     "place": "Front desk",
+     "device": "Galaxy A15"
+    },
+    {
+     "id": "p24_elise",
+     "takenAt": "2026-12-24 09:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A page from the blue file, photographed last Christmas.",
+     "details": "An ID photo, and a girl's signature. The \"É\" has a tiny heart for an accent.",
+     "style": "old",
+     "lines": [
+      "Élise Marchand, 19",
+      "Left on November 14, 1996",
+      "Investigators: Jolivet, Lacaze"
+     ],
+     "place": "Office 312",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_pot",
+     "takenAt": "2027-12-30 19:42",
+     "source": "received",
+     "scene": "party",
+     "caption": "The year-end party. A Yule log cake, paper cups, a lot of sweaters.",
+     "details": "Colette's holding the knife. The clock says 19:42. A man's coat is still hanging on the door. Its owner isn't in the picture.",
+     "from": "vidal24",
+     "receivedAt": "2027-12-30 19:44",
+     "place": "Office 312",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p24_visio",
+     "takenAt": "2027-12-30 19:40",
+     "source": "received",
+     "scene": "laptop",
+     "caption": "A screen, eight little heads, a drill.",
+     "details": "The call's been going for 02:12:40. Aurélien's pretending to be asleep.",
+     "from": "stora24",
+     "receivedAt": "2027-12-30 19:41",
+     "place": "Server room",
+     "device": "Pixel 9"
+    },
+    {
+     "id": "p24_ministere",
+     "takenAt": "2027-12-30 19:46",
+     "source": "received",
+     "scene": "gala",
+     "caption": "A big golden reception room.",
+     "details": "Édith Cazeneuve is holding a canapé like a weapon.",
+     "from": "cazeneuve24",
+     "receivedAt": "2027-12-30 19:50",
+     "place": "Ministry",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p24_marius",
+     "takenAt": "2026-12-31 20:00",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "Two old friends, two glasses, a typewriter.",
+     "details": "Behind them, thirty postcards of lighthouses, in rows. Lacaze had never asked.",
+     "place": "Marius's place",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_sandwich",
+     "takenAt": "2027-12-28 12:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A sandwich.",
+     "details": "It has an evidence tag.",
+     "style": "document",
+     "lines": [
+      "EXHIBIT NO. 1",
+      "Ham",
+      "Do not open (Stora, I can see you)"
+     ],
+     "place": "Office 312",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_lunettes",
+     "takenAt": "2027-12-22 10:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A pharmacy receipt.",
+     "details": "On the back: \"check forehead.\"",
+     "style": "document",
+     "lines": [
+      "Reading glasses (×1) — 19.90",
+      "Already bought this year: 3"
+     ],
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_cafe",
+     "takenAt": "2027-12-15 08:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A sign on the coffee machine.",
+     "details": "Someone has dusted it for fingerprints.",
+     "style": "document",
+     "lines": [
+      "OUT OF ORDER",
+      "since 2019",
+      "(investigation ongoing)"
+     ],
+     "place": "Office 312",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_chat",
+     "takenAt": "2027-12-05 07:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A cat on a stack of files.",
+     "details": "He doesn't belong to anyone. He has a locker.",
+     "place": "Office 312",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_plan",
+     "takenAt": "2027-12-16 18:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The digitization schedule.",
+     "details": "Colette has drawn a teardrop next to the title.",
+     "style": "document",
+     "lines": [
+      "January 2: 1990 – 1999",
+      "January 9: 2000 – 2009",
+      "Face comparison: on"
+     ],
+     "place": "Archives, basement",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_mur",
+     "takenAt": "2026-06-10 19:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A wall of thank-you notes.",
+     "details": "In the middle, an empty space with a nail.",
+     "style": "document",
+     "lines": [
+      "\"Thank you\" (Marseille)",
+      "\"Thank you\" (Lyon)",
+      "\"It's twenty degrees\" (Besançon)"
+     ],
+     "place": "Office 312",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_seine",
+     "takenAt": "2027-12-31 07:40",
+     "source": "camera",
+     "scene": "view",
+     "caption": "The Seine at dawn.",
+     "details": "A slightly tilted photo, by someone who hasn't slept.",
+     "device": "iPhone 8"
+    },
+    {
+     "id": "p24_selfie",
+     "takenAt": "2027-12-30 18:45",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Lacaze trying to take a picture of the cake.",
+     "details": "It's mostly his ear.",
+     "style": "blurry",
+     "place": "Office 312",
+     "device": "iPhone 8"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal24_pot",
+     "start": "2027-12-30 18:30",
+     "title": "Year-end party",
+     "location": "Office 312",
+     "notes": "Smile"
+    },
+    {
+     "id": "cal24_scan",
+     "start": "2028-01-02 09:00",
+     "title": "Digitization: 1990 – 1999",
+     "location": "Archives, basement",
+     "notes": "Bring the blue one myself"
+    },
+    {
+     "id": "cal24_marius",
+     "start": "2027-12-31 20:00",
+     "title": "New Year's Eve at Marius's",
+     "location": "Marius's place",
+     "notes": "Same as every year"
+    },
+    {
+     "id": "cal24_suzanne",
+     "start": "2028-01-06 15:00",
+     "title": "Tea at Mrs. Marchand's",
+     "notes": "Tell her where we stand"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n24_bleu",
+     "title": "The blue one",
+     "createdAt": "2018-12-24 09:00",
+     "modifiedAt": "2027-12-24 09:10",
+     "body": "November 14, 1996. Rain.\nShe left her coat behind, and a stepfather nobody liked.\nMarius questioned people at the station, alone, for an hour. He came back soaked. He said: \"Nobody saw her.\"\nI've believed him for thirty-one years."
+    },
+    {
+     "id": "n24_equipe",
+     "title": "What I should tell them",
+     "createdAt": "2027-12-20 22:00",
+     "modifiedAt": "2027-12-20 22:20",
+     "body": "That they're good.\nTell them before I retire.\nNot during the party."
+    },
+    {
+     "id": "n24_lunettes",
+     "title": "Glasses",
+     "createdAt": "2027-03-03 08:00",
+     "modifiedAt": "2027-12-22 10:05",
+     "body": "Car. Fridge. Forehead.\nIn that order."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml24_porte",
+     "folder": "inbox",
+     "fromName": "Access security",
+     "fromAddress": "portes@ben.example",
+     "to": "b.lacaze@ben.example",
+     "at": "2027-12-31 06:00",
+     "subject": "Archives door, night of the 30th",
+     "body": "17:02: exit, badge C. Vidal\n19:38: ENTRY, visitor badge 12\n19:51: EXIT, visitor badge 12\n21:06: entry, badge C. Vidal\n\nNo other activity."
+    },
+    {
+     "id": "ml24_deces",
+     "folder": "inbox",
+     "fromName": "Registry office",
+     "fromAddress": "reponse@etat-civil.example",
+     "to": "b.lacaze@ben.example",
+     "at": "2027-11-15 10:00",
+     "subject": "Your request: É. Marchand's stepfather",
+     "body": "Commander,\n\nThe person named died in February 2015."
+    },
+    {
+     "id": "ml24_direction",
+     "folder": "inbox",
+     "fromName": "Édith Cazeneuve",
+     "fromAddress": "e.cazeneuve@ben.example",
+     "to": "b.lacaze@ben.example",
+     "at": "2027-12-31 11:00",
+     "subject": "Ministry",
+     "body": "Bernard,\n\nThey've dropped the closure. I was very unpleasant. Find your file."
+    },
+    {
+     "id": "ml24_out",
+     "folder": "sent",
+     "fromName": "Bernard Lacaze",
+     "fromAddress": "b.lacaze@ben.example",
+     "to": "e.cazeneuve@ben.example",
+     "at": "2027-12-31 11:30",
+     "subject": "Re: Ministry",
+     "body": "Thank you. (Don't show anyone this email.)"
+    }
+   ],
+   "browser": [
+    {
+     "id": "b24_01",
+     "at": "2027-12-31 07:10",
+     "kind": "search",
+     "text": "losing a file you love"
+    },
+    {
+     "id": "b24_02",
+     "at": "2027-12-24 11:00",
+     "kind": "search",
+     "text": "what to say to a mother after 31 years"
+    },
+    {
+     "id": "b24_03",
+     "at": "2027-12-27 20:00",
+     "kind": "search",
+     "text": "how to smile in a photo"
+    },
+    {
+     "id": "b24_04",
+     "at": "2027-12-22 09:40",
+     "kind": "search",
+     "text": "glasses on a string is it ridiculous"
+    },
+    {
+     "id": "b24_05",
+     "at": "2027-12-29 21:00",
+     "kind": "search",
+     "text": "software to age a face by 31 years"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv24_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Colette Vidal",
+     "body": "I counted the others again. 214. They look worried.",
+     "level": "normal",
+     "conversation": "c24_vidal",
+     "message": {
+      "id": "m_lv24_1",
+      "from": "vidal24",
+      "at": "2027-12-31 18:30",
+      "text": "I counted the others again. 214. They look worried."
+     },
+     "opens": "message:m_lv24_1"
+    },
+    {
+     "id": "lv24_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Suzanne Marchand",
+     "level": "normal",
+     "call": {
+      "id": "k_lv24_2",
+      "contact": "suzanne24",
+      "direction": "missed",
+      "at": "2027-12-31 18:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv24_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv24_3",
+     "afterSeconds": 180,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Aurélien Stora",
+     "body": "",
+     "level": "normal",
+     "conversation": "c24_stora",
+     "from": "stora24",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv24_4",
+     "afterSeconds": 255,
+     "kind": "message",
+     "app": "messages",
+     "title": "Marius Jolivet",
+     "body": "Are you still coming tonight? I've made your favorite dish.",
+     "level": "normal",
+     "conversation": "c24_marius",
+     "message": {
+      "id": "m_lv24_4",
+      "from": "marius24",
+      "at": "2027-12-31 18:34",
+      "text": "Are you still coming tonight? I've made your favorite dish."
+     },
+     "opens": "message:m_lv24_4"
+    },
+    {
+     "id": "lv24_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Édith Cazeneuve",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c24_cazeneuve",
+     "deletesMessage": "m24_fermer"
+    },
+    {
+     "id": "lv24_6",
+     "afterSeconds": 370,
+     "kind": "message",
+     "app": "messages",
+     "title": "BEN front desk",
+     "body": "Commander, there's a lady downstairs. Around fifty. She's asking if Mrs. Marchand still lives at the same address.",
+     "level": "urgent",
+     "conversation": "c24_accueil",
+     "message": {
+      "id": "m_lv24_6",
+      "from": "accueil24",
+      "at": "2027-12-31 18:36",
+      "text": "Commander, there's a lady downstairs. Around fifty. She's asking if Mrs. Marchand still lives at the same address."
+     },
+     "opens": "message:m_lv24_6"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_vidal",
+   "contact": "vidal24",
+   "role": "Archivist",
+   "age": 63,
+   "address": "Montreuil",
+   "statement": "\"I said I'd rather burn it all. I said it while stroking a shelf. During the party I was cutting the cake. Into equal slices. That's the archivist in me.\"",
+   "verdict": "Colette Vidal loves her files more than her apartment. At 19:42, she was holding a cake knife in front of twelve people.",
+   "alibi": "Knife in hand, at 19:42.",
+   "alibiEvidence": "e24_vidal",
+   "trap": "\"I'd rather burn the lot myself.\""
+  },
+  {
+   "id": "s_stora",
+   "contact": "stora24",
+   "role": "Captain, IT",
+   "age": 34,
+   "address": "Pantin",
+   "statement": "\"The shredder was a joke. I keep everything, even lunch tickets. I was on a call with Lyon. Two and a half hours. There are eight witnesses, one of them asleep.\"",
+   "verdict": "Aurélien Stora wanted to save the files, not destroy them. He was stuck at a screen, on the third floor.",
+   "alibi": "A call of over two hours, at 19:40.",
+   "alibiEvidence": "e24_stora",
+   "trap": "\"Your old papers are going in the shredder.\""
+  },
+  {
+   "id": "s_cazeneuve",
+   "contact": "cazeneuve24",
+   "role": "Chief superintendent",
+   "age": 57,
+   "address": "Paris, 8th district",
+   "statement": "\"I threatened to close this office so Bernard would fight. He only fights when he's angry. I was at the ministry, with a salmon canapé. Disgusting.\"",
+   "verdict": "Édith Cazeneuve has been defending the BEN for years, while pretending otherwise.",
+   "alibi": "A reception at the ministry, at 19:46.",
+   "alibiEvidence": "e24_cazeneuve",
+   "trap": "\"I'll make them disappear.\""
+  },
+  {
+   "id": "s_marius",
+   "contact": "marius24",
+   "role": "Lacaze's old partner",
+   "age": 71,
+   "address": "Paris, 14th district",
+   "statement": "\"I stopped by for a drink and left around 19:15. My knees. That file was mine too, you know. I feel bad for Bernard.\"",
+   "verdict": "Marius Jolivet found Élise on the very first day, at the station. She was running from her stepfather. He let her go, and promised to keep quiet. Thirty-one years later, a machine was about to speak for him."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e24_badge",
+   "title": "Visitor badge 12",
+   "importance": "key",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "mail:ml24_porte"
+   ],
+   "meaning": "From 19:38 to 19:51, a visitor is in the archives. Not a serving officer."
+  },
+  {
+   "id": "e24_registre",
+   "title": "Returned at 20:05",
+   "importance": "key",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "photoInfo:p24_registre"
+   ],
+   "meaning": "Badge 12 was Marius's. He says he left at 19:15."
+  },
+  {
+   "id": "e24_machine",
+   "title": "The high \"e\"",
+   "importance": "key",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "photoInfo:p24_etagere",
+    "photoInfo:p24_anniv"
+   ],
+   "meaning": "The card left in the archives and the birthday card were typed on the same typewriter."
+  },
+  {
+   "id": "e24_numeriser",
+   "title": "\"Even the blue one?\"",
+   "importance": "key",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "message:m24_numerise"
+   ],
+   "meaning": "On January 2, software was going to compare faces. One person didn't want Élise to be found."
+  },
+  {
+   "id": "e24_carte",
+   "title": "\"Thank you for letting me go\"",
+   "importance": "key",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "photoInfo:p24_carte"
+   ],
+   "meaning": "Élise is alive. She writes to Marius every year."
+  },
+  {
+   "id": "e24_coeur",
+   "title": "A heart on the É",
+   "importance": "supporting",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "photoInfo:p24_elise"
+   ],
+   "meaning": "The same signature as in 1996."
+  },
+  {
+   "id": "e24_gare",
+   "title": "An hour alone at the station",
+   "importance": "supporting",
+   "suspects": [
+    "s_marius"
+   ],
+   "refs": [
+    "note:n24_bleu"
+   ],
+   "meaning": "He came back soaked. He said nobody had seen her."
+  },
+  {
+   "id": "e24_vidal",
+   "title": "The cake knife",
+   "importance": "supporting",
+   "suspects": [
+    "s_vidal"
+   ],
+   "refs": [
+    "message:m24_pot"
+   ],
+   "meaning": "19:42, in front of everyone. And a coat with no owner.",
+   "anyOf": true
+  },
+  {
+   "id": "e24_stora",
+   "title": "Eight little heads",
+   "importance": "supporting",
+   "suspects": [
+    "s_stora"
+   ],
+   "refs": [
+    "message:m24_visio"
+   ],
+   "meaning": "On a call for over two hours.",
+   "anyOf": true
+  },
+  {
+   "id": "e24_cazeneuve",
+   "title": "A canapé at the ministry",
+   "importance": "supporting",
+   "suspects": [
+    "s_cazeneuve"
+   ],
+   "refs": [
+    "message:m24_ministere",
+    "mail:ml24_direction"
+   ],
+   "meaning": "She was far away, and on his side.",
+   "anyOf": true
+  },
+  {
+   "id": "f24_vidal",
+   "title": "\"Burn the lot myself\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_vidal"
+   ],
+   "refs": [
+    "message:m24_bruler"
+   ],
+   "meaning": "You don't burn what you've filed for forty years."
+  },
+  {
+   "id": "f24_stora",
+   "title": "\"In the shredder\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_stora"
+   ],
+   "refs": [
+    "message:m24_broyeuse"
+   ],
+   "meaning": "A joke, with a smile at the end."
+  },
+  {
+   "id": "f24_cazeneuve",
+   "title": "\"I'll make them disappear\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_cazeneuve"
+   ],
+   "refs": [
+    "message:m24_fermer"
+   ],
+   "meaning": "She wanted him to fight."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "The archives door recorded only one visit during the party. The report is in the emails.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "The card left in the file's place was typed on a typewriter. Look at the \"e\"s, then at the other cards on the phone.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "A postcard arrived tonight, by mistake. Compare the \"É\" with the page from the file photographed last year.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e24_badge",
+  "e24_registre",
+  "e24_machine",
+  "e24_numeriser",
+  "e24_carte"
+ ],
+ "solution": {
+  "culprit": "s_marius",
+  "headline": "Marius Jolivet took back the blue file.",
+  "summary": "In 1996, he'd promised Élise he wouldn't tell. He kept his word for thirty-one years. Even with his best friend.",
+  "reveal": [
+   {
+    "at": "1996-11-14 11:00",
+    "text": "At the station, Marius finds Élise. He comes back alone",
+    "evidence": "e24_gare"
+   },
+   {
+    "at": "2027-12-29 20:10",
+    "text": "He finds out the blue file is going to be digitized",
+    "evidence": "e24_numeriser"
+   },
+   {
+    "at": "2027-12-30 19:38",
+    "text": "He goes down to the archives while the cake's being cut",
+    "evidence": "e24_badge"
+   },
+   {
+    "at": "2027-12-30 19:51",
+    "text": "He leaves a card: \"Forgive me\"",
+    "evidence": "e24_machine"
+   },
+   {
+    "at": "2027-12-30 20:05",
+    "text": "He returns his badge and picks up his coat",
+    "evidence": "e24_registre"
+   },
+   {
+    "at": "2027-12-31 17:40",
+    "text": "The mail carrier gets the address wrong",
+    "evidence": "e24_carte"
+   }
+  ],
+  "story": [
+   "On November 14, 1996, it was raining at the station. Marius found a girl with no coat, sitting on her suitcase. She showed him her arms. He understood about the stepfather.",
+   "The law told him to take her home. He gave her his raincoat and enough for the train. She said: \"Promise.\" He promised.",
+   "Then he watched his friend search, every Christmas. He wanted to tell him. A promise is a heavy thing, and either way you betray someone.",
+   "When he heard about the machine, he panicked. He carried the file out under his coat. He didn't destroy it. He put it on his table, next to the dinner he'd made.",
+   "As for Élise, she didn't know the stepfather was dead. Nobody had been able to tell her. She found out yesterday, in an old newspaper. She took the first train.",
+   "At midnight, there were three people at Suzanne's, and one less empty plate to look at. The nail in the middle of the wall in office 312 isn't bare anymore."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_vidal",
+   "opening": {
+    "gesture": "She wipes the glasses hanging from her chain.",
+    "text": "It's strange being on this side of the desk. The chair's very uncomfortable. Bernard always said that was on purpose."
+   },
+   "statements": [
+    {
+     "id": "s_vidal_1",
+     "statement": {
+      "gesture": "She straightens a pen.",
+      "text": "I've got nothing against machines. I own a toaster."
+     },
+     "pieces": [
+      "message:m24_bruler",
+      "photo:p24_plan",
+      "photoInfo:p24_plan"
+     ],
+     "reaction": {
+      "gesture": "She puts the pen back crooked.",
+      "text": "I wrote that I'd burn it all. I'm ashamed. I've even got a fire extinguisher by every shelf. I was afraid nobody would need me to find things anymore."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "A very good toaster."
+     },
+     "unchallenged": {
+      "gesture": "She blows on the table.",
+      "text": "There's dust up here. Not in my basement."
+     }
+    },
+    {
+     "id": "s_vidal_2",
+     "statement": {
+      "gesture": "She folds her hands.",
+      "text": "During the party I was in and out. I can't quite remember."
+     },
+     "pieces": [
+      "photo:p24_pot",
+      "photoInfo:p24_pot",
+      "message:m24_pot"
+     ],
+     "reaction": {
+      "gesture": "She leans over the photo.",
+      "text": "Oh no, I was cutting! Twelve slices. One was left over, as it happens. And that coat, on the door... I saw it leave later. Much later."
+     },
+     "otherwise": {
+      "gesture": "She rubs her wrist.",
+      "text": "I can't quite remember."
+     },
+     "unchallenged": {
+      "gesture": "She smiles a little.",
+      "text": "It was chestnut."
+     }
+    },
+    {
+     "id": "s_vidal_3",
+     "statement": {
+      "gesture": "She lowers her voice.",
+      "text": "Someone took the blue one at random. It's on the edge, it catches the eye."
+     },
+     "pieces": [
+      "mail:ml24_porte",
+      "photo:p24_etagere",
+      "photoInfo:p24_etagere",
+      "message:m24_place",
+      "photo:p24_anniv",
+      "photoInfo:p24_anniv"
+     ],
+     "reaction": {
+      "gesture": "She touches the photo of the card.",
+      "text": "No. It was right at the back, behind the gray ones. You had to know. And they left a card in its place, the way I've taught every newcomer since 1988. I trained this person."
+     },
+     "otherwise": {
+      "gesture": "She repeats.",
+      "text": "At random."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the stairs.",
+      "text": "We never turn off the light at the back. Yesterday, it was off."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She gets up gently.",
+    "text": "A lawyer? I've got three, in section D. All dead."
+   },
+   "closing": {
+    "gesture": "She puts a blank index card on the table.",
+    "text": "For when it comes back. I've kept its spot."
+   },
+   "afterwards": {
+    "full": "Colette Vidal told everything. She's teaching Stora the shelves. He's teaching her the scanner. They're almost on first-name terms.",
+    "partial": "Colette Vidal talked about the cake. As for the card, she said: \"I know that way of doing things.\" And nothing more.",
+    "silent": "Colette Vidal said nothing. She put the chair back in its place, to the millimeter."
+   }
+  },
+  {
+   "suspect": "s_stora",
+   "opening": {
+    "gesture": "He has two phones and a slice of cake.",
+    "text": "It's the last one. Colette saved it for me. And you're accusing me while I eat."
+   },
+   "statements": [
+    {
+     "id": "s_stora_1",
+     "statement": {
+      "gesture": "He chews for a long time.",
+      "text": "Paper? I respect paper. Very much."
+     },
+     "pieces": [
+      "message:m24_broyeuse"
+     ],
+     "reaction": {
+      "gesture": "It goes down the wrong way.",
+      "text": "The shredder was a joke! It doesn't even work. Nobody knows. I keep it unplugged so the Commander stays scared."
+     },
+     "otherwise": {
+      "gesture": "He takes another bite.",
+      "text": "Very much."
+     },
+     "unchallenged": {
+      "gesture": "He picks up the crumbs.",
+      "text": "I scanned my grandma, as a test. Her photo, I mean."
+     }
+    },
+    {
+     "id": "s_stora_2",
+     "statement": {
+      "gesture": "He checks a screen.",
+      "text": "I was at the party, like everyone else. Great atmosphere."
+     },
+     "pieces": [
+      "photo:p24_visio",
+      "photoInfo:p24_visio",
+      "message:m24_visio",
+      "track:t24_stora"
+     ],
+     "reaction": {
+      "gesture": "He puts down both phones.",
+      "text": "I wasn't there. I said I was because it's sad, missing your first office party. I was on the third floor with eight people from Lyon. One of them was snoring."
+     },
+     "otherwise": {
+      "gesture": "He gives a thumbs-up.",
+      "text": "Great."
+     },
+     "unchallenged": {
+      "gesture": "He licks his fork.",
+      "text": "And it's good, too."
+     }
+    },
+    {
+     "id": "s_stora_3",
+     "statement": {
+      "gesture": "He sits up straight.",
+      "text": "Everyone was looking forward to my software."
+     },
+     "pieces": [
+      "photo:p24_plan",
+      "photoInfo:p24_plan",
+      "message:m24_numerise",
+      "message:m24_formidable",
+      "photo:p24_elise",
+      "photoInfo:p24_elise",
+      "browser:b24_05"
+     ],
+     "reaction": {
+      "gesture": "He rereads the schedule.",
+      "text": "On January 2, we were starting with the nineties. Élise's face, thirty-one years older, compared everywhere in one night. I explained it at the November get-together. There was a very kind gentleman. He made me say it twice."
+     },
+     "otherwise": {
+      "gesture": "He shows both his screens.",
+      "text": "Looking forward to it."
+     },
+     "unchallenged": {
+      "gesture": "He taps a crumb.",
+      "text": "There's one missing. Out of 215. It'll drive me nuts."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He searches on both phones.",
+    "text": "A lawyer... There's one with 4.8 stars two streets away."
+   },
+   "closing": {
+    "gesture": "He leaves half his slice.",
+    "text": "For the Commander. Say it's from nobody."
+   },
+   "afterwards": {
+    "full": "Aurélien Stora told everything. The shredder is now a coat rack.",
+    "partial": "Aurélien Stora talked about Lyon. He couldn't recall the name of the gentleman from November.",
+    "silent": "Aurélien Stora said nothing. His mouth was full."
+   }
+  },
+  {
+   "suspect": "s_cazeneuve",
+   "opening": {
+    "gesture": "She remains standing.",
+    "text": "I'm being questioned in my own building. Very well. I'll do the same at your performance review."
+   },
+   "statements": [
+    {
+     "id": "s_cazeneuve_1",
+     "statement": {
+      "gesture": "She adjusts her sleeve.",
+      "text": "I never threatened this department. I passed on information."
+     },
+     "pieces": [
+      "message:m24_fermer"
+     ],
+     "reaction": {
+      "gesture": "She sits down after all.",
+      "text": "\"I'll make them disappear.\" Yes. Bernard only fights if you make him angry. I have a method. It's a bad one. It's worked for eleven years."
+     },
+     "otherwise": {
+      "gesture": "She adjusts the other sleeve.",
+      "text": "Information."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the coffee.",
+      "text": "So that's what you people drink."
+     }
+    },
+    {
+     "id": "s_cazeneuve_2",
+     "statement": {
+      "gesture": "She checks her watch.",
+      "text": "On Thursday night I had an engagement. It's none of your business."
+     },
+     "pieces": [
+      "photo:p24_ministere",
+      "photoInfo:p24_ministere",
+      "message:m24_ministere"
+     ],
+     "reaction": {
+      "gesture": "She sighs.",
+      "text": "The ministry. I followed the budget director all the way to the buffet. I recited your cases to him, one by one. By the twelfth, he was crying into his salmon. Don't tell Bernard."
+     },
+     "otherwise": {
+      "gesture": "She checks her watch again.",
+      "text": "None at all."
+     },
+     "unchallenged": {
+      "gesture": "She picks a golden crumb off her jacket.",
+      "text": "The salmon was lukewarm."
+     }
+    },
+    {
+     "id": "s_cazeneuve_3",
+     "statement": {
+      "gesture": "She crosses her legs.",
+      "text": "A former colleague would never steal from Bernard. I'd vouch for that."
+     },
+     "pieces": [
+      "photo:p24_registre",
+      "photoInfo:p24_registre",
+      "note:n24_bleu",
+      "mail:ml24_deces",
+      "message:m24_genoux",
+      "message:m24_registre"
+     ],
+     "reaction": {
+      "gesture": "She uncrosses her legs.",
+      "text": "20:05? He told me he was leaving early. I read that file, once. An hour alone at the station, on a rainy day, and a two-line report. Such a good investigator. I never dared ask."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "I'd vouch for it."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the green lamp.",
+      "text": "He's never changed that bulb."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands back up.",
+    "text": "I went to school with half the lawyers in Paris. I'll take the other half."
+   },
+   "closing": {
+    "gesture": "She hesitates at the door.",
+    "text": "Find it tonight. He doesn't know how to celebrate anything else."
+   },
+   "afterwards": {
+    "full": "Édith Cazeneuve told everything. The BEN has funding for three years, and a real coffee machine.",
+    "partial": "Édith Cazeneuve talked about the ministry. She demanded that the word \"crying\" be removed.",
+    "silent": "Édith Cazeneuve said nothing. She took a cup of coffee. She finished it."
+   }
+  },
+  {
+   "suspect": "s_marius",
+   "opening": {
+    "gesture": "He's kept his coat on.",
+    "text": "I knew this room when it had different wallpaper. Bernard and I used to sit people down here. He asked the questions. I brought the water."
+   },
+   "statements": [
+    {
+     "id": "s_marius_1",
+     "statement": {
+      "gesture": "He rubs one knee.",
+      "text": "I left at a quarter past seven. I didn't say goodbye to anyone, nobody notices old men."
+     },
+     "pieces": [
+      "mail:ml24_porte",
+      "photo:p24_registre",
+      "photoInfo:p24_registre",
+      "message:m24_registre",
+      "message:m24_genoux",
+      "photo:p24_pot",
+      "photoInfo:p24_pot"
+     ],
+     "reaction": {
+      "gesture": "He switches knees.",
+      "text": "Five past eight... The badge. In my day there was a guard who slept. Yes, I went down. I wanted to see the shelves again. You get sentimental."
+     },
+     "otherwise": {
+      "gesture": "He rubs both.",
+      "text": "Nobody notices old men."
+     },
+     "unchallenged": {
+      "gesture": "He drinks his glass of water.",
+      "text": "Still tastes awful."
+     }
+    },
+    {
+     "id": "s_marius_2",
+     "statement": {
+      "gesture": "He turns the glass.",
+      "text": "A typewritten card? There must be a few typewriters left in Paris."
+     },
+     "pieces": [
+      "photo:p24_etagere",
+      "photoInfo:p24_etagere",
+      "photo:p24_anniv",
+      "photoInfo:p24_anniv",
+      "message:m24_numerise",
+      "message:m24_formidable"
+     ],
+     "reaction": {
+      "gesture": "He laughs silently.",
+      "text": "The \"e\"s. He's offered ten times to get it fixed. I typed \"forgive me\" on it, and it didn't occur to me he'd recognize it. Or maybe it did. Maybe it did."
+     },
+     "otherwise": {
+      "gesture": "He puts down the glass.",
+      "text": "A few."
+     },
+     "unchallenged": {
+      "gesture": "He moves one finger, as if typing.",
+      "text": "People wrote less nonsense on those things."
+     }
+    },
+    {
+     "id": "s_marius_3",
+     "statement": {
+      "gesture": "He closes his eyes.",
+      "text": "Élise... We tried everything. Nobody saw her at the station. I wrote it down. I signed it."
+     },
+     "pieces": [
+      "photo:p24_carte",
+      "photoInfo:p24_carte",
+      "message:m24_courrier",
+      "photo:p24_elise",
+      "photoInfo:p24_elise",
+      "note:n24_bleu",
+      "mail:ml24_deces",
+      "message:m24_souviens",
+      "photo:p24_marius",
+      "photoInfo:p24_marius"
+     ],
+     "reaction": {
+      "gesture": "He reads the card, and doesn't give it back.",
+      "text": "She was raining as hard as the sky. She had marks on her arms. I gave her my raincoat. I said: \"I never saw you.\" And then I watched Bernard search. Thirty-one Christmases. He'd bring me wine and tell me about his leads."
+     },
+     "otherwise": {
+      "gesture": "He speaks to the empty glass.",
+      "text": "Nobody."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the door.",
+      "text": "He's behind the glass, isn't he? He always stays behind the glass."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He finally opens his coat.",
+    "text": "No lawyer. Bernard. I want to talk to Bernard."
+   },
+   "closing": {
+    "gesture": "There's a blue corner sticking out of the lining.",
+    "text": "My dinner's going to burn. Tell him to come anyway."
+   },
+   "afterwards": {
+    "full": "After the verdict, Marius put the blue file on the table. Lacaze walked in. He'd brought the water.",
+    "partial": "After the verdict, he handed back the file without explaining. Lacaze opened it. There was a raincoat in the photo of the station.",
+    "silent": "Marius said nothing. He looked at the glass for a long time. Behind it, someone turned off the green lamp."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Suzanne Marchand",
+    "text": "She had seconds. Twice. I washed her plate. For the first time in thirty-one years, it was dirty."
+   },
+   {
+    "kind": "message",
+    "from": "Marius Jolivet",
+    "text": "He's angry with me. He said: \"For at least two weeks.\" Then he had some more."
+   },
+   {
+    "kind": "message",
+    "from": "Colette Vidal",
+    "text": "The blue one's back. I stamped it: SOLVED. I pressed very hard."
+   },
+   {
+    "kind": "message",
+    "from": "Bernard Lacaze",
+    "text": "I've put the card in the middle of the wall. I've hammered in some more nails. There'll be others."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "message",
+    "from": "Suzanne Marchand",
+    "text": "They haven't explained everything to me. I don't care. She's in the next room. I can hear her breathing."
+   },
+   {
+    "kind": "message",
+    "from": "Aurélien Stora",
+    "text": "215 out of 215. I can finally sleep."
+   },
+   {
+    "kind": "message",
+    "from": "Bernard Lacaze",
+    "text": "Marius isn't saying anything. I'm going to sit next to him and say nothing too. We're good at that."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "message",
+    "from": "Colette Vidal",
+    "text": "The spot's still empty. The card's still there. \"Forgive me\" means it's someone who knows us."
+   },
+   {
+    "kind": "message",
+    "from": "Suzanne Marchand",
+    "text": "It's all right, Commander. I'm used to waiting."
+   },
+   {
+    "kind": "message",
+    "from": "BEN front desk",
+    "text": "The lady downstairs has left. She didn't give her name."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Bernard Lacaze",
+    "text": "It's late. I'm off to a friend's for New Year's Eve. I'm not really in the mood."
+   },
+   {
+    "kind": "message",
+    "from": "Aurélien Stora",
+    "text": "We start digitizing on January 2. 214 files."
+   },
+   {
+    "kind": "message",
+    "from": "Suzanne Marchand",
+    "text": "I've left the hall light on."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 11,
+   "audio": "end_024_ok",
+   "text": "It's me. Suzanne opened the door. I stayed on the stairs. So did Marius. We didn't say a word. It's midnight. Happy New Year. And... you're good. There."
+  },
+  "lacazeFailed": {
+   "seconds": 10,
+   "audio": "end_024_ko",
+   "text": "It's me. That's not the right person. I'm a little annoyed with you. Start again. It might be someone I love."
+  }
+ }
+}

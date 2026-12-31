@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who made Colombe disappear, and when.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 15,
   "audio": "brief_017_lacaze",
   "text": "Lacaze. I saw that trick when I was six. I cried for the legs. My mother told me: look closely, it's never where you're looking. Four hundred people looked at the bow. Look somewhere else."
  },
@@ -228,6 +228,18 @@
        "from": "mamie17",
        "at": "2027-03-06 23:40",
        "text": "You always call me when you get home",
+       "unread": true
+      },
+      {
+       "id": "m17_voix",
+       "from": "mamie17",
+       "at": "2027-03-07 07:50",
+       "text": "It's Grandma Rosalie. I slept next to the phone, like when you had your final exams. If that gentleman has cut you in half for real, I'm coming with my sewing box. Call me back, my dear.",
+       "voice": {
+        "seconds": 13,
+        "audio": "vm_017_rosalie",
+        "tone": "elle plaisante pour ne pas trembler"
+       },
        "unread": true
       },
       {
@@ -1138,6 +1150,17 @@
     },
     {
      "id": "lv17_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Silas Morgat",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c17_silas",
+     "deletesMessage": "m17_offre"
+    },
+    {
+     "id": "lv17_6",
      "afterSeconds": 370,
      "kind": "message",
      "app": "messages",
@@ -1146,12 +1169,12 @@
      "level": "normal",
      "conversation": "c17_aldo",
      "message": {
-      "id": "m_lv17_5",
+      "id": "m_lv17_6",
       "from": "aldo17",
       "at": "2027-03-07 10:26",
       "text": "I looked for her all night with a flashlight. Forty years in the business and I don't know where she is."
      },
-     "opens": "message:m_lv17_5"
+     "opens": "message:m_lv17_6"
     }
    ]
   }
@@ -1911,7 +1934,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 10,
    "audio": "end_017_ok",
    "text": "It's Lacaze. Colombe came out at five past one. She took a bow for the firefighters. The real one, this time. So did the rabbit."
   },

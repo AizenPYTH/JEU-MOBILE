@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui conduisait la voiture de Mireille.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 15,
   "audio": "brief_016_lacaze",
   "text": "Lacaze, depuis Montréal. Moins vingt-deux. Mes moustaches ont gelé, et je n'ai pas de moustache. Tout le monde regarde la propriétaire. Moi, j'ai regardé le siège. Une voiture, ça se souvient de qui s'assoit dedans."
  },
@@ -624,7 +624,7 @@
        "at": "2027-01-16 14:20",
        "text": "Madame Cloutier, c'est la fille de Théo. On me dit que c'est vous. Papa parle de vous tous les soirs. Il dit que vous mettez du sel vous-même sur ses marches. Je ne comprends pas. Expliquez-moi. S'il vous plaît, expliquez-moi.",
        "voice": {
-        "seconds": 10,
+        "seconds": 14,
         "audio": "vm_016_odile",
         "tone": "elle essaie d'être en colère"
        },
@@ -2111,12 +2111,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_016_ok",
    "text": "C'est Lacaze. Théodore est debout. Il a voulu faire traverser les infirmières. Je rentre. J'ai acheté une tuque. Verte."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_016_ko",
    "text": "C'est Lacaze. On n'a pas la bonne personne. La voiture, elle, sait qui s'est assis. Relisez le siège."
   }

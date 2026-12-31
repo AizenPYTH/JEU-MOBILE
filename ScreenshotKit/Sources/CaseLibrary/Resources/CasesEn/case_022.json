@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who wrote Hermance's fake will.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 18,
   "audio": "brief_022_lacaze",
   "text": "Lacaze, calling from Switzerland. Everything's clean, even the suspects. Usually, with a forged will, you look for who benefits. Here it's written right on it. That's too easy. I don't trust people who sign their crimes with someone else's name."
  },
@@ -258,6 +258,18 @@
        "at": "2027-09-01 17:20",
        "text": "Arrived safely at my mother's in Algiers! I'm back on the 16th. Yvette will come by every day. Eat!!",
        "photo": "p22_alger"
+      },
+      {
+       "id": "m22_voix",
+       "from": "dalila22",
+       "at": "2027-09-03 19:30",
+       "text": "Miss Hermance, it's Dalila. Yvette called me. I know you won't be listening. I just wanted to say good night, like always. Don't worry about the blue pill anymore. You can have all the chocolate.",
+       "voice": {
+        "seconds": 14,
+        "audio": "vm_022_dalila",
+        "tone": "très douce, elle retient ses larmes"
+       },
+       "unread": true
       }
      ]
     },
@@ -391,7 +403,19 @@
        "text": "Prove it."
       },
       {
-       "id": "m22_yvette_03",
+       "id": "m22_dette",
+       "from": "yvette22",
+       "at": "2027-08-26 15:12",
+       "text": "You owe me my share, Hermance. I'll take it out of the house, even after you're dead."
+      },
+      {
+       "id": "m22_yvette_04",
+       "from": "me",
+       "at": "2027-08-26 15:14",
+       "text": "Four francs twenty, Yvette."
+      },
+      {
+       "id": "m22_yvette_05",
        "from": "yvette22",
        "at": "2027-09-03 09:20",
        "text": "Hermance? I've knocked three times. I'm coming in",
@@ -988,6 +1012,17 @@
     },
     {
      "id": "lv22_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Yvette",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c22_yvette",
+     "deletesMessage": "m22_dette"
+    },
+    {
+     "id": "lv22_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -996,12 +1031,12 @@
      "level": "normal",
      "conversation": "c22_notaire",
      "message": {
-      "id": "m_lv22_5",
+      "id": "m_lv22_6",
       "from": "notaire22",
       "at": "2027-09-18 14:06",
       "text": "Mr. Genoud's coming to sign at 15:00. If the 2019 will was forged by Ms. Morand, he inherits everything."
      },
-     "opens": "message:m_lv22_5"
+     "opens": "message:m_lv22_6"
     }
    ]
   }
@@ -1041,7 +1076,7 @@
    "verdict": "Yvette Schaller had the keys, and an old quarrel about cards. Her eyesight's poor, and she only writes in chalk now.",
    "alibi": "She told Hermance everything, day after day.",
    "alibiEvidence": "e22_yvette",
-   "trap": "\"You cheated on Thursday.\""
+   "trap": "\"I'll take it out of the house.\""
   },
   {
    "id": "s_cedric",
@@ -1152,8 +1187,6 @@
     "s_dalila"
    ],
    "refs": [
-    "photo:p22_alger",
-    "photoInfo:p22_alger",
     "message:m22_conge"
    ],
    "meaning": "And the house was already hers, in the real will.",
@@ -1182,9 +1215,7 @@
     "s_yvette"
    ],
    "refs": [
-    "message:m22_yvette",
-    "photo:p22_jass",
-    "photoInfo:p22_jass"
+    "message:m22_yvette"
    ],
    "meaning": "She still writes to her friend. And she's the one who saw the nephew come by.",
    "anyOf": true
@@ -1200,6 +1231,18 @@
     "message:m22_merite"
    ],
    "meaning": "A tender complaint, on a tiring evening."
+  },
+  {
+   "id": "f22_yvette",
+   "title": "\"Even after you're dead\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_yvette"
+   ],
+   "refs": [
+    "message:m22_dette"
+   ],
+   "meaning": "Four francs and twenty cents, on a slate."
   },
   {
    "id": "f22_blaise",
@@ -1752,7 +1795,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 10,
    "audio": "end_022_ok",
    "text": "It's Lacaze. They've read the real will. The house, the piano, the gnomes. There was a line for the police: \"You took your time.\""
   },

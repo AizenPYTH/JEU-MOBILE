@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who took Baron.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 17,
   "audio": "brief_015_lacaze",
   "text": "Lacaze here. Don't laugh. It's a pigeon. He's worth more than my house, and his owner spent the night in the grass. I learned one thing this morning: these birds always go home. Always. Keep that in mind."
  },
@@ -682,7 +682,7 @@
        "at": "2027-06-13 17:30",
        "text": "Grandpa, it's Lou. I put peas on the windowsill. Everywhere. Dad says it's too far for him. But he did Limoges, Grandpa. He can do my window.",
        "voice": {
-        "seconds": 10,
+        "seconds": 11,
         "audio": "vm_015_lou",
         "tone": "petite voix décidée"
        },

@@ -59,7 +59,7 @@ def request(path, key, body=None):
 def speak(entry, config, take, key, raw):
     """One generation. With "align", the time of every character is kept beside it (for the pieces of #010)."""
     query = urllib.parse.urlencode({"output_format": OUTPUT_FORMAT})
-    body = {"text": entry["text"], "model_id": config["model"], "language_code": config["language"],
+    body = {"text": entry.get("say", entry["text"]), "model_id": config["model"], "language_code": config["language"],
             "voice_settings": entry["settings"], "seed": take}
     if entry.get("align"):
         answer = json.loads(request(f"/v1/text-to-speech/{entry['voice_id']}/with-timestamps?{query}", key, body))
@@ -87,6 +87,38 @@ def paste(entry, take, suffix, raw):
     graph.append(f"{joined}concat=n={len(entry['pieces'])}:v=0:a=1[out]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *parts, "-filter_complex", ";".join(graph), "-map", "[out]",
                     "-b:a", "128k", str(raw)], check=True)
+
+
+def village(raw, rate=44100):
+    """#023: behind the voice, a sea out of a sound library (the same seagull every 9 s) and a village bell
+    that strikes nine, then nine again. Everything is computed here: no recording, no music."""
+    import numpy
+    words = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(raw), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"],
+                           check=True, capture_output=True).stdout
+    voice = numpy.frombuffer(words, dtype=numpy.float32)
+    gap, first, second = 1.15, 1.2, 14.2
+    total = int(rate * max(second + 9 * gap + 2.5, len(voice) / rate + 1))
+    noise = numpy.random.default_rng(23).normal(size=total)
+    time = numpy.arange(total) / rate
+    smooth = numpy.convolve(noise, numpy.ones(60) / 60, "same")
+    out = smooth * (0.10 + 0.12 * numpy.sin(numpy.pi * time / 6.5) ** 4)
+    out[int(0.6 * rate):int(0.6 * rate) + len(voice)] += voice[:total - int(0.6 * rate)] * 0.9
+    for start in [first + gap * i for i in range(9)] + [second + gap * i for i in range(9)]:
+        t = numpy.arange(int(2.6 * rate)) / rate
+        strike = sum(a * numpy.sin(2 * numpy.pi * 392 * r * t) * numpy.exp(-t * d) for r, a, d in
+                     ((0.5, .5, 1.1), (1, 1, 1.6), (1.19, .6, 2.2), (1.5, .4, 2.8), (2, .7, 3.4), (2.67, .3, 5), (4.1, .2, 8)))
+        at = int(start * rate)
+        piece = strike[:max(0, total - at)] * numpy.minimum(1, t[:max(0, total - at)] * 400)
+        out[at:at + len(piece)] += piece * 0.085
+    for start in numpy.arange(3.0, total / rate - 1, 9.0):
+        for shift in (0, 0.33, 0.62):
+            t = numpy.arange(int(0.26 * rate)) / rate
+            cry = numpy.sin(2 * numpy.pi * (1900 * t - 1500 * t ** 2)) * numpy.sin(numpy.pi * t / 0.26) ** 2
+            at = int((start + shift) * rate)
+            out[at:at + len(cry)] += cry[:max(0, total - at)] * 0.05
+    out = out / max(1.0, float(abs(out).max()) / 0.95)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-", "-b:a", "128k", str(raw)],
+                   input=out.astype(numpy.float32).tobytes(), check=True)
 
 
 def phone_version(raw, target, pitch=0):
@@ -159,6 +191,8 @@ def main():
             paste(entry, take, suffix, raw)
         else:
             speak(entry, config, take, key, raw)
+            if entry.get("village"):
+                village(raw)
         phone = raw.with_name(raw.name.replace("_raw.mp3", "_phone.m4a"))
         phone_version(raw, phone, entry.get("pitch", 0))
         print(f"✓ {raw.name} et {phone.name} · {seconds(raw):.1f} s")

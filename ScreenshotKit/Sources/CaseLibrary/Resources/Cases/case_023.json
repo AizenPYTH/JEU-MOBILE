@@ -1,0 +1,1828 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "DISPARITION",
+  "city": "Clermont-Ferrand",
+  "place": "Radio des Puys, studio B",
+  "subject": "Célestin Roche",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 51,
+  "subjectContact": "me",
+  "lastContact": "2027-11-12 21:03",
+  "latitude": 45.7772,
+  "longitude": 3.087
+ },
+ "schemaVersion": 1,
+ "id": "case_023",
+ "number": 23,
+ "title": "NEUF HEURES, DEUX FOIS",
+ "tagline": "Il dit qu'il est à la mer. Derrière lui, une cloche se répète.",
+ "synopsis": [
+  "Depuis vingt ans, Célestin Roche parle la nuit aux gens qui ne dorment pas. Son émission s'appelle « La Nuit des Puys ». Il n'a jamais manqué un soir.",
+  "Vendredi, à 22h, le micro est resté vide. Une heure plus tôt, il avait laissé un message vocal : « Je suis à La Rochelle. Je prends l'air. »",
+  "Sa voiture est au parking. Son chat n'a pas mangé. Voici le téléphone de l'émission."
+ ],
+ "objective": "Trouver où est Célestin, et qui l'y retient.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_023_lacaze",
+  "text": "Lacaze. J'écoute cette émission quand je n'arrive pas à dormir. Donc toutes les nuits. Hier, rien. Un type qui parle depuis vingt ans ne s'arrête pas pour prendre l'air. Écoutez son message. Pas ce qu'il dit. Ce qu'il y a derrière."
+ },
+ "opening": {
+  "message": "m23_joce_app"
+ },
+ "relative": {
+  "name": "Jocelyne Barge",
+  "relation": "Auditrice depuis vingt ans",
+  "contact": "joce23",
+  "afterSeconds": 45,
+  "intro": "Jocelyne, de Thiers. Je ne suis pas de sa famille. Mais je lui parle toutes les nuits depuis que mon mari est parti. Je connais sa voix mieux que la mienne. Laissez-moi aider.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Il a dit « les étangs ». Il ne se trompe jamais. Qu'est-ce qu'il voulait dire ?",
+    "accepts": [
+     "message:m23_vocal",
+     "note:n23_phrase"
+    ],
+    "reaction": "Il nous a laissé un indice ! À nous ! Il savait qu'on écouterait.",
+    "otherwise": "Écoutez le message. Puis lisez sa phrase, dans ses notes."
+   },
+   {
+    "id": "rq2",
+    "text": "Sa directrice lui a parlé très mal. C'est elle ?",
+    "accepts": [
+     "message:m23_taire",
+     "message:m23_gala",
+     "photo:p23_gala",
+     "photoInfo:p23_gala",
+     "mail:ml23_valerie"
+    ],
+    "reaction": "Elle tenait son trophée devant six cents personnes. Pauvre femme.",
+    "otherwise": "La directrice. Où était-elle vendredi soir ?"
+   },
+   {
+    "id": "rq3",
+    "text": "Son frère parlait de l'enfermer. J'en ai lâché mon tricot.",
+    "accepts": [
+     "message:m23_maison",
+     "message:m23_ferry",
+     "photo:p23_ferry",
+     "photoInfo:p23_ferry"
+    ],
+    "reaction": "Sur un bateau, avec un fromage. Bon. Je reprends mon tricot.",
+    "otherwise": "Le frère. Il a un camion. Où est-il allé ?"
+   },
+   {
+    "id": "rq4",
+    "text": "Une cloche qui sonne deux fois… J'ai cru que je m'étais endormie. Ça existe ?",
+    "accepts": [
+     "mail:ml23_bruits",
+     "message:m23_vocal",
+     "browser:b23_03"
+    ],
+    "reaction": "Un village avec des étangs. Il l'a dit ! « Bonne nuit, les étangs. »",
+    "otherwise": "Les gens lui envoyaient les bruits de chez eux. Cherchez dans les mails."
+   },
+   {
+    "id": "rq5",
+    "text": "Mais qui a une maison là-bas ?",
+    "accepts": [
+     "photo:p23_maison",
+     "photoInfo:p23_maison",
+     "mail:ml23_mer",
+     "message:m23_memee",
+     "message:m23_quoi"
+    ],
+    "reaction": "Derrière la vitre, pendant quinze ans. Et il pleure sûrement, lui aussi. Allez-y vite.",
+    "otherwise": "Il y a une photo d'un clocher. Quelqu'un pose devant."
+   }
+  ],
+  "closing": "Il est revenu à l'antenne. Il a dit : « Bonne nuit, les volcans. Bonne nuit, Jocelyne. » J'ai raté ma maille. Je m'en moque."
+ },
+ "firstLead": "Écoutez le message vocal de vendredi, à 21h03. Il y a une cloche. Comptez.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-11-13 10:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_emission",
+   "label": "Téléphone de l'émission",
+   "model": "iPhone 11",
+   "wallpaper": "dusk",
+   "batteryPercent": 52,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Célestin Roche",
+     "phone": "+33 6 38 11 03 76",
+     "relation": "Moi, à l'antenne",
+     "avatarHue": 0.7,
+     "email": "nuit@radio-des-puys.fr",
+     "birthday": "17/12/1975",
+     "isOwner": true
+    },
+    {
+     "id": "perso23",
+     "name": "Célestin (perso)",
+     "phone": "+33 6 40 55 49 68",
+     "relation": "Mon autre téléphone",
+     "avatarHue": 0.7
+    },
+    {
+     "id": "gaetan23",
+     "name": "Gaëtan Fournel",
+     "phone": "+33 6 46 17 93 25",
+     "relation": "Technicien. Quinze ans derrière la vitre",
+     "avatarHue": 0.35
+    },
+    {
+     "id": "valerie23",
+     "name": "Valérie Combes",
+     "phone": "+33 6 35 57 02 29",
+     "relation": "Directrice de la radio",
+     "avatarHue": 0.0
+    },
+    {
+     "id": "ludo23",
+     "name": "Ludovic Roche",
+     "phone": "+33 6 80 59 04 14",
+     "relation": "Mon frère",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "joce23",
+     "name": "Jocelyne, de Thiers",
+     "phone": "+33 6 11 91 64 54",
+     "relation": "Auditrice. Toutes les nuits",
+     "avatarHue": 0.9
+    },
+    {
+     "id": "amina23",
+     "name": "Amina",
+     "phone": "+33 6 03 66 81 94",
+     "relation": "Apprentie son. Très douée",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "paris23",
+     "name": "Radio Nationale",
+     "phone": "+33 6 56 46 08 27",
+     "relation": "Paris",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "auditeurs23",
+     "name": "Auditeurs",
+     "phone": "+33 6 05 76 48 85",
+     "relation": "Le répondeur",
+     "avatarHue": 0.5
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c23_perso",
+     "participants": [
+      "perso23"
+     ],
+     "messages": [
+      {
+       "id": "m23_vocal",
+       "from": "perso23",
+       "at": "2027-11-12 21:03",
+       "text": "C'est Célestin. Je suis à La Rochelle, au bord de la mer. Je prends l'air quelques jours. Ne me cherchez pas. Bonne nuit, les étangs. (Une cloche sonne neuf coups. Un silence. La même cloche sonne encore neuf coups.)",
+       "voice": {
+        "seconds": 28,
+        "audio": "vm_023_celestin",
+        "tone": "il lit, trop lentement"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c23_jocelyne",
+     "participants": [
+      "joce23"
+     ],
+     "messages": [
+      {
+       "id": "m23_viendrai",
+       "from": "joce23",
+       "at": "2027-11-08 02:10",
+       "text": "Un soir je viendrai vous chercher en voiture, et on ne se quittera plus. J'ai déjà fait votre pull."
+      },
+      {
+       "id": "m23_jocelyne_02",
+       "from": "me",
+       "at": "2027-11-08 02:15",
+       "text": "Jocelyne, il fait quelle taille, ce pull ?"
+      },
+      {
+       "id": "m23_jocelyne_03",
+       "from": "joce23",
+       "at": "2027-11-08 02:16",
+       "text": "Grand"
+      },
+      {
+       "id": "m23_tricot",
+       "from": "joce23",
+       "at": "2027-11-12 21:05",
+       "text": "J'attends 22h. J'ai mis la radio, la tisane et mes lunettes",
+       "photo": "p23_tricot"
+      },
+      {
+       "id": "m23_joce_app",
+       "from": "joce23",
+       "at": "2027-11-13 09:40",
+       "text": "il dit toujours « bonne nuit les volcans ». toujours. vingt ans. ce message, il est faux",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c23_gaetan",
+     "participants": [
+      "gaetan23"
+     ],
+     "messages": [
+      {
+       "id": "m23_gaetan_01",
+       "from": "gaetan23",
+       "at": "2027-10-30 03:05",
+       "text": "Belle émission. Tu as laissé un blanc de onze secondes. J'ai adoré"
+      },
+      {
+       "id": "m23_gaetan_02",
+       "from": "me",
+       "at": "2027-10-30 03:10",
+       "text": "Je cherchais mes clés."
+      },
+      {
+       "id": "m23_quoi",
+       "from": "gaetan23",
+       "at": "2027-11-05 04:00",
+       "text": "Alors c'est vrai, Paris ? Et moi ? Quinze ans, Célestin. Je sais régler une seule voix au monde."
+      },
+      {
+       "id": "m23_gaetan_04",
+       "from": "me",
+       "at": "2027-11-05 04:20",
+       "text": "Je voulais te le dire en face. Viens avec moi."
+      },
+      {
+       "id": "m23_memee",
+       "from": "gaetan23",
+       "at": "2027-11-05 04:22",
+       "text": "Et la maison de mémé ? Et les étangs ? On ne met pas ça dans un carton"
+      },
+      {
+       "id": "m23_blanc",
+       "from": "gaetan23",
+       "at": "2027-11-12 22:15",
+       "text": "Je suis au studio, je passe de la musique à ta place. Tu m'as fait un de ces blancs",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c23_valerie",
+     "participants": [
+      "valerie23"
+     ],
+     "messages": [
+      {
+       "id": "m23_taire",
+       "from": "valerie23",
+       "at": "2027-11-09 18:00",
+       "text": "Si tu signes à Paris, je garde les droits. Tu ne parleras plus nulle part. Je sais très bien faire taire quelqu'un."
+      },
+      {
+       "id": "m23_valerie_02",
+       "from": "me",
+       "at": "2027-11-09 18:30",
+       "text": "Tu es fâchée, Valérie. Bois un verre d'eau."
+      },
+      {
+       "id": "m23_gala",
+       "from": "valerie23",
+       "at": "2027-11-12 20:58",
+       "text": "Remise des prix à Lyon. Tu as gagné. Tu n'es même pas venu. Je tiens ton trophée comme une idiote",
+       "photo": "p23_gala"
+      }
+     ]
+    },
+    {
+     "id": "c23_ludovic",
+     "participants": [
+      "ludo23"
+     ],
+     "messages": [
+      {
+       "id": "m23_maison",
+       "from": "ludo23",
+       "at": "2027-11-02 12:00",
+       "text": "Tu me dois ma moitié de la maison des parents. Je l'aurai, même si je dois te garder enfermé jusqu'à ce que tu signes."
+      },
+      {
+       "id": "m23_ludovic_02",
+       "from": "me",
+       "at": "2027-11-02 12:10",
+       "text": "On en parle dimanche ? Tu apportes le fromage."
+      },
+      {
+       "id": "m23_ludovic_03",
+       "from": "ludo23",
+       "at": "2027-11-02 12:11",
+       "text": "Du bleu ?"
+      },
+      {
+       "id": "m23_ferry",
+       "from": "ludo23",
+       "at": "2027-11-12 20:40",
+       "text": "Embarqué à Sète avec le camion. Plus de réseau jusqu'à demain. J'ai pris du bleu",
+       "photo": "p23_ferry"
+      }
+     ]
+    },
+    {
+     "id": "c23_amina",
+     "participants": [
+      "amina23"
+     ],
+     "messages": [
+      {
+       "id": "m23_amina_01",
+       "from": "me",
+       "at": "2027-11-11 23:40",
+       "text": "Tu es encore là, Amina ?"
+      },
+      {
+       "id": "m23_amina_02",
+       "from": "amina23",
+       "at": "2027-11-11 23:50",
+       "text": "J'ai rangé la sonothèque ! 4 212 bruits. Il y a 31 portes qui grincent"
+      },
+      {
+       "id": "m23_amina_03",
+       "from": "amina23",
+       "at": "2027-11-13 08:55",
+       "text": "J'ai écouté son message cent fois. Je vous envoie un mail, j'ai trouvé un truc bizarre",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c23_paris",
+     "participants": [
+      "paris23"
+     ],
+     "messages": [
+      {
+       "id": "m23_minuit",
+       "from": "paris23",
+       "at": "2027-11-10 11:00",
+       "text": "Monsieur Roche, votre contrat est prêt. Il faut signer avant vendredi minuit. Après, nous prendrons quelqu'un d'autre."
+      },
+      {
+       "id": "m23_paris_02",
+       "from": "me",
+       "at": "2027-11-10 11:30",
+       "text": "Je signe vendredi, juste avant l'émission."
+      },
+      {
+       "id": "m23_paris_03",
+       "from": "paris23",
+       "at": "2027-11-13 00:05",
+       "text": "Il est minuit passé. Nous sommes désolés.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c23_auditeurs",
+     "participants": [
+      "auditeurs23"
+     ],
+     "title": "Le répondeur 🌋",
+     "messages": [
+      {
+       "id": "m23_auditeurs_01",
+       "from": "auditeurs23",
+       "at": "2027-11-09 01:12",
+       "text": "Un gardien de nuit vous salue. J'ai raté une ronde en vous écoutant"
+      },
+      {
+       "id": "m23_auditeurs_02",
+       "from": "auditeurs23",
+       "at": "2027-11-10 02:30",
+       "text": "C'est Marc, routier. Continuez de parler, je suis à Brive"
+      },
+      {
+       "id": "m23_auditeurs_03",
+       "from": "auditeurs23",
+       "at": "2027-11-10 03:45",
+       "text": "Ici une infirmière de garde. Mon service dort. Moi non plus, enfin si, enfin non"
+      },
+      {
+       "id": "m23_auditeurs_04",
+       "from": "auditeurs23",
+       "at": "2027-11-11 01:30",
+       "text": "Vous avez dit « volcan » 14 fois hier. Je compte pour m'endormir"
+      },
+      {
+       "id": "m23_auditeurs_05",
+       "from": "auditeurs23",
+       "at": "2027-11-12 01:50",
+       "text": "Mon bébé ne dort que quand vous parlez de météo"
+      },
+      {
+       "id": "m23_auditeurs_06",
+       "from": "auditeurs23",
+       "at": "2027-11-12 22:20",
+       "text": "Il est où, Célestin ?",
+       "unread": true
+      },
+      {
+       "id": "m23_auditeurs_07",
+       "from": "auditeurs23",
+       "at": "2027-11-12 23:40",
+       "text": "On est 340 au standard. Personne ne dort.",
+       "unread": true
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k23_03",
+     "contact": "ludo23",
+     "direction": "incoming",
+     "at": "2027-11-02 12:15",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k23_04",
+     "contact": "gaetan23",
+     "direction": "incoming",
+     "at": "2027-11-05 04:25",
+     "durationSeconds": 1900
+    },
+    {
+     "id": "k23_01",
+     "contact": "joce23",
+     "direction": "incoming",
+     "at": "2027-11-08 02:20",
+     "durationSeconds": 3600
+    },
+    {
+     "id": "k23_02",
+     "contact": "valerie23",
+     "direction": "incoming",
+     "at": "2027-11-09 18:35",
+     "durationSeconds": 700
+    },
+    {
+     "id": "k23_05",
+     "contact": "paris23",
+     "direction": "incoming",
+     "at": "2027-11-10 11:32",
+     "durationSeconds": 310
+    },
+    {
+     "id": "k23_06",
+     "contact": "perso23",
+     "direction": "missed",
+     "at": "2027-11-12 21:01",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k23_07",
+     "contact": "auditeurs23",
+     "direction": "missed",
+     "at": "2027-11-12 22:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k23_08",
+     "contact": "joce23",
+     "direction": "missed",
+     "at": "2027-11-12 22:03",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k23_10",
+     "contact": "valerie23",
+     "direction": "missed",
+     "at": "2027-11-12 22:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k23_09",
+     "contact": "paris23",
+     "direction": "missed",
+     "at": "2027-11-12 23:50",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl23_radio",
+     "name": "Radio des Puys",
+     "kind": "work",
+     "x": 0.66,
+     "y": 0.58,
+     "latitude": 45.7772,
+     "longitude": 3.087,
+     "about": "Une lampe rouge, une vitre, un vieux canapé"
+    },
+    {
+     "id": "pl23_celestin",
+     "name": "Chez Célestin",
+     "kind": "home",
+     "x": 0.66,
+     "y": 0.57,
+     "latitude": 45.783,
+     "longitude": 3.08,
+     "about": "Un chat, des disques, des rideaux épais"
+    },
+    {
+     "id": "pl23_village",
+     "name": "Saint-Amandin-les-Étangs",
+     "kind": "district",
+     "x": 0.64,
+     "y": 0.88,
+     "latitude": 45.521,
+     "longitude": 2.934,
+     "about": "Trois étangs, un clocher, quarante habitants"
+    },
+    {
+     "id": "pl23_rochelle",
+     "name": "La Rochelle",
+     "kind": "district",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 46.1603,
+     "longitude": -1.1511,
+     "about": "À quatre heures de route"
+    },
+    {
+     "id": "pl23_lyon",
+     "name": "Lyon, palais des congrès",
+     "kind": "bar",
+     "x": 0.88,
+     "y": 0.57,
+     "latitude": 45.785,
+     "longitude": 4.855,
+     "about": "Une scène, un trophée"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t23_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t23_me_1",
+       "at": "2027-11-11 21:40",
+       "place": "pl23_radio"
+      },
+      {
+       "id": "tp_t23_me_2",
+       "at": "2027-11-12 03:10",
+       "place": "pl23_radio",
+       "note": "Le téléphone reste au studio"
+      },
+      {
+       "id": "tp_t23_me_3",
+       "at": "2027-11-13 10:00",
+       "place": "pl23_radio"
+      }
+     ]
+    },
+    {
+     "id": "t23_gaetan",
+     "contact": "gaetan23",
+     "points": [
+      {
+       "id": "tp_t23_gaetan_1",
+       "at": "2027-11-12 18:30",
+       "place": "pl23_radio",
+       "note": "Arrive en avance"
+      },
+      {
+       "id": "tp_t23_gaetan_2",
+       "at": "2027-11-12 19:25",
+       "place": "pl23_radio",
+       "note": "Téléphone éteint"
+      },
+      {
+       "id": "tp_t23_gaetan_3",
+       "at": "2027-11-12 21:58",
+       "place": "pl23_radio",
+       "note": "Téléphone rallumé"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p23_maison",
+     "takenAt": "2027-08-15 12:40",
+     "source": "received",
+     "scene": "view",
+     "caption": "Gaëtan devant une petite maison de pierre.",
+     "details": "Derrière le toit, un clocher avec deux cadrans. Sur la porte : « Mémé Fournel ».",
+     "from": "gaetan23",
+     "receivedAt": "2027-08-15 12:45",
+     "place": "Saint-Amandin-les-Étangs",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p23_carte",
+     "takenAt": "2027-10-20 15:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un mur couvert de lettres d'auditeurs.",
+     "details": "Une carte de la région, avec une punaise par bruit.",
+     "style": "document",
+     "lines": [
+      "LES BRUITS DE CHEZ VOUS",
+      "Thiers : les couteaux",
+      "Brive : les camions",
+      "Clermont : les voisins"
+     ],
+     "place": "Radio des Puys",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_tricot",
+     "takenAt": "2027-11-12 21:04",
+     "source": "received",
+     "scene": "interior_warm",
+     "caption": "Des aiguilles, un pull énorme, une vieille radio.",
+     "details": "La pendule indique 21h04. Le pull irait à un ours.",
+     "from": "joce23",
+     "receivedAt": "2027-11-12 21:05",
+     "place": "Thiers",
+     "device": "Galaxy A14"
+    },
+    {
+     "id": "p23_gala",
+     "takenAt": "2027-11-12 20:56",
+     "source": "received",
+     "scene": "gala",
+     "caption": "Une femme en robe noire, un trophée en forme de micro.",
+     "details": "Derrière elle, l'écran : « Meilleure voix de nuit : C. Roche ».",
+     "from": "valerie23",
+     "receivedAt": "2027-11-12 20:58",
+     "place": "Lyon, palais des congrès",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p23_ferry",
+     "takenAt": "2027-11-12 20:35",
+     "source": "received",
+     "scene": "receipt",
+     "caption": "Un billet de bateau, posé sur un fromage.",
+     "details": "Le fromage a sa ceinture de sécurité.",
+     "from": "ludo23",
+     "receivedAt": "2027-11-12 20:40",
+     "style": "document",
+     "lines": [
+      "SÈTE – TANGER",
+      "Vendredi 12, départ 21h00",
+      "Poids lourd : L. ROCHE"
+     ],
+     "place": "Sète",
+     "device": "Moto G"
+    },
+    {
+     "id": "p23_studio",
+     "takenAt": "2027-11-11 22:30",
+     "source": "camera",
+     "scene": "desk_night",
+     "caption": "Un micro, une lampe rouge, une tasse.",
+     "details": "Derrière la vitre, Gaëtan lève le pouce sans sourire.",
+     "style": "night",
+     "place": "Radio des Puys",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_contrat",
+     "takenAt": "2027-11-10 12:00",
+     "source": "screenshot",
+     "scene": "document",
+     "caption": "Capture : la première page du contrat.",
+     "details": "Célestin a ajouté au stylo : « + Gaëtan ? »",
+     "style": "document",
+     "lines": [
+      "RADIO NATIONALE — Émission de nuit",
+      "À signer avant le 12/11, minuit",
+      "1 animateur, 0 technicien"
+     ],
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_chat",
+     "takenAt": "2027-11-07 11:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "Un chat sur une platine.",
+     "details": "Il tourne lentement. Ça lui plaît.",
+     "place": "Chez Célestin",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_bocal",
+     "takenAt": "2027-10-28 16:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un bocal plein de pièces.",
+     "details": "L'étiquette est de la main de Célestin.",
+     "style": "document",
+     "lines": [
+      "1 € par blanc à l'antenne",
+      "Total : 212 €",
+      "« Pour les vacances de Gaëtan »"
+     ],
+     "place": "Radio des Puys",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_pull",
+     "takenAt": "2027-11-08 02:18",
+     "source": "received",
+     "scene": "document",
+     "caption": "Un patron de tricot, plein de ratures.",
+     "details": "Elle n'a jamais vu Célestin. Elle imagine.",
+     "from": "joce23",
+     "receivedAt": "2027-11-08 02:20",
+     "style": "document",
+     "lines": [
+      "Taille : GRAND",
+      "Bras : longs (il fait des gestes, ça s'entend)",
+      "Couleur : volcan"
+     ],
+     "place": "Thiers",
+     "device": "Galaxy A14"
+    },
+    {
+     "id": "p23_menu",
+     "takenAt": "2027-11-06 12:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de pharmacie.",
+     "details": "Au dos : « dire bonjour à Jocelyne ».",
+     "style": "document",
+     "lines": [
+      "Miel pour la gorge (×4) — 23,60",
+      "Bouchons d'oreilles (pour le jour) — 5,20"
+     ],
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_brume",
+     "takenAt": "2027-11-01 07:30",
+     "source": "camera",
+     "scene": "road_night",
+     "caption": "Une route dans le brouillard, au petit matin.",
+     "details": "On devine un volcan. Ou un gros mouton.",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_sondage",
+     "takenAt": "2027-10-15 09:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : les chiffres d'écoute.",
+     "details": "Quelqu'un a dessiné une couronne au-dessus de « nuit ».",
+     "style": "screenshot",
+     "lines": [
+      "Matin : 41 000",
+      "Midi : 22 000",
+      "Nuit : 58 000"
+     ],
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_porte",
+     "takenAt": "2027-11-09 17:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un mot sur la porte du studio.",
+     "details": "Amina a ajouté un petit volcan.",
+     "style": "document",
+     "lines": [
+      "LAMPE ROUGE = ON SE TAIT",
+      "Lampe éteinte = on se tait aussi,",
+      "Célestin dort"
+     ],
+     "place": "Radio des Puys",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_ludo",
+     "takenAt": "2027-07-14 13:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Deux frères qui se disputent un fromage.",
+     "details": "Ils rient tous les deux.",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p23_dessin",
+     "takenAt": "2027-11-03 02:00",
+     "source": "received",
+     "scene": "document",
+     "caption": "Un portrait de Célestin, par un auditeur.",
+     "details": "Il lui a mis une moustache. Célestin n'en a pas.",
+     "from": "auditeurs23",
+     "receivedAt": "2027-11-03 02:05",
+     "style": "document",
+     "lines": [
+      "« Tel que je vous entends »",
+      "Marc, routier, aire de Brive"
+     ],
+     "device": "Tablette de Marc"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal23_prix",
+     "start": "2027-11-12 20:00",
+     "title": "Prix de la Voix, Lyon (y aller ?)",
+     "location": "Lyon, palais des congrès",
+     "notes": "Non. J'ai une émission"
+    },
+    {
+     "id": "cal23_contrat",
+     "start": "2027-11-12 21:30",
+     "title": "Signer Paris",
+     "location": "Radio des Puys",
+     "notes": "Leur parler de Gaëtan d'abord"
+    },
+    {
+     "id": "cal23_gaetan",
+     "start": "2027-11-12 19:00",
+     "title": "Petit tour en voiture avant l'antenne",
+     "notes": "Retour à 21h, promis"
+    },
+    {
+     "id": "cal23_ludo",
+     "start": "2027-11-14 12:30",
+     "title": "Déjeuner avec Ludo",
+     "notes": "Lui donner la maison. Toute"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n23_phrase",
+     "title": "Ma phrase",
+     "createdAt": "2027-03-01 10:00",
+     "modifiedAt": "2027-06-15 11:00",
+     "body": "« Bonne nuit, les volcans. »\nVingt ans que je finis comme ça.\nSi un jour je dis autre chose, appelez quelqu'un."
+    },
+    {
+     "id": "n23_paris",
+     "title": "Paris",
+     "createdAt": "2027-11-06 05:00",
+     "modifiedAt": "2027-11-10 13:00",
+     "body": "Pour : le salaire, le rêve.\nContre : Jocelyne, Marc, le brouillard.\nGaëtan. Je ne pars pas sans lui. Le leur dire."
+    },
+    {
+     "id": "n23_ludo",
+     "title": "Ludo",
+     "createdAt": "2027-11-02 13:00",
+     "modifiedAt": "2027-11-02 13:05",
+     "body": "Il a raison pour la maison. Je la lui donne dimanche. Il va pleurer dans le bleu."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml23_bruits",
+     "folder": "inbox",
+     "fromName": "Une institutrice",
+     "fromAddress": "ecole@st-amandin.example",
+     "to": "nuit@radio-des-puys.fr",
+     "at": "2027-10-21 08:30",
+     "subject": "Le bruit de chez nous",
+     "body": "Bonjour Célestin,\n\nChez nous, à Saint-Amandin-les-Étangs, la cloche sonne chaque heure deux fois de suite. C'était pour les gens des champs qui avaient mal compté.\n\nNous sommes le dernier village du coin à le faire."
+    },
+    {
+     "id": "ml23_mer",
+     "folder": "inbox",
+     "fromName": "Amina",
+     "fromAddress": "amina@radio-des-puys.fr",
+     "to": "nuit@radio-des-puys.fr",
+     "at": "2027-11-13 09:10",
+     "subject": "Ce n'est pas la mer",
+     "body": "Le bruit des vagues, dans le message, vient de NOTRE sonothèque. Piste 12, « Océan calme ». Il y a la même mouette toutes les 9 secondes.\n\nLe disque a été emprunté jeudi soir. Fiche signée : G. Fournel."
+    },
+    {
+     "id": "ml23_valerie",
+     "folder": "inbox",
+     "fromName": "Valérie Combes",
+     "fromAddress": "direction@radio-des-puys.fr",
+     "to": "nuit@radio-des-puys.fr",
+     "at": "2027-11-11 09:00",
+     "subject": "J'ai été injuste",
+     "body": "Pars si tu dois partir. J'ai crié parce que la nuit va être longue sans toi."
+    },
+    {
+     "id": "ml23_out",
+     "folder": "sent",
+     "fromName": "Célestin Roche",
+     "fromAddress": "nuit@radio-des-puys.fr",
+     "to": "direction@radio-des-puys.fr",
+     "at": "2027-11-11 14:00",
+     "subject": "Re : J'ai été injuste",
+     "body": "Je n'ai pas encore décidé. Garde la lampe rouge allumée."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b23_01",
+     "at": "2027-11-06 05:10",
+     "kind": "search",
+     "text": "loyer paris avec chat"
+    },
+    {
+     "id": "b23_02",
+     "at": "2027-11-06 05:20",
+     "kind": "search",
+     "text": "brouillard à paris fréquence"
+    },
+    {
+     "id": "b23_03",
+     "at": "2027-10-21 09:00",
+     "kind": "search",
+     "text": "village où la cloche sonne deux fois"
+    },
+    {
+     "id": "b23_04",
+     "at": "2027-11-10 13:10",
+     "kind": "search",
+     "text": "peut-on engager son technicien avec soi"
+    },
+    {
+     "id": "b23_05",
+     "at": "2027-11-08 02:30",
+     "kind": "search",
+     "text": "que répondre à un pull"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv23_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Auditeurs",
+     "body": "Marc, routier. Je suis passé devant la mer hier. Il n'y avait pas de cloche.",
+     "level": "normal",
+     "conversation": "c23_auditeurs",
+     "message": {
+      "id": "m_lv23_1",
+      "from": "auditeurs23",
+      "at": "2027-11-13 10:00",
+      "text": "Marc, routier. Je suis passé devant la mer hier. Il n'y avait pas de cloche."
+     },
+     "opens": "message:m_lv23_1"
+    },
+    {
+     "id": "lv23_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Jocelyne, de Thiers",
+     "level": "normal",
+     "call": {
+      "id": "k_lv23_2",
+      "contact": "joce23",
+      "direction": "missed",
+      "at": "2027-11-13 10:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv23_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv23_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Valérie Combes",
+     "body": "",
+     "level": "normal",
+     "conversation": "c23_valerie",
+     "from": "valerie23",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv23_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Amina",
+     "body": "J'ai baissé les vagues. En dessous, on entend un poêle à bois. Et quelqu'un qui dit « encore une fois ».",
+     "level": "urgent",
+     "conversation": "c23_amina",
+     "message": {
+      "id": "m_lv23_4",
+      "from": "amina23",
+      "at": "2027-11-13 10:04",
+      "text": "J'ai baissé les vagues. En dessous, on entend un poêle à bois. Et quelqu'un qui dit « encore une fois »."
+     },
+     "opens": "message:m_lv23_4"
+    },
+    {
+     "id": "lv23_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Valérie Combes",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c23_valerie",
+     "deletesMessage": "m23_taire"
+    },
+    {
+     "id": "lv23_6",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Ludovic Roche",
+     "body": "Je débarque, j'ai 40 messages. Il est OÙ mon frère ?? Je lui ai pris du bleu",
+     "level": "normal",
+     "conversation": "c23_ludovic",
+     "message": {
+      "id": "m_lv23_6",
+      "from": "ludo23",
+      "at": "2027-11-13 10:06",
+      "text": "Je débarque, j'ai 40 messages. Il est OÙ mon frère ?? Je lui ai pris du bleu"
+     },
+     "opens": "message:m_lv23_6"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_valerie",
+   "contact": "valerie23",
+   "role": "Directrice de la radio",
+   "age": 55,
+   "address": "Clermont-Ferrand",
+   "statement": "« J'ai dit que je savais faire taire les gens. J'ai dit ça à un homme qui parle six heures par nuit. C'était ridicule. J'étais à Lyon, avec son trophée. »",
+   "verdict": "Valérie Combes avait peur de perdre sa meilleure voix. Elle a reçu son prix à sa place, devant six cents personnes.",
+   "alibi": "Sur scène à Lyon, à 20h56.",
+   "alibiEvidence": "e23_valerie",
+   "trap": "« Je sais très bien faire taire quelqu'un. »"
+  },
+  {
+   "id": "s_ludovic",
+   "contact": "ludo23",
+   "role": "Frère de Célestin, routier",
+   "age": 47,
+   "address": "Issoire",
+   "statement": "« On se dispute depuis 1982, mon frère et moi. J'ai parlé de l'enfermer, oui. Dans une maison à moi, au moins, il aurait eu du fromage. »",
+   "verdict": "Ludovic Roche voulait la maison des parents. Célestin allait la lui donner dimanche. Il était en mer, sans réseau.",
+   "alibi": "Un bateau parti de Sète à 21h.",
+   "alibiEvidence": "e23_ludovic",
+   "trap": "« Même si je dois te garder enfermé. »"
+  },
+  {
+   "id": "s_jocelyne",
+   "contact": "joce23",
+   "role": "Auditrice",
+   "age": 73,
+   "address": "Thiers",
+   "statement": "« J'ai écrit que je viendrais le chercher. J'ai une vieille voiture et de mauvais yeux, je ne vais pas plus loin que la mercerie. Mais le pull est fini. »",
+   "verdict": "Jocelyne Barge aime une voix. Elle tricotait devant sa radio, à Thiers.",
+   "alibi": "Sa pendule, à 21h04, à Thiers.",
+   "alibiEvidence": "e23_jocelyne",
+   "trap": "« On ne se quittera plus. »"
+  },
+  {
+   "id": "s_gaetan",
+   "contact": "gaetan23",
+   "role": "Technicien du son",
+   "age": 49,
+   "address": "Clermont-Ferrand",
+   "statement": "« J'ai appris ça comme tout le monde, à 22h, devant un micro vide. S'il a dit La Rochelle, c'est La Rochelle. On entend la mer, non ? »",
+   "verdict": "Gaëtan Fournel a enfermé Célestin dans la maison de sa grand-mère, jusqu'à minuit, pour qu'il ne signe pas. Après minuit, il n'a plus su comment ouvrir la porte."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e23_cloche",
+   "title": "Neuf coups, puis neuf coups",
+   "importance": "key",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "message:m23_vocal"
+   ],
+   "meaning": "La même cloche sonne neuf heures deux fois. Et il dit « les étangs ». Il n'est pas à La Rochelle."
+  },
+  {
+   "id": "e23_village",
+   "title": "Le village qui répète",
+   "importance": "key",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "mail:ml23_bruits"
+   ],
+   "meaning": "À Saint-Amandin-les-Étangs, la cloche sonne chaque heure deux fois. C'est le dernier village à le faire."
+  },
+  {
+   "id": "e23_maison",
+   "title": "La maison de mémé",
+   "importance": "key",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "photoInfo:p23_maison"
+   ],
+   "meaning": "Une maison au pied du clocher. Sur la porte : Fournel."
+  },
+  {
+   "id": "e23_mer",
+   "title": "Une mouette toutes les 9 secondes",
+   "importance": "key",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "mail:ml23_mer"
+   ],
+   "meaning": "La mer vient de la sonothèque. Le disque a été emprunté par Gaëtan."
+  },
+  {
+   "id": "e23_contrat",
+   "title": "Avant vendredi minuit",
+   "importance": "key",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "message:m23_quoi",
+    "message:m23_minuit"
+   ],
+   "meaning": "Si Célestin ne signait pas à temps, il restait. Une seule personne avait tout à perdre."
+  },
+  {
+   "id": "e23_phrase",
+   "title": "« Bonne nuit, les volcans »",
+   "importance": "supporting",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "note:n23_phrase"
+   ],
+   "meaning": "Il ne finit jamais autrement. Son erreur est un signal."
+  },
+  {
+   "id": "e23_eteint",
+   "title": "Un téléphone éteint",
+   "importance": "supporting",
+   "suspects": [
+    "s_gaetan"
+   ],
+   "refs": [
+    "track:t23_gaetan"
+   ],
+   "meaning": "De 19h25 à 21h58, Gaëtan n'est nulle part."
+  },
+  {
+   "id": "e23_valerie",
+   "title": "Un trophée à Lyon",
+   "importance": "supporting",
+   "suspects": [
+    "s_valerie"
+   ],
+   "refs": [
+    "photo:p23_gala",
+    "photoInfo:p23_gala",
+    "message:m23_gala"
+   ],
+   "meaning": "Six cents témoins, et deux excuses par mail.",
+   "anyOf": true
+  },
+  {
+   "id": "e23_ludovic",
+   "title": "En mer",
+   "importance": "supporting",
+   "suspects": [
+    "s_ludovic"
+   ],
+   "refs": [
+    "photo:p23_ferry",
+    "photoInfo:p23_ferry",
+    "message:m23_ferry"
+   ],
+   "meaning": "Il a quitté Sète à 21h.",
+   "anyOf": true
+  },
+  {
+   "id": "e23_jocelyne",
+   "title": "21h04, à Thiers",
+   "importance": "supporting",
+   "suspects": [
+    "s_jocelyne"
+   ],
+   "refs": [
+    "photo:p23_tricot",
+    "photoInfo:p23_tricot",
+    "message:m23_tricot"
+   ],
+   "meaning": "La pendule, la radio, le pull.",
+   "anyOf": true
+  },
+  {
+   "id": "f23_valerie",
+   "title": "« Faire taire quelqu'un »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_valerie"
+   ],
+   "refs": [
+    "message:m23_taire"
+   ],
+   "meaning": "Une histoire de droits, et de peur."
+  },
+  {
+   "id": "f23_ludovic",
+   "title": "« Te garder enfermé »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_ludovic"
+   ],
+   "refs": [
+    "message:m23_maison"
+   ],
+   "meaning": "Dix minutes plus tard, ils parlaient de fromage."
+  },
+  {
+   "id": "f23_jocelyne",
+   "title": "« On ne se quittera plus »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_jocelyne"
+   ],
+   "refs": [
+    "message:m23_viendrai"
+   ],
+   "meaning": "Elle vit seule, et elle tricote grand."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Dans le message vocal, une cloche sonne neuf coups, puis encore neuf coups. Ce n'est pas une erreur.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Célestin demandait aux gens les bruits de chez eux. Une institutrice a écrit, en octobre.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Quelqu'un a une maison au pied de ce clocher. Et la même personne a emprunté le bruit de la mer.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e23_cloche",
+  "e23_village",
+  "e23_maison",
+  "e23_mer",
+  "e23_contrat"
+ ],
+ "solution": {
+  "culprit": "s_gaetan",
+  "headline": "Gaëtan Fournel retenait Célestin à Saint-Amandin.",
+  "summary": "Il ne voulait pas de rançon. Il voulait que minuit passe, et que Célestin reste.",
+  "reveal": [
+   {
+    "at": "2027-11-05 04:00",
+    "text": "Gaëtan apprend le départ pour Paris",
+    "evidence": "e23_contrat"
+   },
+   {
+    "at": "2027-11-11 23:00",
+    "text": "Il emprunte le disque « Océan calme »",
+    "evidence": "e23_mer"
+   },
+   {
+    "at": "2027-11-12 19:25",
+    "text": "Il éteint son téléphone et emmène Célestin",
+    "evidence": "e23_eteint"
+   },
+   {
+    "at": "2027-11-12 21:03",
+    "text": "Célestin lit le message. La cloche se répète",
+    "evidence": "e23_cloche"
+   },
+   {
+    "at": "2027-11-12 22:15",
+    "text": "Gaëtan est revenu au studio. Célestin est chez mémé",
+    "evidence": "e23_maison"
+   }
+  ],
+  "story": [
+   "Pendant quinze ans, Gaëtan a réglé la même voix. Il en connaissait chaque silence. Quand il a su pour Paris, il a eu l'impression de devenir sourd.",
+   "Il a proposé un tour en voiture. Il a montré la maison, les étangs, le poêle. Puis il a fermé la porte à clé. « Juste jusqu'à minuit. »",
+   "Il a écrit un texte, il a mis la mer derrière. Célestin a lu très lentement. Il attendait la cloche. Il savait qu'elle sonnerait deux fois.",
+   "Puis il a changé un mot. Un seul. Vingt ans d'auditeurs l'ont entendu.",
+   "Dans sa poche, il y avait le contrat, avec une ligne en plus : « Je viens avec mon technicien, ou je ne viens pas. » Personne ne lui avait posé la question."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_valerie",
+   "opening": {
+    "gesture": "Elle pose un trophée en forme de micro sur la table.",
+    "text": "Je le trimballe depuis hier. Il est lourd, et il ne parle pas."
+   },
+   "statements": [
+    {
+     "id": "s_valerie_1",
+     "statement": {
+      "gesture": "Elle aligne ses stylos.",
+      "text": "Célestin et moi ? Une relation purement professionnelle. Calme."
+     },
+     "pieces": [
+      "message:m23_taire"
+     ],
+     "reaction": {
+      "gesture": "Un stylo roule par terre.",
+      "text": "J'ai hurlé dans le parking. J'ai écrit que je le ferais taire. Cinquante-huit mille personnes l'écoutent, la nuit. Et moi aussi. Je ne le lui ai jamais dit."
+     },
+     "otherwise": {
+      "gesture": "Elle ramasse un stylo.",
+      "text": "Très calme."
+     },
+     "unchallenged": {
+      "gesture": "Elle tourne le trophée vers le mur.",
+      "text": "Il me regarde."
+     }
+    },
+    {
+     "id": "s_valerie_2",
+     "statement": {
+      "gesture": "Elle consulte son agenda.",
+      "text": "Vendredi soir… Je travaillais tard. Je crois."
+     },
+     "pieces": [
+      "photo:p23_gala",
+      "photoInfo:p23_gala",
+      "message:m23_gala"
+     ],
+     "reaction": {
+      "gesture": "Elle referme l'agenda.",
+      "text": "J'étais sur une scène, en talons, à dire merci pour un absent. J'ai dit qu'il était malade. Je ne voulais pas dire « il s'en va »."
+     },
+     "otherwise": {
+      "gesture": "Elle tourne une page.",
+      "text": "Je crois."
+     },
+     "unchallenged": {
+      "gesture": "Elle retire une chaussure.",
+      "text": "Six cents personnes, et des petits fours."
+     }
+    },
+    {
+     "id": "s_valerie_3",
+     "statement": {
+      "gesture": "Elle soupire.",
+      "text": "Il est à la mer, il l'a dit. Il avait le droit d'être fatigué."
+     },
+     "pieces": [
+      "message:m23_vocal",
+      "mail:ml23_mer",
+      "note:n23_phrase"
+     ],
+     "reaction": {
+      "gesture": "Elle écoute, la main devant la bouche.",
+      "text": "« Les étangs »… Et cette mouette, je la connais. On l'a mise dans une pub pour des huîtres. C'est notre mouette ! Qui a pris notre mouette ?"
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "Fatigué."
+     },
+     "unchallenged": {
+      "gesture": "Elle remet sa chaussure.",
+      "text": "La lampe rouge est restée allumée toute la nuit."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève, un pied nu.",
+    "text": "Appelez mon avocat. Dites-lui que je paierai en publicité."
+   },
+   "closing": {
+    "gesture": "Elle laisse le trophée.",
+    "text": "Donnez-le-lui vous-même. Moi, je vais pleurer, et j'ai du maquillage."
+   },
+   "afterwards": {
+    "full": "Valérie Combes a tout dit. Elle a doublé le salaire de la nuit. Elle appelle ça « une erreur de calcul ».",
+    "partial": "Valérie Combes a parlé de Lyon. Pour le parking, elle a demandé si quelqu'un avait filmé.",
+    "silent": "Valérie Combes n'a rien dit. Elle a remis ses stylos en ligne, un par un."
+   }
+  },
+  {
+   "suspect": "s_ludovic",
+   "opening": {
+    "gesture": "Il pose un fromage emballé sur la table.",
+    "text": "Désolé pour l'odeur. Il a fait la traversée avec moi."
+   },
+   "statements": [
+    {
+     "id": "s_ludovic_1",
+     "statement": {
+      "gesture": "Il croise ses gros bras.",
+      "text": "La maison ? C'est réglé depuis longtemps."
+     },
+     "pieces": [
+      "message:m23_maison",
+      "note:n23_ludo"
+     ],
+     "reaction": {
+      "gesture": "Il décroise les bras très lentement.",
+      "text": "Il allait me la donner ? Dimanche ? Toute ? J'ai écrit que je l'enfermerais. À mon frère. Pour deux chambres et une fuite d'eau."
+     },
+     "otherwise": {
+      "gesture": "Il tapote le fromage.",
+      "text": "Réglé."
+     },
+     "unchallenged": {
+      "gesture": "Il renifle.",
+      "text": "C'est le bleu. Ça pique les yeux."
+     }
+    },
+    {
+     "id": "s_ludovic_2",
+     "statement": {
+      "gesture": "Il regarde ses bottes.",
+      "text": "Vendredi, j'étais sur la route. Quelque part. Un routier, c'est toujours quelque part."
+     },
+     "pieces": [
+      "photo:p23_ferry",
+      "photoInfo:p23_ferry",
+      "message:m23_ferry"
+     ],
+     "reaction": {
+      "gesture": "Il sort un billet tout froissé.",
+      "text": "Sur le bateau, bon. Je l'ai dit à personne parce que j'ai le mal de mer. Un routier qui vomit sur un ferry, on n'en parle pas."
+     },
+     "otherwise": {
+      "gesture": "Il hausse les épaules.",
+      "text": "Quelque part."
+     },
+     "unchallenged": {
+      "gesture": "Il respire par la bouche.",
+      "text": "Ça bouge encore un peu, là."
+     }
+    },
+    {
+     "id": "s_ludovic_3",
+     "statement": {
+      "gesture": "Il se gratte la joue.",
+      "text": "Il aime bien la mer. Il y est peut-être allé."
+     },
+     "pieces": [
+      "message:m23_vocal",
+      "track:t23_gaetan",
+      "calendar:cal23_gaetan",
+      "photo:p23_studio",
+      "photoInfo:p23_studio"
+     ],
+     "reaction": {
+      "gesture": "Il se redresse d'un coup.",
+      "text": "La mer ? Il a horreur du sable ! Et il n'a jamais conduit après dix-neuf heures. Quelqu'un l'a emmené. Quelqu'un avec qui il monte en voiture sans réfléchir. Il n'y en a pas beaucoup."
+     },
+     "otherwise": {
+      "gesture": "Il hausse un sourcil.",
+      "text": "Peut-être."
+     },
+     "unchallenged": {
+      "gesture": "Il écoute la radio du couloir.",
+      "text": "Ils passent de la musique. Il détesterait."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il coupe un morceau de fromage.",
+    "text": "Un avocat ? D'accord. Il aime le bleu ?"
+   },
+   "closing": {
+    "gesture": "Il laisse la moitié du fromage.",
+    "text": "C'est sa part. J'ai coupé juste. Pour une fois."
+   },
+   "afterwards": {
+    "full": "Ludovic Roche a tout dit. Les deux frères habitent la maison le dimanche. Ils se disputent la fenêtre.",
+    "partial": "Ludovic Roche a parlé du bateau. Pour la maison, il a mangé un morceau de fromage.",
+    "silent": "Ludovic Roche n'a rien dit. L'odeur est restée."
+   }
+  },
+  {
+   "suspect": "s_jocelyne",
+   "opening": {
+    "gesture": "Elle a un sac à tricot sur les genoux.",
+    "text": "C'est la première fois que je viens à la radio. C'est plus petit qu'on ne croit. Sa chaise grince, je l'avais dit à tout le monde."
+   },
+   "statements": [
+    {
+     "id": "s_jocelyne_1",
+     "statement": {
+      "gesture": "Elle sort ses aiguilles.",
+      "text": "Je suis une auditrice comme les autres. Très raisonnable."
+     },
+     "pieces": [
+      "message:m23_viendrai",
+      "photo:p23_pull",
+      "photoInfo:p23_pull"
+     ],
+     "reaction": {
+      "gesture": "Une aiguille tombe.",
+      "text": "« On ne se quittera plus. » Mon Dieu, c'est écrit noir sur blanc. Il était deux heures du matin, vous savez. À deux heures, on dit des choses. Il le sait bien, c'est son métier."
+     },
+     "otherwise": {
+      "gesture": "Elle compte ses mailles.",
+      "text": "Raisonnable."
+     },
+     "unchallenged": {
+      "gesture": "Elle ajoute un rang.",
+      "text": "On n'a jamais assez de manches."
+     }
+    },
+    {
+     "id": "s_jocelyne_2",
+     "statement": {
+      "gesture": "Elle rougit.",
+      "text": "Vendredi, je suis sortie. J'ai une vie, figurez-vous."
+     },
+     "pieces": [
+      "photo:p23_tricot",
+      "photoInfo:p23_tricot",
+      "message:m23_tricot"
+     ],
+     "reaction": {
+      "gesture": "Elle rit doucement.",
+      "text": "Non. J'étais dans mon fauteuil, avec la pendule. J'ai dit que j'étais sortie pour que vous ne me trouviez pas triste. Je ne suis pas triste, de vingt-deux heures à quatre heures."
+     },
+     "otherwise": {
+      "gesture": "Elle lève le menton.",
+      "text": "Une vie très remplie."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde ses genoux.",
+      "text": "La mercerie ferme à dix-huit heures."
+     }
+    },
+    {
+     "id": "s_jocelyne_3",
+     "statement": {
+      "gesture": "Elle ferme les yeux.",
+      "text": "J'ai mal entendu, sans doute. À mon âge, on entend double."
+     },
+     "pieces": [
+      "message:m23_vocal",
+      "note:n23_phrase",
+      "mail:ml23_bruits",
+      "photo:p23_carte",
+      "photoInfo:p23_carte"
+     ],
+     "reaction": {
+      "gesture": "Elle tape neuf coups sur la table. Puis neuf.",
+      "text": "Deux fois ! J'en étais sûre ! Et je me souviens : une institutrice, en octobre. Il a lu sa lettre à l'antenne. On a tous dit : « C'est joli, un village qui répète. »"
+     },
+     "otherwise": {
+      "gesture": "Elle se touche l'oreille.",
+      "text": "Double."
+     },
+     "unchallenged": {
+      "gesture": "Elle reprend son tricot.",
+      "text": "Il disait « les étangs » comme on dit « au secours »."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle range sa laine.",
+    "text": "Un avocat ? Il fait quelle taille ?"
+   },
+   "closing": {
+    "gesture": "Elle s'assoit une seconde sur la chaise de Célestin.",
+    "text": "Voilà. Elle grince. Je le savais."
+   },
+   "afterwards": {
+    "full": "Jocelyne Barge a tout dit. Le vendredi, elle vient tricoter derrière la vitre.",
+    "partial": "Jocelyne Barge a parlé du pull. Pour la cloche, elle a dit : « Vous n'allez pas me croire. »",
+    "silent": "Jocelyne Barge n'a rien dit. On entendait ses aiguilles."
+   }
+  },
+  {
+   "suspect": "s_gaetan",
+   "opening": {
+    "gesture": "Il touche tous les boutons du bureau, l'un après l'autre.",
+    "text": "Il y a un bourdonnement, chez vous. Cinquante hertz. Ça ne vous rend pas fou ?"
+   },
+   "statements": [
+    {
+     "id": "s_gaetan_1",
+     "statement": {
+      "gesture": "Il penche la tête.",
+      "text": "On entend la mer, dans son message. Les vagues, le vent, tout. C'est très réaliste."
+     },
+     "pieces": [
+      "mail:ml23_mer"
+     ],
+     "reaction": {
+      "gesture": "Il ferme les yeux et compte.",
+      "text": "Neuf secondes. La mouette. J'aurais dû la couper. J'avais les mains qui tremblaient, j'ai laissé la mouette. En quinze ans, je n'ai jamais laissé une mouette."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête en rythme.",
+      "text": "Très réaliste."
+     },
+     "unchallenged": {
+      "gesture": "Il appuie sur un bouton éteint.",
+      "text": "C'est bien, la mer. Ça couvre tout."
+     }
+    },
+    {
+     "id": "s_gaetan_2",
+     "statement": {
+      "gesture": "Il sourit au vide.",
+      "text": "Paris, c'était bien pour lui. J'étais content. Je le lui ai dit."
+     },
+     "pieces": [
+      "message:m23_quoi",
+      "message:m23_minuit",
+      "note:n23_paris",
+      "photo:p23_contrat",
+      "photoInfo:p23_contrat",
+      "photo:p23_bocal",
+      "photoInfo:p23_bocal"
+     ],
+     "reaction": {
+      "gesture": "Il lit la note, et il la relit.",
+      "text": "« Je ne pars pas sans lui. » Il ne me l'a pas dit. Ou alors il me l'a dit, et j'ai cru que c'était de la politesse. Je sais entendre un souffle à dix mètres. Et ça, je ne l'ai pas entendu."
+     },
+     "otherwise": {
+      "gesture": "Il lève le pouce.",
+      "text": "Content."
+     },
+     "unchallenged": {
+      "gesture": "Il enroule un câble imaginaire.",
+      "text": "Une seule voix, en quinze ans."
+     }
+    },
+    {
+     "id": "s_gaetan_3",
+     "statement": {
+      "gesture": "Il baisse la voix, comme à l'antenne.",
+      "text": "Je ne sais pas où il est. Il doit bien dormir, avec ce bruit de vagues."
+     },
+     "pieces": [
+      "photo:p23_maison",
+      "photoInfo:p23_maison",
+      "mail:ml23_bruits",
+      "message:m23_vocal",
+      "message:m23_memee",
+      "track:t23_gaetan"
+     ],
+     "reaction": {
+      "gesture": "Il pose une grosse clé sur la table.",
+      "text": "J'avais oublié la cloche. Quarante ans que je l'entends, je ne l'entends plus. J'ai mis du bois pour la nuit. Il y a des œufs. Il m'a demandé si j'avais mangé."
+     },
+     "otherwise": {
+      "gesture": "Il murmure.",
+      "text": "Il doit bien dormir."
+     },
+     "unchallenged": {
+      "gesture": "Il écoute quelque chose, très loin.",
+      "text": "Quelle heure est-il ? Dix heures ? Alors elle a sonné."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève sans un bruit.",
+    "text": "Je veux un avocat. Et si vous enregistrez, baissez les aigus."
+   },
+   "closing": {
+    "gesture": "Il a éteint la lampe du bureau.",
+    "text": "Dites-lui que l'antenne était propre, hier. J'ai tenu l'antenne."
+   },
+   "afterwards": {
+    "full": "Après le verdict, Gaëtan a donné la clé et le chemin. Célestin a ouvert la porte lui-même : « Tu as coupé la mouette ? »",
+    "partial": "Après le verdict, il a parlé de la mer. Pour la maison, c'est la cloche qui nous a guidés.",
+    "silent": "Il n'a rien dit. À onze heures, il a levé la tête. Deux fois."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Célestin Roche",
+    "text": "Bonne nuit, les volcans. (Je sais, il est midi.)"
+   },
+   {
+    "kind": "message",
+    "from": "Amina",
+    "text": "J'ai enregistré la cloche. Les deux fois. Piste 4 213."
+   },
+   {
+    "kind": "press",
+    "from": "Le Réveil des Puys",
+    "title": "Il dit un mot pour un autre, ses auditeurs comprennent",
+    "text": "Trois cent quarante personnes avaient appelé avant la police."
+   },
+   {
+    "kind": "message",
+    "from": "Ludovic Roche",
+    "text": "Il a signé la maison. J'ai signé le fromage."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Réveil des Puys",
+    "title": "Retrouvé grâce à une cloche",
+    "text": "Le maire de Saint-Amandin promet de ne jamais la régler."
+   },
+   {
+    "kind": "message",
+    "from": "Jocelyne, de Thiers",
+    "text": "Le pull lui va. Il a la taille que j'entendais."
+   },
+   {
+    "kind": "message",
+    "from": "Radio Nationale",
+    "text": "Nous attendrons lundi. Et nous avons trouvé une ligne pour un technicien."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Réveil des Puys",
+    "title": "La police cherche à La Rochelle",
+    "text": "Aucun clocher de la ville ne sonne deux fois."
+   },
+   {
+    "kind": "message",
+    "from": "Amina",
+    "text": "Vous avez lu mon mail ? La mouette ? Personne ne lit les mails des apprentis."
+   },
+   {
+    "kind": "message",
+    "from": "Auditeurs",
+    "text": "On est mille au standard. On reste en ligne."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Radio des Puys",
+    "text": "Ce soir, à 22h, une minute de silence. Il aurait mis un euro dans le bocal."
+   },
+   {
+    "kind": "message",
+    "from": "Jocelyne, de Thiers",
+    "text": "J'ai laissé la radio allumée."
+   },
+   {
+    "kind": "press",
+    "from": "Le Réveil des Puys",
+    "title": "Où est la voix de la nuit ?",
+    "text": "Quelque part, une cloche a sonné dix heures. Deux fois."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_023_ok",
+   "text": "C'est Lacaze. On l'a trouvé devant le poêle. Il parlait au feu. Il était en train de le faire rire. Ce soir, je me couche tôt. Je vais l'écouter."
+  },
+  "lacazeFailed": {
+   "seconds": 7,
+   "audio": "end_023_ko",
+   "text": "C'est Lacaze. Mauvaise fréquence. Une cloche qui sonne deux fois, ça ne court pas les rues."
+  }
+ }
+}

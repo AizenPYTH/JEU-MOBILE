@@ -24,7 +24,7 @@
  ],
  "objective": "Trouver qui était dans la pièce quand la lampe est tombée.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 14,
   "audio": "brief_018_lacaze",
   "text": "Lacaze. J'ai regardé des gens regarder un écran toute la nuit. Onze mille témoins, et aucun n'a rien vu. Enfin… Il y en a un qui a vu trop tôt. Ne me demandez pas lequel, je tape avec deux doigts."
  },
@@ -219,6 +219,18 @@
        "from": "papa18",
        "at": "2027-04-17 18:20",
        "text": "Les gars du canot te disent merci. Ils regardent tous. Il y en a un qui connaît les drapeaux"
+      },
+      {
+       "id": "m18_voix",
+       "from": "papa18",
+       "at": "2027-04-18 07:30",
+       "text": "Nils, c'est papa. Le canot est rentré à cinq heures. Quatre personnes, toutes au sec. C'est ton treuil qui les a remontées. Il fallait que tu le saches. Voilà. Dors bien, mon gars.",
+       "voice": {
+        "seconds": 11,
+        "audio": "vm_018_papa",
+        "tone": "un marin qui parle peu"
+       },
+       "unread": true
       },
       {
        "id": "m18_pere_app",
@@ -1075,6 +1087,17 @@
     },
     {
      "id": "lv18_5",
+     "afterSeconds": 320,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Armel Le Goff",
+     "body": "Message supprimé",
+     "level": "normal",
+     "conversation": "c18_armel",
+     "deletesMessage": "m18_courant"
+    },
+    {
+     "id": "lv18_6",
      "afterSeconds": 375,
      "kind": "message",
      "app": "messages",
@@ -1083,12 +1106,12 @@
      "level": "urgent",
      "conversation": "c18_armel",
      "message": {
-      "id": "m_lv18_5",
+      "id": "m_lv18_6",
       "from": "armel18",
       "at": "2027-04-18 09:36",
       "text": "Je suis à côté de lui. Il a bougé les doigts. Il a dit « Mongolie ». C'était la Mongolie."
      },
-     "opens": "message:m_lv18_5"
+     "opens": "message:m_lv18_6"
     }
    ]
   }
@@ -1266,8 +1289,6 @@
     "s_armel"
    ],
    "refs": [
-    "photo:p18_garde",
-    "photoInfo:p18_garde",
     "message:m18_garde"
    ],
    "meaning": "Son nom est au planning de nuit.",
@@ -1848,12 +1869,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_018_ok",
    "text": "C'est Lacaze. Le petit est réveillé. Il a demandé combien de gens regardaient. J'ai dit : moi. Il a eu l'air content."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 7,
    "audio": "end_018_ko",
    "text": "C'est Lacaze. Ce n'est pas la bonne personne. Reprenez les secondes. Quelqu'un a réagi avant tout le monde."
   }

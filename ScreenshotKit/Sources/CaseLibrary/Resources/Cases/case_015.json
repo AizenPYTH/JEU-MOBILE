@@ -24,7 +24,7 @@
  ],
  "objective": "Découvrir qui a pris Baron.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 14,
   "audio": "brief_015_lacaze",
   "text": "Lacaze. Ne riez pas. C'est un pigeon. Il vaut plus cher que ma maison, et son maître a dormi dans l'herbe. J'ai appris une chose ce matin : ces bêtes rentrent toujours chez elles. Toujours. Pensez-y."
  },
@@ -2168,7 +2168,7 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_015_ok",
    "text": "C'est Lacaze. Le pigeon est rentré avant nous. Avant la voiture de police, je précise. J'ai été battu par un oiseau."
   },

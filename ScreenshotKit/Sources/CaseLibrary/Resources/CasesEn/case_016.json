@@ -24,7 +24,7 @@
  ],
  "objective": "Find out who was driving Mireille's car.",
  "briefing": {
-  "seconds": 16,
+  "seconds": 15,
   "audio": "brief_016_lacaze",
   "text": "Lacaze, calling from Montreal. Minus twenty-two. My mustache froze, and I don't have a mustache. Everyone's looking at the owner. I looked at the seat. A car remembers who sits in it."
  },
@@ -624,7 +624,7 @@
        "at": "2027-01-16 14:20",
        "text": "Mrs. Cloutier, this is Théo's daughter. They're telling me it was you. Dad talks about you every night. He says you salt his front steps yourself. I don't understand. Explain it to me. Please, explain it to me.",
        "voice": {
-        "seconds": 10,
+        "seconds": 16,
         "audio": "vm_016_odile",
         "tone": "elle essaie d'être en colère"
        },
@@ -2111,12 +2111,12 @@
    }
   ],
   "lacazeSolved": {
-   "seconds": 9,
+   "seconds": 10,
    "audio": "end_016_ok",
    "text": "It's Lacaze. Théodore is on his feet. He tried to help the nurses cross the hallway. I'm coming home. I bought a wool hat. A green one."
   },
   "lacazeFailed": {
-   "seconds": 9,
+   "seconds": 8,
    "audio": "end_016_ko",
    "text": "It's Lacaze. We don't have the right person. But the car knows who sat in it. Read the seat again."
   }
