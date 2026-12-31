@@ -178,12 +178,12 @@ struct CaptionedPrint: View {
     var body: some View {
         VStack(spacing: 2) {
             PortraitOrInitials(image: image, initials: initials, width: width, height: height)
-            Text(caption)
+            // The handwriting leans past its last letter: a space after it, or it is cut there.
+            Text(verbatim: caption + "\u{00A0}")
                 .font(Trace.Fonts.handSmall)
                 .foregroundStyle(Trace.Colors.pen)
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                // The handwriting leans past its last letter.
+                .minimumScaleFactor(0.55)
                 .padding(.horizontal, 3)
                 .frame(width: width)
         }
@@ -988,7 +988,8 @@ struct FolderStub: View {
                         .multilineTextAlignment(.leading)
                         .lineLimit(typeSize.isAccessibilitySize ? 4 : 3)
                         .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 8)
+                        // All the width the state leaves: a long title breaks between its words.
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     if lockedMessage != nil {
                         Image(systemName: "lock")
                             .font(.system(size: 12, weight: .semibold))
@@ -998,6 +999,7 @@ struct FolderStub: View {
                             .font(Trace.Fonts.caption)
                             .foregroundStyle(Trace.Colors.ink)
                             .lineLimit(1)
+                            .fixedSize()
                         Image(systemName: "chevron.right")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(Trace.Colors.inkMid)
