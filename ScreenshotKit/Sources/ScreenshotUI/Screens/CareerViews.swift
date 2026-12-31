@@ -24,43 +24,34 @@ struct ProgressLine: View {
     }
 }
 
-/// The Bureau's strip: the rank and the way to the next one, then three figures. Touched: the file.
+/// The Bureau's strip: the rank, three figures, the way to the next rank. Touched: the investigator's file.
 struct DutyStrip: View {
     let career: Career
     let feminine: Bool
     let distinctions: Int
     let onOpen: () -> Void
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let solved = career.solved(.investigation)
         Button(action: onOpen) {
-            VStack(alignment: .leading, spacing: 12) {
-                VStack(alignment: .leading, spacing: 7) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(career.rank.title(feminine: feminine)).fieldLabel(Trace.Colors.kraft)
-                        Spacer(minLength: 8)
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Trace.Colors.ivory2)
-                            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 8) {
+                // One row wherever it fits: the case of the day stays in sight on the Bureau.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { rankName; Spacer(minLength: 8); figures(solved); chevron }
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) { rankName; Spacer(minLength: 8); chevron }
+                        HStack(spacing: 16) { figures(solved) }
                     }
-                    ProgressLine(value: career.rank.progress(solved: solved), color: Trace.Colors.kraft)
-                    Text(RankText.next(career.rank, solved: solved, feminine: feminine))
-                        .font(Trace.Fonts.caption)
-                        .foregroundStyle(Trace.Colors.ivoryMid)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
-                let layout = typeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
-                layout {
-                    figure("\(solved)/\(career.totals[.investigation] ?? 0)", L10n.t("duty.cases"), symbol: "folder.fill")
-                    figure("\(career.streak)", L10n.t("duty.streak"), symbol: "flame.fill")
-                    figure("\(distinctions)/\(Distinction.allCases.count)", L10n.t("duty.distinctions"), symbol: "rosette")
-                }
+                ProgressLine(value: career.rank.progress(solved: solved), color: Trace.Colors.kraft)
+                Text(RankText.next(career.rank, solved: solved, feminine: feminine))
+                    .font(Trace.Fonts.caption)
+                    .foregroundStyle(Trace.Colors.ivoryMid)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(14)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .benCard()
             .contentShape(Rectangle())
@@ -71,17 +62,31 @@ struct DutyStrip: View {
         .accessibilityIdentifier("home.duty")
     }
 
+    private var rankName: some View {
+        Text(career.rank.title(feminine: feminine)).fieldLabel(Trace.Colors.kraft)
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Trace.Colors.ivory2)
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func figures(_ solved: Int) -> some View {
+        figure("\(solved)/\(career.totals[.investigation] ?? 0)", L10n.t("duty.cases"), symbol: "folder.fill")
+        figure("\(career.streak)", L10n.t("duty.streak"), symbol: "flame.fill")
+        figure("\(distinctions)/\(Distinction.allCases.count)", L10n.t("duty.distinctions"), symbol: "rosette")
+    }
+
     private func figure(_ value: String, _ label: String, symbol: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 5) {
-                Image(systemName: symbol).font(.system(size: 12, weight: .semibold)).foregroundStyle(Trace.Colors.kraft).accessibilityHidden(true)
-                Text(verbatim: value).font(Trace.Fonts.dataLarge).foregroundStyle(Trace.Colors.ivory)
-                    .lineLimit(1).minimumScaleFactor(0.7)
-            }
-            Text(label).font(Trace.Fonts.caption).foregroundStyle(Trace.Colors.ivory2)
-                .lineLimit(2).multilineTextAlignment(.leading).minimumScaleFactor(0.85)
+        HStack(spacing: 5) {
+            Image(systemName: symbol).font(.system(size: 12, weight: .semibold)).foregroundStyle(Trace.Colors.kraft)
+            Text(verbatim: value).font(Trace.Fonts.data).foregroundStyle(Trace.Colors.ivory).lineLimit(1).fixedSize()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(value) \(label)"))
     }
 }
 

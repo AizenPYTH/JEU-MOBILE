@@ -413,12 +413,14 @@ struct BureauView: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage(Preferences.reduceMotionKey) private var appReduceMotion = false
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private var still: Bool { systemReduceMotion || appReduceMotion }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 18) {
                     header
                     if let update { UpdateSlip(version: update) }
                     if earned.rank != nil || !earned.distinctions.isEmpty {
@@ -466,7 +468,7 @@ struct BureauView: View {
 
     /// The logo mention + the 36 pt avatar (→ profile), then the greeting and its line.
     private var header: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center, spacing: 12) {
                 LogoText()
                 Spacer(minLength: 8)
@@ -486,7 +488,9 @@ struct BureauView: View {
                 Text(greeting)
                     .font(Trace.Fonts.deskGreeting)
                     .foregroundStyle(Trace.Colors.ivory)
-                    .fixedSize(horizontal: false, vertical: true)
+                    // « Bonjour, Commandante Morel » on one line: the folder's button stays in sight.
+                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                    .minimumScaleFactor(0.65)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("home.title")
                 Text(deskLine)
@@ -716,7 +720,7 @@ struct CaseFolder: View {
     var onStampLanded: () -> Void = {}
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private static let minHeight: CGFloat = 420
+    private static let minHeight: CGFloat = 380
     private static let resolvedAsset = "stamp_resolu_rouge_marque"
     private static let confidentialAsset = "stamp_confidentiel_rouge_marque"
 
@@ -749,8 +753,8 @@ struct CaseFolder: View {
                     .padding(.top, 4)
             }
             evidence(facts)
-                .padding(.top, 24)
-            Spacer(minLength: 24)
+                .padding(.top, 16)
+            Spacer(minLength: 20)
             actions
         }
         .frame(minHeight: Self.minHeight - 40, alignment: .top)

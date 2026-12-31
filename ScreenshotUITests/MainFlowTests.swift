@@ -380,7 +380,8 @@ final class MainFlowTests: XCTestCase {
             if let shot { snap(shot) }
             tap(row, "dossier \(id)", expecting: start)
         } else if element("home.start").waitForExistence(timeout: 3) {
-            // The featured case card of the Bureau (the next case to open).
+            // The featured case card of the Bureau (the next case to open). XCUITest finds it touchable under the tab bar too.
+            for _ in 0..<4 where element("home.start").frame.maxY > app.frame.height * 0.88 { app.swipeUp(velocity: .slow) }
             tap(element("home.start"), "Ouvrir le dossier", expecting: start)
         } else {
             // A case just classified stays on the Bureau's card (« ✓ Résolue »): its file is in the Archives.
@@ -715,7 +716,7 @@ final class MainFlowTests: XCTestCase {
     // MARK: - The last investigation solved: thanks, share, review
 
     func testThanksAfterTheLastInvestigation() {
-        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009,case_010,case_011,case_012,case_013,case_014"]
+        app.launchArguments += ["-UITestSolved", "case_002,case_003,case_004,case_005,case_006,case_007,case_008,case_009,case_010,case_011,case_012,case_013,case_014,case_015,case_016,case_017,case_018,case_019,case_020,case_021,case_022,case_023,case_024"]
         startCase()
         concludeFromCarnet()
         choose(element("accuse.suspect.s_emma"))
@@ -1265,7 +1266,7 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(element("map.pin.pl_quai9").exists, "Le trajet passe par le Quai 9 : il apparaît sur la carte")
     }
 
-    // MARK: - Cases #002–#014: the opening (lock screen) and each case's own phone
+    // MARK: - Cases #002–#024: the opening (lock screen) and each case's own phone
 
     /// A conversation that only exists in that case's phone, and the case's title.
     private let newCases: [(id: String, title: String, conversation: String)] = [
@@ -1282,12 +1283,29 @@ final class MainFlowTests: XCTestCase {
         ("case_012", "MODE TEMPÊTE", "c12_aita"),
         ("case_013", "QUATRE HORIZONTAL", "c13_eugenie"),
         ("case_014", "CHERS VOISINS", "c14_immeuble"),
+        ("case_015", "RETOUR AU NID", "c15_oceane"),
+        ("case_016", "LA CLÉ N° 2", "c16_zach"),
+        ("case_017", "LA FEMME COUPÉE EN DEUX", "c17_theatre"),
+        ("case_018", "EN LÉGER DIFFÉRÉ", "c18_papa"),
+        ("case_019", "TRENTE-HUIT MÈTRES", "c19_agnes"),
+        ("case_020", "LA VIRGULE", "c20_zelie"),
+        ("case_021", "L'OMBRE DES FEUILLES", "c21_perrine"),
+        ("case_022", "RUE DES LILAS", "c22_nina"),
+        ("case_023", "NEUF HEURES, DEUX FOIS", "c23_jocelyne"),
+        ("case_024", "LE DOSSIER BLEU", "c24_suzanne"),
     ]
 
-    func testEveryNewCaseOpensItsOwnPhone() {
+    // Five parts: one Mac opens a case in about a minute.
+    func testCases002To006OpenTheirOwnPhone() { openPhones(0..<5) }
+    func testCases007To011OpenTheirOwnPhone() { openPhones(5..<10) }
+    func testCases012To016OpenTheirOwnPhone() { openPhones(10..<15) }
+    func testCases017To020OpenTheirOwnPhone() { openPhones(15..<19) }
+    func testCases021To024OpenTheirOwnPhone() { openPhones(19..<23) }
+
+    private func openPhones(_ range: Range<Int>) {
         app.launch()
         bureau(20, "Bureau")
-        for (n, item) in newCases.enumerated() {
+        for (n, item) in newCases[range].enumerated() {
             openCaseFile(item.id)
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ==[cd] %@", item.title)).firstMatch.exists, "Dossier de \(item.id)")
             sleep(1)

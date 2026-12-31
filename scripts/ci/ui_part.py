@@ -7,7 +7,9 @@ import sys
 PARTS = 4
 # Seconds seen on GitHub's Macs, to share the work evenly; a test that is not listed counts for 120.
 SECONDS = {
-    "testEveryNewCaseOpensItsOwnPhone": 900, "testMainPathSolvedEarly": 317, "testChallengeLevelsAndReplay": 292,
+    "testCases002To006OpenTheirOwnPhone": 400, "testCases007To011OpenTheirOwnPhone": 400, "testCases012To016OpenTheirOwnPhone": 400,
+    "testCases017To020OpenTheirOwnPhone": 330, "testCases021To024OpenTheirOwnPhone": 330,
+    "testMainPathSolvedEarly": 317, "testChallengeLevelsAndReplay": 292,
     "testStoryFirstChapter": 279, "testTimeUpWrongConclusionThenRetry": 279, "testFirstLaunchToTheBureau": 260,
     "testConfrontation": 223, "testCalmInvestigationThenShare": 222, "testLivingPhone": 216,
     "testResumeAfterQuittingTheApp": 178, "testEnglish": 156,
