@@ -227,7 +227,7 @@ def set_version(app: str) -> None:
 
 
 def create(app: str) -> None:
-    """Opens this branch's version on the listing: Apple copies the pages of the one on sale."""
+    """Opens this branch's version on the listing: Apple copies the pages of the one on sale. Never released by itself."""
     mine = branch_version()
     found = call("GET", f"v1/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=10")
     if "error" in found:
@@ -238,7 +238,7 @@ def create(app: str) -> None:
         print("Already there:", mine)
         return
     made = call("POST", "v1/appStoreVersions", {"data": {"type": "appStoreVersions",
-                "attributes": {"platform": "IOS", "versionString": mine, "releaseType": "AFTER_APPROVAL"},
+                "attributes": {"platform": "IOS", "versionString": mine, "releaseType": "MANUAL"},
                 "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})
     if "error" in made:
         asc.fail(made["error"])

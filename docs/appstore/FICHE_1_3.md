@@ -1,7 +1,9 @@
 # Textes de la fiche, français et anglais (écrits pour la 1.3, tenus à jour)
 
+**2.0.0** (accord du porteur de projet, 31 décembre 2026 : « CONCLUDE 2.0 ») : 10 enquêtes (#015 à #024), le mode Disparus, 7 alibis, 60 affaires du jour, la progression, le Bureau. Sortie **manuelle** : après l'accord d'Apple, c'est le porteur de projet qui appuie sur « Publier ». Les textes ci-dessous sont ceux de la 2.0.
+
 **1.4.0** (accord du porteur de projet, 28 décembre 2026) : cinq enquêtes, #010 à #014, le bouton « Mise à jour disponible » et la page « Quoi de neuf ».
-Build : 1.4.0 (48.1), envoyé à la validation le 28/12/2026, sortie automatique. Elle prend la place de la 1.3.1, retirée de la validation le même jour avant l'examen d'Apple. Les textes ci-dessous sont ceux de la 1.4.
+Build : 1.4.0 (48.1), envoyé à la validation le 28/12/2026, sortie automatique. Elle prend la place de la 1.3.1, retirée de la validation le même jour avant l'examen d'Apple.
 
 **La 1.3 remplace la 1.2 à la validation d'Apple** (décision du porteur de projet, 27 décembre 2026 : la 1.2, encore en attente, est retirée). Les joueurs
 passent donc de la 1.1 à la 1.3 : les nouveautés des deux versions sont annoncées ensemble, dont l'anglais. Build : 1.3.0 (46.1), envoyé à la validation le 27/12/2026, sortie automatique. En ligne depuis le 27/12/2026 (vers 18 h).
@@ -22,29 +24,41 @@ Relevé du 27/12/2026 (recherche publique d'Apple, France, version 1.1.0, 0 note
 ## Nouveautés (français)
 
 ```
-CINQ NOUVELLES ENQUÊTES, avec leurs photos et leurs voix :
+LA PLUS GRANDE MISE À JOUR DU JEU.
 
-• C'EST MOI, MAMIE. Un petit-fils appelle au secours. C'est bien sa voix. Il n'a jamais dit ça.
-• LE PLAN DE TABLE. Un mariage, neuf petits verres, et quelqu'un à la mauvaise place.
-• MODE TEMPÊTE. Un refuge, une seule prise, et une lampe éteinte au pire moment.
-• QUATRE HORIZONTAL. Un auteur de mots croisés disparaît. Relisez ses grilles.
-• CHERS VOISINS. Un immeuble, des lettres anonymes, et une lettre de trop.
+DISPARUS, UN NOUVEAU MODE
+Une personne n'est pas rentrée. Un plan, des lieux, et quelques relevés à choisir : où envoyer l'équipe ? 24 avis de recherche, et l'Alerte express, qui ne s'arrête jamais.
 
-Et aussi : le Bureau vous prévient quand une mise à jour est disponible.
+10 NOUVELLES ENQUÊTES (il y en a 24)
+Un pigeon voyageur volé deux fois. Une péniche de 38 mètres qui disparaît. Une femme coupée en deux qui ne revient pas. Un direct regardé par onze mille témoins. Et la dernière : cette fois, le téléphone à fouiller, c'est celui de Lacaze.
+
+ET AUSSI
+• 7 nouveaux alibis, de plus en plus serrés
+• 60 affaires du jour de plus
+• Des rangs, 24 distinctions, trois objectifs par semaine et toutes vos statistiques
+• Un Bureau plus clair, et des rappels que vous choisissez un par un
+
+Vos affaires passées, vos séries et votre histoire sont gardées.
 ```
 
 ## What's New (English)
 
 ```
-FIVE NEW CASES, with their photos and voices:
+THE BIGGEST UPDATE SO FAR.
 
-• IT'S ME, GRANDMA. A grandson calls for help. It really is his voice. He never said that.
-• THE SEATING PLAN. A wedding, nine little glasses, and someone in the wrong seat.
-• STORM MODE. A mountain refuge, a single outlet, and a lamp that goes out at the worst moment.
-• FOUR ACROSS. A crossword setter vanishes. Reread his grids.
-• DEAR NEIGHBORS. One building, anonymous letters, and one letter too many.
+MISSING, A NEW MODE
+Someone never came home. A map, a few places, and records to choose from: where do you send the team? 24 missing-person notices, plus Express Alert, which never ends.
 
-Also: the Bureau tells you when an update is available.
+10 NEW CASES (24 in all)
+A homing pigeon stolen twice. A whole barge that vanishes. A woman sawn in half who doesn't come back. A livestream watched by eleven thousand witnesses. And the last one: this time, the phone you search belongs to Lacaze.
+
+ALSO
+• 7 new alibis, tighter and tighter
+• 60 more daily cases
+• Ranks, 24 distinctions, three objectives a week and all your statistics
+• A clearer Bureau, and reminders you choose one by one
+
+Your past cases, your streaks and your story are kept.
 ```
 
 ## English page
@@ -59,13 +73,13 @@ Also: the Bureau tells you when an update is available.
 ## Keywords (100)
 
 ```
-mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,thriller,case,noir,messages,whodunit
+mystery,crime,clues,suspect,alibi,investigation,puzzle,riddle,case,noir,whodunit,missing,offline
 ```
 
 ## Promotional text (170)
 
 ```
-Search a phone, face your suspect. 14 cases, 3 alibis, a Story mode and a one-minute case every day. No ads, no in-app purchases, no account.
+Search a phone, face your suspect. 24 cases, 10 alibis, 24 missing people to find and a puzzle every day. No ads, no in-app purchases, no account.
 ```
 
 ## Description
@@ -83,10 +97,12 @@ THE GAME NEVER CONCLUDES FOR YOU
 File what looks important, link the evidence to the suspects, then conclude. If you're wrong, the report tells you what you got right and what you missed. The solution is only shown if you ask for it.
 
 IN THE GAME
-• 14 cases, from very accessible to demanding, with three time levels
+• 24 cases, from very accessible to demanding, with three time levels
 • THE CONFRONTATION: face to face with your suspect, with the evidence you found
 • THE CASE OF THE DAY: a one-minute puzzle, the same for everyone
-• 3 ALIBI checks: one person, one statement, true or false?
+• MISSING: a map, records to choose from, someone to find. 24 notices, and an alert that never ends
+• 10 ALIBI checks: one person, one statement, true or false?
+• Ranks, distinctions and three objectives every week
 • A STORY mode in 2 chapters
 • Someone close to the victim who writes to you during the investigation
 • A CALM mode with no timer, to play at your own pace
