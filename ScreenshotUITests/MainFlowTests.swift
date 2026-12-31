@@ -568,6 +568,7 @@ final class MainFlowTests: XCTestCase {
     }
 
     /// A new player's first case solved: « Qui enquête ? », the assignment, the Bureau, then Apple's request.
+    /// Whatever its mark: the first case solved is a good moment.
     func testReviewAfterTheFirstCaseSolved() {
         app.launchArguments = baseArguments + ["-UITestFirstLaunch", "show", "-UITestReview", "YES"]
         app.launch()
