@@ -804,7 +804,7 @@ struct CaseFolder: View {
     private func subjectPrint(_ facts: DossierFacts) -> some View {
         let contact = facts.subjectContact()
         let name = contact?.name ?? facts.subject
-        return CaptionedPrint(image: ArtLibrary.portrait(case: file.number, contact: contact),
+        return CaptionedPrint(image: ArtLibrary.portrait(case: file.number, contact: contact) ?? ArtLibrary.subject(case: file.number),
                               initials: IDPhoto.initials(of: name),
                               caption: name,
                               accessibility: "\(facts.subjectLabel.capitalizedFirst), \(name)",

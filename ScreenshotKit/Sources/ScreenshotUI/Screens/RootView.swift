@@ -190,11 +190,13 @@ struct GameRoot: View {
             }
         }
         .task {
-            showNewsIfDue()
+            await showNewsIfDue()
             await StoreVersion.shared.refresh()
         }
         .sheet(isPresented: $showsNews) {
             WhatsNewView(cases: mainCases, onClose: { showsNews = false })
+                // Noted once the page is really there: a page iOS did not show comes back at the next launch.
+                .onAppear { UserDefaults.standard.set(StoreVersion.installed, forKey: Preferences.newsSeenKey) }
                 .presentationDetents([.large])
                 .presentationCornerRadius(Trace.Radius.sheet)
                 .presentationBackground(Trace.Colors.paper)
@@ -259,15 +261,21 @@ struct GameRoot: View {
         }
     }
 
-    /// Once after an update, on the Bureau, for someone who already played. The version is noted either way.
-    private func showNewsIfDue() {
+    /// Once after an update, on the Bureau, for someone who already played.
+    private func showNewsIfDue() async {
         guard loadError == nil, case .home = stage, UITestHooks.showsNews else { return }
         let defaults = UserDefaults.standard
         let due = WhatsNew.isDue(installed: StoreVersion.installed, news: News.version,
                                  lastSeen: defaults.string(forKey: Preferences.newsSeenKey),
                                  returning: assigned || !attempts.isEmpty || savedGame != nil)
-        defaults.set(StoreVersion.installed, forKey: Preferences.newsSeenKey)
-        showsNews = due
+        guard due else {
+            defaults.set(StoreVersion.installed, forKey: Preferences.newsSeenKey)
+            return
+        }
+        // The Bureau first, settled in its window: a page asked for during the launch can be dropped by iOS.
+        try? await Task.sleep(for: .milliseconds(600))
+        guard !Task.isCancelled, case .home = stage, offer == nil, replaceAsk == nil else { return }
+        showsNews = true
     }
 
     private func refreshDaily() {

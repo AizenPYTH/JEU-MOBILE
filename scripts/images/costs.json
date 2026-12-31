@@ -1,6 +1,6 @@
 {
   "budget_usd": 20,
-  "total_usd": 6.07916,
+  "total_usd": 6.10328,
   "calls": [
     {
       "case": "test",
@@ -3880,6 +3880,24 @@
       "output_tokens": 378,
       "input_tokens": 133,
       "usd": 0.0124
+    },
+    {
+      "case": "subject",
+      "id": "004",
+      "take": 1,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 82,
+      "usd": 0.012
+    },
+    {
+      "case": "subject",
+      "id": "004",
+      "take": 2,
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "output_tokens": 378,
+      "input_tokens": 97,
+      "usd": 0.01212
     }
   ]
 }

@@ -35,6 +35,11 @@ enum ArtLibrary {
         return image(portraitName(case: number, contact: contact.id))
     }
 
+    /// What the case is about when it is not a person (the stolen necklace of #004).
+    static func subject(case number: Int) -> UIImage? {
+        image("subject_\(dossierNumber(number))")
+    }
+
     /// The phone avatar of a contact, if delivered.
     static func avatar(case number: Int?, contact: Contact?) -> UIImage? {
         guard let number, let contact else { return nil }

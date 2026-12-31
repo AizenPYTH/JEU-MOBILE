@@ -44,7 +44,8 @@
       "alibi_009": "This picture comes from the phone of a man of 44 in Saint-Malo, Brittany, September.",
       "alibi_010": "This picture comes from the phone of a mail carrier of 36 in Dijon."
     },
-    "style_search": "An ordinary, unretouched phone photo of a fictional person, the everyday family picture printed on a missing-person notice: fully dressed, head and shoulders, the whole head in the frame, calm daylight, France. Real skin and small asymmetries, no beauty retouching, no studio look, no colour grading."
+    "style_search": "An ordinary, unretouched phone photo of a fictional person, the everyday family picture printed on a missing-person notice: fully dressed, head and shoulders, the whole head in the frame, calm daylight, France. Real skin and small asymmetries, no beauty retouching, no studio look, no colour grading.",
+    "style_subject": "A plain catalogue photo printed for a police file: one object alone, soft even light, dark grey velvet background, nothing written."
   },
   "images": [
     {
@@ -4298,6 +4299,15 @@
       "format": "id",
       "prompt": "A photo taken in France in 1998 on colour film, slightly faded: a boy of 9 with a blond bowl haircut, missing tooth, laughing, striped T-shirt. In a sunny field.",
       "take": 1
+    },
+    {
+      "case": "subject",
+      "number": "004",
+      "id": "004",
+      "kind": "subject",
+      "format": "id",
+      "prompt": "A close-up of a graduated natural pearl necklace from 1928, coiled twice on itself in an open old dark blue velvet jewel box, cropped by the edges of the picture so that the pearls cannot be counted, no clasp visible.",
+      "take": 2
     }
   ]
 }

@@ -151,6 +151,8 @@ jobs:
                       f = a["exportedFileName"]
                       if f.endswith(".png"):
                           shutil.copy(os.path.join(src, f), os.path.join(out, f"{prefix}--{name}.png"))
+                      elif name.startswith("UI Snapshot"):  # the screen at the moment of the failure
+                          os.system(f'sips -s format png "{src}/{f}" --out "{out}/{prefix}--ECHEC-{f[:4]}.png" > /dev/null 2>&1')
           PY
           grep -E "Test Case .*(passed|failed)|error:|Missing:|XCTAssert|crash|Crash|Executed" "$RUNNER_TEMP/uitests.log" > "$OUT/results.txt" || true
           # What the test was doing just before each failure.
@@ -282,6 +284,9 @@ jobs:
                   if a["exportedFileName"].endswith(".png"):
                       name = a.get("suggestedHumanReadableName", "").split("_0_")[0]
                       shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(out, f"{prefix}--{name}.png"))
+                  elif a.get("suggestedHumanReadableName", "").startswith("UI Snapshot"):
+                      f = a["exportedFileName"]
+                      os.system(f'sips -s format png "{src}/{f}" --out "{out}/{prefix}--ECHEC-{f[:4]}.png" > /dev/null 2>&1')
           PY
           grep -E "Test Case .*(passed|failed)|error:|Missing:|Hors" "$RUNNER_TEMP/tour.log" > "$OUT/results.txt" || true
           tail -30 "$RUNNER_TEMP/tour.log"

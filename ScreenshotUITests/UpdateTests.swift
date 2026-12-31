@@ -63,7 +63,8 @@ final class UpdateTests: XCTestCase {
         app.launch()
         see("mode.investigations", 25)
         tap("mode.investigations")
-        tap("case.case_004")
+        // The next one to solve is the folder on the desk, not a row of the list.
+        tap("home.start")
         tap("intro.start")
         see("phone.timer", 20)
         sleep(6)

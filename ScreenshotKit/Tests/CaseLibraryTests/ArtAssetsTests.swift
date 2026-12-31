@@ -107,6 +107,10 @@ struct ArtAssetsTests {
                 #expect(searches.contains { set.name == "search_\($0.id)" }, "\(set.name): no such search")
                 continue
             }
+            if set.group == "Subjects" {
+                #expect(cases.contains { set.name == "subject_" + String(format: "%03d", $0.number) }, "\(set.name): no such case")
+                continue
+            }
             let parts = set.name.split(separator: "_", maxSplits: 2).map(String.init)
             let groups = ["portrait": "Portraits", "avatar": "Avatars", "photo": "Photos"]
             try #require(parts.count == 3 && groups[parts[0]] != nil, "Unexpected asset name \(set.name)")

@@ -151,6 +151,8 @@ def install(entries):
             total += imageset("Photos", f"photo_{number}_{entry['id']}", image, 74)
         elif entry["case"] == "search":
             total += imageset("Search", f"search_{entry['id']}", image.resize((400, 500), Image.LANCZOS), 78)
+        elif entry["case"] == "subject":  # what the case is about, when it is not a person
+            total += imageset("Subjects", f"subject_{entry['id']}", image.resize((480, 600), Image.LANCZOS), 80)
         elif entry["case"] == "players":
             total += imageset("Players", entry["id"], image.resize((480, 600), Image.LANCZOS), 82)
         else:
@@ -172,7 +174,7 @@ def main():
     settings = data["settings"]
     entries = [e for e in data["images"] if (not args.case or e["case"] == args.case) and (not args.only or e["id"] in args.only)]
     cases = HERE.parents[1] / "ScreenshotKit/Sources/CaseLibrary/Resources/Cases"
-    photos = {(c, p["id"]): p for c in {e["case"] for e in entries} - {"players", "search"} for d in load(cases / f"{c}.json")["devices"] for p in d["photos"]}
+    photos = {(c, p["id"]): p for c in {e["case"] for e in entries} - {"players", "search", "subject"} for d in load(cases / f"{c}.json")["devices"] for p in d["photos"]}
     for entry in entries:
         entry["source"] = photos.get((entry["case"], entry["id"]), {}).get("source", "camera")
     OUT.mkdir(exist_ok=True)
