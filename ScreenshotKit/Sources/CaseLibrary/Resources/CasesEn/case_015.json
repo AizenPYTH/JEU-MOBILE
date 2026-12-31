@@ -1086,6 +1086,87 @@
      "device": "Senior Clap 3"
     },
     {
+     "id": "p15_e1",
+     "takenAt": "2027-05-08 19:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The list of residents, in marker.",
+     "details": "Three names are crossed out, with a small cross and a date.",
+     "style": "document",
+     "lines": [
+      "Spud",
+      "Madame",
+      "The Notary",
+      "Shortbread",
+      "Didier (he sulks)"
+     ],
+     "place": "Marcel's pigeon loft",
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_e2",
+     "takenAt": "2027-05-23 08:10",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the weather in Limoges.",
+     "details": "Marcel printed it, then photographed it, then took a screenshot.",
+     "style": "screenshot",
+     "lines": [
+      "LIMOGES",
+      "West wind 8 km/h",
+      "Feels like, for a pigeon: \"good\" (added in pen)"
+     ],
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_e3",
+     "takenAt": "2027-06-02 14:20",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A prescription.",
+     "details": "Marcel has replied in the margin.",
+     "style": "document",
+     "lines": [
+      "Rest",
+      "No ladders",
+      "\"And who's going to feed them, you?\""
+     ],
+     "place": "Sainte-Aline Clinic",
+     "device": "Senior Clap 3"
+    },
+    {
+     "id": "p15_e4",
+     "takenAt": "2027-05-30 11:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "The club rules, article 7.",
+     "details": "Someone has drawn a pigeon with a microphone.",
+     "from": "club15",
+     "receivedAt": "2027-05-30 11:25",
+     "style": "document",
+     "lines": [
+      "Article 7",
+      "No singing after dessert",
+      "(especially Roger)"
+     ],
+     "place": "The Meuse Wing hall",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p15_e5",
+     "takenAt": "2027-06-08 18:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A hardware store receipt.",
+     "details": "The saleswoman added a heart.",
+     "style": "document",
+     "lines": [
+      "Blue string 50 m — 3.20",
+      "Ladder rung — \"too expensive\""
+     ],
+     "device": "Senior Clap 3"
+    },
+    {
      "id": "p15_appart",
      "takenAt": "2027-06-01 20:05",
      "source": "received",
@@ -1291,11 +1372,11 @@
      "afterSeconds": 185,
      "kind": "typing",
      "app": "messages",
-     "title": "Hugues Materne",
+     "title": "Roger Piette",
      "body": "",
      "level": "normal",
-     "conversation": "c15_hugues",
-     "from": "hugues15",
+     "conversation": "c15_roger",
+     "from": "roger15",
      "lastsSeconds": 8
     },
     {
@@ -1516,9 +1597,7 @@
     "s_didier"
    ],
    "refs": [
-    "message:m15_cage",
-    "photo:p15_appart",
-    "photoInfo:p15_appart"
+    "message:m15_cage"
    ],
    "meaning": "The words of a son who's afraid of a ladder. He was right to be.",
    "anyOf": true
@@ -1531,9 +1610,7 @@
     "s_roger"
    ],
    "refs": [
-    "message:m15_aurai",
-    "photo:p15_palmares",
-    "photoInfo:p15_palmares"
+    "message:m15_aurai"
    ],
    "meaning": "He meant beating him. He's been saying it for eleven years.",
    "anyOf": true

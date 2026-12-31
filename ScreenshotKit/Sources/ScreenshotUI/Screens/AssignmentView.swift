@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import CaseEngine
 import UIKit
 
 /// Official assignment to the BEN, once, after case #001 (V4 « Dossier lisible »): an official

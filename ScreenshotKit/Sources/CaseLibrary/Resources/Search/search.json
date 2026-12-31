@@ -1560,7 +1560,7 @@
      "id": "aub",
      "kind": "ticket",
      "source": "Auberge, addition du soir",
-     "text": "Douze couverts, tous des habitués.",
+     "text": "Douze couverts, tous des réguliers.",
      "rulesOut": [
       "auberge"
      ],

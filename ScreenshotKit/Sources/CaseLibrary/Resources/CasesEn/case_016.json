@@ -1,0 +1,2124 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "HIT AND RUN",
+  "city": "Montreal",
+  "place": "Rue Fabre, in the snow",
+  "subject": "Mireille Cloutier",
+  "subjectLabel": "ACCUSED",
+  "subjectAge": 58,
+  "subjectContact": "me",
+  "lastContact": "2027-01-16 08:40",
+  "latitude": 45.533,
+  "longitude": -73.579
+ },
+ "schemaVersion": 1,
+ "id": "case_016",
+ "number": 16,
+ "title": "KEY NUMBER TWO",
+ "tagline": "It's her car. She wasn't the one driving.",
+ "synopsis": [
+  "Friday, January 15, 19:52, rue Fabre. It's snowing. A gray car hits Théodore Lapointe, 64, the neighborhood crossing guard. It slows down. Then it drives off.",
+  "A piece of side mirror is left in the snow. It comes from the car of Mireille Cloutier, a school principal. She says she was in bed with a migraine. Nobody believes her.",
+  "Théodore is still unconscious in the hospital. Mireille handed over her phone. On it, there's an app that talks to her car."
+ ],
+ "objective": "Find out who was driving Mireille's car.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_016_lacaze",
+  "text": "Lacaze, calling from Montreal. Minus twenty-two. My mustache froze, and I don't have a mustache. Everyone's looking at the owner. I looked at the seat. A car remembers who sits in it."
+ },
+ "opening": {
+  "message": "m16_zach_app"
+ },
+ "relative": {
+  "name": "Odile Lapointe",
+  "relation": "Théodore's daughter",
+  "contact": "odile16",
+  "afterSeconds": 45,
+  "intro": "Odile Lapointe. For twenty years my father has stopped cars with his hand. Only one didn't stop. I'm not looking for someone to hate. I just need it to make sense.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "They told me \"it was the principal.\" She salts our steps. Was it her?",
+    "accepts": [
+     "track:t16_me",
+     "message:m16_siege",
+     "message:m16_l1",
+     "message:m16_l2",
+     "message:m16_migraine",
+     "mail:e16_auto"
+    ],
+    "reaction": "Her car was at the arena. She was in bed. I owe her an apology.",
+    "otherwise": "Where was the car that night? And where was she?"
+   },
+   {
+    "id": "rq2",
+    "text": "There's a father who had it in for Dad. Something about speeding.",
+    "accepts": [
+     "message:m16_frapper",
+     "photo:p16_radio",
+     "photo:p16_radio",
+     "photoInfo:p16_radio",
+     "message:m16_banc",
+     "photo:p16_banc",
+     "photoInfo:p16_banc",
+     "photo:p16_feuille",
+     "photoInfo:p16_feuille"
+    ],
+    "reaction": "He was crying behind his bench, in front of three hundred people. OK. Not him.",
+    "otherwise": "The man who was doing 38. Where was he at 19:52?"
+   },
+   {
+    "id": "rq3",
+    "text": "And that bumper fixed on the sly? Someone mentioned a post.",
+    "accepts": [
+     "message:m16_pris",
+     "message:m16_cacher",
+     "photo:p16_poteau",
+     "photoInfo:p16_poteau",
+     "photo:p16_pare",
+     "photoInfo:p16_pare",
+     "message:m16_glace",
+     "photo:p16_glace",
+     "photoInfo:p16_glace",
+     "track:t16_zach"
+    ],
+    "reaction": "A post, a pie. You're almost making me laugh.",
+    "otherwise": "The bumper. In December. Somebody hid it from somebody."
+   },
+   {
+    "id": "rq4",
+    "text": "The car was coming from the pharmacy. Who buys pills in the middle of a storm?",
+    "accepts": [
+     "message:m16_porte",
+     "photo:p16_sac",
+     "photoInfo:p16_sac",
+     "message:m16_paspas",
+     "browser:b16_05"
+    ],
+    "reaction": "Ginger cookies. Somebody thought of cookies.",
+    "otherwise": "The pharmacy closes at 20:00. There must be a receipt."
+   },
+   {
+    "id": "rq5",
+    "text": "Why not stop? Even out of fear. Why?",
+    "accepts": [
+     "mail:e16_avis",
+     "message:m16_bus",
+     "message:m16_courriel",
+     "note:n16_ginette",
+     "photo:p16_mur",
+     "photoInfo:p16_mur",
+     "calendar:cal16_ginette"
+    ],
+    "reaction": "She wasn't allowed to drive anymore. So she was more scared of paperwork than... OK. OK.",
+    "otherwise": "Someone who shouldn't have been at the wheel. There must be a document."
+   }
+  ],
+  "closing": "Dad's awake. I told him everything. He asked if she was cold, in the car. That's him. That's so him."
+ },
+ "firstLead": "The car sends a message every time it starts: the time, the key, the seat. Read Friday's.",
+ "difficulty": 3,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-01-17 09:10",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_mireille",
+   "label": "Mireille's phone",
+   "model": "iPhone 14",
+   "wallpaper": "ice",
+   "batteryPercent": 44,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Mireille Cloutier",
+     "phone": "+1 514 555 0142",
+     "relation": "Me",
+     "avatarHue": 0.6,
+     "email": "mireille.cloutier@ecole-desormeaux.ca",
+     "birthday": "22/01/1969",
+     "isOwner": true
+    },
+    {
+     "id": "normand16",
+     "name": "Normand Fiset",
+     "phone": "+1 514 555 0163",
+     "relation": "My husband",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "zach16",
+     "name": "Zachary Fiset",
+     "phone": "+1 514 555 0118",
+     "relation": "My son",
+     "avatarHue": 0.35,
+     "birthday": "08/03/2008"
+    },
+    {
+     "id": "ginette16",
+     "name": "Ginette Cloutier",
+     "phone": "+1 514 555 0177",
+     "relation": "My big sister",
+     "avatarHue": 0.92,
+     "birthday": "30/09/1962"
+    },
+    {
+     "id": "patrice16",
+     "name": "Patrice Bolduc",
+     "phone": "+1 514 555 0129",
+     "relation": "Runs the ice resurfacer. Fixes everything",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "auto16",
+     "name": "Boréale Connect",
+     "phone": "+1 800 555 0199",
+     "relation": "My car",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "bus16",
+     "name": "Bus Info",
+     "phone": "+1 514 555 0100",
+     "relation": "",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "theo16",
+     "name": "Théodore Lapointe",
+     "phone": "+1 514 555 0151",
+     "relation": "Our crossing guard",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "odile16",
+     "name": "Odile Lapointe",
+     "phone": "+1 514 555 0186",
+     "relation": "Théodore's daughter",
+     "avatarHue": 0.8
+    },
+    {
+     "id": "ecole16",
+     "name": "Désormeaux School",
+     "phone": "+1 514 555 0135",
+     "relation": "Work",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "aline16",
+     "name": "Aline",
+     "phone": "+1 514 555 0111",
+     "relation": "Friend",
+     "avatarHue": 0.7
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c16_famille",
+     "participants": [
+      "normand16",
+      "zach16",
+      "ginette16"
+     ],
+     "title": "The gang ❄️",
+     "messages": [
+      {
+       "id": "m16_famille_01",
+       "from": "zach16",
+       "at": "2027-01-15 08:10",
+       "text": "Game tonight 19:00!! Final!!"
+      },
+      {
+       "id": "m16_famille_02",
+       "from": "normand16",
+       "at": "2027-01-15 08:12",
+       "text": "Coach asks everyone to stop writing in caps"
+      },
+      {
+       "id": "m16_famille_03",
+       "from": "zach16",
+       "at": "2027-01-15 08:13",
+       "text": "YOU'RE THE COACH"
+      },
+      {
+       "id": "m16_vestiaire",
+       "from": "ginette16",
+       "at": "2027-01-15 12:30",
+       "text": "I'm running the coat check at the arena tonight. Coats, hats, keys, dentures. I'll hold on to everything"
+      },
+      {
+       "id": "m16_famille_05",
+       "from": "normand16",
+       "at": "2027-01-15 17:40",
+       "text": "We're taking the car, too much snow. Get some rest Mireille"
+      },
+      {
+       "id": "m16_migraine",
+       "from": "me",
+       "at": "2027-01-15 19:05",
+       "text": "Migraine. A bad one. Can anyone get to the pharmacy before 20:00? I can't get up"
+      },
+      {
+       "id": "m16_famille_07",
+       "from": "normand16",
+       "at": "2027-01-15 19:06",
+       "text": "I'm behind the bench until 21:00. After?"
+      },
+      {
+       "id": "m16_auto1",
+       "from": "ginette16",
+       "at": "2027-01-15 19:08",
+       "text": "You poor thing. I don't have a car"
+      },
+      {
+       "id": "m16_porte",
+       "from": "me",
+       "at": "2027-01-15 20:09",
+       "text": "Thanks for the pills on the doormat. You're an angel, Normand ❤️",
+       "photo": "p16_sac"
+      },
+      {
+       "id": "m16_famille_10",
+       "from": "zach16",
+       "at": "2027-01-15 21:02",
+       "text": "4–3!!! WE WON"
+      },
+      {
+       "id": "m16_paspas",
+       "from": "normand16",
+       "at": "2027-01-15 21:04",
+       "text": "What pills?"
+      }
+     ]
+    },
+    {
+     "id": "c16_auto",
+     "participants": [
+      "auto16"
+     ],
+     "messages": [
+      {
+       "id": "m16_auto_01",
+       "from": "auto16",
+       "at": "2027-01-14 07:20",
+       "text": "Start 07:20. Key no. 1. Seat: memory 1 (Mireille)."
+      },
+      {
+       "id": "m16_auto_02",
+       "from": "auto16",
+       "at": "2027-01-14 17:05",
+       "text": "Stop 17:05. Home."
+      },
+      {
+       "id": "m16_auto_03",
+       "from": "auto16",
+       "at": "2027-01-15 07:22",
+       "text": "Start 07:22. Key no. 1. Seat: memory 1 (Mireille)."
+      },
+      {
+       "id": "m16_auto_04",
+       "from": "auto16",
+       "at": "2027-01-15 15:58",
+       "text": "Stop 15:58. Home."
+      },
+      {
+       "id": "m16_l1",
+       "from": "auto16",
+       "at": "2027-01-15 17:48",
+       "text": "Start 17:48. Key no. 2. Seat: memory 2 (Normand)."
+      },
+      {
+       "id": "m16_l2",
+       "from": "auto16",
+       "at": "2027-01-15 18:06",
+       "text": "Stop 18:06. Saint-Ambroise Arena."
+      },
+      {
+       "id": "m16_siege",
+       "from": "auto16",
+       "at": "2027-01-15 19:31",
+       "text": "Start 19:31. Key no. 2. Seat adjusted by hand: 19 cm forward, raised to maximum."
+      },
+      {
+       "id": "m16_choc",
+       "from": "auto16",
+       "at": "2027-01-15 19:52",
+       "text": "Light impact, front right. Do you need help? — Declined."
+      },
+      {
+       "id": "m16_retour",
+       "from": "auto16",
+       "at": "2027-01-15 20:21",
+       "text": "Stop 20:21. Saint-Ambroise Arena. Seat button no. 1 pressed."
+      },
+      {
+       "id": "m16_l3",
+       "from": "auto16",
+       "at": "2027-01-15 21:12",
+       "text": "Start 21:12. Key no. 2. Seat: memory 2 (Normand)."
+      },
+      {
+       "id": "m16_auto_11",
+       "from": "auto16",
+       "at": "2027-01-15 21:35",
+       "text": "Stop 21:35. Home."
+      }
+     ]
+    },
+    {
+     "id": "c16_ginette",
+     "participants": [
+      "ginette16"
+     ],
+     "messages": [
+      {
+       "id": "m16_courriel",
+       "from": "ginette16",
+       "at": "2027-01-04 10:15",
+       "text": "By the way, I gave the government your email, mine stopped working. If you get anything for me, don't open it, just delete it"
+      },
+      {
+       "id": "m16_ginette_02",
+       "from": "me",
+       "at": "2027-01-04 10:22",
+       "text": "Is it serious?"
+      },
+      {
+       "id": "m16_ginette_03",
+       "from": "ginette16",
+       "at": "2027-01-04 10:23",
+       "text": "It's just paperwork. At my age they write to you for nothing"
+      },
+      {
+       "id": "m16_ginette_04",
+       "from": "ginette16",
+       "at": "2027-01-10 18:30",
+       "text": "I knitted Zach a hat. It's a bit green"
+      },
+      {
+       "id": "m16_ginette_05",
+       "from": "me",
+       "at": "2027-01-10 18:34",
+       "text": "He put it on the dog."
+      },
+      {
+       "id": "m16_ginette_06",
+       "from": "ginette16",
+       "at": "2027-01-10 18:35",
+       "text": "The dog has taste"
+      },
+      {
+       "id": "m16_pars",
+       "from": "ginette16",
+       "at": "2027-01-15 19:27",
+       "text": "I'm closing the coat check a little early, the bus is coming. Get some sleep, sweetie"
+      },
+      {
+       "id": "m16_police",
+       "from": "ginette16",
+       "at": "2027-01-16 09:05",
+       "text": "My God, police at your place? Tell them you were asleep. Tell them, they'll understand",
+       "unread": true
+      },
+      {
+       "id": "m16_efface",
+       "from": "ginette16",
+       "at": "2027-01-16 22:41",
+       "text": "Mimi it was me who",
+       "deletedAt": "2027-01-16 22:43"
+      }
+     ]
+    },
+    {
+     "id": "c16_normand",
+     "participants": [
+      "normand16"
+     ],
+     "messages": [
+      {
+       "id": "m16_normand_01",
+       "from": "normand16",
+       "at": "2026-12-11 16:20",
+       "text": "The crossing guard took my picture AGAIN outside the school. 38 in a 30 zone. 38!"
+      },
+      {
+       "id": "m16_normand_02",
+       "from": "me",
+       "at": "2026-12-11 16:31",
+       "text": "He's right, Normand."
+      },
+      {
+       "id": "m16_frapper",
+       "from": "normand16",
+       "at": "2026-12-11 16:33",
+       "text": "One of these days, standing in the middle of the road like that, your Théo is going to get hit."
+      },
+      {
+       "id": "m16_banc",
+       "from": "normand16",
+       "at": "2027-01-15 19:44",
+       "text": "1–0 for us. Zach's stopping everything. I'm crying behind my clipboard",
+       "photo": "p16_banc"
+      },
+      {
+       "id": "m16_normand_05",
+       "from": "normand16",
+       "at": "2027-01-15 21:36",
+       "text": "Are you asleep? The right mirror's broken. I think the snowplow clipped it"
+      }
+     ]
+    },
+    {
+     "id": "c16_zach",
+     "participants": [
+      "zach16"
+     ],
+     "messages": [
+      {
+       "id": "m16_zach_01",
+       "from": "zach16",
+       "at": "2026-12-20 23:50",
+       "text": "mom are you up"
+      },
+      {
+       "id": "m16_zach_02",
+       "from": "me",
+       "at": "2026-12-20 23:52",
+       "text": "What did you do."
+      },
+      {
+       "id": "m16_pris",
+       "from": "zach16",
+       "at": "2026-12-20 23:53",
+       "text": "I took the car. Just to the corner store. That post isn't usually there"
+      },
+      {
+       "id": "m16_zach_04",
+       "from": "me",
+       "at": "2026-12-20 23:54",
+       "text": "You don't have a license, Zachary."
+      },
+      {
+       "id": "m16_zach_05",
+       "from": "zach16",
+       "at": "2026-12-20 23:55",
+       "text": "Don't tell Dad. Pat's going to fix it"
+      },
+      {
+       "id": "m16_zach_06",
+       "from": "zach16",
+       "at": "2027-01-16 08:44",
+       "text": "mom why did they take you away",
+       "unread": true
+      },
+      {
+       "id": "m16_zach_app",
+       "from": "zach16",
+       "at": "2027-01-17 08:55",
+       "text": "my mom drives 25 in the snow. she brakes for squirrels. it's not her",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c16_patrice",
+     "participants": [
+      "patrice16"
+     ],
+     "messages": [
+      {
+       "id": "m16_cacher",
+       "from": "patrice16",
+       "at": "2026-12-22 10:05",
+       "text": "For the bumper, come in the evening. We need to hide it before the insurance sees it 😉"
+      },
+      {
+       "id": "m16_patrice_02",
+       "from": "me",
+       "at": "2026-12-22 10:12",
+       "text": "Pat, I'm a school principal."
+      },
+      {
+       "id": "m16_patrice_03",
+       "from": "patrice16",
+       "at": "2026-12-22 10:13",
+       "text": "Exactly. I'll give you the principal's discount"
+      },
+      {
+       "id": "m16_glace",
+       "from": "patrice16",
+       "at": "2027-01-15 20:02",
+       "text": "Second period, fresh ice. Look at that mirror finish. Your boy's going to slide all the way to Laval",
+       "photo": "p16_glace"
+      }
+     ]
+    },
+    {
+     "id": "c16_bus",
+     "participants": [
+      "bus16"
+     ],
+     "messages": [
+      {
+       "id": "m16_bus_01",
+       "from": "bus16",
+       "at": "2027-01-15 16:00",
+       "text": "Storm: expect delays on all lines."
+      },
+      {
+       "id": "m16_bus",
+       "from": "bus16",
+       "at": "2027-01-15 18:15",
+       "text": "Line 55 (arena): service SUSPENDED from 18:15 to 22:00. Snow."
+      },
+      {
+       "id": "m16_bus_03",
+       "from": "bus16",
+       "at": "2027-01-15 22:04",
+       "text": "Line 55: service resumed."
+      }
+     ]
+    },
+    {
+     "id": "c16_theo",
+     "participants": [
+      "theo16"
+     ],
+     "messages": [
+      {
+       "id": "m16_theo_01",
+       "from": "theo16",
+       "at": "2027-01-08 15:40",
+       "text": "Mrs. Cloutier, little Inès crossed the street on ice skates. I gave her a chocolate ticket."
+      },
+      {
+       "id": "m16_theo_02",
+       "from": "me",
+       "at": "2027-01-08 15:52",
+       "text": "You're the best, Théo."
+      },
+      {
+       "id": "m16_theo_03",
+       "from": "theo16",
+       "at": "2027-01-15 16:10",
+       "text": "Friday, zero boo-boos. 212 kids. Have a good weekend!"
+      }
+     ]
+    },
+    {
+     "id": "c16_odile",
+     "participants": [
+      "odile16"
+     ],
+     "messages": [
+      {
+       "id": "m16_voix",
+       "from": "odile16",
+       "at": "2027-01-16 14:20",
+       "text": "Mrs. Cloutier, this is Théo's daughter. They're telling me it was you. Dad talks about you every night. He says you salt his front steps yourself. I don't understand. Explain it to me. Please, explain it to me.",
+       "voice": {
+        "seconds": 10,
+        "audio": "vm_016_odile",
+        "tone": "elle essaie d'être en colère"
+       },
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c16_ecole",
+     "participants": [
+      "ecole16"
+     ],
+     "messages": [
+      {
+       "id": "m16_ecole_01",
+       "from": "ecole16",
+       "at": "2027-01-13 09:00",
+       "text": "Reminder: inside-out hat day on Friday."
+      },
+      {
+       "id": "m16_ecole_02",
+       "from": "ecole16",
+       "at": "2027-01-16 11:30",
+       "text": "Mireille, the board is asking you to stay home on Monday. I'm sorry.",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c16_aline",
+     "participants": [
+      "aline16"
+     ],
+     "messages": [
+      {
+       "id": "m16_aline_01",
+       "from": "aline16",
+       "at": "2027-01-12 20:15",
+       "text": "Dinner on Friday? I'm making shepherd's pie"
+      },
+      {
+       "id": "m16_aline_02",
+       "from": "me",
+       "at": "2027-01-12 20:20",
+       "text": "Zach's final. I'm going to get a headache, I can feel it already."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k16_01",
+     "contact": "ginette16",
+     "direction": "incoming",
+     "at": "2027-01-10 18:40",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k16_02",
+     "contact": "aline16",
+     "direction": "incoming",
+     "at": "2027-01-12 20:25",
+     "durationSeconds": 640
+    },
+    {
+     "id": "k16_03",
+     "contact": "normand16",
+     "direction": "outgoing",
+     "at": "2027-01-15 19:09",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k16_04",
+     "contact": "ginette16",
+     "direction": "outgoing",
+     "at": "2027-01-15 19:12",
+     "durationSeconds": 74
+    },
+    {
+     "id": "k16_05",
+     "contact": "zach16",
+     "direction": "missed",
+     "at": "2027-01-15 21:01",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k16_06",
+     "contact": "normand16",
+     "direction": "incoming",
+     "at": "2027-01-15 21:06",
+     "durationSeconds": 48
+    },
+    {
+     "id": "k16_10",
+     "contact": "patrice16",
+     "direction": "missed",
+     "at": "2027-01-16 10:02",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k16_09",
+     "contact": "ecole16",
+     "direction": "incoming",
+     "at": "2027-01-16 11:20",
+     "durationSeconds": 95
+    },
+    {
+     "id": "k16_08",
+     "contact": "odile16",
+     "direction": "missed",
+     "at": "2027-01-16 14:18",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k16_07",
+     "contact": "ginette16",
+     "direction": "missed",
+     "at": "2027-01-16 22:44",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl16_maison",
+     "name": "Mireille and Normand's place",
+     "kind": "home",
+     "x": 0.46,
+     "y": 0.3,
+     "latitude": 45.5445,
+     "longitude": -73.5905,
+     "about": "A spiral staircase, a \"Beware of the dog\" doormat"
+    },
+    {
+     "id": "pl16_arena",
+     "name": "Saint-Ambroise Arena",
+     "kind": "bar",
+     "x": 0.12,
+     "y": 0.56,
+     "latitude": 45.538,
+     "longitude": -73.602,
+     "about": "A coat check run by Ginette, a rink run by Patrice"
+    },
+    {
+     "id": "pl16_pharma",
+     "name": "Marquette Pharmacy",
+     "kind": "shop",
+     "x": 0.62,
+     "y": 0.63,
+     "latitude": 45.5362,
+     "longitude": -73.585,
+     "about": "Closes at 20:00, even in a storm"
+    },
+    {
+     "id": "pl16_fabre",
+     "name": "Rue Fabre",
+     "kind": "street",
+     "x": 0.79,
+     "y": 0.76,
+     "latitude": 45.533,
+     "longitude": -73.579,
+     "about": "A narrow street between the pharmacy and the house. Poor lighting"
+    },
+    {
+     "id": "pl16_ecole",
+     "name": "Désormeaux School",
+     "kind": "work",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 45.53,
+     "longitude": -73.576,
+     "about": "212 kids, one crossing guard"
+    },
+    {
+     "id": "pl16_ginette",
+     "name": "Ginette's place",
+     "kind": "home",
+     "x": 0.21,
+     "y": 0.12,
+     "latitude": 45.549,
+     "longitude": -73.599,
+     "about": "Three bus stops away"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t16_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t16_me_1",
+       "at": "2027-01-15 16:00",
+       "place": "pl16_maison"
+      },
+      {
+       "id": "tp_t16_me_2",
+       "at": "2027-01-15 23:00",
+       "place": "pl16_maison",
+       "note": "Hasn't moved"
+      },
+      {
+       "id": "tp_t16_me_3",
+       "at": "2027-01-16 08:40",
+       "place": "pl16_maison",
+       "note": "Police arrive"
+      }
+     ]
+    },
+    {
+     "id": "t16_zach",
+     "contact": "zach16",
+     "points": [
+      {
+       "id": "tp_t16_zach_1",
+       "at": "2027-01-15 17:48",
+       "place": "pl16_maison"
+      },
+      {
+       "id": "tp_t16_zach_2",
+       "at": "2027-01-15 18:06",
+       "place": "pl16_arena"
+      },
+      {
+       "id": "tp_t16_zach_3",
+       "at": "2027-01-15 21:10",
+       "place": "pl16_arena",
+       "note": "Leaves the locker room"
+      },
+      {
+       "id": "tp_t16_zach_4",
+       "at": "2027-01-15 21:35",
+       "place": "pl16_maison"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p16_sac",
+     "takenAt": "2027-01-15 20:07",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A pharmacy bag on a snowy doormat.",
+     "details": "The receipt is stapled to the bag. In the snow, the prints of small boots.",
+     "style": "document",
+     "lines": [
+      "MARQUETTE PHARMACY — January 15, 19:44",
+      "Migraine tablets — 14.99",
+      "Ginger cookies — 3.49",
+      "Loyalty card: G. CLOUTIER"
+     ],
+     "place": "Mireille and Normand's place",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_banc",
+     "takenAt": "2027-01-15 19:43",
+     "source": "received",
+     "scene": "group",
+     "caption": "Hockey players on a bench, seen from behind.",
+     "details": "On the scoreboard: 1–0, 12:20 left. Normand's arm is holding the phone, his watch says 19:43.",
+     "from": "normand16",
+     "receivedAt": "2027-01-15 19:44",
+     "place": "Saint-Ambroise Arena",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p16_glace",
+     "takenAt": "2027-01-15 20:01",
+     "source": "received",
+     "scene": "snow",
+     "caption": "A freshly smoothed rink, seen from the top of a machine.",
+     "details": "Reflected in the ice, a man in a cap is giving a thumbs-up.",
+     "from": "patrice16",
+     "receivedAt": "2027-01-15 20:02",
+     "place": "Saint-Ambroise Arena",
+     "device": "Galaxy A53"
+    },
+    {
+     "id": "p16_feuille",
+     "takenAt": "2027-01-15 21:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "The score sheet, signed by the referee.",
+     "details": "A coffee stain on the 4.",
+     "from": "normand16",
+     "receivedAt": "2027-01-15 21:22",
+     "style": "document",
+     "lines": [
+      "FINAL — 4 to 3",
+      "Goalie: Z. FISET, 60 minutes out of 60",
+      "Coach: N. FISET, present on the bench"
+     ],
+     "place": "Saint-Ambroise Arena",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p16_mur",
+     "takenAt": "2027-01-01 15:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A hallway wall with pencil marks.",
+     "details": "Every New Year's Day, the whole family gets measured. There's a heart next to the lowest mark.",
+     "style": "document",
+     "lines": [
+      "Zach 1.91",
+      "Normand 1.87",
+      "Pat 1.82 (with cap)",
+      "Mireille 1.68",
+      "Ginette 1.47"
+     ],
+     "place": "Mireille and Normand's place",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_noel",
+     "takenAt": "2026-12-25 19:30",
+     "source": "camera",
+     "scene": "interior_warm",
+     "caption": "A living room full of wrapping paper.",
+     "details": "A tiny woman is holding a card at arm's length to read it.",
+     "place": "Mireille and Normand's place",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_poteau",
+     "takenAt": "2026-12-20 23:58",
+     "source": "received",
+     "scene": "car",
+     "caption": "A gray bumper, slightly dented.",
+     "details": "On the left side. A green post in the snow.",
+     "from": "zach16",
+     "receivedAt": "2026-12-20 23:59",
+     "style": "night",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p16_pare",
+     "takenAt": "2026-12-23 18:10",
+     "source": "received",
+     "scene": "document",
+     "caption": "Patrice's bill.",
+     "details": "Written on the back of a milk carton.",
+     "from": "patrice16",
+     "receivedAt": "2026-12-23 18:11",
+     "style": "document",
+     "lines": [
+      "Bumper — $80",
+      "Silence — 1 pie"
+     ],
+     "device": "Galaxy A53"
+    },
+    {
+     "id": "p16_theo",
+     "takenAt": "2027-01-11 08:20",
+     "source": "camera",
+     "scene": "snow",
+     "caption": "A man in an orange vest holding a \"STOP\" sign.",
+     "details": "He's wearing seven children's hats, one on top of another.",
+     "place": "Désormeaux School",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_chien",
+     "takenAt": "2027-01-10 18:33",
+     "source": "received",
+     "scene": "cat",
+     "caption": "A big dog in a green hat.",
+     "details": "He looks proud.",
+     "from": "zach16",
+     "receivedAt": "2027-01-10 18:36",
+     "place": "Mireille and Normand's place",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p16_e1",
+     "takenAt": "2027-01-13 12:10",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An excuse note signed by a child.",
+     "details": "Written in purple crayon, with one mistake per line.",
+     "style": "document",
+     "lines": [
+      "\"My son is sick",
+      "he cant come",
+      "signed: my mother\""
+     ],
+     "place": "Désormeaux School",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_e2",
+     "takenAt": "2027-01-09 10:30",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A hardware store receipt.",
+     "details": "On the back: \"Théo's steps.\"",
+     "style": "document",
+     "lines": [
+      "Salt 10 kg (×3) — 26.97",
+      "Shovel — 19.99"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_e3",
+     "takenAt": "2027-01-06 21:15",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the game schedule.",
+     "details": "Mireille circled the final and added \"earplugs.\"",
+     "style": "screenshot",
+     "lines": [
+      "Fri. 8 — semifinal",
+      "Fri. 15, 19:00 — FINAL",
+      "Expected noise: maximum"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_e4",
+     "takenAt": "2027-01-12 16:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A child's drawing on the office door.",
+     "details": "The crossing guard's arms are as long as the street.",
+     "style": "document",
+     "lines": [
+      "\"Théo even stops buses\"",
+      "Inès, age 7"
+     ],
+     "place": "Désormeaux School",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_e5",
+     "takenAt": "2027-01-04 19:40",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a family poll.",
+     "details": "Only one vote for the dog. It's Zachary's.",
+     "style": "screenshot",
+     "lines": [
+      "WHO'S DRIVING TO THE CABIN?",
+      "Mireille: 4 votes",
+      "The dog: 1 vote",
+      "Normand: 0"
+     ],
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p16_radio",
+     "takenAt": "2026-12-11 16:15",
+     "source": "received",
+     "scene": "screenshot",
+     "caption": "The picture taken by the crossing guard.",
+     "details": "Normand is making a hand gesture. Not a friendly one.",
+     "from": "normand16",
+     "receivedAt": "2026-12-11 16:20",
+     "style": "screenshot",
+     "lines": [
+      "SCHOOL ZONE — 30",
+      "Measured by hand: 38",
+      "\"Slow down, Mr. Fiset\""
+     ],
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p16_cle",
+     "takenAt": "2027-01-02 11:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The key board in the hallway.",
+     "details": "Hook no. 2 is empty.",
+     "style": "document",
+     "lines": [
+      "Key 1: Mireille",
+      "Key 2: Normand's coat pocket",
+      "Key 3: lost (Zach)"
+     ],
+     "place": "Mireille and Normand's place",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal16_tuque",
+     "start": "2027-01-15 08:00",
+     "title": "Inside-out hat day",
+     "location": "Désormeaux School"
+    },
+    {
+     "id": "cal16_finale",
+     "start": "2027-01-15 19:00",
+     "end": "2027-01-15 21:00",
+     "title": "Zach's FINAL",
+     "location": "Saint-Ambroise Arena",
+     "notes": "Bring a cowbell. Not the big one"
+    },
+    {
+     "id": "cal16_ginette",
+     "start": "2027-01-20 14:00",
+     "title": "Ginette: eye doctor (she says no)",
+     "notes": "Drive her. Insist"
+    },
+    {
+     "id": "cal16_fete",
+     "start": "2027-01-22 18:00",
+     "title": "My 58th birthday",
+     "location": "Mireille and Normand's place",
+     "notes": "Act surprised"
+    },
+    {
+     "id": "cal16_theo",
+     "start": "2027-01-29 15:30",
+     "title": "Théo's 20 years on the corner. SURPRISE",
+     "location": "Désormeaux School",
+     "notes": "212 cards"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n16_sel",
+     "title": "Winter",
+     "createdAt": "2027-01-03 09:00",
+     "modifiedAt": "2027-01-14 20:15",
+     "body": "Salt for Théo's front steps (he'll never ask).\nTires: done.\nMigraine: tablets ALMOST GONE."
+    },
+    {
+     "id": "n16_ginette",
+     "title": "Ginette",
+     "createdAt": "2026-12-26 10:00",
+     "modifiedAt": "2027-01-05 21:30",
+     "body": "She holds her book upside down and says the story's odd.\nShe's refused to let me drive her to the doctor. Three times.\nBring it up again. Gently."
+    },
+    {
+     "id": "n16_auto",
+     "title": "The car",
+     "createdAt": "2027-01-02 11:05",
+     "modifiedAt": "2027-01-02 11:08",
+     "body": "Button 1: me. Button 2: Normand.\nEveryone else adjusts it by hand.\nZach: NEVER."
+    }
+   ],
+   "mails": [
+    {
+     "id": "e16_avis",
+     "folder": "inbox",
+     "fromName": "Permis Québec",
+     "fromAddress": "avis@permis-quebec.ca",
+     "to": "mireille.cloutier@ecole-desormeaux.ca",
+     "at": "2026-11-24 09:00",
+     "subject": "Notice for Ms. Ginette Cloutier",
+     "body": "Dear Madam,\n\nFollowing your eye exam, your driver's license is suspended as of November 24.\n\nYou must no longer drive, even short distances, even in daylight."
+    },
+    {
+     "id": "e16_auto",
+     "folder": "inbox",
+     "fromName": "Boréale Connect",
+     "fromAddress": "rapport@boreale-connect.ca",
+     "to": "mireille.cloutier@ecole-desormeaux.ca",
+     "at": "2027-01-16 06:00",
+     "subject": "Your summary for Friday the 15th",
+     "body": "4 trips, 3 different seat settings.\n\nA seat moved 19 cm forward suits a person under 1.55 m tall.\n\nDrive safely!"
+    },
+    {
+     "id": "e16_parents",
+     "folder": "inbox",
+     "fromName": "Parents' committee",
+     "fromAddress": "parents@ecole-desormeaux.ca",
+     "to": "mireille.cloutier@ecole-desormeaux.ca",
+     "at": "2027-01-16 19:40",
+     "subject": "We are in shock",
+     "body": "Dear Principal,\n\nSome are calling for you to leave. Others are bringing flowers to your door. Sometimes they're the same people."
+    },
+    {
+     "id": "e16_theo",
+     "folder": "inbox",
+     "fromName": "Théodore Lapointe",
+     "fromAddress": "theo.lapointe@mailo.ca",
+     "to": "mireille.cloutier@ecole-desormeaux.ca",
+     "at": "2027-01-14 18:20",
+     "subject": "Lighting on rue Fabre",
+     "body": "Good evening,\n\nThe streetlight on the corner has been out since Monday. I walk home with my flashlight. Could you sign my letter to the city?\n\nThéo"
+    },
+    {
+     "id": "e16_out",
+     "folder": "sent",
+     "fromName": "Mireille Cloutier",
+     "fromAddress": "mireille.cloutier@ecole-desormeaux.ca",
+     "to": "theo.lapointe@mailo.ca",
+     "at": "2027-01-14 18:45",
+     "subject": "Re: Lighting on rue Fabre",
+     "body": "Signed. And wear your vest, Théo, even at night."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b16_01",
+     "at": "2027-01-12 21:00",
+     "kind": "search",
+     "text": "migraine storm pressure"
+    },
+    {
+     "id": "b16_02",
+     "at": "2027-01-05 21:40",
+     "kind": "search",
+     "text": "how to tell your sister she can't see anymore"
+    },
+    {
+     "id": "b16_03",
+     "at": "2027-01-13 20:10",
+     "kind": "search",
+     "text": "gift idea crossing guard 20 years"
+    },
+    {
+     "id": "b16_04",
+     "at": "2027-01-14 18:50",
+     "kind": "search",
+     "text": "report broken streetlight montreal"
+    },
+    {
+     "id": "b16_05",
+     "at": "2027-01-15 18:55",
+     "kind": "search",
+     "text": "pharmacy open storm"
+    },
+    {
+     "id": "b16_06",
+     "at": "2027-01-08 16:05",
+     "kind": "search",
+     "text": "chocolate parking ticket"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv16_1",
+     "afterSeconds": 35,
+     "kind": "message",
+     "app": "messages",
+     "title": "Normand Fiset",
+     "body": "I didn't buy any pills. I was behind the bench. Mireille, I didn't buy any pills.",
+     "level": "normal",
+     "conversation": "c16_normand",
+     "message": {
+      "id": "m_lv16_1",
+      "from": "normand16",
+      "at": "2027-01-17 09:10",
+      "text": "I didn't buy any pills. I was behind the bench. Mireille, I didn't buy any pills."
+     },
+     "opens": "message:m_lv16_1"
+    },
+    {
+     "id": "lv16_2",
+     "afterSeconds": 110,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Ginette Cloutier",
+     "level": "normal",
+     "call": {
+      "id": "k_lv16_2",
+      "contact": "ginette16",
+      "direction": "missed",
+      "at": "2027-01-17 09:11",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv16_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv16_3",
+     "afterSeconds": 185,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Zachary Fiset",
+     "body": "",
+     "level": "normal",
+     "conversation": "c16_zach",
+     "from": "zach16",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv16_4",
+     "afterSeconds": 260,
+     "kind": "deletion",
+     "app": "messages",
+     "title": "Normand Fiset",
+     "body": "Message deleted",
+     "level": "normal",
+     "conversation": "c16_normand",
+     "deletesMessage": "m16_frapper"
+    },
+    {
+     "id": "lv16_5",
+     "afterSeconds": 380,
+     "kind": "message",
+     "app": "messages",
+     "title": "Odile Lapointe",
+     "body": "Dad opened one eye. He said \"she was tiny.\" The doctor thinks he's delirious.",
+     "level": "urgent",
+     "conversation": "c16_odile",
+     "message": {
+      "id": "m_lv16_5",
+      "from": "odile16",
+      "at": "2027-01-17 09:16",
+      "text": "Dad opened one eye. He said \"she was tiny.\" The doctor thinks he's delirious."
+     },
+     "opens": "message:m_lv16_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_normand",
+   "contact": "normand16",
+   "role": "Mireille's husband",
+   "age": 60,
+   "address": "Rosemont",
+   "statement": "\"I parked the car at six and picked it up at nine. In between, I was behind my bench. The key? In my coat, at the coat check.\"",
+   "verdict": "Normand Fiset drives too fast and loses his temper too fast. He didn't leave the bench all night.",
+   "alibi": "A photo taken from the bench at 19:43, and the score sheet.",
+   "alibiEvidence": "e16_match",
+   "trap": "\"One of these days, your Théo is going to get hit.\""
+  },
+  {
+   "id": "s_zach",
+   "contact": "zach16",
+   "role": "Mireille's son",
+   "age": 18,
+   "address": "Rosemont",
+   "statement": "\"Yeah, I took the car in December. Yeah, the post. But on Friday I was in my net. Sixty minutes. I didn't even get a drink.\"",
+   "verdict": "Zachary Fiset had already taken the car without a license. That night, he was in his net, and he stopped everything.",
+   "alibi": "Sixty minutes out of sixty, says the score sheet.",
+   "alibiEvidence": "e16_gardien",
+   "trap": "\"I took the car. Don't tell Dad.\""
+  },
+  {
+   "id": "s_patrice",
+   "contact": "patrice16",
+   "role": "Ice resurfacer driver",
+   "age": 49,
+   "address": "Villeray",
+   "statement": "\"I fix friends' cars, evenings, no bills. At eight o'clock I was on my machine. It does twelve an hour, just so you know.\"",
+   "verdict": "Patrice Bolduc was hiding a post and a pie. At 20:01, he was smoothing the ice in front of the whole arena.",
+   "alibi": "His reflection in the ice, at 20:01.",
+   "alibiEvidence": "e16_surface",
+   "trap": "\"We need to hide it before the insurance sees it.\""
+  },
+  {
+   "id": "s_ginette",
+   "contact": "ginette16",
+   "role": "Mireille's sister",
+   "age": 64,
+   "address": "Rosemont",
+   "statement": "\"I haven't touched a steering wheel since the fall. I closed the coat check around a quarter past seven and took the bus. I didn't see a thing, with all that snow.\"",
+   "verdict": "Ginette Cloutier went to get her sister's pills, without a license, in the storm. She didn't see Théodore. And she let her sister take the blame."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e16_siege",
+   "title": "A seat moved 19 cm forward",
+   "importance": "key",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "message:m16_siege"
+   ],
+   "meaning": "At 19:31, with Normand's key, someone moves the seat all the way forward. Someone very short."
+  },
+  {
+   "id": "e16_arena",
+   "title": "The car goes back to the arena",
+   "importance": "key",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "message:m16_retour",
+    "message:m16_vestiaire"
+   ],
+   "meaning": "It leaves the arena and comes back. The key was in a coat, in the coat check Ginette runs."
+  },
+  {
+   "id": "e16_ticket",
+   "title": "The stapled receipt",
+   "importance": "key",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "photoInfo:p16_sac"
+   ],
+   "meaning": "19:44, Marquette Pharmacy. Loyalty card: G. Cloutier. Eight minutes before the impact."
+  },
+  {
+   "id": "e16_permis",
+   "title": "A suspended license",
+   "importance": "key",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "mail:e16_avis"
+   ],
+   "meaning": "Since November, Ginette hasn't been allowed to drive. She asked her sister not to open the email."
+  },
+  {
+   "id": "e16_bus",
+   "title": "There was no bus",
+   "importance": "key",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "message:m16_bus",
+    "message:m16_pars"
+   ],
+   "meaning": "Line 55 suspended from 18:15 to 22:00. Ginette's bus never came."
+  },
+  {
+   "id": "e16_taille",
+   "title": "1.47 m",
+   "importance": "supporting",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "photo:p16_mur",
+    "photoInfo:p16_mur",
+    "mail:e16_auto"
+   ],
+   "meaning": "On the hallway wall, the lowest mark is Ginette's.",
+   "anyOf": true
+  },
+  {
+   "id": "e16_efface",
+   "title": "\"Mimi it was me who\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_ginette"
+   ],
+   "refs": [
+    "message:m16_efface"
+   ],
+   "meaning": "On Saturday night, she starts to confess. She deletes it two minutes later."
+  },
+  {
+   "id": "e16_match",
+   "title": "Behind the bench",
+   "importance": "supporting",
+   "suspects": [
+    "s_normand"
+   ],
+   "refs": [
+    "photo:p16_feuille",
+    "photoInfo:p16_feuille",
+    "message:m16_banc"
+   ],
+   "meaning": "The score sheet says so: he never left the bench.",
+   "anyOf": true
+  },
+  {
+   "id": "e16_gardien",
+   "title": "Sixty minutes out of sixty",
+   "importance": "supporting",
+   "suspects": [
+    "s_zach"
+   ],
+   "refs": [
+    "photo:p16_feuille",
+    "photoInfo:p16_feuille",
+    "track:t16_zach"
+   ],
+   "meaning": "A goalie doesn't leave his net during a final.",
+   "anyOf": true
+  },
+  {
+   "id": "e16_surface",
+   "title": "A thumb in the ice",
+   "importance": "supporting",
+   "suspects": [
+    "s_patrice"
+   ],
+   "refs": [
+    "photo:p16_glace",
+    "photoInfo:p16_glace",
+    "message:m16_glace"
+   ],
+   "meaning": "At 20:01, he was on his machine.",
+   "anyOf": true
+  },
+  {
+   "id": "f16_normand",
+   "title": "\"He's going to get hit\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_normand"
+   ],
+   "refs": [
+    "message:m16_frapper"
+   ],
+   "meaning": "An outburst in December, over eight kilometers per hour.",
+   "anyOf": true
+  },
+  {
+   "id": "f16_zach",
+   "title": "The post on December 20",
+   "importance": "falseLead",
+   "suspects": [
+    "s_zach"
+   ],
+   "refs": [
+    "message:m16_pris",
+    "photo:p16_poteau",
+    "photoInfo:p16_poteau"
+   ],
+   "meaning": "On the left side. Friday's impact was on the right.",
+   "anyOf": true
+  },
+  {
+   "id": "f16_patrice",
+   "title": "\"We need to hide it\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_patrice"
+   ],
+   "refs": [
+    "message:m16_cacher"
+   ],
+   "meaning": "He meant Zach's post, three weeks earlier.",
+   "anyOf": true
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "The car logs the key and the seat every time it starts. Compare Friday's trips.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "The car wasn't at Mireille's, it was at the arena. Who was looking after the coats there?",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Eight minutes before the impact, the car was at the pharmacy. Analyze the photo of the bag on the doormat.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e16_siege",
+  "e16_arena",
+  "e16_ticket",
+  "e16_permis",
+  "e16_bus"
+ ],
+ "solution": {
+  "culprit": "s_ginette",
+  "headline": "Ginette Cloutier was driving. For her sister.",
+  "summary": "She was fetching pills for her. She didn't see Théodore. Then she saw the police take Mireille away, and she kept quiet.",
+  "reveal": [
+   {
+    "at": "2026-11-24 09:00",
+    "text": "Ginette loses her license. She tells no one",
+    "evidence": "e16_permis"
+   },
+   {
+    "at": "2027-01-15 19:31",
+    "text": "She takes the key from Normand's coat and moves the seat forward",
+    "evidence": "e16_siege"
+   },
+   {
+    "at": "2027-01-15 19:44",
+    "text": "She buys pills, and cookies",
+    "evidence": "e16_ticket"
+   },
+   {
+    "at": "2027-01-15 19:52",
+    "text": "Rue Fabre. An impact. She slows down, then drives on",
+    "evidence": "e16_bus"
+   },
+   {
+    "at": "2027-01-15 20:21",
+    "text": "The car is back at the arena",
+    "evidence": "e16_arena"
+   },
+   {
+    "at": "2027-01-16 22:41",
+    "text": "\"Mimi it was me who.\" Deleted",
+    "evidence": "e16_efface"
+   }
+  ],
+  "story": [
+   "At 19:12, Mireille called her sister, crying in pain. There were no more buses. Normand's coat was hanging right there, with the key in the pocket.",
+   "Ginette hadn't been allowed to drive since November. Her eyes. She hadn't told anyone, she was too ashamed. She moved the seat all the way up and drove very slowly.",
+   "On rue Fabre, the streetlight was dead. She felt a bump. She thought it was a snowbank. She wanted very badly to think so.",
+   "She left the pills on the doormat without ringing, so as not to wake Mireille. At the arena, she tried to put the seat back the way it was. She pressed 1. She didn't see it was the wrong number.",
+   "The next day, they took her sister away. Ginette started a message, and deleted it. She told herself: tomorrow.",
+   "Théodore walks with a cane now. On January 29, 212 children were waiting for him on the corner. The streetlight was working."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_normand",
+   "opening": {
+    "gesture": "He still has his whistle around his neck.",
+    "text": "My wife's at the station, and the trophy's on the table. I feel like throwing it out the window. Go ahead."
+   },
+   "statements": [
+    {
+     "id": "s_normand_1",
+     "statement": {
+      "gesture": "He fiddles with his whistle.",
+      "text": "The crossing guard? Good guy. We used to wave."
+     },
+     "pieces": [
+      "message:m16_frapper",
+      "photo:p16_radio",
+      "photoInfo:p16_radio"
+     ],
+     "reaction": {
+      "gesture": "He lets go of the whistle.",
+      "text": "I made a gesture, yes. Not a nice one. And I wrote that he'd get hit. Over eight kilometers an hour. I'm ashamed, if you want to know."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "We used to wave."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the street.",
+      "text": "38 isn't even a speed."
+     }
+    },
+    {
+     "id": "s_normand_2",
+     "statement": {
+      "gesture": "He throws up his arms.",
+      "text": "I was at the game! Everyone saw me! Nobody looks at a coach, but everyone saw me!"
+     },
+     "pieces": [
+      "photo:p16_banc",
+      "photoInfo:p16_banc",
+      "photo:p16_feuille",
+      "photoInfo:p16_feuille",
+      "message:m16_banc"
+     ],
+     "reaction": {
+      "gesture": "He lowers his arms.",
+      "text": "19:43. That's my watch. I was crying. Mireille was calling me, and I was looking at a net."
+     },
+     "otherwise": {
+      "gesture": "He bangs on the table.",
+      "text": "Three hundred people!"
+     },
+     "unchallenged": {
+      "gesture": "He wipes his forehead.",
+      "text": "4–3. In a final. And I don't care."
+     }
+    },
+    {
+     "id": "s_normand_3",
+     "statement": {
+      "gesture": "He searches his coat.",
+      "text": "I had the key the whole time. It's in my pocket. It's always in my pocket."
+     },
+     "pieces": [
+      "message:m16_paspas",
+      "message:m16_siege",
+      "message:m16_retour",
+      "photo:p16_sac",
+      "photoInfo:p16_sac",
+      "photo:p16_cle",
+      "photoInfo:p16_cle",
+      "note:n16_auto"
+     ],
+     "reaction": {
+      "gesture": "His hand stays in his pocket.",
+      "text": "My coat was at the coat check. Not on me. At the coat check. And... no. No. Wait. I don't want to finish that sentence."
+     },
+     "otherwise": {
+      "gesture": "He pulls out the key.",
+      "text": "Here. See?"
+     },
+     "unchallenged": {
+      "gesture": "He counts some coins.",
+      "text": "A husband who doesn't go to the pharmacy. That's what I am."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He puts his whistle back on.",
+    "text": "I want a lawyer for my wife. The best one. For me, get the second best."
+   },
+   "closing": {
+    "gesture": "He stands up.",
+    "text": "Tell Mireille I salted Théo's steps."
+   },
+   "afterwards": {
+    "full": "Normand Fiset told everything. He drives at 28 now. Other cars honk.",
+    "partial": "Normand Fiset talked about the game. He said nothing about the argument with Théodore.",
+    "silent": "Normand Fiset fell silent. All you could hear was the whistle when he breathed."
+   }
+  },
+  {
+   "suspect": "s_zach",
+   "opening": {
+    "gesture": "He's too tall for the chair.",
+    "text": "My mom apologizes when someone steps on her foot. You really think she'd have driven off?"
+   },
+   "statements": [
+    {
+     "id": "s_zach_1",
+     "statement": {
+      "gesture": "He looks at the ceiling.",
+      "text": "I don't have a license. So I don't drive. Makes sense."
+     },
+     "pieces": [
+      "message:m16_pris",
+      "photo:p16_poteau",
+      "photoInfo:p16_poteau",
+      "message:m16_cacher"
+     ],
+     "reaction": {
+      "gesture": "He shrinks in his seat.",
+      "text": "Once. For chips. The post won. My dad still doesn't know, can we do something about that?"
+     },
+     "otherwise": {
+      "gesture": "He shrugs.",
+      "text": "Makes sense."
+     },
+     "unchallenged": {
+      "gesture": "He folds his knees.",
+      "text": "I got 11 on the written test."
+     }
+    },
+    {
+     "id": "s_zach_2",
+     "statement": {
+      "gesture": "He puffs out his chest.",
+      "text": "I was in the net. I don't leave the net. Ask anyone."
+     },
+     "pieces": [
+      "photo:p16_feuille",
+      "photoInfo:p16_feuille",
+      "track:t16_zach"
+     ],
+     "reaction": {
+      "gesture": "He smiles for a second.",
+      "text": "Sixty minutes, forty-one saves. I looked up at the stands for my mom. I figured she'd stayed home where it's warm."
+     },
+     "otherwise": {
+      "gesture": "He slouches.",
+      "text": "In the net."
+     },
+     "unchallenged": {
+      "gesture": "He sniffs.",
+      "text": "They gave me the puck. I wanted to give it to her."
+     }
+    },
+    {
+     "id": "s_zach_3",
+     "statement": {
+      "gesture": "He taps his foot.",
+      "text": "Somebody stole the car, that's all. A stranger. There are plenty of strangers."
+     },
+     "pieces": [
+      "photo:p16_mur",
+      "photoInfo:p16_mur",
+      "message:m16_siege",
+      "mail:e16_auto",
+      "note:n16_auto"
+     ],
+     "reaction": {
+      "gesture": "His foot stops.",
+      "text": "For me to get in, I have to push it all the way back. Nineteen forward... My knees would be in the steering wheel. You'd have to be as short as... No."
+     },
+     "otherwise": {
+      "gesture": "He repeats himself.",
+      "text": "A stranger."
+     },
+     "unchallenged": {
+      "gesture": "He spins a puck.",
+      "text": "She brakes for squirrels."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He unfolds his legs.",
+    "text": "My uncle Pat says to ask for a lawyer. He also says don't sign anything. He says a lot of things."
+   },
+   "closing": {
+    "gesture": "He bumps his head on the door frame.",
+    "text": "Ow. When is she coming home?"
+   },
+   "afterwards": {
+    "full": "Zachary Fiset told everything, post included. His father found out that night. He laughed, then yelled, then laughed.",
+    "partial": "Zachary Fiset talked about the game. He kept the post to himself.",
+    "silent": "Zachary Fiset said nothing more. He left the puck on the table. \"For Mom.\""
+   }
+  },
+  {
+   "suspect": "s_patrice",
+   "opening": {
+    "gesture": "He smells of gasoline and vanilla.",
+    "text": "The vanilla's from the pie. Mireille brought it to me on Thursday. That woman pays her debts."
+   },
+   "statements": [
+    {
+     "id": "s_patrice_1",
+     "statement": {
+      "gesture": "He adjusts his cap.",
+      "text": "Mireille's car? Never touched it. I just do the ice."
+     },
+     "pieces": [
+      "message:m16_cacher",
+      "photo:p16_pare",
+      "photoInfo:p16_pare",
+      "photo:p16_poteau",
+      "photoInfo:p16_poteau"
+     ],
+     "reaction": {
+      "gesture": "The cap falls off.",
+      "text": "Fine. The post. Eighty bucks and a pie. But that was on the left! The mirror's on the right! Look closely!"
+     },
+     "otherwise": {
+      "gesture": "He puts it back on.",
+      "text": "Just the ice."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his black fingernails.",
+      "text": "That's grease from the ice machine."
+     }
+    },
+    {
+     "id": "s_patrice_2",
+     "statement": {
+      "gesture": "He whistles a tune.",
+      "text": "At eight? I was going around. I'm always going around."
+     },
+     "pieces": [
+      "photo:p16_glace",
+      "photoInfo:p16_glace",
+      "message:m16_glace"
+     ],
+     "reaction": {
+      "gesture": "He leans over the photo.",
+      "text": "That's me, in the ice! You can even see my thumb. Best picture of my life, and I took it as a joke."
+     },
+     "otherwise": {
+      "gesture": "He goes back to whistling.",
+      "text": "Around."
+     },
+     "unchallenged": {
+      "gesture": "He draws circles on the table.",
+      "text": "Twelve an hour, my whole life."
+     }
+    },
+    {
+     "id": "s_patrice_3",
+     "statement": {
+      "gesture": "He lowers his voice.",
+      "text": "I didn't notice anything special on Friday. No. Nothing."
+     },
+     "pieces": [
+      "message:m16_vestiaire",
+      "message:m16_retour",
+      "photo:p16_cle",
+      "photoInfo:p16_cle",
+      "message:m16_pars",
+      "message:m16_bus"
+     ],
+     "reaction": {
+      "gesture": "He takes off his cap, on purpose this time.",
+      "text": "The coat check was empty at eight. No lights. I figured she was in the bathroom. I didn't want to say it. She's such a good person."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head.",
+      "text": "Nothing special."
+     },
+     "unchallenged": {
+      "gesture": "He looks at the wall.",
+      "text": "It was cold."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up.",
+    "text": "I fixed a lawyer's old clunker last year. He owes me a pie."
+   },
+   "closing": {
+    "gesture": "He leaves his cap on the chair.",
+    "text": "The crossing guard always stopped by to see the ice in the evening. He said it was restful."
+   },
+   "afterwards": {
+    "full": "Patrice Bolduc told everything. He fixed the streetlight on rue Fabre himself. Nobody had asked him to.",
+    "partial": "Patrice Bolduc talked about the ice. As for the empty coat check, he chose to keep quiet.",
+    "silent": "Patrice Bolduc said nothing. He forgot his cap."
+   }
+  },
+  {
+   "suspect": "s_ginette",
+   "opening": {
+    "gesture": "Her feet don't touch the floor.",
+    "text": "I can't stay long, I have to bring my sister some clean clothes. Is she cold in there?"
+   },
+   "statements": [
+    {
+     "id": "s_ginette_1",
+     "statement": {
+      "gesture": "She holds her bag tight on her lap.",
+      "text": "I took the bus. The 55. Like always. I sat up front."
+     },
+     "pieces": [
+      "message:m16_bus",
+      "message:m16_pars",
+      "message:m16_vestiaire"
+     ],
+     "reaction": {
+      "gesture": "She opens her bag, then closes it.",
+      "text": "There wasn't one. I waited a bit. Mimi was crying on the phone, she never cries. Normand's coat was right there."
+     },
+     "otherwise": {
+      "gesture": "She half smiles.",
+      "text": "The 55. Up front."
+     },
+     "unchallenged": {
+      "gesture": "She swings her feet.",
+      "text": "The drivers are nice."
+     }
+    },
+    {
+     "id": "s_ginette_2",
+     "statement": {
+      "gesture": "She looks slightly past you.",
+      "text": "My eyes are just fine. I sewed on a button this morning."
+     },
+     "pieces": [
+      "mail:e16_avis",
+      "photo:p16_mur",
+      "photoInfo:p16_mur",
+      "message:m16_siege",
+      "mail:e16_auto",
+      "note:n16_ginette",
+      "calendar:cal16_ginette",
+      "photo:p16_noel",
+      "photoInfo:p16_noel"
+     ],
+     "reaction": {
+      "gesture": "She feels for the button with her fingertips.",
+      "text": "It's sewn on backwards, isn't it? You can tell me. The doctor showed me a letter, and all I saw was a cloud. A little cloud in the middle of everything."
+     },
+     "otherwise": {
+      "gesture": "She pats her sleeve.",
+      "text": "Just fine, I'm telling you."
+     },
+     "unchallenged": {
+      "gesture": "She squints.",
+      "text": "That's a nice tie. Is it a tie?"
+     }
+    },
+    {
+     "id": "s_ginette_3",
+     "statement": {
+      "gesture": "She rummages in her bag.",
+      "text": "It's awful, what's happening to my sister. I prayed all night they'd find out who did it."
+     },
+     "pieces": [
+      "photo:p16_sac",
+      "photoInfo:p16_sac",
+      "message:m16_porte",
+      "message:m16_choc",
+      "message:m16_efface",
+      "message:m16_police"
+     ],
+     "reaction": {
+      "gesture": "She takes out an empty cookie tin.",
+      "text": "Ginger. They're her favorite. I told myself it was a snowbank. I slowed down, I swear. I didn't see anything. Then on Saturday they took her away, and that, I saw. That, I saw perfectly."
+     },
+     "otherwise": {
+      "gesture": "She wipes her nose.",
+      "text": "All night."
+     },
+     "unchallenged": {
+      "gesture": "She puts the tin away.",
+      "text": "Is the gentleman in pain?"
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She climbs down from the chair, holding on to the edge.",
+    "text": "Give my sister's lawyer to my sister. I need one of my own. It's time."
+   },
+   "closing": {
+    "gesture": "She holds out the bag of clothes.",
+    "text": "Will you give her this? And tell her... No. No, I'll tell her myself."
+   },
+   "afterwards": {
+    "full": "After the verdict, Ginette went to see Théodore. She spoke for ten minutes at the wrong door. The nurse led her to the right one.",
+    "partial": "After the verdict, Ginette admitted the pharmacy, not the impact. Mireille went home. They're not talking yet.",
+    "silent": "Ginette said nothing. She asked if someone could turn on the light. It was on."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Mireille Cloutier",
+    "text": "I'm home. I ate a ginger cookie. I cried on it. I don't know what to say to her yet."
+   },
+   {
+    "kind": "message",
+    "from": "Odile Lapointe",
+    "text": "Dad wants to meet Ginette. He says someone who drives for her sister deserves at least a coffee."
+   },
+   {
+    "kind": "press",
+    "from": "The Plateau Daily",
+    "title": "212 cards for the crossing guard",
+    "text": "One of them says: \"Come back, we don't know how to cross.\""
+   },
+   {
+    "kind": "message",
+    "from": "Zachary Fiset",
+    "text": "my dad knows about the post. thanks a lot"
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "The Plateau Daily",
+    "title": "Rue Fabre: principal cleared",
+    "text": "The case came down to a seat moved nineteen centimeters forward."
+   },
+   {
+    "kind": "message",
+    "from": "Normand Fiset",
+    "text": "Mireille's here. She's asleep. I bought pills. I bought twelve boxes."
+   },
+   {
+    "kind": "message",
+    "from": "Patrice Bolduc",
+    "text": "The coat check's closed until further notice. People keep their coats on. It's not the same."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "The Plateau Daily",
+    "title": "Rue Fabre: wrong person, and still no answers",
+    "text": "\"Ask yourself who could reach the pedals,\" says a neighbor."
+   },
+   {
+    "kind": "message",
+    "from": "Odile Lapointe",
+    "text": "That's not it. Dad shakes his head when I read him the paper."
+   },
+   {
+    "kind": "message",
+    "from": "Mireille Cloutier",
+    "text": "Somebody bought me pills that night. And cookies."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Montreal police",
+    "text": "Mireille goes before the judge at 9:00 tomorrow. We need more than a side mirror."
+   },
+   {
+    "kind": "press",
+    "from": "The Plateau Daily",
+    "title": "Snow covers everything on rue Fabre",
+    "text": "Someone has planted a \"STOP\" sign in the snowbank."
+   },
+   {
+    "kind": "message",
+    "from": "Zachary Fiset",
+    "text": "i put the puck on her pillow"
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_016_ok",
+   "text": "It's Lacaze. Théodore is on his feet. He tried to help the nurses cross the hallway. I'm coming home. I bought a wool hat. A green one."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_016_ko",
+   "text": "It's Lacaze. We don't have the right person. But the car knows who sat in it. Read the seat again."
+  }
+ }
+}
