@@ -1,0 +1,93 @@
+    t =   156.94s     Synthesize event
+    t =   157.45s     Wait for com.aizenpyth.screenshot to idle
+    t =   157.92s Find the "profile.settings" Any
+    t =   160.76s     Find the "profile.settings" Any (retry 1)
+    t =   163.20s     Find the "profile.settings" Any (retry 2)
+    t =   164.06s Swipe up Target Application 'com.aizenpyth.screenshot'
+    t =   164.06s     Wait for com.aizenpyth.screenshot to idle
+    t =   164.07s     Find the Target Application 'com.aizenpyth.screenshot'
+    t =   164.16s     Check for interrupting elements affecting "Conclude" Application
+    t =   164.27s     Synthesize event
+    t =   164.76s     Wait for com.aizenpyth.screenshot to idle
+    t =   165.23s Waiting 10.0s for "profile.settings" Any to exist
+    t =   166.24s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   166.25s         Checking existence of `"profile.settings" Any`
+    t =   166.93s         Capturing element debug description
+    t =   167.25s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   167.25s         Checking existence of `"profile.settings" Any`
+    t =   167.87s         Capturing element debug description
+    t =   168.28s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   168.28s         Checking existence of `"profile.settings" Any`
+    t =   168.83s         Capturing element debug description
+    t =   169.24s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   169.24s         Checking existence of `"profile.settings" Any`
+    t =   170.05s         Capturing element debug description
+    t =   170.26s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   170.26s         Checking existence of `"profile.settings" Any`
+    t =   170.78s         Capturing element debug description
+    t =   171.29s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   171.29s         Checking existence of `"profile.settings" Any`
+    t =   171.88s         Capturing element debug description
+    t =   172.28s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   172.28s         Checking existence of `"profile.settings" Any`
+    t =   172.96s         Capturing element debug description
+    t =   173.28s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   173.28s         Checking existence of `"profile.settings" Any`
+    t =   174.00s         Capturing element debug description
+    t =   174.29s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   174.29s         Checking existence of `"profile.settings" Any`
+    t =   175.09s         Capturing element debug description
+    t =   175.23s     Checking `Expect predicate `existsNoRetry == 1` for object "profile.settings" Any`
+    t =   175.23s         Checking existence of `"profile.settings" Any`
+    t =   175.54s         Capturing element debug description
+    t =   175.54s     Checking existence of `"profile.settings" Any`
+    t =   176.80s Collecting debug information to assist test failure triage
+    t =   176.80s     Requesting snapshot of accessibility hierarchy for app with pid 20487
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testCareerAndSettings] : XCTAssertTrue failed - Missing: Paramètres
+--
+    t =    28.71s     Wait for com.aizenpyth.screenshot to idle
+    t =    28.72s     Find the "search.express" Button
+    t =    29.21s     Check for interrupting elements affecting "search.express" Button
+    t =    29.37s     Synthesize event
+    t =    29.37s         Find the "search.express" Button
+    t =    29.79s         Find the "search.express" Button
+    t =    30.12s         Find the "search.express" Button
+    t =    30.75s     Wait for com.aizenpyth.screenshot to idle
+    t =    30.78s Waiting 4.0s for "express.start" Any to exist
+    t =    31.82s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    31.82s         Checking existence of `"express.start" Any`
+    t =    32.21s         Capturing element debug description
+    t =    32.83s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    32.84s         Checking existence of `"express.start" Any`
+    t =    33.38s         Capturing element debug description
+    t =    33.79s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    33.79s         Checking existence of `"express.start" Any`
+    t =    34.29s         Capturing element debug description
+    t =    34.79s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    34.79s         Checking existence of `"express.start" Any`
+    t =    35.08s         Capturing element debug description
+    t =    35.09s     Checking existence of `"express.start" Any`
+    t =    35.83s Collecting debug information to assist test failure triage
+    t =    35.83s     Requesting snapshot of accessibility hierarchy for app with pid 27112
+    t =    36.21s Added attachment named 'retry-Alerte express'
+    t =    36.23s Checking existence of `"search.express" Button`
+    t =    36.69s Waiting 6.0s for "express.start" Any to exist
+    t =    37.75s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    37.75s         Checking existence of `"express.start" Any`
+    t =    38.76s         Capturing element debug description
+    t =    39.71s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    39.71s         Checking existence of `"express.start" Any`
+    t =    40.02s         Capturing element debug description
+    t =    40.75s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    40.75s         Checking existence of `"express.start" Any`
+    t =    41.09s         Capturing element debug description
+    t =    41.72s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    41.72s         Checking existence of `"express.start" Any`
+    t =    42.27s         Capturing element debug description
+    t =    42.69s     Checking `Expect predicate `existsNoRetry == 1` for object "express.start" Any`
+    t =    42.70s         Checking existence of `"express.start" Any`
+    t =    43.01s         Capturing element debug description
+    t =    43.01s     Checking existence of `"express.start" Any`
+    t =    43.52s Collecting debug information to assist test failure triage
+    t =    43.53s     Requesting snapshot of accessibility hierarchy for app with pid 27112
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testExpressAlert] : XCTAssertTrue failed - Missing: après « Alerte express »

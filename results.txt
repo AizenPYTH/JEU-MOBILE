@@ -1,0 +1,11 @@
+objc[19818]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108634310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1086dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testCareerAndSettings] : XCTAssertTrue failed - Missing: Paramètres
+Test Case '-[ScreenshotUITests.MainFlowTests testCareerAndSettings]' failed (178.348 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:110: error: -[ScreenshotUITests.MainFlowTests testExpressAlert] : XCTAssertTrue failed - Missing: après « Alerte express »
+Test Case '-[ScreenshotUITests.MainFlowTests testExpressAlert]' failed (43.984 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testRemindersOfANewPlayer]' passed (127.434 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testSearchMode]' passed (133.369 seconds).
+	 Executed 4 tests, with 2 failures (0 unexpected) in 483.135 (483.141) seconds
+	 Executed 4 tests, with 2 failures (0 unexpected) in 483.135 (483.142) seconds
+	 Executed 4 tests, with 2 failures (0 unexpected) in 483.135 (483.143) seconds
+commit 7c6469dafb273d6abe16888064983b94c2f06f80
