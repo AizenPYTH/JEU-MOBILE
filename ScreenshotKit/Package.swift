@@ -21,7 +21,8 @@ var targets: [Target] = [
         name: "CaseLibrary",
         dependencies: ["CaseEngine"],
         resources: [.copy("Resources/Cases"), .copy("Resources/CasesEn"), .copy("Resources/Rules"),
-                    .copy("Resources/Daily"), .copy("Resources/DailyEn")]
+                    .copy("Resources/Daily"), .copy("Resources/DailyEn"),
+                    .copy("Resources/Search"), .copy("Resources/SearchEn")]
     ),
     .target(
         name: "StoryEngine",

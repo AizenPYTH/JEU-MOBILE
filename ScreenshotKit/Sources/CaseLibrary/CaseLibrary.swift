@@ -26,10 +26,17 @@ public enum CaseLibrary {
         return try CaseLoader.loadRules(data)
     }
 
-    /// « L'affaire du jour »: the 60 challenges (`Resources/Daily`, see scripts/daily/gen_daily.py).
+    /// « L'affaire du jour »: the challenges (`Resources/Daily`, see scripts/daily/gen_daily.py).
     public static func loadDaily(english: Bool = false) throws -> DailyCatalog {
         let url = Bundle.module.url(forResource: english ? "DailyEn" : "Daily", withExtension: nil)?.appendingPathComponent("daily.json")
         guard let url, let data = try? Data(contentsOf: url) else { throw CaseLoadError.missingFile("daily.json") }
         return try JSONDecoder().decode(DailyCatalog.self, from: data)
+    }
+
+    /// « Avis de recherche »: the levels (`Resources/Search`, see scripts/search/gen_search.py).
+    public static func loadSearch(english: Bool = false) throws -> SearchCatalog {
+        let url = Bundle.module.url(forResource: english ? "SearchEn" : "Search", withExtension: nil)?.appendingPathComponent("search.json")
+        guard let url, let data = try? Data(contentsOf: url) else { throw CaseLoadError.missingFile("search.json") }
+        return try JSONDecoder().decode(SearchCatalog.self, from: data)
     }
 }
