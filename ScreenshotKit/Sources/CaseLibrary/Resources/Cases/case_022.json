@@ -1,0 +1,1765 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "FAUX TESTAMENT",
+  "city": "Fribourg",
+  "place": "4, rue des Lilas",
+  "subject": "Hermance Genoud",
+  "subjectLabel": "DÉFUNTE",
+  "subjectAge": 88,
+  "subjectContact": "me",
+  "lastContact": "2027-09-02 21:14",
+  "latitude": 46.806,
+  "longitude": 7.161
+ },
+ "schemaVersion": 1,
+ "id": "case_022",
+ "number": 22,
+ "title": "RUE DES LILAS",
+ "tagline": "Un testament parfait. Daté de 2019. L'adresse, elle, est de 2022.",
+ "synopsis": [
+  "Hermance Genoud s'est éteinte dans son sommeil, à 88 ans, une tasse de tisane à la main. Personne ne lui voulait de mal.",
+  "Deux semaines plus tard, on trouve un testament dans son piano. Il donne tout à Dalila, son aide à domicile. Tout le monde regarde Dalila de travers.",
+  "Le notaire a un doute. Le papier est faux. Mais qui fabrique un faux testament ? Et surtout, pour qui ?"
+ ],
+ "objective": "Trouver qui a écrit le faux testament d'Hermance.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_022_lacaze",
+  "text": "Lacaze, depuis la Suisse. Tout est propre, même les suspects. D'habitude, un faux testament, on cherche à qui il profite. Ici, c'est écrit en gros dessus. C'est trop facile. Je me méfie des gens qui signent leur crime avec le nom d'un autre."
+ },
+ "opening": {
+  "message": "m22_nina_app"
+ },
+ "relative": {
+  "name": "Nina Clerc",
+  "relation": "Filleule d'Hermance",
+  "contact": "nina22",
+  "afterSeconds": 45,
+  "intro": "Nina, sa filleule. Marraine corrigeait les faire-part de décès au crayon. Elle n'aurait jamais laissé un papier pareil. Je veux que Dalila puisse rentrer chez elle la tête haute.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Le papier dit « rue des Lilas ». Moi petite, c'était le chemin de la Gare. C'est bête, comme détail ?",
+    "accepts": [
+     "message:m22_ville",
+     "photo:p22_panneau",
+     "photoInfo:p22_panneau",
+     "photo:p22_testament",
+     "photoInfo:p22_testament"
+    ],
+    "reaction": "En 2019 cette rue n'existait pas ! Donc le papier a été écrit après.",
+    "otherwise": "La ville a envoyé un message, il y a longtemps. Remontez."
+   },
+   {
+    "id": "rq2",
+    "text": "L'écriture est belle, sur ce testament. Trop belle, non ?",
+    "accepts": [
+     "note:n22_main",
+     "photo:p22_lettre",
+     "photoInfo:p22_lettre"
+    ],
+    "reaction": "Elle écrivait « comme dans un train ». Là, le train est à l'arrêt.",
+    "otherwise": "Elle photographiait ses lettres avant de les poster. Comparez."
+   },
+   {
+    "id": "rq3",
+    "text": "Dalila n'avait pas besoin de tricher. Vous comprenez ce que je veux dire ?",
+    "accepts": [
+     "message:m22_vrai",
+     "note:n22_dalila"
+    ],
+    "reaction": "La maison était déjà pour elle. Dans le vrai. Alors pourquoi fabriquer un faux ?",
+    "otherwise": "Il existe un vrai testament. Le notaire en parle."
+   },
+   {
+    "id": "rq4",
+    "text": "On a trouvé le papier dans le piano. Quelqu'un l'a posé là. Quand ?",
+    "accepts": [
+     "photo:p22_alger",
+     "photoInfo:p22_alger",
+     "message:m22_conge",
+     "calendar:cal22_dalila"
+    ],
+    "reaction": "Dalila était à Alger. Et le piano est accordé tous les ans, on l'aurait vu avant.",
+    "otherwise": "Dalila était en vacances. Vérifiez les dates."
+   },
+   {
+    "id": "rq5",
+    "text": "Alors à qui ça sert, un faux si facile à voir ?",
+    "accepts": [
+     "mail:ml22_indigne",
+     "message:m22_yvette",
+     "message:m22_lettres",
+     "message:m22_encore",
+     "mail:ml22_banque",
+     "track:t22_cedric",
+     "photo:p22_calendrier",
+     "photoInfo:p22_calendrier"
+    ],
+    "reaction": "À celui qui hérite quand Dalila est punie. C'est affreux. Elle lui donnait des chocolats.",
+    "otherwise": "Quelqu'un a posé une drôle de question au notaire. Regardez les mails."
+   }
+  ],
+  "closing": "Dalila a les clés. Elle a nettoyé la cuisine, par habitude, puis elle s'est assise au piano. Une seule note. C'était la bonne."
+ },
+ "firstLead": "Le testament est photographié dans le téléphone. Lisez l'adresse, puis cherchez depuis quand elle existe.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-09-18 14:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_hermance",
+   "label": "Tablette d'Hermance",
+   "model": "iPad",
+   "wallpaper": "storm",
+   "batteryPercent": 34,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Hermance Genoud",
+     "phone": "+41 26 555 01 10",
+     "relation": "Moi",
+     "avatarHue": 0.8,
+     "email": "hermance.genoud@mailo.ch",
+     "birthday": "11/06/1939",
+     "isOwner": true
+    },
+    {
+     "id": "dalila22",
+     "name": "Dalila Morand",
+     "phone": "+41 79 555 01 21",
+     "relation": "Mon aide. Ma Dalila",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "cedric22",
+     "name": "Cédric Genoud",
+     "phone": "+41 79 555 01 32",
+     "relation": "Neveu. Garage",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "blaise22",
+     "name": "Blaise Corboz",
+     "phone": "+41 26 555 01 43",
+     "relation": "Professeur de piano, au-dessus",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "nina22",
+     "name": "Nina",
+     "phone": "+41 79 555 01 54",
+     "relation": "Ma filleule",
+     "avatarHue": 0.9,
+     "birthday": "02/05/2003"
+    },
+    {
+     "id": "notaire22",
+     "name": "Me Python",
+     "phone": "+41 26 555 01 65",
+     "relation": "Notaire",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "yvette22",
+     "name": "Yvette",
+     "phone": "+41 26 555 01 76",
+     "relation": "Jass du jeudi",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "ville22",
+     "name": "Ville de Fribourg",
+     "phone": "+41 26 555 01 87",
+     "relation": "",
+     "avatarHue": 0.5
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c22_nina",
+     "participants": [
+      "nina22"
+     ],
+     "messages": [
+      {
+       "id": "m22_nina_01",
+       "from": "nina22",
+       "at": "2027-08-20 18:00",
+       "text": "Marraine tu as mis un like à une photo de tracteur"
+      },
+      {
+       "id": "m22_nina_02",
+       "from": "me",
+       "at": "2027-08-20 18:10",
+       "text": "C'est un beau tracteur."
+      },
+      {
+       "id": "m22_nina_03",
+       "from": "nina22",
+       "at": "2027-08-20 18:11",
+       "text": "Il a 12 likes. Tu en as mis 11"
+      },
+      {
+       "id": "m22_nina_04",
+       "from": "me",
+       "at": "2027-09-02 21:14",
+       "text": "Bonne nuit ma grande. Je lis un livre où tout le monde est duc."
+      },
+      {
+       "id": "m22_nina_app",
+       "from": "nina22",
+       "at": "2027-09-18 13:30",
+       "text": "dalila a pleuré quand on a lu le papier. on ne pleure pas comme ça quand on gagne",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c22_dalila",
+     "participants": [
+      "dalila22"
+     ],
+     "messages": [
+      {
+       "id": "m22_dalila_01",
+       "from": "dalila22",
+       "at": "2027-03-11 08:30",
+       "text": "Votre pilule bleue est à côté du chocolat. PAS l'inverse"
+      },
+      {
+       "id": "m22_dalila_02",
+       "from": "me",
+       "at": "2027-03-11 09:10",
+       "text": "J'ai commencé par le chocolat."
+      },
+      {
+       "id": "m22_merite",
+       "from": "dalila22",
+       "at": "2027-05-02 19:00",
+       "text": "Neuf ans que je m'occupe de vous mieux que votre famille. Un jour il faudra bien qu'on me le rende !"
+      },
+      {
+       "id": "m22_dalila_04",
+       "from": "me",
+       "at": "2027-05-02 19:05",
+       "text": "Je vous le rends au jass, tous les soirs."
+      },
+      {
+       "id": "m22_conge",
+       "from": "dalila22",
+       "at": "2027-09-01 17:20",
+       "text": "Bien arrivée chez ma mère à Alger ! Je reviens le 16. Yvette passe tous les jours. Mangez !!",
+       "photo": "p22_alger"
+      }
+     ]
+    },
+    {
+     "id": "c22_cedric",
+     "participants": [
+      "cedric22"
+     ],
+     "messages": [
+      {
+       "id": "m22_cedric_01",
+       "from": "cedric22",
+       "at": "2027-01-05 12:00",
+       "text": "Bonne année tata. Je peux avoir une avance pour le garage ?"
+      },
+      {
+       "id": "m22_cedric_02",
+       "from": "me",
+       "at": "2027-01-05 12:30",
+       "text": "Bonne année Cédric. Non."
+      },
+      {
+       "id": "m22_lettres",
+       "from": "cedric22",
+       "at": "2027-04-08 10:00",
+       "text": "Tata, tu m'écrirais une lettre ? À la main. Une longue. Ça fait plaisir, une vraie lettre de toi."
+      },
+      {
+       "id": "m22_encore",
+       "from": "cedric22",
+       "at": "2027-04-15 18:00",
+       "text": "Bien reçu ! Tu peux en refaire une ? Avec plus de majuscules ? C'est beau, tes majuscules"
+      },
+      {
+       "id": "m22_cedric_05",
+       "from": "me",
+       "at": "2027-04-15 18:20",
+       "text": "Tu n'as jamais tant aimé mes majuscules."
+      },
+      {
+       "id": "m22_calendrier",
+       "from": "cedric22",
+       "at": "2027-06-20 09:15",
+       "text": "Le calendrier du garage 2028 est en avance ! Du beau papier, hein ? Je t'en garde un",
+       "photo": "p22_calendrier"
+      }
+     ]
+    },
+    {
+     "id": "c22_blaise",
+     "participants": [
+      "blaise22"
+     ],
+     "messages": [
+      {
+       "id": "m22_blaise_01",
+       "from": "blaise22",
+       "at": "2027-02-10 20:00",
+       "text": "Vous jouez trop fort, Hermance. Et faux."
+      },
+      {
+       "id": "m22_blaise_02",
+       "from": "me",
+       "at": "2027-02-10 20:05",
+       "text": "Je suis sourde. Quelle est votre excuse ?"
+      },
+      {
+       "id": "m22_piano",
+       "from": "blaise22",
+       "at": "2027-07-12 21:00",
+       "text": "Ce piano ne doit pas finir chez n'importe qui. Je ferai tout pour l'avoir. Tout."
+      },
+      {
+       "id": "m22_blaise_04",
+       "from": "me",
+       "at": "2027-07-12 21:10",
+       "text": "Commencez par être poli."
+      },
+      {
+       "id": "m22_blaise",
+       "from": "blaise22",
+       "at": "2027-09-05 10:00",
+       "text": "Je suis à l'hôpital, pour ma main. Je reviens le 17. Je sais que vous ne lirez pas ceci. Je vous l'écris quand même",
+       "photo": "p22_hopital"
+      }
+     ]
+    },
+    {
+     "id": "c22_notaire",
+     "participants": [
+      "notaire22"
+     ],
+     "messages": [
+      {
+       "id": "m22_vrai",
+       "from": "notaire22",
+       "at": "2027-02-03 11:00",
+       "text": "Chère Madame, votre testament de 2023 est bien au coffre. Il est valable. Rien à changer ?"
+      },
+      {
+       "id": "m22_notaire_02",
+       "from": "me",
+       "at": "2027-02-03 11:30",
+       "text": "Rien. La maison pour Dalila, le piano pour Blaise, les nains de jardin pour Cédric."
+      },
+      {
+       "id": "m22_faux",
+       "from": "notaire22",
+       "at": "2027-09-17 16:00",
+       "text": "On a trouvé ceci dans le piano, hier à 17h. Je l'envoie à tous vos appareils pour le dossier.",
+       "photo": "p22_testament"
+      }
+     ]
+    },
+    {
+     "id": "c22_yvette",
+     "participants": [
+      "yvette22"
+     ],
+     "messages": [
+      {
+       "id": "m22_yvette_01",
+       "from": "yvette22",
+       "at": "2027-08-26 15:00",
+       "text": "Tu as triché jeudi"
+      },
+      {
+       "id": "m22_yvette_02",
+       "from": "me",
+       "at": "2027-08-26 15:10",
+       "text": "Prouve-le."
+      },
+      {
+       "id": "m22_yvette_03",
+       "from": "yvette22",
+       "at": "2027-09-03 09:20",
+       "text": "Hermance ? J'ai frappé trois fois. J'entre",
+       "unread": true
+      },
+      {
+       "id": "m22_yvette",
+       "from": "yvette22",
+       "at": "2027-09-14 18:40",
+       "text": "Je continue de t'écrire, c'est bête. Cédric est venu « aérer ». Deux heures pour aérer. Il a joué une note de piano"
+      }
+     ]
+    },
+    {
+     "id": "c22_ville",
+     "participants": [
+      "ville22"
+     ],
+     "messages": [
+      {
+       "id": "m22_ville",
+       "from": "ville22",
+       "at": "2021-12-06 09:00",
+       "text": "Dès le 1er janvier 2022, le chemin de la Gare devient la rue des Lilas. Les numéros ne changent pas."
+      },
+      {
+       "id": "m22_ville_02",
+       "from": "me",
+       "at": "2021-12-06 10:00",
+       "text": "Il n'y a pas un seul lilas."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k22_08",
+     "contact": "notaire22",
+     "direction": "outgoing",
+     "at": "2027-02-03 11:40",
+     "durationSeconds": 500
+    },
+    {
+     "id": "k22_03",
+     "contact": "cedric22",
+     "direction": "missed",
+     "at": "2027-08-15 12:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k22_04",
+     "contact": "cedric22",
+     "direction": "missed",
+     "at": "2027-08-22 12:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k22_05",
+     "contact": "yvette22",
+     "direction": "outgoing",
+     "at": "2027-08-26 15:20",
+     "durationSeconds": 1800
+    },
+    {
+     "id": "k22_01",
+     "contact": "nina22",
+     "direction": "incoming",
+     "at": "2027-08-29 19:00",
+     "durationSeconds": 1300
+    },
+    {
+     "id": "k22_06",
+     "contact": "blaise22",
+     "direction": "incoming",
+     "at": "2027-08-30 10:00",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k22_02",
+     "contact": "dalila22",
+     "direction": "incoming",
+     "at": "2027-09-01 17:30",
+     "durationSeconds": 600
+    },
+    {
+     "id": "k22_07",
+     "contact": "yvette22",
+     "direction": "missed",
+     "at": "2027-09-03 09:05",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl22_maison",
+     "name": "4, rue des Lilas",
+     "kind": "home",
+     "x": 0.7,
+     "y": 0.43,
+     "latitude": 46.806,
+     "longitude": 7.161,
+     "about": "Un piano, sept nains de jardin, aucun lilas"
+    },
+    {
+     "id": "pl22_garage",
+     "name": "Garage Genoud",
+     "kind": "industrial",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 46.815,
+     "longitude": 7.148,
+     "about": "Fermé un jour sur deux"
+    },
+    {
+     "id": "pl22_hopital",
+     "name": "Hôpital cantonal",
+     "kind": "work",
+     "x": 0.21,
+     "y": 0.88,
+     "latitude": 46.793,
+     "longitude": 7.15,
+     "about": "Service de chirurgie de la main"
+    },
+    {
+     "id": "pl22_notaire",
+     "name": "Étude Python",
+     "kind": "work",
+     "x": 0.52,
+     "y": 0.52,
+     "latitude": 46.8035,
+     "longitude": 7.157,
+     "about": "Un coffre, et un vrai testament dedans"
+    },
+    {
+     "id": "pl22_yvette",
+     "name": "Chez Yvette",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.4,
+     "latitude": 46.807,
+     "longitude": 7.165,
+     "about": "Les cartes sont toujours sur la table"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t22_cedric",
+     "contact": "cedric22",
+     "points": [
+      {
+       "id": "tp_t22_cedric_1",
+       "at": "2027-09-14 16:20",
+       "place": "pl22_maison",
+       "note": "Deux heures sur place"
+      },
+      {
+       "id": "tp_t22_cedric_2",
+       "at": "2027-09-14 18:25",
+       "place": "pl22_garage"
+      }
+     ]
+    },
+    {
+     "id": "t22_blaise",
+     "contact": "blaise22",
+     "points": [
+      {
+       "id": "tp_t22_blaise_1",
+       "at": "2027-09-04 08:00",
+       "place": "pl22_hopital"
+      },
+      {
+       "id": "tp_t22_blaise_2",
+       "at": "2027-09-17 11:00",
+       "place": "pl22_hopital",
+       "note": "Sort avec un plâtre"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p22_testament",
+     "takenAt": "2027-09-16 17:05",
+     "source": "received",
+     "scene": "document",
+     "caption": "Une feuille épaisse, écrite à la main, de belles majuscules.",
+     "details": "Au dos, en transparence, on devine un petit dessin imprimé : une clé à molette.",
+     "from": "notaire22",
+     "receivedAt": "2027-09-17 16:00",
+     "style": "document",
+     "lines": [
+      "Fribourg, le 3 mai 2019",
+      "Je donne tout à Dalila Morand,",
+      "et ma maison du 4, rue des Lilas.",
+      "Hermance Genoud"
+     ],
+     "place": "4, rue des Lilas",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p22_calendrier",
+     "takenAt": "2027-06-20 09:10",
+     "source": "received",
+     "scene": "document",
+     "caption": "Un calendrier en papier épais.",
+     "details": "En bas de chaque page, un petit dessin imprimé : une clé à molette.",
+     "from": "cedric22",
+     "receivedAt": "2027-06-20 09:15",
+     "style": "document",
+     "lines": [
+      "GARAGE GENOUD — 2028",
+      "Janvier : « On répare »",
+      "Février : « On répare encore »"
+     ],
+     "place": "Garage Genoud",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p22_lettre",
+     "takenAt": "2027-04-12 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une lettre pour Cédric, avant de la mettre dans l'enveloppe.",
+     "details": "L'écriture tremble depuis son accident de 2020. Sur le testament, elle ne tremble pas.",
+     "style": "document",
+     "lines": [
+      "Cher Cédric,",
+      "Il pleut. Le chat du voisin aussi.",
+      "Travaille.",
+      "Tante Hermance"
+     ],
+     "place": "4, rue des Lilas",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_alger",
+     "takenAt": "2027-09-01 17:00",
+     "source": "received",
+     "scene": "vitrine",
+     "caption": "Dalila et sa mère sur un balcon, face à la mer.",
+     "details": "Deux billets d'avion sur la table : 1er et 16 septembre.",
+     "from": "dalila22",
+     "receivedAt": "2027-09-01 17:20",
+     "place": "Alger",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p22_hopital",
+     "takenAt": "2027-09-05 09:50",
+     "source": "received",
+     "scene": "bed",
+     "caption": "Une main droite dans un gros plâtre.",
+     "details": "Quelqu'un a dessiné un clavier sur le plâtre.",
+     "from": "blaise22",
+     "receivedAt": "2027-09-05 10:00",
+     "place": "Hôpital cantonal",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p22_nains",
+     "takenAt": "2027-05-10 11:00",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Sept nains de jardin sous la pluie.",
+     "details": "Chacun a une étiquette : « Pour Cédric ».",
+     "place": "4, rue des Lilas",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_panneau",
+     "takenAt": "2022-01-10 14:00",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "Un panneau de rue tout neuf.",
+     "details": "L'ancien panneau est posé par terre, juste dessous.",
+     "style": "document",
+     "lines": [
+      "RUE DES LILAS",
+      "(chemin de la Gare)"
+     ],
+     "place": "4, rue des Lilas",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_jass",
+     "takenAt": "2027-08-26 16:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une ardoise de jeu.",
+     "details": "Yvette a écrit « tricheuse » et souligné.",
+     "style": "document",
+     "lines": [
+      "Hermance : 1 012",
+      "Yvette : 988",
+      "Dossier : à suivre"
+     ],
+     "place": "Chez Yvette",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_piano",
+     "takenAt": "2027-07-13 09:00",
+     "source": "camera",
+     "scene": "gallery",
+     "caption": "Un vieux piano noir.",
+     "details": "Un papier scotché dessus : « Pour Blaise. S'il est poli. »",
+     "place": "4, rue des Lilas",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_chat",
+     "takenAt": "2027-08-02 08:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "Un chat mouillé sur un paillasson.",
+     "details": "Ce n'est pas le sien. Il a sa gamelle quand même.",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_doigt",
+     "takenAt": "2027-07-30 15:00",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Le pouce d'Hermance.",
+     "details": "Il y en a quarante et une comme ça.",
+     "style": "blurry",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_choco",
+     "takenAt": "2027-06-01 10:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de supermarché.",
+     "details": "Au dos : « Dire à Dalila que c'était pour Yvette ».",
+     "style": "document",
+     "lines": [
+      "Chocolat noir (×6) — 14.70",
+      "Chocolat au lait (×6) — 14.70",
+      "Laitue (×1) — 1.95"
+     ],
+     "device": "iPad"
+    },
+    {
+     "id": "p22_tractor",
+     "takenAt": "2027-08-20 17:50",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : une photo de tracteur.",
+     "details": "Elle voulait l'agrandir. Elle l'a capturée huit fois.",
+     "style": "screenshot",
+     "lines": [
+      "« Mon nouveau bébé 🚜 »",
+      "12 j'aime",
+      "Commentaire d'Hermance : « Il est propre »"
+     ],
+     "device": "iPad"
+    },
+    {
+     "id": "p22_livre",
+     "takenAt": "2027-09-01 21:00",
+     "source": "camera",
+     "scene": "books",
+     "caption": "Un livre ouvert sur un genou.",
+     "details": "Elle a souligné : « Le duc entra. » Et écrit : « Encore ! »",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_nina",
+     "takenAt": "2027-05-02 13:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Un anniversaire, une fille qui rit, un gâteau.",
+     "details": "Le pouce d'Hermance est là aussi.",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_mots",
+     "takenAt": "2027-08-10 11:00",
+     "source": "screenshot",
+     "scene": "document",
+     "caption": "Une grille de mots croisés.",
+     "details": "Elle a inventé deux mots.",
+     "style": "document",
+     "lines": [
+      "7 vertical : « Héritier, en trois lettres »",
+      "Réponse d'Hermance : NON"
+     ],
+     "device": "iPad"
+    },
+    {
+     "id": "p22_lune",
+     "takenAt": "2027-08-17 22:00",
+     "source": "camera",
+     "scene": "sky",
+     "caption": "Une lune floue au-dessus d'un toit.",
+     "details": "Avec un pouce.",
+     "style": "night",
+     "device": "iPad"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal22_jass",
+     "start": "2027-08-26 14:30",
+     "title": "Jass chez Yvette",
+     "location": "Chez Yvette",
+     "notes": "Ne pas se faire prendre"
+    },
+    {
+     "id": "cal22_dalila",
+     "start": "2027-09-01 06:00",
+     "end": "2027-09-16 22:00",
+     "title": "Dalila en vacances",
+     "location": "Alger",
+     "notes": "Manger quand même"
+    },
+    {
+     "id": "cal22_nina",
+     "start": "2027-09-25 12:00",
+     "title": "Repas avec Nina",
+     "notes": "Lui donner la broche"
+    },
+    {
+     "id": "cal22_notaire",
+     "start": "2027-10-04 10:00",
+     "title": "Me Python : rien à changer",
+     "location": "Étude Python",
+     "notes": "Y aller pour le café"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n22_main",
+     "title": "Ma main",
+     "createdAt": "2020-10-12 10:00",
+     "modifiedAt": "2020-10-30 09:00",
+     "body": "Depuis l'accident du 9 octobre, elle tremble.\nLe docteur dit que c'est pour toujours.\nOn dirait que j'écris dans un train."
+    },
+    {
+     "id": "n22_cedric",
+     "title": "Cédric",
+     "createdAt": "2027-05-20 21:00",
+     "modifiedAt": "2027-08-15 12:10",
+     "body": "Il a encore demandé de l'argent.\nIl a demandé aussi si Dalila savait imiter ma signature. Drôle de question."
+    },
+    {
+     "id": "n22_dalila",
+     "title": "La maison",
+     "createdAt": "2027-02-03 12:00",
+     "modifiedAt": "2027-02-03 12:20",
+     "body": "Dalila ne sait pas pour la maison. Elle refuserait.\nLe notaire le lui dira. Elle ne pourra plus me gronder."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml22_indigne",
+     "folder": "inbox",
+     "fromName": "Me Python",
+     "fromAddress": "etude@python-notaire.ch",
+     "to": "hermance.genoud@mailo.ch",
+     "at": "2027-08-14 09:30",
+     "subject": "Une question de votre neveu",
+     "body": "Chère Madame,\n\nVotre neveu m'a demandé ceci : « Si quelqu'un fabrique un faux testament en sa faveur, il perd tout ? Et alors, tout va à la famille ? »\n\nLa réponse est oui, deux fois. Tout va bien chez vous ?"
+    },
+    {
+     "id": "ml22_reponse",
+     "folder": "sent",
+     "fromName": "Hermance Genoud",
+     "fromAddress": "hermance.genoud@mailo.ch",
+     "to": "etude@python-notaire.ch",
+     "at": "2027-08-14 11:00",
+     "subject": "Re : Une question de votre neveu",
+     "body": "Il prépare un examen, sans doute. À 46 ans. Il est lent."
+    },
+    {
+     "id": "ml22_banque",
+     "folder": "inbox",
+     "fromName": "Banque des Deux Ponts",
+     "fromAddress": "info@deux-ponts.ch",
+     "to": "hermance.genoud@mailo.ch",
+     "at": "2027-08-30 08:00",
+     "subject": "Garage Genoud : votre garantie",
+     "body": "Madame,\n\nVotre neveu a donné votre nom comme garantie. La dette est de 180 000 francs."
+    },
+    {
+     "id": "ml22_ducs",
+     "folder": "inbox",
+     "fromName": "Club des Ducs",
+     "fromAddress": "lecture@club-des-ducs.example",
+     "to": "hermance.genoud@mailo.ch",
+     "at": "2027-09-01 10:00",
+     "subject": "Votre 60e roman !",
+     "body": "Bravo ! Il vous reste trois ducs et un vicomte."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b22_01",
+     "at": "2027-08-30 09:00",
+     "kind": "search",
+     "text": "mon neveu a donné mon nom à la banque"
+    },
+    {
+     "id": "b22_02",
+     "at": "2027-08-15 12:20",
+     "kind": "search",
+     "text": "pourquoi veut-on imiter une signature"
+    },
+    {
+     "id": "b22_03",
+     "at": "2027-08-20 17:55",
+     "kind": "search",
+     "text": "tracteur propre"
+    },
+    {
+     "id": "b22_04",
+     "at": "2027-09-01 20:00",
+     "kind": "search",
+     "text": "y avait-il vraiment autant de ducs"
+    },
+    {
+     "id": "b22_05",
+     "at": "2027-06-01 11:00",
+     "kind": "search",
+     "text": "le chocolat est-il une plante"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv22_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Nina",
+     "body": "On m'a demandé si marraine perdait la tête. J'ai montré l'ardoise du jass.",
+     "level": "normal",
+     "conversation": "c22_nina",
+     "message": {
+      "id": "m_lv22_1",
+      "from": "nina22",
+      "at": "2027-09-18 14:00",
+      "text": "On m'a demandé si marraine perdait la tête. J'ai montré l'ardoise du jass."
+     },
+     "opens": "message:m_lv22_1"
+    },
+    {
+     "id": "lv22_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Yvette",
+     "level": "normal",
+     "call": {
+      "id": "k_lv22_2",
+      "contact": "yvette22",
+      "direction": "missed",
+      "at": "2027-09-18 14:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv22_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv22_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Blaise Corboz",
+     "body": "",
+     "level": "normal",
+     "conversation": "c22_blaise",
+     "from": "blaise22",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv22_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Dalila Morand",
+     "body": "Je rends tout. La maison, les clés, tout. Je veux juste qu'on arrête de me regarder comme ça.",
+     "level": "urgent",
+     "conversation": "c22_dalila",
+     "message": {
+      "id": "m_lv22_4",
+      "from": "dalila22",
+      "at": "2027-09-18 14:04",
+      "text": "Je rends tout. La maison, les clés, tout. Je veux juste qu'on arrête de me regarder comme ça."
+     },
+     "opens": "message:m_lv22_4"
+    },
+    {
+     "id": "lv22_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Me Python",
+     "body": "M. Genoud vient signer à 15h. Si le testament de 2019 est un faux de Mme Morand, il hérite de tout.",
+     "level": "normal",
+     "conversation": "c22_notaire",
+     "message": {
+      "id": "m_lv22_5",
+      "from": "notaire22",
+      "at": "2027-09-18 14:06",
+      "text": "M. Genoud vient signer à 15h. Si le testament de 2019 est un faux de Mme Morand, il hérite de tout."
+     },
+     "opens": "message:m_lv22_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_dalila",
+   "contact": "dalila22",
+   "role": "Aide à domicile",
+   "age": 51,
+   "address": "Villars-sur-Glâne",
+   "statement": "« Je n'ai rien demandé. Je ne savais même pas qu'il y avait un papier. J'étais chez ma mère, à Alger. Reprenez tout, mais laissez-moi sa tasse. »",
+   "verdict": "Dalila Morand héritait déjà de la maison, dans le vrai testament. Le faux était un piège, avec son nom comme appât.",
+   "alibi": "À Alger du 1er au 16 septembre.",
+   "alibiEvidence": "e22_dalila",
+   "trap": "« Un jour il faudra bien qu'on me le rende ! »"
+  },
+  {
+   "id": "s_blaise",
+   "contact": "blaise22",
+   "role": "Professeur de piano",
+   "age": 66,
+   "address": "4, rue des Lilas",
+   "statement": "« Je voulais le piano, oui. Je l'accorde depuis vingt ans en cachette. Mais j'ai la main dans le plâtre. Je n'écris même pas mon nom. »",
+   "verdict": "Blaise Corboz aimait le piano, et un peu la pianiste. Il était à l'hôpital, la main dans le plâtre.",
+   "alibi": "La main droite dans le plâtre depuis le 4 septembre.",
+   "alibiEvidence": "e22_blaise",
+   "trap": "« Je ferai tout pour l'avoir. Tout. »"
+  },
+  {
+   "id": "s_yvette",
+   "contact": "yvette22",
+   "role": "Partenaire de cartes",
+   "age": 84,
+   "address": "Fribourg",
+   "statement": "« J'ai les clés, j'ai arrosé les plantes. Si j'avais fait un faux, il aurait dit que je suis meilleure qu'elle au jass. »",
+   "verdict": "Yvette Schaller avait les clés, et une vieille dispute de cartes. Elle voit mal, elle n'écrit plus qu'à la craie.",
+   "alibi": "Elle a tout raconté à Hermance, jour après jour.",
+   "alibiEvidence": "e22_yvette",
+   "trap": "« Tu as triché jeudi. »"
+  },
+  {
+   "id": "s_cedric",
+   "contact": "cedric22",
+   "role": "Neveu, garagiste",
+   "age": 46,
+   "address": "Fribourg",
+   "statement": "« Je suis triste, c'est tout. Ma tante a été manipulée, on le voit bien. Cette femme a fait un faux, la loi est la loi. Je ne demande rien pour moi. »",
+   "verdict": "Cédric Genoud a écrit un faux exprès pour qu'on le découvre. Il voulait faire accuser Dalila, et hériter à sa place."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e22_testament",
+   "title": "Le papier du piano",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "photoInfo:p22_testament"
+   ],
+   "meaning": "Daté de 2019, et déjà « rue des Lilas ». Au dos, une clé à molette imprimée."
+  },
+  {
+   "id": "e22_rue",
+   "title": "Une rue née en 2022",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "message:m22_ville"
+   ],
+   "meaning": "En 2019, c'était le chemin de la Gare. Le testament est donc un faux."
+  },
+  {
+   "id": "e22_logo",
+   "title": "La clé à molette",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "photoInfo:p22_calendrier"
+   ],
+   "meaning": "Le même petit dessin que sur le testament. C'est le papier du garage."
+  },
+  {
+   "id": "e22_indigne",
+   "title": "« Il perd tout ? »",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "mail:ml22_indigne"
+   ],
+   "meaning": "Il a demandé au notaire ce qui arrive si le bénéficiaire triche. Réponse : tout va à la famille."
+  },
+  {
+   "id": "e22_lettres",
+   "title": "De belles majuscules",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "message:m22_lettres",
+    "message:m22_encore"
+   ],
+   "meaning": "Il s'est fait envoyer des modèles d'écriture par sa tante."
+  },
+  {
+   "id": "e22_aerer",
+   "title": "Deux heures pour aérer",
+   "importance": "supporting",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "message:m22_yvette",
+    "track:t22_cedric"
+   ],
+   "meaning": "Le 14 septembre, il est seul avec le piano. Le papier est trouvé le 16.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_tremble",
+   "title": "Une main qui tremble",
+   "importance": "supporting",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "note:n22_main",
+    "photo:p22_lettre",
+    "photoInfo:p22_lettre"
+   ],
+   "meaning": "Il a copié ses anciennes lettres. Depuis 2020, elle n'écrivait plus ainsi.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_dalila",
+   "title": "Dalila à Alger",
+   "importance": "supporting",
+   "suspects": [
+    "s_dalila"
+   ],
+   "refs": [
+    "photo:p22_alger",
+    "photoInfo:p22_alger",
+    "message:m22_conge"
+   ],
+   "meaning": "Et la maison était déjà pour elle, dans le vrai testament.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_blaise",
+   "title": "Une main dans le plâtre",
+   "importance": "supporting",
+   "suspects": [
+    "s_blaise"
+   ],
+   "refs": [
+    "photo:p22_hopital",
+    "photoInfo:p22_hopital",
+    "track:t22_blaise"
+   ],
+   "meaning": "Il ne pouvait pas tenir un stylo.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_yvette",
+   "title": "Yvette raconte tout",
+   "importance": "supporting",
+   "suspects": [
+    "s_yvette"
+   ],
+   "refs": [
+    "message:m22_yvette",
+    "photo:p22_jass",
+    "photoInfo:p22_jass"
+   ],
+   "meaning": "Elle écrit encore à son amie. Et c'est elle qui a vu passer le neveu.",
+   "anyOf": true
+  },
+  {
+   "id": "f22_dalila",
+   "title": "« Qu'on me le rende »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_dalila"
+   ],
+   "refs": [
+    "message:m22_merite"
+   ],
+   "meaning": "Une plainte tendre, un soir de fatigue."
+  },
+  {
+   "id": "f22_blaise",
+   "title": "« Je ferai tout pour l'avoir »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_blaise"
+   ],
+   "refs": [
+    "message:m22_piano"
+   ],
+   "meaning": "Il lui suffisait d'être poli."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Le testament dit « rue des Lilas » et « 2019 ». Cherchez depuis quand la rue s'appelle ainsi.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Il existe un vrai testament, et Dalila y a déjà la maison. À qui sert un faux si facile à découvrir ?",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Au dos du testament, il y a un petit dessin. Il est aussi sur une photo reçue en juin.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e22_testament",
+  "e22_rue",
+  "e22_logo",
+  "e22_indigne",
+  "e22_lettres"
+ ],
+ "solution": {
+  "culprit": "s_cedric",
+  "headline": "Cédric Genoud a écrit un faux fait pour être découvert.",
+  "summary": "En Suisse, celui qui fabrique un testament perd son héritage. Il a donc fait un faux au nom de Dalila.",
+  "reveal": [
+   {
+    "at": "2027-04-08 10:00",
+    "text": "Il demande des lettres écrites à la main",
+    "evidence": "e22_lettres"
+   },
+   {
+    "at": "2027-08-14 09:30",
+    "text": "Il pose sa drôle de question au notaire",
+    "evidence": "e22_indigne"
+   },
+   {
+    "at": "2027-09-14 16:20",
+    "text": "Il vient « aérer » et ouvre le piano",
+    "evidence": "e22_aerer"
+   },
+   {
+    "at": "2027-09-16 17:05",
+    "text": "On trouve le testament",
+    "evidence": "e22_testament"
+   },
+   {
+    "at": "2027-09-17 16:00",
+    "text": "Au dos, la clé à molette du garage",
+    "evidence": "e22_logo"
+   }
+  ],
+  "story": [
+   "Cédric devait cent quatre-vingt mille francs. En fouillant chez sa tante, il a compris que la maison irait à Dalila.",
+   "Il a cherché comment l'effacer. Le notaire, sans le vouloir, lui a donné l'idée : un faux testament, au nom de Dalila. On le découvre, on l'accuse, elle perd tout. Lui, il est la famille.",
+   "Il a imité de très belles majuscules, sur le plus beau papier qu'il avait. C'était celui de son calendrier.",
+   "Il voulait qu'on voie le faux. Il a donc mis l'adresse d'aujourd'hui sur une date d'hier. Il n'avait pas pensé qu'on regarderait aussi le dos.",
+   "Le vrai testament a été lu un lundi. Cédric a reçu sept nains de jardin. Sur le dernier, Hermance avait écrit : « Travaille. »"
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_dalila",
+   "opening": {
+    "gesture": "Elle tient une tasse vide à deux mains.",
+    "text": "Je l'ai lavée. Je n'aurais peut-être pas dû. C'était une preuve ? C'était juste sa tasse."
+   },
+   "statements": [
+    {
+     "id": "s_dalila_1",
+     "statement": {
+      "gesture": "Elle pose la tasse très droit.",
+      "text": "Je faisais mon travail. Je n'ai jamais rien attendu de plus."
+     },
+     "pieces": [
+      "message:m22_merite"
+     ],
+     "reaction": {
+      "gesture": "Elle la tourne d'un quart de tour.",
+      "text": "« Qu'on me le rende »… J'étais fatiguée. Son neveu n'était pas venu depuis Noël. Elle m'a rendu ça en me laissant gagner aux cartes. Une fois."
+     },
+     "otherwise": {
+      "gesture": "Elle essuie la table.",
+      "text": "Mon travail."
+     },
+     "unchallenged": {
+      "gesture": "Elle cherche une éponge des yeux.",
+      "text": "Il y a une trace, là."
+     }
+    },
+    {
+     "id": "s_dalila_2",
+     "statement": {
+      "gesture": "Elle baisse la tête.",
+      "text": "J'aurais dû être là. J'étais… ailleurs. Je préfère ne pas dire où."
+     },
+     "pieces": [
+      "photo:p22_alger",
+      "photoInfo:p22_alger",
+      "message:m22_conge",
+      "calendar:cal22_dalila"
+     ],
+     "reaction": {
+      "gesture": "Elle relève la tête.",
+      "text": "Chez ma mère. Sur un balcon. Je riais, sur cette photo. Le lendemain, Hermance… J'ai honte d'avoir ri."
+     },
+     "otherwise": {
+      "gesture": "Elle serre la tasse.",
+      "text": "Ailleurs."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde ses mains.",
+      "text": "Elles ne savent pas quoi faire."
+     }
+    },
+    {
+     "id": "s_dalila_3",
+     "statement": {
+      "gesture": "Elle parle tout bas.",
+      "text": "Ce testament, il faut le déchirer. Je ne veux rien de cette maison."
+     },
+     "pieces": [
+      "message:m22_vrai",
+      "note:n22_dalila",
+      "note:n22_cedric"
+     ],
+     "reaction": {
+      "gesture": "Elle s'assoit lentement.",
+      "text": "Il y en a un vrai ? Et elle me la donnait déjà ? Elle savait que je dirais non. Alors elle s'est arrangée pour ne plus être là. Quelle tête de mule."
+     },
+     "otherwise": {
+      "gesture": "Elle plie un papier imaginaire.",
+      "text": "Rien du tout."
+     },
+     "unchallenged": {
+      "gesture": "Elle écoute le silence.",
+      "text": "D'habitude, à cette heure, elle joue faux."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle reprend sa tasse.",
+    "text": "Un avocat, ça coûte cher. Vous croyez que je peux avoir la tasse, au moins ?"
+   },
+   "closing": {
+    "gesture": "Elle a rangé la chaise.",
+    "text": "Il faut arroser les nains. Enfin, les fleurs autour."
+   },
+   "afterwards": {
+    "full": "Dalila Morand a tout dit. Elle habite au 4. Elle a planté un lilas.",
+    "partial": "Dalila Morand a parlé d'Alger. Pour la maison, elle a dit : « C'est trop. »",
+    "silent": "Dalila Morand n'a rien dit. Elle a nettoyé le bureau en partant."
+   }
+  },
+  {
+   "suspect": "s_blaise",
+   "opening": {
+    "gesture": "Son plâtre est couvert de petites notes de musique.",
+    "text": "Je vous préviens, j'ai très mauvais caractère. Hermance vous le confirmerait."
+   },
+   "statements": [
+    {
+     "id": "s_blaise_1",
+     "statement": {
+      "gesture": "Il lève les yeux.",
+      "text": "Ce vieux clou ? Je n'en voudrais pas pour rien au monde."
+     },
+     "pieces": [
+      "message:m22_piano",
+      "photo:p22_piano",
+      "photoInfo:p22_piano"
+     ],
+     "reaction": {
+      "gesture": "Il lit le petit papier scotché.",
+      "text": "« S'il est poli. » Elle est incroyable. Je l'accorde la nuit depuis vingt ans, pour qu'elle joue un peu moins faux. Elle croyait que c'était la météo."
+     },
+     "otherwise": {
+      "gesture": "Il hausse le plâtre.",
+      "text": "Un clou."
+     },
+     "unchallenged": {
+      "gesture": "Il tapote du bout des doigts.",
+      "text": "Il manque un la."
+     }
+    },
+    {
+     "id": "s_blaise_2",
+     "statement": {
+      "gesture": "Il cache son bras.",
+      "text": "J'écris très bien de la main gauche, si vous voulez savoir."
+     },
+     "pieces": [
+      "photo:p22_hopital",
+      "photoInfo:p22_hopital",
+      "track:t22_blaise",
+      "message:m22_blaise"
+     ],
+     "reaction": {
+      "gesture": "Il sort une feuille pleine de gribouillis.",
+      "text": "C'est faux, voilà mon nom de la main gauche. On dirait une araignée. J'étais à l'hôpital, je lui écrivais, elle ne pouvait plus lire. C'était pratique, pour être gentil."
+     },
+     "otherwise": {
+      "gesture": "Il plie la feuille.",
+      "text": "Très bien."
+     },
+     "unchallenged": {
+      "gesture": "Il gratte sous le plâtre.",
+      "text": "Une chute. Sur une partition."
+     }
+    },
+    {
+     "id": "s_blaise_3",
+     "statement": {
+      "gesture": "Il soupire.",
+      "text": "Le testament m'a paru normal. Une belle écriture."
+     },
+     "pieces": [
+      "photo:p22_testament",
+      "photoInfo:p22_testament",
+      "message:m22_ville",
+      "photo:p22_panneau",
+      "photoInfo:p22_panneau",
+      "note:n22_main",
+      "photo:p22_lettre",
+      "photoInfo:p22_lettre"
+     ],
+     "reaction": {
+      "gesture": "Il approche la photo de son nez.",
+      "text": "Trop belle ! Elle me laissait des mots sur la porte : « MOINS FORT ». Ça tremblait de partout. Et la rue… J'ai pesté contre ce panneau tout l'hiver 2022."
+     },
+     "otherwise": {
+      "gesture": "Il rend la photo.",
+      "text": "Très belle."
+     },
+     "unchallenged": {
+      "gesture": "Il ferme les yeux.",
+      "text": "Je n'entends plus rien, là-haut."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève.",
+    "text": "Un avocat ? Qu'il chante juste, c'est tout ce que je demande."
+   },
+   "closing": {
+    "gesture": "Il s'arrête sur le seuil.",
+    "text": "J'aurais dû lui dire qu'elle jouait bien. Une fois."
+   },
+   "afterwards": {
+    "full": "Blaise Corboz a tout dit. Il a le piano. Il descend le jouer chez Dalila, tous les soirs à six heures.",
+    "partial": "Blaise Corboz a parlé de sa main. Pour Hermance, il a dit : « Elle jouait faux. » Longtemps après, il a dit : « Pas toujours. »",
+    "silent": "Blaise Corboz n'a rien dit. Il a joué un air sur la table, d'une main."
+   }
+  },
+  {
+   "suspect": "s_yvette",
+   "opening": {
+    "gesture": "Elle bat un jeu de cartes.",
+    "text": "On parle, mais on joue. Je pense mieux avec du trèfle en main."
+   },
+   "statements": [
+    {
+     "id": "s_yvette_1",
+     "statement": {
+      "gesture": "Elle distribue.",
+      "text": "Hermance et moi, jamais une dispute."
+     },
+     "pieces": [
+      "photo:p22_jass",
+      "photoInfo:p22_jass",
+      "calendar:cal22_jass"
+     ],
+     "reaction": {
+      "gesture": "Elle regarde l'ardoise.",
+      "text": "Mille douze. Avec l'as dans la manche ! Soixante ans qu'elle triche. Soixante ans que je la laisse faire. Qui va tricher, maintenant ?"
+     },
+     "otherwise": {
+      "gesture": "Elle coupe.",
+      "text": "Jamais une."
+     },
+     "unchallenged": {
+      "gesture": "Elle retourne un valet.",
+      "text": "À vous."
+     }
+    },
+    {
+     "id": "s_yvette_2",
+     "statement": {
+      "gesture": "Elle range ses cartes par couleur.",
+      "text": "Personne n'est venu à la maison. J'arrosais, c'est tout."
+     },
+     "pieces": [
+      "message:m22_yvette",
+      "track:t22_cedric"
+     ],
+     "reaction": {
+      "gesture": "Elle pose ses cartes.",
+      "text": "Si. Le grand dadais. Je lui ai écrit, à elle, pas à vous. Deux heures à « aérer », fenêtres fermées. Et une note de piano. Un si, je crois. Quand on soulève le couvercle, ça sonne."
+     },
+     "otherwise": {
+      "gesture": "Elle joue un sept.",
+      "text": "Personne."
+     },
+     "unchallenged": {
+      "gesture": "Elle attend votre carte.",
+      "text": "Vous jouez comme un gendarme."
+     }
+    },
+    {
+     "id": "s_yvette_3",
+     "statement": {
+      "gesture": "Elle plisse les yeux.",
+      "text": "Je n'y vois plus grand-chose. Un papier, c'est un papier."
+     },
+     "pieces": [
+      "photo:p22_calendrier",
+      "photoInfo:p22_calendrier",
+      "photo:p22_testament",
+      "photoInfo:p22_testament",
+      "message:m22_calendrier",
+      "mail:ml22_banque",
+      "photo:p22_nains",
+      "photoInfo:p22_nains"
+     ],
+     "reaction": {
+      "gesture": "Elle frotte la photo du doigt, puis rit.",
+      "text": "Du papier épais, hein ? Il en offre un tous les ans, de ses calendriers. Moi, je m'en sers pour caler la table. Je le reconnaîtrais les yeux fermés, et c'est presque le cas."
+     },
+     "otherwise": {
+      "gesture": "Elle rend la photo à l'envers.",
+      "text": "Un papier."
+     },
+     "unchallenged": {
+      "gesture": "Elle ramasse le pli.",
+      "text": "Pour moi."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle ramasse les cartes.",
+    "text": "Un avocat ? S'il sait jouer, je prends. On manque d'une quatrième."
+   },
+   "closing": {
+    "gesture": "Elle glisse une carte dans sa manche.",
+    "text": "Je m'entraîne."
+   },
+   "afterwards": {
+    "full": "Yvette Schaller a tout dit. Nina a pris la place d'Hermance au jass. Elle triche déjà.",
+    "partial": "Yvette Schaller a parlé des cartes. La visite du neveu, elle l'a glissée à la fin, comme un atout.",
+    "silent": "Yvette Schaller n'a rien dit. Elle a gagné la partie."
+   }
+  },
+  {
+   "suspect": "s_cedric",
+   "opening": {
+    "gesture": "Il porte une cravate noire, avec l'étiquette du magasin.",
+    "text": "C'est dur, vous savez. Ma pauvre tante. Et cette femme, qui l'a manipulée. Mais bon, la loi est la loi."
+   },
+   "statements": [
+    {
+     "id": "s_cedric_1",
+     "statement": {
+      "gesture": "Il renifle.",
+      "text": "On s'écrivait, elle et moi. Des vraies lettres. J'étais son préféré."
+     },
+     "pieces": [
+      "message:m22_lettres",
+      "message:m22_encore",
+      "photo:p22_lettre",
+      "photoInfo:p22_lettre",
+      "note:n22_main"
+     ],
+     "reaction": {
+      "gesture": "Il range son mouchoir, sec.",
+      "text": "Les majuscules, c'était… pour les encadrer. Elle tremblait, sur les nouvelles. Alors j'ai pris les anciennes. Enfin, je les ai regardées. Regardées."
+     },
+     "otherwise": {
+      "gesture": "Il se mouche fort.",
+      "text": "Son préféré."
+     },
+     "unchallenged": {
+      "gesture": "Il tire sur l'étiquette.",
+      "text": "Elle m'appelait « Travaille ». C'était affectueux."
+     }
+    },
+    {
+     "id": "s_cedric_2",
+     "statement": {
+      "gesture": "Il prend un air surpris.",
+      "text": "Je n'ai vu ce testament que chez le notaire. Comme tout le monde."
+     },
+     "pieces": [
+      "photo:p22_calendrier",
+      "photoInfo:p22_calendrier",
+      "photo:p22_testament",
+      "photoInfo:p22_testament",
+      "message:m22_calendrier",
+      "message:m22_yvette",
+      "track:t22_cedric"
+     ],
+     "reaction": {
+      "gesture": "Il lève la feuille devant la lampe.",
+      "text": "La clé à molette… C'est du 160 grammes. Un très beau papier. J'ai coupé le bas, j'étais sûr d'avoir coupé le bas. Vous regardez toujours le dos des choses, vous ?"
+     },
+     "otherwise": {
+      "gesture": "Il écarquille les yeux.",
+      "text": "Comme tout le monde."
+     },
+     "unchallenged": {
+      "gesture": "Il desserre sa cravate.",
+      "text": "On étouffe, chez elle. Il fallait bien aérer."
+     }
+    },
+    {
+     "id": "s_cedric_3",
+     "statement": {
+      "gesture": "Il ouvre les mains.",
+      "text": "Et puis réfléchissez. Un faux qui donne tout à elle ! Pourquoi j'aurais fait ça ? Je n'y gagne rien."
+     },
+     "pieces": [
+      "mail:ml22_indigne",
+      "note:n22_cedric",
+      "mail:ml22_banque",
+      "message:m22_vrai",
+      "message:m22_ville"
+     ],
+     "reaction": {
+      "gesture": "Ses mains restent en l'air.",
+      "text": "Il fallait que ça se voie. J'ai mis « rue des Lilas » exprès. J'étais fier de moi. Un faux qu'on découvre, elle accusée, et moi, triste. J'avais acheté la cravate."
+     },
+     "otherwise": {
+      "gesture": "Il sourit tristement.",
+      "text": "Rien à gagner."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde l'heure.",
+      "text": "Je dois signer à quinze heures."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève trop vite.",
+    "text": "Je connais mes droits. J'ai demandé au notaire."
+   },
+   "closing": {
+    "gesture": "L'étiquette de la cravate est tombée par terre.",
+    "text": "Les nains… Elle les a vraiment mis à mon nom ? Tous les sept ?"
+   },
+   "afterwards": {
+    "full": "Après le verdict, Cédric a écrit une lettre à Dalila. À la main. Son écriture à lui. Elle tremblait.",
+    "partial": "Après le verdict, il a reconnu le papier, pas le piège. Il dit encore qu'il voulait « aider ».",
+    "silent": "Il n'a rien dit. Il a remis l'étiquette sur la cravate."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Dalila Morand",
+    "text": "J'ai dormi dans la maison. J'ai laissé sa lumière allumée. C'est bête. Je recommence ce soir."
+   },
+   {
+    "kind": "message",
+    "from": "Nina Clerc",
+    "text": "J'ai la broche. Au dos elle a gravé : « Ne la perds pas, je te connais. »"
+   },
+   {
+    "kind": "press",
+    "from": "Le Quotidien de la Sarine",
+    "title": "Le faux testament était un piège",
+    "text": "Trahi par le papier de son propre calendrier."
+   },
+   {
+    "kind": "message",
+    "from": "Ville de Fribourg",
+    "text": "Un lilas a été planté au numéro 4. C'est le premier de la rue."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Quotidien de la Sarine",
+    "title": "Dalila Morand est innocente",
+    "text": "Le vrai testament dormait au coffre depuis 2023."
+   },
+   {
+    "kind": "message",
+    "from": "Blaise Corboz",
+    "text": "J'ai été poli. J'ai eu le piano. C'est trop tard pour elle, mais j'ai été poli."
+   },
+   {
+    "kind": "message",
+    "from": "Yvette Schaller",
+    "text": "Jeudi, quatorze heures trente. Apportez votre as."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Quotidien de la Sarine",
+    "title": "La maison de la rue des Lilas va à la famille",
+    "text": "« Quelle famille ? » demande une voisine de 84 ans."
+   },
+   {
+    "kind": "message",
+    "from": "Me Python",
+    "text": "J'ai un doute. On m'a posé une drôle de question, cet été."
+   },
+   {
+    "kind": "message",
+    "from": "Dalila Morand",
+    "text": "J'ai rendu les clés. J'ai gardé la tasse."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Me Python",
+    "text": "Il est quinze heures. Je ne peux plus attendre."
+   },
+   {
+    "kind": "message",
+    "from": "Nina Clerc",
+    "text": "Quelqu'un charge le piano dans un camion. Il sonne faux jusque dans la rue."
+   },
+   {
+    "kind": "press",
+    "from": "Le Quotidien de la Sarine",
+    "title": "Rue des Lilas : maison à vendre",
+    "text": "Les nains de jardin sont compris."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_022_ok",
+   "text": "C'est Lacaze. On a lu le vrai testament. La maison, le piano, les nains. Il y avait une ligne pour la police : « Vous avez été longs. »"
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_022_ko",
+   "text": "C'est Lacaze. Erreur. Ce faux était fait pour être vu. Demandez-vous qui voulait qu'on le voie."
+  }
+ }
+}

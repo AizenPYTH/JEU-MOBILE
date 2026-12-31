@@ -1,0 +1,1765 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "FORGED WILL",
+  "city": "Fribourg",
+  "place": "4 Lilac Street",
+  "subject": "Hermance Genoud",
+  "subjectLabel": "DECEASED",
+  "subjectAge": 88,
+  "subjectContact": "me",
+  "lastContact": "2027-09-02 21:14",
+  "latitude": 46.806,
+  "longitude": 7.161
+ },
+ "schemaVersion": 1,
+ "id": "case_022",
+ "number": 22,
+ "title": "LILAC STREET",
+ "tagline": "A perfect will. Dated 2019. The address, though, is from 2022.",
+ "synopsis": [
+  "Hermance Genoud passed away in her sleep, at 88, a cup of herbal tea in her hand. Nobody wished her any harm.",
+  "Two weeks later, a will turns up inside her piano. It leaves everything to Dalila, her home helper. Everyone's giving Dalila funny looks.",
+  "The notary has a doubt. The document is a fake. But who forges a will? And above all, for whom?"
+ ],
+ "objective": "Find out who wrote Hermance's fake will.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_022_lacaze",
+  "text": "Lacaze, calling from Switzerland. Everything's clean, even the suspects. Usually, with a forged will, you look for who benefits. Here it's written right on it. That's too easy. I don't trust people who sign their crimes with someone else's name."
+ },
+ "opening": {
+  "message": "m22_nina_app"
+ },
+ "relative": {
+  "name": "Nina Clerc",
+  "relation": "Hermance's goddaughter",
+  "contact": "nina22",
+  "afterSeconds": 45,
+  "intro": "Nina, her goddaughter. She used to correct death notices in pencil. She'd never have left a document like that. I want Dalila to be able to walk home with her head held high.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "The will says \"Lilac Street.\" When I was little it was Station Road. Is that a silly detail?",
+    "accepts": [
+     "message:m22_ville",
+     "photo:p22_panneau",
+     "photoInfo:p22_panneau",
+     "photo:p22_testament",
+     "photoInfo:p22_testament"
+    ],
+    "reaction": "In 2019 that street didn't exist! So it was written later.",
+    "otherwise": "The city sent a message, a long time ago. Scroll back."
+   },
+   {
+    "id": "rq2",
+    "text": "The handwriting's beautiful on that will. Too beautiful, don't you think?",
+    "accepts": [
+     "note:n22_main",
+     "photo:p22_lettre",
+     "photoInfo:p22_lettre"
+    ],
+    "reaction": "She wrote \"as if on a train.\" Here, the train's standing still.",
+    "otherwise": "She took pictures of her letters before mailing them. Compare."
+   },
+   {
+    "id": "rq3",
+    "text": "Dalila didn't need to cheat. Do you see what I mean?",
+    "accepts": [
+     "message:m22_vrai",
+     "note:n22_dalila"
+    ],
+    "reaction": "The house was already hers. In the real one. So why forge a fake?",
+    "otherwise": "There's a real will. The notary mentions it."
+   },
+   {
+    "id": "rq4",
+    "text": "The will was found inside the piano. Someone put it there. When?",
+    "accepts": [
+     "photo:p22_alger",
+     "photoInfo:p22_alger",
+     "message:m22_conge",
+     "calendar:cal22_dalila"
+    ],
+    "reaction": "Dalila was in Algiers. And the piano's tuned every year, someone would have seen it.",
+    "otherwise": "Dalila was on vacation. Check the dates."
+   },
+   {
+    "id": "rq5",
+    "text": "So who benefits from a fake that's so easy to spot?",
+    "accepts": [
+     "mail:ml22_indigne",
+     "message:m22_yvette",
+     "message:m22_lettres",
+     "message:m22_encore",
+     "mail:ml22_banque",
+     "track:t22_cedric",
+     "photo:p22_calendrier",
+     "photoInfo:p22_calendrier"
+    ],
+    "reaction": "The one who inherits when Dalila gets punished. That's awful. She used to give him chocolates.",
+    "otherwise": "Someone asked the notary a funny question. Look at the emails."
+   }
+  ],
+  "closing": "Dalila has the keys. She cleaned the kitchen, out of habit, then sat down at the piano. Just one note. It was the right one."
+ },
+ "firstLead": "There's a photo of the will on the phone. Read the address, then find out how long it has existed.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-09-18 14:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_hermance",
+   "label": "Hermance's tablet",
+   "model": "iPad",
+   "wallpaper": "storm",
+   "batteryPercent": 34,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Hermance Genoud",
+     "phone": "+41 26 555 01 10",
+     "relation": "Me",
+     "avatarHue": 0.8,
+     "email": "hermance.genoud@mailo.ch",
+     "birthday": "11/06/1939",
+     "isOwner": true
+    },
+    {
+     "id": "dalila22",
+     "name": "Dalila Morand",
+     "phone": "+41 79 555 01 21",
+     "relation": "My helper. My Dalila",
+     "avatarHue": 0.45
+    },
+    {
+     "id": "cedric22",
+     "name": "Cédric Genoud",
+     "phone": "+41 79 555 01 32",
+     "relation": "Nephew. Garage",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "blaise22",
+     "name": "Blaise Corboz",
+     "phone": "+41 26 555 01 43",
+     "relation": "Piano teacher, upstairs",
+     "avatarHue": 0.6
+    },
+    {
+     "id": "nina22",
+     "name": "Nina",
+     "phone": "+41 79 555 01 54",
+     "relation": "My goddaughter",
+     "avatarHue": 0.9,
+     "birthday": "02/05/2003"
+    },
+    {
+     "id": "notaire22",
+     "name": "Mr. Python",
+     "phone": "+41 26 555 01 65",
+     "relation": "Notary",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "yvette22",
+     "name": "Yvette",
+     "phone": "+41 26 555 01 76",
+     "relation": "Thursday card game",
+     "avatarHue": 0.15
+    },
+    {
+     "id": "ville22",
+     "name": "City of Fribourg",
+     "phone": "+41 26 555 01 87",
+     "relation": "",
+     "avatarHue": 0.5
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c22_nina",
+     "participants": [
+      "nina22"
+     ],
+     "messages": [
+      {
+       "id": "m22_nina_01",
+       "from": "nina22",
+       "at": "2027-08-20 18:00",
+       "text": "Godmother you liked a picture of a tractor"
+      },
+      {
+       "id": "m22_nina_02",
+       "from": "me",
+       "at": "2027-08-20 18:10",
+       "text": "It is a handsome tractor."
+      },
+      {
+       "id": "m22_nina_03",
+       "from": "nina22",
+       "at": "2027-08-20 18:11",
+       "text": "It has 12 likes. 11 of them are yours"
+      },
+      {
+       "id": "m22_nina_04",
+       "from": "me",
+       "at": "2027-09-02 21:14",
+       "text": "Good night dear. I'm reading a book where everyone is a duke."
+      },
+      {
+       "id": "m22_nina_app",
+       "from": "nina22",
+       "at": "2027-09-18 13:30",
+       "text": "dalila cried when they read the will. nobody cries like that when they win",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c22_dalila",
+     "participants": [
+      "dalila22"
+     ],
+     "messages": [
+      {
+       "id": "m22_dalila_01",
+       "from": "dalila22",
+       "at": "2027-03-11 08:30",
+       "text": "Your blue pill's next to the chocolate. NOT the other way around"
+      },
+      {
+       "id": "m22_dalila_02",
+       "from": "me",
+       "at": "2027-03-11 09:10",
+       "text": "I started with the chocolate."
+      },
+      {
+       "id": "m22_merite",
+       "from": "dalila22",
+       "at": "2027-05-02 19:00",
+       "text": "Nine years I've looked after you better than your family has. One day somebody's going to have to pay me back!"
+      },
+      {
+       "id": "m22_dalila_04",
+       "from": "me",
+       "at": "2027-05-02 19:05",
+       "text": "I pay you back at cards, every night."
+      },
+      {
+       "id": "m22_conge",
+       "from": "dalila22",
+       "at": "2027-09-01 17:20",
+       "text": "Arrived safely at my mother's in Algiers! I'm back on the 16th. Yvette will come by every day. Eat!!",
+       "photo": "p22_alger"
+      }
+     ]
+    },
+    {
+     "id": "c22_cedric",
+     "participants": [
+      "cedric22"
+     ],
+     "messages": [
+      {
+       "id": "m22_cedric_01",
+       "from": "cedric22",
+       "at": "2027-01-05 12:00",
+       "text": "Happy New Year Auntie. Could I have an advance for the garage?"
+      },
+      {
+       "id": "m22_cedric_02",
+       "from": "me",
+       "at": "2027-01-05 12:30",
+       "text": "Happy New Year Cédric. No."
+      },
+      {
+       "id": "m22_lettres",
+       "from": "cedric22",
+       "at": "2027-04-08 10:00",
+       "text": "Auntie, would you write me a letter? By hand. A long one. It's so nice, a real letter from you."
+      },
+      {
+       "id": "m22_encore",
+       "from": "cedric22",
+       "at": "2027-04-15 18:00",
+       "text": "Got it! Could you write another one? With more capital letters? Your capitals are beautiful"
+      },
+      {
+       "id": "m22_cedric_05",
+       "from": "me",
+       "at": "2027-04-15 18:20",
+       "text": "You've never been so fond of my capitals."
+      },
+      {
+       "id": "m22_calendrier",
+       "from": "cedric22",
+       "at": "2027-06-20 09:15",
+       "text": "The 2028 garage calendar's here early! Nice paper, right? I'll save you one",
+       "photo": "p22_calendrier"
+      }
+     ]
+    },
+    {
+     "id": "c22_blaise",
+     "participants": [
+      "blaise22"
+     ],
+     "messages": [
+      {
+       "id": "m22_blaise_01",
+       "from": "blaise22",
+       "at": "2027-02-10 20:00",
+       "text": "You're playing too loudly, Hermance. And off-key."
+      },
+      {
+       "id": "m22_blaise_02",
+       "from": "me",
+       "at": "2027-02-10 20:05",
+       "text": "I'm deaf. What's yours?"
+      },
+      {
+       "id": "m22_piano",
+       "from": "blaise22",
+       "at": "2027-07-12 21:00",
+       "text": "That piano mustn't end up with just anyone. I'll do anything to get it. Anything."
+      },
+      {
+       "id": "m22_blaise_04",
+       "from": "me",
+       "at": "2027-07-12 21:10",
+       "text": "Start by being polite."
+      },
+      {
+       "id": "m22_blaise",
+       "from": "blaise22",
+       "at": "2027-09-05 10:00",
+       "text": "I'm in the hospital, for my hand. I'll be back on the 17th. I know you won't read this. I'm writing it anyway",
+       "photo": "p22_hopital"
+      }
+     ]
+    },
+    {
+     "id": "c22_notaire",
+     "participants": [
+      "notaire22"
+     ],
+     "messages": [
+      {
+       "id": "m22_vrai",
+       "from": "notaire22",
+       "at": "2027-02-03 11:00",
+       "text": "Dear Mrs. Genoud, your 2023 will is safely in our vault. It is valid. Any changes?"
+      },
+      {
+       "id": "m22_notaire_02",
+       "from": "me",
+       "at": "2027-02-03 11:30",
+       "text": "None. The house for Dalila, the piano for Blaise, the garden gnomes for Cédric."
+      },
+      {
+       "id": "m22_faux",
+       "from": "notaire22",
+       "at": "2027-09-17 16:00",
+       "text": "This was found inside the piano, yesterday at 17:00. I'm sending it to all your devices for the file.",
+       "photo": "p22_testament"
+      }
+     ]
+    },
+    {
+     "id": "c22_yvette",
+     "participants": [
+      "yvette22"
+     ],
+     "messages": [
+      {
+       "id": "m22_yvette_01",
+       "from": "yvette22",
+       "at": "2027-08-26 15:00",
+       "text": "You cheated on Thursday"
+      },
+      {
+       "id": "m22_yvette_02",
+       "from": "me",
+       "at": "2027-08-26 15:10",
+       "text": "Prove it."
+      },
+      {
+       "id": "m22_yvette_03",
+       "from": "yvette22",
+       "at": "2027-09-03 09:20",
+       "text": "Hermance? I've knocked three times. I'm coming in",
+       "unread": true
+      },
+      {
+       "id": "m22_yvette",
+       "from": "yvette22",
+       "at": "2027-09-14 18:40",
+       "text": "I'm still writing to you, silly me. Cédric came by to \"air the place out.\" Two hours of airing. He played one note on the piano"
+      }
+     ]
+    },
+    {
+     "id": "c22_ville",
+     "participants": [
+      "ville22"
+     ],
+     "messages": [
+      {
+       "id": "m22_ville",
+       "from": "ville22",
+       "at": "2021-12-06 09:00",
+       "text": "From January 1, 2022, Station Road becomes Lilac Street. House numbers stay the same."
+      },
+      {
+       "id": "m22_ville_02",
+       "from": "me",
+       "at": "2021-12-06 10:00",
+       "text": "There isn't a single lilac."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k22_08",
+     "contact": "notaire22",
+     "direction": "outgoing",
+     "at": "2027-02-03 11:40",
+     "durationSeconds": 500
+    },
+    {
+     "id": "k22_03",
+     "contact": "cedric22",
+     "direction": "missed",
+     "at": "2027-08-15 12:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k22_04",
+     "contact": "cedric22",
+     "direction": "missed",
+     "at": "2027-08-22 12:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k22_05",
+     "contact": "yvette22",
+     "direction": "outgoing",
+     "at": "2027-08-26 15:20",
+     "durationSeconds": 1800
+    },
+    {
+     "id": "k22_01",
+     "contact": "nina22",
+     "direction": "incoming",
+     "at": "2027-08-29 19:00",
+     "durationSeconds": 1300
+    },
+    {
+     "id": "k22_06",
+     "contact": "blaise22",
+     "direction": "incoming",
+     "at": "2027-08-30 10:00",
+     "durationSeconds": 240
+    },
+    {
+     "id": "k22_02",
+     "contact": "dalila22",
+     "direction": "incoming",
+     "at": "2027-09-01 17:30",
+     "durationSeconds": 600
+    },
+    {
+     "id": "k22_07",
+     "contact": "yvette22",
+     "direction": "missed",
+     "at": "2027-09-03 09:05",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl22_maison",
+     "name": "4 Lilac Street",
+     "kind": "home",
+     "x": 0.7,
+     "y": 0.43,
+     "latitude": 46.806,
+     "longitude": 7.161,
+     "about": "A piano, seven garden gnomes, no lilacs"
+    },
+    {
+     "id": "pl22_garage",
+     "name": "Genoud Garage",
+     "kind": "industrial",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 46.815,
+     "longitude": 7.148,
+     "about": "Closed every other day"
+    },
+    {
+     "id": "pl22_hopital",
+     "name": "Cantonal Hospital",
+     "kind": "work",
+     "x": 0.21,
+     "y": 0.88,
+     "latitude": 46.793,
+     "longitude": 7.15,
+     "about": "Hand surgery ward"
+    },
+    {
+     "id": "pl22_notaire",
+     "name": "Python Law Office",
+     "kind": "work",
+     "x": 0.52,
+     "y": 0.52,
+     "latitude": 46.8035,
+     "longitude": 7.157,
+     "about": "A vault, with a real will inside"
+    },
+    {
+     "id": "pl22_yvette",
+     "name": "Yvette's place",
+     "kind": "home",
+     "x": 0.88,
+     "y": 0.4,
+     "latitude": 46.807,
+     "longitude": 7.165,
+     "about": "The cards are always on the table"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t22_cedric",
+     "contact": "cedric22",
+     "points": [
+      {
+       "id": "tp_t22_cedric_1",
+       "at": "2027-09-14 16:20",
+       "place": "pl22_maison",
+       "note": "Two hours there"
+      },
+      {
+       "id": "tp_t22_cedric_2",
+       "at": "2027-09-14 18:25",
+       "place": "pl22_garage"
+      }
+     ]
+    },
+    {
+     "id": "t22_blaise",
+     "contact": "blaise22",
+     "points": [
+      {
+       "id": "tp_t22_blaise_1",
+       "at": "2027-09-04 08:00",
+       "place": "pl22_hopital"
+      },
+      {
+       "id": "tp_t22_blaise_2",
+       "at": "2027-09-17 11:00",
+       "place": "pl22_hopital",
+       "note": "Leaves with a cast"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p22_testament",
+     "takenAt": "2027-09-16 17:05",
+     "source": "received",
+     "scene": "document",
+     "caption": "A thick sheet of paper, handwritten, with beautiful capitals.",
+     "details": "Showing through from the back, you can make out a small printed picture: a wrench.",
+     "from": "notaire22",
+     "receivedAt": "2027-09-17 16:00",
+     "style": "document",
+     "lines": [
+      "Fribourg, May 3, 2019",
+      "I leave everything to Dalila Morand,",
+      "and my house at 4 Lilac Street.",
+      "Hermance Genoud"
+     ],
+     "place": "4 Lilac Street",
+     "device": "iPhone 13"
+    },
+    {
+     "id": "p22_calendrier",
+     "takenAt": "2027-06-20 09:10",
+     "source": "received",
+     "scene": "document",
+     "caption": "A calendar on thick paper.",
+     "details": "At the bottom of every page, a small printed picture: a wrench.",
+     "from": "cedric22",
+     "receivedAt": "2027-06-20 09:15",
+     "style": "document",
+     "lines": [
+      "GENOUD GARAGE — 2028",
+      "January: \"We fix it\"",
+      "February: \"We fix it again\""
+     ],
+     "place": "Genoud Garage",
+     "device": "Galaxy A34"
+    },
+    {
+     "id": "p22_lettre",
+     "takenAt": "2027-04-12 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A letter to Cédric, before it went in the envelope.",
+     "details": "Her handwriting's been shaky since her stroke in 2020. On the will, it isn't.",
+     "style": "document",
+     "lines": [
+      "Dear Cédric,",
+      "It's raining. So is the neighbor's cat.",
+      "Get to work.",
+      "Aunt Hermance"
+     ],
+     "place": "4 Lilac Street",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_alger",
+     "takenAt": "2027-09-01 17:00",
+     "source": "received",
+     "scene": "vitrine",
+     "caption": "Dalila and her mother on a balcony facing the sea.",
+     "details": "Two plane tickets on the table: September 1 and 16.",
+     "from": "dalila22",
+     "receivedAt": "2027-09-01 17:20",
+     "place": "Algiers",
+     "device": "Galaxy A54"
+    },
+    {
+     "id": "p22_hopital",
+     "takenAt": "2027-09-05 09:50",
+     "source": "received",
+     "scene": "bed",
+     "caption": "A right hand in a big cast.",
+     "details": "Someone has drawn a keyboard on the cast.",
+     "from": "blaise22",
+     "receivedAt": "2027-09-05 10:00",
+     "place": "Cantonal Hospital",
+     "device": "iPhone 11"
+    },
+    {
+     "id": "p22_nains",
+     "takenAt": "2027-05-10 11:00",
+     "source": "camera",
+     "scene": "plant",
+     "caption": "Seven garden gnomes in the rain.",
+     "details": "Each one has a label: \"For Cédric.\"",
+     "place": "4 Lilac Street",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_panneau",
+     "takenAt": "2022-01-10 14:00",
+     "source": "camera",
+     "scene": "street_day",
+     "caption": "A brand new street sign.",
+     "details": "The old sign's lying on the ground just below.",
+     "style": "document",
+     "lines": [
+      "LILAC STREET",
+      "(Station Road)"
+     ],
+     "place": "4 Lilac Street",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_jass",
+     "takenAt": "2027-08-26 16:40",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A score slate.",
+     "details": "Yvette has written \"cheat\" and underlined it.",
+     "style": "document",
+     "lines": [
+      "Hermance: 1,012",
+      "Yvette: 988",
+      "Case: ongoing"
+     ],
+     "place": "Yvette's place",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_piano",
+     "takenAt": "2027-07-13 09:00",
+     "source": "camera",
+     "scene": "gallery",
+     "caption": "An old black piano.",
+     "details": "A note taped to it: \"For Blaise. If he's polite.\"",
+     "place": "4 Lilac Street",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_chat",
+     "takenAt": "2027-08-02 08:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A wet cat on a doormat.",
+     "details": "He isn't hers. He has his own bowl anyway.",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_doigt",
+     "takenAt": "2027-07-30 15:00",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Hermance's thumb.",
+     "details": "There are forty-one of these.",
+     "style": "blurry",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_choco",
+     "takenAt": "2027-06-01 10:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A supermarket receipt.",
+     "details": "On the back: \"Tell Dalila it was for Yvette.\"",
+     "style": "document",
+     "lines": [
+      "Dark chocolate (×6) — 14.70",
+      "Milk chocolate (×6) — 14.70",
+      "Lettuce (×1) — 1.95"
+     ],
+     "device": "iPad"
+    },
+    {
+     "id": "p22_tractor",
+     "takenAt": "2027-08-20 17:50",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: a picture of a tractor.",
+     "details": "She was trying to enlarge it. She took eight screenshots.",
+     "style": "screenshot",
+     "lines": [
+      "\"My new baby 🚜\"",
+      "12 likes",
+      "Hermance's comment: \"He is clean\""
+     ],
+     "device": "iPad"
+    },
+    {
+     "id": "p22_livre",
+     "takenAt": "2027-09-01 21:00",
+     "source": "camera",
+     "scene": "books",
+     "caption": "A book lying open on a knee.",
+     "details": "She's underlined: \"The duke came in.\" And written: \"Again!\"",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_nina",
+     "takenAt": "2027-05-02 13:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "A birthday, a girl laughing, a cake.",
+     "details": "Hermance's thumb is there too.",
+     "device": "iPad"
+    },
+    {
+     "id": "p22_mots",
+     "takenAt": "2027-08-10 11:00",
+     "source": "screenshot",
+     "scene": "document",
+     "caption": "A crossword grid.",
+     "details": "She made up two words.",
+     "style": "document",
+     "lines": [
+      "7 down: \"Heir, in three letters\"",
+      "Hermance's answer: NOT"
+     ],
+     "device": "iPad"
+    },
+    {
+     "id": "p22_lune",
+     "takenAt": "2027-08-17 22:00",
+     "source": "camera",
+     "scene": "sky",
+     "caption": "A blurry moon above a roof.",
+     "details": "With a thumb.",
+     "style": "night",
+     "device": "iPad"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal22_jass",
+     "start": "2027-08-26 14:30",
+     "title": "Cards at Yvette's",
+     "location": "Yvette's place",
+     "notes": "Don't get caught"
+    },
+    {
+     "id": "cal22_dalila",
+     "start": "2027-09-01 06:00",
+     "end": "2027-09-16 22:00",
+     "title": "Dalila on vacation",
+     "location": "Algiers",
+     "notes": "Eat anyway"
+    },
+    {
+     "id": "cal22_nina",
+     "start": "2027-09-25 12:00",
+     "title": "Lunch with Nina",
+     "notes": "Give her the brooch"
+    },
+    {
+     "id": "cal22_notaire",
+     "start": "2027-10-04 10:00",
+     "title": "Mr. Python: no changes",
+     "location": "Python Law Office",
+     "notes": "Go for the coffee"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n22_main",
+     "title": "My hand",
+     "createdAt": "2020-10-12 10:00",
+     "modifiedAt": "2020-10-30 09:00",
+     "body": "Since the stroke on October 9, it shakes.\nThe doctor says it's for good.\nIt looks as if I write on a train."
+    },
+    {
+     "id": "n22_cedric",
+     "title": "Cédric",
+     "createdAt": "2027-05-20 21:00",
+     "modifiedAt": "2027-08-15 12:10",
+     "body": "He asked for money again.\nHe also asked if Dalila could copy my signature. Odd question."
+    },
+    {
+     "id": "n22_dalila",
+     "title": "The house",
+     "createdAt": "2027-02-03 12:00",
+     "modifiedAt": "2027-02-03 12:20",
+     "body": "Dalila doesn't know about the house. She'd refuse it.\nThe notary will tell her. She won't be able to scold me."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml22_indigne",
+     "folder": "inbox",
+     "fromName": "Mr. Python",
+     "fromAddress": "etude@python-notaire.ch",
+     "to": "hermance.genoud@mailo.ch",
+     "at": "2027-08-14 09:30",
+     "subject": "A question from your nephew",
+     "body": "Dear Mrs. Genoud,\n\nYour nephew asked me this: \"If someone forges a will in their own favor, do they lose everything? And then everything goes to the family?\"\n\nThe answer is yes, twice. Is everything all right at home?"
+    },
+    {
+     "id": "ml22_reponse",
+     "folder": "sent",
+     "fromName": "Hermance Genoud",
+     "fromAddress": "hermance.genoud@mailo.ch",
+     "to": "etude@python-notaire.ch",
+     "at": "2027-08-14 11:00",
+     "subject": "Re: A question from your nephew",
+     "body": "He must be studying for an exam. At 46. He's slow."
+    },
+    {
+     "id": "ml22_banque",
+     "folder": "inbox",
+     "fromName": "Two Bridges Bank",
+     "fromAddress": "info@deux-ponts.ch",
+     "to": "hermance.genoud@mailo.ch",
+     "at": "2027-08-30 08:00",
+     "subject": "Genoud Garage: your guarantee",
+     "body": "Dear Madam,\n\nYour nephew gave your name as a guarantor. The debt is 180,000 francs."
+    },
+    {
+     "id": "ml22_ducs",
+     "folder": "inbox",
+     "fromName": "The Duke Club",
+     "fromAddress": "lecture@club-des-ducs.example",
+     "to": "hermance.genoud@mailo.ch",
+     "at": "2027-09-01 10:00",
+     "subject": "Your 60th novel!",
+     "body": "Congratulations! You have three dukes and a viscount left."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b22_01",
+     "at": "2027-08-30 09:00",
+     "kind": "search",
+     "text": "my nephew gave my name to the bank"
+    },
+    {
+     "id": "b22_02",
+     "at": "2027-08-15 12:20",
+     "kind": "search",
+     "text": "why would someone copy a signature"
+    },
+    {
+     "id": "b22_03",
+     "at": "2027-08-20 17:55",
+     "kind": "search",
+     "text": "clean tractor"
+    },
+    {
+     "id": "b22_04",
+     "at": "2027-09-01 20:00",
+     "kind": "search",
+     "text": "were there really that many dukes"
+    },
+    {
+     "id": "b22_05",
+     "at": "2027-06-01 11:00",
+     "kind": "search",
+     "text": "is chocolate a plant"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv22_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Nina",
+     "body": "They asked me if my godmother was losing her mind. I showed them the card scores.",
+     "level": "normal",
+     "conversation": "c22_nina",
+     "message": {
+      "id": "m_lv22_1",
+      "from": "nina22",
+      "at": "2027-09-18 14:00",
+      "text": "They asked me if my godmother was losing her mind. I showed them the card scores."
+     },
+     "opens": "message:m_lv22_1"
+    },
+    {
+     "id": "lv22_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Yvette",
+     "level": "normal",
+     "call": {
+      "id": "k_lv22_2",
+      "contact": "yvette22",
+      "direction": "missed",
+      "at": "2027-09-18 14:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv22_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv22_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Blaise Corboz",
+     "body": "",
+     "level": "normal",
+     "conversation": "c22_blaise",
+     "from": "blaise22",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv22_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Dalila Morand",
+     "body": "I'm giving everything back. The house, the keys, all of it. I just want people to stop looking at me like that.",
+     "level": "urgent",
+     "conversation": "c22_dalila",
+     "message": {
+      "id": "m_lv22_4",
+      "from": "dalila22",
+      "at": "2027-09-18 14:04",
+      "text": "I'm giving everything back. The house, the keys, all of it. I just want people to stop looking at me like that."
+     },
+     "opens": "message:m_lv22_4"
+    },
+    {
+     "id": "lv22_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Mr. Python",
+     "body": "Mr. Genoud's coming to sign at 15:00. If the 2019 will was forged by Ms. Morand, he inherits everything.",
+     "level": "normal",
+     "conversation": "c22_notaire",
+     "message": {
+      "id": "m_lv22_5",
+      "from": "notaire22",
+      "at": "2027-09-18 14:06",
+      "text": "Mr. Genoud's coming to sign at 15:00. If the 2019 will was forged by Ms. Morand, he inherits everything."
+     },
+     "opens": "message:m_lv22_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_dalila",
+   "contact": "dalila22",
+   "role": "Home helper",
+   "age": 51,
+   "address": "Villars-sur-Glâne",
+   "statement": "\"I didn't ask for anything. I didn't even know there was a will. I was at my mother's, in Algiers. Take it all back, but let me keep her cup.\"",
+   "verdict": "Dalila Morand was already inheriting the house in the real will. The fake was a trap, with her name as bait.",
+   "alibi": "In Algiers from September 1 to 16.",
+   "alibiEvidence": "e22_dalila",
+   "trap": "\"One day somebody's going to have to pay me back!\""
+  },
+  {
+   "id": "s_blaise",
+   "contact": "blaise22",
+   "role": "Piano teacher",
+   "age": 66,
+   "address": "4 Lilac Street",
+   "statement": "\"I wanted the piano, yes. I've been secretly tuning it for twenty years. But my hand's in a cast. I can't even write my own name.\"",
+   "verdict": "Blaise Corboz loved the piano, and the pianist a little. He was in the hospital, with his hand in a cast.",
+   "alibi": "His right hand in a cast since September 4.",
+   "alibiEvidence": "e22_blaise",
+   "trap": "\"I'll do anything to get it. Anything.\""
+  },
+  {
+   "id": "s_yvette",
+   "contact": "yvette22",
+   "role": "Card partner",
+   "age": 84,
+   "address": "Fribourg",
+   "statement": "\"I have the keys, I watered the plants. If I'd made a fake, it would have said I'm better than her at cards.\"",
+   "verdict": "Yvette Schaller had the keys, and an old quarrel about cards. Her eyesight's poor, and she only writes in chalk now.",
+   "alibi": "She told Hermance everything, day after day.",
+   "alibiEvidence": "e22_yvette",
+   "trap": "\"You cheated on Thursday.\""
+  },
+  {
+   "id": "s_cedric",
+   "contact": "cedric22",
+   "role": "Nephew, garage owner",
+   "age": 46,
+   "address": "Fribourg",
+   "statement": "\"I'm sad, that's all. My aunt was manipulated, it's obvious. That woman made a forgery, and the law's the law. I'm not asking for anything for myself.\"",
+   "verdict": "Cédric Genoud wrote a fake that was meant to be found out. He wanted Dalila to be blamed, and to inherit in her place."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e22_testament",
+   "title": "The will in the piano",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "photoInfo:p22_testament"
+   ],
+   "meaning": "Dated 2019, and already \"Lilac Street.\" On the back, a printed wrench."
+  },
+  {
+   "id": "e22_rue",
+   "title": "A street born in 2022",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "message:m22_ville"
+   ],
+   "meaning": "In 2019, it was Station Road. So the will is a fake."
+  },
+  {
+   "id": "e22_logo",
+   "title": "The wrench",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "photoInfo:p22_calendrier"
+   ],
+   "meaning": "The same little picture as on the will. It's the garage's paper."
+  },
+  {
+   "id": "e22_indigne",
+   "title": "\"Do they lose everything?\"",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "mail:ml22_indigne"
+   ],
+   "meaning": "He asked the notary what happens if the beneficiary cheats. Answer: everything goes to the family."
+  },
+  {
+   "id": "e22_lettres",
+   "title": "Beautiful capitals",
+   "importance": "key",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "message:m22_lettres",
+    "message:m22_encore"
+   ],
+   "meaning": "He got his aunt to send him samples of her handwriting."
+  },
+  {
+   "id": "e22_aerer",
+   "title": "Two hours of airing",
+   "importance": "supporting",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "message:m22_yvette",
+    "track:t22_cedric"
+   ],
+   "meaning": "On September 14, he's alone with the piano. The will is found on the 16th.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_tremble",
+   "title": "A shaky hand",
+   "importance": "supporting",
+   "suspects": [
+    "s_cedric"
+   ],
+   "refs": [
+    "note:n22_main",
+    "photo:p22_lettre",
+    "photoInfo:p22_lettre"
+   ],
+   "meaning": "He copied her old letters. She hadn't written like that since 2020.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_dalila",
+   "title": "Dalila in Algiers",
+   "importance": "supporting",
+   "suspects": [
+    "s_dalila"
+   ],
+   "refs": [
+    "photo:p22_alger",
+    "photoInfo:p22_alger",
+    "message:m22_conge"
+   ],
+   "meaning": "And the house was already hers, in the real will.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_blaise",
+   "title": "A hand in a cast",
+   "importance": "supporting",
+   "suspects": [
+    "s_blaise"
+   ],
+   "refs": [
+    "photo:p22_hopital",
+    "photoInfo:p22_hopital",
+    "track:t22_blaise"
+   ],
+   "meaning": "He couldn't hold a pen.",
+   "anyOf": true
+  },
+  {
+   "id": "e22_yvette",
+   "title": "Yvette tells all",
+   "importance": "supporting",
+   "suspects": [
+    "s_yvette"
+   ],
+   "refs": [
+    "message:m22_yvette",
+    "photo:p22_jass",
+    "photoInfo:p22_jass"
+   ],
+   "meaning": "She still writes to her friend. And she's the one who saw the nephew come by.",
+   "anyOf": true
+  },
+  {
+   "id": "f22_dalila",
+   "title": "\"Pay me back\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_dalila"
+   ],
+   "refs": [
+    "message:m22_merite"
+   ],
+   "meaning": "A tender complaint, on a tiring evening."
+  },
+  {
+   "id": "f22_blaise",
+   "title": "\"I'll do anything to get it\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_blaise"
+   ],
+   "refs": [
+    "message:m22_piano"
+   ],
+   "meaning": "All he had to do was be polite."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "The will says \"Lilac Street\" and \"2019.\" Find out how long the street has had that name.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "There's a real will, and Dalila already gets the house in it. Who benefits from a fake that's so easy to spot?",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "There's a small picture on the back of the will. It's also in a photo received in June.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e22_testament",
+  "e22_rue",
+  "e22_logo",
+  "e22_indigne",
+  "e22_lettres"
+ ],
+ "solution": {
+  "culprit": "s_cedric",
+  "headline": "Cédric Genoud wrote a fake that was made to be found out.",
+  "summary": "In Switzerland, whoever forges a will loses their inheritance. So he made a fake in Dalila's name.",
+  "reveal": [
+   {
+    "at": "2027-04-08 10:00",
+    "text": "He asks for handwritten letters",
+    "evidence": "e22_lettres"
+   },
+   {
+    "at": "2027-08-14 09:30",
+    "text": "He asks the notary his odd question",
+    "evidence": "e22_indigne"
+   },
+   {
+    "at": "2027-09-14 16:20",
+    "text": "He comes to \"air the place out\" and opens the piano",
+    "evidence": "e22_aerer"
+   },
+   {
+    "at": "2027-09-16 17:05",
+    "text": "The will is found",
+    "evidence": "e22_testament"
+   },
+   {
+    "at": "2027-09-17 16:00",
+    "text": "On the back, the garage's wrench",
+    "evidence": "e22_logo"
+   }
+  ],
+  "story": [
+   "Cédric owed a hundred and eighty thousand francs. Snooping at his aunt's, he worked out that the house would go to Dalila.",
+   "He looked for a way to get rid of her. The notary, without meaning to, gave him the idea: a forged will, in Dalila's name. It gets found out, she gets blamed, she loses everything. And he's the family.",
+   "He copied some very beautiful capitals, on the nicest paper he had. It was from his own calendar.",
+   "He wanted people to spot the fake. So he put today's address with yesterday's date. He didn't think anyone would look at the back as well.",
+   "The real will was read on a Monday. Cédric received seven garden gnomes. On the last one, Hermance had written: \"Get to work.\""
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_dalila",
+   "opening": {
+    "gesture": "She's holding an empty cup in both hands.",
+    "text": "I washed it. Maybe I shouldn't have. Was it evidence? It was just her cup."
+   },
+   "statements": [
+    {
+     "id": "s_dalila_1",
+     "statement": {
+      "gesture": "She sets the cup down very straight.",
+      "text": "I was doing my job. I never expected anything more."
+     },
+     "pieces": [
+      "message:m22_merite"
+     ],
+     "reaction": {
+      "gesture": "She gives it a quarter turn.",
+      "text": "\"Pay me back\"... I was tired. Her nephew hadn't come by since Christmas. She paid me back by letting me win at cards. Once."
+     },
+     "otherwise": {
+      "gesture": "She wipes the table.",
+      "text": "My job."
+     },
+     "unchallenged": {
+      "gesture": "She looks around for a sponge.",
+      "text": "There's a mark there."
+     }
+    },
+    {
+     "id": "s_dalila_2",
+     "statement": {
+      "gesture": "She lowers her head.",
+      "text": "I should have been there. I was... somewhere else. I'd rather not say where."
+     },
+     "pieces": [
+      "photo:p22_alger",
+      "photoInfo:p22_alger",
+      "message:m22_conge",
+      "calendar:cal22_dalila"
+     ],
+     "reaction": {
+      "gesture": "She looks up.",
+      "text": "At my mother's. On a balcony. I was laughing in that photo. The next day, Hermance... I'm ashamed I was laughing."
+     },
+     "otherwise": {
+      "gesture": "She grips the cup.",
+      "text": "Somewhere else."
+     },
+     "unchallenged": {
+      "gesture": "She looks at her hands.",
+      "text": "They don't know what to do."
+     }
+    },
+    {
+     "id": "s_dalila_3",
+     "statement": {
+      "gesture": "She speaks very quietly.",
+      "text": "That will should be torn up. I don't want anything from that house."
+     },
+     "pieces": [
+      "message:m22_vrai",
+      "note:n22_dalila",
+      "note:n22_cedric"
+     ],
+     "reaction": {
+      "gesture": "She slowly sits down.",
+      "text": "There's a real one? And she was already leaving it to me? She knew I'd say no. So she made sure she wouldn't be around. Stubborn as a mule."
+     },
+     "otherwise": {
+      "gesture": "She folds an imaginary piece of paper.",
+      "text": "Nothing at all."
+     },
+     "unchallenged": {
+      "gesture": "She listens to the silence.",
+      "text": "Usually, at this time, she's playing off-key."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She picks up her cup.",
+    "text": "Lawyers are expensive. Do you think I could at least have the cup?"
+   },
+   "closing": {
+    "gesture": "She's pushed the chair back in.",
+    "text": "Someone has to water the gnomes. I mean, the flowers around them."
+   },
+   "afterwards": {
+    "full": "Dalila Morand told everything. She lives at number 4. She's planted a lilac.",
+    "partial": "Dalila Morand talked about Algiers. As for the house, she said: \"It's too much.\"",
+    "silent": "Dalila Morand said nothing. She cleaned the desk on her way out."
+   }
+  },
+  {
+   "suspect": "s_blaise",
+   "opening": {
+    "gesture": "His cast is covered in little musical notes.",
+    "text": "I warn you, I have a terrible temper. Hermance would tell you so."
+   },
+   "statements": [
+    {
+     "id": "s_blaise_1",
+     "statement": {
+      "gesture": "He rolls his eyes.",
+      "text": "That old thing? I wouldn't take it if you paid me."
+     },
+     "pieces": [
+      "message:m22_piano",
+      "photo:p22_piano",
+      "photoInfo:p22_piano"
+     ],
+     "reaction": {
+      "gesture": "He reads the little taped note.",
+      "text": "\"If he's polite.\" She's unbelievable. I've been tuning it at night for twenty years, so she'd play a little less off-key. She thought it was the weather."
+     },
+     "otherwise": {
+      "gesture": "He shrugs with his cast.",
+      "text": "A pile of junk."
+     },
+     "unchallenged": {
+      "gesture": "He taps his fingertips.",
+      "text": "The A is missing."
+     }
+    },
+    {
+     "id": "s_blaise_2",
+     "statement": {
+      "gesture": "He hides his arm.",
+      "text": "I write very well with my left hand, if you want to know."
+     },
+     "pieces": [
+      "photo:p22_hopital",
+      "photoInfo:p22_hopital",
+      "track:t22_blaise",
+      "message:m22_blaise"
+     ],
+     "reaction": {
+      "gesture": "He takes out a page of scribbles.",
+      "text": "That's a lie, here's my name with the left hand. It looks like a spider. I was in the hospital, writing to her, and she couldn't read it anymore. It made it easier to be nice."
+     },
+     "otherwise": {
+      "gesture": "He folds the page.",
+      "text": "Very well."
+     },
+     "unchallenged": {
+      "gesture": "He scratches under the cast.",
+      "text": "I fell. On some sheet music."
+     }
+    },
+    {
+     "id": "s_blaise_3",
+     "statement": {
+      "gesture": "He sighs.",
+      "text": "The will looked normal to me. Beautiful handwriting."
+     },
+     "pieces": [
+      "photo:p22_testament",
+      "photoInfo:p22_testament",
+      "message:m22_ville",
+      "photo:p22_panneau",
+      "photoInfo:p22_panneau",
+      "note:n22_main",
+      "photo:p22_lettre",
+      "photoInfo:p22_lettre"
+     ],
+     "reaction": {
+      "gesture": "He brings the photo up to his nose.",
+      "text": "Too beautiful! She used to leave notes on my door: \"QUIETER.\" They shook all over. And the street... I complained about that sign all through the winter of 2022."
+     },
+     "otherwise": {
+      "gesture": "He hands back the photo.",
+      "text": "Very beautiful."
+     },
+     "unchallenged": {
+      "gesture": "He closes his eyes.",
+      "text": "I can't hear anything up there anymore."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He gets up.",
+    "text": "A lawyer? As long as they can sing in tune, that's all I ask."
+   },
+   "closing": {
+    "gesture": "He stops in the doorway.",
+    "text": "I should have told her she played well. Once."
+   },
+   "afterwards": {
+    "full": "Blaise Corboz told everything. He has the piano. He goes down to play it at Dalila's, every evening at six.",
+    "partial": "Blaise Corboz talked about his hand. About Hermance, he said: \"She played off-key.\" Much later, he said: \"Not always.\"",
+    "silent": "Blaise Corboz said nothing. He played a tune on the table, with one hand."
+   }
+  },
+  {
+   "suspect": "s_yvette",
+   "opening": {
+    "gesture": "She's shuffling a deck of cards.",
+    "text": "We can talk, but we play. I think better with a club in my hand."
+   },
+   "statements": [
+    {
+     "id": "s_yvette_1",
+     "statement": {
+      "gesture": "She deals.",
+      "text": "Hermance and I never argued."
+     },
+     "pieces": [
+      "photo:p22_jass",
+      "photoInfo:p22_jass",
+      "calendar:cal22_jass"
+     ],
+     "reaction": {
+      "gesture": "She looks at the slate.",
+      "text": "A thousand and twelve. With the ace up her sleeve! Sixty years she's cheated. Sixty years I've let her. Who's going to cheat now?"
+     },
+     "otherwise": {
+      "gesture": "She cuts the deck.",
+      "text": "Not once."
+     },
+     "unchallenged": {
+      "gesture": "She turns over a jack.",
+      "text": "Your turn."
+     }
+    },
+    {
+     "id": "s_yvette_2",
+     "statement": {
+      "gesture": "She sorts her cards by suit.",
+      "text": "Nobody came to the house. I was watering, that's all."
+     },
+     "pieces": [
+      "message:m22_yvette",
+      "track:t22_cedric"
+     ],
+     "reaction": {
+      "gesture": "She puts down her cards.",
+      "text": "Yes. That big oaf. I wrote to her about it, not to you. Two hours \"airing,\" with the windows shut. And one note on the piano. A B, I think. It rings when you lift the lid."
+     },
+     "otherwise": {
+      "gesture": "She plays a seven.",
+      "text": "Nobody."
+     },
+     "unchallenged": {
+      "gesture": "She waits for your card.",
+      "text": "You play like a policeman."
+     }
+    },
+    {
+     "id": "s_yvette_3",
+     "statement": {
+      "gesture": "She squints.",
+      "text": "I can't see much these days. Paper's paper."
+     },
+     "pieces": [
+      "photo:p22_calendrier",
+      "photoInfo:p22_calendrier",
+      "photo:p22_testament",
+      "photoInfo:p22_testament",
+      "message:m22_calendrier",
+      "mail:ml22_banque",
+      "photo:p22_nains",
+      "photoInfo:p22_nains"
+     ],
+     "reaction": {
+      "gesture": "She rubs the photo with her finger, then laughs.",
+      "text": "Thick paper, right? He gives one away every year, those calendars. I use mine to prop up the table. I'd know it with my eyes closed, and they nearly are."
+     },
+     "otherwise": {
+      "gesture": "She hands the photo back upside down.",
+      "text": "Paper."
+     },
+     "unchallenged": {
+      "gesture": "She picks up the trick.",
+      "text": "Mine."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She gathers up the cards.",
+    "text": "A lawyer? If they can play, I'll take one. We're short a fourth."
+   },
+   "closing": {
+    "gesture": "She slips a card up her sleeve.",
+    "text": "I'm practicing."
+   },
+   "afterwards": {
+    "full": "Yvette Schaller told everything. Nina's taken Hermance's place at the card table. She's already cheating.",
+    "partial": "Yvette Schaller talked about cards. She slipped in the nephew's visit at the end, like a trump.",
+    "silent": "Yvette Schaller said nothing. She won the game."
+   }
+  },
+  {
+   "suspect": "s_cedric",
+   "opening": {
+    "gesture": "He's wearing a black tie with the store tag still on.",
+    "text": "It's hard, you know. My poor aunt. And that woman, manipulating her. But well, the law's the law."
+   },
+   "statements": [
+    {
+     "id": "s_cedric_1",
+     "statement": {
+      "gesture": "He sniffs.",
+      "text": "We used to write to each other, she and I. Real letters. I was her favorite."
+     },
+     "pieces": [
+      "message:m22_lettres",
+      "message:m22_encore",
+      "photo:p22_lettre",
+      "photoInfo:p22_lettre",
+      "note:n22_main"
+     ],
+     "reaction": {
+      "gesture": "He puts away his tissue. It's dry.",
+      "text": "The capitals were... to frame them. The new ones were shaky. So I used the old ones. I mean, I looked at them. Looked at them."
+     },
+     "otherwise": {
+      "gesture": "He blows his nose loudly.",
+      "text": "Her favorite."
+     },
+     "unchallenged": {
+      "gesture": "He tugs at the tag.",
+      "text": "She used to call me \"Get to work.\" It was affectionate."
+     }
+    },
+    {
+     "id": "s_cedric_2",
+     "statement": {
+      "gesture": "He looks surprised.",
+      "text": "I first saw that will at the notary's. Like everyone else."
+     },
+     "pieces": [
+      "photo:p22_calendrier",
+      "photoInfo:p22_calendrier",
+      "photo:p22_testament",
+      "photoInfo:p22_testament",
+      "message:m22_calendrier",
+      "message:m22_yvette",
+      "track:t22_cedric"
+     ],
+     "reaction": {
+      "gesture": "He holds the sheet up to the lamp.",
+      "text": "The wrench... It's 160-gram stock. Lovely paper. I trimmed the bottom, I was sure I'd trimmed the bottom. Do you always look at the back of things?"
+     },
+     "otherwise": {
+      "gesture": "He opens his eyes wide.",
+      "text": "Like everyone else."
+     },
+     "unchallenged": {
+      "gesture": "He loosens his tie.",
+      "text": "It's stuffy at her place. Somebody had to air it out."
+     }
+    },
+    {
+     "id": "s_cedric_3",
+     "statement": {
+      "gesture": "He spreads his hands.",
+      "text": "And think about it. A fake that leaves everything to her! Why would I have done that? I've got nothing to gain."
+     },
+     "pieces": [
+      "mail:ml22_indigne",
+      "note:n22_cedric",
+      "mail:ml22_banque",
+      "message:m22_vrai",
+      "message:m22_ville"
+     ],
+     "reaction": {
+      "gesture": "His hands stay in the air.",
+      "text": "It had to be obvious. I put \"Lilac Street\" on purpose. I was proud of myself. A fake that gets found out, her accused, and me, sad. I'd bought the tie."
+     },
+     "otherwise": {
+      "gesture": "He smiles sadly.",
+      "text": "Nothing to gain."
+     },
+     "unchallenged": {
+      "gesture": "He checks the time.",
+      "text": "I have to sign at three o'clock."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up too fast.",
+    "text": "I know my rights. I asked the notary."
+   },
+   "closing": {
+    "gesture": "The tie's tag has fallen on the floor.",
+    "text": "The gnomes... Did she really leave them to me? All seven?"
+   },
+   "afterwards": {
+    "full": "After the verdict, Cédric wrote Dalila a letter. By hand. In his own handwriting. It was shaky.",
+    "partial": "After the verdict, he admitted to the forgery, but not the trap. He still says he wanted to \"help.\"",
+    "silent": "He said nothing. He put the tag back on the tie."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Dalila Morand",
+    "text": "I slept in the house. I left her light on. It's silly. I'm doing it again tonight."
+   },
+   {
+    "kind": "message",
+    "from": "Nina Clerc",
+    "text": "I have the brooch. On the back she'd engraved: \"Don't lose it, I know you.\""
+   },
+   {
+    "kind": "press",
+    "from": "The Sarine Daily",
+    "title": "The forged will was a trap",
+    "text": "Given away by his own calendar paper."
+   },
+   {
+    "kind": "message",
+    "from": "City of Fribourg",
+    "text": "A lilac has been planted at number 4. It's the first one on the street."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "The Sarine Daily",
+    "title": "Dalila Morand is innocent",
+    "text": "The real will had been in the vault since 2023."
+   },
+   {
+    "kind": "message",
+    "from": "Blaise Corboz",
+    "text": "I was polite. I got the piano. It's too late for her, but I was polite."
+   },
+   {
+    "kind": "message",
+    "from": "Yvette Schaller",
+    "text": "Thursday, two-thirty. Bring your own ace."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "The Sarine Daily",
+    "title": "Lilac Street house goes to the family",
+    "text": "\"What family?\" asks an 84-year-old neighbor."
+   },
+   {
+    "kind": "message",
+    "from": "Mr. Python",
+    "text": "I have a doubt. I was asked an odd question this summer."
+   },
+   {
+    "kind": "message",
+    "from": "Dalila Morand",
+    "text": "I've handed in the keys. I kept the cup."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Mr. Python",
+    "text": "It's three o'clock. I can't wait any longer."
+   },
+   {
+    "kind": "message",
+    "from": "Nina Clerc",
+    "text": "Someone's loading the piano onto a truck. You can hear it off-key all the way down the street."
+   },
+   {
+    "kind": "press",
+    "from": "The Sarine Daily",
+    "title": "Lilac Street: house for sale",
+    "text": "Garden gnomes included."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_022_ok",
+   "text": "It's Lacaze. They've read the real will. The house, the piano, the gnomes. There was a line for the police: \"You took your time.\""
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_022_ko",
+   "text": "It's Lacaze. Wrong. That fake was made to be seen. Ask yourself who wanted it seen."
+  }
+ }
+}

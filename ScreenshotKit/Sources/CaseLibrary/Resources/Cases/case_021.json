@@ -1,0 +1,1797 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "CHUTE",
+  "city": "Collioure",
+  "place": "Vieux moulin, au-dessus du port",
+  "subject": "Marceau Vidalenc",
+  "subjectLabel": "VICTIME",
+  "subjectAge": 68,
+  "subjectContact": "me",
+  "lastContact": "2027-08-02 11:02",
+  "latitude": 42.523,
+  "longitude": 3.083
+ },
+ "schemaVersion": 1,
+ "id": "case_021",
+ "number": 21,
+ "title": "L'OMBRE DES FEUILLES",
+ "tagline": "À onze heures, tout le monde regardait le ciel. Il fallait regarder par terre.",
+ "synopsis": [
+  "Lundi 2 août 2027, onze heures. La Lune cache presque tout le Soleil. À Collioure, trois mille personnes lèvent le nez en même temps.",
+  "Là-haut, au vieux moulin, Marceau Vidalenc tombe dans l'escalier. L'astronome du village attendait cette éclipse depuis onze ans.",
+  "On croit à un accident. Mais son télescope a été déplacé, et une lettre a disparu. Tout le monde a une photo pour prouver qu'il était ailleurs."
+ ],
+ "objective": "Trouver qui était au moulin pendant l'éclipse.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_021_lacaze",
+  "text": "Lacaze. J'ai raté l'éclipse. J'étais en train de chercher mes lunettes spéciales. Elles étaient sur mon nez. Trois mille témoins, et ils regardaient tous dans la même direction. La mauvaise. Vous, regardez les ombres."
+ },
+ "opening": {
+  "message": "m21_perrine_app"
+ },
+ "relative": {
+  "name": "Colette Vidalenc",
+  "relation": "Sœur de Marceau",
+  "contact": "soeur21",
+  "afterSeconds": 45,
+  "intro": "Colette, sa sœur. Il m'a écrit à 12h41 que tout allait bien. Mon frère m'appelle « ma vieille » depuis 1965. Là, rien. Ce message n'est pas de lui.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "S'il n'a pas écrit à 12h41, alors il est tombé quand ?",
+    "accepts": [
+     "message:m21_choc",
+     "message:m21_porte",
+     "message:m21_faux",
+     "message:m21_visite",
+     "track:t21_me"
+    ],
+    "reaction": "À 11h02. Au plus beau moment. Quelqu'un a donc écrit avec son téléphone. À moi.",
+    "otherwise": "Le moulin a une alarme. Elle écrit tout."
+   },
+   {
+    "id": "rq2",
+    "text": "L'hôtelier le détestait. Il l'a menacé.",
+    "accepts": [
+     "photo:p21_terrasse",
+     "photoInfo:p21_terrasse",
+     "message:m21_terrasse"
+    ],
+    "reaction": "Des nappes pleines de croissants. À 11h, donc il était chez lui. Il l'aimait bien, en fait.",
+    "otherwise": "Jordi, de l'hôtel. Il a envoyé une photo."
+   },
+   {
+    "id": "rq3",
+    "text": "Marceau disait toujours : « Regardez par terre. » Pourquoi, un jour pareil ?",
+    "accepts": [
+     "note:n21_croissant",
+     "photo:p21_1999",
+     "photoInfo:p21_1999"
+    ],
+    "reaction": "Des croissants sous tous les arbres. Il me l'a dit cent fois. Je n'écoutais pas.",
+    "otherwise": "Il préparait un petit texte pour les enfants."
+   },
+   {
+    "id": "rq4",
+    "text": "Tout le monde a sa photo de 11h. Il y en a une qui ment, vous dites ?",
+    "accepts": [
+     "photo:p21_platane",
+     "photoInfo:p21_platane",
+     "message:m21_platane"
+    ],
+    "reaction": "Des ronds. Sous des platanes. À onze heures. Marceau aurait ri.",
+    "otherwise": "Comparez les taches de lumière. Il y a les feuilles partout."
+   },
+   {
+    "id": "rq5",
+    "text": "Mais pourquoi ? Pour un caillou ?",
+    "accepts": [
+     "mail:ml21_labo",
+     "mail:ml21_vente",
+     "note:n21_pierre",
+     "message:m21_annonce"
+    ],
+    "reaction": "Quatre euros. On a poussé mon frère pour quatre euros.",
+    "otherwise": "Il devait dire quelque chose à 15h, sur la place."
+   }
+  ],
+  "closing": "Il s'est réveillé. Il a demandé l'heure, puis si c'était fini. J'ai dit oui. Il a dit : la prochaine est en 2028, ma vieille."
+ },
+ "firstLead": "Chacun montre une photo prise à onze heures. Marceau expliquait quoi regarder ce jour-là. Relisez-le.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-08-03 09:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_marceau",
+   "label": "Téléphone de Marceau",
+   "model": "iPhone SE",
+   "wallpaper": "night",
+   "batteryPercent": 23,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Marceau Vidalenc",
+     "phone": "+33 6 22 54 89 54",
+     "relation": "Moi",
+     "avatarHue": 0.65,
+     "email": "marceau@moulin-des-etoiles.fr",
+     "birthday": "13/07/1959",
+     "isOwner": true
+    },
+    {
+     "id": "perrine21",
+     "name": "Perrine Salles",
+     "phone": "+33 6 82 37 62 28",
+     "relation": "Mon élève. Tient le télescope",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "firmin21",
+     "name": "Firmin Bonafos",
+     "phone": "+33 6 61 66 24 65",
+     "relation": "Musée de la Pierre du Ciel",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "jordi21",
+     "name": "Jordi Puig",
+     "phone": "+33 6 68 31 01 02",
+     "relation": "Hôtel du Port",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "nadia21",
+     "name": "Nadia Ferrol",
+     "phone": "+33 6 48 75 55 09",
+     "relation": "Astronome à Toulouse. Rivale depuis 1994",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "moulin21",
+     "name": "Moulin",
+     "phone": "+33 6 19 97 30 30",
+     "relation": "Alarme et télescope",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "soeur21",
+     "name": "Colette",
+     "phone": "+33 6 89 06 56 95",
+     "relation": "Ma sœur",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "mairie21",
+     "name": "Mairie",
+     "phone": "+33 6 53 79 57 05",
+     "relation": "",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "ecole21",
+     "name": "Classe de Mme Py",
+     "phone": "+33 6 43 70 64 89",
+     "relation": "CM1",
+     "avatarHue": 0.55
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c21_perrine",
+     "participants": [
+      "perrine21"
+     ],
+     "messages": [
+      {
+       "id": "m21_perrine_01",
+       "from": "perrine21",
+       "at": "2027-07-20 19:00",
+       "text": "Et si c'est nuageux ?"
+      },
+      {
+       "id": "m21_perrine_02",
+       "from": "me",
+       "at": "2027-07-20 19:10",
+       "text": "Alors on regardera les nuages. Ils sont très bien aussi."
+      },
+      {
+       "id": "m21_telescope",
+       "from": "perrine21",
+       "at": "2027-07-29 22:15",
+       "text": "Le grand télescope, un jour, il sera à moi. Vous serez trop vieux pour monter 😇"
+      },
+      {
+       "id": "m21_perrine_04",
+       "from": "me",
+       "at": "2027-07-29 22:20",
+       "text": "J'y monterai en chaise."
+      },
+      {
+       "id": "m21_ecole",
+       "from": "perrine21",
+       "at": "2027-08-02 11:01",
+       "text": "La cour de l'école !!! Regardez les T-shirts !!",
+       "photo": "p21_ecole"
+      },
+      {
+       "id": "m21_perrine_06",
+       "from": "perrine21",
+       "at": "2027-08-02 12:20",
+       "text": "Vous ne répondez pas ? C'est fini, vous avez pleuré ?",
+       "unread": true
+      },
+      {
+       "id": "m21_perrine_app",
+       "from": "perrine21",
+       "at": "2027-08-03 08:40",
+       "text": "onze ans qu'il l'attendait. il a vu trois minutes. je veux savoir qui lui a pris le reste",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c21_firmin",
+     "participants": [
+      "firmin21"
+     ],
+     "messages": [
+      {
+       "id": "m21_firmin_01",
+       "from": "firmin21",
+       "at": "2027-07-14 18:00",
+       "text": "40 000 visiteurs cette année pour la Pierre du Ciel ! Notre météorite fait mieux que la plage."
+      },
+      {
+       "id": "m21_firmin_02",
+       "from": "me",
+       "at": "2027-07-14 18:20",
+       "text": "Je peux en gratter un petit morceau ? Pour voir."
+      },
+      {
+       "id": "m21_firmin_03",
+       "from": "firmin21",
+       "at": "2027-07-14 18:22",
+       "text": "Pour voir quoi ?"
+      },
+      {
+       "id": "m21_annonce",
+       "from": "me",
+       "at": "2027-07-30 21:05",
+       "text": "Firmin, j'ai reçu un résultat. Je le dirai lundi, après l'éclipse, devant tout le monde. Venez me voir avant si vous voulez."
+      },
+      {
+       "id": "m21_impatient",
+       "from": "firmin21",
+       "at": "2027-07-30 21:40",
+       "text": "Avec plaisir. J'ai hâte."
+      },
+      {
+       "id": "m21_platane",
+       "from": "firmin21",
+       "at": "2027-08-02 13:10",
+       "text": "Quel moment ! 11h pile, sous les platanes du marché. Je n'ai pas bougé de la matinée. Et vous, là-haut ?",
+       "photo": "p21_platane",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c21_jordi",
+     "participants": [
+      "jordi21"
+     ],
+     "messages": [
+      {
+       "id": "m21_eteindre",
+       "from": "jordi21",
+       "at": "2027-06-18 09:00",
+       "text": "Votre moulin allumé la nuit, ça gêne mes clients. Je finirai par vous faire descendre de là, Vidalenc."
+      },
+      {
+       "id": "m21_jordi_02",
+       "from": "me",
+       "at": "2027-06-18 09:30",
+       "text": "C'est une lampe rouge de deux watts, Jordi."
+      },
+      {
+       "id": "m21_terrasse",
+       "from": "jordi21",
+       "at": "2027-08-02 11:03",
+       "text": "Bon. C'est beau. J'ai 200 personnes en terrasse et plus personne ne commande. Ne prenez pas ça pour des excuses",
+       "photo": "p21_terrasse"
+      }
+     ]
+    },
+    {
+     "id": "c21_nadia",
+     "participants": [
+      "nadia21"
+     ],
+     "messages": [
+      {
+       "id": "m21_place",
+       "from": "nadia21",
+       "at": "2027-07-25 11:00",
+       "text": "L'Observatoire cherche quelqu'un pour commenter l'éclipse à la télé. C'est vous ou moi. Ce sera moi, Marceau. Quoi qu'il en coûte."
+      },
+      {
+       "id": "m21_nadia_02",
+       "from": "me",
+       "at": "2027-07-25 11:10",
+       "text": "Prenez-la. J'ai le trac devant les caméras et la barbe devant la bouche."
+      },
+      {
+       "id": "m21_nadia_03",
+       "from": "nadia21",
+       "at": "2027-07-25 11:12",
+       "text": "Vous m'énervez depuis 1994"
+      },
+      {
+       "id": "m21_tele",
+       "from": "nadia21",
+       "at": "2027-08-02 10:58",
+       "text": "En direct dans deux minutes. J'ai mis ma veste à l'envers. Pensez à moi",
+       "photo": "p21_tele"
+      }
+     ]
+    },
+    {
+     "id": "c21_moulin",
+     "participants": [
+      "moulin21"
+     ],
+     "messages": [
+      {
+       "id": "m21_moulin_01",
+       "from": "moulin21",
+       "at": "2027-08-02 08:12",
+       "text": "Porte ouverte. Code : Marceau."
+      },
+      {
+       "id": "m21_visite",
+       "from": "moulin21",
+       "at": "2027-08-02 10:41",
+       "text": "Porte ouverte de l'intérieur."
+      },
+      {
+       "id": "m21_moulin_03",
+       "from": "moulin21",
+       "at": "2027-08-02 10:57",
+       "text": "Télescope : photo automatique n° 118."
+      },
+      {
+       "id": "m21_choc",
+       "from": "moulin21",
+       "at": "2027-08-02 11:02",
+       "text": "Télescope heurté. Suivi du Soleil perdu. Choc sur l'escalier."
+      },
+      {
+       "id": "m21_porte",
+       "from": "moulin21",
+       "at": "2027-08-02 11:09",
+       "text": "Porte refermée."
+      }
+     ]
+    },
+    {
+     "id": "c21_colette",
+     "participants": [
+      "soeur21"
+     ],
+     "messages": [
+      {
+       "id": "m21_colette_01",
+       "from": "soeur21",
+       "at": "2027-08-01 20:00",
+       "text": "Mets un chapeau"
+      },
+      {
+       "id": "m21_colette_02",
+       "from": "me",
+       "at": "2027-08-01 20:05",
+       "text": "C'est une éclipse, Colette. Il fera nuit."
+      },
+      {
+       "id": "m21_colette_03",
+       "from": "soeur21",
+       "at": "2027-08-01 20:06",
+       "text": "Mets un chapeau quand même"
+      },
+      {
+       "id": "m21_faux",
+       "from": "me",
+       "at": "2027-08-02 12:41",
+       "text": "Tout va bien. C'était magnifique. Je redescends manger."
+      },
+      {
+       "id": "m21_pasLui",
+       "from": "soeur21",
+       "at": "2027-08-02 12:50",
+       "text": "Tu écris bizarre. Où est mon « ma vieille » ?"
+      }
+     ]
+    },
+    {
+     "id": "c21_ecole",
+     "participants": [
+      "ecole21"
+     ],
+     "messages": [
+      {
+       "id": "m21_ecole_01",
+       "from": "ecole21",
+       "at": "2027-07-02 16:00",
+       "text": "Merci pour la visite ! Hugo demande si la Lune est payée."
+      },
+      {
+       "id": "m21_ecole_02",
+       "from": "me",
+       "at": "2027-07-02 16:30",
+       "text": "Très mal."
+      }
+     ]
+    },
+    {
+     "id": "c21_mairie",
+     "participants": [
+      "mairie21"
+     ],
+     "messages": [
+      {
+       "id": "m21_mairie_01",
+       "from": "mairie21",
+       "at": "2027-07-26 10:00",
+       "text": "Lunettes d'éclipse : bleues à la mairie, rouges à l'école, dorées au musée. Ne regardez jamais le Soleil sans !"
+      },
+      {
+       "id": "m21_mairie_02",
+       "from": "mairie21",
+       "at": "2027-08-02 09:58",
+       "text": "L'éclipse commence. Fin à 12h11."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k21_06",
+     "contact": "nadia21",
+     "direction": "incoming",
+     "at": "2027-07-25 11:20",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k21_01",
+     "contact": "perrine21",
+     "direction": "incoming",
+     "at": "2027-07-29 22:30",
+     "durationSeconds": 660
+    },
+    {
+     "id": "k21_02",
+     "contact": "firmin21",
+     "direction": "missed",
+     "at": "2027-07-31 09:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_03",
+     "contact": "firmin21",
+     "direction": "missed",
+     "at": "2027-07-31 14:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_04",
+     "contact": "firmin21",
+     "direction": "missed",
+     "at": "2027-08-01 18:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_05",
+     "contact": "soeur21",
+     "direction": "incoming",
+     "at": "2027-08-01 20:10",
+     "durationSeconds": 900
+    },
+    {
+     "id": "k21_07",
+     "contact": "perrine21",
+     "direction": "missed",
+     "at": "2027-08-02 12:25",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_08",
+     "contact": "soeur21",
+     "direction": "missed",
+     "at": "2027-08-02 12:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_09",
+     "contact": "soeur21",
+     "direction": "missed",
+     "at": "2027-08-02 13:20",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl21_moulin",
+     "name": "Vieux moulin",
+     "kind": "park",
+     "x": 0.58,
+     "y": 0.88,
+     "latitude": 42.523,
+     "longitude": 3.083,
+     "about": "Quarante-deux marches de pierre. Aucun arbre"
+    },
+    {
+     "id": "pl21_marche",
+     "name": "Place du marché",
+     "kind": "district",
+     "x": 0.35,
+     "y": 0.44,
+     "latitude": 42.5262,
+     "longitude": 3.0815,
+     "about": "Six grands platanes"
+    },
+    {
+     "id": "pl21_port",
+     "name": "Hôtel du Port",
+     "kind": "bar",
+     "x": 0.88,
+     "y": 0.33,
+     "latitude": 42.527,
+     "longitude": 3.085,
+     "about": "Une terrasse, une treille"
+    },
+    {
+     "id": "pl21_ecole",
+     "name": "L'école",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 42.5285,
+     "longitude": 3.08,
+     "about": "Une cour, un figuier"
+    },
+    {
+     "id": "pl21_musee",
+     "name": "Musée de la Pierre du Ciel",
+     "kind": "shop",
+     "x": 0.45,
+     "y": 0.53,
+     "latitude": 42.5255,
+     "longitude": 3.0822,
+     "about": "Une grosse pierre noire sous une vitre"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t21_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t21_me_1",
+       "at": "2027-08-02 08:12",
+       "place": "pl21_moulin"
+      },
+      {
+       "id": "tp_t21_me_2",
+       "at": "2027-08-02 11:21",
+       "place": "pl21_musee",
+       "note": "Le téléphone a quitté le moulin"
+      },
+      {
+       "id": "tp_t21_me_3",
+       "at": "2027-08-03 09:00",
+       "place": "pl21_musee",
+       "note": "Rendu avec les objets trouvés"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p21_platane",
+     "takenAt": "2027-08-02 13:05",
+     "source": "received",
+     "scene": "street_day",
+     "caption": "Firmin sous les platanes, des lunettes dorées sur le front.",
+     "details": "Sur sa chemise blanche et par terre, le soleil fait de petites taches bien rondes.",
+     "from": "firmin21",
+     "receivedAt": "2027-08-02 13:10",
+     "place": "Place du marché",
+     "device": "Galaxy S23"
+    },
+    {
+     "id": "p21_ecole",
+     "takenAt": "2027-08-02 11:00",
+     "source": "received",
+     "scene": "group",
+     "caption": "Vingt-trois enfants en T-shirt blanc sous un figuier.",
+     "details": "Sur chaque T-shirt, des dizaines de petits croissants de lumière. Perrine est au milieu.",
+     "from": "perrine21",
+     "receivedAt": "2027-08-02 11:01",
+     "place": "L'école",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p21_terrasse",
+     "takenAt": "2027-08-02 11:01",
+     "source": "received",
+     "scene": "terrace",
+     "caption": "Des nappes blanches sous une treille.",
+     "details": "Les nappes sont couvertes de croissants. Jordi se reflète dans une carafe.",
+     "from": "jordi21",
+     "receivedAt": "2027-08-02 11:03",
+     "place": "Hôtel du Port",
+     "device": "Pixel 9"
+    },
+    {
+     "id": "p21_tele",
+     "takenAt": "2027-08-02 10:57",
+     "source": "received",
+     "scene": "office",
+     "caption": "Un plateau de télévision, des câbles, une veste à l'envers.",
+     "details": "L'écran de contrôle indique : « DIRECT dans 02:41 ».",
+     "from": "nadia21",
+     "receivedAt": "2027-08-02 10:58",
+     "place": "Toulouse",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p21_auto118",
+     "takenAt": "2027-08-02 10:57",
+     "source": "camera",
+     "scene": "view",
+     "caption": "La photo automatique du télescope, un peu de travers.",
+     "details": "Au bord de l'image, une manche blanche et des lunettes d'éclipse dorées.",
+     "place": "Vieux moulin",
+     "device": "Télescope"
+    },
+    {
+     "id": "p21_1999",
+     "takenAt": "2027-07-10 21:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Une vieille photo, posée sur un cahier.",
+     "details": "Marceau, plus jeune, montre le sol à des gens qui regardent le ciel.",
+     "style": "document",
+     "lines": [
+      "11 août 1999",
+      "« Regardez vos pieds ! »"
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_pierre",
+     "takenAt": "2027-07-15 10:20",
+     "source": "camera",
+     "scene": "vitrine",
+     "caption": "Une grosse pierre noire, brillante.",
+     "details": "Dessous, un socle doré. Il manque un grain au bord.",
+     "place": "Musée de la Pierre du Ciel",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_affiche",
+     "takenAt": "2027-07-15 10:25",
+     "source": "camera",
+     "scene": "document",
+     "caption": "L'affiche du musée.",
+     "details": "Un enfant a dessiné un extraterrestre qui la cherche.",
+     "style": "document",
+     "lines": [
+      "LA PIERRE DU CIEL",
+      "Tombée en 1902",
+      "Achetée 80 000 € par la ville",
+      "Ne pas lécher"
+     ],
+     "place": "Musée de la Pierre du Ciel",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_marches",
+     "takenAt": "2027-07-22 18:00",
+     "source": "camera",
+     "scene": "garden_stairs",
+     "caption": "Un escalier de pierre, très raide.",
+     "details": "À la craie, sur la dernière marche : « Courage, 42 ».",
+     "place": "Vieux moulin",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_carton",
+     "takenAt": "2027-08-01 17:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un carton percé, fait maison.",
+     "details": "Il a percé les trous en forme de prénom.",
+     "style": "document",
+     "lines": [
+      "POUR COLETTE",
+      "« Tu verras 43 petits soleils »"
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_hugo",
+     "takenAt": "2027-07-02 16:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "Le dessin de Hugo.",
+     "details": "La Lune porte une cravate.",
+     "from": "ecole21",
+     "receivedAt": "2027-07-02 16:25",
+     "style": "document",
+     "lines": [
+      "« La Lune va au travail »",
+      "Hugo, 9 ans",
+      "Salaire : 0"
+     ],
+     "place": "L'école",
+     "device": "iPad de la classe"
+    },
+    {
+     "id": "p21_ticket",
+     "takenAt": "2027-07-31 10:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de mercerie.",
+     "details": "Au dos, un calcul qui ne tombe pas juste.",
+     "style": "document",
+     "lines": [
+      "Tissu noir 2 m — 14,00",
+      "Élastique — 1,50",
+      "Chapeau (pour avoir la paix) — 12,00"
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_chat",
+     "takenAt": "2027-07-18 23:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "Un chat noir assis sur le télescope.",
+     "details": "On ne voit que les yeux.",
+     "place": "Vieux moulin",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_voie",
+     "takenAt": "2027-07-19 02:00",
+     "source": "camera",
+     "scene": "sky",
+     "caption": "La Voie lactée au-dessus de la mer.",
+     "details": "Une étoile filante, ou un grain de poussière.",
+     "style": "night",
+     "place": "Vieux moulin",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_horaires",
+     "takenAt": "2027-08-01 21:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : les heures de l'éclipse.",
+     "details": "Il a entouré « 11:00 » et ajouté « pleurer ».",
+     "style": "screenshot",
+     "lines": [
+      "COLLIOURE, 2 août",
+      "Début 09:58",
+      "Maximum 11:00 (80 %)",
+      "Fin 12:11"
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_retraite",
+     "takenAt": "2027-05-04 12:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "Un gâteau en forme de Saturne.",
+     "details": "L'anneau est tombé.",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_visage",
+     "takenAt": "2027-08-02 09:40",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Un vieux monsieur barbu, un chapeau, un immense sourire.",
+     "details": "Une enveloppe dépasse de sa poche. « Laboratoire ».",
+     "style": "selfie",
+     "place": "Vieux moulin",
+     "device": "iPhone SE"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal21_eclipse",
+     "start": "2027-08-02 09:58",
+     "end": "2027-08-02 12:11",
+     "title": "L'ÉCLIPSE",
+     "location": "Vieux moulin",
+     "notes": "Onze ans. Ne pas pleurer dans l'oculaire"
+    },
+    {
+     "id": "cal21_place",
+     "start": "2027-08-02 15:00",
+     "title": "Dire la vérité, sur la place",
+     "location": "Place du marché",
+     "notes": "Doucement. C'est leur pierre"
+    },
+    {
+     "id": "cal21_colette",
+     "start": "2027-08-02 13:00",
+     "title": "Déjeuner avec Colette",
+     "notes": "Mettre le chapeau"
+    },
+    {
+     "id": "cal21_perrine",
+     "start": "2027-08-10 10:00",
+     "title": "Donner les clés du moulin à Perrine",
+     "location": "Vieux moulin",
+     "notes": "Elle ne le sait pas"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n21_croissant",
+     "title": "À dire aux enfants",
+     "createdAt": "2027-07-28 21:00",
+     "modifiedAt": "2027-08-01 20:30",
+     "body": "Pendant l'éclipse, regardez aussi par terre !\nLe soleil passe entre les feuilles. Chaque petit trou dessine le Soleil. D'habitude, ce sont des ronds.\nÀ onze heures, ce seront des croissants. Partout. Sous tous les arbres.\nAprès midi onze, tout redevient rond."
+    },
+    {
+     "id": "n21_pierre",
+     "title": "La pierre",
+     "createdAt": "2027-07-16 22:00",
+     "modifiedAt": "2027-07-31 23:00",
+     "body": "Trop de fer, pas assez de ciel.\nF. l'a fait acheter par la ville en 2019. Est-ce qu'il savait ?\nLui laisser une chance de le dire lui-même."
+    },
+    {
+     "id": "n21_perrine",
+     "title": "Perrine",
+     "createdAt": "2027-06-01 10:00",
+     "modifiedAt": "2027-07-29 22:40",
+     "body": "Elle monte les 42 marches en courant.\nLe moulin est pour elle. Le lui dire le 10."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml21_labo",
+     "folder": "inbox",
+     "fromName": "Laboratoire Géovar",
+     "fromAddress": "analyses@geovar.fr",
+     "to": "marceau@moulin-des-etoiles.fr",
+     "at": "2027-07-30 16:00",
+     "subject": "Votre échantillon",
+     "body": "Monsieur,\n\nCe n'est pas une météorite. C'est du laitier : un déchet de fonderie, environ cent ans.\n\nValeur estimée : 4 euros."
+    },
+    {
+     "id": "ml21_vente",
+     "folder": "inbox",
+     "fromName": "Archives de la ville",
+     "fromAddress": "archives@collioure.example",
+     "to": "marceau@moulin-des-etoiles.fr",
+     "at": "2027-07-29 11:00",
+     "subject": "Achat de la pierre, 2019",
+     "body": "Vendeur : société Bonafos et Fils.\nExpert : F. Bonafos.\nAcheteur : la ville, sur conseil de F. Bonafos."
+    },
+    {
+     "id": "ml21_nadia",
+     "folder": "inbox",
+     "fromName": "Nadia Ferrol",
+     "fromAddress": "nadia.ferrol@observatoire.example",
+     "to": "marceau@moulin-des-etoiles.fr",
+     "at": "2027-08-01 23:30",
+     "subject": "Pour demain",
+     "body": "Je dirai votre nom à l'antenne. Une fois. Ne vous habituez pas."
+    },
+    {
+     "id": "ml21_out",
+     "folder": "sent",
+     "fromName": "Marceau Vidalenc",
+     "fromAddress": "marceau@moulin-des-etoiles.fr",
+     "to": "nadia.ferrol@observatoire.example",
+     "at": "2027-08-01 23:45",
+     "subject": "Re : Pour demain",
+     "body": "Dites plutôt celui de Perrine."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b21_01",
+     "at": "2027-07-15 22:00",
+     "kind": "search",
+     "text": "reconnaître une vraie météorite"
+    },
+    {
+     "id": "b21_02",
+     "at": "2027-07-15 22:10",
+     "kind": "search",
+     "text": "laitier de fonderie noir brillant"
+    },
+    {
+     "id": "b21_03",
+     "at": "2027-07-30 17:00",
+     "kind": "search",
+     "text": "comment annoncer une mauvaise nouvelle à un village"
+    },
+    {
+     "id": "b21_04",
+     "at": "2027-08-01 22:00",
+     "kind": "search",
+     "text": "météo collioure lundi 11h"
+    },
+    {
+     "id": "b21_05",
+     "at": "2027-07-02 17:00",
+     "kind": "search",
+     "text": "la lune a-t-elle un salaire"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv21_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Colette",
+     "body": "Je suis à l'hôpital. Ils ont coupé sa barbe. Il va être furieux.",
+     "level": "normal",
+     "conversation": "c21_colette",
+     "message": {
+      "id": "m_lv21_1",
+      "from": "soeur21",
+      "at": "2027-08-03 09:00",
+      "text": "Je suis à l'hôpital. Ils ont coupé sa barbe. Il va être furieux."
+     },
+     "opens": "message:m_lv21_1"
+    },
+    {
+     "id": "lv21_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Firmin Bonafos",
+     "level": "normal",
+     "call": {
+      "id": "k_lv21_2",
+      "contact": "firmin21",
+      "direction": "missed",
+      "at": "2027-08-03 09:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv21_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv21_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Jordi Puig",
+     "body": "",
+     "level": "normal",
+     "conversation": "c21_jordi",
+     "from": "jordi21",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv21_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Nadia Ferrol",
+     "body": "J'ai dit votre nom trois fois à l'antenne. On m'a reproché de pleurer. J'ai dit que c'était le Soleil.",
+     "level": "normal",
+     "conversation": "c21_nadia",
+     "message": {
+      "id": "m_lv21_4",
+      "from": "nadia21",
+      "at": "2027-08-03 09:04",
+      "text": "J'ai dit votre nom trois fois à l'antenne. On m'a reproché de pleurer. J'ai dit que c'était le Soleil."
+     },
+     "opens": "message:m_lv21_4"
+    },
+    {
+     "id": "lv21_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Mairie",
+     "body": "M. Bonafos demande que la fête de la Pierre soit maintenue à 15h. Il dit que Marceau l'aurait voulu.",
+     "level": "urgent",
+     "conversation": "c21_mairie",
+     "message": {
+      "id": "m_lv21_5",
+      "from": "mairie21",
+      "at": "2027-08-03 09:06",
+      "text": "M. Bonafos demande que la fête de la Pierre soit maintenue à 15h. Il dit que Marceau l'aurait voulu."
+     },
+     "opens": "message:m_lv21_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_perrine",
+   "contact": "perrine21",
+   "role": "Élève de Marceau",
+   "age": 26,
+   "address": "Port-Vendres",
+   "statement": "« J'étais dans la cour de l'école, avec vingt-trois enfants. Vous avez déjà essayé de quitter vingt-trois enfants ? »",
+   "verdict": "Perrine Salles voulait le grand télescope. Il était déjà pour elle. Elle montrait les croissants aux enfants.",
+   "alibi": "Des croissants sur vingt-trois T-shirts, et elle au milieu.",
+   "alibiEvidence": "e21_perrine",
+   "trap": "« Un jour, il sera à moi. Vous serez trop vieux. »"
+  },
+  {
+   "id": "s_jordi",
+   "contact": "jordi21",
+   "role": "Hôtelier",
+   "age": 54,
+   "address": "Collioure",
+   "statement": "« Je me plains, c'est mon caractère. J'avais deux cents personnes en terrasse. J'ai regardé par terre, comme il dit. C'était beau, voilà. »",
+   "verdict": "Jordi Puig crie contre une ampoule de deux watts. À 11h, il photographiait des nappes.",
+   "alibi": "Des croissants sur les nappes, lui dans la carafe.",
+   "alibiEvidence": "e21_jordi",
+   "trap": "« Je finirai par vous faire descendre de là. »"
+  },
+  {
+   "id": "s_nadia",
+   "contact": "nadia21",
+   "role": "Astronome rivale",
+   "age": 62,
+   "address": "Toulouse",
+   "statement": "« J'étais à la télévision. En direct. Avec la veste à l'envers. Deux millions de témoins, hélas. »",
+   "verdict": "Nadia Ferrol se bat avec Marceau depuis 1994. Elle était à Toulouse, devant deux millions de personnes.",
+   "alibi": "Un plateau de télévision, à 10h57.",
+   "alibiEvidence": "e21_nadia",
+   "trap": "« Ce sera moi. Quoi qu'il en coûte. »"
+  },
+  {
+   "id": "s_firmin",
+   "contact": "firmin21",
+   "role": "Directeur du musée",
+   "age": 57,
+   "address": "Collioure",
+   "statement": "« J'ai regardé l'éclipse sous les platanes du marché, comme tout le village. J'ai une photo de onze heures. Je n'ai pas bougé de la matinée. »",
+   "verdict": "Firmin Bonafos avait vendu un déchet de fonderie à sa propre ville. Marceau allait le dire. Sa photo a été prise après, quand les ombres étaient redevenues rondes."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e21_heure",
+   "title": "11h02",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "message:m21_choc"
+   ],
+   "meaning": "L'alarme note le choc à 11h02. Le message de 12h41 a été écrit par quelqu'un d'autre."
+  },
+  {
+   "id": "e21_croissant",
+   "title": "Des croissants sous les arbres",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "note:n21_croissant"
+   ],
+   "meaning": "Pendant l'éclipse, chaque tache de lumière sous les feuilles est un croissant. Avant et après, ce sont des ronds."
+  },
+  {
+   "id": "e21_ronds",
+   "title": "Des ronds à onze heures",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "photoInfo:p21_platane"
+   ],
+   "meaning": "Sur sa chemise, des taches rondes. Cette photo n'a pas été prise pendant l'éclipse."
+  },
+  {
+   "id": "e21_labo",
+   "title": "Quatre euros",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "mail:ml21_labo"
+   ],
+   "meaning": "La Pierre du Ciel est un déchet de fonderie. La ville l'a payée 80 000 €."
+  },
+  {
+   "id": "e21_lunettes",
+   "title": "Des lunettes dorées",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "photoInfo:p21_auto118"
+   ],
+   "meaning": "À 10h57, quelqu'un est au moulin avec les lunettes du musée. Et une manche blanche."
+  },
+  {
+   "id": "e21_vente",
+   "title": "Vendeur, expert et conseiller",
+   "importance": "supporting",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "mail:ml21_vente",
+    "note:n21_pierre"
+   ],
+   "meaning": "La même personne, trois fois.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_vieille",
+   "title": "Sans « ma vieille »",
+   "importance": "supporting",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "message:m21_faux",
+    "message:m21_pasLui",
+    "track:t21_me"
+   ],
+   "meaning": "Celui qui a écrit à Colette ne connaissait pas Marceau. Et son téléphone était déjà au musée.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_perrine",
+   "title": "Vingt-trois T-shirts",
+   "importance": "supporting",
+   "suspects": [
+    "s_perrine"
+   ],
+   "refs": [
+    "photo:p21_ecole",
+    "photoInfo:p21_ecole",
+    "message:m21_ecole"
+   ],
+   "meaning": "Des croissants partout : c'était bien l'heure de l'éclipse.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_jordi",
+   "title": "Les nappes du port",
+   "importance": "supporting",
+   "suspects": [
+    "s_jordi"
+   ],
+   "refs": [
+    "photo:p21_terrasse",
+    "photoInfo:p21_terrasse",
+    "message:m21_terrasse"
+   ],
+   "meaning": "Des croissants, et son reflet.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_nadia",
+   "title": "En direct de Toulouse",
+   "importance": "supporting",
+   "suspects": [
+    "s_nadia"
+   ],
+   "refs": [
+    "photo:p21_tele",
+    "photoInfo:p21_tele",
+    "message:m21_tele"
+   ],
+   "meaning": "Deux millions de témoins.",
+   "anyOf": true
+  },
+  {
+   "id": "f21_perrine",
+   "title": "« Il sera à moi »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_perrine"
+   ],
+   "refs": [
+    "message:m21_telescope"
+   ],
+   "meaning": "Une blague. Et il l'avait déjà décidé."
+  },
+  {
+   "id": "f21_jordi",
+   "title": "« Vous faire descendre de là »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_jordi"
+   ],
+   "refs": [
+    "message:m21_eteindre"
+   ],
+   "meaning": "Une lampe de deux watts."
+  },
+  {
+   "id": "f21_nadia",
+   "title": "« Quoi qu'il en coûte »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_nadia"
+   ],
+   "refs": [
+    "message:m21_place"
+   ],
+   "meaning": "Il lui a laissé la place dans la minute."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Marceau voulait que les enfants regardent par terre. Lisez sa note.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "À onze heures, sous tous les arbres, il y avait des croissants de lumière. Analysez chaque photo de onze heures.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Une photo montre des taches rondes. Elle a été prise après l'éclipse. Et le laboratoire a répondu à Marceau, dans ses mails.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e21_heure",
+  "e21_croissant",
+  "e21_ronds",
+  "e21_labo",
+  "e21_lunettes"
+ ],
+ "solution": {
+  "culprit": "s_firmin",
+  "headline": "Firmin Bonafos était au moulin.",
+  "summary": "Il avait vendu une fausse météorite à son village. Il s'est fait une photo de onze heures. Les ombres ont dit l'heure à sa place.",
+  "reveal": [
+   {
+    "at": "2027-07-30 16:00",
+    "text": "Le laboratoire répond : ce n'est pas une météorite",
+    "evidence": "e21_labo"
+   },
+   {
+    "at": "2027-08-02 10:57",
+    "text": "Le télescope photographie des lunettes dorées",
+    "evidence": "e21_lunettes"
+   },
+   {
+    "at": "2027-08-02 11:02",
+    "text": "Marceau tombe, au plus noir de l'éclipse",
+    "evidence": "e21_heure"
+   },
+   {
+    "at": "2027-08-02 12:41",
+    "text": "Il écrit à Colette avec le téléphone de Marceau",
+    "evidence": "e21_vieille"
+   },
+   {
+    "at": "2027-08-02 13:05",
+    "text": "Il se prend en photo sous les platanes. Les ombres sont rondes",
+    "evidence": "e21_ronds"
+   }
+  ],
+  "story": [
+   "En 2019, la société de Firmin avait des dettes, et une grosse pierre noire dans la cour. Il l'a appelée « Pierre du Ciel ». Le village en est tombé amoureux.",
+   "Marceau lui a laissé trois jours pour le dire lui-même. Firmin a appelé trois fois. Personne n'a décroché : Marceau préparait des cartons percés pour les enfants.",
+   "Lundi, il est monté au moulin. Il voulait seulement la lettre. Marceau l'a serrée contre lui. Il faisait presque nuit. L'escalier est raide.",
+   "Firmin a emporté le téléphone. Au musée, il a écrit à la première personne de la liste. Puis il a posé sous les platanes, au bon endroit, à la mauvaise heure.",
+   "La pierre est toujours au musée. Il y a une nouvelle étiquette : « Elle ne vient pas du ciel. Mais elle nous a fait lever les yeux. »"
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_perrine",
+   "opening": {
+    "gesture": "Elle a de la craie sur les genoux.",
+    "text": "Il m'avait dit : « Va avec les petits, moi j'ai le Soleil. » J'aurais dû monter. Je monte toujours."
+   },
+   "statements": [
+    {
+     "id": "s_perrine_1",
+     "statement": {
+      "gesture": "Elle essuie ses genoux.",
+      "text": "Son télescope ? Je m'en moque. J'en ai un petit, chez moi."
+     },
+     "pieces": [
+      "message:m21_telescope",
+      "note:n21_perrine",
+      "calendar:cal21_perrine"
+     ],
+     "reaction": {
+      "gesture": "Elle s'arrête d'essuyer.",
+      "text": "Le 10 août… Les clés ? Il allait me donner les clés ? Je lui disais ça pour le faire râler. Il râlait si bien."
+     },
+     "otherwise": {
+      "gesture": "Elle hausse les épaules.",
+      "text": "Un petit, très bien."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde le plafond, comme un ciel.",
+      "text": "Quarante-deux marches. Je les compte en dormant."
+     }
+    },
+    {
+     "id": "s_perrine_2",
+     "statement": {
+      "gesture": "Elle parle à toute vitesse.",
+      "text": "À onze heures, je ne sais plus où j'étais. Partout. Ça criait."
+     },
+     "pieces": [
+      "photo:p21_ecole",
+      "photoInfo:p21_ecole",
+      "message:m21_ecole"
+     ],
+     "reaction": {
+      "gesture": "Elle sourit d'un coup.",
+      "text": "Oh, cette photo ! Des croissants sur les ventres. Hugo voulait garder le sien. Il a mis la main dessus pour qu'il ne parte pas."
+     },
+     "otherwise": {
+      "gesture": "Elle agite les mains.",
+      "text": "Partout, je vous dis !"
+     },
+     "unchallenged": {
+      "gesture": "Elle reprend son souffle.",
+      "text": "Vingt-trois. Je les ai recomptés. Vingt-trois."
+     }
+    },
+    {
+     "id": "s_perrine_3",
+     "statement": {
+      "gesture": "Elle hésite.",
+      "text": "Personne n'est monté au moulin. On l'aurait vu, non ?"
+     },
+     "pieces": [
+      "note:n21_croissant",
+      "photo:p21_platane",
+      "photoInfo:p21_platane",
+      "photo:p21_auto118",
+      "photoInfo:p21_auto118",
+      "photo:p21_1999",
+      "photoInfo:p21_1999"
+     ],
+     "reaction": {
+      "gesture": "Elle pose un doigt sur l'image.",
+      "text": "On ne regardait pas le moulin, on regardait le Soleil ! Mais les feuilles, elles… Attendez. Des ronds, à onze heures ? C'est impossible. Demandez à n'importe quel enfant de CM1."
+     },
+     "otherwise": {
+      "gesture": "Elle fronce les sourcils.",
+      "text": "On l'aurait vu."
+     },
+     "unchallenged": {
+      "gesture": "Elle dessine un croissant du doigt.",
+      "text": "Il disait que le sol est un ciel pour les gens pressés."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève d'un bond.",
+    "text": "Un avocat ? Pour moi ? D'accord. Mais après l'hôpital."
+   },
+   "closing": {
+    "gesture": "Elle pose un carton percé sur la table.",
+    "text": "Regardez à travers. On voit mieux."
+   },
+   "afterwards": {
+    "full": "Perrine Salles a tout dit. Le 10 août, elle a monté les marches avec les clés. En marchant, pour une fois.",
+    "partial": "Perrine Salles a parlé des enfants. Pour les clés, elle s'est mise à pleurer.",
+    "silent": "Perrine Salles n'a rien dit. Elle a compté quelque chose tout bas. Quarante-deux."
+   }
+  },
+  {
+   "suspect": "s_jordi",
+   "opening": {
+    "gesture": "Il s'éponge le front avec une serviette de l'hôtel.",
+    "text": "Allez-y, je suis le méchant. Dans ce village, c'est toujours l'hôtelier."
+   },
+   "statements": [
+    {
+     "id": "s_jordi_1",
+     "statement": {
+      "gesture": "Il plie la serviette.",
+      "text": "Le vieux Vidalenc ? Je ne lui ai jamais dit un mot plus haut que l'autre."
+     },
+     "pieces": [
+      "message:m21_eteindre"
+     ],
+     "reaction": {
+      "gesture": "Il la déplie.",
+      "text": "« Vous faire descendre de là », oui. C'est une façon de parler ! Je dis ça aux mouettes aussi. Deux watts. J'ai eu l'air malin."
+     },
+     "otherwise": {
+      "gesture": "Il se mouche dedans.",
+      "text": "Pas un mot."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde par la fenêtre.",
+      "text": "Il fait bien noir, là-haut, ce soir."
+     }
+    },
+    {
+     "id": "s_jordi_2",
+     "statement": {
+      "gesture": "Il lève les yeux au ciel.",
+      "text": "L'éclipse ? Je n'ai rien vu, je travaillais, moi."
+     },
+     "pieces": [
+      "photo:p21_terrasse",
+      "photoInfo:p21_terrasse",
+      "message:m21_terrasse"
+     ],
+     "reaction": {
+      "gesture": "Il rougit un peu.",
+      "text": "D'accord, j'ai posé le plateau. Des petites lunes sur toutes mes nappes. Un client a pleuré dans son café. J'ai pris une photo pour Vidalenc. Je n'avais jamais rien fait de gentil par téléphone."
+     },
+     "otherwise": {
+      "gesture": "Il répète.",
+      "text": "Je travaillais."
+     },
+     "unchallenged": {
+      "gesture": "Il se redresse.",
+      "text": "Deux cents personnes, zéro commande."
+     }
+    },
+    {
+     "id": "s_jordi_3",
+     "statement": {
+      "gesture": "Il frappe la table.",
+      "text": "La Pierre du Ciel, c'est la moitié de mes clients. On n'y touche pas."
+     },
+     "pieces": [
+      "photo:p21_affiche",
+      "photoInfo:p21_affiche",
+      "message:m21_annonce",
+      "mail:ml21_labo",
+      "photo:p21_pierre",
+      "photoInfo:p21_pierre"
+     ],
+     "reaction": {
+      "gesture": "Sa main reste à plat.",
+      "text": "Quatre euros ? J'ai des savons en forme de pierre du ciel. Quatre mille savons ! Et il le savait depuis… Il devait nous le dire sur la place. Quelqu'un ne voulait pas. Pas moi. Moi, je l'apprends."
+     },
+     "otherwise": {
+      "gesture": "Il retape, moins fort.",
+      "text": "On n'y touche pas."
+     },
+     "unchallenged": {
+      "gesture": "Il sort un petit savon noir.",
+      "text": "Tenez. Ça sent la lavande."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il jette la serviette sur son épaule.",
+    "text": "Mon avocat est client chez moi. Il ne paie jamais. On va voir."
+   },
+   "closing": {
+    "gesture": "Il ne part pas tout de suite.",
+    "text": "Il a une chambre à l'hôtel s'il veut. Vue sur le moulin. Gratuite. Ne le dites à personne."
+   },
+   "afterwards": {
+    "full": "Jordi Puig a tout dit. Il a offert au moulin une ampoule de trois watts.",
+    "partial": "Jordi Puig a parlé de ses nappes. Pour la pierre, il a dit : « Et mes savons ? »",
+    "silent": "Jordi Puig n'a rien dit. Il a laissé la serviette. Elle est très bien repassée."
+   }
+  },
+  {
+   "suspect": "s_nadia",
+   "opening": {
+    "gesture": "Elle vérifie que sa veste est à l'endroit.",
+    "text": "J'ai pris le premier train. Ne lui dites pas que j'ai pris le premier train."
+   },
+   "statements": [
+    {
+     "id": "s_nadia_1",
+     "statement": {
+      "gesture": "Elle serre son sac.",
+      "text": "Marceau et moi, on ne se parle plus. Depuis 1994."
+     },
+     "pieces": [
+      "message:m21_place",
+      "mail:ml21_nadia"
+     ],
+     "reaction": {
+      "gesture": "Elle ouvre le sac, sort un mouchoir.",
+      "text": "On s'écrit tous les jours. Pour se disputer. Il m'a donné la télévision en une phrase. Je lui en veux terriblement d'être si gentil."
+     },
+     "otherwise": {
+      "gesture": "Elle referme le sac.",
+      "text": "1994."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde l'heure.",
+      "text": "C'était une histoire de comète."
+     }
+    },
+    {
+     "id": "s_nadia_2",
+     "statement": {
+      "gesture": "Elle lisse son col.",
+      "text": "À onze heures, j'étais en voiture, vers Collioure. Pour lui faire la surprise."
+     },
+     "pieces": [
+      "photo:p21_tele",
+      "photoInfo:p21_tele",
+      "message:m21_tele"
+     ],
+     "reaction": {
+      "gesture": "Elle retourne le col.",
+      "text": "Non. J'étais à Toulouse, à l'antenne, avec l'étiquette dehors. J'aurais voulu être en voiture. J'aurais dû. Alors je l'ai dit."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête.",
+      "text": "La surprise."
+     },
+     "unchallenged": {
+      "gesture": "Elle touche l'étiquette.",
+      "text": "Deux millions de personnes connaissent ma taille."
+     }
+    },
+    {
+     "id": "s_nadia_3",
+     "statement": {
+      "gesture": "Elle a l'air fatiguée.",
+      "text": "L'heure d'une photo, ça ne prouve rien. On peut écrire ce qu'on veut."
+     },
+     "pieces": [
+      "note:n21_croissant",
+      "photo:p21_platane",
+      "photoInfo:p21_platane",
+      "photo:p21_horaires",
+      "photoInfo:p21_horaires"
+     ],
+     "reaction": {
+      "gesture": "Elle met ses lunettes.",
+      "text": "L'heure, non. Mais les ombres, oui ! Quatre-vingts pour cent, donc un croissant bien mince. Là, ce sont des disques entiers. Cette photo est d'après midi onze. Je le signe, si vous voulez."
+     },
+     "otherwise": {
+      "gesture": "Elle range ses lunettes.",
+      "text": "Ce qu'on veut."
+     },
+     "unchallenged": {
+      "gesture": "Elle ferme les yeux.",
+      "text": "J'aurais aimé la voir avec lui."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève, très droite.",
+    "text": "Un avocat, si vous insistez. Pas un astrologue."
+   },
+   "closing": {
+    "gesture": "Elle remet la veste à l'envers.",
+    "text": "Ça le fera rire."
+   },
+   "afterwards": {
+    "full": "Nadia Ferrol a tout dit. Elle est restée trois semaines à Collioure. Ils se disputent encore, sur un banc.",
+    "partial": "Nadia Ferrol a parlé de la télévision. Pour le train, elle a demandé la discrétion.",
+    "silent": "Nadia Ferrol n'a rien dit. Son étiquette dépassait."
+   }
+  },
+  {
+   "suspect": "s_firmin",
+   "opening": {
+    "gesture": "Il porte une chemise blanche impeccable.",
+    "text": "Pauvre Marceau. À son âge, cet escalier… On fera graver son nom sur le socle. En doré."
+   },
+   "statements": [
+    {
+     "id": "s_firmin_1",
+     "statement": {
+      "gesture": "Il montre son téléphone avec plaisir.",
+      "text": "Onze heures pile, sous les platanes. Regardez comme la lumière est belle."
+     },
+     "pieces": [
+      "photo:p21_platane",
+      "photoInfo:p21_platane",
+      "message:m21_platane",
+      "note:n21_croissant"
+     ],
+     "reaction": {
+      "gesture": "Il agrandit l'image, et son pouce s'arrête.",
+      "text": "Des ronds, oui, c'est joli, des ronds… Ah. Bon. J'ai confondu l'heure. Il était treize heures. On confond, un jour pareil."
+     },
+     "otherwise": {
+      "gesture": "Il range le téléphone.",
+      "text": "Une lumière magnifique."
+     },
+     "unchallenged": {
+      "gesture": "Il ajuste une manchette.",
+      "text": "Je prends rarement de bonnes photos."
+     }
+    },
+    {
+     "id": "s_firmin_2",
+     "statement": {
+      "gesture": "Il caresse sa cravate.",
+      "text": "La Pierre du Ciel a été authentifiée par un expert. Le meilleur."
+     },
+     "pieces": [
+      "mail:ml21_labo",
+      "mail:ml21_vente",
+      "note:n21_pierre",
+      "message:m21_annonce",
+      "photo:p21_pierre",
+      "photoInfo:p21_pierre"
+     ],
+     "reaction": {
+      "gesture": "Il lâche la cravate.",
+      "text": "L'expert, c'est moi, oui. Elle traînait derrière l'atelier de mon père. Les enfants la touchaient en fermant les yeux. J'ai fini par y croire. Quarante mille personnes par an y croient. Ça ne compte pas, ça ?"
+     },
+     "otherwise": {
+      "gesture": "Il resserre le nœud.",
+      "text": "Le meilleur."
+     },
+     "unchallenged": {
+      "gesture": "Il souffle sur sa bague.",
+      "text": "Tombée en 1902. C'est gravé."
+     }
+    },
+    {
+     "id": "s_firmin_3",
+     "statement": {
+      "gesture": "Il secoue la tête, l'air triste.",
+      "text": "Je ne suis pas monté au moulin. Quarante-deux marches, avec mon dos."
+     },
+     "pieces": [
+      "photo:p21_auto118",
+      "photoInfo:p21_auto118",
+      "message:m21_choc",
+      "message:m21_faux",
+      "message:m21_porte",
+      "message:m21_visite",
+      "message:m21_pasLui"
+     ],
+     "reaction": {
+      "gesture": "Il pose les lunettes dorées sur la table.",
+      "text": "Je voulais la lettre. Juste la lettre. Il la tenait contre son chapeau. Il m'a dit : « Attendez, regardez, c'est maintenant. » Il me montrait le ciel. Et moi, j'ai tiré."
+     },
+     "otherwise": {
+      "gesture": "Il se tient le dos.",
+      "text": "Avec mon dos."
+     },
+     "unchallenged": {
+      "gesture": "Il cherche ses lunettes dans sa poche.",
+      "text": "On les vend trois euros, à la caisse."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève sans se tenir le dos.",
+    "text": "Mon avocat est aussi au conseil municipal. Enfin. Il l'était."
+   },
+   "closing": {
+    "gesture": "Une petite tache de soleil danse sur sa manche.",
+    "text": "Est-ce qu'il a pu la voir, au moins ? Jusqu'au bout ?"
+   },
+   "afterwards": {
+    "full": "Après le verdict, Firmin a remboursé la ville, mois par mois. Il a rendu la lettre. Elle avait été pliée en huit.",
+    "partial": "Après le verdict, il a reconnu la photo. La pierre, il l'appelle encore « du Ciel ».",
+    "silent": "Il n'a rien dit. Il a regardé ses lunettes dorées longtemps."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Marceau Vidalenc",
+    "text": "J'ai vu trois minutes. Trois minutes sur onze ans, c'est une bonne moyenne. Je n'ai plus de barbe. J'ai froid."
+   },
+   {
+    "kind": "press",
+    "from": "La Voix de la Côte",
+    "title": "La Pierre du Ciel venait d'une fonderie",
+    "text": "Le musée a doublé ses entrées. « Au moins, maintenant, c'est vrai », dit une visiteuse."
+   },
+   {
+    "kind": "message",
+    "from": "Perrine Salles",
+    "text": "Il m'a donné les clés. À l'hôpital. Dans un chapeau."
+   },
+   {
+    "kind": "message",
+    "from": "Classe de Mme Py",
+    "text": "Hugo a gardé la main sur son ventre jusqu'au soir."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "La Voix de la Côte",
+    "title": "Trahi par l'ombre des feuilles",
+    "text": "Une photo parfaite, à deux heures près."
+   },
+   {
+    "kind": "message",
+    "from": "Colette Vidalenc",
+    "text": "Il m'a écrit. « Ma vieille ». J'ai su que c'était lui."
+   },
+   {
+    "kind": "message",
+    "from": "Jordi Puig",
+    "text": "J'ai trois mille neuf cents savons à vendre. Je barre « du Ciel » au feutre."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "La Voix de la Côte",
+    "title": "La Fête de la Pierre a bien eu lieu",
+    "text": "On a applaudi. Une petite fille a demandé pourquoi."
+   },
+   {
+    "kind": "message",
+    "from": "Colette Vidalenc",
+    "text": "Celui qui m'a écrit à 12h41 court toujours. Il ne m'a même pas appelée « ma vieille »."
+   },
+   {
+    "kind": "message",
+    "from": "Nadia Ferrol",
+    "text": "Regardez les ombres. C'est de la physique, pas de la poésie."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Mairie",
+    "text": "La Pierre part en exposition à Paris ce soir. Elle ne reviendra pas avant six mois."
+   },
+   {
+    "kind": "message",
+    "from": "Perrine Salles",
+    "text": "Le télescope regarde toujours à côté. Je n'ai pas osé le remettre droit."
+   },
+   {
+    "kind": "press",
+    "from": "La Voix de la Côte",
+    "title": "Éclipse : un accident, dit-on",
+    "text": "La prochaine aura lieu en 2028."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_021_ok",
+   "text": "C'est Lacaze. L'astronome est réveillé. Il m'a demandé ce que j'avais vu. J'ai dit : des ronds et des croissants. Il m'a serré la main."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_021_ko",
+   "text": "C'est Lacaze. Ce n'est pas ça. Vous avez regardé les visages. Regardez les feuilles."
+  }
+ }
+}

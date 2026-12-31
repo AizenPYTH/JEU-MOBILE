@@ -1,0 +1,1831 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "LEAK",
+  "city": "Poitiers",
+  "place": "School of Lighthouses",
+  "subject": "Béatrice Lorrain",
+  "subjectLabel": "ACCUSED",
+  "subjectAge": 52,
+  "subjectContact": "me",
+  "lastContact": "2027-06-13 22:15",
+  "latitude": 46.5802,
+  "longitude": 0.3404
+ },
+ "schemaVersion": 1,
+ "id": "case_020",
+ "number": 20,
+ "title": "THE COMMA",
+ "tagline": "Four copies of the exam. Four almost identical copies.",
+ "synopsis": [
+  "Monday, 9:00: six hundred candidates sit the entrance exam for the School of Lighthouses. On Sunday night, a photo of the exam starts going around. Price: 300 euros.",
+  "Béatrice Lorrain chairs the exam board. Hers is the last signature in the safe's register. She was suspended during the night.",
+  "She says she didn't sell anything. She also says: \"Look at the comma.\" Nobody understood."
+ ],
+ "objective": "Find out who sold the exam before nine o'clock.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_020_lacaze",
+  "text": "Lacaze. I got 8 out of 20 on that exam, in 1989. The question was about patience. Someone's selling the paper for three hundred euros. The head of the board is a woman who corrects menus with a red pen. Read her closely. She sets traps everywhere."
+ },
+ "opening": {
+  "message": "m20_ines_app"
+ },
+ "relative": {
+  "name": "Zélie Lorrain",
+  "relation": "Béatrice's daughter, 12",
+  "contact": "ines20",
+  "afterSeconds": 45,
+  "intro": "Hello, I'm Zélie, I'm twelve. Mom even corrects road signs. She gave ten cents back at the stationery store. She says she can't defend herself. So I'm doing it.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "On Saturday morning she was with me. Does it count, if I'm the one saying it?",
+    "accepts": [
+     "track:t20_me",
+     "message:m20_train",
+     "photo:p20_piscine",
+     "photoInfo:p20_piscine",
+     "photo:p20_bonnet",
+     "photoInfo:p20_bonnet",
+     "photo:p20_billets",
+     "photoInfo:p20_billets",
+     "calendar:cal20_piscine"
+    ],
+    "reaction": "Her phone says so too. And the swim cap. Nobody would wear that cap as a cover story.",
+    "otherwise": "Where was she on Saturday at 9:20? I know. But you need proof."
+   },
+   {
+    "id": "rq2",
+    "text": "She keeps saying \"the comma, the comma.\" Is that bad?",
+    "accepts": [
+     "note:n20_piege",
+     "photo:p20_fuite",
+     "photoInfo:p20_fuite",
+     "browser:b20_01",
+     "browser:b20_02"
+    ],
+    "reaction": "She put a trap in every copy. My mom's a genius. An exhausting genius.",
+    "otherwise": "She writes everything in her notes. Everything."
+   },
+   {
+    "id": "rq3",
+    "text": "Copy 3 was the gentleman from the Basque Country. Was it him?",
+    "accepts": [
+     "message:m20_tarif",
+     "message:m20_rendu",
+     "message:m20_bayonne",
+     "photo:p20_bayonne",
+     "photoInfo:p20_bayonne"
+    ],
+    "reaction": "He'd given it back. And on Saturday he was dancing on a bench.",
+    "otherwise": "The translator. He had copy 3. Until when?"
+   },
+   {
+    "id": "rq4",
+    "text": "Her name's in the book. But Mom has a funny way of signing. Did you see?",
+    "accepts": [
+     "photo:p20_registre",
+     "photoInfo:p20_registre",
+     "photo:p20_signature",
+     "photoInfo:p20_signature"
+    ],
+    "reaction": "The period! She always puts a period. She says a signature without one runs away.",
+    "otherwise": "Compare her signature. There's one on my school report."
+   },
+   {
+    "id": "rq5",
+    "text": "So who went to the school on Saturday?",
+    "accepts": [
+     "mail:ml20_badge",
+     "mail:ml20_liste",
+     "message:m20_fils",
+     "note:n20_code",
+     "message:m20_natation"
+    ],
+    "reaction": "She gave me a swimsuit for Christmas. She calls Mom \"Béa.\" I don't understand grown-ups.",
+    "otherwise": "Raymond sent the door list. It's in the emails."
+   }
+  ],
+  "closing": "She ran back to school. She forgot her tea and said \"see you later sweetie\" without a comma. I think she's happy."
+ },
+ "firstLead": "Béatrice prepared four copies of the exam. They're not quite the same. Find where she wrote it down.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-06-14 07:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_beatrice",
+   "label": "Béatrice's phone",
+   "model": "iPhone 12",
+   "wallpaper": "ice",
+   "batteryPercent": 81,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Béatrice Lorrain",
+     "phone": "+33 6 93 88 20 34",
+     "relation": "Me",
+     "avatarHue": 0.75,
+     "email": "b.lorrain@ecole-des-phares.fr",
+     "birthday": "21/11/1974",
+     "isOwner": true
+    },
+    {
+     "id": "violaine20",
+     "name": "Violaine Aubrac",
+     "phone": "+33 6 87 82 13 42",
+     "relation": "Deputy director",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "armand20",
+     "name": "Armand Colbert",
+     "phone": "+33 6 74 22 04 53",
+     "relation": "Head of the school",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "iban20",
+     "name": "Iban Etcheverry",
+     "phone": "+33 6 53 10 14 17",
+     "relation": "Exam translator",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "ludivine20",
+     "name": "Ludivine Page",
+     "phone": "+33 6 41 61 75 58",
+     "relation": "Printer",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "ines20",
+     "name": "Zélie",
+     "phone": "+33 6 53 27 26 41",
+     "relation": "My daughter",
+     "avatarHue": 0.85,
+     "birthday": "12/04/2015"
+    },
+    {
+     "id": "gardien20",
+     "name": "Raymond, front desk",
+     "phone": "+33 6 81 88 43 43",
+     "relation": "School caretaker",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "club20",
+     "name": "Poitiers Swim Club",
+     "phone": "+33 6 55 12 81 67",
+     "relation": "Zélie's club",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "lucas20",
+     "name": "Aunt Odette",
+     "phone": "+33 6 63 52 11 27",
+     "relation": "My aunt",
+     "avatarHue": 0.0
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c20_zelie",
+     "participants": [
+      "ines20"
+     ],
+     "messages": [
+      {
+       "id": "m20_zelie_01",
+       "from": "ines20",
+       "at": "2027-06-12 08:02",
+       "text": "mom did you pack my swim goggles"
+      },
+      {
+       "id": "m20_train",
+       "from": "me",
+       "at": "2027-06-12 08:03",
+       "text": "They're in my bag, with you, on the train. Look to your left."
+      },
+      {
+       "id": "m20_zelie_03",
+       "from": "ines20",
+       "at": "2027-06-12 08:04",
+       "text": "oh"
+      },
+      {
+       "id": "m20_zelie_04",
+       "from": "ines20",
+       "at": "2027-06-13 22:20",
+       "text": "why are people calling you at night"
+      },
+      {
+       "id": "m20_ines_app",
+       "from": "ines20",
+       "at": "2027-06-14 07:05",
+       "text": "my mom gave ten cents back at the shop. she didn't sell an exam",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c20_violaine",
+     "participants": [
+      "violaine20"
+     ],
+     "messages": [
+      {
+       "id": "m20_fils",
+       "from": "violaine20",
+       "at": "2027-06-04 18:10",
+       "text": "Théophile's taking the exam again. Third time. He's stopped sleeping. If you knew what that does to a mother."
+      },
+      {
+       "id": "m20_violaine_02",
+       "from": "me",
+       "at": "2027-06-04 18:25",
+       "text": "He's worked hard. Trust him. And don't talk to me about the exam, Violaine 🙂"
+      },
+      {
+       "id": "m20_violaine_03",
+       "from": "violaine20",
+       "at": "2027-06-04 18:26",
+       "text": "Of course!"
+      },
+      {
+       "id": "m20_natation",
+       "from": "violaine20",
+       "at": "2027-06-11 17:40",
+       "text": "You're still off to Limoges with Zélie tomorrow? Don't worry about a thing, I won't even go near the school this weekend"
+      },
+      {
+       "id": "m20_epaule",
+       "from": "violaine20",
+       "at": "2027-06-13 21:50",
+       "text": "Béa, this is awful, your name's in the register. Tell them you were tired. I'm on your side",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c20_armand",
+     "participants": [
+      "armand20"
+     ],
+     "messages": [
+      {
+       "id": "m20_dix",
+       "from": "armand20",
+       "at": "2027-05-30 23:15",
+       "text": "Béatrice, this is awkward. I need €10,000 before June 15. Can you help me? Don't tell anyone."
+      },
+      {
+       "id": "m20_armand_02",
+       "from": "me",
+       "at": "2027-05-31 08:00",
+       "text": "The casino, Armand?"
+      },
+      {
+       "id": "m20_armand_03",
+       "from": "armand20",
+       "at": "2027-05-31 08:40",
+       "text": "The gym roof. And the casino, a little."
+      },
+      {
+       "id": "m20_suspendue",
+       "from": "armand20",
+       "at": "2027-06-13 22:15",
+       "text": "I have to suspend you. The last signature is yours. I have no choice.",
+       "unread": true
+      },
+      {
+       "id": "m20_armand_05",
+       "from": "armand20",
+       "at": "2027-06-14 06:50",
+       "text": "Do we keep the exam or cancel it? Six hundred candidates are already on their trains",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c20_iban",
+     "participants": [
+      "iban20"
+     ],
+     "messages": [
+      {
+       "id": "m20_tarif",
+       "from": "iban20",
+       "at": "2027-06-08 10:00",
+       "text": "€300 a page, that's my rate. And that's cheap, for this exam."
+      },
+      {
+       "id": "m20_iban_02",
+       "from": "me",
+       "at": "2027-06-08 10:12",
+       "text": "Your invoice says 280."
+      },
+      {
+       "id": "m20_iban_03",
+       "from": "iban20",
+       "at": "2027-06-08 10:13",
+       "text": "You even correct invoices"
+      },
+      {
+       "id": "m20_rendu",
+       "from": "iban20",
+       "at": "2027-06-11 17:20",
+       "text": "Copy 3 returned, back in the safe at 17:05. I signed for it. Your red pen leaks",
+       "photo": "p20_coffre"
+      },
+      {
+       "id": "m20_bayonne",
+       "from": "iban20",
+       "at": "2027-06-12 13:30",
+       "text": "Bayonne, my sister's party. I'm not translating a thing until Monday",
+       "photo": "p20_bayonne"
+      }
+     ]
+    },
+    {
+     "id": "c20_ludivine",
+     "participants": [
+      "ludivine20"
+     ],
+     "messages": [
+      {
+       "id": "m20_sortir",
+       "from": "ludivine20",
+       "at": "2027-06-09 15:00",
+       "text": "I can run you off an extra one without anyone noticing 😉"
+      },
+      {
+       "id": "m20_ludivine_02",
+       "from": "me",
+       "at": "2027-06-09 15:10",
+       "text": "Of the swim club calendar, Ludivine. Always specify."
+      },
+      {
+       "id": "m20_ludivine_03",
+       "from": "ludivine20",
+       "at": "2027-06-09 15:11",
+       "text": "Of the calendar, yes, sorry!!"
+      },
+      {
+       "id": "m20_imprime",
+       "from": "ludivine20",
+       "at": "2027-06-12 11:05",
+       "text": "600 exams, wrapped in plastic, in the locked truck. The caretaker has the key. I've got no ink left and no back either",
+       "photo": "p20_machine"
+      }
+     ]
+    },
+    {
+     "id": "c20_raymond",
+     "participants": [
+      "gardien20"
+     ],
+     "messages": [
+      {
+       "id": "m20_raymond_01",
+       "from": "gardien20",
+       "at": "2027-06-07 08:00",
+       "text": "I found a hedgehog in room 4. He's not taking the exam."
+      },
+      {
+       "id": "m20_raymond",
+       "from": "gardien20",
+       "at": "2027-06-13 22:40",
+       "text": "Mrs. Lorrain, I wasn't there on Saturday. The badge machine keeps track. I had the report sent to you"
+      },
+      {
+       "id": "m20_raymond_03",
+       "from": "gardien20",
+       "at": "2027-06-13 22:42",
+       "text": "You've always said good morning to me"
+      }
+     ]
+    },
+    {
+     "id": "c20_club",
+     "participants": [
+      "club20"
+     ],
+     "messages": [
+      {
+       "id": "m20_club_01",
+       "from": "club20",
+       "at": "2027-06-12 09:00",
+       "text": "Limoges, Olympic pool. Warm-up at 9:30. Swim caps required, even for parents."
+      },
+      {
+       "id": "m20_club_02",
+       "from": "club20",
+       "at": "2027-06-12 16:40",
+       "text": "Zélie: 3rd in the 50 m backstroke. She waved too early."
+      }
+     ]
+    },
+    {
+     "id": "c20_odette",
+     "participants": [
+      "lucas20"
+     ],
+     "messages": [
+      {
+       "id": "m20_odette_01",
+       "from": "lucas20",
+       "at": "2027-06-10 12:00",
+       "text": "I wrote you a postcart"
+      },
+      {
+       "id": "m20_odette_02",
+       "from": "me",
+       "at": "2027-06-10 12:20",
+       "text": "\"Postcard,\" Auntie. With a d."
+      },
+      {
+       "id": "m20_odette_03",
+       "from": "lucas20",
+       "at": "2027-06-10 12:21",
+       "text": "You see why I don't write anymore"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k20_02",
+     "contact": "armand20",
+     "direction": "incoming",
+     "at": "2027-05-31 08:45",
+     "durationSeconds": 540
+    },
+    {
+     "id": "k20_01",
+     "contact": "violaine20",
+     "direction": "incoming",
+     "at": "2027-06-04 18:30",
+     "durationSeconds": 1260
+    },
+    {
+     "id": "k20_03",
+     "contact": "ludivine20",
+     "direction": "incoming",
+     "at": "2027-06-09 15:15",
+     "durationSeconds": 70
+    },
+    {
+     "id": "k20_04",
+     "contact": "violaine20",
+     "direction": "incoming",
+     "at": "2027-06-13 21:52",
+     "durationSeconds": 415
+    },
+    {
+     "id": "k20_05",
+     "contact": "armand20",
+     "direction": "incoming",
+     "at": "2027-06-13 22:16",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k20_06",
+     "contact": "gardien20",
+     "direction": "incoming",
+     "at": "2027-06-13 22:35",
+     "durationSeconds": 230
+    },
+    {
+     "id": "k20_07",
+     "contact": "armand20",
+     "direction": "missed",
+     "at": "2027-06-14 06:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k20_08",
+     "contact": "lucas20",
+     "direction": "missed",
+     "at": "2027-06-14 07:10",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl20_ecole",
+     "name": "School of Lighthouses",
+     "kind": "work",
+     "x": 0.13,
+     "y": 0.13,
+     "latitude": 46.5802,
+     "longitude": 0.3404,
+     "about": "A safe, a register, a hedgehog"
+    },
+    {
+     "id": "pl20_home",
+     "name": "Béatrice's place",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.14,
+     "latitude": 46.574,
+     "longitude": 0.33,
+     "about": "A fridge covered in corrected mistakes"
+    },
+    {
+     "id": "pl20_gare",
+     "name": "Poitiers station",
+     "kind": "station",
+     "x": 0.12,
+     "y": 0.13,
+     "latitude": 46.5827,
+     "longitude": 0.3335,
+     "about": "The 7:38 to Limoges"
+    },
+    {
+     "id": "pl20_piscine",
+     "name": "Limoges swimming pool",
+     "kind": "park",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 45.8336,
+     "longitude": 1.2611,
+     "about": "Two hours away by train"
+    },
+    {
+     "id": "pl20_imprimerie",
+     "name": "Page Printing",
+     "kind": "industrial",
+     "x": 0.14,
+     "y": 0.12,
+     "latitude": 46.595,
+     "longitude": 0.36,
+     "about": "It smells of ink and tiredness"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t20_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t20_me_1",
+       "at": "2027-06-12 07:20",
+       "place": "pl20_gare",
+       "note": "The 7:38 train"
+      },
+      {
+       "id": "tp_t20_me_2",
+       "at": "2027-06-12 09:34",
+       "place": "pl20_piscine"
+      },
+      {
+       "id": "tp_t20_me_3",
+       "at": "2027-06-12 19:10",
+       "place": "pl20_gare"
+      },
+      {
+       "id": "tp_t20_me_4",
+       "at": "2027-06-12 19:30",
+       "place": "pl20_home"
+      },
+      {
+       "id": "tp_t20_me_5",
+       "at": "2027-06-14 07:30",
+       "place": "pl20_home"
+      }
+     ]
+    },
+    {
+     "id": "t20_ludivine",
+     "contact": "ludivine20",
+     "points": [
+      {
+       "id": "tp_t20_ludivine_1",
+       "at": "2027-06-12 06:00",
+       "place": "pl20_imprimerie"
+      },
+      {
+       "id": "tp_t20_ludivine_2",
+       "at": "2027-06-12 11:30",
+       "place": "pl20_imprimerie",
+       "note": "Asleep on the boxes"
+      },
+      {
+       "id": "tp_t20_ludivine_3",
+       "at": "2027-06-12 18:00",
+       "place": "pl20_imprimerie"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p20_fuite",
+     "takenAt": "2027-06-13 21:30",
+     "source": "screenshot",
+     "scene": "document",
+     "caption": "The ad. A photo of the exam, slightly crooked.",
+     "details": "The first line is perfectly readable. The comma comes after \"alone.\"",
+     "style": "document",
+     "lines": [
+      "MONDAY'S EXAM — €300",
+      "\"The keeper, left alone, counts the waves.\"",
+      "A red drop at the bottom of the page"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_registre",
+     "takenAt": "2027-06-13 22:16",
+     "source": "received",
+     "scene": "document",
+     "caption": "The page from the safe's register.",
+     "details": "The last line is signed \"Lorrain,\" without the period Béatrice always adds.",
+     "from": "armand20",
+     "receivedAt": "2027-06-13 22:17",
+     "style": "document",
+     "lines": [
+      "Fri. 11, 17:05 — copy 3 returned — Etcheverry",
+      "Sat. 12, 9:20 — copy 3 taken out — Lorrain",
+      "Sat. 12, 9:55 — copy 3 returned — Lorrain"
+     ],
+     "place": "School of Lighthouses",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p20_signature",
+     "takenAt": "2027-05-20 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Zélie's school report, signed.",
+     "details": "Béatrice always ends her signature with a period.",
+     "style": "document",
+     "lines": [
+      "Math: 14",
+      "French: 19",
+      "Seen: \"B. Lorrain.\""
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_coffre",
+     "takenAt": "2027-06-11 17:06",
+     "source": "received",
+     "scene": "office",
+     "caption": "A gray safe, an envelope marked 3.",
+     "details": "A fresh red stain on the corner of the envelope.",
+     "from": "iban20",
+     "receivedAt": "2027-06-11 17:20",
+     "place": "School of Lighthouses",
+     "device": "Pixel 6"
+    },
+    {
+     "id": "p20_bayonne",
+     "takenAt": "2027-06-12 13:20",
+     "source": "received",
+     "scene": "party",
+     "caption": "A long table outdoors, red scarves.",
+     "details": "Iban's dancing on a bench. A banner: \"June 12, Maïté is 40.\"",
+     "from": "iban20",
+     "receivedAt": "2027-06-12 13:30",
+     "place": "Bayonne",
+     "device": "Pixel 6"
+    },
+    {
+     "id": "p20_machine",
+     "takenAt": "2027-06-12 11:00",
+     "source": "received",
+     "scene": "office",
+     "caption": "A huge machine, plastic-wrapped bundles.",
+     "details": "The counter says \"600.\" Copy no. 4 is stored in a locked box.",
+     "from": "ludivine20",
+     "receivedAt": "2027-06-12 11:05",
+     "place": "Page Printing",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p20_piscine",
+     "takenAt": "2027-06-12 11:42",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "A blue pool, lanes, a yellow swim cap.",
+     "details": "On the board: \"50 m backstroke — LORRAIN Z. — 3rd.\"",
+     "place": "Limoges swimming pool",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_menu",
+     "takenAt": "2027-05-15 20:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A menu corrected in red pen.",
+     "details": "The waiter has written at the bottom: \"Thank you ma'am, 19/20.\"",
+     "style": "document",
+     "lines": [
+      "Goat \"cheeze\" → cheese",
+      "Egg's → Eggs",
+      "Price: correct"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_frigo",
+     "takenAt": "2027-05-02 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A note from Zélie on the fridge.",
+     "details": "Three corrections, and a red heart.",
+     "style": "document",
+     "lines": [
+      "\"Mom I love you\"",
+      "(there's a comma missing after Mom)",
+      "(me too)"
+     ],
+     "place": "Béatrice's place",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_herisson",
+     "takenAt": "2027-06-07 08:05",
+     "source": "received",
+     "scene": "cat",
+     "caption": "A hedgehog under a desk.",
+     "details": "Raymond has given him a candidate number: 601.",
+     "from": "gardien20",
+     "receivedAt": "2027-06-07 08:06",
+     "place": "School of Lighthouses",
+     "device": "Nokia G22"
+    },
+    {
+     "id": "p20_phare",
+     "takenAt": "2027-04-18 19:00",
+     "source": "camera",
+     "scene": "view",
+     "caption": "A lighthouse at sunset.",
+     "details": "A small figure's running in front of it.",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_affiche",
+     "takenAt": "2027-05-28 12:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The exam poster.",
+     "details": "Béatrice has removed an \"s\" in pen.",
+     "style": "document",
+     "lines": [
+      "ENTRANCE EXAM — Monday, June 14, 9:00",
+      "600 candidates, 12 places",
+      "No phones allowed"
+     ],
+     "place": "School of Lighthouses",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_encre",
+     "takenAt": "2027-06-10 18:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A stationery store receipt.",
+     "details": "On the back: \"give back the ten cents.\"",
+     "style": "document",
+     "lines": [
+      "Red pens (×12) — 9.90",
+      "Envelopes (×4) — 1.20",
+      "Change: 10 c too much"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_toit",
+     "takenAt": "2027-05-29 11:00",
+     "source": "received",
+     "scene": "rain",
+     "caption": "A gym, a bucket, one big drip.",
+     "details": "There are eleven buckets. The twelfth has a goldfish in it.",
+     "from": "armand20",
+     "receivedAt": "2027-05-29 11:10",
+     "place": "School of Lighthouses",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p20_bonnet",
+     "takenAt": "2027-06-12 09:20",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Béatrice in a mandatory swim cap.",
+     "details": "She looks like she wants to correct the rules.",
+     "style": "selfie",
+     "place": "Limoges swimming pool",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_billets",
+     "takenAt": "2027-06-10 21:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: two train tickets.",
+     "details": "Zélie has the window seat.",
+     "style": "screenshot",
+     "lines": [
+      "Poitiers – Limoges",
+      "Saturday, June 12, 7:38",
+      "Return 17:05"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_theophile",
+     "takenAt": "2027-06-05 14:00",
+     "source": "received",
+     "scene": "books",
+     "caption": "A young man asleep on a pile of books.",
+     "details": "On the first page: \"Third time lucky.\"",
+     "from": "violaine20",
+     "receivedAt": "2027-06-05 14:02",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal20_piscine",
+     "start": "2027-06-12 07:38",
+     "end": "2027-06-12 19:10",
+     "title": "Limoges with Zélie",
+     "location": "Limoges swimming pool",
+     "notes": "Swim cap, even for me"
+    },
+    {
+     "id": "cal20_concours",
+     "start": "2027-06-14 09:00",
+     "end": "2027-06-14 13:00",
+     "title": "EXAM",
+     "location": "School of Lighthouses",
+     "notes": "Breathe. Count the commas"
+    },
+    {
+     "id": "cal20_jury",
+     "start": "2027-06-18 14:00",
+     "title": "Marking, 600 papers",
+     "location": "School of Lighthouses",
+     "notes": "Buy tea"
+    },
+    {
+     "id": "cal20_odette",
+     "start": "2027-06-20 12:00",
+     "title": "Lunch at Aunt Odette's",
+     "notes": "Don't correct anything"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n20_piege",
+     "title": "The four commas",
+     "createdAt": "2027-06-09 21:10",
+     "modifiedAt": "2027-06-09 21:30",
+     "body": "One copy, one comma. If it gets out, I'll know from where.\n1 (Armand): \"The keeper left alone counts, the waves\"\n2 (me): \"The keeper left alone counts the waves\"\n3 (Iban): \"The keeper, left alone, counts the waves\"\n4 (Ludivine): \"The keeper left alone, counts the waves\"\nDon't tell anyone."
+    },
+    {
+     "id": "n20_code",
+     "title": "Safe",
+     "createdAt": "2027-01-12 09:00",
+     "modifiedAt": "2027-06-02 08:15",
+     "body": "The code is the year of the great lighthouse.\nI typed it in front of Violaine on Tuesday. Change it after the exam."
+    },
+    {
+     "id": "n20_theophile",
+     "title": "Théophile",
+     "createdAt": "2027-06-05 14:10",
+     "modifiedAt": "2027-06-05 14:15",
+     "body": "Tell him I failed this exam twice too.\nAfter the exam. Not before."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml20_badge",
+     "folder": "inbox",
+     "fromName": "Front desk, badges",
+     "fromAddress": "badges@ecole-des-phares.fr",
+     "to": "b.lorrain@ecole-des-phares.fr",
+     "at": "2027-06-13 22:38",
+     "subject": "Entries on Saturday, June 12",
+     "body": "Requested by Raymond.\n\n09:12: south door, badge no. 7\n10:04: south door, exit, badge no. 7\n\nNo other entries that day."
+    },
+    {
+     "id": "ml20_liste",
+     "folder": "inbox",
+     "fromName": "Office",
+     "fromAddress": "secretariat@ecole-des-phares.fr",
+     "to": "b.lorrain@ecole-des-phares.fr",
+     "at": "2027-01-11 09:00",
+     "subject": "New badges",
+     "body": "1: A. Colbert\n4: B. Lorrain\n7: V. Aubrac\n9: R. Petit\n\nPlease do not lend them."
+    },
+    {
+     "id": "ml20_syndicat",
+     "folder": "inbox",
+     "fromName": "Angry candidates",
+     "fromAddress": "contact@candidats-phares.fr",
+     "to": "b.lorrain@ecole-des-phares.fr",
+     "at": "2027-06-13 23:30",
+     "subject": "Shame",
+     "body": "Madam,\n\nSome of us work nights to pay for the train. You're selling our places."
+    },
+    {
+     "id": "ml20_out",
+     "folder": "sent",
+     "fromName": "Béatrice Lorrain",
+     "fromAddress": "b.lorrain@ecole-des-phares.fr",
+     "to": "contact@candidats-phares.fr",
+     "at": "2027-06-14 00:10",
+     "subject": "Re: Shame",
+     "body": "I understand. Get some sleep. I'll take care of the rest."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b20_01",
+     "at": "2027-06-09 20:50",
+     "kind": "search",
+     "text": "how to catch someone selling a document"
+    },
+    {
+     "id": "b20_02",
+     "at": "2027-06-09 21:00",
+     "kind": "search",
+     "text": "does a comma change the meaning"
+    },
+    {
+     "id": "b20_03",
+     "at": "2027-06-13 23:50",
+     "kind": "search",
+     "text": "can you go to prison over an exam"
+    },
+    {
+     "id": "b20_04",
+     "at": "2027-06-10 12:30",
+     "kind": "search",
+     "text": "is it postcard or postcart"
+    },
+    {
+     "id": "b20_05",
+     "at": "2027-06-08 21:00",
+     "kind": "search",
+     "text": "what to do with a hedgehog at school"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv20_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Armand Colbert",
+     "body": "The ministry's calling in twenty minutes. What do I tell them?",
+     "level": "normal",
+     "conversation": "c20_armand",
+     "message": {
+      "id": "m_lv20_1",
+      "from": "armand20",
+      "at": "2027-06-14 07:30",
+      "text": "The ministry's calling in twenty minutes. What do I tell them?"
+     },
+     "opens": "message:m_lv20_1"
+    },
+    {
+     "id": "lv20_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Aunt Odette",
+     "level": "normal",
+     "call": {
+      "id": "k_lv20_2",
+      "contact": "lucas20",
+      "direction": "missed",
+      "at": "2027-06-14 07:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv20_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv20_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Iban Etcheverry",
+     "body": "",
+     "level": "normal",
+     "conversation": "c20_iban",
+     "from": "iban20",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv20_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Raymond, front desk",
+     "body": "The first candidates are at the gate. They're studying in the rain.",
+     "level": "urgent",
+     "conversation": "c20_raymond",
+     "message": {
+      "id": "m_lv20_4",
+      "from": "gardien20",
+      "at": "2027-06-14 07:34",
+      "text": "The first candidates are at the gate. They're studying in the rain."
+     },
+     "opens": "message:m_lv20_4"
+    },
+    {
+     "id": "lv20_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Zélie",
+     "body": "i made you tea. it's cold. but i made it",
+     "level": "normal",
+     "conversation": "c20_zelie",
+     "message": {
+      "id": "m_lv20_5",
+      "from": "ines20",
+      "at": "2027-06-14 07:36",
+      "text": "i made you tea. it's cold. but i made it"
+     },
+     "opens": "message:m_lv20_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_iban",
+   "contact": "iban20",
+   "role": "Translator",
+   "age": 39,
+   "address": "Saint-Benoît",
+   "statement": "\"Copy 3 was mine, yes. I returned it on Friday at 17:05. On Saturday I was dancing on a bench in Bayonne. There are photos. Unfortunately.\"",
+   "verdict": "Iban Etcheverry did have the copy with that comma. But he'd returned it, and someone else took it out again.",
+   "alibi": "A banner dated June 12, in Bayonne.",
+   "alibiEvidence": "e20_iban",
+   "trap": "\"€300 a page, that's my rate.\""
+  },
+  {
+   "id": "s_ludivine",
+   "contact": "ludivine20",
+   "role": "Printer",
+   "age": 44,
+   "address": "Buxerolles",
+   "statement": "\"I print, I wrap, I sleep. On Saturday I did all three. My copy has a silly comma in it, by the way. I thought it was a mistake.\"",
+   "verdict": "Ludivine Page spent her Saturday printing six hundred exams, then sleeping on the boxes.",
+   "alibi": "She didn't leave her print shop all Saturday.",
+   "alibiEvidence": "e20_ludivine",
+   "trap": "\"I can run you off an extra one without anyone noticing.\""
+  },
+  {
+   "id": "s_armand",
+   "contact": "armand20",
+   "role": "Head of the school",
+   "age": 61,
+   "address": "Poitiers",
+   "statement": "\"I have debts. Everybody knows it, even the goldfish. But my copy isn't the one in the photo. Check.\"",
+   "verdict": "Armand Colbert was looking for ten thousand euros. His copy had a different comma, and his badge wasn't used.",
+   "alibi": "A different comma, and no badge on Saturday.",
+   "alibiEvidence": "e20_armand",
+   "trap": "\"I need €10,000 before June 15.\""
+  },
+  {
+   "id": "s_violaine",
+   "contact": "violaine20",
+   "role": "Deputy director",
+   "age": 50,
+   "address": "Poitiers",
+   "statement": "\"I didn't set foot in the school all weekend. I support Béatrice, of course. People make mistakes when they're tired.\"",
+   "verdict": "Violaine Aubrac took copy 3 for her son, one Saturday morning. She signed her friend's name. After that, it got out of her hands."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e20_piege",
+   "title": "One copy, one comma",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "note:n20_piege"
+   ],
+   "meaning": "Béatrice set a trap in every copy. The comma tells which copy the leak came from."
+  },
+  {
+   "id": "e20_photo",
+   "title": "\"The keeper, left alone,\"",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "photoInfo:p20_fuite"
+   ],
+   "meaning": "Two commas: it's copy 3. And so is the red drop."
+  },
+  {
+   "id": "e20_registre",
+   "title": "A signature without a period",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "photoInfo:p20_registre"
+   ],
+   "meaning": "Copy 3 was taken out again on Saturday at 9:20. Someone imitated Béatrice, who was in Limoges."
+  },
+  {
+   "id": "e20_badge",
+   "title": "Badge no. 7",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "mail:ml20_badge",
+    "mail:ml20_liste"
+   ],
+   "meaning": "Only one person came in on Saturday, at 9:12. Badge 7 is Violaine's."
+  },
+  {
+   "id": "e20_fils",
+   "title": "\"Third time\"",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "message:m20_fils"
+   ],
+   "meaning": "Her son is taking the exam on Monday. He's stopped sleeping. So has she."
+  },
+  {
+   "id": "e20_limoges",
+   "title": "Béatrice in Limoges",
+   "importance": "supporting",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "track:t20_me"
+   ],
+   "meaning": "On Saturday at 9:20 she was almost at the pool, two hours away by train."
+  },
+  {
+   "id": "e20_menti",
+   "title": "She knew everything",
+   "importance": "supporting",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "message:m20_natation",
+    "note:n20_code"
+   ],
+   "meaning": "The trip, the code to the safe. And she promised not to come in.",
+   "anyOf": true
+  },
+  {
+   "id": "e20_iban",
+   "title": "Bayonne, June 12",
+   "importance": "supporting",
+   "suspects": [
+    "s_iban"
+   ],
+   "refs": [
+    "photo:p20_bayonne",
+    "photoInfo:p20_bayonne",
+    "message:m20_bayonne"
+   ],
+   "meaning": "On a bench, four hours away by road.",
+   "anyOf": true
+  },
+  {
+   "id": "e20_ludivine",
+   "title": "A day of ink",
+   "importance": "supporting",
+   "suspects": [
+    "s_ludivine"
+   ],
+   "refs": [
+    "track:t20_ludivine",
+    "photo:p20_machine",
+    "photoInfo:p20_machine"
+   ],
+   "meaning": "She never moved. And her copy has a different comma.",
+   "anyOf": true
+  },
+  {
+   "id": "e20_armand",
+   "title": "Copy 1",
+   "importance": "supporting",
+   "suspects": [
+    "s_armand"
+   ],
+   "refs": [
+    "note:n20_piege",
+    "mail:ml20_badge"
+   ],
+   "meaning": "His comma isn't the one in the photo. His badge wasn't used.",
+   "anyOf": true
+  },
+  {
+   "id": "f20_iban",
+   "title": "\"€300 a page\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_iban"
+   ],
+   "refs": [
+    "message:m20_tarif"
+   ],
+   "meaning": "The same price as the ad. It's the price of a translation."
+  },
+  {
+   "id": "f20_ludivine",
+   "title": "\"Without anyone noticing\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_ludivine"
+   ],
+   "refs": [
+    "message:m20_sortir"
+   ],
+   "meaning": "She was talking about a swim club calendar."
+  },
+  {
+   "id": "f20_armand",
+   "title": "\"€10,000 before June 15\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_armand"
+   ],
+   "refs": [
+    "message:m20_dix"
+   ],
+   "meaning": "For a roof. And a little for the casino."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Béatrice hid a trap in every copy. She wrote it down in her notes on Wednesday night.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Compare the sentence in the ad to the four in the note. It's copy 3. But Iban had returned it.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "On Saturday morning, only one person entered the school. The badge number is in the emails, and so is the list.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e20_piege",
+  "e20_photo",
+  "e20_registre",
+  "e20_badge",
+  "e20_fils"
+ ],
+ "solution": {
+  "culprit": "s_violaine",
+  "headline": "Violaine Aubrac took copy 3.",
+  "summary": "She wanted to help her son. She forged her friend's signature. The comma and the badge gave her away.",
+  "reveal": [
+   {
+    "at": "2027-06-09 21:10",
+    "text": "Béatrice sets a trap in all four copies",
+    "evidence": "e20_piege"
+   },
+   {
+    "at": "2027-06-11 17:05",
+    "text": "Iban returns copy 3, with a red drop on it",
+    "evidence": "e20_photo"
+   },
+   {
+    "at": "2027-06-12 09:12",
+    "text": "Violaine comes in through the south door",
+    "evidence": "e20_badge"
+   },
+   {
+    "at": "2027-06-12 09:20",
+    "text": "She signs \"Lorrain\" and photographs the copy",
+    "evidence": "e20_registre"
+   },
+   {
+    "at": "2027-06-13 21:30",
+    "text": "The photo goes on sale. She's not the one selling it",
+    "evidence": "e20_fils"
+   }
+  ],
+  "story": [
+   "Violaine saw the code to the safe over someone's shoulder. She told herself she'd never use it.",
+   "By Saturday, Théophile hadn't slept in two days. She came in, took a photo, and signed Béatrice's name. A minute, no more.",
+   "She showed her son the photo. He refused to look at it. He went out for a walk. He'd left his laptop open, and a classmate found the picture, then a price.",
+   "On Sunday night, Violaine saw Béatrice's name everywhere. She wrote: \"I'm on your side.\" She'd deleted three other sentences first.",
+   "The exam took place at 9:00, with a backup paper. Béatrice had prepared two. Théophile was the first to hand in his paper. He got 15 out of 20."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_iban",
+   "opening": {
+    "gesture": "There's a red scarf sticking out of his pocket.",
+    "text": "You woke me up over a comma. In my language we hardly use them. We manage just fine."
+   },
+   "statements": [
+    {
+     "id": "s_iban_1",
+     "statement": {
+      "gesture": "He crosses his arms.",
+      "text": "Three hundred euros? That number doesn't ring a bell."
+     },
+     "pieces": [
+      "message:m20_tarif"
+     ],
+     "reaction": {
+      "gesture": "He uncrosses his arms.",
+      "text": "Three hundred a page, fine, that's my rate. Same as the ad. I saw it last night and broke into a sweat. I even thought about lowering my prices."
+     },
+     "otherwise": {
+      "gesture": "He shakes his head.",
+      "text": "Not at all."
+     },
+     "unchallenged": {
+      "gesture": "He plays with his scarf.",
+      "text": "They always pay me late anyway."
+     }
+    },
+    {
+     "id": "s_iban_2",
+     "statement": {
+      "gesture": "He raises an eyebrow.",
+      "text": "My copy looked like the others. Paper, ink."
+     },
+     "pieces": [
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite",
+      "photo:p20_coffre",
+      "photoInfo:p20_coffre"
+     ],
+     "reaction": {
+      "gesture": "He reads the sentence under his breath.",
+      "text": "Two commas... That's mine. I even translated the commas. And the drop, that's her leaky pen. But I gave it back! I signed!"
+     },
+     "otherwise": {
+      "gesture": "He taps the table.",
+      "text": "Paper."
+     },
+     "unchallenged": {
+      "gesture": "He looks at his red fingers.",
+      "text": "She should get a new pen."
+     }
+    },
+    {
+     "id": "s_iban_3",
+     "statement": {
+      "gesture": "He stretches.",
+      "text": "On Saturday I was working. Seriously. All day."
+     },
+     "pieces": [
+      "photo:p20_registre",
+      "photoInfo:p20_registre",
+      "message:m20_rendu",
+      "message:m20_bayonne",
+      "photo:p20_bayonne",
+      "photoInfo:p20_bayonne"
+     ],
+     "reaction": {
+      "gesture": "He hides the scarf, too late.",
+      "text": "I was dancing. On a bench. I fell off the bench. I said \"working\" because the school thinks I work Saturdays. The copy was asleep in the safe."
+     },
+     "otherwise": {
+      "gesture": "He nods.",
+      "text": "Seriously."
+     },
+     "unchallenged": {
+      "gesture": "He rubs his hip.",
+      "text": "It hurts here. For no reason."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He stands up with a wince.",
+    "text": "A lawyer. One who speaks Basque, if possible."
+   },
+   "closing": {
+    "gesture": "He leaves the scarf.",
+    "text": "Tell her all four sentences are beautiful. Even the wrong one."
+   },
+   "afterwards": {
+    "full": "Iban Etcheverry told everything. He's lowered his rate to 299.",
+    "partial": "Iban Etcheverry talked about the party. He found the red drop by himself, the next day, on his shirt.",
+    "silent": "Iban Etcheverry said nothing. He corrected a poster on his way out."
+   }
+  },
+  {
+   "suspect": "s_ludivine",
+   "opening": {
+    "gesture": "She has ink up to her elbows.",
+    "text": "I slept on volume two. I mean, on top of it. Excuse the print on my cheek."
+   },
+   "statements": [
+    {
+     "id": "s_ludivine_1",
+     "statement": {
+      "gesture": "She rubs at a stain.",
+      "text": "Me, sneak out a copy? Never."
+     },
+     "pieces": [
+      "message:m20_sortir"
+     ],
+     "reaction": {
+      "gesture": "She smears the stain.",
+      "text": "The calendar! With the little girls in swim caps! I always add a wink. My wink'll be the end of me."
+     },
+     "otherwise": {
+      "gesture": "She rubs harder.",
+      "text": "Never, never."
+     },
+     "unchallenged": {
+      "gesture": "She looks at her hand.",
+      "text": "Only lemon gets it off."
+     }
+    },
+    {
+     "id": "s_ludivine_2",
+     "statement": {
+      "gesture": "She counts on her fingers.",
+      "text": "I watched everything on Saturday. Every sheet. Eyes wide open."
+     },
+     "pieces": [
+      "photo:p20_machine",
+      "photoInfo:p20_machine",
+      "message:m20_imprime",
+      "track:t20_ludivine"
+     ],
+     "reaction": {
+      "gesture": "She points to the print on her cheek.",
+      "text": "I slept. Six hours. On the boxes, to guard them with my back. Nobody took them, I was lying on them."
+     },
+     "otherwise": {
+      "gesture": "She opens her eyes wide.",
+      "text": "Wide open."
+     },
+     "unchallenged": {
+      "gesture": "She yawns.",
+      "text": "Six hundred is the same thing a lot of times."
+     }
+    },
+    {
+     "id": "s_ludivine_3",
+     "statement": {
+      "gesture": "She adjusts her glasses.",
+      "text": "There was a mistake in the exam. I didn't dare say so."
+     },
+     "pieces": [
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite"
+     ],
+     "reaction": {
+      "gesture": "She reads the four lines.",
+      "text": "So it was on purpose! Mine has the wobbly comma. The one in the ad has two. I thought Mrs. Lorrain had made a mistake. I couldn't sleep over it. Until I slept."
+     },
+     "otherwise": {
+      "gesture": "She lowers her voice.",
+      "text": "A big one."
+     },
+     "unchallenged": {
+      "gesture": "She puts her glasses away.",
+      "text": "I'm not paid to read."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She leaves a black mark on the table.",
+    "text": "A lawyer, yes. I'll print their cards."
+   },
+   "closing": {
+    "gesture": "She turns around.",
+    "text": "I did read the real exam. It's sad. It's good."
+   },
+   "afterwards": {
+    "full": "Ludivine Page told everything. She printed the backup exam in forty minutes.",
+    "partial": "Ludivine Page talked about the calendar. As for the nap, her cheek did the talking.",
+    "silent": "Ludivine Page said nothing. She left ten perfect fingerprints on the table."
+   }
+  },
+  {
+   "suspect": "s_armand",
+   "opening": {
+    "gesture": "He puts a wet umbrella on the next chair.",
+    "text": "I run a leaky school. The roof, the exams, and this morning my pen."
+   },
+   "statements": [
+    {
+     "id": "s_armand_1",
+     "statement": {
+      "gesture": "He checks his buttons.",
+      "text": "Money? A private matter. Nothing urgent."
+     },
+     "pieces": [
+      "message:m20_dix",
+      "photo:p20_toit",
+      "photoInfo:p20_toit"
+     ],
+     "reaction": {
+      "gesture": "He's buttoned himself up wrong.",
+      "text": "The roof costs twenty thousand. I had ten. I tried to double it at the casino. Now I have a goldfish and nothing."
+     },
+     "otherwise": {
+      "gesture": "He undoes a button.",
+      "text": "Nothing urgent."
+     },
+     "unchallenged": {
+      "gesture": "He listens to the rain.",
+      "text": "The twelfth bucket's filling up faster."
+     }
+    },
+    {
+     "id": "s_armand_2",
+     "statement": {
+      "gesture": "He lifts his chin.",
+      "text": "My copy never left my drawer. I barely read it."
+     },
+     "pieces": [
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite",
+      "mail:ml20_badge"
+     ],
+     "reaction": {
+      "gesture": "He reads, and smiles in spite of himself.",
+      "text": "\"Counts, the waves.\" That's dreadful! I read it and thought: she's getting old. She was setting a trap for all of us. Me included. She was right to."
+     },
+     "otherwise": {
+      "gesture": "He pats the drawer.",
+      "text": "Barely."
+     },
+     "unchallenged": {
+      "gesture": "He wipes his glasses.",
+      "text": "There was a comma that bothered me."
+     }
+    },
+    {
+     "id": "s_armand_3",
+     "statement": {
+      "gesture": "He looks at his shoes.",
+      "text": "With Béatrice, I followed the rules. A signature is a signature."
+     },
+     "pieces": [
+      "photo:p20_registre",
+      "photoInfo:p20_registre",
+      "message:m20_suspendue",
+      "photo:p20_signature",
+      "photoInfo:p20_signature",
+      "track:t20_me",
+      "mail:ml20_liste"
+     ],
+     "reaction": {
+      "gesture": "He compares the two, for a long time.",
+      "text": "The period... I've been reading her reports for twelve years. There's always a period. I suspended her without looking. I was scared of the ministry. I was more scared than sensible."
+     },
+     "otherwise": {
+      "gesture": "He recites.",
+      "text": "A signature is a signature."
+     },
+     "unchallenged": {
+      "gesture": "He picks up his umbrella.",
+      "text": "I slept badly, if you're interested."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He opens his umbrella, indoors.",
+    "text": "I'd like a lawyer, and a roofer."
+   },
+   "closing": {
+    "gesture": "He stops.",
+    "text": "She had a backup exam. She always does. I'm going to ask her to forgive me. Then I'll ask for the exam."
+   },
+   "afterwards": {
+    "full": "Armand Colbert told everything. He called Béatrice back himself, and ended his message with a period.",
+    "partial": "Armand Colbert talked about his debts. About the suspension, he said: \"The rules.\"",
+    "silent": "Armand Colbert said nothing. A drop fell on the file."
+   }
+  },
+  {
+   "suspect": "s_violaine",
+   "opening": {
+    "gesture": "She's brought croissants. She doesn't offer any.",
+    "text": "I came for Béatrice. Be kind to her. Twenty years of friendship, you know."
+   },
+   "statements": [
+    {
+     "id": "s_violaine_1",
+     "statement": {
+      "gesture": "She puts her badge in her bag.",
+      "text": "I didn't set foot in the school all weekend. I was in the garden. I planted tulips."
+     },
+     "pieces": [
+      "mail:ml20_badge",
+      "mail:ml20_liste",
+      "message:m20_natation"
+     ],
+     "reaction": {
+      "gesture": "The bag won't close properly.",
+      "text": "You don't plant tulips in June, I know. I stopped by, yes. To get a file. Fifty minutes. I was looking carefully."
+     },
+     "otherwise": {
+      "gesture": "She closes the bag.",
+      "text": "Pink ones."
+     },
+     "unchallenged": {
+      "gesture": "She looks at her nails, very clean.",
+      "text": "I love getting my hands dirty."
+     }
+    },
+    {
+     "id": "s_violaine_2",
+     "statement": {
+      "gesture": "She speaks a little louder.",
+      "text": "My son is very well prepared. He doesn't need anyone."
+     },
+     "pieces": [
+      "message:m20_fils",
+      "photo:p20_theophile",
+      "photoInfo:p20_theophile",
+      "note:n20_theophile"
+     ],
+     "reaction": {
+      "gesture": "Her voice drops.",
+      "text": "He talks in his sleep. He recites tide tables. I sat in the hallway for two nights. She failed it too? Twice? She never told me. I would have... She never told me."
+     },
+     "otherwise": {
+      "gesture": "She nods, quickly.",
+      "text": "Anyone."
+     },
+     "unchallenged": {
+      "gesture": "She lines up the croissants.",
+      "text": "He didn't eat them."
+     }
+    },
+    {
+     "id": "s_violaine_3",
+     "statement": {
+      "gesture": "She sighs softly.",
+      "text": "It's her signature, what can I say. I know her handwriting better than my own."
+     },
+     "pieces": [
+      "photo:p20_registre",
+      "photoInfo:p20_registre",
+      "photo:p20_signature",
+      "photoInfo:p20_signature",
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite",
+      "note:n20_code",
+      "message:m20_epaule"
+     ],
+     "reaction": {
+      "gesture": "She stares at the end of the line.",
+      "text": "I forgot the period. Twenty years I've teased her about that period. He didn't even look at the photo, you know. Théophile. He said: \"Mom, delete it.\" I thought he'd deleted it too."
+     },
+     "otherwise": {
+      "gesture": "She closes her eyes.",
+      "text": "Better than my own."
+     },
+     "unchallenged": {
+      "gesture": "She pushes the croissants toward you.",
+      "text": "We all make mistakes when we're tired."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up without her bag.",
+    "text": "A lawyer. And someone to take my son to his exam. He mustn't be late."
+   },
+   "closing": {
+    "gesture": "She signed the exit form. With a period.",
+    "text": "What time is it? Have they started?"
+   },
+   "afterwards": {
+    "full": "After the verdict, Violaine wrote to the ministry. Three lines, her name, a period. Béatrice kept the letter without correcting it.",
+    "partial": "After the verdict, she talked about the badge. It was her son who got her to admit to the signature.",
+    "silent": "She said nothing. She left the croissants. Nobody touched them."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Béatrice Lorrain",
+    "text": "Thank you, truly. (The comma is necessary.)"
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "she corrected the head's apology letter. she gave him 12 out of 20"
+   },
+   {
+    "kind": "press",
+    "from": "The Poitou Beacon",
+    "title": "A comma saves the exam",
+    "text": "Six hundred candidates, twelve places, one hedgehog not competing."
+   },
+   {
+    "kind": "message",
+    "from": "Raymond, front desk",
+    "text": "I gave Mrs. Lorrain back her badge no. 4. I'd polished it."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "The Poitou Beacon",
+    "title": "Exam: board president cleared",
+    "text": "She asked for a correction. The paper had misspelled her name."
+   },
+   {
+    "kind": "message",
+    "from": "Armand Colbert",
+    "text": "She's back. I wrote her an apology. She replied: \"Two p's.\""
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "she drank the cold tea. all of it"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "The Poitou Beacon",
+    "title": "Exam postponed for a year",
+    "text": "\"I'd slept on the train,\" says one candidate."
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "she's staring at the sentence without saying anything. she's counting the commas"
+   },
+   {
+    "kind": "message",
+    "from": "Raymond, front desk",
+    "text": "The badge machine hasn't changed its mind."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Ministry",
+    "text": "It's nine o'clock. Without a name, we're canceling."
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "they all left in the rain. six hundred. i counted"
+   },
+   {
+    "kind": "press",
+    "from": "The Poitou Beacon",
+    "title": "A €300 photo, and no answers",
+    "text": "The ad is gone. The sentence is still going around."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_020_ok",
+   "text": "It's Lacaze. The exam started at nine on the dot. I read the backup paper. I'd still have got 8."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_020_ko",
+   "text": "It's Lacaze. Wrong paper, so to speak. The sentence is the key. Read it again, commas included."
+  }
+ }
+}

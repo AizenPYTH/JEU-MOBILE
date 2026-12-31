@@ -1,0 +1,1831 @@
+{
+ "dossier": {
+  "rating": 3,
+  "category": "FUITE",
+  "city": "Poitiers",
+  "place": "École des Phares",
+  "subject": "Béatrice Lorrain",
+  "subjectLabel": "ACCUSÉE",
+  "subjectAge": 52,
+  "subjectContact": "me",
+  "lastContact": "2027-06-13 22:15",
+  "latitude": 46.5802,
+  "longitude": 0.3404
+ },
+ "schemaVersion": 1,
+ "id": "case_020",
+ "number": 20,
+ "title": "LA VIRGULE",
+ "tagline": "Quatre copies du sujet. Quatre copies presque pareilles.",
+ "synopsis": [
+  "Lundi, 9h : six cents candidats passent le concours de l'École des Phares. Dimanche soir, une photo du sujet circule. Prix : 300 euros.",
+  "Béatrice Lorrain préside le jury. Sa signature est la dernière sur le registre du coffre. On l'a suspendue dans la nuit.",
+  "Elle dit qu'elle n'a rien vendu. Elle dit aussi : « Regardez la virgule. » Personne n'a compris."
+ ],
+ "objective": "Trouver qui a vendu le sujet avant neuf heures.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_020_lacaze",
+  "text": "Lacaze. J'ai eu 8 à ce concours, en 1989. La question portait sur la patience. Quelqu'un vend le sujet trois cents euros. La présidente du jury est une dame qui corrige les menus au stylo rouge. Lisez-la de près. Elle met des pièges partout."
+ },
+ "opening": {
+  "message": "m20_ines_app"
+ },
+ "relative": {
+  "name": "Zélie Lorrain",
+  "relation": "Fille de Béatrice, 12 ans",
+  "contact": "ines20",
+  "afterSeconds": 45,
+  "intro": "Bonjour, c'est Zélie, j'ai douze ans. Maman corrige même les panneaux. Elle a rendu dix centimes à la papeterie. Elle dit qu'elle ne peut pas se défendre elle-même. Alors c'est moi.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "Samedi matin elle était avec moi. Ça compte, si c'est moi qui le dis ?",
+    "accepts": [
+     "track:t20_me",
+     "message:m20_train",
+     "photo:p20_piscine",
+     "photoInfo:p20_piscine",
+     "photo:p20_bonnet",
+     "photoInfo:p20_bonnet",
+     "photo:p20_billets",
+     "photoInfo:p20_billets",
+     "calendar:cal20_piscine"
+    ],
+    "reaction": "Son téléphone le dit aussi. Et le bonnet. Personne ne mettrait ce bonnet pour de faux.",
+    "otherwise": "Samedi à 9h20, elle était où ? Moi je le sais. Il faut une preuve."
+   },
+   {
+    "id": "rq2",
+    "text": "Elle répète « la virgule, la virgule ». C'est grave ?",
+    "accepts": [
+     "note:n20_piege",
+     "photo:p20_fuite",
+     "photoInfo:p20_fuite",
+     "browser:b20_01",
+     "browser:b20_02"
+    ],
+    "reaction": "Elle a mis un piège dans chaque copie. Ma mère est un génie. Un génie fatigant.",
+    "otherwise": "Elle écrit tout dans ses notes. Tout."
+   },
+   {
+    "id": "rq3",
+    "text": "La copie 3, c'était le monsieur du Pays basque. C'est lui ?",
+    "accepts": [
+     "message:m20_tarif",
+     "message:m20_rendu",
+     "message:m20_bayonne",
+     "photo:p20_bayonne",
+     "photoInfo:p20_bayonne"
+    ],
+    "reaction": "Il l'avait rendue. Et samedi il dansait sur un banc.",
+    "otherwise": "Le traducteur. Il avait la copie 3. Jusqu'à quand ?"
+   },
+   {
+    "id": "rq4",
+    "text": "Son nom est dans le cahier. Mais maman signe bizarre. Vous avez vu ?",
+    "accepts": [
+     "photo:p20_registre",
+     "photoInfo:p20_registre",
+     "photo:p20_signature",
+     "photoInfo:p20_signature"
+    ],
+    "reaction": "Le point ! Elle met toujours un point. Elle dit qu'une signature sans point, ça s'enfuit.",
+    "otherwise": "Comparez sa signature. Il y en a une sur mon carnet de notes."
+   },
+   {
+    "id": "rq5",
+    "text": "Alors qui est allé à l'école samedi ?",
+    "accepts": [
+     "mail:ml20_badge",
+     "mail:ml20_liste",
+     "message:m20_fils",
+     "note:n20_code",
+     "message:m20_natation"
+    ],
+    "reaction": "Elle m'a offert un maillot à Noël. Elle appelle maman « Béa ». Je ne comprends pas les adultes.",
+    "otherwise": "Raymond a envoyé la liste des portes. Dans les mails."
+   }
+  ],
+  "closing": "Elle est repartie à l'école en courant. Elle a oublié son thé et elle a dit « à toute, ma puce » sans virgule. Je crois qu'elle est contente."
+ },
+ "firstLead": "Béatrice a préparé quatre copies du sujet. Elles ne sont pas tout à fait pareilles. Cherchez où elle l'a noté.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-06-14 07:30",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_beatrice",
+   "label": "Téléphone de Béatrice",
+   "model": "iPhone 12",
+   "wallpaper": "ice",
+   "batteryPercent": 81,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Béatrice Lorrain",
+     "phone": "+33 6 93 88 20 34",
+     "relation": "Moi",
+     "avatarHue": 0.75,
+     "email": "b.lorrain@ecole-des-phares.fr",
+     "birthday": "21/11/1974",
+     "isOwner": true
+    },
+    {
+     "id": "violaine20",
+     "name": "Violaine Aubrac",
+     "phone": "+33 6 87 82 13 42",
+     "relation": "Directrice adjointe",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "armand20",
+     "name": "Armand Colbert",
+     "phone": "+33 6 74 22 04 53",
+     "relation": "Directeur de l'école",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "iban20",
+     "name": "Iban Etcheverry",
+     "phone": "+33 6 53 10 14 17",
+     "relation": "Traducteur du sujet",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "ludivine20",
+     "name": "Ludivine Page",
+     "phone": "+33 6 41 61 75 58",
+     "relation": "Imprimeuse",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "ines20",
+     "name": "Zélie",
+     "phone": "+33 6 53 27 26 41",
+     "relation": "Ma fille",
+     "avatarHue": 0.85,
+     "birthday": "12/04/2015"
+    },
+    {
+     "id": "gardien20",
+     "name": "Raymond, accueil",
+     "phone": "+33 6 81 88 43 43",
+     "relation": "Gardien de l'école",
+     "avatarHue": 0.55
+    },
+    {
+     "id": "club20",
+     "name": "Poitiers Natation",
+     "phone": "+33 6 55 12 81 67",
+     "relation": "Le club de Zélie",
+     "avatarHue": 0.52
+    },
+    {
+     "id": "lucas20",
+     "name": "Tante Odette",
+     "phone": "+33 6 63 52 11 27",
+     "relation": "Ma tante",
+     "avatarHue": 0.0
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c20_zelie",
+     "participants": [
+      "ines20"
+     ],
+     "messages": [
+      {
+       "id": "m20_zelie_01",
+       "from": "ines20",
+       "at": "2027-06-12 08:02",
+       "text": "maman t'as pris mes lunettes de natation"
+      },
+      {
+       "id": "m20_train",
+       "from": "me",
+       "at": "2027-06-12 08:03",
+       "text": "Elles sont dans mon sac, avec toi, dans le train. Regarde à ta gauche."
+      },
+      {
+       "id": "m20_zelie_03",
+       "from": "ines20",
+       "at": "2027-06-12 08:04",
+       "text": "ah"
+      },
+      {
+       "id": "m20_zelie_04",
+       "from": "ines20",
+       "at": "2027-06-13 22:20",
+       "text": "des gens t'appellent la nuit"
+      },
+      {
+       "id": "m20_ines_app",
+       "from": "ines20",
+       "at": "2027-06-14 07:05",
+       "text": "ma mère a rendu dix centimes à la caissière. elle a pas vendu un examen",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c20_violaine",
+     "participants": [
+      "violaine20"
+     ],
+     "messages": [
+      {
+       "id": "m20_fils",
+       "from": "violaine20",
+       "at": "2027-06-04 18:10",
+       "text": "Théophile repasse le concours. Troisième fois. Il ne dort plus. Si tu savais ce que ça fait à une mère."
+      },
+      {
+       "id": "m20_violaine_02",
+       "from": "me",
+       "at": "2027-06-04 18:25",
+       "text": "Il a travaillé. Fais-lui confiance. Et ne me parle pas du sujet, Violaine 🙂"
+      },
+      {
+       "id": "m20_violaine_03",
+       "from": "violaine20",
+       "at": "2027-06-04 18:26",
+       "text": "Évidemment !"
+      },
+      {
+       "id": "m20_natation",
+       "from": "violaine20",
+       "at": "2027-06-11 17:40",
+       "text": "Tu pars bien à Limoges avec Zélie demain ? Ne t'occupe de rien, je n'irai même pas à l'école ce week-end"
+      },
+      {
+       "id": "m20_epaule",
+       "from": "violaine20",
+       "at": "2027-06-13 21:50",
+       "text": "Béa, c'est horrible, ton nom est sur le registre. Dis-leur que tu étais fatiguée. Je te soutiens",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c20_armand",
+     "participants": [
+      "armand20"
+     ],
+     "messages": [
+      {
+       "id": "m20_dix",
+       "from": "armand20",
+       "at": "2027-05-30 23:15",
+       "text": "Béatrice, c'est délicat. Il me faut 10 000 € avant le 15 juin. Pouvez-vous m'aider ? N'en parlez à personne."
+      },
+      {
+       "id": "m20_armand_02",
+       "from": "me",
+       "at": "2027-05-31 08:00",
+       "text": "Le casino, Armand ?"
+      },
+      {
+       "id": "m20_armand_03",
+       "from": "armand20",
+       "at": "2027-05-31 08:40",
+       "text": "Le toit du gymnase. Et un peu le casino."
+      },
+      {
+       "id": "m20_suspendue",
+       "from": "armand20",
+       "at": "2027-06-13 22:15",
+       "text": "Je suis obligé de vous suspendre. La dernière signature est la vôtre. Je n'ai pas le choix.",
+       "unread": true
+      },
+      {
+       "id": "m20_armand_05",
+       "from": "armand20",
+       "at": "2027-06-14 06:50",
+       "text": "On garde le sujet ou on l'annule ? Six cents candidats sont déjà dans le train",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c20_iban",
+     "participants": [
+      "iban20"
+     ],
+     "messages": [
+      {
+       "id": "m20_tarif",
+       "from": "iban20",
+       "at": "2027-06-08 10:00",
+       "text": "300 € la page, c'est mon tarif. Et c'est donné, pour ce sujet-là."
+      },
+      {
+       "id": "m20_iban_02",
+       "from": "me",
+       "at": "2027-06-08 10:12",
+       "text": "Votre facture dit 280."
+      },
+      {
+       "id": "m20_iban_03",
+       "from": "iban20",
+       "at": "2027-06-08 10:13",
+       "text": "Vous corrigez même les factures"
+      },
+      {
+       "id": "m20_rendu",
+       "from": "iban20",
+       "at": "2027-06-11 17:20",
+       "text": "Copie 3 rendue, remise au coffre à 17h05. J'ai signé. Votre stylo rouge fuit",
+       "photo": "p20_coffre"
+      },
+      {
+       "id": "m20_bayonne",
+       "from": "iban20",
+       "at": "2027-06-12 13:30",
+       "text": "Bayonne, fête de ma sœur. Je ne traduis rien jusqu'à lundi",
+       "photo": "p20_bayonne"
+      }
+     ]
+    },
+    {
+     "id": "c20_ludivine",
+     "participants": [
+      "ludivine20"
+     ],
+     "messages": [
+      {
+       "id": "m20_sortir",
+       "from": "ludivine20",
+       "at": "2027-06-09 15:00",
+       "text": "Je peux vous en sortir une de plus sans que personne le voie 😉"
+      },
+      {
+       "id": "m20_ludivine_02",
+       "from": "me",
+       "at": "2027-06-09 15:10",
+       "text": "Du calendrier du club de natation, Ludivine. Précisez toujours."
+      },
+      {
+       "id": "m20_ludivine_03",
+       "from": "ludivine20",
+       "at": "2027-06-09 15:11",
+       "text": "Du calendrier, oui, pardon !!"
+      },
+      {
+       "id": "m20_imprime",
+       "from": "ludivine20",
+       "at": "2027-06-12 11:05",
+       "text": "600 sujets, sous plastique, dans le camion fermé. Le gardien a la clé. J'ai plus d'encre ni de dos",
+       "photo": "p20_machine"
+      }
+     ]
+    },
+    {
+     "id": "c20_raymond",
+     "participants": [
+      "gardien20"
+     ],
+     "messages": [
+      {
+       "id": "m20_raymond_01",
+       "from": "gardien20",
+       "at": "2027-06-07 08:00",
+       "text": "J'ai trouvé un hérisson dans la salle 4. Il ne passe pas le concours."
+      },
+      {
+       "id": "m20_raymond",
+       "from": "gardien20",
+       "at": "2027-06-13 22:40",
+       "text": "Madame Lorrain, moi je n'étais pas là samedi. C'est la machine à badges qui note. Je vous ai fait envoyer le rapport"
+      },
+      {
+       "id": "m20_raymond_03",
+       "from": "gardien20",
+       "at": "2027-06-13 22:42",
+       "text": "Vous m'avez toujours dit bonjour, vous"
+      }
+     ]
+    },
+    {
+     "id": "c20_club",
+     "participants": [
+      "club20"
+     ],
+     "messages": [
+      {
+       "id": "m20_club_01",
+       "from": "club20",
+       "at": "2027-06-12 09:00",
+       "text": "Limoges, bassin olympique. Échauffement à 9h30. Bonnets obligatoires, même pour les parents."
+      },
+      {
+       "id": "m20_club_02",
+       "from": "club20",
+       "at": "2027-06-12 16:40",
+       "text": "Zélie : 3e du 50 m dos. Elle a salué trop tôt."
+      }
+     ]
+    },
+    {
+     "id": "c20_odette",
+     "participants": [
+      "lucas20"
+     ],
+     "messages": [
+      {
+       "id": "m20_odette_01",
+       "from": "lucas20",
+       "at": "2027-06-10 12:00",
+       "text": "Je t'ai écrit une carte postal"
+      },
+      {
+       "id": "m20_odette_02",
+       "from": "me",
+       "at": "2027-06-10 12:20",
+       "text": "« Postale », tata. Avec un e."
+      },
+      {
+       "id": "m20_odette_03",
+       "from": "lucas20",
+       "at": "2027-06-10 12:21",
+       "text": "Tu vois pourquoi j'écris plus"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k20_02",
+     "contact": "armand20",
+     "direction": "incoming",
+     "at": "2027-05-31 08:45",
+     "durationSeconds": 540
+    },
+    {
+     "id": "k20_01",
+     "contact": "violaine20",
+     "direction": "incoming",
+     "at": "2027-06-04 18:30",
+     "durationSeconds": 1260
+    },
+    {
+     "id": "k20_03",
+     "contact": "ludivine20",
+     "direction": "incoming",
+     "at": "2027-06-09 15:15",
+     "durationSeconds": 70
+    },
+    {
+     "id": "k20_04",
+     "contact": "violaine20",
+     "direction": "incoming",
+     "at": "2027-06-13 21:52",
+     "durationSeconds": 415
+    },
+    {
+     "id": "k20_05",
+     "contact": "armand20",
+     "direction": "incoming",
+     "at": "2027-06-13 22:16",
+     "durationSeconds": 190
+    },
+    {
+     "id": "k20_06",
+     "contact": "gardien20",
+     "direction": "incoming",
+     "at": "2027-06-13 22:35",
+     "durationSeconds": 230
+    },
+    {
+     "id": "k20_07",
+     "contact": "armand20",
+     "direction": "missed",
+     "at": "2027-06-14 06:55",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k20_08",
+     "contact": "lucas20",
+     "direction": "missed",
+     "at": "2027-06-14 07:10",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl20_ecole",
+     "name": "École des Phares",
+     "kind": "work",
+     "x": 0.13,
+     "y": 0.13,
+     "latitude": 46.5802,
+     "longitude": 0.3404,
+     "about": "Un coffre, un registre, un hérisson"
+    },
+    {
+     "id": "pl20_home",
+     "name": "Chez Béatrice",
+     "kind": "home",
+     "x": 0.12,
+     "y": 0.14,
+     "latitude": 46.574,
+     "longitude": 0.33,
+     "about": "Un frigo couvert de fautes corrigées"
+    },
+    {
+     "id": "pl20_gare",
+     "name": "Gare de Poitiers",
+     "kind": "station",
+     "x": 0.12,
+     "y": 0.13,
+     "latitude": 46.5827,
+     "longitude": 0.3335,
+     "about": "Le train de 7h38 pour Limoges"
+    },
+    {
+     "id": "pl20_piscine",
+     "name": "Piscine de Limoges",
+     "kind": "park",
+     "x": 0.88,
+     "y": 0.88,
+     "latitude": 45.8336,
+     "longitude": 1.2611,
+     "about": "À deux heures de train"
+    },
+    {
+     "id": "pl20_imprimerie",
+     "name": "Imprimerie Page",
+     "kind": "industrial",
+     "x": 0.14,
+     "y": 0.12,
+     "latitude": 46.595,
+     "longitude": 0.36,
+     "about": "Elle sent l'encre et la fatigue"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t20_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t20_me_1",
+       "at": "2027-06-12 07:20",
+       "place": "pl20_gare",
+       "note": "Train de 7h38"
+      },
+      {
+       "id": "tp_t20_me_2",
+       "at": "2027-06-12 09:34",
+       "place": "pl20_piscine"
+      },
+      {
+       "id": "tp_t20_me_3",
+       "at": "2027-06-12 19:10",
+       "place": "pl20_gare"
+      },
+      {
+       "id": "tp_t20_me_4",
+       "at": "2027-06-12 19:30",
+       "place": "pl20_home"
+      },
+      {
+       "id": "tp_t20_me_5",
+       "at": "2027-06-14 07:30",
+       "place": "pl20_home"
+      }
+     ]
+    },
+    {
+     "id": "t20_ludivine",
+     "contact": "ludivine20",
+     "points": [
+      {
+       "id": "tp_t20_ludivine_1",
+       "at": "2027-06-12 06:00",
+       "place": "pl20_imprimerie"
+      },
+      {
+       "id": "tp_t20_ludivine_2",
+       "at": "2027-06-12 11:30",
+       "place": "pl20_imprimerie",
+       "note": "Dort sur les cartons"
+      },
+      {
+       "id": "tp_t20_ludivine_3",
+       "at": "2027-06-12 18:00",
+       "place": "pl20_imprimerie"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p20_fuite",
+     "takenAt": "2027-06-13 21:30",
+     "source": "screenshot",
+     "scene": "document",
+     "caption": "L'annonce. Une photo du sujet, un peu de travers.",
+     "details": "La première ligne se lit très bien. La virgule est après « seul ».",
+     "style": "document",
+     "lines": [
+      "SUJET DE LUNDI — 300 €",
+      "« Le gardien, resté seul, compte les vagues. »",
+      "Une goutte rouge, en bas de page"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_registre",
+     "takenAt": "2027-06-13 22:16",
+     "source": "received",
+     "scene": "document",
+     "caption": "La page du registre du coffre.",
+     "details": "La dernière ligne est signée « Lorrain », sans le point que Béatrice met toujours.",
+     "from": "armand20",
+     "receivedAt": "2027-06-13 22:17",
+     "style": "document",
+     "lines": [
+      "Ven. 11, 17h05 — copie 3 rendue — Etcheverry",
+      "Sam. 12, 9h20 — copie 3 sortie — Lorrain",
+      "Sam. 12, 9h55 — copie 3 rendue — Lorrain"
+     ],
+     "place": "École des Phares",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p20_signature",
+     "takenAt": "2027-05-20 10:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un carnet de notes de Zélie, signé.",
+     "details": "Béatrice termine toujours sa signature par un point.",
+     "style": "document",
+     "lines": [
+      "Maths : 14",
+      "Français : 19",
+      "Vu : « B. Lorrain. »"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_coffre",
+     "takenAt": "2027-06-11 17:06",
+     "source": "received",
+     "scene": "office",
+     "caption": "Un coffre gris, une enveloppe marquée 3.",
+     "details": "Une tache rouge toute fraîche au coin de l'enveloppe.",
+     "from": "iban20",
+     "receivedAt": "2027-06-11 17:20",
+     "place": "École des Phares",
+     "device": "Pixel 6"
+    },
+    {
+     "id": "p20_bayonne",
+     "takenAt": "2027-06-12 13:20",
+     "source": "received",
+     "scene": "party",
+     "caption": "Une grande table dehors, des foulards rouges.",
+     "details": "Iban danse sur un banc. Une banderole : « 12 juin, Maïté a 40 ans ».",
+     "from": "iban20",
+     "receivedAt": "2027-06-12 13:30",
+     "place": "Bayonne",
+     "device": "Pixel 6"
+    },
+    {
+     "id": "p20_machine",
+     "takenAt": "2027-06-12 11:00",
+     "source": "received",
+     "scene": "office",
+     "caption": "Une machine énorme, des paquets sous plastique.",
+     "details": "Sur le compteur : « 600 ». La copie n° 4 est rangée dans une boîte fermée.",
+     "from": "ludivine20",
+     "receivedAt": "2027-06-12 11:05",
+     "place": "Imprimerie Page",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p20_piscine",
+     "takenAt": "2027-06-12 11:42",
+     "source": "camera",
+     "scene": "beach",
+     "caption": "Un bassin bleu, des couloirs, un bonnet jaune.",
+     "details": "Sur le tableau : « 50 m dos — LORRAIN Z. — 3e ».",
+     "place": "Piscine de Limoges",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_menu",
+     "takenAt": "2027-05-15 20:30",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un menu corrigé au stylo rouge.",
+     "details": "Le serveur a écrit en bas : « Merci madame, 19/20. »",
+     "style": "document",
+     "lines": [
+      "Salade de « chévre » → chèvre",
+      "Œufs « mimosa's » → mimosa",
+      "Prix : juste"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_frigo",
+     "takenAt": "2027-05-02 09:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "Un mot de Zélie sur le frigo.",
+     "details": "Trois corrections, et un cœur en rouge.",
+     "style": "document",
+     "lines": [
+      "« Maman je t'aime »",
+      "(il manque une virgule après Maman)",
+      "(moi aussi)"
+     ],
+     "place": "Chez Béatrice",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_herisson",
+     "takenAt": "2027-06-07 08:05",
+     "source": "received",
+     "scene": "cat",
+     "caption": "Un hérisson sous un bureau.",
+     "details": "Raymond lui a posé un numéro de candidat : 601.",
+     "from": "gardien20",
+     "receivedAt": "2027-06-07 08:06",
+     "place": "École des Phares",
+     "device": "Nokia G22"
+    },
+    {
+     "id": "p20_phare",
+     "takenAt": "2027-04-18 19:00",
+     "source": "camera",
+     "scene": "view",
+     "caption": "Un phare au coucher du soleil.",
+     "details": "Une petite silhouette court devant.",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_affiche",
+     "takenAt": "2027-05-28 12:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "L'affiche du concours.",
+     "details": "Béatrice a enlevé un « s » au stylo.",
+     "style": "document",
+     "lines": [
+      "CONCOURS — lundi 14 juin, 9h",
+      "600 candidats, 12 places",
+      "Téléphones interdits"
+     ],
+     "place": "École des Phares",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_encre",
+     "takenAt": "2027-06-10 18:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "Un ticket de papeterie.",
+     "details": "Au dos : « rendre les dix centimes ».",
+     "style": "document",
+     "lines": [
+      "Stylos rouges (×12) — 9,90",
+      "Enveloppes (×4) — 1,20",
+      "Rendu : 10 c de trop"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_toit",
+     "takenAt": "2027-05-29 11:00",
+     "source": "received",
+     "scene": "rain",
+     "caption": "Un gymnase, un seau, une grosse goutte.",
+     "details": "Il y a onze seaux. Le douzième a un poisson rouge.",
+     "from": "armand20",
+     "receivedAt": "2027-05-29 11:10",
+     "place": "École des Phares",
+     "device": "Galaxy S21"
+    },
+    {
+     "id": "p20_bonnet",
+     "takenAt": "2027-06-12 09:20",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "Béatrice avec un bonnet de bain obligatoire.",
+     "details": "Elle a l'air de vouloir corriger le règlement.",
+     "style": "selfie",
+     "place": "Piscine de Limoges",
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_billets",
+     "takenAt": "2027-06-10 21:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Capture : deux billets de train.",
+     "details": "Zélie a la place côté fenêtre.",
+     "style": "screenshot",
+     "lines": [
+      "Poitiers – Limoges",
+      "Samedi 12 juin, 7h38",
+      "Retour 17h05"
+     ],
+     "device": "iPhone 12"
+    },
+    {
+     "id": "p20_theophile",
+     "takenAt": "2027-06-05 14:00",
+     "source": "received",
+     "scene": "books",
+     "caption": "Un garçon endormi sur une pile de livres.",
+     "details": "Sur la première page : « 3e fois, la bonne ».",
+     "from": "violaine20",
+     "receivedAt": "2027-06-05 14:02",
+     "device": "iPhone 14"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal20_piscine",
+     "start": "2027-06-12 07:38",
+     "end": "2027-06-12 19:10",
+     "title": "Limoges avec Zélie",
+     "location": "Piscine de Limoges",
+     "notes": "Bonnet, même pour moi"
+    },
+    {
+     "id": "cal20_concours",
+     "start": "2027-06-14 09:00",
+     "end": "2027-06-14 13:00",
+     "title": "CONCOURS",
+     "location": "École des Phares",
+     "notes": "Respirer. Compter les virgules"
+    },
+    {
+     "id": "cal20_jury",
+     "start": "2027-06-18 14:00",
+     "title": "Correction, 600 copies",
+     "location": "École des Phares",
+     "notes": "Acheter du thé"
+    },
+    {
+     "id": "cal20_odette",
+     "start": "2027-06-20 12:00",
+     "title": "Déjeuner chez tante Odette",
+     "notes": "Ne rien corriger"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n20_piege",
+     "title": "Les quatre virgules",
+     "createdAt": "2027-06-09 21:10",
+     "modifiedAt": "2027-06-09 21:30",
+     "body": "Une copie, une virgule. Si ça sort, je saurai d'où.\n1 (Armand) : « Le gardien resté seul compte, les vagues »\n2 (moi) : « Le gardien resté seul compte les vagues »\n3 (Iban) : « Le gardien, resté seul, compte les vagues »\n4 (Ludivine) : « Le gardien resté seul, compte les vagues »\nNe le dire à personne."
+    },
+    {
+     "id": "n20_code",
+     "title": "Coffre",
+     "createdAt": "2027-01-12 09:00",
+     "modifiedAt": "2027-06-02 08:15",
+     "body": "Le code est l'année du grand phare.\nJe l'ai tapé devant Violaine, mardi. Le changer après le concours."
+    },
+    {
+     "id": "n20_theophile",
+     "title": "Théophile",
+     "createdAt": "2027-06-05 14:10",
+     "modifiedAt": "2027-06-05 14:15",
+     "body": "Lui dire que j'ai raté ce concours deux fois, moi aussi.\nAprès l'examen. Pas avant."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml20_badge",
+     "folder": "inbox",
+     "fromName": "Accueil, badges",
+     "fromAddress": "badges@ecole-des-phares.fr",
+     "to": "b.lorrain@ecole-des-phares.fr",
+     "at": "2027-06-13 22:38",
+     "subject": "Entrées du samedi 12 juin",
+     "body": "Demandé par Raymond.\n\n09h12 : porte sud, badge n° 7\n10h04 : porte sud, sortie, badge n° 7\n\nAucun autre passage ce jour-là."
+    },
+    {
+     "id": "ml20_liste",
+     "folder": "inbox",
+     "fromName": "Secrétariat",
+     "fromAddress": "secretariat@ecole-des-phares.fr",
+     "to": "b.lorrain@ecole-des-phares.fr",
+     "at": "2027-01-11 09:00",
+     "subject": "Nouveaux badges",
+     "body": "1 : A. Colbert\n4 : B. Lorrain\n7 : V. Aubrac\n9 : R. Petit\n\nMerci de ne pas les prêter."
+    },
+    {
+     "id": "ml20_syndicat",
+     "folder": "inbox",
+     "fromName": "Candidats en colère",
+     "fromAddress": "contact@candidats-phares.fr",
+     "to": "b.lorrain@ecole-des-phares.fr",
+     "at": "2027-06-13 23:30",
+     "subject": "Honte",
+     "body": "Madame,\n\nCertains travaillent la nuit pour payer leur train. Vous vendez leur place."
+    },
+    {
+     "id": "ml20_out",
+     "folder": "sent",
+     "fromName": "Béatrice Lorrain",
+     "fromAddress": "b.lorrain@ecole-des-phares.fr",
+     "to": "contact@candidats-phares.fr",
+     "at": "2027-06-14 00:10",
+     "subject": "Re : Honte",
+     "body": "Je comprends. Dormez. Je m'occupe du reste."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b20_01",
+     "at": "2027-06-09 20:50",
+     "kind": "search",
+     "text": "comment piéger quelqu'un qui vend un document"
+    },
+    {
+     "id": "b20_02",
+     "at": "2027-06-09 21:00",
+     "kind": "search",
+     "text": "une virgule change-t-elle le sens"
+    },
+    {
+     "id": "b20_03",
+     "at": "2027-06-13 23:50",
+     "kind": "search",
+     "text": "peut-on aller en prison pour un concours"
+    },
+    {
+     "id": "b20_04",
+     "at": "2027-06-10 12:30",
+     "kind": "search",
+     "text": "postal ou postale"
+    },
+    {
+     "id": "b20_05",
+     "at": "2027-06-08 21:00",
+     "kind": "search",
+     "text": "que faire avec un hérisson à l'école"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv20_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Armand Colbert",
+     "body": "Le ministère appelle dans vingt minutes. Je dis quoi ?",
+     "level": "normal",
+     "conversation": "c20_armand",
+     "message": {
+      "id": "m_lv20_1",
+      "from": "armand20",
+      "at": "2027-06-14 07:30",
+      "text": "Le ministère appelle dans vingt minutes. Je dis quoi ?"
+     },
+     "opens": "message:m_lv20_1"
+    },
+    {
+     "id": "lv20_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Appel manqué",
+     "body": "Tante Odette",
+     "level": "normal",
+     "call": {
+      "id": "k_lv20_2",
+      "contact": "lucas20",
+      "direction": "missed",
+      "at": "2027-06-14 07:31",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv20_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv20_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Iban Etcheverry",
+     "body": "",
+     "level": "normal",
+     "conversation": "c20_iban",
+     "from": "iban20",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv20_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Raymond, accueil",
+     "body": "Les premiers candidats sont devant la grille. Ils révisent sous la pluie.",
+     "level": "urgent",
+     "conversation": "c20_raymond",
+     "message": {
+      "id": "m_lv20_4",
+      "from": "gardien20",
+      "at": "2027-06-14 07:34",
+      "text": "Les premiers candidats sont devant la grille. Ils révisent sous la pluie."
+     },
+     "opens": "message:m_lv20_4"
+    },
+    {
+     "id": "lv20_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Zélie",
+     "body": "je t'ai fait un thé. il est froid. mais je l'ai fait",
+     "level": "normal",
+     "conversation": "c20_zelie",
+     "message": {
+      "id": "m_lv20_5",
+      "from": "ines20",
+      "at": "2027-06-14 07:36",
+      "text": "je t'ai fait un thé. il est froid. mais je l'ai fait"
+     },
+     "opens": "message:m_lv20_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_iban",
+   "contact": "iban20",
+   "role": "Traducteur",
+   "age": 39,
+   "address": "Saint-Benoît",
+   "statement": "« La copie 3, c'était la mienne, oui. Je l'ai rendue vendredi à 17h05. Samedi, je dansais sur un banc à Bayonne. Il y a des photos. Malheureusement. »",
+   "verdict": "Iban Etcheverry avait bien la copie de la virgule. Mais il l'avait rendue, et quelqu'un d'autre l'a ressortie.",
+   "alibi": "Une banderole datée du 12 juin, à Bayonne.",
+   "alibiEvidence": "e20_iban",
+   "trap": "« 300 € la page, c'est mon tarif. »"
+  },
+  {
+   "id": "s_ludivine",
+   "contact": "ludivine20",
+   "role": "Imprimeuse",
+   "age": 44,
+   "address": "Buxerolles",
+   "statement": "« J'imprime, j'emballe, je dors. Samedi, j'ai fait les trois. Ma copie a une virgule idiote, d'ailleurs. J'ai cru à une faute. »",
+   "verdict": "Ludivine Page a passé son samedi à imprimer six cents sujets, puis à dormir sur les cartons.",
+   "alibi": "Elle n'a pas quitté son imprimerie du samedi.",
+   "alibiEvidence": "e20_ludivine",
+   "trap": "« Je peux vous en sortir une de plus sans que personne le voie. »"
+  },
+  {
+   "id": "s_armand",
+   "contact": "armand20",
+   "role": "Directeur de l'école",
+   "age": 61,
+   "address": "Poitiers",
+   "statement": "« J'ai des dettes. Tout le monde le sait, même le poisson rouge. Mais ma copie n'est pas celle de la photo. Vérifiez. »",
+   "verdict": "Armand Colbert cherchait dix mille euros. Sa copie avait une autre virgule, et son badge n'a pas servi.",
+   "alibi": "Une autre virgule, et aucun badge samedi.",
+   "alibiEvidence": "e20_armand",
+   "trap": "« Il me faut 10 000 € avant le 15 juin. »"
+  },
+  {
+   "id": "s_violaine",
+   "contact": "violaine20",
+   "role": "Directrice adjointe",
+   "age": 50,
+   "address": "Poitiers",
+   "statement": "« Je n'ai pas mis les pieds à l'école du week-end. Je soutiens Béatrice, évidemment. On fait des erreurs, quand on est fatiguée. »",
+   "verdict": "Violaine Aubrac a pris la copie 3 pour son fils, un samedi matin. Elle a signé du nom de son amie. Le reste lui a échappé."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e20_piege",
+   "title": "Une copie, une virgule",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "note:n20_piege"
+   ],
+   "meaning": "Béatrice a piégé chaque copie. La virgule dit de quelle copie vient la fuite."
+  },
+  {
+   "id": "e20_photo",
+   "title": "« Le gardien, resté seul, »",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "photoInfo:p20_fuite"
+   ],
+   "meaning": "Deux virgules : c'est la copie 3. Et la goutte rouge aussi."
+  },
+  {
+   "id": "e20_registre",
+   "title": "Une signature sans point",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "photoInfo:p20_registre"
+   ],
+   "meaning": "La copie 3 est ressortie samedi à 9h20. Quelqu'un a imité Béatrice, qui était à Limoges."
+  },
+  {
+   "id": "e20_badge",
+   "title": "Badge n° 7",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "mail:ml20_badge",
+    "mail:ml20_liste"
+   ],
+   "meaning": "Une seule personne est entrée samedi, à 9h12. Le badge 7 est celui de Violaine."
+  },
+  {
+   "id": "e20_fils",
+   "title": "« Troisième fois »",
+   "importance": "key",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "message:m20_fils"
+   ],
+   "meaning": "Son fils passe le concours lundi. Il ne dort plus. Elle non plus."
+  },
+  {
+   "id": "e20_limoges",
+   "title": "Béatrice à Limoges",
+   "importance": "supporting",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "track:t20_me"
+   ],
+   "meaning": "Samedi à 9h20, elle était presque à la piscine, à deux heures de train."
+  },
+  {
+   "id": "e20_menti",
+   "title": "Elle savait tout",
+   "importance": "supporting",
+   "suspects": [
+    "s_violaine"
+   ],
+   "refs": [
+    "message:m20_natation",
+    "note:n20_code"
+   ],
+   "meaning": "Le voyage, le code du coffre. Et elle promettait de ne pas venir.",
+   "anyOf": true
+  },
+  {
+   "id": "e20_iban",
+   "title": "Bayonne, le 12 juin",
+   "importance": "supporting",
+   "suspects": [
+    "s_iban"
+   ],
+   "refs": [
+    "photo:p20_bayonne",
+    "photoInfo:p20_bayonne",
+    "message:m20_bayonne"
+   ],
+   "meaning": "Sur un banc, à quatre heures de route.",
+   "anyOf": true
+  },
+  {
+   "id": "e20_ludivine",
+   "title": "Une journée d'encre",
+   "importance": "supporting",
+   "suspects": [
+    "s_ludivine"
+   ],
+   "refs": [
+    "track:t20_ludivine",
+    "photo:p20_machine",
+    "photoInfo:p20_machine"
+   ],
+   "meaning": "Elle n'a pas bougé. Et sa copie a une autre virgule.",
+   "anyOf": true
+  },
+  {
+   "id": "e20_armand",
+   "title": "La copie 1",
+   "importance": "supporting",
+   "suspects": [
+    "s_armand"
+   ],
+   "refs": [
+    "note:n20_piege",
+    "mail:ml20_badge"
+   ],
+   "meaning": "Sa virgule n'est pas celle de la photo. Son badge n'a pas servi.",
+   "anyOf": true
+  },
+  {
+   "id": "f20_iban",
+   "title": "« 300 € la page »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_iban"
+   ],
+   "refs": [
+    "message:m20_tarif"
+   ],
+   "meaning": "Le même prix que l'annonce. C'est le prix d'une traduction."
+  },
+  {
+   "id": "f20_ludivine",
+   "title": "« Sans que personne le voie »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_ludivine"
+   ],
+   "refs": [
+    "message:m20_sortir"
+   ],
+   "meaning": "Elle parlait d'un calendrier de natation."
+  },
+  {
+   "id": "f20_armand",
+   "title": "« 10 000 € avant le 15 juin »",
+   "importance": "falseLead",
+   "suspects": [
+    "s_armand"
+   ],
+   "refs": [
+    "message:m20_dix"
+   ],
+   "meaning": "Pour un toit. Et un peu pour le casino."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Béatrice a caché un piège dans chaque copie. Elle l'a écrit dans ses notes, mercredi soir.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "Comparez la phrase de l'annonce aux quatre phrases de la note. C'est la copie 3. Mais Iban l'avait rendue.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "Samedi matin, une seule personne est entrée dans l'école. Le numéro du badge est dans les mails, et la liste aussi.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e20_piege",
+  "e20_photo",
+  "e20_registre",
+  "e20_badge",
+  "e20_fils"
+ ],
+ "solution": {
+  "culprit": "s_violaine",
+  "headline": "Violaine Aubrac a pris la copie 3.",
+  "summary": "Elle voulait aider son fils. Elle a imité la signature de son amie. La virgule et le badge l'ont dit avant elle.",
+  "reveal": [
+   {
+    "at": "2027-06-09 21:10",
+    "text": "Béatrice piège les quatre copies",
+    "evidence": "e20_piege"
+   },
+   {
+    "at": "2027-06-11 17:05",
+    "text": "Iban rend la copie 3, avec une goutte rouge",
+    "evidence": "e20_photo"
+   },
+   {
+    "at": "2027-06-12 09:12",
+    "text": "Violaine entre par la porte sud",
+    "evidence": "e20_badge"
+   },
+   {
+    "at": "2027-06-12 09:20",
+    "text": "Elle signe « Lorrain » et photographie la copie",
+    "evidence": "e20_registre"
+   },
+   {
+    "at": "2027-06-13 21:30",
+    "text": "La photo est en vente. Ce n'est pas elle qui la vend",
+    "evidence": "e20_fils"
+   }
+  ],
+  "story": [
+   "Violaine a vu le code du coffre par-dessus une épaule. Elle s'est dit qu'elle ne s'en servirait pas.",
+   "Samedi, Théophile n'avait pas dormi depuis deux jours. Elle est venue, elle a pris une photo, elle a signé du nom de Béatrice. Une minute, pas plus.",
+   "Elle a montré la photo à son fils. Il a refusé de la regarder. Il est parti marcher. Il avait laissé son ordinateur ouvert, et un camarade a trouvé l'image, puis un prix.",
+   "Dimanche soir, Violaine a vu le nom de Béatrice partout. Elle a écrit : « Je te soutiens. » Elle a effacé trois autres phrases avant.",
+   "Le concours a eu lieu à 9h, avec un sujet de secours. Béatrice en avait préparé deux. Théophile a rendu sa copie en premier. Il a eu 15."
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_iban",
+   "opening": {
+    "gesture": "Il a un foulard rouge qui dépasse de sa poche.",
+    "text": "On m'a réveillé pour une virgule. Dans ma langue on n'en met presque pas. On vit très bien."
+   },
+   "statements": [
+    {
+     "id": "s_iban_1",
+     "statement": {
+      "gesture": "Il croise les bras.",
+      "text": "Trois cents euros ? Ce chiffre ne me dit rien."
+     },
+     "pieces": [
+      "message:m20_tarif"
+     ],
+     "reaction": {
+      "gesture": "Il décroise les bras.",
+      "text": "Trois cents la page, bon, c'est mon tarif. Le même que l'annonce. J'ai vu ça hier soir et j'ai eu chaud. J'ai même pensé à baisser mes prix."
+     },
+     "otherwise": {
+      "gesture": "Il secoue la tête.",
+      "text": "Rien du tout."
+     },
+     "unchallenged": {
+      "gesture": "Il joue avec son foulard.",
+      "text": "On me paie toujours en retard, de toute façon."
+     }
+    },
+    {
+     "id": "s_iban_2",
+     "statement": {
+      "gesture": "Il hausse un sourcil.",
+      "text": "Ma copie ressemblait aux autres. Du papier, de l'encre."
+     },
+     "pieces": [
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite",
+      "photo:p20_coffre",
+      "photoInfo:p20_coffre"
+     ],
+     "reaction": {
+      "gesture": "Il lit la phrase à voix basse.",
+      "text": "Deux virgules… C'est la mienne. J'ai même traduit les virgules. Et la goutte, c'est son stylo qui fuit. Mais je l'ai rendue ! J'ai signé !"
+     },
+     "otherwise": {
+      "gesture": "Il tapote la table.",
+      "text": "Du papier."
+     },
+     "unchallenged": {
+      "gesture": "Il regarde ses doigts rouges.",
+      "text": "Elle devrait changer de stylo."
+     }
+    },
+    {
+     "id": "s_iban_3",
+     "statement": {
+      "gesture": "Il s'étire.",
+      "text": "Samedi, je travaillais. Sérieusement. Toute la journée."
+     },
+     "pieces": [
+      "photo:p20_registre",
+      "photoInfo:p20_registre",
+      "message:m20_rendu",
+      "message:m20_bayonne",
+      "photo:p20_bayonne",
+      "photoInfo:p20_bayonne"
+     ],
+     "reaction": {
+      "gesture": "Il cache le foulard, trop tard.",
+      "text": "Je dansais. Sur un banc. Je suis tombé du banc. J'ai dit « travailler » parce que l'école croit que je travaille le samedi. La copie dormait au coffre, elle."
+     },
+     "otherwise": {
+      "gesture": "Il hoche la tête.",
+      "text": "Sérieusement."
+     },
+     "unchallenged": {
+      "gesture": "Il se frotte la hanche.",
+      "text": "J'ai mal, là. Sans raison."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il se lève en grimaçant.",
+    "text": "Un avocat. Qui parle basque, si possible."
+   },
+   "closing": {
+    "gesture": "Il laisse le foulard.",
+    "text": "Dites-lui que ses quatre phrases sont belles. Même la mauvaise."
+   },
+   "afterwards": {
+    "full": "Iban Etcheverry a tout dit. Il a baissé son tarif à 299.",
+    "partial": "Iban Etcheverry a parlé de la fête. La goutte rouge, il l'a trouvée tout seul, le lendemain, sur sa chemise.",
+    "silent": "Iban Etcheverry n'a rien dit. Il a corrigé une affiche en sortant."
+   }
+  },
+  {
+   "suspect": "s_ludivine",
+   "opening": {
+    "gesture": "Elle a de l'encre jusqu'aux coudes.",
+    "text": "J'ai dormi sur le tome deux. Je veux dire, dessus. Excusez l'empreinte sur ma joue."
+   },
+   "statements": [
+    {
+     "id": "s_ludivine_1",
+     "statement": {
+      "gesture": "Elle frotte une tache.",
+      "text": "Moi, sortir une copie en douce ? Jamais."
+     },
+     "pieces": [
+      "message:m20_sortir"
+     ],
+     "reaction": {
+      "gesture": "Elle étale la tache.",
+      "text": "Le calendrier ! Avec les petites en bonnet ! Je mets toujours un clin d'œil, c'est mon clin d'œil qui me perdra."
+     },
+     "otherwise": {
+      "gesture": "Elle frotte plus fort.",
+      "text": "Jamais, jamais."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde sa main.",
+      "text": "Ça ne part qu'au citron."
+     }
+    },
+    {
+     "id": "s_ludivine_2",
+     "statement": {
+      "gesture": "Elle compte sur ses doigts.",
+      "text": "J'ai tout surveillé, samedi. Chaque feuille. Les yeux ouverts."
+     },
+     "pieces": [
+      "photo:p20_machine",
+      "photoInfo:p20_machine",
+      "message:m20_imprime",
+      "track:t20_ludivine"
+     ],
+     "reaction": {
+      "gesture": "Elle montre l'empreinte sur sa joue.",
+      "text": "J'ai dormi. Six heures. Sur les cartons, pour les surveiller avec le dos. Personne ne les a pris, j'étais dessus."
+     },
+     "otherwise": {
+      "gesture": "Elle écarquille les yeux.",
+      "text": "Ouverts."
+     },
+     "unchallenged": {
+      "gesture": "Elle bâille.",
+      "text": "Six cents, c'est beaucoup de fois la même chose."
+     }
+    },
+    {
+     "id": "s_ludivine_3",
+     "statement": {
+      "gesture": "Elle ajuste ses lunettes.",
+      "text": "Il y avait une faute dans le sujet. J'ai pas osé le dire."
+     },
+     "pieces": [
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite"
+     ],
+     "reaction": {
+      "gesture": "Elle lit les quatre lignes.",
+      "text": "Alors c'était exprès ! La mienne a la virgule bancale. Celle de l'annonce en a deux. J'ai cru que madame Lorrain faisait une faute. J'en ai pas dormi. Avant de dormir."
+     },
+     "otherwise": {
+      "gesture": "Elle baisse la voix.",
+      "text": "Une grosse faute."
+     },
+     "unchallenged": {
+      "gesture": "Elle range ses lunettes.",
+      "text": "Je ne suis pas payée pour lire."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle laisse une trace noire sur la table.",
+    "text": "Un avocat, oui. Je lui ferai ses cartes."
+   },
+   "closing": {
+    "gesture": "Elle se retourne.",
+    "text": "Le vrai sujet, je l'ai lu. Il est triste. Il est bien."
+   },
+   "afterwards": {
+    "full": "Ludivine Page a tout dit. Elle a réimprimé le sujet de secours en quarante minutes.",
+    "partial": "Ludivine Page a parlé du calendrier. Pour la sieste, sa joue a parlé à sa place.",
+    "silent": "Ludivine Page n'a rien dit. Elle a laissé dix empreintes parfaites sur la table."
+   }
+  },
+  {
+   "suspect": "s_armand",
+   "opening": {
+    "gesture": "Il pose un parapluie mouillé sur la chaise d'à côté.",
+    "text": "Je dirige une école qui fuit. Le toit, les sujets, et ce matin mon stylo."
+   },
+   "statements": [
+    {
+     "id": "s_armand_1",
+     "statement": {
+      "gesture": "Il vérifie ses boutons.",
+      "text": "L'argent ? Une affaire privée. Rien d'urgent."
+     },
+     "pieces": [
+      "message:m20_dix",
+      "photo:p20_toit",
+      "photoInfo:p20_toit"
+     ],
+     "reaction": {
+      "gesture": "Il a boutonné de travers.",
+      "text": "Le toit coûte vingt mille. J'en avais dix. J'ai voulu les doubler au casino. J'ai maintenant un poisson rouge et zéro."
+     },
+     "otherwise": {
+      "gesture": "Il défait un bouton.",
+      "text": "Rien d'urgent."
+     },
+     "unchallenged": {
+      "gesture": "Il écoute la pluie.",
+      "text": "Le douzième seau se remplit plus vite."
+     }
+    },
+    {
+     "id": "s_armand_2",
+     "statement": {
+      "gesture": "Il redresse le menton.",
+      "text": "Ma copie n'a pas quitté mon tiroir. Je l'ai à peine lue."
+     },
+     "pieces": [
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite",
+      "mail:ml20_badge"
+     ],
+     "reaction": {
+      "gesture": "Il lit, et sourit malgré lui.",
+      "text": "« Compte, les vagues. » C'est affreux ! J'ai lu ça et je me suis dit : elle vieillit. Elle nous tendait un piège à tous. À moi aussi. Elle a eu raison."
+     },
+     "otherwise": {
+      "gesture": "Il tapote le tiroir.",
+      "text": "À peine."
+     },
+     "unchallenged": {
+      "gesture": "Il essuie ses lunettes.",
+      "text": "Il y avait une virgule qui m'a gêné."
+     }
+    },
+    {
+     "id": "s_armand_3",
+     "statement": {
+      "gesture": "Il regarde ses chaussures.",
+      "text": "Pour Béatrice, j'ai suivi le règlement. Une signature est une signature."
+     },
+     "pieces": [
+      "photo:p20_registre",
+      "photoInfo:p20_registre",
+      "message:m20_suspendue",
+      "photo:p20_signature",
+      "photoInfo:p20_signature",
+      "track:t20_me",
+      "mail:ml20_liste"
+     ],
+     "reaction": {
+      "gesture": "Il compare les deux, longtemps.",
+      "text": "Le point… Douze ans que je lis ses rapports. Il y a toujours un point. Je l'ai suspendue sans regarder. J'avais peur du ministère. J'ai eu plus peur que je n'ai réfléchi."
+     },
+     "otherwise": {
+      "gesture": "Il récite.",
+      "text": "Une signature est une signature."
+     },
+     "unchallenged": {
+      "gesture": "Il reprend son parapluie.",
+      "text": "J'ai mal dormi, si ça vous intéresse."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Il rouvre son parapluie, à l'intérieur.",
+    "text": "Je voudrais un avocat, et un couvreur."
+   },
+   "closing": {
+    "gesture": "Il s'arrête.",
+    "text": "Elle avait un sujet de secours. Elle en a toujours un. Je vais lui demander pardon. Puis le sujet."
+   },
+   "afterwards": {
+    "full": "Armand Colbert a tout dit. Il a rappelé Béatrice lui-même, et il a mis un point à la fin de son message.",
+    "partial": "Armand Colbert a parlé de ses dettes. De la suspension, il a dit : « Le règlement. »",
+    "silent": "Armand Colbert n'a rien dit. Une goutte est tombée sur le dossier."
+   }
+  },
+  {
+   "suspect": "s_violaine",
+   "opening": {
+    "gesture": "Elle a apporté des croissants. Elle n'en propose pas.",
+    "text": "Je suis venue pour Béatrice. Soyez gentils avec elle. Vingt ans d'amitié, vous savez."
+   },
+   "statements": [
+    {
+     "id": "s_violaine_1",
+     "statement": {
+      "gesture": "Elle range son badge dans son sac.",
+      "text": "Je n'ai pas mis les pieds à l'école du week-end. J'étais au jardin. J'ai planté des tulipes."
+     },
+     "pieces": [
+      "mail:ml20_badge",
+      "mail:ml20_liste",
+      "message:m20_natation"
+     ],
+     "reaction": {
+      "gesture": "Le sac se referme mal.",
+      "text": "On ne plante pas les tulipes en juin, je sais. Je suis passée, oui. Prendre un dossier. Cinquante minutes. Je cherchais bien."
+     },
+     "otherwise": {
+      "gesture": "Elle ferme le sac.",
+      "text": "Des tulipes roses."
+     },
+     "unchallenged": {
+      "gesture": "Elle regarde ses ongles, très propres.",
+      "text": "J'adore la terre."
+     }
+    },
+    {
+     "id": "s_violaine_2",
+     "statement": {
+      "gesture": "Elle parle un peu plus haut.",
+      "text": "Mon fils est très bien préparé. Il n'a besoin de personne."
+     },
+     "pieces": [
+      "message:m20_fils",
+      "photo:p20_theophile",
+      "photoInfo:p20_theophile",
+      "note:n20_theophile"
+     ],
+     "reaction": {
+      "gesture": "Sa voix retombe.",
+      "text": "Il parle en dormant. Il récite des marées. Je suis restée assise dans le couloir deux nuits. Elle aussi l'a raté ? Deux fois ? Elle ne me l'a jamais dit. J'aurais… Elle ne me l'a jamais dit."
+     },
+     "otherwise": {
+      "gesture": "Elle hoche la tête, vite.",
+      "text": "De personne."
+     },
+     "unchallenged": {
+      "gesture": "Elle aligne les croissants.",
+      "text": "Il ne les a pas mangés."
+     }
+    },
+    {
+     "id": "s_violaine_3",
+     "statement": {
+      "gesture": "Elle soupire doucement.",
+      "text": "C'est sa signature, que voulez-vous. Je connais son écriture mieux que la mienne."
+     },
+     "pieces": [
+      "photo:p20_registre",
+      "photoInfo:p20_registre",
+      "photo:p20_signature",
+      "photoInfo:p20_signature",
+      "note:n20_piege",
+      "photo:p20_fuite",
+      "photoInfo:p20_fuite",
+      "note:n20_code",
+      "message:m20_epaule"
+     ],
+     "reaction": {
+      "gesture": "Elle fixe le bout de la ligne.",
+      "text": "J'ai oublié le point. Vingt ans que je me moque de ce point. Il n'a même pas regardé la photo, vous savez. Théophile. Il a dit : « Maman, efface. » J'ai cru qu'il l'avait effacée, lui aussi."
+     },
+     "otherwise": {
+      "gesture": "Elle ferme les yeux.",
+      "text": "Mieux que la mienne."
+     },
+     "unchallenged": {
+      "gesture": "Elle pousse les croissants vers vous.",
+      "text": "On fait tous des erreurs, fatigués."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "Elle se lève sans son sac.",
+    "text": "Un avocat. Et quelqu'un pour emmener mon fils à son concours. Il ne doit pas être en retard."
+   },
+   "closing": {
+    "gesture": "Elle a signé le papier de sortie. Avec un point.",
+    "text": "Quelle heure est-il ? Ils ont commencé ?"
+   },
+   "afterwards": {
+    "full": "Après le verdict, Violaine a écrit au ministère. Trois lignes, son nom, un point. Béatrice a gardé la lettre sans la corriger.",
+    "partial": "Après le verdict, elle a parlé du badge. La signature, c'est son fils qui la lui a fait avouer.",
+    "silent": "Elle n'a rien dit. Elle a laissé les croissants. Personne n'y a touché."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Béatrice Lorrain",
+    "text": "Merci, vraiment. (La virgule est nécessaire.)"
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "elle a corrigé la lettre d'excuses du directeur. elle lui a mis 12"
+   },
+   {
+    "kind": "press",
+    "from": "Le Phare du Poitou",
+    "title": "Une virgule sauve le concours",
+    "text": "Six cents candidats, douze places, un hérisson hors compétition."
+   },
+   {
+    "kind": "message",
+    "from": "Raymond, accueil",
+    "text": "J'ai rendu son badge n° 4 à madame Lorrain. Je l'avais astiqué."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "Le Phare du Poitou",
+    "title": "Concours : la présidente du jury est innocente",
+    "text": "Elle a demandé une correction. Le journal avait oublié un accent."
+   },
+   {
+    "kind": "message",
+    "from": "Armand Colbert",
+    "text": "Elle est revenue. Je lui ai dit pardon. Elle a répondu : « Deux r. »"
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "elle a bu le thé froid. en entier"
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "Le Phare du Poitou",
+    "title": "Le concours est reporté d'un an",
+    "text": "« J'avais dormi dans le train », dit une candidate."
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "elle regarde la phrase sans rien dire. elle compte les virgules"
+   },
+   {
+    "kind": "message",
+    "from": "Raymond, accueil",
+    "text": "La machine à badges n'a pas changé d'avis, elle."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Ministère",
+    "text": "Il est neuf heures. Sans nom, nous annulons."
+   },
+   {
+    "kind": "message",
+    "from": "Zélie Lorrain",
+    "text": "ils sont tous repartis sous la pluie. six cents. j'ai compté"
+   },
+   {
+    "kind": "press",
+    "from": "Le Phare du Poitou",
+    "title": "Une photo à 300 €, et aucune réponse",
+    "text": "L'annonce a disparu. La phrase, elle, circule encore."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_020_ok",
+   "text": "C'est Lacaze. Le concours a commencé à neuf heures pile. J'ai lu le sujet de secours. J'aurais encore eu 8."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_020_ko",
+   "text": "C'est Lacaze. Mauvaise copie, si j'ose dire. La phrase est la clé. Relisez-la avec les virgules."
+  }
+ }
+}

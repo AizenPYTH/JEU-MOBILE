@@ -1,0 +1,1797 @@
+{
+ "dossier": {
+  "rating": 4,
+  "category": "A FALL",
+  "city": "Collioure",
+  "place": "Old windmill, above the harbor",
+  "subject": "Marceau Vidalenc",
+  "subjectLabel": "VICTIM",
+  "subjectAge": 68,
+  "subjectContact": "me",
+  "lastContact": "2027-08-02 11:02",
+  "latitude": 42.523,
+  "longitude": 3.083
+ },
+ "schemaVersion": 1,
+ "id": "case_021",
+ "number": 21,
+ "title": "THE SHADOW OF THE LEAVES",
+ "tagline": "At eleven o'clock, everyone was looking at the sky. They should have looked at the ground.",
+ "synopsis": [
+  "Monday, August 2, 2027, eleven o'clock. The Moon covers most of the Sun. In Collioure, three thousand people look up at the same time.",
+  "Up at the old windmill, Marceau Vidalenc falls down the stairs. The village astronomer had been waiting eleven years for this eclipse.",
+  "It looks like an accident. But his telescope has been moved, and a letter is missing. Everyone has a photo to prove they were somewhere else."
+ ],
+ "objective": "Find out who was at the windmill during the eclipse.",
+ "briefing": {
+  "seconds": 16,
+  "audio": "brief_021_lacaze",
+  "text": "Lacaze. I missed the eclipse. I was looking for my special glasses. They were on my nose. Three thousand witnesses, and they were all looking the same way. The wrong way. You look at the shadows."
+ },
+ "opening": {
+  "message": "m21_perrine_app"
+ },
+ "relative": {
+  "name": "Colette Vidalenc",
+  "relation": "Marceau's sister",
+  "contact": "soeur21",
+  "afterSeconds": 45,
+  "intro": "Colette, his sister. At 12:41 he wrote to me that all was fine. My brother's called me \"old girl\" since 1965. This time, nothing. That message isn't from him.",
+  "questions": [
+   {
+    "id": "rq1",
+    "text": "If he didn't write at 12:41, then when did he fall?",
+    "accepts": [
+     "message:m21_choc",
+     "message:m21_porte",
+     "message:m21_faux",
+     "message:m21_visite",
+     "track:t21_me"
+    ],
+    "reaction": "At 11:02. At the best moment. So someone wrote to me. On his phone.",
+    "otherwise": "The windmill has an alarm. It writes everything down."
+   },
+   {
+    "id": "rq2",
+    "text": "The hotel owner hated him. He threatened him.",
+    "accepts": [
+     "photo:p21_terrasse",
+     "photoInfo:p21_terrasse",
+     "message:m21_terrasse"
+    ],
+    "reaction": "Tablecloths full of crescents. So at 11:00 he was at his place. He actually liked him.",
+    "otherwise": "Jordi, from the hotel. He sent a photo."
+   },
+   {
+    "id": "rq3",
+    "text": "Marceau always used to say: \"Look at the ground.\" Why, on a day like that?",
+    "accepts": [
+     "note:n21_croissant",
+     "photo:p21_1999",
+     "photoInfo:p21_1999"
+    ],
+    "reaction": "Crescents under every tree. He told me a hundred times. I wasn't listening.",
+    "otherwise": "He was preparing a little speech for the children."
+   },
+   {
+    "id": "rq4",
+    "text": "Everyone's got their 11:00 photo. One of them's lying, you say?",
+    "accepts": [
+     "photo:p21_platane",
+     "photoInfo:p21_platane",
+     "message:m21_platane"
+    ],
+    "reaction": "Circles. Under plane trees. At eleven o'clock. Marceau would have laughed.",
+    "otherwise": "Compare the spots of light. There are leaves everywhere."
+   },
+   {
+    "id": "rq5",
+    "text": "But why? Over a rock?",
+    "accepts": [
+     "mail:ml21_labo",
+     "mail:ml21_vente",
+     "note:n21_pierre",
+     "message:m21_annonce"
+    ],
+    "reaction": "Four euros. Someone pushed my brother over four euros.",
+    "otherwise": "He was going to say something at 15:00, on the square."
+   }
+  ],
+  "closing": "He woke up. He asked what time it was, then if it was over. I said yes. He said: the next one's in 2028, old girl."
+ },
+ "firstLead": "Everyone has a photo taken at eleven o'clock. Marceau had explained what to look for that day. Read what he wrote.",
+ "difficulty": 4,
+ "durationSeconds": 480,
+ "phoneStartTime": "2027-08-03 09:00",
+ "challengeDurations": {
+  "investigator": 900,
+  "detective": 480,
+  "expert": 300
+ },
+ "devices": [
+  {
+   "id": "dev_marceau",
+   "label": "Marceau's phone",
+   "model": "iPhone SE",
+   "wallpaper": "night",
+   "batteryPercent": 23,
+   "contacts": [
+    {
+     "id": "me",
+     "name": "Marceau Vidalenc",
+     "phone": "+33 6 22 54 89 54",
+     "relation": "Me",
+     "avatarHue": 0.65,
+     "email": "marceau@moulin-des-etoiles.fr",
+     "birthday": "13/07/1959",
+     "isOwner": true
+    },
+    {
+     "id": "perrine21",
+     "name": "Perrine Salles",
+     "phone": "+33 6 82 37 62 28",
+     "relation": "My student. Runs the telescope",
+     "avatarHue": 0.85
+    },
+    {
+     "id": "firmin21",
+     "name": "Firmin Bonafos",
+     "phone": "+33 6 61 66 24 65",
+     "relation": "Sky Stone Museum",
+     "avatarHue": 0.1
+    },
+    {
+     "id": "jordi21",
+     "name": "Jordi Puig",
+     "phone": "+33 6 68 31 01 02",
+     "relation": "Harbor Hotel",
+     "avatarHue": 0.05
+    },
+    {
+     "id": "nadia21",
+     "name": "Nadia Ferrol",
+     "phone": "+33 6 48 75 55 09",
+     "relation": "Astronomer in Toulouse. Rival since 1994",
+     "avatarHue": 0.5
+    },
+    {
+     "id": "moulin21",
+     "name": "Moulin",
+     "phone": "+33 6 19 97 30 30",
+     "relation": "Alarm and telescope",
+     "avatarHue": 0.4
+    },
+    {
+     "id": "soeur21",
+     "name": "Colette",
+     "phone": "+33 6 89 06 56 95",
+     "relation": "My sister",
+     "avatarHue": 0.95
+    },
+    {
+     "id": "mairie21",
+     "name": "Town Hall",
+     "phone": "+33 6 53 79 57 05",
+     "relation": "",
+     "avatarHue": 0.3
+    },
+    {
+     "id": "ecole21",
+     "name": "Mrs. Py's class",
+     "phone": "+33 6 43 70 64 89",
+     "relation": "Fourth grade",
+     "avatarHue": 0.55
+    }
+   ],
+   "lockedApps": [],
+   "conversations": [
+    {
+     "id": "c21_perrine",
+     "participants": [
+      "perrine21"
+     ],
+     "messages": [
+      {
+       "id": "m21_perrine_01",
+       "from": "perrine21",
+       "at": "2027-07-20 19:00",
+       "text": "What if it's cloudy?"
+      },
+      {
+       "id": "m21_perrine_02",
+       "from": "me",
+       "at": "2027-07-20 19:10",
+       "text": "Then we'll look at the clouds. They're very nice too."
+      },
+      {
+       "id": "m21_telescope",
+       "from": "perrine21",
+       "at": "2027-07-29 22:15",
+       "text": "One day the big telescope will be mine. You'll be too old for the stairs 😇"
+      },
+      {
+       "id": "m21_perrine_04",
+       "from": "me",
+       "at": "2027-07-29 22:20",
+       "text": "I'll go up in a chair."
+      },
+      {
+       "id": "m21_ecole",
+       "from": "perrine21",
+       "at": "2027-08-02 11:01",
+       "text": "The school playground!!! Look at the T-shirts!!",
+       "photo": "p21_ecole"
+      },
+      {
+       "id": "m21_perrine_06",
+       "from": "perrine21",
+       "at": "2027-08-02 12:20",
+       "text": "You're not answering? It's over, did you cry?",
+       "unread": true
+      },
+      {
+       "id": "m21_perrine_app",
+       "from": "perrine21",
+       "at": "2027-08-03 08:40",
+       "text": "he waited eleven years. he saw three minutes. i want to know who took the rest",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c21_firmin",
+     "participants": [
+      "firmin21"
+     ],
+     "messages": [
+      {
+       "id": "m21_firmin_01",
+       "from": "firmin21",
+       "at": "2027-07-14 18:00",
+       "text": "40,000 visitors this year for the Sky Stone! Our meteorite's beating the beach."
+      },
+      {
+       "id": "m21_firmin_02",
+       "from": "me",
+       "at": "2027-07-14 18:20",
+       "text": "May I scrape off a tiny piece? Just to see."
+      },
+      {
+       "id": "m21_firmin_03",
+       "from": "firmin21",
+       "at": "2027-07-14 18:22",
+       "text": "To see what?"
+      },
+      {
+       "id": "m21_annonce",
+       "from": "me",
+       "at": "2027-07-30 21:05",
+       "text": "Firmin, I've had a result. I'll share it on Monday, after the eclipse, in front of everyone. Come and see me first if you like."
+      },
+      {
+       "id": "m21_impatient",
+       "from": "firmin21",
+       "at": "2027-07-30 21:40",
+       "text": "With pleasure. I can't wait."
+      },
+      {
+       "id": "m21_platane",
+       "from": "firmin21",
+       "at": "2027-08-02 13:10",
+       "text": "What a moment! 11:00 on the dot, under the plane trees at the market. I didn't move all morning. How was it up there?",
+       "photo": "p21_platane",
+       "unread": true
+      }
+     ]
+    },
+    {
+     "id": "c21_jordi",
+     "participants": [
+      "jordi21"
+     ],
+     "messages": [
+      {
+       "id": "m21_eteindre",
+       "from": "jordi21",
+       "at": "2027-06-18 09:00",
+       "text": "Your windmill's lit up at night and it bothers my guests. I'll get you down from there one way or another, Vidalenc."
+      },
+      {
+       "id": "m21_jordi_02",
+       "from": "me",
+       "at": "2027-06-18 09:30",
+       "text": "It's a two-watt red bulb, Jordi."
+      },
+      {
+       "id": "m21_terrasse",
+       "from": "jordi21",
+       "at": "2027-08-02 11:03",
+       "text": "Fine. It's beautiful. I've got 200 people on the terrace and nobody's ordering. Don't take this as an apology",
+       "photo": "p21_terrasse"
+      }
+     ]
+    },
+    {
+     "id": "c21_nadia",
+     "participants": [
+      "nadia21"
+     ],
+     "messages": [
+      {
+       "id": "m21_place",
+       "from": "nadia21",
+       "at": "2027-07-25 11:00",
+       "text": "The Observatory needs someone to cover the eclipse on TV. It's you or me. It'll be me, Marceau. Whatever it takes."
+      },
+      {
+       "id": "m21_nadia_02",
+       "from": "me",
+       "at": "2027-07-25 11:10",
+       "text": "Take it. I get stage fright and my beard gets in my mouth."
+      },
+      {
+       "id": "m21_nadia_03",
+       "from": "nadia21",
+       "at": "2027-07-25 11:12",
+       "text": "You've been annoying me since 1994"
+      },
+      {
+       "id": "m21_tele",
+       "from": "nadia21",
+       "at": "2027-08-02 10:58",
+       "text": "Live in two minutes. I've put my jacket on inside out. Wish me luck",
+       "photo": "p21_tele"
+      }
+     ]
+    },
+    {
+     "id": "c21_moulin",
+     "participants": [
+      "moulin21"
+     ],
+     "messages": [
+      {
+       "id": "m21_moulin_01",
+       "from": "moulin21",
+       "at": "2027-08-02 08:12",
+       "text": "Door opened. Code: Marceau."
+      },
+      {
+       "id": "m21_visite",
+       "from": "moulin21",
+       "at": "2027-08-02 10:41",
+       "text": "Door opened from the inside."
+      },
+      {
+       "id": "m21_moulin_03",
+       "from": "moulin21",
+       "at": "2027-08-02 10:57",
+       "text": "Telescope: automatic photo no. 118."
+      },
+      {
+       "id": "m21_choc",
+       "from": "moulin21",
+       "at": "2027-08-02 11:02",
+       "text": "Telescope bumped. Sun tracking lost. Impact on the stairs."
+      },
+      {
+       "id": "m21_porte",
+       "from": "moulin21",
+       "at": "2027-08-02 11:09",
+       "text": "Door closed."
+      }
+     ]
+    },
+    {
+     "id": "c21_colette",
+     "participants": [
+      "soeur21"
+     ],
+     "messages": [
+      {
+       "id": "m21_colette_01",
+       "from": "soeur21",
+       "at": "2027-08-01 20:00",
+       "text": "Wear a hat"
+      },
+      {
+       "id": "m21_colette_02",
+       "from": "me",
+       "at": "2027-08-01 20:05",
+       "text": "It's an eclipse, Colette. It'll be dark."
+      },
+      {
+       "id": "m21_colette_03",
+       "from": "soeur21",
+       "at": "2027-08-01 20:06",
+       "text": "Wear a hat anyway"
+      },
+      {
+       "id": "m21_faux",
+       "from": "me",
+       "at": "2027-08-02 12:41",
+       "text": "All fine. It was magnificent. I'm heading down to eat."
+      },
+      {
+       "id": "m21_pasLui",
+       "from": "soeur21",
+       "at": "2027-08-02 12:50",
+       "text": "You're writing funny. Where's my \"old girl\"?"
+      }
+     ]
+    },
+    {
+     "id": "c21_ecole",
+     "participants": [
+      "ecole21"
+     ],
+     "messages": [
+      {
+       "id": "m21_ecole_01",
+       "from": "ecole21",
+       "at": "2027-07-02 16:00",
+       "text": "Thank you for the visit! Hugo's asking if the Moon gets paid."
+      },
+      {
+       "id": "m21_ecole_02",
+       "from": "me",
+       "at": "2027-07-02 16:30",
+       "text": "Very badly."
+      }
+     ]
+    },
+    {
+     "id": "c21_mairie",
+     "participants": [
+      "mairie21"
+     ],
+     "messages": [
+      {
+       "id": "m21_mairie_01",
+       "from": "mairie21",
+       "at": "2027-07-26 10:00",
+       "text": "Eclipse glasses: blue at the town hall, red at the school, gold at the museum. Never look at the Sun without them!"
+      },
+      {
+       "id": "m21_mairie_02",
+       "from": "mairie21",
+       "at": "2027-08-02 09:58",
+       "text": "The eclipse is starting. It ends at 12:11."
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": "k21_06",
+     "contact": "nadia21",
+     "direction": "incoming",
+     "at": "2027-07-25 11:20",
+     "durationSeconds": 1500
+    },
+    {
+     "id": "k21_01",
+     "contact": "perrine21",
+     "direction": "incoming",
+     "at": "2027-07-29 22:30",
+     "durationSeconds": 660
+    },
+    {
+     "id": "k21_02",
+     "contact": "firmin21",
+     "direction": "missed",
+     "at": "2027-07-31 09:00",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_03",
+     "contact": "firmin21",
+     "direction": "missed",
+     "at": "2027-07-31 14:30",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_04",
+     "contact": "firmin21",
+     "direction": "missed",
+     "at": "2027-08-01 18:15",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_05",
+     "contact": "soeur21",
+     "direction": "incoming",
+     "at": "2027-08-01 20:10",
+     "durationSeconds": 900
+    },
+    {
+     "id": "k21_07",
+     "contact": "perrine21",
+     "direction": "missed",
+     "at": "2027-08-02 12:25",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_08",
+     "contact": "soeur21",
+     "direction": "missed",
+     "at": "2027-08-02 12:52",
+     "durationSeconds": 0
+    },
+    {
+     "id": "k21_09",
+     "contact": "soeur21",
+     "direction": "missed",
+     "at": "2027-08-02 13:20",
+     "durationSeconds": 0
+    }
+   ],
+   "places": [
+    {
+     "id": "pl21_moulin",
+     "name": "Old windmill",
+     "kind": "park",
+     "x": 0.58,
+     "y": 0.88,
+     "latitude": 42.523,
+     "longitude": 3.083,
+     "about": "Forty-two stone steps. Not a single tree"
+    },
+    {
+     "id": "pl21_marche",
+     "name": "Market square",
+     "kind": "district",
+     "x": 0.35,
+     "y": 0.44,
+     "latitude": 42.5262,
+     "longitude": 3.0815,
+     "about": "Six tall plane trees"
+    },
+    {
+     "id": "pl21_port",
+     "name": "Harbor Hotel",
+     "kind": "bar",
+     "x": 0.88,
+     "y": 0.33,
+     "latitude": 42.527,
+     "longitude": 3.085,
+     "about": "A terrace under a grapevine"
+    },
+    {
+     "id": "pl21_ecole",
+     "name": "The school",
+     "kind": "work",
+     "x": 0.12,
+     "y": 0.12,
+     "latitude": 42.5285,
+     "longitude": 3.08,
+     "about": "A playground, a fig tree"
+    },
+    {
+     "id": "pl21_musee",
+     "name": "Sky Stone Museum",
+     "kind": "shop",
+     "x": 0.45,
+     "y": 0.53,
+     "latitude": 42.5255,
+     "longitude": 3.0822,
+     "about": "A big black rock under glass"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "t21_me",
+     "contact": "me",
+     "points": [
+      {
+       "id": "tp_t21_me_1",
+       "at": "2027-08-02 08:12",
+       "place": "pl21_moulin"
+      },
+      {
+       "id": "tp_t21_me_2",
+       "at": "2027-08-02 11:21",
+       "place": "pl21_musee",
+       "note": "The phone has left the windmill"
+      },
+      {
+       "id": "tp_t21_me_3",
+       "at": "2027-08-03 09:00",
+       "place": "pl21_musee",
+       "note": "Handed in with the lost property"
+      }
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "id": "p21_platane",
+     "takenAt": "2027-08-02 13:05",
+     "source": "received",
+     "scene": "street_day",
+     "caption": "Firmin under the plane trees, gold glasses on his forehead.",
+     "details": "On his white shirt and on the ground, the sun makes small, perfectly round spots.",
+     "from": "firmin21",
+     "receivedAt": "2027-08-02 13:10",
+     "place": "Market square",
+     "device": "Galaxy S23"
+    },
+    {
+     "id": "p21_ecole",
+     "takenAt": "2027-08-02 11:00",
+     "source": "received",
+     "scene": "group",
+     "caption": "Twenty-three kids in white T-shirts under a fig tree.",
+     "details": "On every T-shirt there are dozens of tiny crescents of light. Perrine's in the middle.",
+     "from": "perrine21",
+     "receivedAt": "2027-08-02 11:01",
+     "place": "The school",
+     "device": "iPhone 14"
+    },
+    {
+     "id": "p21_terrasse",
+     "takenAt": "2027-08-02 11:01",
+     "source": "received",
+     "scene": "terrace",
+     "caption": "White tablecloths under a grapevine.",
+     "details": "The tablecloths are covered in crescents. Jordi's reflected in a carafe.",
+     "from": "jordi21",
+     "receivedAt": "2027-08-02 11:03",
+     "place": "Harbor Hotel",
+     "device": "Pixel 9"
+    },
+    {
+     "id": "p21_tele",
+     "takenAt": "2027-08-02 10:57",
+     "source": "received",
+     "scene": "office",
+     "caption": "A TV set, cables, an inside-out jacket.",
+     "details": "The monitor says: \"LIVE in 02:41.\"",
+     "from": "nadia21",
+     "receivedAt": "2027-08-02 10:58",
+     "place": "Toulouse",
+     "device": "iPhone 15"
+    },
+    {
+     "id": "p21_auto118",
+     "takenAt": "2027-08-02 10:57",
+     "source": "camera",
+     "scene": "view",
+     "caption": "The telescope's automatic photo, slightly crooked.",
+     "details": "At the edge of the frame, a white sleeve and a pair of gold eclipse glasses.",
+     "place": "Old windmill",
+     "device": "Telescope"
+    },
+    {
+     "id": "p21_1999",
+     "takenAt": "2027-07-10 21:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "An old photo, lying on a notebook.",
+     "details": "A younger Marceau is pointing at the ground while everyone looks at the sky.",
+     "style": "document",
+     "lines": [
+      "August 11, 1999",
+      "\"Look at your feet!\""
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_pierre",
+     "takenAt": "2027-07-15 10:20",
+     "source": "camera",
+     "scene": "vitrine",
+     "caption": "A big, shiny black rock.",
+     "details": "Below it, a gold base. A tiny grain is missing from the edge.",
+     "place": "Sky Stone Museum",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_affiche",
+     "takenAt": "2027-07-15 10:25",
+     "source": "camera",
+     "scene": "document",
+     "caption": "The museum poster.",
+     "details": "A child has drawn an alien looking for it.",
+     "style": "document",
+     "lines": [
+      "THE SKY STONE",
+      "Fell in 1902",
+      "Bought by the town for €80,000",
+      "Do not lick"
+     ],
+     "place": "Sky Stone Museum",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_marches",
+     "takenAt": "2027-07-22 18:00",
+     "source": "camera",
+     "scene": "garden_stairs",
+     "caption": "A very steep stone staircase.",
+     "details": "In chalk on the top step: \"Keep going, 42.\"",
+     "place": "Old windmill",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_carton",
+     "takenAt": "2027-08-01 17:00",
+     "source": "camera",
+     "scene": "document",
+     "caption": "A homemade pinhole card.",
+     "details": "He punched the holes in the shape of a name.",
+     "style": "document",
+     "lines": [
+      "FOR COLETTE",
+      "\"You'll see 43 little suns\""
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_hugo",
+     "takenAt": "2027-07-02 16:20",
+     "source": "received",
+     "scene": "document",
+     "caption": "Hugo's drawing.",
+     "details": "The Moon is wearing a tie.",
+     "from": "ecole21",
+     "receivedAt": "2027-07-02 16:25",
+     "style": "document",
+     "lines": [
+      "\"The Moon goes to work\"",
+      "Hugo, age 9",
+      "Salary: 0"
+     ],
+     "place": "The school",
+     "device": "Class iPad"
+    },
+    {
+     "id": "p21_ticket",
+     "takenAt": "2027-07-31 10:00",
+     "source": "camera",
+     "scene": "receipt",
+     "caption": "A haberdashery receipt.",
+     "details": "On the back, a sum that doesn't add up.",
+     "style": "document",
+     "lines": [
+      "Black cloth 2 m — 14.00",
+      "Elastic — 1.50",
+      "Hat (for some peace) — 12.00"
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_chat",
+     "takenAt": "2027-07-18 23:00",
+     "source": "camera",
+     "scene": "cat",
+     "caption": "A black cat sitting on the telescope.",
+     "details": "You can only see the eyes.",
+     "place": "Old windmill",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_voie",
+     "takenAt": "2027-07-19 02:00",
+     "source": "camera",
+     "scene": "sky",
+     "caption": "The Milky Way above the sea.",
+     "details": "A shooting star, or a speck of dust.",
+     "style": "night",
+     "place": "Old windmill",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_horaires",
+     "takenAt": "2027-08-01 21:00",
+     "source": "screenshot",
+     "scene": "screenshot",
+     "caption": "Screenshot: the eclipse times.",
+     "details": "He circled \"11:00\" and added \"cry.\"",
+     "style": "screenshot",
+     "lines": [
+      "COLLIOURE, August 2",
+      "Start 09:58",
+      "Maximum 11:00 (80%)",
+      "End 12:11"
+     ],
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_retraite",
+     "takenAt": "2027-05-04 12:00",
+     "source": "camera",
+     "scene": "party",
+     "caption": "A cake shaped like Saturn.",
+     "details": "The ring has fallen off.",
+     "device": "iPhone SE"
+    },
+    {
+     "id": "p21_visage",
+     "takenAt": "2027-08-02 09:40",
+     "source": "camera",
+     "scene": "selfie",
+     "caption": "A bearded old man in a hat, with a huge smile.",
+     "details": "An envelope is sticking out of his pocket. \"Laboratory.\"",
+     "style": "selfie",
+     "place": "Old windmill",
+     "device": "iPhone SE"
+    }
+   ],
+   "calendar": [
+    {
+     "id": "cal21_eclipse",
+     "start": "2027-08-02 09:58",
+     "end": "2027-08-02 12:11",
+     "title": "THE ECLIPSE",
+     "location": "Old windmill",
+     "notes": "Eleven years. Don't cry into the eyepiece"
+    },
+    {
+     "id": "cal21_place",
+     "start": "2027-08-02 15:00",
+     "title": "Tell the truth, on the square",
+     "location": "Market square",
+     "notes": "Gently. It's their stone"
+    },
+    {
+     "id": "cal21_colette",
+     "start": "2027-08-02 13:00",
+     "title": "Lunch with Colette",
+     "notes": "Wear the hat"
+    },
+    {
+     "id": "cal21_perrine",
+     "start": "2027-08-10 10:00",
+     "title": "Give Perrine the keys to the windmill",
+     "location": "Old windmill",
+     "notes": "She doesn't know"
+    }
+   ],
+   "notes": [
+    {
+     "id": "n21_croissant",
+     "title": "To tell the children",
+     "createdAt": "2027-07-28 21:00",
+     "modifiedAt": "2027-08-01 20:30",
+     "body": "During the eclipse, look at the ground too!\nSunlight slips between the leaves. Each little gap draws the Sun. Usually, that makes circles.\nAt eleven, they'll be crescents. Everywhere. Under every tree.\nAfter 12:11, everything goes round again."
+    },
+    {
+     "id": "n21_pierre",
+     "title": "The stone",
+     "createdAt": "2027-07-16 22:00",
+     "modifiedAt": "2027-07-31 23:00",
+     "body": "Too much iron, not enough sky.\nF. had the town buy it in 2019. Did he know?\nGive him a chance to say it himself."
+    },
+    {
+     "id": "n21_perrine",
+     "title": "Perrine",
+     "createdAt": "2027-06-01 10:00",
+     "modifiedAt": "2027-07-29 22:40",
+     "body": "She runs up all 42 steps.\nThe windmill's for her. Tell her on the 10th."
+    }
+   ],
+   "mails": [
+    {
+     "id": "ml21_labo",
+     "folder": "inbox",
+     "fromName": "Géovar Laboratory",
+     "fromAddress": "analyses@geovar.fr",
+     "to": "marceau@moulin-des-etoiles.fr",
+     "at": "2027-07-30 16:00",
+     "subject": "Your sample",
+     "body": "Dear Sir,\n\nThis is not a meteorite. It is slag: foundry waste, about a hundred years old.\n\nEstimated value: 4 euros."
+    },
+    {
+     "id": "ml21_vente",
+     "folder": "inbox",
+     "fromName": "Town archives",
+     "fromAddress": "archives@collioure.example",
+     "to": "marceau@moulin-des-etoiles.fr",
+     "at": "2027-07-29 11:00",
+     "subject": "Purchase of the stone, 2019",
+     "body": "Seller: Bonafos & Sons.\nExpert: F. Bonafos.\nBuyer: the town, on the advice of F. Bonafos."
+    },
+    {
+     "id": "ml21_nadia",
+     "folder": "inbox",
+     "fromName": "Nadia Ferrol",
+     "fromAddress": "nadia.ferrol@observatoire.example",
+     "to": "marceau@moulin-des-etoiles.fr",
+     "at": "2027-08-01 23:30",
+     "subject": "For tomorrow",
+     "body": "I'll mention your name on air. Once. Don't get used to it."
+    },
+    {
+     "id": "ml21_out",
+     "folder": "sent",
+     "fromName": "Marceau Vidalenc",
+     "fromAddress": "marceau@moulin-des-etoiles.fr",
+     "to": "nadia.ferrol@observatoire.example",
+     "at": "2027-08-01 23:45",
+     "subject": "Re: For tomorrow",
+     "body": "Say Perrine's instead."
+    }
+   ],
+   "browser": [
+    {
+     "id": "b21_01",
+     "at": "2027-07-15 22:00",
+     "kind": "search",
+     "text": "how to spot a real meteorite"
+    },
+    {
+     "id": "b21_02",
+     "at": "2027-07-15 22:10",
+     "kind": "search",
+     "text": "shiny black foundry slag"
+    },
+    {
+     "id": "b21_03",
+     "at": "2027-07-30 17:00",
+     "kind": "search",
+     "text": "how to break bad news to a village"
+    },
+    {
+     "id": "b21_04",
+     "at": "2027-08-01 22:00",
+     "kind": "search",
+     "text": "weather collioure monday 11:00"
+    },
+    {
+     "id": "b21_05",
+     "at": "2027-07-02 17:00",
+     "kind": "search",
+     "text": "does the moon have a salary"
+    }
+   ],
+   "liveEvents": [
+    {
+     "id": "lv21_1",
+     "afterSeconds": 40,
+     "kind": "message",
+     "app": "messages",
+     "title": "Colette",
+     "body": "I'm at the hospital. They cut his beard off. He's going to be furious.",
+     "level": "normal",
+     "conversation": "c21_colette",
+     "message": {
+      "id": "m_lv21_1",
+      "from": "soeur21",
+      "at": "2027-08-03 09:00",
+      "text": "I'm at the hospital. They cut his beard off. He's going to be furious."
+     },
+     "opens": "message:m_lv21_1"
+    },
+    {
+     "id": "lv21_2",
+     "afterSeconds": 115,
+     "kind": "call",
+     "app": "phone",
+     "title": "Missed call",
+     "body": "Firmin Bonafos",
+     "level": "normal",
+     "call": {
+      "id": "k_lv21_2",
+      "contact": "firmin21",
+      "direction": "missed",
+      "at": "2027-08-03 09:01",
+      "durationSeconds": 0
+     },
+     "opens": "call:k_lv21_2",
+     "lastsSeconds": 7
+    },
+    {
+     "id": "lv21_3",
+     "afterSeconds": 190,
+     "kind": "typing",
+     "app": "messages",
+     "title": "Jordi Puig",
+     "body": "",
+     "level": "normal",
+     "conversation": "c21_jordi",
+     "from": "jordi21",
+     "lastsSeconds": 8
+    },
+    {
+     "id": "lv21_4",
+     "afterSeconds": 265,
+     "kind": "message",
+     "app": "messages",
+     "title": "Nadia Ferrol",
+     "body": "I said your name three times on air. They told me off for crying. I said it was the Sun.",
+     "level": "normal",
+     "conversation": "c21_nadia",
+     "message": {
+      "id": "m_lv21_4",
+      "from": "nadia21",
+      "at": "2027-08-03 09:04",
+      "text": "I said your name three times on air. They told me off for crying. I said it was the Sun."
+     },
+     "opens": "message:m_lv21_4"
+    },
+    {
+     "id": "lv21_5",
+     "afterSeconds": 375,
+     "kind": "message",
+     "app": "messages",
+     "title": "Town Hall",
+     "body": "Mr. Bonafos wants the Stone Festival to go ahead at 15:00. He says Marceau would have wanted it.",
+     "level": "urgent",
+     "conversation": "c21_mairie",
+     "message": {
+      "id": "m_lv21_5",
+      "from": "mairie21",
+      "at": "2027-08-03 09:06",
+      "text": "Mr. Bonafos wants the Stone Festival to go ahead at 15:00. He says Marceau would have wanted it."
+     },
+     "opens": "message:m_lv21_5"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "s_perrine",
+   "contact": "perrine21",
+   "role": "Marceau's student",
+   "age": 26,
+   "address": "Port-Vendres",
+   "statement": "\"I was in the school playground, with twenty-three kids. Have you ever tried walking away from twenty-three kids?\"",
+   "verdict": "Perrine Salles wanted the big telescope. It was already hers. She was showing the crescents to the children.",
+   "alibi": "Crescents on twenty-three T-shirts, and her in the middle.",
+   "alibiEvidence": "e21_perrine",
+   "trap": "\"One day it'll be mine. You'll be too old.\""
+  },
+  {
+   "id": "s_jordi",
+   "contact": "jordi21",
+   "role": "Hotel owner",
+   "age": 54,
+   "address": "Collioure",
+   "statement": "\"I complain, it's who I am. I had two hundred people on the terrace. I looked at the ground, like he says to. It was beautiful, there.\"",
+   "verdict": "Jordi Puig yells about a two-watt bulb. At 11:00, he was photographing tablecloths.",
+   "alibi": "Crescents on the tablecloths, him in the carafe.",
+   "alibiEvidence": "e21_jordi",
+   "trap": "\"I'll get you down from there one way or another.\""
+  },
+  {
+   "id": "s_nadia",
+   "contact": "nadia21",
+   "role": "Rival astronomer",
+   "age": 62,
+   "address": "Toulouse",
+   "statement": "\"I was on television. Live. With my jacket inside out. Two million witnesses, alas.\"",
+   "verdict": "Nadia Ferrol has been fighting with Marceau since 1994. She was in Toulouse, in front of two million people.",
+   "alibi": "A TV set, at 10:57.",
+   "alibiEvidence": "e21_nadia",
+   "trap": "\"It'll be me. Whatever it takes.\""
+  },
+  {
+   "id": "s_firmin",
+   "contact": "firmin21",
+   "role": "Museum director",
+   "age": 57,
+   "address": "Collioure",
+   "statement": "\"I watched the eclipse under the plane trees at the market, like the whole village. I have a photo from eleven o'clock. I didn't move all morning.\"",
+   "verdict": "Firmin Bonafos had sold a piece of foundry waste to his own town. Marceau was about to say so. His photo was taken afterward, once the shadows had gone round again."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e21_heure",
+   "title": "11:02",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "message:m21_choc"
+   ],
+   "meaning": "The alarm logs the impact at 11:02. The 12:41 message was written by someone else."
+  },
+  {
+   "id": "e21_croissant",
+   "title": "Crescents under the trees",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "note:n21_croissant"
+   ],
+   "meaning": "During the eclipse, every spot of light under the leaves is a crescent. Before and after, they're circles."
+  },
+  {
+   "id": "e21_ronds",
+   "title": "Circles at eleven o'clock",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "photoInfo:p21_platane"
+   ],
+   "meaning": "Round spots on his shirt. This photo wasn't taken during the eclipse."
+  },
+  {
+   "id": "e21_labo",
+   "title": "Four euros",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "mail:ml21_labo"
+   ],
+   "meaning": "The Sky Stone is foundry waste. The town paid €80,000 for it."
+  },
+  {
+   "id": "e21_lunettes",
+   "title": "Gold glasses",
+   "importance": "key",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "photoInfo:p21_auto118"
+   ],
+   "meaning": "At 10:57, someone's at the windmill with the museum's glasses. And a white sleeve."
+  },
+  {
+   "id": "e21_vente",
+   "title": "Seller, expert and adviser",
+   "importance": "supporting",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "mail:ml21_vente",
+    "note:n21_pierre"
+   ],
+   "meaning": "The same person, three times.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_vieille",
+   "title": "No \"old girl\"",
+   "importance": "supporting",
+   "suspects": [
+    "s_firmin"
+   ],
+   "refs": [
+    "message:m21_faux",
+    "message:m21_pasLui",
+    "track:t21_me"
+   ],
+   "meaning": "Whoever wrote to Colette didn't know Marceau. And his phone was already at the museum.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_perrine",
+   "title": "Twenty-three T-shirts",
+   "importance": "supporting",
+   "suspects": [
+    "s_perrine"
+   ],
+   "refs": [
+    "photo:p21_ecole",
+    "photoInfo:p21_ecole",
+    "message:m21_ecole"
+   ],
+   "meaning": "Crescents everywhere: it really was during the eclipse.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_jordi",
+   "title": "The harbor tablecloths",
+   "importance": "supporting",
+   "suspects": [
+    "s_jordi"
+   ],
+   "refs": [
+    "photo:p21_terrasse",
+    "photoInfo:p21_terrasse",
+    "message:m21_terrasse"
+   ],
+   "meaning": "Crescents, and his reflection.",
+   "anyOf": true
+  },
+  {
+   "id": "e21_nadia",
+   "title": "Live from Toulouse",
+   "importance": "supporting",
+   "suspects": [
+    "s_nadia"
+   ],
+   "refs": [
+    "photo:p21_tele",
+    "photoInfo:p21_tele",
+    "message:m21_tele"
+   ],
+   "meaning": "Two million witnesses.",
+   "anyOf": true
+  },
+  {
+   "id": "f21_perrine",
+   "title": "\"It'll be mine\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_perrine"
+   ],
+   "refs": [
+    "message:m21_telescope"
+   ],
+   "meaning": "A joke. And he'd already decided it."
+  },
+  {
+   "id": "f21_jordi",
+   "title": "\"Get you down from there\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_jordi"
+   ],
+   "refs": [
+    "message:m21_eteindre"
+   ],
+   "meaning": "A two-watt bulb."
+  },
+  {
+   "id": "f21_nadia",
+   "title": "\"Whatever it takes\"",
+   "importance": "falseLead",
+   "suspects": [
+    "s_nadia"
+   ],
+   "refs": [
+    "message:m21_place"
+   ],
+   "meaning": "He gave her the spot within a minute."
+  }
+ ],
+ "hints": [
+  {
+   "id": "h1",
+   "text": "Marceau wanted the children to look at the ground. Read his note.",
+   "scoreCost": 0
+  },
+  {
+   "id": "h2",
+   "text": "At eleven o'clock, there were crescents of light under every tree. Analyze every eleven o'clock photo.",
+   "scoreCost": 5
+  },
+  {
+   "id": "h3",
+   "text": "One photo shows round spots. It was taken after the eclipse. And the laboratory's answer is in Marceau's emails.",
+   "scoreCost": 10,
+   "unlockAtRemainingSeconds": 240
+  }
+ ],
+ "minimalPath": [
+  "e21_heure",
+  "e21_croissant",
+  "e21_ronds",
+  "e21_labo",
+  "e21_lunettes"
+ ],
+ "solution": {
+  "culprit": "s_firmin",
+  "headline": "Firmin Bonafos was at the windmill.",
+  "summary": "He'd sold his village a fake meteorite. He gave himself an eleven o'clock photo. The shadows told the real time.",
+  "reveal": [
+   {
+    "at": "2027-07-30 16:00",
+    "text": "The laboratory replies: it isn't a meteorite",
+    "evidence": "e21_labo"
+   },
+   {
+    "at": "2027-08-02 10:57",
+    "text": "The telescope photographs a pair of gold glasses",
+    "evidence": "e21_lunettes"
+   },
+   {
+    "at": "2027-08-02 11:02",
+    "text": "Marceau falls, at the darkest point of the eclipse",
+    "evidence": "e21_heure"
+   },
+   {
+    "at": "2027-08-02 12:41",
+    "text": "He writes to Colette on Marceau's phone",
+    "evidence": "e21_vieille"
+   },
+   {
+    "at": "2027-08-02 13:05",
+    "text": "He takes his photo under the plane trees. The shadows are round",
+    "evidence": "e21_ronds"
+   }
+  ],
+  "story": [
+   "In 2019, Firmin's company had debts, and a big black rock in the yard. He called it the \"Sky Stone.\" The village fell in love with it.",
+   "Marceau gave him three days to say it himself. Firmin called three times. Nobody picked up: Marceau was making pinhole cards for the children.",
+   "On Monday, he climbed up to the windmill. All he wanted was the letter. Marceau held on to it. It was nearly dark. The stairs are steep.",
+   "Firmin took the phone with him. At the museum, he wrote to the first person on the list. Then he posed under the plane trees, in the right place, at the wrong time.",
+   "The stone is still in the museum. It has a new label: \"It didn't come from the sky. But it made us look up.\""
+  ]
+ },
+ "confrontations": [
+  {
+   "suspect": "s_perrine",
+   "opening": {
+    "gesture": "She has chalk on her knees.",
+    "text": "He told me: \"Go with the little ones, I've got the Sun.\" I should have gone up. I always go up."
+   },
+   "statements": [
+    {
+     "id": "s_perrine_1",
+     "statement": {
+      "gesture": "She wipes her knees.",
+      "text": "His telescope? I don't care about it. I've got a little one at home."
+     },
+     "pieces": [
+      "message:m21_telescope",
+      "note:n21_perrine",
+      "calendar:cal21_perrine"
+     ],
+     "reaction": {
+      "gesture": "She stops wiping.",
+      "text": "August 10... The keys? He was going to give me the keys? I only said it to make him grumble. He was so good at grumbling."
+     },
+     "otherwise": {
+      "gesture": "She shrugs.",
+      "text": "A little one, it's fine."
+     },
+     "unchallenged": {
+      "gesture": "She looks at the ceiling as if it were a sky.",
+      "text": "Forty-two steps. I count them in my sleep."
+     }
+    },
+    {
+     "id": "s_perrine_2",
+     "statement": {
+      "gesture": "She talks at top speed.",
+      "text": "At eleven, I can't remember where I was. Everywhere. There was screaming."
+     },
+     "pieces": [
+      "photo:p21_ecole",
+      "photoInfo:p21_ecole",
+      "message:m21_ecole"
+     ],
+     "reaction": {
+      "gesture": "She suddenly smiles.",
+      "text": "Oh, this photo! Crescents on their tummies. Hugo wanted to keep his. He put his hand over it so it wouldn't leave."
+     },
+     "otherwise": {
+      "gesture": "She waves her hands.",
+      "text": "Everywhere, I'm telling you!"
+     },
+     "unchallenged": {
+      "gesture": "She catches her breath.",
+      "text": "Twenty-three. I counted them again. Twenty-three."
+     }
+    },
+    {
+     "id": "s_perrine_3",
+     "statement": {
+      "gesture": "She hesitates.",
+      "text": "Nobody went up to the windmill. We'd have seen them, right?"
+     },
+     "pieces": [
+      "note:n21_croissant",
+      "photo:p21_platane",
+      "photoInfo:p21_platane",
+      "photo:p21_auto118",
+      "photoInfo:p21_auto118",
+      "photo:p21_1999",
+      "photoInfo:p21_1999"
+     ],
+     "reaction": {
+      "gesture": "She puts a finger on the picture.",
+      "text": "We weren't looking at the windmill, we were looking at the Sun! But the leaves... Wait. Circles, at eleven? That's impossible. Ask any fourth grader."
+     },
+     "otherwise": {
+      "gesture": "She frowns.",
+      "text": "We'd have seen them."
+     },
+     "unchallenged": {
+      "gesture": "She draws a crescent with her finger.",
+      "text": "He used to say the ground is a sky for people in a hurry."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She jumps up.",
+    "text": "A lawyer? For me? OK. But after the hospital."
+   },
+   "closing": {
+    "gesture": "She puts a pinhole card on the table.",
+    "text": "Look through it. You see better."
+   },
+   "afterwards": {
+    "full": "Perrine Salles told everything. On August 10, she climbed the steps with the keys. Walking, for once.",
+    "partial": "Perrine Salles talked about the children. At the mention of the keys, she started crying.",
+    "silent": "Perrine Salles said nothing. She counted something under her breath. Forty-two."
+   }
+  },
+  {
+   "suspect": "s_jordi",
+   "opening": {
+    "gesture": "He mops his forehead with a hotel towel.",
+    "text": "Go ahead, I'm the villain. In this village it's always the hotel owner."
+   },
+   "statements": [
+    {
+     "id": "s_jordi_1",
+     "statement": {
+      "gesture": "He folds the towel.",
+      "text": "Old Vidalenc? I've never raised my voice at him."
+     },
+     "pieces": [
+      "message:m21_eteindre"
+     ],
+     "reaction": {
+      "gesture": "He unfolds it.",
+      "text": "\"Get you down from there,\" yes. It's a figure of speech! I say it to the seagulls too. Two watts. I looked like a fool."
+     },
+     "otherwise": {
+      "gesture": "He blows his nose in it.",
+      "text": "Not a word."
+     },
+     "unchallenged": {
+      "gesture": "He looks out the window.",
+      "text": "It's awfully dark up there tonight."
+     }
+    },
+    {
+     "id": "s_jordi_2",
+     "statement": {
+      "gesture": "He rolls his eyes.",
+      "text": "The eclipse? I didn't see a thing, I was working."
+     },
+     "pieces": [
+      "photo:p21_terrasse",
+      "photoInfo:p21_terrasse",
+      "message:m21_terrasse"
+     ],
+     "reaction": {
+      "gesture": "He blushes a little.",
+      "text": "All right, I put down the tray. Little moons all over my tablecloths. A guest cried into his coffee. I took a photo for Vidalenc. I'd never done anything nice by phone before."
+     },
+     "otherwise": {
+      "gesture": "He repeats himself.",
+      "text": "I was working."
+     },
+     "unchallenged": {
+      "gesture": "He sits up.",
+      "text": "Two hundred people, zero orders."
+     }
+    },
+    {
+     "id": "s_jordi_3",
+     "statement": {
+      "gesture": "He slaps the table.",
+      "text": "The Sky Stone is half my business. Nobody touches it."
+     },
+     "pieces": [
+      "photo:p21_affiche",
+      "photoInfo:p21_affiche",
+      "message:m21_annonce",
+      "mail:ml21_labo",
+      "photo:p21_pierre",
+      "photoInfo:p21_pierre"
+     ],
+     "reaction": {
+      "gesture": "His hand stays flat.",
+      "text": "Four euros? I have Sky Stone soaps. Four thousand of them! And he'd known since... He was going to tell us on the square. Someone didn't want that. Not me. I'm just finding out."
+     },
+     "otherwise": {
+      "gesture": "He slaps it again, more softly.",
+      "text": "Nobody touches it."
+     },
+     "unchallenged": {
+      "gesture": "He takes out a small black soap.",
+      "text": "Here. It smells of lavender."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He throws the towel over his shoulder.",
+    "text": "My lawyer's a guest of mine. He never pays. We'll see."
+   },
+   "closing": {
+    "gesture": "He doesn't leave right away.",
+    "text": "He can have a room at the hotel if he likes. View of the windmill. On the house. Don't tell anyone."
+   },
+   "afterwards": {
+    "full": "Jordi Puig told everything. He gave the windmill a three-watt bulb.",
+    "partial": "Jordi Puig talked about his tablecloths. As for the stone, he said: \"What about my soaps?\"",
+    "silent": "Jordi Puig said nothing. He left the towel. It's very neatly ironed."
+   }
+  },
+  {
+   "suspect": "s_nadia",
+   "opening": {
+    "gesture": "She checks that her jacket's the right way out.",
+    "text": "I took the first train. Don't tell him I took the first train."
+   },
+   "statements": [
+    {
+     "id": "s_nadia_1",
+     "statement": {
+      "gesture": "She clutches her purse.",
+      "text": "Marceau and I don't speak. Not since 1994."
+     },
+     "pieces": [
+      "message:m21_place",
+      "mail:ml21_nadia"
+     ],
+     "reaction": {
+      "gesture": "She opens the purse and takes out a tissue.",
+      "text": "We write to each other every day. To argue. He handed me the TV job in one sentence. I resent him terribly for being so nice."
+     },
+     "otherwise": {
+      "gesture": "She closes the purse.",
+      "text": "1994."
+     },
+     "unchallenged": {
+      "gesture": "She checks the time.",
+      "text": "It was about a comet."
+     }
+    },
+    {
+     "id": "s_nadia_2",
+     "statement": {
+      "gesture": "She smooths her collar.",
+      "text": "At eleven I was driving to Collioure. To surprise him."
+     },
+     "pieces": [
+      "photo:p21_tele",
+      "photoInfo:p21_tele",
+      "message:m21_tele"
+     ],
+     "reaction": {
+      "gesture": "She turns the collar over.",
+      "text": "No. I was in Toulouse, on air, with the label showing. I'd rather have been driving. I should have been. So I said I was."
+     },
+     "otherwise": {
+      "gesture": "She nods.",
+      "text": "To surprise him."
+     },
+     "unchallenged": {
+      "gesture": "She touches the label.",
+      "text": "Two million people know my size."
+     }
+    },
+    {
+     "id": "s_nadia_3",
+     "statement": {
+      "gesture": "She looks tired.",
+      "text": "The time on a photo proves nothing. You can write whatever you like."
+     },
+     "pieces": [
+      "note:n21_croissant",
+      "photo:p21_platane",
+      "photoInfo:p21_platane",
+      "photo:p21_horaires",
+      "photoInfo:p21_horaires"
+     ],
+     "reaction": {
+      "gesture": "She puts on her glasses.",
+      "text": "Not the time, no. But the shadows, yes! Eighty percent, so a nice thin crescent. These are full disks. This photo is from after 12:11. I'll sign to that, if you like."
+     },
+     "otherwise": {
+      "gesture": "She puts her glasses away.",
+      "text": "Whatever you like."
+     },
+     "unchallenged": {
+      "gesture": "She closes her eyes.",
+      "text": "I'd have liked to see it with him."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "She stands up, very straight.",
+    "text": "A lawyer, if you insist. Not an astrologer."
+   },
+   "closing": {
+    "gesture": "She puts the jacket back on inside out.",
+    "text": "It'll make him laugh."
+   },
+   "afterwards": {
+    "full": "Nadia Ferrol told everything. She stayed in Collioure for three weeks. They're still arguing, on a bench.",
+    "partial": "Nadia Ferrol talked about the TV show. About the train, she asked us to be discreet.",
+    "silent": "Nadia Ferrol said nothing. Her label was showing."
+   }
+  },
+  {
+   "suspect": "s_firmin",
+   "opening": {
+    "gesture": "He's wearing a spotless white shirt.",
+    "text": "Poor Marceau. At his age, those stairs... We'll have his name engraved on the base. In gold."
+   },
+   "statements": [
+    {
+     "id": "s_firmin_1",
+     "statement": {
+      "gesture": "He shows his phone with pleasure.",
+      "text": "Eleven on the dot, under the plane trees. Look how lovely the light is."
+     },
+     "pieces": [
+      "photo:p21_platane",
+      "photoInfo:p21_platane",
+      "message:m21_platane",
+      "note:n21_croissant"
+     ],
+     "reaction": {
+      "gesture": "He zooms in, and his thumb stops.",
+      "text": "Circles, yes, very pretty, circles... Ah. All right. I got the time wrong. It was one o'clock. It's easily done, on a day like that."
+     },
+     "otherwise": {
+      "gesture": "He puts the phone away.",
+      "text": "Magnificent light."
+     },
+     "unchallenged": {
+      "gesture": "He adjusts a cuff.",
+      "text": "I rarely take a good photo."
+     }
+    },
+    {
+     "id": "s_firmin_2",
+     "statement": {
+      "gesture": "He strokes his tie.",
+      "text": "The Sky Stone was authenticated by an expert. The best there is."
+     },
+     "pieces": [
+      "mail:ml21_labo",
+      "mail:ml21_vente",
+      "note:n21_pierre",
+      "message:m21_annonce",
+      "photo:p21_pierre",
+      "photoInfo:p21_pierre"
+     ],
+     "reaction": {
+      "gesture": "He lets go of the tie.",
+      "text": "I'm the expert, yes. It was lying around behind my father's workshop. Children would touch it with their eyes closed. I ended up believing it. Forty thousand people a year believe it. Doesn't that count for something?"
+     },
+     "otherwise": {
+      "gesture": "He tightens the knot.",
+      "text": "The best."
+     },
+     "unchallenged": {
+      "gesture": "He blows on his ring.",
+      "text": "Fell in 1902. It's engraved."
+     }
+    },
+    {
+     "id": "s_firmin_3",
+     "statement": {
+      "gesture": "He shakes his head, looking sad.",
+      "text": "I didn't go up to the windmill. Forty-two steps, with my back."
+     },
+     "pieces": [
+      "photo:p21_auto118",
+      "photoInfo:p21_auto118",
+      "message:m21_choc",
+      "message:m21_faux",
+      "message:m21_porte",
+      "message:m21_visite",
+      "message:m21_pasLui"
+     ],
+     "reaction": {
+      "gesture": "He puts the gold glasses on the table.",
+      "text": "I wanted the letter. Just the letter. He was holding it against his hat. He said to me: \"Wait, look, it's happening.\" He was pointing at the sky. And I pulled."
+     },
+     "otherwise": {
+      "gesture": "He holds his back.",
+      "text": "With my back."
+     },
+     "unchallenged": {
+      "gesture": "He feels for his glasses in his pocket.",
+      "text": "We sell them for three euros at the register."
+     }
+    }
+   ],
+   "lawyer": {
+    "gesture": "He gets up without holding his back.",
+    "text": "My lawyer's also on the town council. Well. He was."
+   },
+   "closing": {
+    "gesture": "A little spot of sunlight dances on his sleeve.",
+    "text": "Did he get to see it, at least? All the way to the end?"
+   },
+   "afterwards": {
+    "full": "After the verdict, Firmin paid the town back, month by month. He returned the letter. It had been folded eight times.",
+    "partial": "After the verdict, he admitted to the photo. He still calls it the \"Sky\" Stone.",
+    "silent": "He said nothing. He looked at his gold glasses for a long time."
+   }
+  }
+ ],
+ "epilogue": {
+  "solved": [
+   {
+    "kind": "message",
+    "from": "Marceau Vidalenc",
+    "text": "I saw three minutes. Three minutes out of eleven years, that's a good average. I don't have a beard anymore. I'm cold."
+   },
+   {
+    "kind": "press",
+    "from": "The Coast Voice",
+    "title": "The Sky Stone came from a foundry",
+    "text": "The museum has doubled its visitors. \"At least now it's true,\" says one of them."
+   },
+   {
+    "kind": "message",
+    "from": "Perrine Salles",
+    "text": "He gave me the keys. At the hospital. In a hat."
+   },
+   {
+    "kind": "message",
+    "from": "Mrs. Py's class",
+    "text": "Hugo kept his hand on his tummy until evening."
+   }
+  ],
+  "solvedSilent": [
+   {
+    "kind": "press",
+    "from": "The Coast Voice",
+    "title": "Given away by the shadow of the leaves",
+    "text": "A perfect photo, two hours off."
+   },
+   {
+    "kind": "message",
+    "from": "Colette Vidalenc",
+    "text": "He wrote to me. \"Old girl.\" I knew it was him."
+   },
+   {
+    "kind": "message",
+    "from": "Jordi Puig",
+    "text": "I've got three thousand nine hundred soaps to sell. I'm crossing out \"Sky\" with a marker."
+   }
+  ],
+  "wrong": [
+   {
+    "kind": "press",
+    "from": "The Coast Voice",
+    "title": "The Stone Festival went ahead",
+    "text": "Everyone clapped. A little girl asked why."
+   },
+   {
+    "kind": "message",
+    "from": "Colette Vidalenc",
+    "text": "Whoever wrote to me at 12:41 is still out there. They didn't even call me \"old girl.\""
+   },
+   {
+    "kind": "message",
+    "from": "Nadia Ferrol",
+    "text": "Look at the shadows. It's physics, not poetry."
+   }
+  ],
+  "timeout": [
+   {
+    "kind": "message",
+    "from": "Town Hall",
+    "text": "The Stone's leaving for an exhibition in Paris tonight. It won't be back for six months."
+   },
+   {
+    "kind": "message",
+    "from": "Perrine Salles",
+    "text": "The telescope's still pointing the wrong way. I didn't dare straighten it."
+   },
+   {
+    "kind": "press",
+    "from": "The Coast Voice",
+    "title": "Eclipse: an accident, they say",
+    "text": "The next one is in 2028."
+   }
+  ],
+  "lacazeSolved": {
+   "seconds": 9,
+   "audio": "end_021_ok",
+   "text": "It's Lacaze. The astronomer's awake. He asked me what I'd seen. I said: circles and crescents. He shook my hand."
+  },
+  "lacazeFailed": {
+   "seconds": 9,
+   "audio": "end_021_ko",
+   "text": "It's Lacaze. That's not it. You looked at the faces. Look at the leaves."
+  }
+ }
+}
