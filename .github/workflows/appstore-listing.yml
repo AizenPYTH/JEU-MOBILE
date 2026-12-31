@@ -71,6 +71,14 @@ jobs:
         run: |
           NUMBER=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[choose build \([0-9.]*\)\].*/\1/p' | head -1)
           python3 scripts/ci/asc_listing.py build 6815301974 "$NUMBER" 40
+      # « [test notes 49.1] »: what to test, on the build in TestFlight.
+      - name: TestFlight notes
+        if: contains(github.event.head_commit.message, '[test notes ')
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          NUMBER=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[test notes \([0-9.]*\)\].*/\1/p' | head -1)
+          python3 scripts/ci/asc_listing.py testflight 6815301974 "$NUMBER" docs/appstore/TESTFLIGHT_NOTES.md
       - name: Manual release
         if: contains(github.event.head_commit.message, '[manual release]')
         run: python3 scripts/ci/asc_listing.py manual 6815301974

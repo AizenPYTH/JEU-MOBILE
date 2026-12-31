@@ -14,6 +14,7 @@ contact detail. Only « submit » sends a version to Apple's review, when the de
   asc_listing.py automatic <app-id>   (the approved version goes on sale by itself)
   asc_listing.py submit <app-id> <build-number>   (this branch's version, with that build and no other, goes to review)
   asc_listing.py withdraw <app-id>   (takes the version back from Apple's review, before its answer)
+  asc_listing.py testflight <app-id> <build-number> <document>   (« what to test » of a build, and who can install it)
   asc_listing.py build <app-id> <build-number> <minutes>   (waits for Apple's processing, then chooses it)
 """
 import hashlib
@@ -351,6 +352,36 @@ def fill(app: str, locale: str, document: str) -> None:
         asc.fail("Refused by Apple: " + ", ".join(problems))
 
 
+def testflight(app: str, number: str, document: str) -> None:
+    """« What to test » of the build, then the state of the internal test: is it processed, is it given to a group."""
+    text = open(document, encoding="utf-8").read()
+    build = None
+    for _ in range(40):
+        found = call("GET", f"v1/builds?filter[app]={app}&filter[version]={number}&limit=1&include=preReleaseVersion")
+        if "error" in found:
+            asc.fail(found["error"])
+        build = (found["data"] or [None])[0]
+        if build and build["attributes"]["processingState"] != "PROCESSING":
+            break
+        time.sleep(60)
+    if not build or build["attributes"]["processingState"] != "VALID":
+        asc.fail(f"Build {number}: {build['attributes']['processingState'] if build else 'not found'}")
+    for locale in ("fr-FR", "en-US"):
+        upsert("what to test", "betaBuildLocalizations", ("build", "builds", build["id"]), locale, {"whatsNew": block_of(text, locale)})
+    detail = call("GET", f"v1/builds/{build['id']}/buildBetaDetail").get("data", {}).get("attributes", {})
+    print("Build", number, build["attributes"]["processingState"], "internal:", detail.get("internalBuildState"), "expires:", build["attributes"].get("expirationDate"))
+    groups = call("GET", f"v1/betaGroups?filter[app]={app}&limit=20")
+    for g in groups.get("data", []):
+        a = g["attributes"]
+        if not a.get("isInternalGroup"):
+            continue
+        testers = len(call("GET", f"v1/betaGroups/{g['id']}/betaTesters?limit=50").get("data", []))
+        print("Internal group: every build by itself:", a.get("hasAccessToAllBuilds"), "testers:", testers)
+        if not a.get("hasAccessToAllBuilds"):
+            given = call("POST", f"v1/betaGroups/{g['id']}/relationships/builds", {"data": [{"type": "builds", "id": build["id"]}]})
+            print("Given to the group:", given.get("error", "ok"))
+
+
 def manual(app: str) -> None:
     """Once approved, the version waits for the developer to release it."""
     version = version_of(app)
@@ -448,4 +479,4 @@ def choose_build(app: str, number: str, minutes: str) -> None:
 
 
 if __name__ == "__main__":
-    {"create": create, "page": page, "build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "withdraw": withdraw, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
+    {"create": create, "testflight": testflight, "page": page, "build": choose_build, "version": set_version, "manual": manual, "automatic": automatic, "submit": submit, "withdraw": withdraw, "status": status, "screenshots": screenshots, "fill": fill}[sys.argv[1]](*sys.argv[2:])
