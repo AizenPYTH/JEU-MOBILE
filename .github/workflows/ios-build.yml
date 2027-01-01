@@ -388,3 +388,4 @@ jobs:
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Update from the App Store version ($GITHUB_SHA) [skip ci]"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci/12-update
           exit $status
+# final series
