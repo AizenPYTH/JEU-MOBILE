@@ -822,7 +822,8 @@ final class MainFlowTests: XCTestCase {
     func testLinkOfAnEvent() throws {
         let link = try XCTUnwrap(URL(string: "conclude://disparus"))
         func open(_ url: URL) {
-            app.open(url)
+            // Through iOS, as the App Store does: `app.open` would start the game again.
+            XCUIDevice.shared.system.open(url)
             let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
             if question.waitForExistence(timeout: 2) { question.buttons.element(boundBy: question.buttons.count - 1).tap() }
         }
@@ -836,6 +837,7 @@ final class MainFlowTests: XCTestCase {
         tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.changeIdentity"))
         open(link)
         wait(element("search.folder"), 10, "les avis de recherche, depuis le profil")
+        snap("L1b-lien-depuis-le-profil")
 
         startCase()
         open(link)
