@@ -43,7 +43,11 @@ def done():
     return o
 def create(i):
     return buf.gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ...on PostActionSuccess{post{id status dueAt channelService text}} ...on MutationError{message}}}',{'i':i})['createPost']
-HOURS={'instagram':(8,19),'youtube':()}   # YouTube: one post per 24 h through Buffer, so each one 24 h 03 after the last. TikTok stopped on 27/12/2026, asked by the developer.
+HOURS={'instagram':(8,19),'tiktok':(19,),'youtube':()}
+# TikTok again since 01/01/2027, asked by the developer: one a day, in the evening. A riddle always goes out before the video that gives its answer.
+ORDER={'tiktok':'07_glacons 05_miroir 03_neige 04_bastien 22_maison 06_raphael 09_carnet 10_kevin 11_rome 12_karim 16_lune 18_violon 20_montreal 13_julie 14_sarah 24_dentiste 15_etage 26_gateau 08_maman'.split()}
+def plan(s): return [v for i in ORDER[s] for v in PLAN if v['id']==i] if s in ORDER else PLAN
+# YouTube: one post per 24 h through Buffer, so each one 24 h 03 after the last.
 def slots(first,n,hours=(8,19)):
     """Paris time."""
     d=first.astimezone(P).date(); o=[]
@@ -63,7 +67,7 @@ def queue(per=10):
     now=D.datetime.now(P); O=done()
     for s in HOURS:
         mine={k.split('/')[0]:x for k,x in O.items() if k.endswith('/'+s)}; last=max([d for _,d in mine.values()] or [now])
-        todo=[v for v in PLAN if v['id'] not in mine and s not in v.get('sauf',[])][:max(0,per-sum(st=='scheduled' for st,_ in mine.values()))]
+        todo=[v for v in plan(s) if v['id'] not in mine and s not in v.get('sauf',[])][:max(0,per-sum(st=='scheduled' for st,_ in mine.values()))]
         miss=[v for v in todo if name(v) not in ideas()]
         if miss: raise SystemExit(f"{[name(v) for v in miss]} n'est pas dans Buffer")
         for v,due in zip(todo,when(s,now,last if mine else None,len(todo))):
