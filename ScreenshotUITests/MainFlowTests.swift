@@ -189,6 +189,15 @@ final class MainFlowTests: XCTestCase {
         let deadline = Date().addingTimeInterval(6)
         while !tile.isHittable, Date() < deadline { usleep(300_000) }
         tile.tap()
+        // A notification that slides under the finger takes the touch, as on any phone: once more.
+        // Still on the home screen without one, the touch was lost: that is a defect, and the caller fails.
+        if element("app.title").waitForExistence(timeout: 4) { return }
+        let urgent = app.buttons["banner.open"].exists
+        guard urgent || !tile.exists || element("phone.banner").exists else { return }
+        snap("retry-notification-\(id)")
+        for _ in 0..<10 where !urgent && element("phone.banner").exists { sleep(1) }
+        goHome()
+        wait(tile, 5, "app tile \(id)").tap()
     }
 
     /// Opens an app from the home screen and checks it announces itself in its header.
