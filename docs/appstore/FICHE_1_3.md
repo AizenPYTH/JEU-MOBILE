@@ -57,6 +57,7 @@ ALSO
 • 60 more daily cases
 • Ranks, 24 distinctions, three objectives a week and all your statistics
 • A clearer Bureau, and reminders you choose one by one
+• On iOS 17, photos and messages now scroll as they should
 
 Your past cases, your streaks and your story are kept.
 ```

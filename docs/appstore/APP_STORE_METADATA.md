@@ -81,6 +81,7 @@ ET AUSSI
 • 60 affaires du jour de plus
 • Des rangs, 24 distinctions, trois objectifs par semaine et toutes vos statistiques
 • Un Bureau plus clair, et des rappels que vous choisissez un par un
+• Sur iOS 17, les photos et les messages défilent enfin comme il faut
 
 Vos affaires passées, vos séries et votre histoire sont gardées.
 ```
