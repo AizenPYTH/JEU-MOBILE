@@ -1,0 +1,14 @@
+objc[20153]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108c00310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108cc4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testCases007To011OpenTheirOwnPhone]' passed (529.065 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testChallengeLevelsAndReplay]' passed (297.571 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testConfrontation]' passed (222.679 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testGlobalSearchAcrossApps]' passed (79.198 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testLivingPhone]' passed (243.670 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPicturesOfTheFirstCase]' passed (145.776 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testReviewAfterTheFirstCaseSolved]' passed (143.091 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testStoryWithACaseAlreadySolved]' passed (103.602 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testVoiceMessageAndRelative]' passed (118.955 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1883.608 (1883.625) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1883.608 (1883.627) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1883.608 (1883.629) seconds
+commit bfa9b7eb65ca793ead2155f0f3f1ca50449564e1
