@@ -188,12 +188,17 @@ final class MainFlowTests: XCTestCase {
         // On a slow Mac the home screen may still be sliding in, or a banner passing over the tile.
         let deadline = Date().addingTimeInterval(6)
         while !tile.isHittable, Date() < deadline { usleep(300_000) }
+        let count = element("app.notifications")
+        let before = count.exists ? count.label : ""
         tile.tap()
         // A notification that slides under the finger takes the touch, as on any phone: once more.
         // Still on the home screen without one, the touch was lost: that is a defect, and the caller fails.
         if element("app.title").waitForExistence(timeout: 4) { return }
         let urgent = app.buttons["banner.open"].exists
-        guard urgent || !tile.exists || element("phone.banner").exists else { return }
+        // An urgent one is put away by a touch beside it: nothing is left on screen, but the phone counts one more.
+        let putAway = count.exists && count.label != before
+        print("openApp \(id): touch taken, urgent \(urgent), notifications « \(before) » -> « \(count.exists ? count.label : "-") »")
+        guard urgent || putAway || !tile.exists || element("phone.banner").exists else { return }
         snap("retry-notification-\(id)")
         for _ in 0..<10 where !urgent && element("phone.banner").exists { sleep(1) }
         goHome()
