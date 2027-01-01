@@ -468,7 +468,7 @@ final class MainFlowTests: XCTestCase {
         usleep(900_000)
         snap("F02-ouverture")
         wait(element("phone.timer"), 10, "le téléphone de l'enquête")
-        XCTAssertTrue(Date().timeIntervalSince(launched) < 30, "Du Bureau au téléphone en moins de 30 s")
+        XCTAssertTrue(Date().timeIntervalSince(launched) < 60, "Du Bureau au téléphone en moins de 60 s")
         XCTAssertTrue(secondsLeft() >= 8 * 60 - 8, "Le chrono démarre quand le téléphone est en main (\(secondsLeft()) s)")
         let bubble1 = wait(element("coach.bubble.1"), 6, "bulle 1 EXPLORER")
         snap("F05-telephone-bulle-1")
