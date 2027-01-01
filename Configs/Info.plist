@@ -10,5 +10,19 @@
 		<key>UIImageRespectsSafeAreaInsets</key>
 		<false/>
 	</dict>
+	<!-- « conclude://disparus »: an event of the App Store opens the game at the right place (GameLink). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.aizenpyth.screenshot</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>conclude</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

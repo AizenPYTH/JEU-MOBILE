@@ -568,7 +568,7 @@ final class MainFlowTests: XCTestCase {
         bureau()
 
         // The profile now shows the service number and the rank.
-        tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.view"))
+        tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.changeIdentity"))
         sleep(1)
         snap("F17-profil")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'BEN-04821'")).firstMatch.exists,
@@ -816,6 +816,33 @@ final class MainFlowTests: XCTestCase {
     }
 
     // MARK: - Avis de recherche
+
+    /// « Ouvrir » on an event of the App Store: the « Disparus » desk, from a closed game, from a page of the
+    /// Bureau, and never over an investigation.
+    func testLinkOfAnEvent() throws {
+        let link = try XCTUnwrap(URL(string: "conclude://disparus"))
+        func open(_ url: URL) {
+            app.open(url)
+            let question = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+            if question.waitForExistence(timeout: 2) { question.buttons.element(boundBy: question.buttons.count - 1).tap() }
+        }
+        app.launch()
+        bureau(20, "Bureau")
+        app.terminate()
+        open(link)
+        wait(element("search.folder"), 20, "les avis de recherche, depuis le jeu fermé")
+        snap("L1-lien-jeu-ferme")
+
+        tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.changeIdentity"))
+        open(link)
+        wait(element("search.folder"), 10, "les avis de recherche, depuis le profil")
+
+        startCase()
+        open(link)
+        sleep(2)
+        XCTAssertTrue(element("phone.timer").exists, "Une enquête en cours n'est pas quittée")
+        snap("L2-lien-en-enquete")
+    }
 
     /// « Disparus »: a first search with two traces and the right place (three stars), then the next one lost
     /// on purpose: both endings, the stars, the levels and the statistics.
@@ -1453,7 +1480,7 @@ final class MainFlowTests: XCTestCase {
     func testSettingsRelaxedTime() {
         app.launch()
         bureau(20, "Bureau")
-        tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.view"))
+        tap(element("tab.investigator"), "Enquêteur", expecting: element("profile.changeIdentity"))
         let settings = element("menu.settings")
         scrollTo(settings)
         tap(settings, "Paramètres", expecting: element("settings.relaxedTime"))

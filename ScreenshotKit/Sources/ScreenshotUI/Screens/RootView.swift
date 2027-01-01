@@ -27,6 +27,14 @@ public struct RootView: View {
         }
         .preferredColorScheme(.dark)
         .onAppear { UITestHooks.shrinkWindow() }
+        // An event of the App Store: the same way in as a touched reminder.
+        .onOpenURL { url in
+            guard let link = GameLink(url) else { return }
+            ReminderInbox.shared.caseID = switch link {
+            case .search: Reminders.searchID
+            case .daily: Reminders.dailyID
+            }
+        }
     }
 
     /// « Réessayer » on the loading error card: the launch work runs again (saves are untouched).
@@ -585,11 +593,16 @@ struct GameRoot: View {
 
     // MARK: Reminders
 
-    /// A touched reminder opens the file it speaks of, from the Bureau only: never over an investigation.
+    /// A touched reminder (or a link) opens what it speaks of, from the Bureau and its pages: never over an
+    /// investigation, a report or the story.
     private func openReminder() {
         guard let caseID = ReminderInbox.shared.caseID else { return }
         ReminderInbox.shared.caseID = nil
-        guard case .home = stage else { return }
+        switch stage {
+        case .home: break
+        case .cases, .archive, .profile, .settings, .intro, .alibiIntro: goHome()
+        default: return
+        }
         if caseID == Reminders.dailyID {
             refreshDaily()
             deskMode = .daily
