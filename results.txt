@@ -1,0 +1,14 @@
+objc[22677]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108dcc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108a60398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testAlibiModeFirstCheck]' passed (107.673 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testCareerAndSettings]' passed (108.948 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testCases017To020OpenTheirOwnPhone]' passed (379.442 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testCases021To024OpenTheirOwnPhone]' passed (356.506 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testInteractiveMap]' passed (67.285 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testPlaceReminder]' passed (82.442 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testScrollStartsOnItems]' passed (82.444 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testThanksAfterTheLastInvestigation]' passed (109.834 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTimeUpWrongConclusionThenRetry]' passed (288.382 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1582.956 (1582.973) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1582.956 (1582.976) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1582.956 (1582.979) seconds
+commit bfa9b7eb65ca793ead2155f0f3f1ca50449564e1
