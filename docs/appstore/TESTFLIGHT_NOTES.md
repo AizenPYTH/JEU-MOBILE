@@ -35,3 +35,5 @@ Try first:
 
 Above all, look for a cut-off text, a button hidden at the bottom, a page that does not scroll. A screenshot is enough: TestFlight can send it.
 ```
+
+Le 1er janvier 2027, la 2.0.1 (52.1) prend la place de la 2.0.0 dans la file, à la demande du porteur de projet.
