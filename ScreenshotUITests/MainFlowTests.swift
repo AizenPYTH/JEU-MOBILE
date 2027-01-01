@@ -15,6 +15,8 @@ final class MainFlowTests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = baseArguments + ["-UITestFirstLaunch", "skip"]
+        // As in AppStoreScreensTests: the system's log stops Apple's test library on iOS 17.
+        if #unavailable(iOS 18.0) { app.launchEnvironment["OS_ACTIVITY_MODE"] = "disable" }
     }
 
     private let baseArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-UITestReset", "YES"]

@@ -11,8 +11,8 @@ import CaseEngine
 ///
 /// The 0.5 s long press stays as a shortcut that files at once. It is simultaneous with the
 /// element's own gestures, so a Button or a row keeps its tap and a ScrollView keeps scrolling (the
-/// press fails beyond 12 pt of movement). On iOS 18+ it is a UIKit recognizer (`PressRecognizer`):
-/// SwiftUI's LongPressGesture there blocks a scroll that starts on the element.
+/// press fails beyond 12 pt of movement). It is a UIKit recognizer (`PressRecognizer`, `PressMarker`):
+/// SwiftUI's LongPressGesture blocks a scroll that starts on the element.
 ///
 /// Elements whose tap already does something (a row that opens a screen, a grid photo) pass
 /// `selectOnTap: false`: they keep their tap and are filed by long press, or from the screen they
@@ -25,9 +25,7 @@ struct Pinnable: ViewModifier {
     var selectOnTap = true
     /// Whether a tall element may be a whole screen (a note, a mail). A long message never is.
     var canBeScreen = true
-    @GestureState(resetTransaction: Transaction(animation: .easeOut(duration: 0.15))) private var legacyPressing = false
-    @State private var touching = false
-    private var pressing: Bool { legacyPressing || touching }
+    @State private var pressing = false
     /// The element's frame in the window: the badge layer of the phone draws the badge under it.
     @State private var frame: CGRect = .zero
     @Environment(EvidenceBadgeAnchor.self) private var anchor: EvidenceBadgeAnchor?
@@ -97,7 +95,7 @@ struct Pinnable: ViewModifier {
                 if session.selected == ref { session.clearSelection() }
             }
             .modifier(TapToSelect(enabled: selectOnTap) { session.select(ref) })
-            .modifier(PressAttachment(legacyPressing: $legacyPressing, touching: $touching) { session.requestFiling(ref) })
+            .modifier(PressAttachment(touching: $pressing) { session.requestFiling(ref) })
     }
 }
 
@@ -115,28 +113,25 @@ private struct TapToSelect: ViewModifier {
     }
 }
 
-/// The 0.5 s press of `Pinnable`: UIKit on iOS 18+, SwiftUI before.
+/// The 0.5 s press of `Pinnable`: a UIKit recognizer, so that a drag starting on the element scrolls.
 private struct PressAttachment: ViewModifier {
-    let legacyPressing: GestureState<Bool>
     @Binding var touching: Bool
     let recognized: () -> Void
 
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
-            content.gesture(PressRecognizer(minimumDuration: pinnablePressDuration, maximumDistance: 12, onPressing: { down in
-                // A short delay on the way in: a finger that starts a scroll does not light the element up.
-                withAnimation(down ? .easeOut(duration: 0.15).delay(0.1) : .easeOut(duration: 0.15)) { touching = down }
-            }, onRecognized: recognized))
+            content.gesture(PressRecognizer(minimumDuration: pinnablePressDuration, maximumDistance: 12,
+                                            onPressing: { press($0) }, onRecognized: recognized))
         } else {
-            content.simultaneousGesture(
-                LongPressGesture(minimumDuration: pinnablePressDuration, maximumDistance: 12)
-                    .updating(legacyPressing) { value, state, transaction in
-                        state = value
-                        transaction.animation = .easeOut(duration: 0.15).delay(0.1)
-                    }
-                    .onEnded { _ in recognized() }
-            )
+            content.background(PressMarker(minimumDuration: pinnablePressDuration, maximumDistance: 12,
+                                           onPressing: { press($0) }, onRecognized: recognized)
+                .accessibilityHidden(true))
         }
+    }
+
+    /// A short delay on the way in: a finger that starts a scroll does not light the element up.
+    private func press(_ down: Bool) {
+        withAnimation(down ? .easeOut(duration: 0.15).delay(0.1) : .easeOut(duration: 0.15)) { touching = down }
     }
 }
 
