@@ -1,0 +1,15 @@
+objc[25131]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107444310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106910398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ScreenshotUITests.MainFlowTests testCalmInvestigationThenShare]' passed (224.146 seconds).
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:112: error: -[ScreenshotUITests.MainFlowTests testCases002To006OpenTheirOwnPhone] : XCTAssertTrue failed - Missing: Photos de case_002
+Test Case '-[ScreenshotUITests.MainFlowTests testCases002To006OpenTheirOwnPhone]' failed (82.506 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testExpressAlert]' passed (73.209 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testLockedNotesCode]' passed (67.103 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly]' passed (363.680 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testQuitAndResume]' passed (145.528 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testResumeAfterQuittingTheApp]' passed (198.680 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testSearchMode]' passed (131.266 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testTwoPhones]' passed (53.731 seconds).
+	 Executed 9 tests, with 1 failure (0 unexpected) in 1339.850 (1339.864) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 1339.850 (1339.866) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 1339.850 (1339.869) seconds
+commit 8275469d2158e9bd9d73a47c01c4cd0b036440e0

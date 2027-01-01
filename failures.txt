@@ -1,0 +1,46 @@
+    t =    67.47s         Checking existence of `"app.title" Any`
+    t =    67.88s         Capturing element debug description
+    t =    68.50s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    68.50s         Checking existence of `"app.title" Any`
+    t =    69.03s         Capturing element debug description
+    t =    69.46s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    69.46s         Checking existence of `"app.title" Any`
+    t =    70.10s         Capturing element debug description
+    t =    70.46s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    70.46s         Checking existence of `"app.title" Any`
+    t =    70.77s         Capturing element debug description
+    t =    70.77s     Checking existence of `"app.title" Any`
+    t =    71.48s Collecting debug information to assist test failure triage
+    t =    71.48s     Requesting snapshot of accessibility hierarchy for app with pid 33890
+    t =    71.56s Checking existence of `"banner.open" Button`
+    t =    71.60s Checking existence of `"app.photos" Button`
+    t =    71.81s Checking existence of `"phone.banner" Any`
+    t =    72.23s Waiting 8.0s for "app.title" Any to exist
+    t =    73.26s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    73.27s         Checking existence of `"app.title" Any`
+    t =    73.88s         Capturing element debug description
+    t =    74.25s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    74.25s         Checking existence of `"app.title" Any`
+    t =    74.84s         Capturing element debug description
+    t =    75.25s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    75.25s         Checking existence of `"app.title" Any`
+    t =    75.89s         Capturing element debug description
+    t =    76.28s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    76.28s         Checking existence of `"app.title" Any`
+    t =    76.83s         Capturing element debug description
+    t =    77.26s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    77.26s         Checking existence of `"app.title" Any`
+    t =    77.89s         Capturing element debug description
+    t =    78.30s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    78.30s         Checking existence of `"app.title" Any`
+    t =    78.85s         Capturing element debug description
+    t =    79.25s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    79.25s         Checking existence of `"app.title" Any`
+    t =    79.69s         Capturing element debug description
+    t =    80.24s     Checking `Expect predicate `existsNoRetry == 1` for object "app.title" Any`
+    t =    80.24s         Checking existence of `"app.title" Any`
+    t =    80.55s         Capturing element debug description
+    t =    80.55s     Checking existence of `"app.title" Any`
+    t =    81.35s Collecting debug information to assist test failure triage
+    t =    81.35s     Requesting snapshot of accessibility hierarchy for app with pid 33890
+/Users/runner/work/JEU-MOBILE/JEU-MOBILE/ScreenshotUITests/MainFlowTests.swift:112: error: -[ScreenshotUITests.MainFlowTests testCases002To006OpenTheirOwnPhone] : XCTAssertTrue failed - Missing: Photos de case_002
