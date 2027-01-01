@@ -1332,7 +1332,8 @@ final class MainFlowTests: XCTestCase {
             usleep(800_000)
             snap("B\(n)1-\(item.id)-ouverture")
             // A tap skips it (it also ends by itself).
-            if opening.exists { opening.tap() }
+            // By a place on the screen: an opening that has just ended has no element left to touch.
+            if opening.exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap() }
             wait(element("phone.timer"), 8, "téléphone de \(item.id)")
             XCTAssertTrue(secondsLeft() >= 8 * 60 - 6, "Le chrono démarre au déverrouillage (\(secondsLeft()) s)")
             dismissUrgentBanner()
