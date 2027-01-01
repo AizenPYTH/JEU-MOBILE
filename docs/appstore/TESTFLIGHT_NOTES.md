@@ -2,6 +2,7 @@
 
 Écrits sur le build par `asc_listing.py testflight` (« [test notes 51.1] » dans le message de commit).
 Premier build de la 2.0 : 49.1 (31 décembre 2026). Build définitif : 51.1 (1er janvier 2027).
+Envoyé à la validation d'Apple avec le build 51.1, sortie manuelle.
 
 ## fr-FR
 

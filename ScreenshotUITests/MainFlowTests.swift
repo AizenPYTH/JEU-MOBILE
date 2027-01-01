@@ -213,6 +213,15 @@ final class MainFlowTests: XCTestCase {
         XCTAssertTrue(element.exists && element.isHittable, "Could not scroll to \(element.debugDescription)")
     }
 
+    /// « Valider ma réponse », all of it on the screen: its middle may still be under the edge.
+    private func scrollToSubmit() {
+        scrollTo(element("daily.submit"))
+        for _ in 0..<3 where element("daily.submit").frame.maxY > app.frame.height - 40 {
+            app.swipeUp(velocity: .slow)
+            usleep(600_000)
+        }
+    }
+
     /// Long press (0.5 s in the game, the shortcut) files at once → the « PIÈCE nn · Versée au
     /// dossier » sheet → [Continuer] (it also closes by itself after 2.5 s outside UI-test resets).
     private func file(_ target: XCUIElement, _ name: String) {
@@ -1586,12 +1595,7 @@ final class MainFlowTests: XCTestCase {
         for piece in ["a", "b"] {
             scrollTo(element("daily.piece.\(piece)"))
             element("daily.piece.\(piece)").tap()
-            scrollTo(element("daily.submit"))
-            // All of it on the screen: its middle may still be under the edge.
-            for _ in 0..<3 where element("daily.submit").frame.maxY > app.frame.height - 40 {
-                app.swipeUp(velocity: .slow)
-                usleep(600_000)
-            }
+            scrollToSubmit()
             element("daily.submit").tap()
             if piece == "a" {
                 wait(element("daily.failure"), 4, "un essai restant")
@@ -1610,7 +1614,7 @@ final class MainFlowTests: XCTestCase {
             scrollTo(element("daily.key.\(digit)"))
             element("daily.key.\(digit)").tap()
         }
-        scrollTo(element("daily.submit"))
+        scrollToSubmit()
         snap("74-code")
         element("daily.submit").tap()
         wait(element("daily.explanation"), 6, "code trouvé")
@@ -1624,7 +1628,7 @@ final class MainFlowTests: XCTestCase {
             scrollTo(element("daily.piece.\(piece)"))
             element("daily.piece.\(piece)").tap()
         }
-        scrollTo(element("daily.submit"))
+        scrollToSubmit()
         element("daily.submit").tap()
         wait(element("daily.solution"), 6, "ordre trouvé")
         sleep(1)
@@ -1643,7 +1647,7 @@ final class MainFlowTests: XCTestCase {
         snap("79-defi-rattrape")
         scrollTo(element("daily.piece.c"))
         element("daily.piece.c").tap()
-        scrollTo(element("daily.submit"))
+        scrollToSubmit()
         element("daily.submit").tap()
         wait(element("daily.explanation"), 6, "défi rattrapé")
         tap(element("daily.share"), "Défier un ami", expecting: element("share.card"))
@@ -1678,7 +1682,7 @@ final class MainFlowTests: XCTestCase {
             scrollTo(element("daily.piece.\(piece)"))
             element("daily.piece.\(piece)").tap()
         }
-        scrollTo(element("daily.submit"))
+        scrollToSubmit()
         element("daily.submit").tap()
     }
 
