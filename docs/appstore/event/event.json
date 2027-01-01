@@ -1,0 +1,28 @@
+{
+  "referenceName": "Avis de recherche 2027-01",
+  "badge": "MAJOR_UPDATE",
+  "priority": "HIGH",
+  "purpose": "APPROPRIATE_FOR_ALL_USERS",
+  "purchaseRequirement": "NO_COST_ASSOCIATED",
+  "primaryLocale": "fr-FR",
+  "deepLink": "conclude://disparus",
+  "territories": [
+    "FRA",
+    "BEL",
+    "CHE",
+    "LUX",
+    "CAN"
+  ],
+  "texts": {
+    "fr-FR": {
+      "name": "Avis de recherche",
+      "shortDescription": "24 disparus à retrouver sur la carte",
+      "longDescription": "Une carte, quelques relevés, deux équipes : retrouvez 24 disparus. Et 10 nouvelles enquêtes vous attendent au Bureau."
+    },
+    "en-US": {
+      "name": "Find the Missing",
+      "shortDescription": "24 people to find on the map",
+      "longDescription": "A map, a few records, two teams: find 24 missing people. And 10 new cases are waiting for you on your desk."
+    }
+  }
+}

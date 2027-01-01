@@ -1,0 +1,49 @@
+name: App Store – Event
+
+# The event of the App Store page (docs/appstore/event). A push only makes the draft; « [submit event <start> <end>] »
+# (ISO 8601) in the commit message sends it to Apple's review: only for a game on sale that knows the link.
+on:
+  workflow_dispatch:
+  push:
+    branches: [release/2.0.1]
+    paths:
+      - "docs/appstore/event/**"
+      - "scripts/ci/asc_event.py"
+      - ".github/workflows/appstore-event.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  event:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/raw.txt"
+          python3 scripts/ci/asc.py normalize-key "$RUNNER_TEMP/raw.txt" "$RUNNER_TEMP/key.p8"
+          rm -f "$RUNNER_TEMP/raw.txt"
+          echo "ASC_KEY_FILE=$RUNNER_TEMP/key.p8" >> "$GITHUB_ENV"
+      - name: Draft
+        if: github.event_name == 'push'
+        run: python3 scripts/ci/asc_event.py draft 6815301974 docs/appstore/event
+      - name: Submit to review
+        if: contains(github.event.head_commit.message, '[submit event ')
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          read -r START END <<< "$(printf '%s' "$MESSAGE" | sed -n 's/.*\[submit event \([^]]*\)\].*/\1/p' | head -1)"
+          python3 scripts/ci/asc_event.py submit 6815301974 docs/appstore/event "$START" "$END"
+      - name: State
+        if: always()
+        run: python3 scripts/ci/asc_event.py status 6815301974
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"
