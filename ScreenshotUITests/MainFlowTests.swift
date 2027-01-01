@@ -280,6 +280,12 @@ final class MainFlowTests: XCTestCase {
         let chip = element("notebook.suspectChip.\(suspect)")
         scrollTo(stance, maxSwipes: 6)
         tap(stance, "L'accuse / Le disculpe (pièce \(n))", expecting: chip)
+        // The list opens under the piece: its end may be behind « Conclure l'enquête », and iOS 17 would touch that.
+        let conclude = element("notebook.accuse")
+        for _ in 0..<4 where conclude.exists && chip.frame.maxY > conclude.frame.minY - 12 {
+            app.swipeUp(velocity: .slow)
+            usleep(600_000)
+        }
         tapWhenReady(chip, "suspect \(suspect)")
         usleep(600_000)
     }
@@ -1581,6 +1587,11 @@ final class MainFlowTests: XCTestCase {
             scrollTo(element("daily.piece.\(piece)"))
             element("daily.piece.\(piece)").tap()
             scrollTo(element("daily.submit"))
+            // All of it on the screen: its middle may still be under the edge.
+            for _ in 0..<3 where element("daily.submit").frame.maxY > app.frame.height - 40 {
+                app.swipeUp(velocity: .slow)
+                usleep(600_000)
+            }
             element("daily.submit").tap()
             if piece == "a" {
                 wait(element("daily.failure"), 4, "un essai restant")
