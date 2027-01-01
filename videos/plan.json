@@ -251,5 +251,19 @@
   "tags": "#enquete #enigme #gateau #jeumobile #famille",
   "image": 1.6,
   "fichier": "out_26_gateau.mp4"
+ },
+ {
+  "id": "35_choc",
+  "titre": "Non… il vient de me mentir, là !",
+  "texte": "« L'argent, c'était réglé. » Et puis j'ouvre ses messages. 😳\nTu l'aurais cru, toi ? Dis-le en commentaire.",
+  "tags": "#enigme #detective",
+  "image": 0.3,
+  "fichier": "out_35.mp4",
+  "sauf": [
+   "tiktok",
+   "youtube",
+   "instagram"
+  ],
+  "tu": true
  }
 ]
