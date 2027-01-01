@@ -1,0 +1,9 @@
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testAppStoreScreens]' passed (216.490 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testEveryScreen]' passed (346.269 seconds).
+Test Case '-[ScreenshotUITests.AppStoreScreensTests testOtherScreens]' passed (172.391 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testConfrontation]' passed (194.951 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testDailyChallenge]' passed (113.442 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testFirstLaunchToTheBureau]' passed (229.201 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testMainPathSolvedEarly]' passed (251.141 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testScrollStartsOnItems]' passed (62.989 seconds).
+Test Case '-[ScreenshotUITests.MainFlowTests testSearchMode]' passed (111.334 seconds).
