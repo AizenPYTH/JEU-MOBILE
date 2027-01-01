@@ -1,8 +1,8 @@
 # TestFlight : « Éléments à tester »
 
-Écrits sur le build par `asc_listing.py testflight` (« [test notes 51.1] » dans le message de commit).
-Premier build de la 2.0 : 49.1 (31 décembre 2026). Build définitif : 51.1 (1er janvier 2027).
-Envoyé à la validation d'Apple avec le build 51.1, sortie automatique après son accord (demandée le 1er janvier 2027).
+Écrits sur le build par `asc_listing.py testflight` (« [test notes 52.1] » dans le message de commit).
+Premier build de la 2.0 : 49.1 (31 décembre 2026). 2.0.0 : 51.1, retirée de la file avant examen. 2.0.1 : 52.1 (1er janvier 2027), la même avec le lien de l'événement.
+2.0.1 envoyée à la validation d'Apple, sortie automatique après son accord (demandée le 1er janvier 2027).
 
 ## fr-FR
 

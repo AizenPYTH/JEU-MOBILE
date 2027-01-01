@@ -1,6 +1,6 @@
 # Textes de la fiche, français et anglais (écrits pour la 1.3, tenus à jour)
 
-**2.0.0** (accord du porteur de projet, 31 décembre 2026 : « CONCLUDE 2.0 ») : 10 enquêtes (#015 à #024), le mode Disparus, 7 alibis, 60 affaires du jour, la progression, le Bureau. Sortie **automatique** après l'accord d'Apple (demande du porteur de projet, 1er janvier 2027). Les textes ci-dessous sont ceux de la 2.0.
+**2.0.1** (la 2.0, avec le lien `conclude://disparus` qu'attend l'événement de l'App Store ; accord du porteur de projet, 31 décembre 2026 : « CONCLUDE 2.0 ») : 10 enquêtes (#015 à #024), le mode Disparus, 7 alibis, 60 affaires du jour, la progression, le Bureau. Sortie **automatique** après l'accord d'Apple (demande du porteur de projet, 1er janvier 2027). Les textes ci-dessous sont ceux de la 2.0.
 
 **1.4.0** (accord du porteur de projet, 28 décembre 2026) : cinq enquêtes, #010 à #014, le bouton « Mise à jour disponible » et la page « Quoi de neuf ».
 Build : 1.4.0 (48.1), envoyé à la validation le 28/12/2026, sortie automatique. Elle prend la place de la 1.3.1, retirée de la validation le même jour avant l'examen d'Apple.
