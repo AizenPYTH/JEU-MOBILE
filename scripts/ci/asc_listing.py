@@ -394,7 +394,11 @@ def manual(app: str) -> None:
 
 def automatic(app: str) -> None:
     """Once approved, the version goes on sale by itself."""
-    version = version_of(app)
+    version = version_of(app, reading=True)
+    # Also while Apple is looking at it: only this branch's version, never one already on sale.
+    mine, state = version["attributes"]["versionString"], a_state(version)
+    if mine != branch_version() or state not in EDITABLE | {"WAITING_FOR_REVIEW", "IN_REVIEW"}:
+        asc.fail(f"Version {mine} is {state}: its release is not changed.")
     done = call("PATCH", f"v1/appStoreVersions/{version['id']}", {"data": {"type": "appStoreVersions", "id": version["id"],
                 "attributes": {"releaseType": "AFTER_APPROVAL", "earliestReleaseDate": None}}})
     if "error" in done:
