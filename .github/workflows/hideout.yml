@@ -1,0 +1,185 @@
+# HIDEOUT, signed with the Apple keys of this repository and sent to TestFlight. Nothing of CONCLUDE is read or changed.
+# First job: the identifier and the profile at Apple. Second job: build, signature, and the upload once the app's page exists.
+name: HIDEOUT – TestFlight
+
+on:
+  push:
+    branches: [outils/hideout]
+    paths: ['.github/workflows/hideout.yml', 'scripts/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hideout
+  cancel-in-progress: false
+
+env:
+  GAME_REPO: AizenPYTH/HideOUT
+  GAME_REF: 84268c869246498f362350b0fe3b70db981a2a34
+  GAME_NAME: HIDEOUT
+  BUNDLE_ID: com.aizenpyth.hideout
+  VITE_SERVER_URL: ''   # https address of the game server; empty: games against bots only
+
+jobs:
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      app_id: ${{ steps.apple.outputs.app_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Identifier, profile and page at Apple
+        id: apple
+        env:
+          APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}
+          APPLE_DIST_CERT_PASSWORD: ${{ secrets.APPLE_DIST_CERT_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          umask 077; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
+          printf '%s' "$ASC_KEY_P8" > "$W/raw.txt"
+          export ASC_KEY_FILE="$W/key.p8"
+          python3 scripts/ci/asc.py normalize-key "$W/raw.txt" "$ASC_KEY_FILE"
+          echo "$APPLE_DIST_CERT_P12_BASE64" | base64 --decode > "$W/dist.p12"
+          openssl pkcs12 -legacy -in "$W/dist.p12" -passin env:APPLE_DIST_CERT_PASSWORD -clcerts -nokeys -out "$W/cert.pem" 2>/dev/null
+          SERIAL=$(openssl x509 -in "$W/cert.pem" -noout -serial | cut -d= -f2)
+          echo "--- Before"; python3 scripts/ci/signature.py look "$BUNDLE_ID" "$SERIAL"
+          echo "--- After"; python3 scripts/ci/signature.py make "$BUNDLE_ID" "$GAME_NAME" "$SERIAL" "$W/p.mobileprovision"
+
+  build:
+    needs: apple
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: outil, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: '${{ env.GAME_REPO }}', ref: '${{ env.GAME_REF }}', path: jeu, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|rc|release_candidate' | sort -V | tail -1 || true)
+          if [ -d "$XCODE" ]; then sudo xcode-select -s "$XCODE/Contents/Developer"; fi
+          xcodebuild -version
+
+      # No secret is given to this step: it runs the game's own code and its dependencies.
+      - name: Game (types, tests, web build, Capacitor sync)
+        working-directory: jeu
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test
+          npm run ios:sync
+
+      - name: Signature
+        id: signing
+        env:
+          APPLE_DIST_CERT_P12_BASE64: ${{ secrets.APPLE_DIST_CERT_P12_BASE64 }}
+          APPLE_DIST_CERT_PASSWORD: ${{ secrets.APPLE_DIST_CERT_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          K="$RUNNER_TEMP/signing.keychain-db"; KP=$(openssl rand -base64 24)
+          security create-keychain -p "$KP" "$K"
+          security set-keychain-settings -lut 21600 "$K"
+          security unlock-keychain -p "$KP" "$K"
+          echo "$APPLE_DIST_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -P "$APPLE_DIST_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$K"
+          curl -fsSL https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o "$RUNNER_TEMP/wwdr.cer"
+          security import "$RUNNER_TEMP/wwdr.cer" -k "$K" || true
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KP" "$K" > /dev/null
+          security list-keychains -d user -s "$K" $(security list-keychains -d user | tr -d '"')
+          SERIAL=$(security find-certificate -c "Apple Distribution" -p "$K" | openssl x509 -noout -serial | cut -d= -f2)
+
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          export ASC_KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/raw.txt"
+          python3 outil/scripts/ci/asc.py normalize-key "$RUNNER_TEMP/raw.txt" "$ASC_KEY_FILE"
+          P="$RUNNER_TEMP/profile.mobileprovision"
+          python3 outil/scripts/ci/signature.py make "$BUNDLE_ID" "$GAME_NAME" "$SERIAL" "$P"
+          rm -f "$RUNNER_TEMP/raw.txt" "$RUNNER_TEMP/dist.p12"
+
+          security cms -D -i "$P" > "$RUNNER_TEMP/profile.plist"
+          PB=/usr/libexec/PlistBuddy
+          UUID=$($PB -c 'Print :UUID' "$RUNNER_TEMP/profile.plist")
+          TEAM=$($PB -c 'Print :TeamIdentifier:0' "$RUNNER_TEMP/profile.plist")
+          APP=$($PB -c 'Print :Entitlements:application-identifier' "$RUNNER_TEMP/profile.plist")
+          [ "$APP" = "$TEAM.$BUNDLE_ID" ] || { echo "::error::The profile is for $APP"; exit 1; }
+          for d in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$d"; cp "$P" "$d/$UUID.mobileprovision"
+          done
+          echo "profile_name=$($PB -c 'Print :Name' "$RUNNER_TEMP/profile.plist")" >> "$GITHUB_OUTPUT"
+          echo "team_id=$TEAM" >> "$GITHUB_OUTPUT"
+          echo "build_number=$(( ${{ github.run_number }} + 100 )).${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
+      - name: Archive
+        working-directory: jeu
+        run: |
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Game.xcarchive" \
+            APP_TEAM_ID="${{ steps.signing.outputs.team_id }}" \
+            APP_PROFILE_SPECIFIER="${{ steps.signing.outputs.profile_name }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.signing.outputs.build_number }}" > "$RUNNER_TEMP/archive.log" 2>&1 || true
+          grep -q "ARCHIVE SUCCEEDED" "$RUNNER_TEMP/archive.log" || { grep -E "error:" "$RUNNER_TEMP/archive.log"; tail -60 "$RUNNER_TEMP/archive.log"; exit 1; }
+          echo "ARCHIVE SUCCEEDED"
+
+      - name: Export and check the IPA
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/options.plist"; PB=/usr/libexec/PlistBuddy
+          plutil -create xml1 "$O"
+          plutil -insert method -string app-store-connect "$O"
+          plutil -insert destination -string export "$O"
+          plutil -insert signingStyle -string manual "$O"
+          plutil -insert teamID -string "${{ steps.signing.outputs.team_id }}" "$O"
+          plutil -insert signingCertificate -string "Apple Distribution" "$O"
+          plutil -insert uploadSymbols -bool true "$O"
+          plutil -insert manageAppVersionAndBuildNumber -bool false "$O"
+          $PB -c "Add :provisioningProfiles dict" -c "Add :provisioningProfiles:$BUNDLE_ID string ${{ steps.signing.outputs.profile_name }}" "$O"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Game.xcarchive" -exportOptionsPlist "$O" -exportPath "$RUNNER_TEMP/export" | tail -5
+          IPA=$(ls "$RUNNER_TEMP"/export/*.ipa); mkdir "$RUNNER_TEMP/check"; unzip -q "$IPA" -d "$RUNNER_TEMP/check"
+          APP=$(ls -d "$RUNNER_TEMP"/check/Payload/*.app)
+          for k in CFBundleIdentifier CFBundleDisplayName CFBundleShortVersionString CFBundleVersion MinimumOSVersion; do echo "$k = $($PB -c "Print :$k" "$APP/Info.plist")"; done
+          [ "$($PB -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE_ID" ]
+          [ "$($PB -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "${{ steps.signing.outputs.build_number }}" ]
+          codesign --verify --deep --strict "$APP"
+          codesign -dvv "$APP" 2>&1 | grep '^Authority=' | head -1 | tee "$RUNNER_TEMP/authority"
+          grep -q "Apple Distribution" "$RUNNER_TEMP/authority"
+          [ -f "$APP/embedded.mobileprovision" ] && [ -f "$APP/PrivacyInfo.xcprivacy" ] && [ -f "$APP/public/index.html" ]
+          echo "IPA signed: $(du -h "$IPA" | cut -f1)"
+
+      - name: No page at App Store Connect yet
+        if: needs.apple.outputs.app_id == ''
+        run: echo "::warning::Signed, not sent. Create the app in App Store Connect (bundle ID ${BUNDLE_ID}), then run this again."
+
+      - name: Upload to TestFlight
+        if: needs.apple.outputs.app_id != ''
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -uo pipefail
+          A=(); [ -n "$ASC_ISSUER_ID" ] && A=(--apiIssuer "$ASC_ISSUER_ID")
+          xcrun altool --upload-app --type ios --file "$RUNNER_TEMP"/export/*.ipa --apiKey "$ASC_KEY_ID" "${A[@]}" 2>&1 | tee "$RUNNER_TEMP/altool.log"
+          S=${PIPESTATUS[0]}
+          if [ "$S" -ne 0 ] || grep -qiE "ERROR:|NOT_AUTHORIZED|Unable to (authenticate|upload)|UPLOAD FAILED" "$RUNNER_TEMP/altool.log" \
+             || ! grep -qE "UPLOAD SUCCEEDED|No errors uploading" "$RUNNER_TEMP/altool.log"; then
+            echo "::error::Apple did not accept the upload."; exit 1
+          fi
+          export ASC_KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          python3 outil/scripts/ci/asc.py wait-build "${{ needs.apple.outputs.app_id }}" "${{ steps.signing.outputs.build_number }}" 45
+
+      - name: Remove the keys
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -rf "$HOME/.appstoreconnect" "$RUNNER_TEMP"/dist.p12 "$RUNNER_TEMP"/raw.txt "$RUNNER_TEMP"/profile.*

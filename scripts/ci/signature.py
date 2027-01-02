@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""The Apple side of a new game: its identifier, its App Store profile, its App Store Connect page.
+
+  signature.py look <bundle-id> <certificate-serial>              reads only, says what exists
+  signature.py make <bundle-id> <name> <certificate-serial> <out> creates what is missing, writes the profile to <out>
+
+Never deletes or changes anything at Apple, and only touches the given bundle id.
+"""
+import base64
+import datetime
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import asc
+
+
+def call(method: str, path: str, params: dict | None = None, body: dict | None = None) -> dict:
+    url = f"{asc.API}/{path}" + (f"?{urllib.parse.urlencode(params)}" if params else "")
+    request = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body else None,
+                                     headers={"Authorization": f"Bearer {asc.token()}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        text = error.read().decode(errors="replace")
+        try:
+            text = "; ".join(e.get("detail") or e.get("title", "") for e in json.loads(text)["errors"])
+        except (ValueError, KeyError):
+            text = text[:300]
+        return {"error": f"{error.code} {text}"}
+
+
+def ok(answer: dict, what: str) -> dict:
+    if "error" in answer:
+        asc.fail(f"{what}: {answer['error']}")
+    return answer
+
+
+def certificate(serial: str) -> str:
+    for c in ok(call("GET", "certificates", {"limit": 200}), "certificates")["data"]:
+        a = c["attributes"]
+        if (a.get("serialNumber") or "").lstrip("0").upper() == serial.lstrip("0").upper():
+            print(f"Certificate: {a['certificateType']}, valid until {a['expirationDate'][:10]}")
+            return c["id"]
+    asc.fail("Apple does not list the certificate kept in the secrets (revoked, or the key cannot see it).")
+
+
+def identifier(bundle: str) -> str | None:
+    found = ok(call("GET", "bundleIds", {"filter[identifier]": bundle, "limit": 200}), "identifiers")["data"]
+    return next((b["id"] for b in found if b["attributes"]["identifier"] == bundle), None)   # the filter also matches prefixes
+
+
+def profile(bid: str, cert: str) -> dict | None:
+    for p in ok(call("GET", f"bundleIds/{bid}/profiles", {"limit": 200}), "profiles")["data"]:
+        a = p["attributes"]
+        if a["profileType"] == "IOS_APP_STORE" and a["profileState"] == "ACTIVE":
+            certs = ok(call("GET", f"profiles/{p['id']}/certificates", {"limit": 200}), "profile certificates")["data"]
+            if cert in [c["id"] for c in certs]:
+                return a
+    return None
+
+
+def app(bundle: str) -> None:
+    data = ok(call("GET", "apps", {"filter[bundleId]": bundle}), "apps")["data"]
+    found = next((a for a in data if a["attributes"]["bundleId"] == bundle), None)
+    print(f"App Store Connect page: {found['attributes']['name']} ({found['id']})" if found else "App Store Connect page: MISSING")
+    if found and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            out.write(f"app_id={found['id']}\n")
+
+
+def look(bundle: str, serial: str) -> None:
+    cert, bid = certificate(serial), identifier(bundle)
+    print("Identifier:", "exists" if bid else "MISSING")
+    print("Profile:", "exists" if bid and profile(bid, cert) else "MISSING")
+    app(bundle)
+
+
+def make(bundle: str, name: str, serial: str, out: str) -> None:
+    cert, bid = certificate(serial), identifier(bundle)
+    if not bid:
+        bid = ok(call("POST", "bundleIds", body={"data": {"type": "bundleIds", "attributes": {
+            "identifier": bundle, "name": name, "platform": "IOS"}}}), "the identifier could not be created")["data"]["id"]
+        print("Identifier: created")
+    else:
+        print("Identifier: exists")
+    p = profile(bid, cert)
+    if not p:
+        title = f"{name} App Store {datetime.date.today():%Y-%m-%d}"
+        p = ok(call("POST", "profiles", body={"data": {"type": "profiles",
+            "attributes": {"name": title, "profileType": "IOS_APP_STORE"},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}},
+                              "certificates": {"data": [{"type": "certificates", "id": cert}]}}}}),
+            "the profile could not be created")["data"]["attributes"]
+        print("Profile: created")
+    print(f"Profile: {p['name']}, valid until {p['expirationDate'][:10]}")
+    with open(out, "wb") as f:
+        f.write(base64.b64decode(p["profileContent"]))
+    app(bundle)
+
+
+if __name__ == "__main__":
+    commands = {"look": (look, 2), "make": (make, 4)}
+    if len(sys.argv) < 2 or sys.argv[1] not in commands or len(sys.argv) - 2 != commands[sys.argv[1]][1]:
+        print(__doc__)
+        sys.exit(2)
+    commands[sys.argv[1]][0](*sys.argv[2:])
