@@ -13,16 +13,19 @@ on:
         description: https address of the game server (empty = games against bots only)
         default: ''
       etape:
-        description: envoyer = all of it, signer = build and sign only, apple = identifier, profile and testers only
+        description: envoyer = all of it, signer = build and sign only, apple = identifier, profile and testers only, fiche = the App Store page
         type: choice
-        options: [envoyer, signer, apple]
+        options: [envoyer, signer, apple, fiche]
         default: envoyer
+      fiche:
+        description: For « fiche », what to do on the page, separated by commas (etat, nom, textes, pays, captures, build 108.1, soumettre 108.1…)
+        default: etat
 
 permissions:
   contents: read
 
 concurrency:
-  group: hideout
+  group: hideout-${{ inputs.etape == 'fiche' && 'fiche' || 'build' }}
   cancel-in-progress: false
 
 env:
@@ -33,7 +36,44 @@ env:
   VITE_SERVER_URL: ${{ inputs.serveur }}
 
 jobs:
+  # The App Store page: texts and pictures come from the game's repository, none of its code is run.
+  fiche:
+    if: inputs.etape == 'fiche'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP: '6855351704'
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_FILE: ${{ github.workspace }}/../key.p8
+      FAIRE: ${{ inputs.fiche }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: outil, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: '${{ env.GAME_REPO }}', ref: '${{ env.GAME_REF }}', path: jeu, persist-credentials: false, sparse-checkout: docs/appstore }
+      - name: The page
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          umask 077; trap 'rm -f "$ASC_KEY_FILE" ../raw.txt' EXIT
+          printf '%s' "$ASC_KEY_P8" > ../raw.txt; unset ASC_KEY_P8
+          python3 outil/scripts/ci/asc.py normalize-key ../raw.txt "$ASC_KEY_FILE"; rm -f ../raw.txt
+          D=jeu/docs/appstore; IFS=',' read -ra L <<< "$FAIRE"
+          for x in "${L[@]}"; do
+            read -r quoi n <<< "$x"; echo "--- $quoi ${n:-}"
+            case "$quoi" in
+              etat|retirer) python3 outil/scripts/ci/fiche.py "$quoi" "$APP" ;;
+              nom|textes|pays|captures) python3 outil/scripts/ci/fiche.py "$quoi" "$APP" "$D" ;;
+              contact) python3 outil/scripts/ci/fiche.py contact "$APP" 6815301974 ;;
+              build|soumettre) [[ "${n:-}" =~ ^[0-9]+\.[0-9]+$ ]] || { echo "::error::build number?"; exit 1; }; python3 outil/scripts/ci/fiche.py "$quoi" "$APP" "$D" "$n" ;;
+              *) echo "::error::Unknown: $quoi"; exit 1 ;;
+            esac
+          done
+
   apple:
+    if: inputs.etape != 'fiche'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -65,7 +105,7 @@ jobs:
 
   build:
     needs: apple
-    if: inputs.etape != 'apple'
+    if: inputs.etape != 'apple' && inputs.etape != 'fiche'
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
