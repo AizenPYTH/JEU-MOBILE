@@ -3,6 +3,7 @@
 
   signature.py look <bundle-id> <certificate-serial>              reads only, says what exists
   signature.py make <bundle-id> <name> <certificate-serial> <out> creates what is missing, writes the profile to <out>
+  signature.py testers <bundle-id> <known-bundle-id>              opens the internal test to the developer, known from another of their apps
 
 Never deletes or changes anything at Apple, and only touches the given bundle id.
 """
@@ -103,8 +104,50 @@ def make(bundle: str, name: str, serial: str, out: str) -> None:
     app(bundle)
 
 
+def internal(bundle: str) -> tuple[str, list[dict]]:
+    apps = ok(call("GET", "apps", {"filter[bundleId]": bundle}), "apps")["data"]
+    found = next((a["id"] for a in apps if a["attributes"]["bundleId"] == bundle), None)
+    if not found:
+        asc.fail(f"no App Store Connect page for {bundle}")
+    groups = ok(call("GET", "betaGroups", {"filter[app]": found, "limit": 50}), "groups")["data"]
+    return found, [g for g in groups if g["attributes"].get("isInternalGroup")]
+
+
+def people(group: str) -> list[str]:
+    return [t["id"] for t in ok(call("GET", f"betaGroups/{group}/betaTesters", {"limit": 200}), "testers")["data"]]
+
+
+def testers(bundle: str, known: str) -> None:
+    """Only reads the known app. Public logs: counts only, never a name or an address."""
+    app_id, groups = internal(bundle)
+    if groups and people(groups[0]["id"]):
+        print("Internal test: open, testers:", len(people(groups[0]["id"])))
+        return
+    ids = {t for g in internal(known)[1] for t in people(g["id"])}
+    if len(ids) != 1:
+        print(f"::warning::Internal test not opened: {len(ids)} testers on the known app, the developer chooses by hand.")
+        return
+    group = groups[0]["id"] if groups else ok(call("POST", "betaGroups", body={"data": {"type": "betaGroups",
+        "attributes": {"name": "Interne", "isInternalGroup": True, "hasAccessToAllBuilds": True},
+        "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}), "the group could not be created")["data"]["id"]
+    added = call_empty(f"betaGroups/{group}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t} for t in ids]})
+    print("Internal test: opened to the developer" if added else "::warning::The developer could not be added to the test.")
+
+
+def call_empty(path: str, body: dict) -> bool:
+    """A POST to which Apple answers with nothing (204)."""
+    request = urllib.request.Request(f"{asc.API}/{path}", method="POST", data=json.dumps(body).encode(),
+                                     headers={"Authorization": f"Bearer {asc.token()}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=60):
+            return True
+    except urllib.error.HTTPError as error:
+        print("Apple:", error.code, "; ".join(e.get("title", "") for e in json.loads(error.read() or b'{"errors":[]}')["errors"]))
+        return False
+
+
 if __name__ == "__main__":
-    commands = {"look": (look, 2), "make": (make, 4)}
+    commands = {"look": (look, 2), "make": (make, 4), "testers": (testers, 2)}
     if len(sys.argv) < 2 or sys.argv[1] not in commands or len(sys.argv) - 2 != commands[sys.argv[1]][1]:
         print(__doc__)
         sys.exit(2)

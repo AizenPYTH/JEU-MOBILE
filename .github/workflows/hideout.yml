@@ -2,11 +2,20 @@
 # First job: the identifier and the profile at Apple. Second job: build, signature, and the upload once the app's page exists.
 name: HIDEOUT – TestFlight
 
+# Started by hand only:  gh workflow run hideout.yml -R AizenPYTH/JEU-MOBILE --ref outils/hideout -f version=<branch or commit>
 on:
-  push:
-    branches: [outils/hideout]
-    paths: ['.github/workflows/hideout.yml', 'scripts/**']
   workflow_dispatch:
+    inputs:
+      version:
+        description: Branch or commit of AizenPYTH/HideOUT to send
+        required: true
+      serveur:
+        description: https address of the game server (empty = games against bots only)
+        default: ''
+      envoyer:
+        description: Send to TestFlight (false = build and sign only)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -17,10 +26,10 @@ concurrency:
 
 env:
   GAME_REPO: AizenPYTH/HideOUT
-  GAME_REF: 84268c869246498f362350b0fe3b70db981a2a34
+  GAME_REF: ${{ inputs.version }}
   GAME_NAME: HIDEOUT
   BUNDLE_ID: com.aizenpyth.hideout
-  VITE_SERVER_URL: ''   # https address of the game server; empty: games against bots only
+  VITE_SERVER_URL: ${{ inputs.serveur }}
 
 jobs:
   apple:
@@ -73,6 +82,7 @@ jobs:
         working-directory: jeu
         run: |
           npm ci --no-audit --no-fund
+          echo "Version: $(git rev-parse --short HEAD) · server: ${VITE_SERVER_URL:-none (bots only)}" | tee -a "$GITHUB_STEP_SUMMARY"
           npm run typecheck
           npm test
           npm run ios:sync
@@ -162,7 +172,7 @@ jobs:
         run: echo "::warning::Signed, not sent. Create the app in App Store Connect (bundle ID ${BUNDLE_ID}), then run this again."
 
       - name: Upload to TestFlight
-        if: needs.apple.outputs.app_id != ''
+        if: needs.apple.outputs.app_id != '' && inputs.envoyer
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -177,6 +187,7 @@ jobs:
           fi
           export ASC_KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
           python3 outil/scripts/ci/asc.py wait-build "${{ needs.apple.outputs.app_id }}" "${{ steps.signing.outputs.build_number }}" 45
+          python3 outil/scripts/ci/signature.py testers "$BUNDLE_ID" com.aizenpyth.screenshot || echo "::warning::The build is sent; the internal test is to be opened by hand."
 
       - name: Remove the keys
         if: always()
