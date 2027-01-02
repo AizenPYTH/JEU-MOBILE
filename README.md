@@ -11,7 +11,7 @@ gh workflow run hideout.yml -R AizenPYTH/JEU-MOBILE --ref outils/hideout -f vers
 
 - `version` : ce qui est poussé sur AizenPYTH/HideOUT (branche ou commit complet).
 - `serveur` : adresse du serveur de jeu. Sans elle, l'app ne joue que contre des bots.
-- `-f envoyer=false` : compile et signe, sans envoyer.
+- `-f etape=signer` : compile et signe, sans envoyer. `-f etape=apple` : identifiant, profil et testeurs seulement, sans Mac.
 - Le numéro de build est calculé tout seul. Le numéro de version (1.0.0) vient du projet Xcode du jeu.
 - Suivre : `gh run list -R AizenPYTH/JEU-MOBILE -b outils/hideout -L 1`.
 

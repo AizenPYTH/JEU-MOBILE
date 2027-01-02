@@ -12,10 +12,11 @@ on:
       serveur:
         description: https address of the game server (empty = games against bots only)
         default: ''
-      envoyer:
-        description: Send to TestFlight (false = build and sign only)
-        type: boolean
-        default: true
+      etape:
+        description: envoyer = all of it, signer = build and sign only, apple = identifier, profile and testers only
+        type: choice
+        options: [envoyer, signer, apple]
+        default: envoyer
 
 permissions:
   contents: read
@@ -58,9 +59,13 @@ jobs:
           SERIAL=$(openssl x509 -in "$W/cert.pem" -noout -serial | cut -d= -f2)
           echo "--- Before"; python3 scripts/ci/signature.py look "$BUNDLE_ID" "$SERIAL"
           echo "--- After"; python3 scripts/ci/signature.py make "$BUNDLE_ID" "$GAME_NAME" "$SERIAL" "$W/p.mobileprovision"
+          if grep -q '^app_id=' "$GITHUB_OUTPUT"; then
+            python3 scripts/ci/signature.py testers "$BUNDLE_ID" com.aizenpyth.screenshot || echo "::warning::The internal test is to be opened by hand."
+          fi
 
   build:
     needs: apple
+    if: inputs.etape != 'apple'
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -172,7 +177,7 @@ jobs:
         run: echo "::warning::Signed, not sent. Create the app in App Store Connect (bundle ID ${BUNDLE_ID}), then run this again."
 
       - name: Upload to TestFlight
-        if: needs.apple.outputs.app_id != '' && inputs.envoyer
+        if: needs.apple.outputs.app_id != '' && inputs.etape == 'envoyer'
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -187,7 +192,6 @@ jobs:
           fi
           export ASC_KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
           python3 outil/scripts/ci/asc.py wait-build "${{ needs.apple.outputs.app_id }}" "${{ steps.signing.outputs.build_number }}" 45
-          python3 outil/scripts/ci/signature.py testers "$BUNDLE_ID" com.aizenpyth.screenshot || echo "::warning::The build is sent; the internal test is to be opened by hand."
 
       - name: Remove the keys
         if: always()
