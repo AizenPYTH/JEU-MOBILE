@@ -265,5 +265,16 @@
    "instagram"
   ],
   "tu": true
+ },
+ {
+  "id": "36_avis",
+  "titre": "Cet homme a disparu. Il est où ?",
+  "texte": "Cet homme a disparu, et sa voiture n'a pas bougé. Six lieux, un seul est le bon. Il est où, d'après vous ?",
+  "tags": "#enquete #enigme #detective #mystere #jeumobile",
+  "image": 1.0,
+  "fichier": "out_36_avis.mp4",
+  "sauf": [
+   "youtube"
+  ]
  }
 ]

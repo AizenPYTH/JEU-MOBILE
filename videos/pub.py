@@ -45,7 +45,7 @@ def create(i):
     return buf.gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ...on PostActionSuccess{post{id status dueAt channelService text}} ...on MutationError{message}}}',{'i':i})['createPost']
 HOURS={'instagram':(8,19),'tiktok':(19,),'youtube':()}
 # TikTok again since 01/01/2027, asked by the developer: one a day, in the evening. A riddle always goes out before the video that gives its answer.
-ORDER={'tiktok':'07_glacons 05_miroir 03_neige 04_bastien 22_maison 06_raphael 09_carnet 10_kevin 11_rome 12_karim 16_lune 18_violon 20_montreal 13_julie 14_sarah 24_dentiste 15_etage 26_gateau 08_maman'.split()}
+ORDER={'tiktok':'07_glacons 05_miroir 03_neige 36_avis 04_bastien 22_maison 06_raphael 09_carnet 10_kevin 11_rome 12_karim 16_lune 18_violon 20_montreal 13_julie 14_sarah 24_dentiste 15_etage 26_gateau 08_maman'.split()}
 def plan(s): return [v for i in ORDER[s] for v in PLAN if v['id']==i] if s in ORDER else PLAN
 # YouTube: one post per 24 h through Buffer, so each one 24 h 03 after the last.
 def slots(first,n,hours=(8,19)):
