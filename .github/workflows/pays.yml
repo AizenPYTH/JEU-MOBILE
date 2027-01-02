@@ -1,0 +1,26 @@
+# Countries of CONCLUDE on the App Store: opens the ones written in pays.txt (empty = only shows the list). Closes none.
+name: App Store – countries
+on:
+  push:
+    branches: [outils/pays]
+permissions:
+  contents: read
+concurrency:
+  group: pays
+jobs:
+  pays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          umask 077; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
+          printf '%s' "$ASC_KEY_P8" > "$W/raw.txt"
+          export ASC_KEY_FILE="$W/key.p8"
+          python3 scripts/ci/asc.py normalize-key "$W/raw.txt" "$ASC_KEY_FILE"
+          python3 scripts/ci/pays.py 6815301974 $(cat pays.txt)
