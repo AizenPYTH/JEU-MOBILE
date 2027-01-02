@@ -47,6 +47,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_FILE: ${{ github.workspace }}/../key.p8
       FAIRE: ${{ inputs.fiche }}
+      SITE: ${{ inputs.serveur }}
     steps:
       - uses: actions/checkout@v4
         with: { path: outil, persist-credentials: false }

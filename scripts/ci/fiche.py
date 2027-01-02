@@ -15,6 +15,7 @@ The logs are public: only states and yes/no are printed, never a contact detail.
 """
 import hashlib
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -25,6 +26,7 @@ import asc
 
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 DISPLAY = "APP_IPHONE_67"
+DISPLAY_IPAD = "APP_IPAD_PRO_3GEN_129"
 problems: list[str] = []
 
 
@@ -93,7 +95,8 @@ def info(app: str) -> dict:
 
 
 def sheet(folder: str) -> dict:
-    return json.loads((Path(folder) / "fiche.json").read_text(encoding="utf-8"))
+    text = (Path(folder) / "fiche.json").read_text(encoding="utf-8")
+    return json.loads(text.replace("{{SITE}}", os.environ.get("SITE", "").rstrip("/")))
 
 
 def upsert(what: str, kind: str, parent: tuple[str, str, str], locale: str, attributes: dict) -> dict:
@@ -186,36 +189,37 @@ def pays(app: str, folder: str) -> None:
 def captures(app: str, folder: str) -> None:
     v = version(app)
     for loc in must(call("GET", f"v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations"), "languages")["data"]:
-        place = Path(folder) / "captures" / loc["attributes"]["locale"]
-        files = sorted(place.glob("*.jpg")) + sorted(place.glob("*.png")) if place.is_dir() else []
-        print(loc["attributes"]["locale"], len(files), "pictures")
-        if not files:
-            continue
-        for s in must(call("GET", f"v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets"), "sets")["data"]:
-            if s["attributes"]["screenshotDisplayType"] == DISPLAY:
-                must(call("DELETE", f"v1/appScreenshotSets/{s['id']}"), "old pictures")
-        sid = must(call("POST", "v1/appScreenshotSets", {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": DISPLAY},
-                   "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}}}}), "set")["data"]["id"]
-        sent = []
-        for file in files:
-            data = file.read_bytes()
-            shot = must(call("POST", "v1/appScreenshots", {"data": {"type": "appScreenshots", "attributes": {"fileName": file.name, "fileSize": len(data)},
-                        "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": sid}}}}}), file.name)["data"]
-            for op in shot["attributes"]["uploadOperations"]:
-                urllib.request.urlopen(urllib.request.Request(op["url"], data=data[op["offset"]:op["offset"] + op["length"]], method=op["method"],
-                                       headers={h["name"]: h["value"] for h in op["requestHeaders"]}), timeout=120).read()
-            must(call("PATCH", f"v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"],
-                 "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}}), file.name)
-            sent.append((file.name, shot["id"]))
-        for name, id_ in sent:
-            for _ in range(45):
-                got = must(call("GET", f"v1/appScreenshots/{id_}"), name)["data"]["attributes"]["assetDeliveryState"]
-                if got["state"] in ("COMPLETE", "FAILED"):
-                    break
-                time.sleep(4)
-            print("  ", name, got["state"], got.get("errors") or "", flush=True)
-            if got["state"] != "COMPLETE":
-                problems.append(name)
+        base = Path(folder) / "captures" / loc["attributes"]["locale"]
+        for display, place in ((DISPLAY, base), (DISPLAY_IPAD, base / "ipad")):
+            files = sorted(place.glob("*.jpg")) + sorted(place.glob("*.png")) if place.is_dir() else []
+            print(loc["attributes"]["locale"], display, len(files), "pictures")
+            if not files:
+                continue
+            for s in must(call("GET", f"v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets"), "sets")["data"]:
+                if s["attributes"]["screenshotDisplayType"] == display:
+                    must(call("DELETE", f"v1/appScreenshotSets/{s['id']}"), "old pictures")
+            sid = must(call("POST", "v1/appScreenshotSets", {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": display},
+                       "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}}}}), "set")["data"]["id"]
+            sent = []
+            for file in files:
+                data = file.read_bytes()
+                shot = must(call("POST", "v1/appScreenshots", {"data": {"type": "appScreenshots", "attributes": {"fileName": file.name, "fileSize": len(data)},
+                            "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": sid}}}}}), file.name)["data"]
+                for op in shot["attributes"]["uploadOperations"]:
+                    urllib.request.urlopen(urllib.request.Request(op["url"], data=data[op["offset"]:op["offset"] + op["length"]], method=op["method"],
+                                           headers={h["name"]: h["value"] for h in op["requestHeaders"]}), timeout=120).read()
+                must(call("PATCH", f"v1/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"],
+                     "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}}), file.name)
+                sent.append((file.name, shot["id"]))
+            for name, id_ in sent:
+                for _ in range(45):
+                    got = must(call("GET", f"v1/appScreenshots/{id_}"), name)["data"]["attributes"]["assetDeliveryState"]
+                    if got["state"] in ("COMPLETE", "FAILED"):
+                        break
+                    time.sleep(4)
+                print("  ", name, got["state"], got.get("errors") or "", flush=True)
+                if got["state"] != "COMPLETE":
+                    problems.append(name)
 
 
 def build(app: str, folder: str, number: str) -> None:
