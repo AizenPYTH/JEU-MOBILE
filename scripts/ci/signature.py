@@ -120,6 +120,8 @@ def people(group: str) -> list[str]:
 def testers(bundle: str, known: str) -> None:
     """Only reads the known app. Public logs: counts only, never a name or an address."""
     app_id, groups = internal(bundle)
+    for b in ok(call("GET", "builds", {"filter[app]": app_id, "limit": 3, "sort": "-uploadedDate"}), "builds")["data"]:
+        print("Build", b["attributes"]["version"], b["attributes"]["processingState"])
     if groups and people(groups[0]["id"]):
         print("Internal test: open, testers:", len(people(groups[0]["id"])))
         return
@@ -131,6 +133,14 @@ def testers(bundle: str, known: str) -> None:
         "attributes": {"name": "Interne", "isInternalGroup": True, "hasAccessToAllBuilds": True},
         "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}), "the group could not be created")["data"]["id"]
     added = call_empty(f"betaGroups/{group}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t} for t in ids]})
+    if not added:   # a new app does not know the tester yet: invited with the address Apple already has for them (never printed)
+        a = ok(call("GET", f"betaTesters/{next(iter(ids))}"), "tester")["data"]["attributes"]
+        sent = call("POST", "betaTesters", body={"data": {"type": "betaTesters",
+            "attributes": {k: a[k] for k in ("email", "firstName", "lastName") if a.get(k)},
+            "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": group}]}}}})
+        added = "error" not in sent
+        if not added:
+            print("Apple:", sent["error"].replace(a.get("email") or "\0", "(address)"))
     print("Internal test: opened to the developer" if added else "::warning::The developer could not be added to the test.")
 
 

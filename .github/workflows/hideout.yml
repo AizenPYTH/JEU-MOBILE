@@ -186,7 +186,8 @@ jobs:
           A=(); [ -n "$ASC_ISSUER_ID" ] && A=(--apiIssuer "$ASC_ISSUER_ID")
           xcrun altool --upload-app --type ios --file "$RUNNER_TEMP"/export/*.ipa --apiKey "$ASC_KEY_ID" "${A[@]}" 2>&1 | tee "$RUNNER_TEMP/altool.log"
           S=${PIPESTATUS[0]}
-          if [ "$S" -ne 0 ] || grep -qiE "ERROR:|NOT_AUTHORIZED|Unable to (authenticate|upload)|UPLOAD FAILED" "$RUNNER_TEMP/altool.log" \
+          # « ERROR: » alone is no sign: Xcode 27 prints one about its resume file before « UPLOAD SUCCEEDED ».
+          if [ "$S" -ne 0 ] || grep -qiE "NOT_AUTHORIZED|Unable to (authenticate|upload)|UPLOAD FAILED" "$RUNNER_TEMP/altool.log" \
              || ! grep -qE "UPLOAD SUCCEEDED|No errors uploading" "$RUNNER_TEMP/altool.log"; then
             echo "::error::Apple did not accept the upload."; exit 1
           fi
