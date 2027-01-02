@@ -164,10 +164,11 @@ def contact(app: str, other: str) -> None:
 
 def pays(app: str, folder: str) -> None:
     f = sheet(folder)
-    points = must(call("GET", f"v1/apps/{app}/appPricePoints?filter[territory]={f['pays'][0]}&limit=10"), "price points")["data"]
+    base, closed = f["pays"]["base"], set(f["pays"]["sauf"])  # open everywhere but there
+    points = must(call("GET", f"v1/apps/{app}/appPricePoints?filter[territory]={base}&limit=10"), "price points")["data"]
     free = next((p["id"] for p in points if float(p["attributes"]["customerPrice"]) == 0), None) or asc.fail("No free price.")
     say("free", call("POST", "v1/appPriceSchedules", {"data": {"type": "appPriceSchedules", "relationships": {
-        "app": {"data": {"type": "apps", "id": app}}, "baseTerritory": {"data": {"type": "territories", "id": f["pays"][0]}},
+        "app": {"data": {"type": "apps", "id": app}}, "baseTerritory": {"data": {"type": "territories", "id": base}},
         "manualPrices": {"data": [{"type": "appPrices", "id": "${p}"}]}}},
         "included": [{"type": "appPrices", "id": "${p}", "attributes": {"startDate": None},
                       "relationships": {"appPricePoint": {"data": {"type": "appPricePoints", "id": free}}}}]}))
@@ -177,13 +178,18 @@ def pays(app: str, folder: str) -> None:
         say("countries", call("POST", "v2/appAvailabilities", {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": False},
             "relationships": {"app": {"data": {"type": "apps", "id": app}},
                               "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": "${" + t + "}"} for t in lands]}}},
-            "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": t in f["pays"]},
+            "included": [{"type": "territoryAvailabilities", "id": "${" + t + "}", "attributes": {"available": t not in closed},
                           "relationships": {"territory": {"data": {"type": "territories", "id": t}}}} for t in lands]}))
     else:
-        for t in must(call("GET", f"v2/appAvailabilities/{there['data']['id']}/territoryAvailabilities?include=territory&limit=200"), "countries")["data"]:
+        rows = must(call("GET", f"v2/appAvailabilities/{there['data']['id']}/territoryAvailabilities?include=territory&limit=200"), "countries")["data"]
+        names = {t["relationships"]["territory"]["data"]["id"] for t in rows}
+        if closed - names:
+            asc.fail(f"Unknown countries: {sorted(closed - names)}")
+        for t in rows:
             land = t["relationships"]["territory"]["data"]["id"]
-            if bool(t["attributes"].get("available")) != (land in f["pays"]):
-                patch(f"country {land}", "territoryAvailabilities", t["id"], {"available": land in f["pays"]})
+            if bool(t["attributes"].get("available")) != (land not in closed):
+                patch(f"country {land}", "territoryAvailabilities", t["id"], {"available": land not in closed})
+        print(len(names), "countries,", len(names) - len(closed), "open")
 
 
 def captures(app: str, folder: str) -> None:
